@@ -1,0 +1,15 @@
+it 0 digits 1743 own 9593 chains 0 t 23.7
+    +chain digits 23 depth 1 time 0.9
+    +chain digits 26 depth 1 time 0.1
+    +chain digits 21 depth 1 time 0.1
+    +chain digits 33 depth 2 time 0.5
+    +chain digits 26 depth 2 time 0.2
+    +chain digits 31 depth 2 time 0.2
+    +chain digits 40 depth 3 time 25.7
+    +chain digits 21 depth 1 time 0.1
+    +chain digits 28 depth 1 time 1.6
+    +chain digits 23 depth 1 time 0.9
+  added chains this round 10
+it 1 digits 1811 own 9603 chains 10 t 67.7
+  added chains this round 0
+HUNT h 250 best10 1811 chains 10 own 9603

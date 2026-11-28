@@ -10,3 +10,10 @@ facts.idx
 Facts.dat
 Facts.idx
 Run2400Results/
+
+# Overnight (31,2) discovery caches: large and regenerable, not acceptance inputs
+Research/AstraFinalAfternoon2400/Overnight31Two/ecpp_harvest.json
+Research/AstraFinalAfternoon2400/Overnight31Two/forest_harvest.json
+Research/AstraFinalAfternoon2400/Overnight31Two/ecpp_keys.txt
+Research/AstraFinalAfternoon2400/Overnight31Two/pool.txt
+Research/AstraFinalAfternoon2400/Overnight31Two/union_graph.json

@@ -1,0 +1,19 @@
+{
+ "provenance": "factordb API (http://factordb.com/api?query=2*3^s-1) queried 2026-11-28. DISCOVERY HINTS ONLY: every listed integer is re-divided exactly against Q_s = 2*3^s - 1 and its primality is re-decided deterministically inside build_certificate.py and verify_certificate.py. No factordb output is an acceptance input.",
+ "factors": {
+  "702": [1378657729, 40371572940749801],
+  "703": [1880323997, 118034603563],
+  "707": [28186194581],
+  "710": [33413134491943],
+  "723": [8763090180101],
+  "732": [3577312481],
+  "746": [9845953546993],
+  "758": [2348178701747033, 20473395687356383],
+  "762": [331739119583],
+  "768": [20601390853289],
+  "780": [236251693127441],
+  "824": [14531328624666239],
+  "847": [18825040027],
+  "848": [334041876871]
+ }
+}

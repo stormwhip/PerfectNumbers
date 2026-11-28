@@ -1,5 +1,23 @@
 # 当前证明状态
 
+## 2026-11-29 凌晨：过夜条件增量与证据审计
+
+全局状态仍为 `INCOMPLETE_FRONTIER`：**3031/3072 闭合、41 个开放分片、50 个精确键、33 个单键开放分片**。本轮过夜**新增完整键 0、新闭片 0**；新增登记 **19** 条 `VERIFIED_CONDITIONAL` 条件排除（活动条件记录 848 → **867** 条；`Results.json` 870 = 867 条件 + 3 完整键）。本轮只登记局部条件，不作整键或分片投影。
+
+新增条件：
+
+1. `(31,268)`：`h=102`、`H=3`、`3 | e_3+1` 子域中 Euler 强制为 `61` 并通过九终端表排除（含负类 Euler 与全部允许 `α`）。[证明与复验](../Research/AstraFinalAfternoon2400/Overnight31-268/REPORT.md) · [审计](../Research/AstraFinalAfternoon2400/Audit/OvernightAudit31x268.md)
+2. `(31,268)`：无条件整数陈述——`A=Φ_269(31)/3229` 的正因子均无 `3229`-深度 ≥58，`C=Φ_103(3229)` 的正因子均无深度 ≥53。[深度证书](../Research/AstraFinalAfternoon2400/Overnight31-268/certificate_deep_cofactor.json)
+3. `(3,856)`：`E3`、外部 Euler、`α=1`、乘子 `m∈{1,5,17}`、`680≤s≤856`；`m=1,5` 全排除，`m=17` 唯一素幸存 `(17,827)` 明确开放；可选 `m≤1001` 域另列 214 个素幸存。[报告](../Research/AstraFinalAfternoon2400/Overnight3-856/REPORT.md) · [审计](../Research/AstraFinalAfternoon2400/Audit/OvernightAudit3x856v2.md)
+4. `(19,222)`：两条外部 Euler / 平方根作用域奇偶条件（`(18,22;6)` 且 `g≤10^51`；`(18,22;10)` 且 `g≤10^189`；`g` 为平方部分根）。五条精确分支的严格下界均 `<10^2400`，状态 `NON_CLOSED`。[报告](../Research/AstraFinalAfternoon2400/Overnight19-222/REPORT.md) · [审计](../Research/AstraFinalAfternoon2400/Audit/OvernightAudit19x222.md)
+5. `(11,16)`：**修正后**的精确 `i`-分支条件：`f=52` 在 `α=1` 时仅排除 `i=v_t(q+1)≤11`、`α≥5` 任意 `i`；`f=60` 同理仅 `α=1,i≤35`。v1 的两条整纤维闭合已撤回；覆盖 29/47，余 18 条首指数，键 `(11,16)` 与 `P11_I00005` 保持开放。[撤回说明](../Research/AstraFinalAfternoon2400/Overnight11-16/RETRACTION.md) · [审计](../Research/AstraFinalAfternoon2400/Audit/OvernightAudit11x16.md)
+
+新增条件 6–7：6. `(7,34)` **部分封包 v2**（`Sealed7x34v2.json.gz`，SHA-256 `aaed0fcd…f86a9`）：11/21 残余首纤维 `{34,36,40,42,46,52,58,60,66,72,78}` 被两独立递推严格排除（floor `10^2402…10^2682`），开放 `{1,4,6,10,16,18,22,24,28,30}`；键**未闭合**，即使整键闭合也清空 **0** 片（与 `7,4/7,24/7,6` 共享分片）。7. `(19,46)`：`q=σ(19^46)`（196 位素数）的 `q^6` 纤维中 **81/238** 个偶 `(v_A6,v_D)` 对被加权价格严格排除；`43,71`（`σ(q^6)`）与 `23`（`σ(q^10)`）被迫，`σ(q^12)` 无 `≤10^6` 素因子。
+
+负结果：`(3,12)` 三终端支、`(3,6)` 五分支（含 `e=36` 见证族）与 `(11,18)` 的 21 条残余首指数均已精确重建但未闭合；`(19,276)` 余首值 2、8、16、28 受 341 位匿名合数 `CB` 的因式分解阻断；`(31,2)` 为 **NO-GO**（0/12 可认证；h=172 差 66 位、h=280 发现侧差 163 位；h=192 结构性上界 `~10^978`），但本轮产出可复用仓库内 ECPP/AGK 生成器 `EcppGen.py`（104 条新链）。[过夜综合报告](../Research/AstraFinalAfternoon2400/Overnight2400/REPORT.md) · [(7,34) 封包报告](../Research/AstraFinalAfternoon2400/Overnight7ThirtyFour/REPORT.md) · [(19,46) 报告](../Research/AstraFinalAfternoon2400/Overnight19-46/REPORT.md) · [(19,276) 障碍图](../Research/AstraFinalAfternoon2400/Overnight19-276/Report.md) · [(31,2) 最终报告](../Research/AstraFinalAfternoon2400/Overnight31Two/REPORT.md)
+
+基础设施：仓库级引用审计发现 417 个缺失本地目标（389 discovery-only / 21 cosmetic / 7 verifier-missing，其中 S0 为统一入口 `Research/AstraFinalAfternoon2400/Verify.py` 因缺少 `Audit/Check31Masks.py` 而损坏，S2 为 5 个缺失回放程序）；本地 WSL checkfacts 银行工具与因子转储给出 72 个残余纤维中 14 个完全分解的强制 `D`（`(7,34)` 的强制基 `77192844961` 不在银行中）。[证据审计](../Research/AstraFinalAfternoon2400/OvernightEvidenceAudit/Report.md) · [银行转储说明](../Research/AstraFinalAfternoon2400/OvernightEvidenceAudit/bank/README_bank.md)
+
 ## 2026-11-28：理论研究 PR #13、#14 已合并
 
 当前仍为 `INCOMPLETE_FRONTIER`：3031/3072 闭合，41 开放分片、50 开放键、33 单键片。本轮纯理论研究新增完整键与闭片均为 0；未将局部条件登记为整键。新增联合单位定价、多来源回边和平方余量理论。独立整数复算确认根 19 五前缀数值表及指定的四项条件排除；根 31 历史默认掩码的过宽外位结论已更正。现行账本及看板闭片统计沿用下列 PR #12 基线。

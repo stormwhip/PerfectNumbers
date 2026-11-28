@@ -1,0 +1,132 @@
+{
+ "checks": {
+  "domains_A6": true,
+  "domains_A10": true,
+  "domains_D": true,
+  "overflow": true,
+  "forced_q6": true,
+  "forced_q10": true,
+  "forced_q12": true,
+  "q12_pairs_exact": true,
+  "q12_counts": true,
+  "joint_set_exact": true,
+  "children_13_recomputed": true,
+  "no_price_exceptions_all_238": true,
+  "excluded_equals_XM_over_B": true,
+  "row_f2_alive": true,
+  "col_g2_alive": true,
+  "obstruction_claims": {
+   "slack_claim_10pow2": true,
+   "slack_actual_min_log10": 2.107,
+   "slack_actual_max_log10": 339.863,
+   "slack_below_1e6_actual": [
+    [
+     39,
+     10
+    ],
+    [
+     40,
+     10
+    ]
+   ],
+   "slack_below_1e6_claim": true,
+   "report_claims_no_closure": true,
+   "report_says_81": true,
+   "report_says_157": true,
+   "cert_statement_no_closure": true,
+   "q12_pairs_match_documented_ranges": true,
+   "c11_22_of_36_and_82_of_92": true
+  }
+ },
+ "vacuity_inspection": {
+  "rederives_domains": true,
+  "reruns_price_per_pair": true,
+  "asserts_81_count": true,
+  "redoes_trial_division": true,
+  "recomputes_q12_564": true,
+  "shares_price_kernel_with_builder": true,
+  "q12_skip_flag": true
+ },
+ "q12_interior_vectors": 274,
+ "q12_price_E": 4,
+ "children": {
+  "A6,30": {
+   "VgtB": true,
+   "E": 15,
+   "secs": 21.9,
+   "log": "ch1.log"
+  },
+  "A6,32": {
+   "VgtB": true,
+   "E": 14,
+   "secs": 20.2,
+   "log": "ch1.log"
+  },
+  "A6,34": {
+   "VgtB": true,
+   "E": 11,
+   "secs": 25.9,
+   "log": "ch2.log"
+  },
+  "A6,36": {
+   "VgtB": true,
+   "E": 9,
+   "secs": 25.2,
+   "log": "ch2.log"
+  },
+  "A6,38": {
+   "VgtB": true,
+   "E": 3,
+   "secs": 32.4,
+   "log": "ch3.log"
+  },
+  "A10,22": {
+   "VgtB": true,
+   "E": 15,
+   "secs": 28.9,
+   "log": "ch3.log"
+  },
+  "A10,24": {
+   "VgtB": true,
+   "E": 14,
+   "secs": 23.1,
+   "log": "ch3.log"
+  },
+  "A10,26": {
+   "VgtB": true,
+   "E": 13,
+   "secs": 37.7,
+   "log": "ch4.log"
+  },
+  "A10,28": {
+   "VgtB": true,
+   "E": 4,
+   "secs": 0.2,
+   "log": "ch4.log"
+  },
+  "A10,30": {
+   "VgtB": true,
+   "E": 4,
+   "secs": 8.8,
+   "log": "ch5.log"
+  },
+  "A10,32": {
+   "VgtB": true,
+   "E": 4,
+   "secs": 0.2,
+   "log": "ch5.log"
+  },
+  "A10,34": {
+   "VgtB": true,
+   "E": 4,
+   "secs": 9.0,
+   "log": "ch6.log"
+  },
+  "A10,36": {
+   "VgtB": true,
+   "E": 3,
+   "secs": 0.2,
+   "log": "ch6.log"
+  }
+ }
+}

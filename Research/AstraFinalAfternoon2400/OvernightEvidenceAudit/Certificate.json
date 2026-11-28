@@ -1,0 +1,5165 @@
+{
+ "baseline_commit": "1ed1299024757bb401b512a82cf0b86e60c0275d",
+ "claim": "repository-wide missing-reference audit with severity and ledger-dependency classification, plus Ochem factor-bank feasibility reconnaissance",
+ "evidence": {
+  "FactorBankRecon.md": "f90c831e0b3b8a48999bf61ef8176118355901b74660c235f1c700fb58612f4a",
+  "Report.md": "3760ed76f80947d01af58d1ab83bcf97efea6685ec508e90b6259784e153f1ed",
+  "factor_bank_recon.json": "1ab85dc9129c690a243592e07ec14802cb04c80190488fe6e7680058b379ba21",
+  "lirmm_head.txt": "cc38c1e17d0cc6bde9980fe977afb5ffcab2c41875de8f3a4766df67cf5b5af5",
+  "missing_classified.json": "6b3091c23ab6047affabcc462e32aad7b67f90cbc174dcec9167c47484feba30",
+  "missing_references.json": "65c98ad0716c65b7af5d6cf1e98d8f59ee58bee1da0cc28bca86acdbc0973f27",
+  "reference_inventory.json": "40550506e52b88cd5e1cfda24089beed2aa3e165f77a415aefee028f7b123a49",
+  "release_assets.json": "9740963f86f46f7cb8c0b248b1ea61251ab17b5c374dff6e77036277bdd57320",
+  "sample_1MB.gz": "6e3c1498df07b65e0d6b5f63e2e69a9695d6b71f8cfa3290ee5ff47c818ddf4d"
+ },
+ "part_a": {
+  "broken_documented_entry_points": {
+   "root31-two-joint-independent": {
+    "command": "python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/Verify.py root31-two-joint-independent",
+    "error": "ModuleNotFoundError: No module named 'Check31Masks'",
+    "error_line": "from Check31Masks import prime",
+    "exit_code": 1,
+    "runs": "Audit/Check31LastPrices.py"
+   },
+   "root31-x2-first400-independent": {
+    "command": "python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/Verify.py root31-x2-first400-independent",
+    "error": "ModuleNotFoundError: No module named 'Check31Masks'",
+    "error_line": "from Check31Masks import block,internal,prime,R",
+    "exit_code": 1,
+    "runs": "Audit/Check31Price400.py"
+   }
+  },
+  "by_category": {
+   "COSMETIC": 21,
+   "DISCOVERY-ONLY": 389,
+   "VERIFIER-MISSING": 7
+  },
+  "curated": {
+   "basename:AtomTradeoff.py": {
+    "category": "DISCOVERY-ONLY",
+    "citations": [
+     {
+      "file": "Research/FinalNight2400/Three/ProofAtoms.md",
+      "line": 15
+     },
+     {
+      "file": "Research/FinalNight2400/Three/Release.md",
+      "line": 19
+     }
+    ],
+    "dependents": [
+     {
+      "entry": "key:[3, 6]",
+      "field": "ProofReference",
+      "ledger": "Research/FinalNight2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     }
+    ],
+    "note": "cited by FinalNight2400/Three/ProofAtoms.md (and Release.md) for the b>=2 internal-supply remark; no accepted ledger entry references ProofAtoms.md, and the accepted (3,12) h=108 trade is proved by KernelTrade12.py + KernelRange.cpp (both committed)."
+   },
+   "basename:AuditPairCap12.py": {
+    "category": "DISCOVERY-ONLY",
+    "citations": [
+     {
+      "file": "Research/AstraFinalAfternoon2400/Three/KernelBounds.md",
+      "line": 20
+     }
+    ],
+    "dependents": [
+     {
+      "entry": "3-856-source-outside-root-sigma",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-856-source-inside-root-sigma",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-856-source-inside-root-sigma",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-6-2-150-euler-high",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-6-2-150-euler-linear-cells",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-6-156-46-linear-cells",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-6-256-linear-high",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-12-1-108-three-units",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-12-1-108-three-units",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     }
+    ],
+    "note": "cited by AstraThree/KernelBounds.md as an independent replay of a separate two-source restriction; the accepted ledger claim '3-12-1-108-three-units' is certified by KernelTrade12.py plus KernelRange.cpp (committed) and by AuditKernel12.py (committed)."
+   },
+   "basename:Check31Masks.py": {
+    "category": "VERIFIER-MISSING",
+    "citations": [
+     {
+      "file": "Research/AstraFinalAfternoon2400/Audit/Root31EulerReceipt.md",
+      "line": 7
+     },
+     {
+      "file": "Research/AstraFinalAfternoon2400/Audit/Root31EulerReceipt.md",
+      "line": 11
+     }
+    ],
+    "dependents": [
+     {
+      "entry": "31-268-106-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-106-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-108-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-108-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-112-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-112-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-114-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-114-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-118-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-118-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-120-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-120-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-124-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-124-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-130-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-130-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-132-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-132-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-136-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-136-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-142-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-142-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-144-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-144-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-148-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-148-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-150-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-150-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-154-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-154-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-160-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-160-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-162-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-162-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-166-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-166-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-168-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-168-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-172-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-172-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-174-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-174-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-178-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-178-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-180-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-180-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-184-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-184-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-186-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-186-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-190-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-190-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-192-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-192-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-196-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-196-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-198-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-198-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-202-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-202-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-204-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-204-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-220-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-220-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-6-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-6-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-18-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-18-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-22-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-22-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-28-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-28-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-30-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-30-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-34-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-34-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-36-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-36-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-40-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-40-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-42-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-42-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-46-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-46-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-48-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-48-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-52-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-52-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-54-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-54-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-58-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-58-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-60-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-60-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-64-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-64-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-66-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-66-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-70-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-70-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-76-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-76-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-100-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-100-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-126-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-126-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-138-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-138-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-16-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-16-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-18-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-18-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-22-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-22-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-28-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-28-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-30-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-30-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-34-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-34-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-36-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-36-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-42-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-42-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-46-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-46-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-52-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-52-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-58-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-58-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-60-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-60-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-64-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-64-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-66-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-66-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-70-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-70-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-72-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-72-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-78-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-78-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-82-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-82-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-84-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-84-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-88-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-88-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-90-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-90-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-94-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-94-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-96-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-96-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-100-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-100-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-102-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-102-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-106-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-106-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-108-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-108-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-112-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-112-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-114-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-114-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-118-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-118-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-124-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-124-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-126-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-126-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-132-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-132-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-136-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-136-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-138-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-138-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-144-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-144-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-148-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-148-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-154-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-154-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-160-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-160-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-166-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-166-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-168-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-168-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-174-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-174-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-180-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-180-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-184-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-184-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-190-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-190-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-198-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-198-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-202-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-202-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-204-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-204-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-210-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-210-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-214-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-214-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-216-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-216-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-220-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-220-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-228-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-228-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-232-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-232-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-234-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-234-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-238-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-238-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-244-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-244-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-246-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-246-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-256-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-256-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-258-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-258-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-264-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-264-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-270-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-270-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-286-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-286-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-288-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-288-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-292-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-292-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-294-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-294-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-298-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-298-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-300-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-300-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-304-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-304-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-306-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-306-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-312-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-312-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-322-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-322-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-324-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-324-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-328-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-328-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-330-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-330-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-334-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-334-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-336-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-336-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-342-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-342-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-346-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-346-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-348-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-348-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-352-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-352-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-354-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-354-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-358-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-358-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-360-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-360-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-364-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-364-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-366-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-366-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-370-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-370-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-372-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-372-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-376-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-376-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-378-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-378-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-390-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-390-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-394-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-394-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-396-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-396-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-402-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-402-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-408-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-408-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-412-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-412-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-414-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-414-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-418-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-418-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-424-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-424-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-426-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-426-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-430-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-430-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-432-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-432-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-436-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-436-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-438-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-438-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-442-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-442-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-444-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-444-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-448-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-448-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-454-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-454-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-456-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-456-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-460-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-460-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-462-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-462-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-466-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-466-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-468-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-468-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-474-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-474-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-4-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-4-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-10-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-10-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-12-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-12-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-16-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-16-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-24-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-24-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-72-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-72-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-78-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-78-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-82-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-82-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-84-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-84-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-88-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-88-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-90-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-90-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-94-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-94-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-96-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-96-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-262-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-262-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-310-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-310-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-420-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-420-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-156-joint-euler",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-210-joint-euler",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-268-first",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-268-first",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-276-first",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-276-first",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-400-first",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-12-followup",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-24-followup",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-40-followup",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-48-followup",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-156-followup",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-162-followup",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-196-followup",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-226-followup",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-316-followup",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-382-followup",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-2-388-followup",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     }
+    ],
+    "note": "BROKEN DOCUMENTED ENTRY POINT: the README's unified replay command `python -I -S -B Research/AstraFinalAfternoon2400/Verify.py root31-two-joint-independent` (and `... Verify.py root31-x2-first400-independent`) fails on frozen main with `ModuleNotFoundError: No module named 'Check31Masks'`: Audit/Check31Price316.py:10, Audit/Check31LastPrices.py:10 and Audit/Check31Price400.py:8 all `import Check31Masks`, which exists in no local or remote ref. It does not affect replay of the three accepted full keys ((31,6) price6/joint6 paths are unaffected), but it breaks the (31,2) price2_316 / price2_400 paths and therefore the unified Astra Verify.py entry point (and the Check31Forest.py price316 branch)."
+   },
+   "basename:Inverse150.md": {
+    "category": "COSMETIC",
+    "citations": [
+     {
+      "file": "Research/AstraFinalAfternoon2400/Three/KernelBounds.md",
+      "line": 18
+     }
+    ],
+    "dependents": [
+     {
+      "entry": "3-856-source-outside-root-sigma",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-856-source-inside-root-sigma",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-856-source-inside-root-sigma",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-6-2-150-euler-high",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-6-2-150-euler-linear-cells",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-6-156-46-linear-cells",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-6-256-linear-high",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-12-1-108-three-units",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-12-1-108-three-units",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     }
+    ],
+    "note": "method-cross-reference in KernelBounds.md; the referenced Inverse150.py/.md are not part of any accepted claim or replay."
+   },
+   "basename:Inverse256.py": {
+    "category": "DISCOVERY-ONLY",
+    "citations": [
+     {
+      "file": "Research/FinalNight2400/Three/Rough256.md",
+      "line": 18
+     }
+    ],
+    "dependents": [
+     {
+      "entry": "key:[3, 6]",
+      "field": "ProofReference",
+      "ledger": "Research/FinalNight2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     }
+    ],
+    "note": "same document; conditional inverse-order bounds, not part of the accepted (3,6) ledger claim."
+   },
+   "basename:InverseBoundary12.py": {
+    "category": "DISCOVERY-ONLY",
+    "citations": [
+     {
+      "file": "Research/AstraFinalAfternoon2400/Three/KernelBounds.md",
+      "line": 18
+     }
+    ],
+    "dependents": [
+     {
+      "entry": "3-856-source-outside-root-sigma",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-856-source-inside-root-sigma",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-856-source-inside-root-sigma",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-6-2-150-euler-high",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-6-2-150-euler-linear-cells",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-6-156-46-linear-cells",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-6-256-linear-high",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-12-1-108-three-units",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-12-1-108-three-units",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     }
+    ],
+    "note": "same document; separate reverse-CRT restriction not used by any accepted ledger entry."
+   },
+   "basename:PairCap12.py": {
+    "category": "DISCOVERY-ONLY",
+    "citations": [
+     {
+      "file": "Research/AstraFinalAfternoon2400/Three/KernelBounds.md",
+      "line": 20
+     }
+    ],
+    "dependents": [
+     {
+      "entry": "3-856-source-outside-root-sigma",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-856-source-inside-root-sigma",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-856-source-inside-root-sigma",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-6-2-150-euler-high",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-6-2-150-euler-linear-cells",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-6-156-46-linear-cells",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-6-256-linear-high",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-12-1-108-three-units",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "3-12-1-108-three-units",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     }
+    ],
+    "note": "same document; separate restriction not used by the accepted three-unit trade."
+   },
+   "basename:Rough256.py": {
+    "category": "DISCOVERY-ONLY",
+    "citations": [
+     {
+      "file": "Research/FinalNight2400/Three/Rough256.md",
+      "line": 8
+     }
+    ],
+    "dependents": [
+     {
+      "entry": "key:[3, 6]",
+      "field": "ProofReference",
+      "ledger": "Research/FinalNight2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     }
+    ],
+    "note": "cited by FinalNight2400/Three/Rough256.md; the accepted (3,6) 256-entry ledger row uses NoteLow.md + Valuation256.py, both committed; no accepted ledger entry references Rough256.md."
+   },
+   "basename:TopBlocks.md": {
+    "category": "DISCOVERY-ONLY",
+    "citations": [
+     {
+      "file": "Research/FinalNight2400/Three/ProofFirstTwo.md",
+      "line": 11
+     }
+    ],
+    "dependents": [
+     {
+      "entry": "7-12-12-T2-10-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12-T2-10-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12-T2-16-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12-T2-16-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12-T2-22-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12-T2-22-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-42-160-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-42-160-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-42-162-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-42-162-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-42-164-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-42-164-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-42-168-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-42-168-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-42-170-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-42-170-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-42-174-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-42-174-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-42-178-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-42-178-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-42-186-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-42-186-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-42-188-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-42-188-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-42-194-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-42-194-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-808-euler-window-708-808",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-208-upper",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-208-upper",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-214-upper",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-214-upper",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-216-upper",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-216-upper",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-222-upper",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-222-upper",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-226-upper",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-226-upper",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-228-upper",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-268-228-upper",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-16-9-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-16-14-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-16-20-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-16-21-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-16-32-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-16-33-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-16-34-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-16-37-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-16-38-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-16-44-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-16-45-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-16-48-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-16-49-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-16-50-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-16-54-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-16-56-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-16-57-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-16-58-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-16-61-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-16-62-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-16-64-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-16-66-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-16-68-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-16-69-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-16-70-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-18-14-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-18-21-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-18-29-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-18-32-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-18-38-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-18-44-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-18-45-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-18-49-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-18-50-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-18-53-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-18-54-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-18-57-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-18-58-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-18-60-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-18-61-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-189-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-204-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-229-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-234-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-245-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-248-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-254-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-264-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-274-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-277-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-278-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-281-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-284-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-288-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-289-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-290-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-294-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-296-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-298-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-301-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-302-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-304-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-308-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-309-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-313-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-316-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-317-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-318-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-320-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-322-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-324-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-325-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-326-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-329-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-330-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-332-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-333-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-334-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-336-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-337-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-338-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-4-340-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-48-38-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-48-40-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-48-42-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-48-44-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-6-142-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-6-154-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-6-164-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-6-186-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-6-194-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-6-200-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-6-208-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-6-212-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-6-218-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-6-220-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-6-232-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-6-234-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-6-236-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-6-238-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-6-240-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-6-246-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-6-248-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-6-250-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-6-252-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-6-254-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "11-6-256-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-318-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-364-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-376-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-384-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-428-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-434-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-446-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-450-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-454-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-484-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-492-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-500-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-504-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-510-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-516-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-524-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-532-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-538-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-550-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-552-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-558-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-560-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-564-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-572-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-574-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-580-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-582-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-590-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-594-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-596-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-604-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-606-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-608-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-610-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-614-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-622-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-624-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-626-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-632-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-634-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-636-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-644-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-648-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-650-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-654-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-660-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-662-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-664-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-666-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-668-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-2-670-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-4-113-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-4-157-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-4-173-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-4-176-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-4-193-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-4-200-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-4-201-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-4-205-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-4-208-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-4-213-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-4-217-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-4-220-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-4-221-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-4-225-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-4-232-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-4-236-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-4-241-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-4-245-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-4-246-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-4-248-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-4-250-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-4-252-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-4-253-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-4-256-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-4-257-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-4-261-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-4-262-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-4-266-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-6-54-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-6-64-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-6-84-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-6-94-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-6-114-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-6-120-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-6-142-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-6-144-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-6-148-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-6-154-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-6-168-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-6-172-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-6-178-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-8-132-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-8-142-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-8-153-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-8-157-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-8-160-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-8-165-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-8-174-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-8-177-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-8-181-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-8-184-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-8-186-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-8-190-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "13-8-192-first-forest",
+      "field": "IndependentReview",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-64",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-66",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-68",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-70",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-72",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-74",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-76",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-84",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-86",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-88",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-90",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-92",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-94",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-98",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-100",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-102",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-104",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-108",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-110",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-112",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-114",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-116",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-118",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-122",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-128",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-132",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-134",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-140",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-142",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-144",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-146",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-152",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-12b-154",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "31-6-complete-canonical-key",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_FULL"
+     },
+     {
+      "entry": "7-12-c-0-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-c-1-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-c-2-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-c-3-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-c-4-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-c-5-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-c-6-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-c-7-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-c-8-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-c-9-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-c-10-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-c-11-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-c-12-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-d-0-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-d-1-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-d-2-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-d-3-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-d-4-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-d-5-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-d-6-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-d-7-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-d-8-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-d-9-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-d-10-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-d-11-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-d-12-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-e-0-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-e-1-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "7-12-e-2-forest",
+      "field": "Proof",
+      "ledger": "Research/AstraFinalAfternoon2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     },
+     {
+      "entry": "key:[3, 6]",
+      "field": "ProofReference",
+      "ledger": "Research/FinalNight2400/Results.json",
+      "status": "VERIFIED_CONDITIONAL"
+     }
+    ],
+    "note": "cited by FinalNight2400/Three/ProofFirstTwo.md for the h=102/108/150 factor search; that ledger row ('only 398581 exponents 102,108,150 remain') is a surviving-domain statement reproduced by the committed JoinTwo.py packets, not by the factor campaign."
+   },
+   "glob:TrialForest-*-None-*.json": {
+    "category": "DISCOVERY-ONLY",
+    "citations": [
+     {
+      "file": "Research/AstraFinalAfternoon2400/ElevenThirteen/ForestPacket.py",
+      "line": 14
+     }
+    ],
+    "dependents": [],
+    "note": "source packets consumed only by ForestPacket.py --pack (discovery generation); the committed Forests.json.gz is the verification artefact and replays without them."
+   },
+   "module:Check31Masks": {
+    "category": "VERIFIER-MISSING",
+    "citations": [
+     {
+      "file": "Research/AstraFinalAfternoon2400/Audit/Check31LastPrices.py",
+      "line": 10
+     },
+     {
+      "file": "Research/AstraFinalAfternoon2400/Audit/Check31Price316.py",
+      "line": 10
+     },
+     {
+      "file": "Research/AstraFinalAfternoon2400/Audit/Check31Price400.py",
+      "line": 8
+     }
+    ],
+    "dependents": [],
+    "note": "BROKEN DOCUMENTED ENTRY POINT: the README's unified replay command `python -I -S -B Research/AstraFinalAfternoon2400/Verify.py root31-two-joint-independent` (and `... Verify.py root31-x2-first400-independent`) fails on frozen main with `ModuleNotFoundError: No module named 'Check31Masks'`: Audit/Check31Price316.py:10, Audit/Check31LastPrices.py:10 and Audit/Check31Price400.py:8 all `import Check31Masks`, which exists in no local or remote ref. It does not affect replay of the three accepted full keys ((31,6) price6/joint6 paths are unaffected), but it breaks the (31,2) price2_316 / price2_400 paths and therefore the unified Astra Verify.py entry point (and the Check31Forest.py price316 branch)."
+   },
+   "module:ProbeForest": {
+    "category": "DISCOVERY-ONLY",
+    "citations": [
+     {
+      "file": "Research/AstraFinalAfternoon2400/ElevenThirteen/SecondTree.py",
+      "line": 64
+     }
+    ],
+    "dependents": [],
+    "note": "imported only inside discovery entry points"
+   }
+  },
+  "direct_primary_missing": [],
+  "n_ledger_refs": 3849,
+  "n_ledgers": 20,
+  "n_missing": 417,
+  "repo": {
+   "baseline_commit": "1ed1299024757bb401b512a82cf0b86e60c0275d",
+   "files_with_references": 1578,
+   "objects": 21779,
+   "scanned_text_files": 2549,
+   "tracked": 21585
+  },
+  "s0": [
+   "basename:Check31Masks.py",
+   "module:Check31Masks"
+  ],
+  "s0_impact": "No accepted full key loses its replay path: (31,6) price6/joint6 are unaffected. The (31,2) price2_316/price2_400 replay paths and the unified Astra Verify.py entry point fail on frozen main; Audit/Check31Forest.py:118 also imports Check31Price316 in its price316 branch.",
+  "s2": [
+   "basename:Check276.py",
+   "basename:Mask19x30Scope.py",
+   "basename:NetProof.py",
+   "basename:ScarceSeal.py",
+   "basename:VerifyR22Checkpoint.py"
+  ]
+ },
+ "part_b": {
+  "cost": {
+   "decompressed_upper_gb": 2.6,
+   "eta_github_hours": 9.0,
+   "eta_lirmm_hours": 4.5,
+   "github_rate_kBps": 21,
+   "index_disk_gb": 1.93,
+   "lirmm_rate_kBps": 41.7
+  },
+  "format": {
+   "format": "p d f1 f2 ... (f | Phi_d(p))",
+   "groups_checked": 4946,
+   "lines_sampled": 83503,
+   "max_base_in_sample": 199
+  },
+  "go_no_go": "GO on suitability (format and base coverage confirmed, exact (base,index) lookups align with the committed Discover.Bank protocol); NO-GO inside the remaining session budget because the 666 MiB download runs at ~21-42 kB/s (~4.5-9 h) from this environment.",
+  "queries": {
+   "11,18": {
+    "base": 6115909044841454629,
+    "first_to_indices": {
+     "1": [
+      2
+     ],
+     "10": [
+      11
+     ],
+     "12": [
+      13
+     ],
+     "16": [
+      17
+     ],
+     "17": [
+      2,
+      3,
+      6,
+      9,
+      18
+     ],
+     "2": [
+      3
+     ],
+     "22": [
+      23
+     ],
+     "24": [
+      5,
+      25
+     ],
+     "25": [
+      2,
+      13,
+      26
+     ],
+     "26": [
+      3,
+      9,
+      27
+     ],
+     "28": [
+      29
+     ],
+     "30": [
+      31
+     ],
+     "33": [
+      2,
+      17,
+      34
+     ],
+     "36": [
+      37
+     ],
+     "4": [
+      5
+     ],
+     "40": [
+      41
+     ],
+     "42": [
+      43
+     ],
+     "46": [
+      47
+     ],
+     "5": [
+      2,
+      3,
+      6
+     ],
+     "52": [
+      53
+     ],
+     "8": [
+      3,
+      9
+     ]
+    },
+    "n_firsts": 21,
+    "n_pairs": 21,
+    "query_pairs": [
+     [
+      6115909044841454629,
+      2
+     ],
+     [
+      6115909044841454629,
+      3
+     ],
+     [
+      6115909044841454629,
+      5
+     ],
+     [
+      6115909044841454629,
+      6
+     ],
+     [
+      6115909044841454629,
+      9
+     ],
+     [
+      6115909044841454629,
+      11
+     ],
+     [
+      6115909044841454629,
+      13
+     ],
+     [
+      6115909044841454629,
+      17
+     ],
+     [
+      6115909044841454629,
+      18
+     ],
+     [
+      6115909044841454629,
+      23
+     ],
+     [
+      6115909044841454629,
+      25
+     ],
+     [
+      6115909044841454629,
+      26
+     ],
+     [
+      6115909044841454629,
+      27
+     ],
+     [
+      6115909044841454629,
+      29
+     ],
+     [
+      6115909044841454629,
+      31
+     ],
+     [
+      6115909044841454629,
+      34
+     ],
+     [
+      6115909044841454629,
+      37
+     ],
+     [
+      6115909044841454629,
+      41
+     ],
+     [
+      6115909044841454629,
+      43
+     ],
+     [
+      6115909044841454629,
+      47
+     ],
+     [
+      6115909044841454629,
+      53
+     ]
+    ]
+   },
+   "31,2": {
+    "base": 331,
+    "first_to_indices": {
+     "130": [
+      131
+     ],
+     "150": [
+      151
+     ],
+     "172": [
+      173
+     ],
+     "178": [
+      179
+     ],
+     "192": [
+      193
+     ],
+     "222": [
+      223
+     ],
+     "240": [
+      241
+     ],
+     "250": [
+      251
+     ],
+     "280": [
+      281
+     ],
+     "282": [
+      283
+     ],
+     "4": [
+      5
+     ],
+     "6": [
+      7
+     ]
+    },
+    "n_firsts": 12,
+    "n_pairs": 12,
+    "query_pairs": [
+     [
+      331,
+      5
+     ],
+     [
+      331,
+      7
+     ],
+     [
+      331,
+      131
+     ],
+     [
+      331,
+      151
+     ],
+     [
+      331,
+      173
+     ],
+     [
+      331,
+      179
+     ],
+     [
+      331,
+      193
+     ],
+     [
+      331,
+      223
+     ],
+     [
+      331,
+      241
+     ],
+     [
+      331,
+      251
+     ],
+     [
+      331,
+      281
+     ],
+     [
+      331,
+      283
+     ]
+    ]
+   },
+   "7,34": {
+    "base": 77192844961,
+    "first_to_indices": {
+     "1": [
+      2
+     ],
+     "10": [
+      11
+     ],
+     "16": [
+      17
+     ],
+     "18": [
+      19
+     ],
+     "22": [
+      23
+     ],
+     "24": [
+      5,
+      25
+     ],
+     "28": [
+      29
+     ],
+     "30": [
+      31
+     ],
+     "34": [
+      5,
+      7,
+      35
+     ],
+     "36": [
+      37
+     ],
+     "4": [
+      5
+     ],
+     "40": [
+      41
+     ],
+     "42": [
+      43
+     ],
+     "46": [
+      47
+     ],
+     "52": [
+      53
+     ],
+     "58": [
+      59
+     ],
+     "6": [
+      7
+     ],
+     "60": [
+      61
+     ],
+     "66": [
+      67
+     ],
+     "72": [
+      73
+     ],
+     "78": [
+      79
+     ]
+    },
+    "n_firsts": 21,
+    "n_pairs": 21,
+    "query_pairs": [
+     [
+      77192844961,
+      2
+     ],
+     [
+      77192844961,
+      5
+     ],
+     [
+      77192844961,
+      7
+     ],
+     [
+      77192844961,
+      11
+     ],
+     [
+      77192844961,
+      17
+     ],
+     [
+      77192844961,
+      19
+     ],
+     [
+      77192844961,
+      23
+     ],
+     [
+      77192844961,
+      25
+     ],
+     [
+      77192844961,
+      29
+     ],
+     [
+      77192844961,
+      31
+     ],
+     [
+      77192844961,
+      35
+     ],
+     [
+      77192844961,
+      37
+     ],
+     [
+      77192844961,
+      41
+     ],
+     [
+      77192844961,
+      43
+     ],
+     [
+      77192844961,
+      47
+     ],
+     [
+      77192844961,
+      53
+     ],
+     [
+      77192844961,
+      59
+     ],
+     [
+      77192844961,
+      61
+     ],
+     [
+      77192844961,
+      67
+     ],
+     [
+      77192844961,
+      73
+     ],
+     [
+      77192844961,
+      79
+     ]
+    ]
+   }
+  },
+  "reachability": {
+   "facts_dat": 745826778,
+   "facts_idx": 1322332128,
+   "ranges": true,
+   "sha256": "ff1e84b119949ffcce57b29616d57ed5d03793ad3e4f74f1b203ad0e809f4119",
+   "size": 698719834
+  },
+  "tfile_coverage": {
+   "t1200.txt": {
+    "11,18": {
+     "base": "6115909044841454629",
+     "entries": 1,
+     "exponents": [
+      30
+     ],
+     "residual_firsts_on_lines": [
+      30
+     ]
+    },
+    "31,2": {
+     "base": "331",
+     "entries": 16,
+     "exponents": [
+      126,
+      130,
+      136,
+      138,
+      148,
+      150,
+      156,
+      172,
+      178,
+      190,
+      192,
+      196,
+      198,
+      210,
+      222,
+      226
+     ],
+     "residual_firsts_on_lines": [
+      130,
+      150,
+      172,
+      178,
+      192,
+      222
+     ]
+    },
+    "7,34": {
+     "base": "77192844961",
+     "entries": 0,
+     "exponents": [],
+     "residual_firsts_on_lines": []
+    }
+   }
+  }
+ },
+ "refs_digest": "f56e7b9b594f22c848d6b940c8095baa802c4b35936610dc51337f9d6b55cf1f",
+ "scripts": {
+  "Classify.py": "de3961e22772ad669779ef5b9925e87883062fdd49e45dfc09855673877155d6",
+  "FactorBankRecon.py": "9dea6d4a6badd2eca3df12357109078b2c3d49b7b6fa5a17c59e1ae78ff7aa42",
+  "ScanReferences.py": "6e431b4f40254f1a5c2e9d854cf42825bcc39b9ae38b36227e2d16866f8ad77c",
+  "Verify.py": "fddd98a3f8d97e4f24ac9510442f902e6be8c7f8e13b985776fb829d356bb5bb"
+ }
+}

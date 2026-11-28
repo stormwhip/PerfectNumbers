@@ -12,6 +12,18 @@
 
 理论入口：[第一轮](../Research/UnitBalance2400/Readme.md) · [第二轮](../Research/JointConservation2400/ResearchReport.md) · [独立审阅](../Research/JointConservation2400/MergeReview.md)。
 
+## 过夜结果（2026-11-29 凌晨）
+
+前沿仍为 3031/3072、41 开放分片、50 精确键；新增完整键/闭片为 0，新增 **19** 条已审计的局部条件（`(31,268)` 九终端子域与深度 58/53 整数陈述；`(3,856)` `E3,α=1,m∈{1,5,17}` 窗口；`(19,222)` 两条平方根作用域奇偶条件；修正后的 `(11,16)` `f=52/60` `i`-分支），并撤回 `(11,16)` 的两条整纤维闭合。`(3,12)`、`(3,6)`、`(11,18)` 为精确障碍而非一般性阻力；`(19,276)` 的 2、8、16、28 余首值共同受阻于 341 位匿名合数 `CB` 的因式分解；`(7,34)` 已封 v2 部分包（11/21，未闭合；余 `{1,4,6,10,16,18,22,24,28,30}`）；`(31,2)` 为 NO-GO（0/12 可认证；h=172 差 66 位、h=280 发现侧差 163 位；h=192 结构性上限 ~10^978），并产出可复用 ECPP 生成器 `EcppGen.py`（104 条新链）。[过夜综合报告](../Research/AstraFinalAfternoon2400/Overnight2400/REPORT.md)。
+
+由障碍导出的优先事项：
+
+1. **修复先行基线缺陷**：重建 `Audit/Check31Masks.py`（`prime/block/internal/R` 接口），恢复 `Research/AstraFinalAfternoon2400/Verify.py`；在此之前 `(31,2)` 的 price2_316/price2_400 路径不可复现。
+2. **补 `(7,34)` 剩余 10 首纤维**：`{1,4,6,10,16,18,22,24,28,30}`（f=30 已到 10^2116、f=10 到 10^2352；f=18 因两个大叶缺证书被修剪回开放）；之后才谈整键（且整键闭合仍清空 0 片）。
+3. **用 `EcppGen.py` + 递归挂接关闭 `(31,2)` 容量可行残差**：h=172（10^2334，差 66 位）、h=280（发现侧 10^2237，差 163 位）；h=192 需 `Φ_193(331)`（484 位合数）的一个因子；coordinated ownership assignment 把 DP 最小值推到 tail cap。
+4. **复用本轮资产并补文档**：`EcppGen.py`（104 条新链）、`qbank.cpp` 活银行、253,930 sealed ECPP subjects、248,427 preserved forests、565,696 union edges、`Seal.py`/`ForestVerify.py`/`Check31Forest.py` 封包管线（重封 first-16 双验证 exit 0, floor 2411）；把 `ProbeForest.py`、`TrialForest-*` 等发现入口入仓或明确“发现—验证”边界。[证据审计](../Research/AstraFinalAfternoon2400/OvernightEvidenceAudit/Report.md)
+5. **精确注册与审计**：`(31,268b/c)` 分类与 `(19,276)` 障碍图仅作记录；`(11,16)` 修正作用域已登记并附 v2 审计；后续登记须附审计回执。
+
 ## 当前优先任务
 
 | 精确键 | 最新缺口 |

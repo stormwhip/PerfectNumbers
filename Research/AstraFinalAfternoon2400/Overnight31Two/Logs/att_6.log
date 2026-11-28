@@ -1,0 +1,85 @@
+    +chain digits 21 depth 1 time 0.1
+    +chain digits 21 depth 1 time 0.1
+  r000 h   6 bound10  2032 own 13547 +2 mv0 wit  9 242.67s
+  r001 h   6 bound10  2036 own 13550 +3 mv3 wit  9 1.51s
+  r002 h   6 bound10  1829 own 13556 +6 mv8 wit 15 0.80s
+    +chain digits 32 depth 1 time 0.3
+    +chain digits 50 depth 4 time 0.4
+  r003 h   6 bound10  1883 own 13571 +15 mv17 wit 25 4.13s
+  r004 h   6 bound10  1625 own 13571 +0 mv7 wit  9 0.55s
+    +chain digits 23 depth 1 time 0.1
+  r005 h   6 bound10  1774 own 13582 +11 mv11 wit 21 2.33s
+    +chain digits 23 depth 1 time 0.1
+  r006 h   6 bound10  1834 own 13586 +4 mv14 wit 16 1.18s
+    +chain digits 28 depth 2 time 0.2
+    +chain digits 31 depth 2 time 0.1
+  r007 h   6 bound10  1760 own 13591 +5 mv18 wit 18 2.84s
+  r008 h   6 bound10  1794 own 13602 +11 mv5 wit 13 0.62s
+  r009 h   6 bound10  1831 own 13602 +0 mv6 wit 10 0.81s
+  r010 h   6 bound10  1886 own 13607 +5 mv9 wit 15 0.79s
+  r011 h   6 bound10  1887 own 13618 +11 mv10 wit 15 1.66s
+  r012 h   6 bound10  1789 own 13624 +6 mv10 wit 15 0.50s
+  r013 h   6 bound10  1839 own 13627 +3 mv8 wit 10 0.71s
+    +chain digits 20 depth 1 time 0.1
+  r014 h   6 bound10  1888 own 13634 +7 mv7 wit 13 3.48s
+  r015 h   6 bound10  1795 own 13638 +4 mv9 wit 13 0.33s
+  r016 h   6 bound10  1777 own 13640 +2 mv4 wit 13 1.42s
+  r017 h   6 bound10  2018 own 13648 +8 mv10 wit 14 0.60s
+  r018 h   6 bound10  1939 own 13650 +2 mv15 wit 14 1.01s
+  r019 h   6 bound10  2028 own 13654 +4 mv10 wit 17 0.45s
+  r020 h   6 bound10  1936 own 13659 +5 mv5 wit 10 0.45s
+  r021 h   6 bound10  2041 own 13663 +4 mv4 wit  8 0.91s
+  r022 h   6 bound10  2043 own 13665 +2 mv5 wit 13 0.31s
+  r023 h   6 bound10  1785 own 13672 +7 mv13 wit 18 0.75s
+  r024 h   6 bound10  1355 own 13676 +4 mv5 wit  6 3.03s
+    +chain digits 37 depth 4 time 0.6
+  r025 h   6 bound10  1881 own 13685 +9 mv15 wit 20 3.19s
+  r026 h   6 bound10  1768 own 13691 +6 mv5 wit 12 0.83s
+  r027 h   6 bound10  1906 own 13695 +4 mv14 wit 17 11.32s
+    +chain digits 33 depth 3 time 0.2
+    +chain digits 34 depth 4 time 0.3
+  r028 h   6 bound10  1798 own 13710 +15 mv25 wit 27 2.39s
+  r029 h   6 bound10  1731 own 13710 +0 mv8 wit 10 0.18s
+  r030 h   6 bound10  1765 own 13711 +1 mv6 wit 13 0.24s
+  r031 h   6 bound10  1805 own 13715 +4 mv7 wit 14 0.34s
+  r032 h   6 bound10  1886 own 13720 +5 mv6 wit 15 0.40s
+  r033 h   6 bound10  1899 own 13723 +3 mv9 wit 12 0.87s
+  r034 h   6 bound10  2050 own 13725 +2 mv1 wit  9 0.33s
+  r035 h   6 bound10  2051 own 13728 +3 mv1 wit  8 0.50s
+  r036 h   6 bound10  2054 own 13730 +2 mv0 wit  8 0.94s
+  r037 h   6 bound10  2054 own 13733 +3 mv1 wit  9 0.51s
+  r038 h   6 bound10  2055 own 13737 +4 mv5 wit 11 1.00s
+  r039 h   6 bound10  1984 own 13740 +3 mv14 wit 15 0.97s
+  r040 h   6 bound10  1750 own 13742 +2 mv5 wit 10 0.33s
+  r041 h   6 bound10  1881 own 13745 +3 mv11 wit 13 0.59s
+  r042 h   6 bound10  1892 own 13749 +4 mv9 wit 14 0.95s
+  r043 h   6 bound10  2040 own 13751 +2 mv5 wit 10 0.39s
+  r044 h   6 bound10  1904 own 13752 +1 mv3 wit  8 0.38s
+  r045 h   6 bound10  2060 own 13757 +5 mv5 wit 12 0.46s
+  r046 h   6 bound10  1982 own 13763 +6 mv13 wit 22 0.63s
+  r047 h   6 bound10  1836 own 13764 +1 mv7 wit 11 0.65s
+  r048 h   6 bound10  1783 own 13766 +2 mv7 wit 13 0.48s
+  r049 h   6 bound10  1781 own 13766 +0 mv8 wit 11 0.67s
+  r050 h   6 bound10  1867 own 13768 +2 mv4 wit 13 0.55s
+  r051 h   6 bound10  2045 own 13773 +5 mv6 wit 14 0.40s
+  r052 h   6 bound10  1910 own 13780 +7 mv8 wit 13 0.70s
+  r053 h   6 bound10  1768 own 13782 +2 mv6 wit 11 1.79s
+  r054 h   6 bound10  1916 own 13793 +11 mv8 wit 19 1.01s
+  r055 h   6 bound10  1883 own 13795 +2 mv7 wit 15 0.28s
+  r056 h   6 bound10  2060 own 13804 +9 mv7 wit 12 0.66s
+  r057 h   6 bound10  1957 own 13806 +2 mv6 wit 12 0.53s
+  r058 h   6 bound10  1926 own 13806 +0 mv6 wit 10 0.41s
+  r059 h   6 bound10  1914 own 13814 +8 mv12 wit 15 0.64s
+  r060 h   6 bound10  2046 own 13819 +5 mv8 wit 16 0.72s
+  r061 h   6 bound10  2060 own 13821 +2 mv2 wit  9 0.59s
+  r062 h   6 bound10  2063 own 13829 +8 mv9 wit 19 0.74s
+  r063 h   6 bound10  1922 own 13831 +2 mv5 wit 10 0.31s
+  r064 h   6 bound10  1859 own 13838 +7 mv8 wit 18 0.54s
+  r065 h   6 bound10  1923 own 13842 +4 mv4 wit 10 0.95s
+  r066 h   6 bound10  1927 own 13846 +4 mv8 wit 11 0.89s
+  r067 h   6 bound10  1927 own 13850 +4 mv4 wit  7 0.43s
+  r068 h   6 bound10  1893 own 13854 +4 mv4 wit 12 0.34s
+  r069 h   6 bound10  1934 own 13854 +0 mv6 wit 11 0.26s
+  r070 h   6 bound10  1851 own 13856 +2 mv11 wit 14 0.79s
+  r071 h   6 bound10  1830 own 13858 +2 mv9 wit 14 0.22s
+  r072 h   6 bound10  1880 own 13862 +4 mv11 wit 16 1.01s

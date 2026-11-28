@@ -1,0 +1,52 @@
+  r000 h 172 bound10  2231 own 10954 +4 mv0 wit  8 64.80s
+  r001 h 172 bound10  2238 own 10956 +2 mv0 wit  8 0.61s
+  r002 h 172 bound10  2240 own 10959 +3 mv3 wit 10 0.58s
+  r003 h 172 bound10  2242 own 10964 +5 mv5 wit 11 0.68s
+  r004 h 172 bound10  2167 own 10971 +7 mv12 wit 17 0.73s
+  r005 h 172 bound10  2125 own 10975 +4 mv4 wit 12 0.87s
+  r006 h 172 bound10  2168 own 10976 +1 mv2 wit  9 0.33s
+  r007 h 172 bound10  2172 own 10983 +7 mv3 wit 12 0.50s
+  r008 h 172 bound10  2250 own 10986 +3 mv0 wit  8 0.53s
+  r009 h 172 bound10  2253 own 10994 +8 mv2 wit 10 0.76s
+  r010 h 172 bound10  2254 own 10995 +1 mv4 wit  8 0.96s
+  r011 h 172 bound10  2180 own 11003 +8 mv3 wit 11 0.50s
+  r012 h 172 bound10  2182 own 11010 +7 mv7 wit 17 0.63s
+  r013 h 172 bound10  2171 own 11013 +3 mv18 wit 19 1.15s
+  r014 h 172 bound10  1919 own 11013 +0 mv2 wit  8 0.09s
+  r015 h 172 bound10  2223 own 11023 +10 mv15 wit 17 1.08s
+  r016 h 172 bound10  2161 own 11025 +2 mv11 wit 12 1.07s
+  r017 h 172 bound10  1763 own 11025 +0 mv3 wit  7 0.37s
+  r018 h 172 bound10  2177 own 11028 +3 mv11 wit 19 0.21s
+  r019 h 172 bound10  1993 own 11028 +0 mv1 wit  7 0.29s
+  r020 h 172 bound10  2262 own 11031 +3 mv8 wit  9 0.57s
+  r021 h 172 bound10  2037 own 11032 +1 mv3 wit  8 0.39s
+  r022 h 172 bound10  2255 own 11037 +5 mv10 wit 15 0.50s
+  r023 h 172 bound10  2190 own 11040 +3 mv11 wit 15 0.71s
+  r024 h 172 bound10  2037 own 11044 +4 mv6 wit  9 0.43s
+  r025 h 172 bound10  2196 own 11052 +8 mv11 wit 16 0.50s
+  r026 h 172 bound10  1993 own 11052 +0 mv1 wit  7 0.31s
+  r027 h 172 bound10  2268 own 11054 +2 mv6 wit 10 0.30s
+  r028 h 172 bound10  2191 own 11062 +8 mv7 wit 10 0.54s
+  r029 h 172 bound10  1917 own 11062 +0 mv2 wit  7 0.10s
+  r030 h 172 bound10  2161 own 11068 +6 mv5 wit 15 0.31s
+  r031 h 172 bound10  2261 own 11075 +7 mv12 wit 14 0.64s
+  r032 h 172 bound10  2192 own 11082 +7 mv6 wit 12 0.69s
+  r033 h 172 bound10  2163 own 11087 +5 mv8 wit 14 0.56s
+  r034 h 172 bound10  2263 own 11090 +3 mv10 wit 15 0.63s
+  r035 h 172 bound10  1917 own 11090 +0 mv2 wit  7 0.10s
+  r036 h 172 bound10  2269 own 11095 +5 mv0 wit  8 0.51s
+  r037 h 172 bound10  2270 own 11098 +3 mv6 wit 10 48.75s
+  r038 h 172 bound10  2200 own 11103 +5 mv10 wit 13 0.52s
+  r039 h 172 bound10  1917 own 11103 +0 mv2 wit  7 0.09s
+  r040 h 172 bound10  2167 own 11112 +9 mv8 wit 14 0.91s
+  r041 h 172 bound10  2271 own 11112 +0 mv0 wit  9 0.31s
+HEAD 64 h 172 best10 2271 own 11112
+  r000 h 172 bound10  2271 own 11112 +0 mv0 wit  9 66.33s
+HEAD 128 h 172 best10 2271 own 11112
+  r000 h 172 bound10  2271 own 11112 +0 mv0 wit  9 63.19s
+HEAD 256 h 172 best10 2271 own 11112
+  r000 h 172 bound10  2271 own 11112 +0 mv0 wit  9 60.91s
+HEAD 512 h 172 best10 2271 own 11112
+  r000 h 172 bound10  2271 own 11112 +0 mv0 wit  9 55.80s
+HEAD 1024 h 172 best10 2271 own 11112
+SWEEP DONE h 172 best10 2271

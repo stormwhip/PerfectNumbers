@@ -1,0 +1,576 @@
+{
+ "report_sha256": "d38564c14e52ca2f3a31b0641802b3dbd9b4f922d312d9a014e7c9ccef4c1e5f",
+ "report_mtime": "2026-11-29 02:44:06.184136",
+ "results": [
+  {
+   "check": "all section-7 long SHA-256 match except the replayed (3,6) generated certificate",
+   "ok": false,
+   "detail": "[('Audit/OvernightAudit7x34v2B.md', 'hash mismatch')]",
+   "soft": false
+  },
+  {
+   "check": "(3,6) Certificate.json mismatch is the documented replay side effect (audit-start match; replay embeds current Results.json hash)",
+   "ok": false,
+   "detail": "",
+   "soft": true
+  },
+  {
+   "check": "all 65 truncated SHA-256 prefixes match actual files",
+   "ok": false,
+   "detail": "[(None, '912a9b83\u2026'), ('Audit/OvernightAudit7x34v2B.md', 'c12249c5\u2026'), ('Overnight31Two/PROGRESS.md', '21cbb029\u2026'), (None, '912a9b83\u2026')]",
+   "soft": false
+  },
+  {
+   "check": "all 36 report-mentioned file paths resolve (excluding known-missing citations)",
+   "ok": false,
+   "detail": "['Research/AstraFinalAfternoon2400/']",
+   "soft": false
+  },
+  {
+   "check": "OpenFrontier TotalShards = 3072",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "OpenFrontier ClosedShards = 3031",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "OpenFrontier OpenShards = 41",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "OpenFrontier DistinctKeys = 50",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "OpenFrontier SingletonShards = 33",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "OpenFrontier GlobalStatus = INCOMPLETE_FRONTIER",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "OpenFrontier NewFullKeys = [[7,48],[7,438],[31,6]]",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "OpenFrontier NewClosedShards = {P31_I00002, P7_I00084}",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "ledger BaselineCommit = 495c59f5... (report)",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "BaselineCommit is an ancestor of HEAD",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "Results.json HEAD entries = 851 (848 conditional + 3 full)",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "OpenFrontier HEAD RegisteredConditionalEntries = 848",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "Results.json working entries = 858 (report's writing-time 856; +2 later)",
+   "ok": false,
+   "detail": "870",
+   "soft": false
+  },
+  {
+   "check": "OpenFrontier working conditional entries = 855 (report writing-time 853; +2)",
+   "ok": false,
+   "detail": "867",
+   "soft": false
+  },
+  {
+   "check": "the five report-claimed conditional entries exist and are VERIFIED_CONDITIONAL",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "each of the five entries carries an Audit/ receipt",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "the five entries were not in HEAD (i.e. the +5)",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "two corrected (11,16) i-branch entries exist (registered after writing)",
+   "ok": true,
+   "detail": "",
+   "soft": true
+  },
+  {
+   "check": "report \u00a72's 'no new entries registered' claim matches the current ledger (2 corrected (11,16) entries exist -> needs refresh)",
+   "ok": false,
+   "detail": "",
+   "soft": true
+  },
+  {
+   "check": "no new full key / closed shard relative to HEAD",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "all per-key report/PROGRESS files named in section 7 exist",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "(31,268) audit receipts exist",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "(31,268b): S=319, non-3 legal 132796, excluded 108609, survivors 24187, H4 24492, H3 205",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "(31,268b): the 423 upper bound is from the cited document (report text)",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "(31,268c): conditional refinements 46 / 51 pairs",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "(3,856) required cert: 531 indices, 530 composite (315+215), 1 survivor",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "(3,856) survivor (m,s)=(17,827), 397 digits, Lucas n+1 proof data",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "(3,856) optional m<=1001: 59118 indices, 17674 records, 214 survivors, 58904 composites",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "(3,856) v2 audit treats optional scope as AC-CEPT WITH SCOPE / spot audit",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "(3,856) report discloses the optional-scope spot-audit limitation",
+   "ok": true,
+   "detail": "",
+   "soft": true
+  },
+  {
+   "check": "(19,222) audit receipt exists",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "(19,222) thresholds g<=10^51 / 10^189 in ledger entries",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "(11,16) v2 cert: price_closed=[], retraction record, price_ibranch, residual_18 includes 52/60",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "(11,16) price_ibranch f=52 closed 0..11 / f=60 closed 0..35",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "(11,16) retraction records old floors 2588/2989 as i=0 slices",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "(11,16) v2 audit receipt exists",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "(11,16) report cites the v2 audit receipt (corrected scope)",
+   "ok": true,
+   "detail": "",
+   "soft": true
+  },
+  {
+   "check": "(3,6) Certificate embeds the mutable Astra Results.json hash (replay regenerates a different SHA-256)",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "(3,6) embedded Results.json hash equals the current working-tree hash (so the report's quoted 168ccd31 was the pre-integration artifact)",
+   "ok": false,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "(3,12) report file exists",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "(3,6) report file exists",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "(11,18) report file exists",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "(3,12) certificate S sizes 257/347/801 <= bounds 614/562/1723",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "negative-results audit receipt exists",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "report table cites the negatives audit receipt",
+   "ok": true,
+   "detail": "",
+   "soft": true
+  },
+  {
+   "check": "(11,18) residual has 21 firsts, required gains 428..2344",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "(11,18) report's 'highest ~975 digits' matches the 977-digit max D",
+   "ok": false,
+   "detail": "",
+   "soft": true
+  },
+  {
+   "check": "(11,18b) all_closed=false, closures=[]",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "(11,18b) audit receipt references exist",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "(31,2) PROGRESS has 12 residual firsts",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "(31,2) report uses one cofactor digit range (PROGRESS says 317-711; report \u00a75 says 317\u2013702)",
+   "ok": true,
+   "detail": "",
+   "soft": true
+  },
+  {
+   "check": "(31,2) harvest cache sizes (1.25 GB / 442 MB)",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "(7,34) PROGRESS has the 21 residual firsts and f=78 floor 2408 claim",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "(7,34) report's 'head 64, 7518 owners' matches PROGRESS",
+   "ok": false,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "(7,34) current Work/best_78.json owners (6873) match the report's 7518 (file rewritten after writing)",
+   "ok": false,
+   "detail": "current file has 6873 owners",
+   "soft": true
+  },
+  {
+   "check": "(7,34) no REPORT.md yet (writing-time IN-PROGRESS claim)",
+   "ok": false,
+   "detail": "",
+   "soft": true
+  },
+  {
+   "check": "(7,34) a Verify.py now exists (files landed after the report was written)",
+   "ok": true,
+   "detail": "",
+   "soft": true
+  },
+  {
+   "check": "(7,34) report's 'no packet/verifier/independent audit yet' matches the current working tree",
+   "ok": false,
+   "detail": "Verify.py landed after the report snapshot",
+   "soft": true
+  },
+  {
+   "check": "(7,34) bank absence of 77192844961",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "(19,46) triage JSON files exist",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "417 missing = 389 DISCOVERY-ONLY + 21 COSMETIC + 7 VERIFIER-MISSING",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "2,549 files / 21,779 objects / 20 ledgers / 3,849 refs / primary 0",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "S0 = 2 broken entry points",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "S2 = 5 missing replay programs",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "report \u00a74.3 '391 DISCOVERY-ONLY' matches certificate's 389",
+   "ok": false,
+   "detail": "report 391 vs certificate 389",
+   "soft": true
+  },
+  {
+   "check": "Check31Masks.py absent from tree and all refs",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "S0 reproduction: unified Verify.py root31-two-joint-independent exits nonzero (Check31Masks)",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "S0 reproduction: unified Verify.py root31-x2-first400-independent exits nonzero (Check31Masks)",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "bank dump 72 fibers / 91 blocks / 184 factors / 14 fully factored",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "bank fully-factored list: (11,18)1,2,4,10,22,28; (11,16)1,2,4,6,12; (31,2)4,6; (7,34)1",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "bank size claims facts.idx 1322332128 / facts.dat 745826778 present in evidence-audit artefacts",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "Run72hWSL.sh pins facts.dat 745826778 and facts.idx 1322332128",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "32-byte step * 41,322,879 entries = 1,322,332,128",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "bank has 30 discovered large labels / 26 with in-repo ECPP chains (report \u00a74.2)",
+   "ok": false,
+   "detail": "artefact has 20 labels, 16 with chains, 4 without",
+   "soft": false
+  },
+  {
+   "check": "bank's 4 uncertified labels are (11,18) F=52 and (11,16) F=36,42,60",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "bank README/factor dump contains the 4 uncertified-label note",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "RepositoryStructureChecks = 58 baseline issues (no new broken links)",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "no structure issue from Overnight2400/REPORT.md",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "section 6 lists reproduction commands",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "commands written 'from repo root' actually resolve from repo root",
+   "ok": false,
+   "detail": "20/20 commands lack the Research/AstraFinalAfternoon2400/ prefix",
+   "soft": true
+  },
+  {
+   "check": "commands resolve when run from the Astra directory",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "report note about Overnight11-16/ecpp_ints.json (31 MB) is stale (file currently absent)",
+   "ok": false,
+   "detail": "",
+   "soft": true
+  },
+  {
+   "check": "report has a 'not proved / not claimed' section",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "report states no new complete key / closed shard",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "report qualifies (31,268) on H0/H1/H2 + L1-L5",
+   "ok": false,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "report says (3,856) multiplier set is not exhaustive",
+   "ok": false,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "report says (11,16) f=52/60 retracted, 18 residual",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "report says (11,18) blocker is missing factorization/discovery data",
+   "ok": false,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "report says (7,34) floor 2408 not counted as proved",
+   "ok": false,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "report says bank factors are discovery-only, not primality proofs",
+   "ok": true,
+   "detail": "",
+   "soft": false
+  },
+  {
+   "check": "report says writing time 23:45 vs file mtime 23:42:59 (soft)",
+   "ok": true,
+   "detail": "",
+   "soft": true
+  }
+ ]
+}

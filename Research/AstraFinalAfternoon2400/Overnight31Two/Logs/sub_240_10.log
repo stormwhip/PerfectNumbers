@@ -1,0 +1,12 @@
+  r000 h 240 bound10  1328 own     3 +3 mv0 wit  1 0.20s
+  r001 h 240 bound10  1396 own     7 +4 mv0 wit  4 0.18s
+  r002 h 240 bound10  1403 own    13 +6 mv0 wit  4 0.10s
+  r003 h 240 bound10  1412 own    13 +0 mv0 wit  1 0.25s
+HEAD 64 h 240 best10 1412 own 13
+  r000 h 240 bound10  1412 own    13 +0 mv0 wit  1 0.00s
+HEAD 128 h 240 best10 1412 own 13
+  r000 h 240 bound10  1412 own    13 +0 mv0 wit  1 0.00s
+HEAD 256 h 240 best10 1412 own 13
+  r000 h 240 bound10  1412 own    13 +0 mv0 wit  1 0.00s
+HEAD 512 h 240 best10 1412 own 13
+SWEEP DONE h 240 best10 1412

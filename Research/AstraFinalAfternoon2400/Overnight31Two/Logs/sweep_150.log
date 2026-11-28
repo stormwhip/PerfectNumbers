@@ -1,0 +1,12 @@
+  r000 h 150 bound10  1581 own 10904 +0 mv0 wit 10 67.68s
+HEAD 64 h 150 best10 1581 own 10904
+  r000 h 150 bound10  1657 own 10906 +2 mv1 wit 10 68.48s
+  r001 h 150 bound10  1657 own 10906 +0 mv0 wit 10 0.18s
+HEAD 128 h 150 best10 1657 own 10904
+  r000 h 150 bound10  1771 own 10904 +0 mv0 wit 13 71.27s
+HEAD 256 h 150 best10 1771 own 10904
+  r000 h 150 bound10  1771 own 10904 +0 mv0 wit 13 67.27s
+HEAD 512 h 150 best10 1771 own 10904
+  r000 h 150 bound10  1771 own 10904 +0 mv0 wit 13 64.54s
+HEAD 1024 h 150 best10 1771 own 10904
+SWEEP DONE h 150 best10 1771

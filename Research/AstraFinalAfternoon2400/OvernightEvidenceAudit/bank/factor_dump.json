@@ -1,0 +1,7745 @@
+{
+ "bank": {
+  "idx": "/home/storm/opn/facts.idx",
+  "dat": "/home/storm/opn/facts.dat",
+  "idx_size": 1322332128,
+  "dat_size": 745826778,
+  "n_entries": 41322879,
+  "stride": 32,
+  "key_semantics": "key '<p> <d>' with d prime; values are prime factors (with multiplicity) of Phi_d(p) = sigma(p^(d-1))"
+ },
+ "keys": {
+  "11,18": {
+   "base": "6115909044841454629",
+   "root": 11,
+   "root_exp": 18,
+   "residuals": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10,
+    12,
+    16,
+    17,
+    22,
+    24,
+    25,
+    26,
+    28,
+    30,
+    33,
+    36,
+    40,
+    42,
+    46,
+    52
+   ],
+   "fibers": [
+    {
+     "key": "11,18",
+     "base": "6115909044841454629",
+     "F": 1,
+     "sigma_digits": 19,
+     "blocks": [
+      {
+       "d": 2,
+       "d_prime": true,
+       "n_bank_factors": 5,
+       "phi_digits": 19,
+       "factors": [
+        {
+         "f": "2",
+         "bits": 2,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "5",
+         "bits": 3,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "31",
+         "bits": 5,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "70911041",
+         "bits": 27,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "278218153",
+         "bits": 29,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 19,
+      "bank_factor_exponents": {
+       "2": 1,
+       "5": 1,
+       "31": 1,
+       "70911041": 1,
+       "278218153": 1
+      },
+      "bank_product_digits": 19,
+      "remaining_digits": 0,
+      "remaining_is_one": true,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "2",
+        "e": 1,
+        "bits": 2,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "5",
+        "e": 1,
+        "bits": 3,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "31",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "70911041",
+        "e": 1,
+        "bits": 27,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "278218153",
+        "e": 1,
+        "bits": 29,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": true
+     }
+    },
+    {
+     "key": "11,18",
+     "base": "6115909044841454629",
+     "F": 2,
+     "sigma_digits": 38,
+     "blocks": [
+      {
+       "d": 3,
+       "d_prime": true,
+       "n_bank_factors": 5,
+       "phi_digits": 38,
+       "factors": [
+        {
+         "f": "3",
+         "bits": 2,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "79",
+         "bits": 7,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "17881",
+         "bits": 15,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "353461951",
+         "bits": 29,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "24971188701246393499693",
+         "bits": 75,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": true,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 38,
+      "bank_factor_exponents": {
+       "3": 1,
+       "79": 1,
+       "17881": 1,
+       "353461951": 1,
+       "24971188701246393499693": 1
+      },
+      "bank_product_digits": 38,
+      "remaining_digits": 0,
+      "remaining_is_one": true,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "3",
+        "e": 1,
+        "bits": 2,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "79",
+        "e": 1,
+        "bits": 7,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "17881",
+        "e": 1,
+        "bits": 15,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "353461951",
+        "e": 1,
+        "bits": 29,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "24971188701246393499693",
+        "e": 1,
+        "bits": 75,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": true
+       }
+      ],
+      "fully_factored": true
+     }
+    },
+    {
+     "key": "11,18",
+     "base": "6115909044841454629",
+     "F": 4,
+     "sigma_digits": 76,
+     "blocks": [
+      {
+       "d": 5,
+       "d_prime": true,
+       "n_bank_factors": 6,
+       "phi_digits": 76,
+       "factors": [
+        {
+         "f": "101",
+         "bits": 7,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "6221",
+         "bits": 13,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "13421",
+         "bits": 14,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "20305631",
+         "bits": 25,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "12727731540736518511",
+         "bits": 64,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "641963186899372033350364829221389409361",
+         "bits": 129,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": true,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 76,
+      "bank_factor_exponents": {
+       "101": 1,
+       "6221": 1,
+       "13421": 1,
+       "20305631": 1,
+       "12727731540736518511": 1,
+       "641963186899372033350364829221389409361": 1
+      },
+      "bank_product_digits": 76,
+      "remaining_digits": 0,
+      "remaining_is_one": true,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "101",
+        "e": 1,
+        "bits": 7,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "6221",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "13421",
+        "e": 1,
+        "bits": 14,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "20305631",
+        "e": 1,
+        "bits": 25,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "12727731540736518511",
+        "e": 1,
+        "bits": 64,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "641963186899372033350364829221389409361",
+        "e": 1,
+        "bits": 129,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": true
+       }
+      ],
+      "fully_factored": true
+     }
+    },
+    {
+     "key": "11,18",
+     "base": "6115909044841454629",
+     "F": 5,
+     "sigma_digits": 94,
+     "blocks": [
+      {
+       "d": 2,
+       "d_prime": true,
+       "n_bank_factors": 5,
+       "phi_digits": 19,
+       "factors": [
+        {
+         "f": "2",
+         "bits": 2,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "5",
+         "bits": 3,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "31",
+         "bits": 5,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "70911041",
+         "bits": 27,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "278218153",
+         "bits": 29,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      },
+      {
+       "d": 3,
+       "d_prime": true,
+       "n_bank_factors": 5,
+       "phi_digits": 38,
+       "factors": [
+        {
+         "f": "3",
+         "bits": 2,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "79",
+         "bits": 7,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "17881",
+         "bits": 15,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "353461951",
+         "bits": 29,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "24971188701246393499693",
+         "bits": 75,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": true,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        }
+       ]
+      },
+      {
+       "d": 6,
+       "d_prime": false,
+       "n_bank_factors": 0,
+       "phi_digits": 38,
+       "factors": [],
+       "composite_block_small_factors": {
+        "13": 1,
+        "2473": 1
+       },
+       "composite_block_rest_digits": 34,
+       "composite_block_rest_prime64": null
+      }
+     ],
+     "D": {
+      "digits": 94,
+      "bank_factor_exponents": {
+       "2": 1,
+       "3": 1,
+       "5": 1,
+       "31": 1,
+       "79": 1,
+       "17881": 1,
+       "70911041": 1,
+       "278218153": 1,
+       "353461951": 1,
+       "24971188701246393499693": 1
+      },
+      "bank_product_digits": 61,
+      "remaining_digits": 34,
+      "remaining_is_one": false,
+      "remaining_small_primes": {
+       "13": 1,
+       "2473": 1
+      },
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "2",
+        "e": 1,
+        "bits": 2,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "3",
+        "e": 1,
+        "bits": 2,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "5",
+        "e": 1,
+        "bits": 3,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "13",
+        "e": 1,
+        "bits": 4,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "31",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "79",
+        "e": 1,
+        "bits": 7,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2473",
+        "e": 1,
+        "bits": 12,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "17881",
+        "e": 1,
+        "bits": 15,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "70911041",
+        "e": 1,
+        "bits": 27,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "278218153",
+        "e": 1,
+        "bits": 29,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "353461951",
+        "e": 1,
+        "bits": 29,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "24971188701246393499693",
+        "e": 1,
+        "bits": 75,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": true
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "11,18",
+     "base": "6115909044841454629",
+     "F": 8,
+     "sigma_digits": 151,
+     "blocks": [
+      {
+       "d": 3,
+       "d_prime": true,
+       "n_bank_factors": 5,
+       "phi_digits": 38,
+       "factors": [
+        {
+         "f": "3",
+         "bits": 2,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "79",
+         "bits": 7,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "17881",
+         "bits": 15,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "353461951",
+         "bits": 29,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "24971188701246393499693",
+         "bits": 75,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": true,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        }
+       ]
+      },
+      {
+       "d": 9,
+       "d_prime": false,
+       "n_bank_factors": 0,
+       "phi_digits": 113,
+       "factors": [],
+       "composite_block_small_factors": {
+        "3": 1,
+        "109": 1
+       },
+       "composite_block_rest_digits": 111,
+       "composite_block_rest_prime64": null
+      }
+     ],
+     "D": {
+      "digits": 151,
+      "bank_factor_exponents": {
+       "3": 2,
+       "79": 1,
+       "17881": 1,
+       "353461951": 1,
+       "24971188701246393499693": 1
+      },
+      "bank_product_digits": 41,
+      "remaining_digits": 111,
+      "remaining_is_one": false,
+      "remaining_small_primes": {
+       "109": 1
+      },
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "3",
+        "e": 2,
+        "bits": 2,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "79",
+        "e": 1,
+        "bits": 7,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "109",
+        "e": 1,
+        "bits": 7,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "17881",
+        "e": 1,
+        "bits": 15,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "353461951",
+        "e": 1,
+        "bits": 29,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "24971188701246393499693",
+        "e": 1,
+        "bits": 75,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": true
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "11,18",
+     "base": "6115909044841454629",
+     "F": 10,
+     "sigma_digits": 188,
+     "blocks": [
+      {
+       "d": 11,
+       "d_prime": true,
+       "n_bank_factors": 5,
+       "phi_digits": 188,
+       "factors": [
+        {
+         "f": "11",
+         "bits": 4,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "23",
+         "bits": 5,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "1802539644169184048470981",
+         "bits": 81,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": true,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        },
+        {
+         "f": "656658246108432527835638829439033",
+         "bits": 110,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": true,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        },
+        {
+         "f": "244492438088022401001440740074699077359077505641844802933322231037883897857731445677111174964803977729891141213487034855506938879",
+         "bits": 427,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": true,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 187,
+      "bank_factor_exponents": {
+       "23": 1,
+       "1802539644169184048470981": 1,
+       "656658246108432527835638829439033": 1,
+       "244492438088022401001440740074699077359077505641844802933322231037883897857731445677111174964803977729891141213487034855506938879": 1
+      },
+      "bank_product_digits": 187,
+      "remaining_digits": 0,
+      "remaining_is_one": true,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "23",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "1802539644169184048470981",
+        "e": 1,
+        "bits": 81,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": true
+       },
+       {
+        "f": "656658246108432527835638829439033",
+        "e": 1,
+        "bits": 110,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": true
+       },
+       {
+        "f": "244492438088022401001440740074699077359077505641844802933322231037883897857731445677111174964803977729891141213487034855506938879",
+        "e": 1,
+        "bits": 427,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": true
+       }
+      ],
+      "fully_factored": true
+     }
+    },
+    {
+     "key": "11,18",
+     "base": "6115909044841454629",
+     "F": 12,
+     "sigma_digits": 226,
+     "blocks": [
+      {
+       "d": 13,
+       "d_prime": true,
+       "n_bank_factors": 6,
+       "phi_digits": 226,
+       "factors": [
+        {
+         "f": "53",
+         "bits": 6,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "157",
+         "bits": 8,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "313",
+         "bits": 9,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "5875169",
+         "bits": 23,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "3768016910931595431249780669392064503119643624183",
+         "bits": 162,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": true,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        },
+        {
+         "f": "98032313856360812464739694865971799861951618042241462008523949351124607075129",
+         "bits": 256,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": true,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 226,
+      "bank_factor_exponents": {
+       "53": 1,
+       "157": 1,
+       "313": 1,
+       "5875169": 1,
+       "3768016910931595431249780669392064503119643624183": 1,
+       "98032313856360812464739694865971799861951618042241462008523949351124607075129": 1
+      },
+      "bank_product_digits": 139,
+      "remaining_digits": 87,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "53",
+        "e": 1,
+        "bits": 6,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "157",
+        "e": 1,
+        "bits": 8,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "313",
+        "e": 1,
+        "bits": 9,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "5875169",
+        "e": 1,
+        "bits": 23,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "3768016910931595431249780669392064503119643624183",
+        "e": 1,
+        "bits": 162,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": true
+       },
+       {
+        "f": "98032313856360812464739694865971799861951618042241462008523949351124607075129",
+        "e": 1,
+        "bits": 256,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": true
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "11,18",
+     "base": "6115909044841454629",
+     "F": 16,
+     "sigma_digits": 301,
+     "blocks": [
+      {
+       "d": 17,
+       "d_prime": true,
+       "n_bank_factors": 1,
+       "phi_digits": 301,
+       "factors": [
+        {
+         "f": "1769201512207174084641808005669595134759078444903822648646585683531884492707449961",
+         "bits": 270,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": true,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 301,
+      "bank_factor_exponents": {
+       "1769201512207174084641808005669595134759078444903822648646585683531884492707449961": 1
+      },
+      "bank_product_digits": 82,
+      "remaining_digits": 220,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "1769201512207174084641808005669595134759078444903822648646585683531884492707449961",
+        "e": 1,
+        "bits": 270,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": true
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "11,18",
+     "base": "6115909044841454629",
+     "F": 17,
+     "sigma_digits": 320,
+     "blocks": [
+      {
+       "d": 2,
+       "d_prime": true,
+       "n_bank_factors": 5,
+       "phi_digits": 19,
+       "factors": [
+        {
+         "f": "2",
+         "bits": 2,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "5",
+         "bits": 3,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "31",
+         "bits": 5,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "70911041",
+         "bits": 27,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "278218153",
+         "bits": 29,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      },
+      {
+       "d": 3,
+       "d_prime": true,
+       "n_bank_factors": 5,
+       "phi_digits": 38,
+       "factors": [
+        {
+         "f": "3",
+         "bits": 2,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "79",
+         "bits": 7,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "17881",
+         "bits": 15,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "353461951",
+         "bits": 29,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "24971188701246393499693",
+         "bits": 75,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": true,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        }
+       ]
+      },
+      {
+       "d": 6,
+       "d_prime": false,
+       "n_bank_factors": 0,
+       "phi_digits": 38,
+       "factors": [],
+       "composite_block_small_factors": {
+        "13": 1,
+        "2473": 1
+       },
+       "composite_block_rest_digits": 34,
+       "composite_block_rest_prime64": null
+      },
+      {
+       "d": 9,
+       "d_prime": false,
+       "n_bank_factors": 0,
+       "phi_digits": 113,
+       "factors": [],
+       "composite_block_small_factors": {
+        "3": 1,
+        "109": 1
+       },
+       "composite_block_rest_digits": 111,
+       "composite_block_rest_prime64": null
+      },
+      {
+       "d": 18,
+       "d_prime": false,
+       "n_bank_factors": 0,
+       "phi_digits": 113,
+       "factors": [],
+       "composite_block_small_factors": {
+        "181": 1,
+        "307": 1
+       },
+       "composite_block_rest_digits": 108,
+       "composite_block_rest_prime64": null
+      }
+     ],
+     "D": {
+      "digits": 320,
+      "bank_factor_exponents": {
+       "2": 1,
+       "3": 2,
+       "5": 1,
+       "31": 1,
+       "79": 1,
+       "17881": 1,
+       "70911041": 1,
+       "278218153": 1,
+       "353461951": 1,
+       "24971188701246393499693": 1
+      },
+      "bank_product_digits": 69,
+      "remaining_digits": 252,
+      "remaining_is_one": false,
+      "remaining_small_primes": {
+       "13": 1,
+       "109": 1,
+       "181": 1,
+       "307": 1,
+       "2473": 1
+      },
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "2",
+        "e": 1,
+        "bits": 2,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "3",
+        "e": 2,
+        "bits": 2,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "5",
+        "e": 1,
+        "bits": 3,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "13",
+        "e": 1,
+        "bits": 4,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "31",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "79",
+        "e": 1,
+        "bits": 7,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "109",
+        "e": 1,
+        "bits": 7,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "181",
+        "e": 1,
+        "bits": 8,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "307",
+        "e": 1,
+        "bits": 9,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2473",
+        "e": 1,
+        "bits": 12,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "17881",
+        "e": 1,
+        "bits": 15,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "70911041",
+        "e": 1,
+        "bits": 27,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "278218153",
+        "e": 1,
+        "bits": 29,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "353461951",
+        "e": 1,
+        "bits": 29,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "24971188701246393499693",
+        "e": 1,
+        "bits": 75,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": true
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "11,18",
+     "base": "6115909044841454629",
+     "F": 22,
+     "sigma_digits": 414,
+     "blocks": [
+      {
+       "d": 23,
+       "d_prime": true,
+       "n_bank_factors": 3,
+       "phi_digits": 414,
+       "factors": [
+        {
+         "f": "47",
+         "bits": 6,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "1381",
+         "bits": 11,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "3089234381278749785986998282612489996771547473771893433006573560162243377598000595785273875755814017817320322726035359495120497591223168873381394122904096253180768598810667836438707613455373127793721403217715173766592300695907947931144518815303166560619917889023604041861198726290675793666723658065413176034710902248535539162327930804505948729458330801821922722596563278333073162450099091960624010806143352753",
+         "bits": 1357,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": true,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 414,
+      "bank_factor_exponents": {
+       "47": 1,
+       "1381": 1,
+       "3089234381278749785986998282612489996771547473771893433006573560162243377598000595785273875755814017817320322726035359495120497591223168873381394122904096253180768598810667836438707613455373127793721403217715173766592300695907947931144518815303166560619917889023604041861198726290675793666723658065413176034710902248535539162327930804505948729458330801821922722596563278333073162450099091960624010806143352753": 1
+      },
+      "bank_product_digits": 414,
+      "remaining_digits": 0,
+      "remaining_is_one": true,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "47",
+        "e": 1,
+        "bits": 6,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "1381",
+        "e": 1,
+        "bits": 11,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "3089234381278749785986998282612489996771547473771893433006573560162243377598000595785273875755814017817320322726035359495120497591223168873381394122904096253180768598810667836438707613455373127793721403217715173766592300695907947931144518815303166560619917889023604041861198726290675793666723658065413176034710902248535539162327930804505948729458330801821922722596563278333073162450099091960624010806143352753",
+        "e": 1,
+        "bits": 1357,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": true
+       }
+      ],
+      "fully_factored": true
+     }
+    },
+    {
+     "key": "11,18",
+     "base": "6115909044841454629",
+     "F": 24,
+     "sigma_digits": 451,
+     "blocks": [
+      {
+       "d": 5,
+       "d_prime": true,
+       "n_bank_factors": 6,
+       "phi_digits": 76,
+       "factors": [
+        {
+         "f": "101",
+         "bits": 7,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "6221",
+         "bits": 13,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "13421",
+         "bits": 14,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "20305631",
+         "bits": 25,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "12727731540736518511",
+         "bits": 64,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "641963186899372033350364829221389409361",
+         "bits": 129,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": true,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        }
+       ]
+      },
+      {
+       "d": 25,
+       "d_prime": false,
+       "n_bank_factors": 0,
+       "phi_digits": 376,
+       "factors": [],
+       "composite_block_small_factors": {},
+       "composite_block_rest_digits": 376,
+       "composite_block_rest_prime64": null
+      }
+     ],
+     "D": {
+      "digits": 451,
+      "bank_factor_exponents": {
+       "101": 1,
+       "6221": 1,
+       "13421": 1,
+       "20305631": 1,
+       "12727731540736518511": 1,
+       "641963186899372033350364829221389409361": 1
+      },
+      "bank_product_digits": 76,
+      "remaining_digits": 376,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "101",
+        "e": 1,
+        "bits": 7,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "6221",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "13421",
+        "e": 1,
+        "bits": 14,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "20305631",
+        "e": 1,
+        "bits": 25,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "12727731540736518511",
+        "e": 1,
+        "bits": 64,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "641963186899372033350364829221389409361",
+        "e": 1,
+        "bits": 129,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": true
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "11,18",
+     "base": "6115909044841454629",
+     "F": 25,
+     "sigma_digits": 470,
+     "blocks": [
+      {
+       "d": 2,
+       "d_prime": true,
+       "n_bank_factors": 5,
+       "phi_digits": 19,
+       "factors": [
+        {
+         "f": "2",
+         "bits": 2,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "5",
+         "bits": 3,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "31",
+         "bits": 5,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "70911041",
+         "bits": 27,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "278218153",
+         "bits": 29,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      },
+      {
+       "d": 13,
+       "d_prime": true,
+       "n_bank_factors": 6,
+       "phi_digits": 226,
+       "factors": [
+        {
+         "f": "53",
+         "bits": 6,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "157",
+         "bits": 8,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "313",
+         "bits": 9,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "5875169",
+         "bits": 23,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "3768016910931595431249780669392064503119643624183",
+         "bits": 162,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": true,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        },
+        {
+         "f": "98032313856360812464739694865971799861951618042241462008523949351124607075129",
+         "bits": 256,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": true,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        }
+       ]
+      },
+      {
+       "d": 26,
+       "d_prime": false,
+       "n_bank_factors": 0,
+       "phi_digits": 226,
+       "factors": [],
+       "composite_block_small_factors": {},
+       "composite_block_rest_digits": 226,
+       "composite_block_rest_prime64": null
+      }
+     ],
+     "D": {
+      "digits": 470,
+      "bank_factor_exponents": {
+       "2": 1,
+       "5": 1,
+       "31": 1,
+       "53": 1,
+       "157": 1,
+       "313": 1,
+       "5875169": 1,
+       "70911041": 1,
+       "278218153": 1,
+       "3768016910931595431249780669392064503119643624183": 1,
+       "98032313856360812464739694865971799861951618042241462008523949351124607075129": 1
+      },
+      "bank_product_digits": 158,
+      "remaining_digits": 313,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "2",
+        "e": 1,
+        "bits": 2,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "5",
+        "e": 1,
+        "bits": 3,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "31",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "53",
+        "e": 1,
+        "bits": 6,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "157",
+        "e": 1,
+        "bits": 8,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "313",
+        "e": 1,
+        "bits": 9,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "5875169",
+        "e": 1,
+        "bits": 23,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "70911041",
+        "e": 1,
+        "bits": 27,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "278218153",
+        "e": 1,
+        "bits": 29,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "3768016910931595431249780669392064503119643624183",
+        "e": 1,
+        "bits": 162,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": true
+       },
+       {
+        "f": "98032313856360812464739694865971799861951618042241462008523949351124607075129",
+        "e": 1,
+        "bits": 256,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": true
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "11,18",
+     "base": "6115909044841454629",
+     "F": 26,
+     "sigma_digits": 489,
+     "blocks": [
+      {
+       "d": 3,
+       "d_prime": true,
+       "n_bank_factors": 5,
+       "phi_digits": 38,
+       "factors": [
+        {
+         "f": "3",
+         "bits": 2,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "79",
+         "bits": 7,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "17881",
+         "bits": 15,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "353461951",
+         "bits": 29,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "24971188701246393499693",
+         "bits": 75,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": true,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        }
+       ]
+      },
+      {
+       "d": 9,
+       "d_prime": false,
+       "n_bank_factors": 0,
+       "phi_digits": 113,
+       "factors": [],
+       "composite_block_small_factors": {
+        "3": 1,
+        "109": 1
+       },
+       "composite_block_rest_digits": 111,
+       "composite_block_rest_prime64": null
+      },
+      {
+       "d": 27,
+       "d_prime": false,
+       "n_bank_factors": 0,
+       "phi_digits": 339,
+       "factors": [],
+       "composite_block_small_factors": {
+        "3": 1,
+        "541": 1,
+        "16903": 1
+       },
+       "composite_block_rest_digits": 331,
+       "composite_block_rest_prime64": null
+      }
+     ],
+     "D": {
+      "digits": 489,
+      "bank_factor_exponents": {
+       "3": 3,
+       "79": 1,
+       "17881": 1,
+       "353461951": 1,
+       "24971188701246393499693": 1
+      },
+      "bank_product_digits": 48,
+      "remaining_digits": 441,
+      "remaining_is_one": false,
+      "remaining_small_primes": {
+       "109": 1,
+       "541": 1,
+       "16903": 1
+      },
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "3",
+        "e": 3,
+        "bits": 2,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "79",
+        "e": 1,
+        "bits": 7,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "109",
+        "e": 1,
+        "bits": 7,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "541",
+        "e": 1,
+        "bits": 10,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "16903",
+        "e": 1,
+        "bits": 15,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "17881",
+        "e": 1,
+        "bits": 15,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "353461951",
+        "e": 1,
+        "bits": 29,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "24971188701246393499693",
+        "e": 1,
+        "bits": 75,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": true
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "11,18",
+     "base": "6115909044841454629",
+     "F": 28,
+     "sigma_digits": 527,
+     "blocks": [
+      {
+       "d": 29,
+       "d_prime": true,
+       "n_bank_factors": 3,
+       "phi_digits": 527,
+       "factors": [
+        {
+         "f": "66643",
+         "bits": 17,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "8243685523",
+         "bits": 33,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "19099964015045411792369871147344499413424589611592809377410114145867000282526791740967884971222398580287400766808270314946551661944313776669420273195144659158213224701158800270619925772176806974150040594238448452066353913871518318928496764934126592864652959677406731871040158173542623881722439200433629049490570546009768188151639312039539895954783199841492927666391954487472750375382027440264333460834507539983071595008748456966358287028552302173741484524190991547387995622538516203079225738910592592803824026829",
+         "bits": 1699,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": true,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 527,
+      "bank_factor_exponents": {
+       "66643": 1,
+       "8243685523": 1,
+       "19099964015045411792369871147344499413424589611592809377410114145867000282526791740967884971222398580287400766808270314946551661944313776669420273195144659158213224701158800270619925772176806974150040594238448452066353913871518318928496764934126592864652959677406731871040158173542623881722439200433629049490570546009768188151639312039539895954783199841492927666391954487472750375382027440264333460834507539983071595008748456966358287028552302173741484524190991547387995622538516203079225738910592592803824026829": 1
+      },
+      "bank_product_digits": 527,
+      "remaining_digits": 0,
+      "remaining_is_one": true,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "66643",
+        "e": 1,
+        "bits": 17,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "8243685523",
+        "e": 1,
+        "bits": 33,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "19099964015045411792369871147344499413424589611592809377410114145867000282526791740967884971222398580287400766808270314946551661944313776669420273195144659158213224701158800270619925772176806974150040594238448452066353913871518318928496764934126592864652959677406731871040158173542623881722439200433629049490570546009768188151639312039539895954783199841492927666391954487472750375382027440264333460834507539983071595008748456966358287028552302173741484524190991547387995622538516203079225738910592592803824026829",
+        "e": 1,
+        "bits": 1699,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": true
+       }
+      ],
+      "fully_factored": true
+     }
+    },
+    {
+     "key": "11,18",
+     "base": "6115909044841454629",
+     "F": 30,
+     "sigma_digits": 564,
+     "blocks": [
+      {
+       "d": 31,
+       "d_prime": true,
+       "n_bank_factors": 1,
+       "phi_digits": 564,
+       "factors": [
+        {
+         "f": "3349427",
+         "bits": 22,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 564,
+      "bank_factor_exponents": {
+       "3349427": 1
+      },
+      "bank_product_digits": 7,
+      "remaining_digits": 558,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "3349427",
+        "e": 1,
+        "bits": 22,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "11,18",
+     "base": "6115909044841454629",
+     "F": 33,
+     "sigma_digits": 620,
+     "blocks": [
+      {
+       "d": 2,
+       "d_prime": true,
+       "n_bank_factors": 5,
+       "phi_digits": 19,
+       "factors": [
+        {
+         "f": "2",
+         "bits": 2,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "5",
+         "bits": 3,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "31",
+         "bits": 5,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "70911041",
+         "bits": 27,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "278218153",
+         "bits": 29,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      },
+      {
+       "d": 17,
+       "d_prime": true,
+       "n_bank_factors": 1,
+       "phi_digits": 301,
+       "factors": [
+        {
+         "f": "1769201512207174084641808005669595134759078444903822648646585683531884492707449961",
+         "bits": 270,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": true,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        }
+       ]
+      },
+      {
+       "d": 34,
+       "d_prime": false,
+       "n_bank_factors": 0,
+       "phi_digits": 301,
+       "factors": [],
+       "composite_block_small_factors": {
+        "137": 1,
+        "42773": 1
+       },
+       "composite_block_rest_digits": 294,
+       "composite_block_rest_prime64": null
+      }
+     ],
+     "D": {
+      "digits": 620,
+      "bank_factor_exponents": {
+       "2": 1,
+       "5": 1,
+       "31": 1,
+       "70911041": 1,
+       "278218153": 1,
+       "1769201512207174084641808005669595134759078444903822648646585683531884492707449961": 1
+      },
+      "bank_product_digits": 107,
+      "remaining_digits": 514,
+      "remaining_is_one": false,
+      "remaining_small_primes": {
+       "137": 1,
+       "42773": 1
+      },
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "2",
+        "e": 1,
+        "bits": 2,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "5",
+        "e": 1,
+        "bits": 3,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "31",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "137",
+        "e": 1,
+        "bits": 8,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "42773",
+        "e": 1,
+        "bits": 16,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "70911041",
+        "e": 1,
+        "bits": 27,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "278218153",
+        "e": 1,
+        "bits": 29,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "1769201512207174084641808005669595134759078444903822648646585683531884492707449961",
+        "e": 1,
+        "bits": 270,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": true
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "11,18",
+     "base": "6115909044841454629",
+     "F": 36,
+     "sigma_digits": 677,
+     "blocks": [
+      {
+       "d": 37,
+       "d_prime": true,
+       "n_bank_factors": 5,
+       "phi_digits": 677,
+       "factors": [
+        {
+         "f": "37",
+         "bits": 6,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "149",
+         "bits": 8,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "86137",
+         "bits": 17,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "208459",
+         "bits": 18,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "287555139768583",
+         "bits": 49,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 677,
+      "bank_factor_exponents": {
+       "37": 1,
+       "149": 1,
+       "86137": 1,
+       "208459": 1,
+       "287555139768583": 1
+      },
+      "bank_product_digits": 29,
+      "remaining_digits": 648,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "37",
+        "e": 1,
+        "bits": 6,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "149",
+        "e": 1,
+        "bits": 8,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "86137",
+        "e": 1,
+        "bits": 17,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "208459",
+        "e": 1,
+        "bits": 18,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "287555139768583",
+        "e": 1,
+        "bits": 49,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "11,18",
+     "base": "6115909044841454629",
+     "F": 40,
+     "sigma_digits": 752,
+     "blocks": [
+      {
+       "d": 41,
+       "d_prime": true,
+       "n_bank_factors": 1,
+       "phi_digits": 752,
+       "factors": [
+        {
+         "f": "128768291",
+         "bits": 27,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 752,
+      "bank_factor_exponents": {
+       "128768291": 1
+      },
+      "bank_product_digits": 9,
+      "remaining_digits": 744,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "128768291",
+        "e": 1,
+        "bits": 27,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "11,18",
+     "base": "6115909044841454629",
+     "F": 42,
+     "sigma_digits": 790,
+     "blocks": [
+      {
+       "d": 43,
+       "d_prime": true,
+       "n_bank_factors": 4,
+       "phi_digits": 790,
+       "factors": [
+        {
+         "f": "4817",
+         "bits": 13,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "34449193549",
+         "bits": 36,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "1374131678123",
+         "bits": 41,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "7092788502691",
+         "bits": 43,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 790,
+      "bank_factor_exponents": {
+       "4817": 1,
+       "34449193549": 1,
+       "1374131678123": 1,
+       "7092788502691": 1
+      },
+      "bank_product_digits": 40,
+      "remaining_digits": 750,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "4817",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "34449193549",
+        "e": 1,
+        "bits": 36,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "1374131678123",
+        "e": 1,
+        "bits": 41,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "7092788502691",
+        "e": 1,
+        "bits": 43,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "11,18",
+     "base": "6115909044841454629",
+     "F": 46,
+     "sigma_digits": 865,
+     "blocks": [
+      {
+       "d": 47,
+       "d_prime": true,
+       "n_bank_factors": 1,
+       "phi_digits": 865,
+       "factors": [
+        {
+         "f": "2351",
+         "bits": 12,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 865,
+      "bank_factor_exponents": {
+       "2351": 1
+      },
+      "bank_product_digits": 4,
+      "remaining_digits": 861,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "2351",
+        "e": 1,
+        "bits": 12,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "11,18",
+     "base": "6115909044841454629",
+     "F": 52,
+     "sigma_digits": 977,
+     "blocks": [
+      {
+       "d": 53,
+       "d_prime": true,
+       "n_bank_factors": 5,
+       "phi_digits": 977,
+       "factors": [
+        {
+         "f": "107",
+         "bits": 7,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "1773417631",
+         "bits": 31,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "7367722655107",
+         "bits": 43,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "1733928835778549",
+         "bits": 51,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "35059140541204741563445093",
+         "bits": 85,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 977,
+      "bank_factor_exponents": {
+       "107": 1,
+       "1773417631": 1,
+       "7367722655107": 1,
+       "1733928835778549": 1,
+       "35059140541204741563445093": 1
+      },
+      "bank_product_digits": 65,
+      "remaining_digits": 912,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "107",
+        "e": 1,
+        "bits": 7,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "1773417631",
+        "e": 1,
+        "bits": 31,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "7367722655107",
+        "e": 1,
+        "bits": 43,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "1733928835778549",
+        "e": 1,
+        "bits": 51,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "35059140541204741563445093",
+        "e": 1,
+        "bits": 85,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    }
+   ]
+  },
+  "11,16": {
+   "base": "50544702849929377",
+   "root": 11,
+   "root_exp": 16,
+   "residuals": [
+    1,
+    2,
+    4,
+    6,
+    8,
+    12,
+    16,
+    18,
+    22,
+    24,
+    28,
+    30,
+    36,
+    40,
+    42,
+    46,
+    52,
+    60
+   ],
+   "fibers": [
+    {
+     "key": "11,16",
+     "base": "50544702849929377",
+     "F": 1,
+     "sigma_digits": 17,
+     "blocks": [
+      {
+       "d": 2,
+       "d_prime": true,
+       "n_bank_factors": 4,
+       "phi_digits": 17,
+       "factors": [
+        {
+         "f": "2",
+         "bits": 2,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "23",
+         "bits": 5,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "4591",
+         "bits": 13,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "239337374873",
+         "bits": 38,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 17,
+      "bank_factor_exponents": {
+       "2": 1,
+       "23": 1,
+       "4591": 1,
+       "239337374873": 1
+      },
+      "bank_product_digits": 17,
+      "remaining_digits": 0,
+      "remaining_is_one": true,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "2",
+        "e": 1,
+        "bits": 2,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "23",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "4591",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "239337374873",
+        "e": 1,
+        "bits": 38,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": true
+     }
+    },
+    {
+     "key": "11,16",
+     "base": "50544702849929377",
+     "F": 2,
+     "sigma_digits": 34,
+     "blocks": [
+      {
+       "d": 3,
+       "d_prime": true,
+       "n_bank_factors": 7,
+       "phi_digits": 34,
+       "factors": [
+        {
+         "f": "3",
+         "bits": 2,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "31",
+         "bits": 5,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "37",
+         "bits": 6,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "3529",
+         "bits": 12,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "123127",
+         "bits": 17,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "4416852373",
+         "bits": 33,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "386855506153",
+         "bits": 39,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 34,
+      "bank_factor_exponents": {
+       "3": 1,
+       "31": 1,
+       "37": 1,
+       "3529": 1,
+       "123127": 1,
+       "4416852373": 1,
+       "386855506153": 1
+      },
+      "bank_product_digits": 34,
+      "remaining_digits": 0,
+      "remaining_is_one": true,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "3",
+        "e": 1,
+        "bits": 2,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "31",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "37",
+        "e": 1,
+        "bits": 6,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "3529",
+        "e": 1,
+        "bits": 12,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "123127",
+        "e": 1,
+        "bits": 17,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "4416852373",
+        "e": 1,
+        "bits": 33,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "386855506153",
+        "e": 1,
+        "bits": 39,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": true
+     }
+    },
+    {
+     "key": "11,16",
+     "base": "50544702849929377",
+     "F": 4,
+     "sigma_digits": 67,
+     "blocks": [
+      {
+       "d": 5,
+       "d_prime": true,
+       "n_bank_factors": 2,
+       "phi_digits": 67,
+       "factors": [
+        {
+         "f": "3772162179805889112204931",
+         "bits": 82,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": true,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        },
+        {
+         "f": "1730263451729489729947159213315224702803351",
+         "bits": 141,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": true,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 67,
+      "bank_factor_exponents": {
+       "3772162179805889112204931": 1,
+       "1730263451729489729947159213315224702803351": 1
+      },
+      "bank_product_digits": 67,
+      "remaining_digits": 0,
+      "remaining_is_one": true,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "3772162179805889112204931",
+        "e": 1,
+        "bits": 82,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": true
+       },
+       {
+        "f": "1730263451729489729947159213315224702803351",
+        "e": 1,
+        "bits": 141,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": true
+       }
+      ],
+      "fully_factored": true
+     }
+    },
+    {
+     "key": "11,16",
+     "base": "50544702849929377",
+     "F": 6,
+     "sigma_digits": 101,
+     "blocks": [
+      {
+       "d": 7,
+       "d_prime": true,
+       "n_bank_factors": 4,
+       "phi_digits": 101,
+       "factors": [
+        {
+         "f": "43",
+         "bits": 6,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "12377",
+         "bits": 14,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "5722211438623",
+         "bits": 43,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "5475277541726238405125259342322504969443195573355870434824945080462384094169397859",
+         "bits": 272,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": true,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 101,
+      "bank_factor_exponents": {
+       "43": 1,
+       "12377": 1,
+       "5722211438623": 1,
+       "5475277541726238405125259342322504969443195573355870434824945080462384094169397859": 1
+      },
+      "bank_product_digits": 101,
+      "remaining_digits": 0,
+      "remaining_is_one": true,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "43",
+        "e": 1,
+        "bits": 6,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "12377",
+        "e": 1,
+        "bits": 14,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "5722211438623",
+        "e": 1,
+        "bits": 43,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "5475277541726238405125259342322504969443195573355870434824945080462384094169397859",
+        "e": 1,
+        "bits": 272,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": true
+       }
+      ],
+      "fully_factored": true
+     }
+    },
+    {
+     "key": "11,16",
+     "base": "50544702849929377",
+     "F": 8,
+     "sigma_digits": 134,
+     "blocks": [
+      {
+       "d": 3,
+       "d_prime": true,
+       "n_bank_factors": 7,
+       "phi_digits": 34,
+       "factors": [
+        {
+         "f": "3",
+         "bits": 2,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "31",
+         "bits": 5,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "37",
+         "bits": 6,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "3529",
+         "bits": 12,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "123127",
+         "bits": 17,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "4416852373",
+         "bits": 33,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "386855506153",
+         "bits": 39,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      },
+      {
+       "d": 9,
+       "d_prime": false,
+       "n_bank_factors": 0,
+       "phi_digits": 101,
+       "factors": [],
+       "composite_block_small_factors": {
+        "3": 1,
+        "883": 1
+       },
+       "composite_block_rest_digits": 97,
+       "composite_block_rest_prime64": null
+      }
+     ],
+     "D": {
+      "digits": 134,
+      "bank_factor_exponents": {
+       "3": 2,
+       "31": 1,
+       "37": 1,
+       "3529": 1,
+       "123127": 1,
+       "4416852373": 1,
+       "386855506153": 1
+      },
+      "bank_product_digits": 37,
+      "remaining_digits": 97,
+      "remaining_is_one": false,
+      "remaining_small_primes": {
+       "883": 1
+      },
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "3",
+        "e": 2,
+        "bits": 2,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "31",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "37",
+        "e": 1,
+        "bits": 6,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "883",
+        "e": 1,
+        "bits": 10,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "3529",
+        "e": 1,
+        "bits": 12,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "123127",
+        "e": 1,
+        "bits": 17,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "4416852373",
+        "e": 1,
+        "bits": 33,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "386855506153",
+        "e": 1,
+        "bits": 39,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "11,16",
+     "base": "50544702849929377",
+     "F": 12,
+     "sigma_digits": 201,
+     "blocks": [
+      {
+       "d": 13,
+       "d_prime": true,
+       "n_bank_factors": 4,
+       "phi_digits": 201,
+       "factors": [
+        {
+         "f": "131",
+         "bits": 8,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "9803",
+         "bits": 14,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "138139",
+         "bits": 18,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "1567332597576874620641026248386077993521707632848664352115632674236856215693576216839331299802761803477707786809194022544219636206283912080706306545755926830233552435492126785660314716808983",
+         "bits": 629,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": true,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 201,
+      "bank_factor_exponents": {
+       "131": 1,
+       "9803": 1,
+       "138139": 1,
+       "1567332597576874620641026248386077993521707632848664352115632674236856215693576216839331299802761803477707786809194022544219636206283912080706306545755926830233552435492126785660314716808983": 1
+      },
+      "bank_product_digits": 201,
+      "remaining_digits": 0,
+      "remaining_is_one": true,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "131",
+        "e": 1,
+        "bits": 8,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "9803",
+        "e": 1,
+        "bits": 14,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "138139",
+        "e": 1,
+        "bits": 18,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "1567332597576874620641026248386077993521707632848664352115632674236856215693576216839331299802761803477707786809194022544219636206283912080706306545755926830233552435492126785660314716808983",
+        "e": 1,
+        "bits": 629,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": true
+       }
+      ],
+      "fully_factored": true
+     }
+    },
+    {
+     "key": "11,16",
+     "base": "50544702849929377",
+     "F": 16,
+     "sigma_digits": 268,
+     "blocks": [
+      {
+       "d": 17,
+       "d_prime": true,
+       "n_bank_factors": 7,
+       "phi_digits": 268,
+       "factors": [
+        {
+         "f": "17",
+         "bits": 5,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "919",
+         "bits": 10,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "48859",
+         "bits": 16,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "52973",
+         "bits": 16,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "635404800686317",
+         "bits": 50,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "14822560656614495265863",
+         "bits": 74,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": true,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        },
+        {
+         "f": "42132862728740477562260303941858662575948068801",
+         "bits": 155,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": true,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 268,
+      "bank_factor_exponents": {
+       "17": 1,
+       "919": 1,
+       "48859": 1,
+       "52973": 1,
+       "635404800686317": 1,
+       "14822560656614495265863": 1,
+       "42132862728740477562260303941858662575948068801": 1
+      },
+      "bank_product_digits": 98,
+      "remaining_digits": 171,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "17",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "919",
+        "e": 1,
+        "bits": 10,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "48859",
+        "e": 1,
+        "bits": 16,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "52973",
+        "e": 1,
+        "bits": 16,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "635404800686317",
+        "e": 1,
+        "bits": 50,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "14822560656614495265863",
+        "e": 1,
+        "bits": 74,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": true
+       },
+       {
+        "f": "42132862728740477562260303941858662575948068801",
+        "e": 1,
+        "bits": 155,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": true
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "11,16",
+     "base": "50544702849929377",
+     "F": 18,
+     "sigma_digits": 301,
+     "blocks": [
+      {
+       "d": 19,
+       "d_prime": true,
+       "n_bank_factors": 3,
+       "phi_digits": 301,
+       "factors": [
+        {
+         "f": "457",
+         "bits": 9,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "3398373559169",
+         "bits": 42,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "103084332467729",
+         "bits": 47,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 301,
+      "bank_factor_exponents": {
+       "457": 1,
+       "3398373559169": 1,
+       "103084332467729": 1
+      },
+      "bank_product_digits": 30,
+      "remaining_digits": 272,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "457",
+        "e": 1,
+        "bits": 9,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "3398373559169",
+        "e": 1,
+        "bits": 42,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "103084332467729",
+        "e": 1,
+        "bits": 47,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "11,16",
+     "base": "50544702849929377",
+     "F": 22,
+     "sigma_digits": 368,
+     "blocks": [
+      {
+       "d": 23,
+       "d_prime": true,
+       "n_bank_factors": 1,
+       "phi_digits": 368,
+       "factors": [
+        {
+         "f": "828277",
+         "bits": 20,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 368,
+      "bank_factor_exponents": {
+       "828277": 1
+      },
+      "bank_product_digits": 6,
+      "remaining_digits": 362,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "828277",
+        "e": 1,
+        "bits": 20,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "11,16",
+     "base": "50544702849929377",
+     "F": 24,
+     "sigma_digits": 401,
+     "blocks": [
+      {
+       "d": 5,
+       "d_prime": true,
+       "n_bank_factors": 2,
+       "phi_digits": 67,
+       "factors": [
+        {
+         "f": "3772162179805889112204931",
+         "bits": 82,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": true,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        },
+        {
+         "f": "1730263451729489729947159213315224702803351",
+         "bits": 141,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": true,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        }
+       ]
+      },
+      {
+       "d": 25,
+       "d_prime": false,
+       "n_bank_factors": 0,
+       "phi_digits": 335,
+       "factors": [],
+       "composite_block_small_factors": {
+        "4951": 1
+       },
+       "composite_block_rest_digits": 331,
+       "composite_block_rest_prime64": null
+      }
+     ],
+     "D": {
+      "digits": 401,
+      "bank_factor_exponents": {
+       "3772162179805889112204931": 1,
+       "1730263451729489729947159213315224702803351": 1
+      },
+      "bank_product_digits": 71,
+      "remaining_digits": 331,
+      "remaining_is_one": false,
+      "remaining_small_primes": {
+       "4951": 1
+      },
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "4951",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "3772162179805889112204931",
+        "e": 1,
+        "bits": 82,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": true
+       },
+       {
+        "f": "1730263451729489729947159213315224702803351",
+        "e": 1,
+        "bits": 141,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": true
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "11,16",
+     "base": "50544702849929377",
+     "F": 28,
+     "sigma_digits": 468,
+     "blocks": [
+      {
+       "d": 29,
+       "d_prime": true,
+       "n_bank_factors": 2,
+       "phi_digits": 468,
+       "factors": [
+        {
+         "f": "59",
+         "bits": 6,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "622558421755141",
+         "bits": 50,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 468,
+      "bank_factor_exponents": {
+       "59": 1,
+       "622558421755141": 1
+      },
+      "bank_product_digits": 17,
+      "remaining_digits": 452,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "59",
+        "e": 1,
+        "bits": 6,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "622558421755141",
+        "e": 1,
+        "bits": 50,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "11,16",
+     "base": "50544702849929377",
+     "F": 30,
+     "sigma_digits": 502,
+     "blocks": [
+      {
+       "d": 31,
+       "d_prime": true,
+       "n_bank_factors": 2,
+       "phi_digits": 502,
+       "factors": [
+        {
+         "f": "91776727449527",
+         "bits": 47,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "1067920642900801",
+         "bits": 50,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 502,
+      "bank_factor_exponents": {
+       "91776727449527": 1,
+       "1067920642900801": 1
+      },
+      "bank_product_digits": 29,
+      "remaining_digits": 473,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "91776727449527",
+        "e": 1,
+        "bits": 47,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "1067920642900801",
+        "e": 1,
+        "bits": 50,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "11,16",
+     "base": "50544702849929377",
+     "F": 36,
+     "sigma_digits": 602,
+     "blocks": [
+      {
+       "d": 37,
+       "d_prime": true,
+       "n_bank_factors": 3,
+       "phi_digits": 602,
+       "factors": [
+        {
+         "f": "26641",
+         "bits": 15,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "95853533",
+         "bits": 27,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "214879512873548988131",
+         "bits": 68,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 602,
+      "bank_factor_exponents": {
+       "26641": 1,
+       "95853533": 1,
+       "214879512873548988131": 1
+      },
+      "bank_product_digits": 33,
+      "remaining_digits": 569,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "26641",
+        "e": 1,
+        "bits": 15,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "95853533",
+        "e": 1,
+        "bits": 27,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "214879512873548988131",
+        "e": 1,
+        "bits": 68,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "11,16",
+     "base": "50544702849929377",
+     "F": 40,
+     "sigma_digits": 669,
+     "blocks": [
+      {
+       "d": 41,
+       "d_prime": true,
+       "n_bank_factors": 1,
+       "phi_digits": 669,
+       "factors": [
+        {
+         "f": "5741",
+         "bits": 13,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 669,
+      "bank_factor_exponents": {
+       "5741": 1
+      },
+      "bank_product_digits": 4,
+      "remaining_digits": 665,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "5741",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "11,16",
+     "base": "50544702849929377",
+     "F": 42,
+     "sigma_digits": 702,
+     "blocks": [
+      {
+       "d": 43,
+       "d_prime": true,
+       "n_bank_factors": 2,
+       "phi_digits": 702,
+       "factors": [
+        {
+         "f": "3109416476487301",
+         "bits": 52,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "1673513756930793753053750170673",
+         "bits": 101,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 702,
+      "bank_factor_exponents": {
+       "3109416476487301": 1,
+       "1673513756930793753053750170673": 1
+      },
+      "bank_product_digits": 46,
+      "remaining_digits": 656,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "3109416476487301",
+        "e": 1,
+        "bits": 52,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "1673513756930793753053750170673",
+        "e": 1,
+        "bits": 101,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "11,16",
+     "base": "50544702849929377",
+     "F": 46,
+     "sigma_digits": 769,
+     "blocks": [
+      {
+       "d": 47,
+       "d_prime": true,
+       "n_bank_factors": 1,
+       "phi_digits": 769,
+       "factors": [
+        {
+         "f": "2004028771",
+         "bits": 31,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 769,
+      "bank_factor_exponents": {
+       "2004028771": 1
+      },
+      "bank_product_digits": 10,
+      "remaining_digits": 760,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "2004028771",
+        "e": 1,
+        "bits": 31,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "11,16",
+     "base": "50544702849929377",
+     "F": 52,
+     "sigma_digits": 869,
+     "blocks": [
+      {
+       "d": 53,
+       "d_prime": true,
+       "n_bank_factors": 2,
+       "phi_digits": 869,
+       "factors": [
+        {
+         "f": "38903",
+         "bits": 16,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "987391",
+         "bits": 20,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 869,
+      "bank_factor_exponents": {
+       "38903": 1,
+       "987391": 1
+      },
+      "bank_product_digits": 11,
+      "remaining_digits": 859,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "38903",
+        "e": 1,
+        "bits": 16,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "987391",
+        "e": 1,
+        "bits": 20,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "11,16",
+     "base": "50544702849929377",
+     "F": 60,
+     "sigma_digits": 1003,
+     "blocks": [
+      {
+       "d": 61,
+       "d_prime": true,
+       "n_bank_factors": 3,
+       "phi_digits": 1003,
+       "factors": [
+        {
+         "f": "61",
+         "bits": 6,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "367",
+         "bits": 9,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "86132720493227360397803962063133",
+         "bits": 107,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "large-bank-claimed",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 1003,
+      "bank_factor_exponents": {
+       "61": 1,
+       "367": 1,
+       "86132720493227360397803962063133": 1
+      },
+      "bank_product_digits": 37,
+      "remaining_digits": 966,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "61",
+        "e": 1,
+        "bits": 6,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "367",
+        "e": 1,
+        "bits": 9,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "86132720493227360397803962063133",
+        "e": 1,
+        "bits": 107,
+        "status": "large-bank-claimed",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    }
+   ]
+  },
+  "31,2": {
+   "base": "331",
+   "root": 31,
+   "root_exp": 2,
+   "residuals": [
+    4,
+    6,
+    130,
+    150,
+    172,
+    178,
+    192,
+    222,
+    240,
+    250,
+    280,
+    282
+   ],
+   "fibers": [
+    {
+     "key": "31,2",
+     "base": "331",
+     "F": 4,
+     "sigma_digits": 11,
+     "blocks": [
+      {
+       "d": 5,
+       "d_prime": true,
+       "n_bank_factors": 3,
+       "phi_digits": 11,
+       "factors": [
+        {
+         "f": "5",
+         "bits": 3,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "37861",
+         "bits": 16,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "63601",
+         "bits": 16,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 11,
+      "bank_factor_exponents": {
+       "5": 1,
+       "37861": 1,
+       "63601": 1
+      },
+      "bank_product_digits": 11,
+      "remaining_digits": 0,
+      "remaining_is_one": true,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "3",
+        "e": 1,
+        "bits": 2,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "5",
+        "e": 1,
+        "bits": 3,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "37861",
+        "e": 1,
+        "bits": 16,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "63601",
+        "e": 1,
+        "bits": 16,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": true
+     }
+    },
+    {
+     "key": "31,2",
+     "base": "331",
+     "F": 6,
+     "sigma_digits": 16,
+     "blocks": [
+      {
+       "d": 7,
+       "d_prime": true,
+       "n_bank_factors": 2,
+       "phi_digits": 16,
+       "factors": [
+        {
+         "f": "2180921",
+         "bits": 22,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "604842197",
+         "bits": 30,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 16,
+      "bank_factor_exponents": {
+       "2180921": 1,
+       "604842197": 1
+      },
+      "bank_product_digits": 16,
+      "remaining_digits": 0,
+      "remaining_is_one": true,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "3",
+        "e": 1,
+        "bits": 2,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2180921",
+        "e": 1,
+        "bits": 22,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "604842197",
+        "e": 1,
+        "bits": 30,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": true
+     }
+    },
+    {
+     "key": "31,2",
+     "base": "331",
+     "F": 130,
+     "sigma_digits": 328,
+     "blocks": [
+      {
+       "d": 131,
+       "d_prime": true,
+       "n_bank_factors": 3,
+       "phi_digits": 328,
+       "factors": [
+        {
+         "f": "263",
+         "bits": 9,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "5503",
+         "bits": 13,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "77291",
+         "bits": 17,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 329,
+      "bank_factor_exponents": {
+       "263": 1,
+       "5503": 1,
+       "77291": 1
+      },
+      "bank_product_digits": 12,
+      "remaining_digits": 317,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "3",
+        "e": 1,
+        "bits": 2,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "263",
+        "e": 1,
+        "bits": 9,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "5503",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "77291",
+        "e": 1,
+        "bits": 17,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "31,2",
+     "base": "331",
+     "F": 150,
+     "sigma_digits": 378,
+     "blocks": [
+      {
+       "d": 151,
+       "d_prime": true,
+       "n_bank_factors": 2,
+       "phi_digits": 378,
+       "factors": [
+        {
+         "f": "20112810879947",
+         "bits": 45,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "2204509363082628799",
+         "bits": 61,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 379,
+      "bank_factor_exponents": {
+       "20112810879947": 1,
+       "2204509363082628799": 1
+      },
+      "bank_product_digits": 33,
+      "remaining_digits": 347,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "3",
+        "e": 1,
+        "bits": 2,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "20112810879947",
+        "e": 1,
+        "bits": 45,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2204509363082628799",
+        "e": 1,
+        "bits": 61,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "31,2",
+     "base": "331",
+     "F": 172,
+     "sigma_digits": 434,
+     "blocks": [
+      {
+       "d": 173,
+       "d_prime": true,
+       "n_bank_factors": 3,
+       "phi_digits": 434,
+       "factors": [
+        {
+         "f": "9343",
+         "bits": 14,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "25951",
+         "bits": 15,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "3152071073",
+         "bits": 32,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 434,
+      "bank_factor_exponents": {
+       "9343": 1,
+       "25951": 1,
+       "3152071073": 1
+      },
+      "bank_product_digits": 19,
+      "remaining_digits": 416,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "3",
+        "e": 1,
+        "bits": 2,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "9343",
+        "e": 1,
+        "bits": 14,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "25951",
+        "e": 1,
+        "bits": 15,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "3152071073",
+        "e": 1,
+        "bits": 32,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "31,2",
+     "base": "331",
+     "F": 178,
+     "sigma_digits": 449,
+     "blocks": [
+      {
+       "d": 179,
+       "d_prime": true,
+       "n_bank_factors": 3,
+       "phi_digits": 449,
+       "factors": [
+        {
+         "f": "359",
+         "bits": 9,
+         "bank_mult": 1,
+         "exact_mult": 2,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "1797877",
+         "bits": 21,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "3972766097",
+         "bits": 32,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 450,
+      "bank_factor_exponents": {
+       "359": 2,
+       "1797877": 1,
+       "3972766097": 1
+      },
+      "bank_product_digits": 22,
+      "remaining_digits": 428,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "3",
+        "e": 1,
+        "bits": 2,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "359",
+        "e": 2,
+        "bits": 9,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "1797877",
+        "e": 1,
+        "bits": 21,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "3972766097",
+        "e": 1,
+        "bits": 32,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "31,2",
+     "base": "331",
+     "F": 192,
+     "sigma_digits": 484,
+     "blocks": [
+      {
+       "d": 193,
+       "d_prime": true,
+       "n_bank_factors": 0,
+       "phi_digits": 484,
+       "factors": []
+      }
+     ],
+     "D": {
+      "digits": 485,
+      "bank_factor_exponents": {},
+      "bank_product_digits": 0,
+      "remaining_digits": 484,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "3",
+        "e": 1,
+        "bits": 2,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "31,2",
+     "base": "331",
+     "F": 222,
+     "sigma_digits": 560,
+     "blocks": [
+      {
+       "d": 223,
+       "d_prime": true,
+       "n_bank_factors": 1,
+       "phi_digits": 560,
+       "factors": [
+        {
+         "f": "80623421",
+         "bits": 27,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 560,
+      "bank_factor_exponents": {
+       "80623421": 1
+      },
+      "bank_product_digits": 9,
+      "remaining_digits": 552,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "3",
+        "e": 1,
+        "bits": 2,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "80623421",
+        "e": 1,
+        "bits": 27,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "31,2",
+     "base": "331",
+     "F": 240,
+     "sigma_digits": 605,
+     "blocks": [
+      {
+       "d": 241,
+       "d_prime": true,
+       "n_bank_factors": 1,
+       "phi_digits": 605,
+       "factors": [
+        {
+         "f": "30849553487",
+         "bits": 35,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 606,
+      "bank_factor_exponents": {
+       "30849553487": 1
+      },
+      "bank_product_digits": 11,
+      "remaining_digits": 595,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "3",
+        "e": 1,
+        "bits": 2,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "30849553487",
+        "e": 1,
+        "bits": 35,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "31,2",
+     "base": "331",
+     "F": 250,
+     "sigma_digits": 630,
+     "blocks": [
+      {
+       "d": 251,
+       "d_prime": true,
+       "n_bank_factors": 2,
+       "phi_digits": 630,
+       "factors": [
+        {
+         "f": "1489938511",
+         "bits": 31,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "39851392489",
+         "bits": 36,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 631,
+      "bank_factor_exponents": {
+       "1489938511": 1,
+       "39851392489": 1
+      },
+      "bank_product_digits": 21,
+      "remaining_digits": 611,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "3",
+        "e": 1,
+        "bits": 2,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "1489938511",
+        "e": 1,
+        "bits": 31,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "39851392489",
+        "e": 1,
+        "bits": 36,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "31,2",
+     "base": "331",
+     "F": 280,
+     "sigma_digits": 706,
+     "blocks": [
+      {
+       "d": 281,
+       "d_prime": true,
+       "n_bank_factors": 2,
+       "phi_digits": 706,
+       "factors": [
+        {
+         "f": "341895312739",
+         "bits": 39,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        },
+        {
+         "f": "72048099209171",
+         "bits": 47,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 707,
+      "bank_factor_exponents": {
+       "341895312739": 1,
+       "72048099209171": 1
+      },
+      "bank_product_digits": 26,
+      "remaining_digits": 681,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "3",
+        "e": 1,
+        "bits": 2,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "341895312739",
+        "e": 1,
+        "bits": 39,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "72048099209171",
+        "e": 1,
+        "bits": 47,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "31,2",
+     "base": "331",
+     "F": 282,
+     "sigma_digits": 711,
+     "blocks": [
+      {
+       "d": 283,
+       "d_prime": true,
+       "n_bank_factors": 1,
+       "phi_digits": 711,
+       "factors": [
+        {
+         "f": "1830611537",
+         "bits": 31,
+         "bank_mult": 1,
+         "exact_mult": 1,
+         "status": "prime64",
+         "exact_divide": true,
+         "in_repo_ecpp": false,
+         "acceptance": "deterministic 64-bit primality"
+        }
+       ]
+      }
+     ],
+     "D": {
+      "digits": 712,
+      "bank_factor_exponents": {
+       "1830611537": 1
+      },
+      "bank_product_digits": 10,
+      "remaining_digits": 702,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "3",
+        "e": 1,
+        "bits": 2,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "1830611537",
+        "e": 1,
+        "bits": 31,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    }
+   ]
+  },
+  "7,34": {
+   "base": "77192844961",
+   "root": 7,
+   "root_exp": 34,
+   "residuals": [
+    1,
+    4,
+    6,
+    10,
+    16,
+    18,
+    22,
+    24,
+    28,
+    30,
+    34,
+    36,
+    40,
+    42,
+    46,
+    52,
+    58,
+    60,
+    66,
+    72,
+    78
+   ],
+   "fibers": [
+    {
+     "key": "7,34",
+     "base": "77192844961",
+     "F": 1,
+     "sigma_digits": 11,
+     "blocks": [
+      {
+       "d": 2,
+       "d_prime": true,
+       "n_bank_factors": 0,
+       "phi_digits": 11,
+       "factors": []
+      }
+     ],
+     "D": {
+      "digits": 29,
+      "bank_factor_exponents": {},
+      "bank_product_digits": 0,
+      "remaining_digits": 0,
+      "remaining_is_one": true,
+      "remaining_small_primes": {
+       "2": 1,
+       "17": 1,
+       "2270377793": 1
+      },
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "2",
+        "e": 1,
+        "bits": 2,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "17",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "29",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2801",
+        "e": 1,
+        "bits": 12,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "4733",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2127431041",
+        "e": 1,
+        "bits": 31,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2270377793",
+        "e": 1,
+        "bits": 32,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": true
+     }
+    },
+    {
+     "key": "7,34",
+     "base": "77192844961",
+     "F": 4,
+     "sigma_digits": 44,
+     "blocks": [
+      {
+       "d": 5,
+       "d_prime": true,
+       "n_bank_factors": 0,
+       "phi_digits": 44,
+       "factors": []
+      }
+     ],
+     "D": {
+      "digits": 62,
+      "bank_factor_exponents": {},
+      "bank_product_digits": 0,
+      "remaining_digits": 43,
+      "remaining_is_one": false,
+      "remaining_small_primes": {
+       "5": 1
+      },
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "5",
+        "e": 1,
+        "bits": 3,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "29",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2801",
+        "e": 1,
+        "bits": 12,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "4733",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2127431041",
+        "e": 1,
+        "bits": 31,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "7,34",
+     "base": "77192844961",
+     "F": 6,
+     "sigma_digits": 66,
+     "blocks": [
+      {
+       "d": 7,
+       "d_prime": true,
+       "n_bank_factors": 0,
+       "phi_digits": 66,
+       "factors": []
+      }
+     ],
+     "D": {
+      "digits": 83,
+      "bank_factor_exponents": {},
+      "bank_product_digits": 0,
+      "remaining_digits": 59,
+      "remaining_is_one": false,
+      "remaining_small_primes": {
+       "43": 1,
+       "31333": 1
+      },
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "29",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "43",
+        "e": 1,
+        "bits": 6,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2801",
+        "e": 1,
+        "bits": 12,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "4733",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "31333",
+        "e": 1,
+        "bits": 15,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2127431041",
+        "e": 1,
+        "bits": 31,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "7,34",
+     "base": "77192844961",
+     "F": 10,
+     "sigma_digits": 109,
+     "blocks": [
+      {
+       "d": 11,
+       "d_prime": true,
+       "n_bank_factors": 0,
+       "phi_digits": 109,
+       "factors": []
+      }
+     ],
+     "D": {
+      "digits": 127,
+      "bank_factor_exponents": {},
+      "bank_product_digits": 0,
+      "remaining_digits": 108,
+      "remaining_is_one": false,
+      "remaining_small_primes": {
+       "11": 1
+      },
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "11",
+        "e": 1,
+        "bits": 4,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "29",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2801",
+        "e": 1,
+        "bits": 12,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "4733",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2127431041",
+        "e": 1,
+        "bits": 31,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "7,34",
+     "base": "77192844961",
+     "F": 16,
+     "sigma_digits": 175,
+     "blocks": [
+      {
+       "d": 17,
+       "d_prime": true,
+       "n_bank_factors": 0,
+       "phi_digits": 175,
+       "factors": []
+      }
+     ],
+     "D": {
+      "digits": 193,
+      "bank_factor_exponents": {},
+      "bank_product_digits": 0,
+      "remaining_digits": 171,
+      "remaining_is_one": false,
+      "remaining_small_primes": {
+       "13397": 1
+      },
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "29",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2801",
+        "e": 1,
+        "bits": 12,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "4733",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "13397",
+        "e": 1,
+        "bits": 14,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2127431041",
+        "e": 1,
+        "bits": 31,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "7,34",
+     "base": "77192844961",
+     "F": 18,
+     "sigma_digits": 196,
+     "blocks": [
+      {
+       "d": 19,
+       "d_prime": true,
+       "n_bank_factors": 0,
+       "phi_digits": 196,
+       "factors": []
+      }
+     ],
+     "D": {
+      "digits": 214,
+      "bank_factor_exponents": {},
+      "bank_product_digits": 0,
+      "remaining_digits": 196,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "29",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2801",
+        "e": 1,
+        "bits": 12,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "4733",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2127431041",
+        "e": 1,
+        "bits": 31,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "7,34",
+     "base": "77192844961",
+     "F": 22,
+     "sigma_digits": 240,
+     "blocks": [
+      {
+       "d": 23,
+       "d_prime": true,
+       "n_bank_factors": 0,
+       "phi_digits": 240,
+       "factors": []
+      }
+     ],
+     "D": {
+      "digits": 258,
+      "bank_factor_exponents": {},
+      "bank_product_digits": 0,
+      "remaining_digits": 240,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "29",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2801",
+        "e": 1,
+        "bits": 12,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "4733",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2127431041",
+        "e": 1,
+        "bits": 31,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "7,34",
+     "base": "77192844961",
+     "F": 24,
+     "sigma_digits": 262,
+     "blocks": [
+      {
+       "d": 5,
+       "d_prime": true,
+       "n_bank_factors": 0,
+       "phi_digits": 44,
+       "factors": []
+      },
+      {
+       "d": 25,
+       "d_prime": false,
+       "n_bank_factors": 0,
+       "phi_digits": 218,
+       "factors": [],
+       "composite_block_small_factors": {
+        "5": 1,
+        "101": 1
+       },
+       "composite_block_rest_digits": 216,
+       "composite_block_rest_prime64": null
+      }
+     ],
+     "D": {
+      "digits": 280,
+      "bank_factor_exponents": {},
+      "bank_product_digits": 0,
+      "remaining_digits": 258,
+      "remaining_is_one": false,
+      "remaining_small_primes": {
+       "5": 2,
+       "101": 1
+      },
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "5",
+        "e": 2,
+        "bits": 3,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "29",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "101",
+        "e": 1,
+        "bits": 7,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2801",
+        "e": 1,
+        "bits": 12,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "4733",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2127431041",
+        "e": 1,
+        "bits": 31,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "7,34",
+     "base": "77192844961",
+     "F": 28,
+     "sigma_digits": 305,
+     "blocks": [
+      {
+       "d": 29,
+       "d_prime": true,
+       "n_bank_factors": 0,
+       "phi_digits": 305,
+       "factors": []
+      }
+     ],
+     "D": {
+      "digits": 323,
+      "bank_factor_exponents": {},
+      "bank_product_digits": 0,
+      "remaining_digits": 302,
+      "remaining_is_one": false,
+      "remaining_small_primes": {
+       "59": 1
+      },
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "29",
+        "e": 2,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "59",
+        "e": 1,
+        "bits": 6,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2801",
+        "e": 1,
+        "bits": 12,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "4733",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2127431041",
+        "e": 1,
+        "bits": 31,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "7,34",
+     "base": "77192844961",
+     "F": 30,
+     "sigma_digits": 327,
+     "blocks": [
+      {
+       "d": 31,
+       "d_prime": true,
+       "n_bank_factors": 0,
+       "phi_digits": 327,
+       "factors": []
+      }
+     ],
+     "D": {
+      "digits": 345,
+      "bank_factor_exponents": {},
+      "bank_product_digits": 0,
+      "remaining_digits": 323,
+      "remaining_is_one": false,
+      "remaining_small_primes": {
+       "5953": 1
+      },
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "29",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2801",
+        "e": 1,
+        "bits": 12,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "4733",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "5953",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2127431041",
+        "e": 1,
+        "bits": 31,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "7,34",
+     "base": "77192844961",
+     "F": 34,
+     "sigma_digits": 371,
+     "blocks": [
+      {
+       "d": 5,
+       "d_prime": true,
+       "n_bank_factors": 0,
+       "phi_digits": 44,
+       "factors": []
+      },
+      {
+       "d": 7,
+       "d_prime": true,
+       "n_bank_factors": 0,
+       "phi_digits": 66,
+       "factors": []
+      },
+      {
+       "d": 35,
+       "d_prime": false,
+       "n_bank_factors": 0,
+       "phi_digits": 262,
+       "factors": [],
+       "composite_block_small_factors": {},
+       "composite_block_rest_digits": 262,
+       "composite_block_rest_prime64": null
+      }
+     ],
+     "D": {
+      "digits": 388,
+      "bank_factor_exponents": {},
+      "bank_product_digits": 0,
+      "remaining_digits": 363,
+      "remaining_is_one": false,
+      "remaining_small_primes": {
+       "5": 1,
+       "43": 1,
+       "31333": 1
+      },
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "5",
+        "e": 1,
+        "bits": 3,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "29",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "43",
+        "e": 1,
+        "bits": 6,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2801",
+        "e": 1,
+        "bits": 12,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "4733",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "31333",
+        "e": 1,
+        "bits": 15,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2127431041",
+        "e": 1,
+        "bits": 31,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "7,34",
+     "base": "77192844961",
+     "F": 36,
+     "sigma_digits": 392,
+     "blocks": [
+      {
+       "d": 37,
+       "d_prime": true,
+       "n_bank_factors": 0,
+       "phi_digits": 392,
+       "factors": []
+      }
+     ],
+     "D": {
+      "digits": 410,
+      "bank_factor_exponents": {},
+      "bank_product_digits": 0,
+      "remaining_digits": 381,
+      "remaining_is_one": false,
+      "remaining_small_primes": {
+       "149": 1,
+       "19463": 1,
+       "36187": 1
+      },
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "29",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "149",
+        "e": 1,
+        "bits": 8,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2801",
+        "e": 1,
+        "bits": 12,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "4733",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "19463",
+        "e": 1,
+        "bits": 15,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "36187",
+        "e": 1,
+        "bits": 16,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2127431041",
+        "e": 1,
+        "bits": 31,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "7,34",
+     "base": "77192844961",
+     "F": 40,
+     "sigma_digits": 436,
+     "blocks": [
+      {
+       "d": 41,
+       "d_prime": true,
+       "n_bank_factors": 0,
+       "phi_digits": 436,
+       "factors": []
+      }
+     ],
+     "D": {
+      "digits": 454,
+      "bank_factor_exponents": {},
+      "bank_product_digits": 0,
+      "remaining_digits": 428,
+      "remaining_is_one": false,
+      "remaining_small_primes": {
+       "821": 1,
+       "71341": 1
+      },
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "29",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "821",
+        "e": 1,
+        "bits": 10,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2801",
+        "e": 1,
+        "bits": 12,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "4733",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "71341",
+        "e": 1,
+        "bits": 17,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2127431041",
+        "e": 1,
+        "bits": 31,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "7,34",
+     "base": "77192844961",
+     "F": 42,
+     "sigma_digits": 458,
+     "blocks": [
+      {
+       "d": 43,
+       "d_prime": true,
+       "n_bank_factors": 0,
+       "phi_digits": 458,
+       "factors": []
+      }
+     ],
+     "D": {
+      "digits": 476,
+      "bank_factor_exponents": {},
+      "bank_product_digits": 0,
+      "remaining_digits": 449,
+      "remaining_is_one": false,
+      "remaining_small_primes": {
+       "8171": 1,
+       "35089": 1
+      },
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "29",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2801",
+        "e": 1,
+        "bits": 12,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "4733",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "8171",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "35089",
+        "e": 1,
+        "bits": 16,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2127431041",
+        "e": 1,
+        "bits": 31,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "7,34",
+     "base": "77192844961",
+     "F": 46,
+     "sigma_digits": 501,
+     "blocks": [
+      {
+       "d": 47,
+       "d_prime": true,
+       "n_bank_factors": 0,
+       "phi_digits": 501,
+       "factors": []
+      }
+     ],
+     "D": {
+      "digits": 519,
+      "bank_factor_exponents": {},
+      "bank_product_digits": 0,
+      "remaining_digits": 499,
+      "remaining_is_one": false,
+      "remaining_small_primes": {
+       "659": 1
+      },
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "29",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "659",
+        "e": 1,
+        "bits": 10,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2801",
+        "e": 1,
+        "bits": 12,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "4733",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2127431041",
+        "e": 1,
+        "bits": 31,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "7,34",
+     "base": "77192844961",
+     "F": 52,
+     "sigma_digits": 567,
+     "blocks": [
+      {
+       "d": 53,
+       "d_prime": true,
+       "n_bank_factors": 0,
+       "phi_digits": 567,
+       "factors": []
+      }
+     ],
+     "D": {
+      "digits": 585,
+      "bank_factor_exponents": {},
+      "bank_product_digits": 0,
+      "remaining_digits": 565,
+      "remaining_is_one": false,
+      "remaining_small_primes": {
+       "107": 1
+      },
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "29",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "107",
+        "e": 1,
+        "bits": 7,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2801",
+        "e": 1,
+        "bits": 12,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "4733",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2127431041",
+        "e": 1,
+        "bits": 31,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "7,34",
+     "base": "77192844961",
+     "F": 58,
+     "sigma_digits": 632,
+     "blocks": [
+      {
+       "d": 59,
+       "d_prime": true,
+       "n_bank_factors": 0,
+       "phi_digits": 632,
+       "factors": []
+      }
+     ],
+     "D": {
+      "digits": 650,
+      "bank_factor_exponents": {},
+      "bank_product_digits": 0,
+      "remaining_digits": 632,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "29",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2801",
+        "e": 1,
+        "bits": 12,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "4733",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2127431041",
+        "e": 1,
+        "bits": 31,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "7,34",
+     "base": "77192844961",
+     "F": 60,
+     "sigma_digits": 654,
+     "blocks": [
+      {
+       "d": 61,
+       "d_prime": true,
+       "n_bank_factors": 0,
+       "phi_digits": 654,
+       "factors": []
+      }
+     ],
+     "D": {
+      "digits": 672,
+      "bank_factor_exponents": {},
+      "bank_product_digits": 0,
+      "remaining_digits": 654,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "29",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2801",
+        "e": 1,
+        "bits": 12,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "4733",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2127431041",
+        "e": 1,
+        "bits": 31,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "7,34",
+     "base": "77192844961",
+     "F": 66,
+     "sigma_digits": 719,
+     "blocks": [
+      {
+       "d": 67,
+       "d_prime": true,
+       "n_bank_factors": 0,
+       "phi_digits": 719,
+       "factors": []
+      }
+     ],
+     "D": {
+      "digits": 737,
+      "bank_factor_exponents": {},
+      "bank_product_digits": 0,
+      "remaining_digits": 717,
+      "remaining_is_one": false,
+      "remaining_small_primes": {
+       "269": 1
+      },
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "29",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "269",
+        "e": 1,
+        "bits": 9,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2801",
+        "e": 1,
+        "bits": 12,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "4733",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2127431041",
+        "e": 1,
+        "bits": 31,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "7,34",
+     "base": "77192844961",
+     "F": 72,
+     "sigma_digits": 784,
+     "blocks": [
+      {
+       "d": 73,
+       "d_prime": true,
+       "n_bank_factors": 0,
+       "phi_digits": 784,
+       "factors": []
+      }
+     ],
+     "D": {
+      "digits": 802,
+      "bank_factor_exponents": {},
+      "bank_product_digits": 0,
+      "remaining_digits": 784,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "29",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2801",
+        "e": 1,
+        "bits": 12,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "4733",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2127431041",
+        "e": 1,
+        "bits": 31,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    },
+    {
+     "key": "7,34",
+     "base": "77192844961",
+     "F": 78,
+     "sigma_digits": 850,
+     "blocks": [
+      {
+       "d": 79,
+       "d_prime": true,
+       "n_bank_factors": 0,
+       "phi_digits": 850,
+       "factors": []
+      }
+     ],
+     "D": {
+      "digits": 868,
+      "bank_factor_exponents": {},
+      "bank_product_digits": 0,
+      "remaining_digits": 850,
+      "remaining_is_one": false,
+      "remaining_small_primes": {},
+      "remaining_large_prime64": null,
+      "factors": [
+       {
+        "f": "29",
+        "e": 1,
+        "bits": 5,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2801",
+        "e": 1,
+        "bits": 12,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "4733",
+        "e": 1,
+        "bits": 13,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       },
+       {
+        "f": "2127431041",
+        "e": 1,
+        "bits": 31,
+        "status": "prime64",
+        "in_repo_ecpp": false
+       }
+      ],
+      "fully_factored": false
+     }
+    }
+   ]
+  }
+ },
+ "first_level_keys": {
+  "331 131": {
+   "n_factors": 3,
+   "d_prime": true,
+   "factors": [
+    {
+     "f": "263",
+     "bits": 9,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "5503",
+     "bits": 13,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "77291",
+     "bits": 17,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    }
+   ]
+  },
+  "331 151": {
+   "n_factors": 2,
+   "d_prime": true,
+   "factors": [
+    {
+     "f": "20112810879947",
+     "bits": 45,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "2204509363082628799",
+     "bits": 61,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    }
+   ]
+  },
+  "331 173": {
+   "n_factors": 3,
+   "d_prime": true,
+   "factors": [
+    {
+     "f": "9343",
+     "bits": 14,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "25951",
+     "bits": 15,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "3152071073",
+     "bits": 32,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    }
+   ]
+  },
+  "331 179": {
+   "n_factors": 3,
+   "d_prime": true,
+   "factors": [
+    {
+     "f": "359",
+     "bits": 9,
+     "bank_mult": 1,
+     "exact_mult": 2,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "1797877",
+     "bits": 21,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "3972766097",
+     "bits": 32,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    }
+   ]
+  },
+  "331 193": {
+   "n_factors": 0,
+   "d_prime": true
+  },
+  "331 223": {
+   "n_factors": 1,
+   "d_prime": true,
+   "factors": [
+    {
+     "f": "80623421",
+     "bits": 27,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    }
+   ]
+  },
+  "331 241": {
+   "n_factors": 1,
+   "d_prime": true,
+   "factors": [
+    {
+     "f": "30849553487",
+     "bits": 35,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    }
+   ]
+  },
+  "331 251": {
+   "n_factors": 2,
+   "d_prime": true,
+   "factors": [
+    {
+     "f": "1489938511",
+     "bits": 31,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "39851392489",
+     "bits": 36,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    }
+   ]
+  },
+  "331 281": {
+   "n_factors": 2,
+   "d_prime": true,
+   "factors": [
+    {
+     "f": "341895312739",
+     "bits": 39,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "72048099209171",
+     "bits": 47,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    }
+   ]
+  },
+  "331 283": {
+   "n_factors": 1,
+   "d_prime": true,
+   "factors": [
+    {
+     "f": "1830611537",
+     "bits": 31,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    }
+   ]
+  },
+  "331 5": {
+   "n_factors": 3,
+   "d_prime": true,
+   "factors": [
+    {
+     "f": "5",
+     "bits": 3,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "37861",
+     "bits": 16,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "63601",
+     "bits": 16,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    }
+   ]
+  },
+  "331 7": {
+   "n_factors": 2,
+   "d_prime": true,
+   "factors": [
+    {
+     "f": "2180921",
+     "bits": 22,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "604842197",
+     "bits": 30,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    }
+   ]
+  },
+  "6115909044841454629 11": {
+   "n_factors": 5,
+   "d_prime": true,
+   "factors": [
+    {
+     "f": "11",
+     "bits": 4,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "23",
+     "bits": 5,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "1802539644169184048470981",
+     "bits": 81,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "large-bank-claimed",
+     "exact_divide": true,
+     "in_repo_ecpp": true,
+     "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+    },
+    {
+     "f": "656658246108432527835638829439033",
+     "bits": 110,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "large-bank-claimed",
+     "exact_divide": true,
+     "in_repo_ecpp": true,
+     "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+    },
+    {
+     "f": "244492438088022401001440740074699077359077505641844802933322231037883897857731445677111174964803977729891141213487034855506938879",
+     "bits": 427,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "large-bank-claimed",
+     "exact_divide": true,
+     "in_repo_ecpp": true,
+     "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+    }
+   ]
+  },
+  "6115909044841454629 13": {
+   "n_factors": 6,
+   "d_prime": true,
+   "factors": [
+    {
+     "f": "53",
+     "bits": 6,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "157",
+     "bits": 8,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "313",
+     "bits": 9,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "5875169",
+     "bits": 23,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "3768016910931595431249780669392064503119643624183",
+     "bits": 162,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "large-bank-claimed",
+     "exact_divide": true,
+     "in_repo_ecpp": true,
+     "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+    },
+    {
+     "f": "98032313856360812464739694865971799861951618042241462008523949351124607075129",
+     "bits": 256,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "large-bank-claimed",
+     "exact_divide": true,
+     "in_repo_ecpp": true,
+     "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+    }
+   ]
+  },
+  "6115909044841454629 17": {
+   "n_factors": 1,
+   "d_prime": true,
+   "factors": [
+    {
+     "f": "1769201512207174084641808005669595134759078444903822648646585683531884492707449961",
+     "bits": 270,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "large-bank-claimed",
+     "exact_divide": true,
+     "in_repo_ecpp": true,
+     "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+    }
+   ]
+  },
+  "6115909044841454629 18": {
+   "n_factors": 0,
+   "d_prime": false
+  },
+  "6115909044841454629 2": {
+   "n_factors": 5,
+   "d_prime": true,
+   "factors": [
+    {
+     "f": "2",
+     "bits": 2,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "5",
+     "bits": 3,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "31",
+     "bits": 5,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "70911041",
+     "bits": 27,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "278218153",
+     "bits": 29,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    }
+   ]
+  },
+  "6115909044841454629 23": {
+   "n_factors": 3,
+   "d_prime": true,
+   "factors": [
+    {
+     "f": "47",
+     "bits": 6,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "1381",
+     "bits": 11,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "3089234381278749785986998282612489996771547473771893433006573560162243377598000595785273875755814017817320322726035359495120497591223168873381394122904096253180768598810667836438707613455373127793721403217715173766592300695907947931144518815303166560619917889023604041861198726290675793666723658065413176034710902248535539162327930804505948729458330801821922722596563278333073162450099091960624010806143352753",
+     "bits": 1357,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "large-bank-claimed",
+     "exact_divide": true,
+     "in_repo_ecpp": true,
+     "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+    }
+   ]
+  },
+  "6115909044841454629 25": {
+   "n_factors": 0,
+   "d_prime": false
+  },
+  "6115909044841454629 26": {
+   "n_factors": 0,
+   "d_prime": false
+  },
+  "6115909044841454629 27": {
+   "n_factors": 0,
+   "d_prime": false
+  },
+  "6115909044841454629 29": {
+   "n_factors": 3,
+   "d_prime": true,
+   "factors": [
+    {
+     "f": "66643",
+     "bits": 17,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "8243685523",
+     "bits": 33,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "19099964015045411792369871147344499413424589611592809377410114145867000282526791740967884971222398580287400766808270314946551661944313776669420273195144659158213224701158800270619925772176806974150040594238448452066353913871518318928496764934126592864652959677406731871040158173542623881722439200433629049490570546009768188151639312039539895954783199841492927666391954487472750375382027440264333460834507539983071595008748456966358287028552302173741484524190991547387995622538516203079225738910592592803824026829",
+     "bits": 1699,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "large-bank-claimed",
+     "exact_divide": true,
+     "in_repo_ecpp": true,
+     "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+    }
+   ]
+  },
+  "6115909044841454629 3": {
+   "n_factors": 5,
+   "d_prime": true,
+   "factors": [
+    {
+     "f": "3",
+     "bits": 2,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "79",
+     "bits": 7,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "17881",
+     "bits": 15,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "353461951",
+     "bits": 29,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "24971188701246393499693",
+     "bits": 75,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "large-bank-claimed",
+     "exact_divide": true,
+     "in_repo_ecpp": true,
+     "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+    }
+   ]
+  },
+  "6115909044841454629 31": {
+   "n_factors": 1,
+   "d_prime": true,
+   "factors": [
+    {
+     "f": "3349427",
+     "bits": 22,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    }
+   ]
+  },
+  "6115909044841454629 34": {
+   "n_factors": 0,
+   "d_prime": false
+  },
+  "6115909044841454629 37": {
+   "n_factors": 5,
+   "d_prime": true,
+   "factors": [
+    {
+     "f": "37",
+     "bits": 6,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "149",
+     "bits": 8,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "86137",
+     "bits": 17,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "208459",
+     "bits": 18,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "287555139768583",
+     "bits": 49,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    }
+   ]
+  },
+  "6115909044841454629 41": {
+   "n_factors": 1,
+   "d_prime": true,
+   "factors": [
+    {
+     "f": "128768291",
+     "bits": 27,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    }
+   ]
+  },
+  "6115909044841454629 43": {
+   "n_factors": 4,
+   "d_prime": true,
+   "factors": [
+    {
+     "f": "4817",
+     "bits": 13,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "34449193549",
+     "bits": 36,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "1374131678123",
+     "bits": 41,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "7092788502691",
+     "bits": 43,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    }
+   ]
+  },
+  "6115909044841454629 47": {
+   "n_factors": 1,
+   "d_prime": true,
+   "factors": [
+    {
+     "f": "2351",
+     "bits": 12,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    }
+   ]
+  },
+  "6115909044841454629 5": {
+   "n_factors": 6,
+   "d_prime": true,
+   "factors": [
+    {
+     "f": "101",
+     "bits": 7,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "6221",
+     "bits": 13,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "13421",
+     "bits": 14,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "20305631",
+     "bits": 25,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "12727731540736518511",
+     "bits": 64,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "641963186899372033350364829221389409361",
+     "bits": 129,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "large-bank-claimed",
+     "exact_divide": true,
+     "in_repo_ecpp": true,
+     "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+    }
+   ]
+  },
+  "6115909044841454629 53": {
+   "n_factors": 5,
+   "d_prime": true,
+   "factors": [
+    {
+     "f": "107",
+     "bits": 7,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "1773417631",
+     "bits": 31,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "7367722655107",
+     "bits": 43,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "1733928835778549",
+     "bits": 51,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "prime64",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "deterministic 64-bit primality"
+    },
+    {
+     "f": "35059140541204741563445093",
+     "bits": 85,
+     "bank_mult": 1,
+     "exact_mult": 1,
+     "status": "large-bank-claimed",
+     "exact_divide": true,
+     "in_repo_ecpp": false,
+     "acceptance": "needs in-repo Pocklington/ECPP/Pratt chain; bank label is discovery-only"
+    }
+   ]
+  },
+  "6115909044841454629 6": {
+   "n_factors": 0,
+   "d_prime": false
+  },
+  "6115909044841454629 9": {
+   "n_factors": 0,
+   "d_prime": false
+  },
+  "77192844961 11": {
+   "n_factors": 0,
+   "d_prime": true
+  },
+  "77192844961 17": {
+   "n_factors": 0,
+   "d_prime": true
+  },
+  "77192844961 19": {
+   "n_factors": 0,
+   "d_prime": true
+  },
+  "77192844961 2": {
+   "n_factors": 0,
+   "d_prime": true
+  },
+  "77192844961 23": {
+   "n_factors": 0,
+   "d_prime": true
+  },
+  "77192844961 25": {
+   "n_factors": 0,
+   "d_prime": false
+  },
+  "77192844961 29": {
+   "n_factors": 0,
+   "d_prime": true
+  },
+  "77192844961 31": {
+   "n_factors": 0,
+   "d_prime": true
+  },
+  "77192844961 35": {
+   "n_factors": 0,
+   "d_prime": false
+  },
+  "77192844961 37": {
+   "n_factors": 0,
+   "d_prime": true
+  },
+  "77192844961 41": {
+   "n_factors": 0,
+   "d_prime": true
+  },
+  "77192844961 43": {
+   "n_factors": 0,
+   "d_prime": true
+  },
+  "77192844961 47": {
+   "n_factors": 0,
+   "d_prime": true
+  },
+  "77192844961 5": {
+   "n_factors": 0,
+   "d_prime": true
+  },
+  "77192844961 53": {
+   "n_factors": 0,
+   "d_prime": true
+  },
+  "77192844961 59": {
+   "n_factors": 0,
+   "d_prime": true
+  },
+  "77192844961 61": {
+   "n_factors": 0,
+   "d_prime": true
+  },
+  "77192844961 67": {
+   "n_factors": 0,
+   "d_prime": true
+  },
+  "77192844961 7": {
+   "n_factors": 0,
+   "d_prime": true
+  },
+  "77192844961 73": {
+   "n_factors": 0,
+   "d_prime": true
+  },
+  "77192844961 79": {
+   "n_factors": 0,
+   "d_prime": true
+  }
+ },
+ "anchors": {
+  "11 19": [
+   6115909044841454629
+  ],
+  "3 3": [
+   13
+  ],
+  "3 13": [
+   797161
+  ],
+  "3 7": [
+   1093
+  ],
+  "331 5": [
+   5,
+   37861,
+   63601
+  ],
+  "6115909044841454629 5": [
+   101,
+   6221,
+   13421,
+   20305631,
+   12727731540736518511,
+   641963186899372033350364829221389409361
+  ],
+  "6115909044841454629 17": [
+   1769201512207174084641808005669595134759078444903822648646585683531884492707449961
+  ],
+  "50544702849929377 2": [
+   2,
+   23,
+   4591,
+   239337374873
+  ],
+  "50544702849929377 13": [
+   131,
+   9803,
+   138139,
+   1567332597576874620641026248386077993521707632848664352115632674236856215693576216839331299802761803477707786809194022544219636206283912080706306545755926830233552435492126785660314716808983
+  ]
+ }
+}
