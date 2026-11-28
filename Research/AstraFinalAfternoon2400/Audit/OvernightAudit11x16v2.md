@@ -12,24 +12,24 @@ committed, no shared ledger/doc edited. New files only under
 `Research/AstraFinalAfternoon2400/OvernightAudit/` and this receipt. Environment: CPython 3.11.9,
 stdlib only, `python -I -S -B -X int_max_str_digits=0`.
 
-Audited artefacts: `Overnight11-16/{RETRACTION.md, REPORT.md, certificate_11x16.json,
-verify11x16.py}` — certificate SHA-256 `a09c84085acc812ec246a6e5d637e52d6e953c96e1907ef1e4e4f1d279a9af93`,
+Audited artefacts: `Overnight1116/{RETRACTION.md, REPORT.md, Certificate11X16.json,
+Verify11X16.py}` — certificate SHA-256 `a09c84085acc812ec246a6e5d637e52d6e953c96e1907ef1e4e4f1d279a9af93`,
 verifier `201c2de19cd4fb22d66480d6bd9e62f939da3a8c755e1d2b9e257857ad5a0756`,
 RETRACTION `9070a774…db0802`, REPORT `d5867227…99bc3`. Builder/discovery scripts were not read
-as evidence (`build_certificate_11x16.py`, `price_11x16.py`, `discover_forests.py`,
-`bank_probe.py`); the WSL factor bank and `sympy` are never used in acceptance.
+as evidence (`BuildCertificate11X16.py`, `Price11X16.py`, `DiscoverForests.py`,
+`BankProbe.py`); the WSL factor bank and `sympy` are never used in acceptance.
 
 ## 1. Commands and exit status
 
 | command | exit |
 |---|---|
-| `python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/Overnight11-16/verify11x16.py --quiet` | **0** (`ALL CHECKS PASSED (15803 machine checks)`) |
-| `python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/Overnight11-16/tamper11x16.py` | **0** (`PASS (all 11 mutations detected)`) |
-| `python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/OvernightAudit/audit_11x16_v2.py` | **0** (402 independent checks, 3 findings) |
+| `python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/Overnight1116/Verify11X16.py --quiet` | **0** (`ALL CHECKS PASSED (15803 machine checks)`) |
+| `python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/Overnight1116/Tamper11X16.py` | **0** (`PASS (all 11 mutations detected)`) |
+| `python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/OvernightAudit/Audit11X16V2.py` | **0** (402 independent checks, 3 findings) |
 
 Captured outputs: `OvernightAudit/applicant_11x16_v2_{verify,tamper}.txt`,
-`OvernightAudit/audit_11x16_v2_output.txt` (auditor script `10a865cf…bf960e`). The packet's own
-`verify_output.txt` / `tamper_output.txt` agree with the fresh runs.
+`OvernightAudit/Audit11X16V2Output.txt` (auditor script `10a865cf…bf960e`). The packet's own
+`VerifyOutput.txt` / `TamperOutput.txt` agree with the fresh runs.
 
 ## 2. What I recomputed independently (no applicant code imported)
 
@@ -93,12 +93,12 @@ Captured outputs: `OvernightAudit/applicant_11x16_v2_{verify,tamper}.txt`,
   (`Q = 1`). The retraction's status and scope are correct; only this parenthetical equivalence
   is off by the factor `Q(0)=5`. Suggested fix: "the v1 floors are the `i = 0` slices without
   the Euler-base factor `Q(0)=5`".
-* **F2 — one non-graded check (pre-existing).** `verify11x16.py` uses `CK.check(True, "Seal25 …")`
+* **F2 — one non-graded check (pre-existing).** `Verify11X16.py` uses `CK.check(True, "Seal25 …")`
   at the Seal25 priced terminal; the strict bound is enforced by `assert lb > B` inside
   `seal25_price` (a failure exits non-zero), so acceptance is not vacuous, but that terminal is
   not counted as a graded check. This was already flagged by auditor-one and is unrelated to the
   52/60 fix; recommended to convert to a graded `CK.check(lb > B, …)`.
-* **F3 — stale section label.** `verify11x16.py` section A6 is titled "obstruction for the
+* **F3 — stale section label.** `Verify11X16.py` section A6 is titled "obstruction for the
   residual 16" while it iterates the full **18**-element residual list; the certificate and
   REPORT state 18 and the historical `residual_16_retracted` record is correct. Print-only
   cosmetic issue.
@@ -119,6 +119,6 @@ Captured outputs: `OvernightAudit/applicant_11x16_v2_{verify,tamper}.txt`,
 
 ## 5. Files
 
-`OvernightAudit/audit_11x16_v2.py` (+ `audit_11x16_v2_output.txt`), captured fresh runs
-`applicant_11x16_v2_verify.txt`, `applicant_11x16_v2_tamper.txt`; this receipt
+`OvernightAudit/Audit11X16V2.py` (+ `Audit11X16V2Output.txt`), captured fresh runs
+`Applicant11X16V2Verify.txt`, `Applicant11X16V2Tamper.txt`; this receipt
 `Audit/OvernightAudit11x16v2.md`.

@@ -1,22 +1,22 @@
-# Audit receipt — `Overnight11-16` (canonical (11,16): 25+4 first-fiber replay, 16-open map, two price closures)
+# Audit receipt — `Overnight1116` (canonical (11,16): 25+4 first-fiber replay, 16-open map, two price closures)
 
 - **Task:** team task-14, independent adversarial audit (auditor `auditor-one`).
 - **Repository:** `E:\PerfectNumbers`, branch `overnight-frontier-2400` (not switched,
   nothing committed).  My new files are only under
   `Research/AstraFinalAfternoon2400/OvernightAudit/` and this receipt.
-- **Audited deliverable:** `Research/AstraFinalAfternoon2400/Overnight11-16/`
-  (`REPORT.md`, `certificate_11x16.json`, `verify11x16.py`).  The worker's discovery
-  code (`discover_forests.py`, `bank_probe.py`, `price_11x16.py`, the WSL factor bank)
-  was **not** read or imported as evidence.  `verify11x16.py` was read for logic review
+- **Audited deliverable:** `Research/AstraFinalAfternoon2400/Overnight1116/`
+  (`REPORT.md`, `Certificate11X16.json`, `Verify11X16.py`).  The worker's discovery
+  code (`DiscoverForests.py`, `BankProbe.py`, `Price11X16.py`, the WSL factor bank)
+  was **not** read or imported as evidence.  `Verify11X16.py` was read for logic review
   and run as a cross-check only.
 - **Date:** 2026-11-28/29 (+08:00).
 - **Certificate SHA-256:** `1e79a30fc3fa07c3a74a7e6d1324002ae5ec0b539dd18d24c7f8bb910637ab22`
-  (`certificate_11x16.json`; the frozen inputs' hashes match the report table).
+  (`Certificate11X16.json`; the frozen inputs' hashes match the report table).
 
 ## VERDICT
 
 **REJECT (as stated) — the two new price closures f = 52 and f = 60 are not
-established.**  The weight-two t-price inequality that `verify11x16.py` checks is the
+established.**  The weight-two t-price inequality that `Verify11X16.py` checks is the
 *fixed-Euler* special case of the audited `(11,48)` method; it silently drops the
 Euler-component allocation.  For f = 52 / 60 the exact exponent of t is even, so the
 Euler prime is **external** to the fixed rows and its linear factor can supply
@@ -36,12 +36,12 @@ independent checks, 0 failed).
 
 ## 1. Exact commands and exit statuses
 
-From `Research/AstraFinalAfternoon2400/Overnight11-16/`:
+From `Research/AstraFinalAfternoon2400/Overnight1116/`:
 
 ```
-python -I -S -B -X int_max_str_digits=0 verify11x16.py --quiet
+python -I -S -B -X int_max_str_digits=0 Verify11X16.py --quiet
     -> EXIT 0   ("RESULT: ALL CHECKS PASSED (15541 machine checks)")
-python -I -S -B -X int_max_str_digits=0 tamper11x16.py
+python -I -S -B -X int_max_str_digits=0 Tamper11X16.py
     -> EXIT 0   ("TAMPER TEST: PASS (all 7 mutations detected)")
 ```
 
@@ -65,9 +65,9 @@ python -I -S -B -X int_max_str_digits=0 Audit/Check11x16Seal25.py -> EXIT 0
 My own audit scripts (from `OvernightAudit/`):
 
 ```
-python -I -S -B -X int_max_str_digits=0 audit_11x16_a.py  -> EXIT 0 (185 checks)
-python -I -S -B -X int_max_str_digits=0 audit_11x16_b.py  -> EXIT 0 (15319 checks)
-python -I -S -B -X int_max_str_digits=0 audit_11x16_c.py  -> EXIT 0 (258 checks)
+python -I -S -B -X int_max_str_digits=0 Audit11X16A.py  -> EXIT 0 (185 checks)
+python -I -S -B -X int_max_str_digits=0 Audit11X16B.py  -> EXIT 0 (15319 checks)
+python -I -S -B -X int_max_str_digits=0 Audit11X16C.py  -> EXIT 0 (258 checks)
 ```
 
 Logs: `OvernightAudit/audit_11x16_{a,b,c}_output.txt`,
@@ -125,7 +125,7 @@ Logs: `OvernightAudit/audit_11x16_{a,b,c}_output.txt`,
    out (`D` = 869/1003 digits); the "D cofactors are 859/998 digits" sentence is prose
    discovery data not present in the certificates and is not machine-checkable here.
 
-## 3. What `verify11x16.py` checks (read for logic)
+## 3. What `Verify11X16.py` checks (read for logic)
 
 Load-bearing and correct: frozen-file SHA-256s; Pratt/Pocklington re-derivation;
 domain reconstruction; the 25 forests through both recurrences with prime/ECPP
@@ -136,7 +136,7 @@ rejected 7/7, so those checks are not vacuous.
 ## 4. Concerns / vacuous or non-load-bearing checks found
 
 1. **The A4b price check is the fixed-Euler special case only (critical; see §5).**
-   `verify11x16.py` A4b computes the price correction `F` and checks
+   `Verify11X16.py` A4b computes the price correction `F` and checks
    `11^16 t^f t^(2(f-1)) F_den > 10^2400 F_num`, but there is no Euler-allocation
    loop and the certificate's `price_closed_data` contains no Euler window field.
 2. **`CK.check(True, ...)`** at the Seal25 nested terminal: the strict bound is an
@@ -154,7 +154,7 @@ rejected 7/7, so those checks are not vacuous.
    `F`/candidate list (`F = t^2/121^16`, only `r = 121`) agree exactly with my own
    exact-depth enumeration, so the numbers are unaffected — but the transcription is
    not faithful to the audited method.
-5. Stale documentation in `verify11x16.py`: its header still says "residual list
+5. Stale documentation in `Verify11X16.py`: its header still says "residual list
    (18 values)" and "29 of 47 first fibers", while the run reports 16 / 31 (which
    themselves overstate the proven 18 / 29 by two, per §5).
 6. The report's §4 "discovery attempts" paragraph (bank-only forest bounds) is
@@ -199,7 +199,7 @@ the correct inequality is
 ```
 
 which is exactly the frozen method's first inequality.  I checked it exactly
-(my script `audit_11x16_a.py`, section 6):
+(my script `Audit11X16A.py`, section 6):
 
 | f | claimed bound (i=0) | closes only for i | open i range |
 |---:|---|---:|---:|

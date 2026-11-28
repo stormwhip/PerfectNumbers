@@ -1,11 +1,11 @@
-# Audit receipt — `Overnight31-268` (canonical (31,268), first fiber 3229^102)
+# Audit receipt — `Overnight31268` (canonical (31,268), first fiber 3229^102)
 
 - **Task:** team task-9, independent adversarial audit (auditor `auditor-one`).
 - **Repository:** `E:\PerfectNumbers`, branch `overnight-frontier-2400` (not switched,
   nothing committed: `git status` shows only untracked directories, HEAD `1ed12990`).
-- **Audited deliverable:** `Research/AstraFinalAfternoon2400/Overnight31-268/`
-  (`REPORT.md`, `certificate_nine_terminal.json`, `certificate_deep_cofactor.json`,
-  `verify.py`).  The worker's builder/discovery code was **not** read or imported; the
+- **Audited deliverable:** `Research/AstraFinalAfternoon2400/Overnight31268/`
+  (`REPORT.md`, `CertificateNineTerminal.json`, `CertificateDeepCofactor.json`,
+  `Verify.py`).  The worker's builder/discovery code was **not** read or imported; the
   verifier was read only for logic review and run as a cross-check, never relied upon.
 - **Date:** 2026-11-28/29 (+08:00).
 - **Verdicts:**
@@ -21,37 +21,37 @@
 
 | file | SHA-256 | matches REPORT.md? |
 |---|---|---|
-| `certificate_nine_terminal.json` | `7d634de94c260a854b9b2e4a9bb2376db06bff9da0f5368298ef1c8b55702403` | yes |
-| `certificate_deep_cofactor.json` | `fcf81dfde69654a24a0936720f6c5bee99a1b90aa4e540c4ae6fc3003e23e5df` | yes |
-| `verify.py` | `04db48666b192a389ca6076e92364beccb70f40fcaaf1484ab80f02b5e315c39` | yes |
-| `verify_deep_cofactor.py` | `2e34fdcc6c6d6bc5c641a6793dc0a05bfb4471ff3bdeee4513fa88783291470c` | yes |
-| `tamper_test.py` | `aba472feda8e56e9b601a3c9b26f584a65384b5a0f2119c0830663f4819fcef8` | yes |
+| `CertificateNineTerminal.json` | `7d634de94c260a854b9b2e4a9bb2376db06bff9da0f5368298ef1c8b55702403` | yes |
+| `CertificateDeepCofactor.json` | `fcf81dfde69654a24a0936720f6c5bee99a1b90aa4e540c4ae6fc3003e23e5df` | yes |
+| `Verify.py` | `04db48666b192a389ca6076e92364beccb70f40fcaaf1484ab80f02b5e315c39` | yes |
+| `VerifyDeepCofactor.py` | `2e34fdcc6c6d6bc5c641a6793dc0a05bfb4471ff3bdeee4513fa88783291470c` | yes |
+| `TamperTest.py` | `aba472feda8e56e9b601a3c9b26f584a65384b5a0f2119c0830663f4819fcef8` | yes |
 
 ## 2. Exact commands and exit statuses
 
-From `Research/AstraFinalAfternoon2400/Overnight31-268/`:
+From `Research/AstraFinalAfternoon2400/Overnight31268/`:
 
 ```
-python -I -S -B -X int_max_str_digits=0 verify.py --quiet
+python -I -S -B -X int_max_str_digits=0 Verify.py --quiet
     -> EXIT 0   ("RESULT: ALL CHECKS PASSED (2526 machine checks)")
-python -I -S -B -X int_max_str_digits=0 verify_deep_cofactor.py
+python -I -S -B -X int_max_str_digits=0 VerifyDeepCofactor.py
     -> EXIT 0   ("RESULT: ALL CHECKS PASSED (66 machine checks)")
-python -I -S -B -X int_max_str_digits=0 tamper_test.py
+python -I -S -B -X int_max_str_digits=0 TamperTest.py
     -> EXIT 0   ("TAMPER TEST: PASS (all 9 mutations detected)")
 ```
 
 My own audit (from `Research/AstraFinalAfternoon2400/OvernightAudit/`):
 
 ```
-python -I -S -B -X int_max_str_digits=0 audit_r2_268.py \
-    ../Overnight31-268/certificate_nine_terminal.json \
-    ../Overnight31-268/certificate_deep_cofactor.json
+python -I -S -B -X int_max_str_digits=0 AuditR2268.py \
+    ../Overnight31268/CertificateNineTerminal.json \
+    ../Overnight31268/CertificateDeepCofactor.json
     -> EXIT 0   ("AUDIT R2: ALL 2216 INDEPENDENT CHECKS PASSED")
 ```
 
-Logs kept here: `OvernightAudit/audit_r2_268.py`, `OvernightAudit/r2_audit_output.txt`,
-`OvernightAudit/worker_r2_verify_output.txt`, `worker_r2_verifydeep_output.txt`,
-`worker_r2_tamper_output.txt`.
+Logs kept here: `OvernightAudit/AuditR2268.py`, `OvernightAudit/R2AuditOutput.txt`,
+`OvernightAudit/WorkerR2VerifyOutput.txt`, `WorkerR2VerifydeepOutput.txt`,
+`WorkerR2TamperOutput.txt`.
 
 ## 3. Deliverable 1 — what I recomputed myself
 
@@ -154,9 +154,9 @@ Logs kept here: `OvernightAudit/audit_r2_268.py`, `OvernightAudit/r2_audit_outpu
 
 This statement uses no OPN hypothesis and is a valid unconditional integer statement.
 
-## 5. Reviewer notes on `verify.py` (vacuous checks / trust of certificate values)
+## 5. Reviewer notes on `Verify.py` (vacuous checks / trust of certificate values)
 
-`verify.py` is genuinely recomputing: it re-derives the index sets, valuations, chains,
+`Verify.py` is genuinely recomputing: it re-derives the index sets, valuations, chains,
 congruences, exact divisions, primalities (complete trial division to 2·10^6; the
 largest target is 3737657091169 < 3.8·10^12, so the sieve is exhaustive) and the
 Pocklington data, and it cross-checks the certificate's derived lists against its own
@@ -171,21 +171,21 @@ tamper test (9/9) plus my independent recomputation support this.  Weak points f
    filler.  They inflate the check count slightly but do not hide an error.
 2. **The logical bridge is prose, not machine-checked.**  The divisibility claim
    `X·D·3^h·W·61^alpha·(E/g) | N` (lemma L5) and hence `alpha < 261` is only
-   *printed* as `[INFO]`; `verify.py` checks its numeric ingredients but not the
+   *printed* as `[INFO]`; `Verify.py` checks its numeric ingredients but not the
    divisibility/valuation argument itself.  The same applies to the H2 deduction
    `h ≤ 212` (only the finite endpoint inequality is checked) and to the global
    implication "each row forces 7 or 19 | N".  I re-derived L5 and found it correct;
    see §3.5.
-3. **Certificate fields not read by `verify.py`.**  The whole `constants` block
+3. **Certificate fields not read by `Verify.py`.**  The whole `constants` block
    (`h_min/h_max`, `alpha_min/max`, `alpha_residue`, `ell_min/max/residue`,
-   `XD_decimal_digits_min`, …) is never read by `verify.py` (my grep of all
+   `XD_decimal_digits_min`, …) is never read by `Verify.py` (my grep of all
    `cert[...]` accesses confirms this); only `scope`, `hypotheses`, `derived`,
    `q_forcing`, `alpha_eliminations`, `rows`, `pocklington` are used.  So that block is
    declared-but-unchecked by the worker (my audit independently re-derived those
    values).
 4. **Report overstates a check count.**  `REPORT.md` §0 and §2.3 say
-   `verify_deep_cofactor.py` gives **70** machine checks; the actual run (and the
-   worker's own saved `verify_deep_output.txt`) says **66 machine checks**.  Minor
+   `VerifyDeepCofactor.py` gives **70** machine checks; the actual run (and the
+   worker's own saved `VerifyDeepOutput.txt`) says **66 machine checks**.  Minor
    reporting inconsistency, no mathematical consequence.
 
 ## 6. Hypothesis review (§1.5 H0/H1/H2, L1–L4) and explicit gaps
@@ -201,7 +201,7 @@ tamper test (9/9) plus my independent recomputation support this.  Weak points f
    Not stronger than the cited theory.
 - **H2** (`h ≤ 212` in the positive-class Euler case): exactly the corollary of
    `PaidSquares.md` (1) with `v_3(E) ≤ 6`; the finite endpoint
-   `3^214·(6^160·160!)^2 > 10^892` is re-checked numerically by `verify.py`.
+   `3^214·(6^160·160!)^2 > 10^892` is re-checked numerically by `Verify.py`.
    Not stronger than cited.
 - **L1, L2, L4** are elementary and correct (L2 in the report has a harmless extra
    gcd remark; the statement `(q+1)/2 | σ(q^alpha)` is true because
@@ -210,7 +210,7 @@ tamper test (9/9) plus my independent recomputation support this.  Weak points f
    it and checked its numeric ingredients.
 - **L5** (total-inflow product): correct as a proof (re-derived in §3.5), **but it is
    not listed in the certificate's hypotheses array** (the certificate lists exactly
-   H0, H1, H2, L1–L4; `verify.py` hard-asserts that list) even though the
+   H0, H1, H2, L1–L4; `Verify.py` hard-asserts that list) even though the
    `alpha < 261` bound — and therefore the nine-element `alpha` domain — depends on
    it.  The report text does mention L5 and states its numeric predicates are
    machine-checked, but the claims bundle omits it.  **Gap flagged.**
@@ -227,7 +227,7 @@ tamper test (9/9) plus my independent recomputation support this.  Weak points f
 2. **H0/H1/H2 are imported theory** (correctly cited); the deliverable is genuinely
    conditional, as it states.
 3. **Report check-count error:** deep verifier gives 66 checks, report says 70.
-4. **Minor vacuous checks** in `verify.py` (§5.1) and the **unchecked `constants`
+4. **Minor vacuous checks** in `Verify.py` (§5.1) and the **unchecked `constants`
    block** in the certificate (§5.3) — documentation hygiene, not arithmetic errors.
 5. The "independent discovery corroboration / alternative smaller witnesses"
    paragraph in `REPORT.md` §1.4 is not part of the certificate; I spot-checked it:

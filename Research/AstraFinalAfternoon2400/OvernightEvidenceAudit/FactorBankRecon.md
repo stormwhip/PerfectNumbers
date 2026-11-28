@@ -4,13 +4,13 @@
 > Ubuntu at `/home/storm/opn/` (`facts.dat` 745,826,778 B, `facts.idx`
 > 1,322,332,128 B, matching the pinned sizes). No download is needed. The query
 > tool, exact protocol validation and the factor dumps for the blocked keys are
-> in `bank/` (see `bank/README_bank.md`, `bank/factor_dump.json`); the
+> in `bank/` (see `bank/READMEBank.md`, `bank/FactorDump.json`); the
 > reachability/cost analysis below is retained as the original task-12 record
 > and is superseded by that local execution.
 
 Recon only. **No huge file was downloaded.** The 666 MiB `checkfacts.txt.gz` was
 never fetched; only a 1 MB byte range (plus a 7.5 MB timing probe) and the small
-composite list `t1200.txt` (5,116,118 B) were downloaded. Two larger composite
+composite list `T1200.txt` (5,116,118 B) were downloaded. Two larger composite
 lists (`t1600.txt`, `t2300.txt`) were started in the background as an optional
 coverage cross-check and aborted when it became clear they were not needed;
 their partial files were deleted. All recorded metadata is in this directory and
@@ -39,7 +39,7 @@ re-checked offline by `FactorBankRecon.py`:
 
 ## Format (verified from the 1 MB range sample)
 
-`sample_1MB.gz` is a byte range of the gzip stream (single gzip member — no
+`Sample1MB.gz` is a byte range of the gzip stream (single gzip member — no
 random access: a gzip magic found near the tail is a false positive with invalid
 header flags). Inflation of the first 1 MB yields ≈ 2.44 MB and 83,503 lines; the
 first lines are
@@ -74,7 +74,7 @@ the blocked keys. Three independent positive signals:
    `σ(11^18) = 6115909044841454629`, `σ(6115909044841454629^16) = C301`, and it
    states that the C301 factors are now known. So `base = 6115909044841454629`
    is definitely inside Ochem's computation.
-2. **Small composite lists corroborate coverage.** `t1200.txt` (the list of
+2. **Small composite lists corroborate coverage.** `T1200.txt` (the list of
    first-appearing composites while targeting `N > 10^1200`) contains
    `6115909044841454629 30 <composite>` (so `σ(t^30)` was a roadblock), and 16
    lines with base `331` whose exponents include **130, 150, 172** — exactly

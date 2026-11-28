@@ -65,7 +65,7 @@ def main():
     print('found', len(found), 'missing', len(missing), flush=True)
     for q in missing:
         print('  p bits', q.bit_length(), 'p-1 bits', (q - 1).bit_length(), q)
-    (HERE / 'Work' / 'missing2.json').write_text(json.dumps(missing))
+    (HERE / 'Work' / 'Missing2.json').write_text(json.dumps(missing))
 
 
 if __name__ == '__main__':

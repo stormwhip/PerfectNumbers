@@ -133,7 +133,7 @@ def main():
     missing = sorted(need - set(chains))
     print('missing chains', len(missing), flush=True)
     pock = {}
-    pock_file = WORK / 'pock.json'
+    pock_file = WORK / 'Pock.json'
     if pock_file.exists():
         pock = {int(k): v for k, v in json.loads(pock_file.read_text()).items()}
         print('loaded existing pocklington', len(pock), flush=True)

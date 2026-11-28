@@ -16,8 +16,8 @@ first exponents strictly excluded.**
   66→10^2440, 72→10^2551, 78→10^2682.
 - Open (not claimed): `1,4,6,10,16,18,22,24,28,30`.
 - `Verify.py` EXIT 0 (170.7 s, 1883 ECPP + 121 Pocklington); `Recheck.py`
-  EXIT 0 (186.5 s, same floors/SHA). Logs `Work/verifyv2.log`,
-  `Work/recheckv2.log`.
+  EXIT 0 (186.5 s, same floors/SHA). Logs `Work/Verifyv2.log`,
+  `Work/Recheckv2.log`.
 - Earlier 5-fiber packet `Sealed7x34.json.gz`,
   SHA `b3ad1d54993975ea415682cb03ff0b2b8387e64e293176b5b0f04e51afc429f4`,
   remains valid and is superseded by v2 (strict superset of fibres).

@@ -13,7 +13,7 @@ The classifier is deterministic: ledger reference fields are read from every
 committed *Results.json and *Delta.json, missing targets are mapped through the
 scanner inventory, and a small curated table records the ten evidence gaps found
 in earlier work with their exact justification.  Outputs
-`missing_classified.json` and a ranked `Report.md`.
+`MissingClassified.json` and a ranked `Report.md`.
 
 Run:  python -I -S -B -X int_max_str_digits=0 Classify.py
 """
@@ -28,7 +28,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
-import frozen_io                                      # noqa: E402
+import FrozenIo                                      # noqa: E402
 REF_FIELDS = {"Proof", "ProofReference", "Proofs", "Certificate",
               "CertificateReference", "Certificates", "Verifier", "Verifiers",
               "IndependentReview", "IndependentReviews", "Replay", "EntryPoint",
@@ -262,8 +262,8 @@ def ast_discovery_only_import(path, module):
 
 
 def main():
-    scan = json.loads((HERE / "missing_references.json").read_text(encoding="utf-8"))
-    inv = json.loads((HERE / "reference_inventory.json").read_text(encoding="utf-8"))
+    scan = json.loads((HERE / "MissingReferences.json").read_text(encoding="utf-8"))
+    inv = json.loads((HERE / "ReferenceInventory.json").read_text(encoding="utf-8"))
     missing = scan["missing"]
     tracked = set(git("ls-tree", "-r", "--name-only", "HEAD").splitlines())
     objects = set()
@@ -472,7 +472,7 @@ def main():
                by_category={k: len(v) for k, v in by_cat.items()},
                direct_primary_missing=direct_primary_keys,
                s0=s0, s1=s1, s2=s2, classified=classified)
-    (HERE / "missing_classified.json").write_text(
+    (HERE / "MissingClassified.json").write_text(
         json.dumps(out, indent=1, sort_keys=True), encoding="utf-8")
     # ---- ranked Report.md ----------------------------------------------------
     L = []
@@ -491,7 +491,7 @@ def main():
              f"**{len(refs)}**")
     L.append(f"- missing local targets: **{len(classified)}** ("
              + ", ".join(f"{k}: {len(v)}" for k, v in sorted(by_cat.items()))
-             + "); full per-target data in `missing_classified.json`")
+             + "); full per-target data in `MissingClassified.json`")
     L.append("")
     L.append("## Severity S0 — BROKEN DOCUMENTED ENTRY POINT\n")
     if not s0:
@@ -584,7 +584,7 @@ def main():
     L.append("- The ten evidence gaps found in earlier work are classified: "
              + "; ".join(f"`{k}` → {CURATED[k]['category']}" for k in CURATED))
     L.append("- Every missing target and the full per-target citation/dependent "
-             "data are in `missing_classified.json`; re-running "
+             "data are in `MissingClassified.json`; re-running "
              "`python -I -S -B -X int_max_str_digits=0 Verify.py` reproduces "
              "these tables.")
     (HERE / "Report.md").write_text("\n".join(L) + "\n", encoding="utf-8")

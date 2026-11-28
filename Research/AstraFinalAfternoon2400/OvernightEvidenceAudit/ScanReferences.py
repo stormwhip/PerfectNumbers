@@ -13,8 +13,8 @@ Reference kinds extracted
   external     absolute non-repository paths (/home/..., /mnt/..., ...)
 
 Outputs (in this directory):
-  missing_references.json   every missing target with citing file:line and kind
-  reference_inventory.json  per-file extracted references (supporting data)
+  MissingReferences.json   every missing target with citing file:line and kind
+  ReferenceInventory.json  per-file extracted references (supporting data)
 
 Run:  python -I -S -B -X int_max_str_digits=0 ScanReferences.py
 """
@@ -29,7 +29,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
-import frozen_io                                      # noqa: E402
+import FrozenIo                                      # noqa: E402
 TEXT_EXT = {".md", ".py", ".sh", ".cpp", ".hpp", ".json", ".txt", ".csv",
             ".tsv", ".jsonl", ".yml"}
 SKIP_DIRS = {".git", "Build", ".venv", "__pycache__"}
@@ -306,9 +306,9 @@ def main():
                          scanned_text_files=len(text_files),
                          files_with_references=len(inventory)),
                missing=agg)
-    (HERE / "missing_references.json").write_text(
+    (HERE / "MissingReferences.json").write_text(
         json.dumps(out, indent=1, sort_keys=True), encoding="utf-8")
-    (HERE / "reference_inventory.json").write_text(
+    (HERE / "ReferenceInventory.json").write_text(
         json.dumps(inventory, indent=0, sort_keys=True), encoding="utf-8")
     print(f"scanned {len(text_files)} committed text files "
           f"({len(inventory)} have local references); "

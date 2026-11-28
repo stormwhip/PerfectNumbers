@@ -61,7 +61,7 @@ def main():
     primes = set(parent) | set(parent.values()) | root_primes
     print('union primes', len(primes), 'bits distribution',
           sorted({p.bit_length() // 16 * 16 for p in primes}), flush=True)
-    Path(__file__).with_name('union_edges.json').write_text(
+    Path(__file__).with_name('UnionEdges.json').write_text(
         json.dumps({'parent': {str(k): v for k, v in parent.items()},
                     'roots': sorted(root_primes),
                     'ecpp_keys': sorted(str(k) for k in ecpp)},

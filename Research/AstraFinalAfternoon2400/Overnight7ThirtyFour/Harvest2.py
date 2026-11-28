@@ -14,7 +14,7 @@ DIRS = ['AstraFinalAfternoon2400', 'NightSevenForest', 'Session20261126',
         'ThreeChainNext', 'RootFiveNext', 'GapSupply2400', 'MiddayFive',
         'FinalSprint', 'NightMerge', 'NightOrder', 'NightUniformReview',
         'NightFive', 'MiddaySupport', 'MiddayGraph', 'Three', 'P3I00193Review']
-OUT = Path(__file__).resolve().parent / 'union_edges2.json'
+OUT = Path(__file__).resolve().parent / 'UnionEdges2.json'
 ROOT_PRIME = 7
 
 

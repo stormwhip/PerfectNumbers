@@ -105,7 +105,7 @@ def verify_cert(r,c):
     require(q==r,'root mismatch')
 
 
-# ---- verify.py ----
+# ---- Verify.py ----
 def independent_chain(p,e,rs):
     if e%2:raise ValueError('even root required')
     A=tb.sigma(p,e);pe=p**e;kap=tb.kappa(p);U=profile(p).U(e)
@@ -389,7 +389,7 @@ def companion_rule(p,e,rs):
     return True
 
 
-# ---- verify.py ----
+# ---- Verify.py ----
 def coverage(rows):
     shards,old=audits(); old=set(old)
     for v in ['SupplierBatch/BatchAudit2400.json','IndicatorCapacity/Audit2400.json']:

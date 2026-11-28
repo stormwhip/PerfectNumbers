@@ -102,10 +102,10 @@ if __name__ == '__main__':
     import sys
     from pathlib import Path
     here = Path(__file__).resolve().parent
-    missing = json.loads((here / 'Work' / 'missing2.json').read_text())
+    missing = json.loads((here / 'Work' / 'Missing2.json').read_text())
     print('missing', len(missing), flush=True)
     pock = {}
-    old = here / 'Work' / 'pock.json'
+    old = here / 'Work' / 'Pock.json'
     if old.exists():
         pock = {int(k): v for k, v in json.loads(old.read_text()).items()}
         print('loaded existing', len(pock), flush=True)
@@ -121,6 +121,6 @@ if __name__ == '__main__':
     print('pocklington total', len(pock), 'solved', len(
         [p for p in missing if int(p) in pock]),
         'failed', [p for p in missing if int(p) not in pock], flush=True)
-    (here / 'Work' / 'pock.json').write_text(json.dumps(
+    (here / 'Work' / 'Pock.json').write_text(json.dumps(
         {str(k): {'factors': v['factors'], 'witness': v['witness']}
          for k, v in pock.items()}, separators=(',', ':')))

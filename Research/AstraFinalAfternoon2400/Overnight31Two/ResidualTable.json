@@ -16,7 +16,7 @@
   "exact_leaf_floor10": 1589,
   "both_strict": false,
   "gap10": 811,
-  "file": "best_4.json",
+  "file": "Best4.json",
   "sec_forest": 109.3,
   "sec_exact": 98.0
  },
@@ -36,7 +36,7 @@
   "exact_leaf_floor10": 2042,
   "both_strict": false,
   "gap10": 358,
-  "file": "best_6.json",
+  "file": "Best6.json",
   "sec_forest": 42.1,
   "sec_exact": 43.8
  },
@@ -57,7 +57,7 @@
   "exact_leaf_floor10": 1972,
   "both_strict": false,
   "gap10": 428,
-  "file": "best_130.json",
+  "file": "Best130.json",
   "sec_forest": 30.6,
   "sec_exact": 33.8
  },
@@ -77,7 +77,7 @@
   "exact_leaf_floor10": 2040,
   "both_strict": false,
   "gap10": 360,
-  "file": "best_150.json",
+  "file": "Best150.json",
   "sec_forest": 35.7,
   "sec_exact": 39.8
  },
@@ -98,7 +98,7 @@
   "exact_leaf_floor10": 2334,
   "both_strict": false,
   "gap10": 66,
-  "file": "best_172.json",
+  "file": "Best172.json",
   "sec_forest": 27.8,
   "sec_exact": 30.7
  },
@@ -119,7 +119,7 @@
   "exact_leaf_floor10": 1796,
   "both_strict": false,
   "gap10": 604,
-  "file": "best_178.json",
+  "file": "Best178.json",
   "sec_forest": 18.2,
   "sec_exact": 21.3
  },
@@ -138,7 +138,7 @@
   "exact_leaf_floor10": 1466,
   "both_strict": false,
   "gap10": 934,
-  "file": "best_222.json",
+  "file": "Best222.json",
   "sec_forest": 21.8,
   "sec_exact": 26.1
  },
@@ -157,7 +157,7 @@
   "exact_leaf_floor10": 1458,
   "both_strict": false,
   "gap10": 942,
-  "file": "best_240.json",
+  "file": "Best240.json",
   "sec_forest": 2.8,
   "sec_exact": 3.3
  },
@@ -177,7 +177,7 @@
   "exact_leaf_floor10": 1850,
   "both_strict": false,
   "gap10": 550,
-  "file": "best_250.json",
+  "file": "Best250.json",
   "sec_forest": 7.3,
   "sec_exact": 8.9
  },
@@ -197,7 +197,7 @@
   "exact_leaf_floor10": 2128,
   "both_strict": false,
   "gap10": 272,
-  "file": "best_280.json",
+  "file": "Best280.json",
   "sec_forest": 24.4,
   "sec_exact": 28.2
  },
@@ -216,7 +216,7 @@
   "exact_leaf_floor10": 2059,
   "both_strict": false,
   "gap10": 341,
-  "file": "best_282.json",
+  "file": "Best282.json",
   "sec_forest": 34.4,
   "sec_exact": 36.4
  }

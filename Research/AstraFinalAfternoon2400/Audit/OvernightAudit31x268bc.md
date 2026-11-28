@@ -1,7 +1,7 @@
 # Independent audit — `(31,268)` h=102: 319-base classification + second-base obstruction
 
 **Verdict: ACCEPT WITH SCOPE.** Every exclusion count and survivor total in
-`Overnight31-268b` and `Overnight31-268c` was independently re-derived and reproduced exactly.
+`Overnight31268B` and `Overnight31268C` was independently re-derived and reproduced exactly.
 Two non-numeric defects require correction before registration: (i) the claim that `LB(r,b)` is
 strictly increasing in `b` is **false** (22 adjacent violations), and the applicant monotonicity
 test does not establish tail exclusion — the tail result happens to be true and was proved here
@@ -20,14 +20,14 @@ writes. Reviewer environment: CPython 3.11.9, stdlib only, `python -I -S -B -X i
 
 | command | exit |
 |---|---|
-| `python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/Overnight31-268b/verify31_268b.py --quiet` | **0** (2470 checks) |
-| `python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/Overnight31-268c/verify31_268c.py --quiet` | **0** (1168 checks) |
-| `python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/Overnight31-268b/tamper31_268b.py` | **0** (6 mutations rejected) |
-| `python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/Overnight31-268c/tamper31_268c.py` | **0** (6 mutations rejected) |
-| `python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/OvernightAudit/audit31_268bc.py` | **0** (449,745 independent checks, 2 findings) |
+| `python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/Overnight31268B/Verify31268B.py --quiet` | **0** (2470 checks) |
+| `python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/Overnight31268C/Verify31268C.py --quiet` | **0** (1168 checks) |
+| `python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/Overnight31268B/Tamper31268B.py` | **0** (6 mutations rejected) |
+| `python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/Overnight31268C/Tamper31268C.py` | **0** (6 mutations rejected) |
+| `python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/OvernightAudit/Audit31268Bc.py` | **0** (449,745 independent checks, 2 findings) |
 
-Captured outputs: `OvernightAudit/applicant_b_verify.txt`, `applicant_c_verify.txt`,
-`applicant_b_tamper.txt`, `applicant_c_tamper.txt`, `audit31_268bc_output.txt`.
+Captured outputs: `OvernightAudit/ApplicantBVerify.txt`, `ApplicantCVerify.txt`,
+`ApplicantBTamper.txt`, `ApplicantCTamper.txt`, `Audit31268BcOutput.txt`.
 
 Artifact SHA-256 (first 16 hex): certificate b `2e1e797a30f07157` (matches the hash pinned in
 268c `frozen_reference`), verifier b `65c8f5e0991b48ea`, certificate c `851a8b56198a7f8e`,
@@ -88,7 +88,7 @@ divide `LB` on all 24,492 survivors) reproduced exactly; O2 itself remains a rea
 ## 3. Findings (to correct before registration)
 
 1. **Monotonicity claim is false; verifier tail argument is incomplete.** 268b REPORT §2 and
-   `verify31_268b.py` (lines 257-268) compute `cap` by scanning upward only while
+   `Verify31268B.py` (lines 257-268) compute `cap` by scanning upward only while
    `LB(r,b) <= 10^2400` and then check `r^2*sigma(cap+2) > sigma(cap)` as a "monotonicity"
    argument. The true ratio is
    `LB(b+2)/LB(b) = r^2 * (sigma(r^{b+2})/sigma(r^b)) * (g_b/g_{b+2})`,
@@ -98,7 +98,7 @@ divide `LB` on all 24,492 survivors) reproduced exactly; O2 itself remains a rea
    `10^2400`), so the survivor/exclusion result is true — but it was **not established by the
    shipped verifier**. Correct patch: extend the verifier to evaluate every legal `b <= bmax`
    (as the auditor did) instead of stopping at the first failure, and delete/replace the false
-   monotonicity sentences in the report. `verify31_268c.py` inherits the same first-failure `cap`
+   monotonicity sentences in the report. `Verify31268C.py` inherits the same first-failure `cap`
    computation (lines ~189-203); its conditional walks are boundary-only and also rely on the
    exhaustive (not shipped) hole check.
 2. **`e3 = 0` conditional survivor total is overstated by 305.** 268c certificate/report state
@@ -106,7 +106,7 @@ divide `LB` on all 24,492 survivors) reproduced exactly; O2 itself remains a rea
    Under the stated hypothesis `e3 = v_3(N) = 0` the witness `r = 3` is impossible (a witness
    `3^b || N` requires `b = e3 >= 4`), so the correct `e3=0` H>=4 total is the non-3 count
    **24,187**. No exclusion is affected; the conditional map should read
-   `e3=0 -> 24,187`, and `verify31_268c.py` should check that value (or the report must stop
+   `e3=0 -> 24,187`, and `Verify31268C.py` should check that value (or the report must stop
    calling 24,492 an `e3 = 0` survivor total).
 3. Minor: 268b REPORT §0 says "45 positive-Euler h <= 212" while §3 says "h <= 210"; the actual
    maximum is 210 (45 values either way). Harmless, but tighten.
@@ -129,6 +129,6 @@ divide `LB` on all 24,492 survivors) reproduced exactly; O2 itself remains a rea
 
 ## 5. Files
 
-`Research/AstraFinalAfternoon2400/OvernightAudit/audit31_268bc.py` (independent reimplementation)
-and `audit31_268bc_output.txt` (449,745-check PASS with the two findings), plus the four captured
+`Research/AstraFinalAfternoon2400/OvernightAudit/Audit31268Bc.py` (independent reimplementation)
+and `Audit31268BcOutput.txt` (449,745-check PASS with the two findings), plus the four captured
 applicant outputs. This receipt: `Research/AstraFinalAfternoon2400/Audit/OvernightAudit31x268bc.md`.

@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def main(f=78, head=32):
-    d = json.loads((HERE / 'union_edges.json').read_text())
+    d = json.loads((HERE / 'UnionEdges.json').read_text())
     parent = {int(k): v for k, v in d['parent'].items()}
     roots_set = set(d['roots'])
     nodes = set(parent) | set(parent.values()) | roots_set

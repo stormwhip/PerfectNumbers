@@ -23,15 +23,15 @@ closing only `(31,2)` first 16 and replayed it with the two acceptance entry poi
 
 ```text
 python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/ThirtyOne/ForestVerify.py \
-       Research/AstraFinalAfternoon2400/Overnight31Two/_test16.json.gz
+       Research/AstraFinalAfternoon2400/Overnight31Two/Test16.json.gz
   exit 0, closed=[16], open=142, ecpp=191, forest floor 2411 digits
 python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/Audit/Check31Forest.py \
-       Research/AstraFinalAfternoon2400/Overnight31Two/_test16.json.gz
+       Research/AstraFinalAfternoon2400/Overnight31Two/Test16.json.gz
   exit 0, PASS independent exact-sigma splitting and parity-capacity forest DP,
   initial count/tail (143,952), floor(log10) 2411
 ```
 
-Transcripts: `Logs/verify_test16_forestverify.txt`, `Logs/verify_test16_check31.txt`.
+Transcripts: `Logs/VerifyTest16Forestverify.txt`, `Logs/VerifyTest16Check31.txt`.
 `Seal.py` / `SealClosed.py` reproduce this sealing path for any forest (they recompute
 `C.validate_forest`, `C.Forest.lower` and `PivotCheck.exact_leaf` from the frozen row).
 Pocklington/Pratt rows are **not** usable: both acceptance verifiers authenticate primes
@@ -131,7 +131,7 @@ Consequently the honest statement is: **the residual 12 first fibers are not clo
 
 ## 5. Assets built this session (reusable, all discovery-side)
 
-1. **Live Ochem factor bank access.** Own C++ helper `qbank.cpp` (+`qbank`, compiled in WSL
+1. **Live Ochem factor bank access.** Own C++ helper `Qbank.cpp` (+`qbank`, compiled in WSL
    with g++) mmaps `/home/storm/opn/facts.idx` (1,322,332,128 B) and `facts.dat`
    (745,826,778 B), keyed by `<p> <a+1>` (factors of `sigma(p^a)` with powers of two removed)
    via the frozen 128-bit FNV/SplitMix hash. It answers the role the previous worker's
@@ -151,7 +151,7 @@ Consequently the honest statement is: **the residual 12 first fibers are not clo
    level is verified with the frozen `PrimeCheck.level` at generation time. Measured: random
    primes 70–300 bits in seconds (depth 1–12); 450-bit primes in ~166 s; a 142-digit
    (469-bit) residual was certified with a depth-10 chain in 460 s. Inventory:
-   **104 new certified chains, subjects up to 109 digits** (`ecpp_gen.json`, SHA-256
+   **104 new certified chains, subjects up to 109 digits** (`EcppGen.json`, SHA-256
    `fc3963d203ce1d54a08e657808b88e4aecce32b650b787729d96336b57ae0012`); each row is directly
    replayable by `ForestVerify.py`/`Check31Forest.py`. This is the missing tool that the
    earlier partial packets lacked, and it is available to other frontier workers
@@ -170,9 +170,9 @@ python -I -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/Overnight3
   # exit 0; Obstruction.json with caps and binding witnesses
 # pipeline proof (sealed re-run of a known accepted forest):
 python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/ThirtyOne/ForestVerify.py \
-       Research/AstraFinalAfternoon2400/Overnight31Two/_test16.json.gz           # exit 0
+       Research/AstraFinalAfternoon2400/Overnight31Two/Test16.json.gz           # exit 0
 python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/Audit/Check31Forest.py \
-       Research/AstraFinalAfternoon2400/Overnight31Two/_test16.json.gz           # exit 0
+       Research/AstraFinalAfternoon2400/Overnight31Two/Test16.json.gz           # exit 0
 ```
 
 ## 7. What would actually close (31,2)

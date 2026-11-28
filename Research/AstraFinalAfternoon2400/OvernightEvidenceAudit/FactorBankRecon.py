@@ -1,7 +1,7 @@
 """Part B: Ochem checkfacts factor-bank reachability, format and suitability.
 
 The network observations were recorded once with curl/gh and stored in this
-directory (`lirmm_head.txt`, `release_assets.json`, `sample_1MB.gz`, and the
+directory (`LirmmHead.txt`, `ReleaseAssets.json`, `Sample1MB.gz`, and the
 t1200/t1600/t2300 composite lists).  This script re-checks those recorded facts
 offline, verifies the file format from the local 1 MB sample, and computes the
 exact (base, cyclotomic-index) query lists that the blocked residual D-blocks of
@@ -21,7 +21,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
-import frozen_io                                      # noqa: E402
+import FrozenIo                                      # noqa: E402
 B = 10 ** 2400
 CHECKFACTS_SIZE = 698719834
 CHECKFACTS_SHA = "ff1e84b119949ffcce57b29616d57ed5d03793ad3e4f74f1b203ad0e809f4119"
@@ -52,14 +52,14 @@ def divisors_gt1(n):
 
 
 def section_reachability():
-    head = (HERE / "lirmm_head.txt").read_text(encoding="latin1")
+    head = (HERE / "LirmmHead.txt").read_text(encoding="latin1")
     m = re.search(r"HTTP/[\d.]+ (\d+)", head)
     assert m and m.group(1) == "200", head[:200]
     size = int(re.search(r"Content-Length:\s*(\d+)", head).group(1))
     assert size == CHECKFACTS_SIZE
     assert "Accept-Ranges: bytes" in head
     assert re.search(r"Last-Modified: .*2025", head)
-    assets = json.loads((HERE / "release_assets.json").read_text(encoding="utf-8"))
+    assets = json.loads((HERE / "ReleaseAssets.json").read_text(encoding="utf-8"))
     a = [x for x in assets["assets"] if x["name"] == "checkfacts.txt.gz"]
     assert len(a) == 1
     a = a[0]
@@ -92,7 +92,7 @@ def is_prime(n):
 
 
 def section_format():
-    raw = (HERE / "sample_1MB.gz").read_bytes()
+    raw = (HERE / "Sample1MB.gz").read_bytes()
     dec = zlib.decompressobj(16 + zlib.MAX_WBITS)
     text = dec.decompress(raw, 8 * 1024 * 1024).decode("latin1")
     lines = [ln for ln in text.splitlines() if ln.strip()]
@@ -165,7 +165,7 @@ def section_tfile_coverage():
     used here are the small composite lists, and only the fully downloaded one is
     counted)."""
     out = {}
-    for name, expected in (("t1200.txt", 5116118), ("t1600.txt", 15586125),
+    for name, expected in (("T1200.txt", 5116118), ("t1600.txt", 15586125),
                            ("t2300.txt", 48242377)):
         path = HERE / name
         if not path.is_file() or path.stat().st_size != expected:
@@ -181,7 +181,7 @@ def section_tfile_coverage():
                 residual_firsts_on_lines=sorted(set(exps) & set(spec["firsts"])))
         out[name] = info
     assert out, "no complete t-file downloaded"
-    t1200 = out.get("t1200.txt", {})
+    t1200 = out.get("T1200.txt", {})
     assert t1200.get("11,18", {}).get("entries", 0) >= 1
     assert t1200.get("31,2", {}).get("entries", 0) >= 1
     print("PASS B4 coverage evidence from the complete small composite lists:")
@@ -219,7 +219,7 @@ def main():
     out["queries"] = section_queries()
     out["tfile_coverage"] = section_tfile_coverage()
     out["cost"] = section_cost()
-    (HERE / "factor_bank_recon.json").write_text(
+    (HERE / "FactorBankRecon.json").write_text(
         json.dumps(out, indent=1, sort_keys=True), encoding="utf-8")
     print("FACTOR BANK RECON PASS")
     return out

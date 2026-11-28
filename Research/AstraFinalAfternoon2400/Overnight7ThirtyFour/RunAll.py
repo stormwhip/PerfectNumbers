@@ -38,9 +38,9 @@ def score(f, roots, owners, head):
 
 def main():
     CERTS.mkdir(parents=True, exist_ok=True)
-    results_path = WORK / 'results.json'
+    results_path = WORK / 'Results.json'
     results = json.loads(results_path.read_text()) if results_path.exists() else {}
-    start = WORK / 'best_78.json'
+    start = WORK / 'Best78.json'
     for f in FIBERS:
         if results.get(str(f)) and (CERTS / f'{f}.json').exists():
             cand = WORK / f'best_{f}.json'

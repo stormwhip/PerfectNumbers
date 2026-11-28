@@ -17,7 +17,7 @@ def load_all_ecpp():
     hp = HERE / 'ecpp_harvest.json'
     if hp.exists():
         db.update(json.loads(hp.read_text()))
-    gp = HERE / 'ecpp_gen.json'
+    gp = HERE / 'EcppGen.json'
     if gp.exists():
         gen = json.loads(gp.read_text())
         for k, v in gen.items():

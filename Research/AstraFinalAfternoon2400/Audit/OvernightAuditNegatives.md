@@ -5,8 +5,8 @@
   nothing committed by me).  My new files are only under
   `Research/AstraFinalAfternoon2400/OvernightAudit/` and this receipt.
 - **Audited deliverables:**
-  `Overnight3-12/{Report.md,Verify.py}`, `Overnight3-6/{Report.md,Verify.py}`,
-  `Overnight11-18/{Report.md,Verify.py}` (plus their certificates).  No discovery
+  `Overnight312/{Report.md,Verify.py}`, `Overnight36/{Report.md,Verify.py}`,
+  `Overnight1118/{Report.md,Verify.py}` (plus their certificates).  No discovery
   code was imported; the two frozen forest recurrences used for bound checks are my
   own transcriptions from the frozen Compose/PivotCheck conventions.
 - **Date:** 2026-11-28/29 (+08:00).
@@ -25,7 +25,7 @@ key or shard closure, and their machine-checked content is reproducible.  The on
 material update is on `(11,18)`: its stated *reason* (“missing
 discovery-and-factorization evidence”) was true for the **git-committed** tree, but
 the working tree now contains an **untracked** local factor bank plus a parallel
-packet (`Overnight11-18b`) that fully factors `D` for six of the 21 residuals and
+packet (`Overnight1118B`) that fully factors `D` for six of the 21 residuals and
 builds forests from it; I independently verified those forests are still
 **all < 10^2400**, so `(11,18)` remains OPEN, not reopened.
 
@@ -34,21 +34,21 @@ builds forests from it; I independently verified those forests are still
 All from the repository root, `python -I -S -B -X int_max_str_digits=0`:
 
 ```
-Research/AstraFinalAfternoon2400/Overnight3-12/Verify.py   -> EXIT 0  (~2.8 s)
-Research/AstraFinalAfternoon2400/Overnight3-6/Verify.py    -> EXIT 0  (~5.6 s)
-Research/AstraFinalAfternoon2400/Overnight11-18/Verify.py  -> EXIT 0  (~13 s)
+Research/AstraFinalAfternoon2400/Overnight312/Verify.py   -> EXIT 0  (~2.8 s)
+Research/AstraFinalAfternoon2400/Overnight36/Verify.py    -> EXIT 0  (~5.6 s)
+Research/AstraFinalAfternoon2400/Overnight1118/Verify.py  -> EXIT 0  (~13 s)
 ```
 
 My own audit scripts (from `OvernightAudit/`):
 
 ```
-python ... audit_neg_3x.py     -> EXIT 0  (148 independent checks)
-python ... audit_neg_1118.py   -> EXIT 0  (332 independent checks; ~1m53s)
+python ... AuditNeg3X.py     -> EXIT 0  (148 independent checks)
+python ... AuditNeg1118.py   -> EXIT 0  (332 independent checks; ~1m53s)
 ```
 
-Logs: `OvernightAudit/audit_neg_3x_output.txt`,
-`OvernightAudit/audit_neg_1118_output.txt`,
-`OvernightAudit/worker_{3x12,3x6,11x18}_verify_output.txt`.
+Logs: `OvernightAudit/AuditNeg3XOutput.txt`,
+`OvernightAudit/AuditNeg1118Output.txt`,
+`OvernightAudit/worker_{3x12,3x6,11x18}_VerifyOutput.txt`.
 
 ## 2. `(3,12)` — witness-family soundness and “coverage ≠ exclusion”
 
@@ -182,7 +182,7 @@ tests.  No key reopens.
 committed) now contains:
 - `OvernightEvidenceAudit/bank/` — a local factor bank whose table marks `D` as
   **fully factored** for `(11,18)` residuals `f = 1, 2, 4, 10, 22, 28`;
-- `Overnight11-18b/` — a parallel packet that uses those factorizations to build
+- `Overnight1118B/` — a parallel packet that uses those factorizations to build
   six full-fiber forests and attempts nested splits.
 
 I verified this parallel evidence myself: for the six, the recorded root products
@@ -190,7 +190,7 @@ reproduce `D` exactly, every large node has a frozen ECPP chain, and my own DP g
 full-fiber floors **515 / 1154 / 1298 / 1942 / 1772 / 1992** — i.e. **all strictly
 below 10^2400** (matching its report; `Verify21.py` exits 0).  Its split attempts
 leave open children `{1,2,4,6,10}` for F=10, `{1,2}` for F=22, `{1}` for F=28, so
-**no fiber is closed** and `verification.json` records `all_closed: false,
+**no fiber is closed** and `Verification.json` records `all_closed: false,
 closures: []`.
 
 **Reconciliation / verdict: OBSTRUCTION ACCEPTED WITH UPDATE.**  For

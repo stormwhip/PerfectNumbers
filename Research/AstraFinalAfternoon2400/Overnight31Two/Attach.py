@@ -22,7 +22,7 @@ import EcppGen
 
 B = 10 ** 2400
 CERT_CAP = 2 ** 64
-GENFILE = HERE / 'ecpp_gen.json'
+GENFILE = HERE / 'EcppGen.json'
 GEN = {}
 
 

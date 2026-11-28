@@ -4,13 +4,13 @@
   certificates; checked git branch (`overnight-frontier-2400`, HEAD 1ed12990,
   no branch switch, no commits, only untracked worker/audit dirs).
 - 2026-11-28 22:38 +08:00 — wrote and ran independent R1 audit
-  (`audit_r1_856.py`): 1980 checks, exit 0. Wrote and ran independent R2 audit
-  (`audit_r2_268.py`): 2216 checks, exit 0.
+  (`AuditR1856.py`): 1980 checks, exit 0. Wrote and ran independent R2 audit
+  (`AuditR2268.py`): 2216 checks, exit 0.
 - 2026-11-28 22:40 +08:00 — ran worker verifiers and tamper tests:
-  R1 `verify_certificate.py` exit 0; R1 `tamper_test.py` exit 0 (10/10);
-  R2 `verify.py` exit 0 (2526 checks); R2 `verify_deep_cofactor.py` exit 0
-  (66 checks - report claims 70); R2 `tamper_test.py` exit 0 (9/9).
-  Reviewed `verify.py` logic for vacuous checks/trusted values; checked theory
+  R1 `VerifyCertificate.py` exit 0; R1 `TamperTest.py` exit 0 (10/10);
+  R2 `Verify.py` exit 0 (2526 checks); R2 `VerifyDeepCofactor.py` exit 0
+  (66 checks - report claims 70); R2 `TamperTest.py` exit 0 (9/9).
+  Reviewed `Verify.py` logic for vacuous checks/trusted values; checked theory
   citations (`Proof856.md`, `Proof856Prefix.md`, `MultiplierWindows.md`,
   `VerificationPlan.md`, `PivotBuckets.md`, `ThirdBaseThree.md`,
   `PaidSquares.md`, `CloseEuler61.md`, `Euler61.md`, `Root31x268.md`).
@@ -21,20 +21,20 @@
   bundle; imported hypotheses; deep-verifier count 70 vs actual 66; minor
   vacuous checks).
 - 2026-11-28 23:11 +08:00 — claimed task-14 ((11,16) audit). Read REPORT.md,
-  certificate_11x16.json and verify11x16.py (logic only); read the frozen
+  Certificate11X16.json and Verify11X16.py (logic only); read the frozen
   (11,48) price method (Price48.md, PivotPrice48.py) for the port comparison.
 - 2026-11-28 23:15 +08:00 — ran frozen prior verifiers: Coverage.py, ForestPacket.py,
   SecondTree.py --verify (11 packets), Audit/Check11x16Seal25.py: all exit 0.
-  Ran worker verify11x16.py (exit 0, 15541 checks) and tamper11x16.py (exit 0, 7/7).
+  Ran worker Verify11X16.py (exit 0, 15541 checks) and Tamper11X16.py (exit 0, 7/7).
 - 2026-11-28 23:35 +08:00 — wrote/ran independent audit scripts:
-  `audit_11x16_a.py` (185 checks, exit 0): Pratt, domain 47/143/95, residual map,
+  `Audit11X16A.py` (185 checks, exit 0): Pratt, domain 47/143/95, residual map,
   price enumeration (matches F and candidate {121}), and the adversarial Euler
   allocation: the claimed inequality closes only i<=11 (f=52) / i<=35 (f=60),
   while i can reach d = 51/59; for alpha>=5 the Euler base pays, so the gap is
   alpha=1 with those i -> the two new closures are NOT established.
-  `audit_11x16_b.py` (15319 checks, exit 0): own State/Forest/exact_leaf/parity DP/
+  `Audit11X16B.py` (15319 checks, exit 0): own State/Forest/exact_leaf/parity DP/
   Seal25/ECPP replay of the 25 forests and 4 nested packets, all >10^2400.
-  `audit_11x16_c.py` (258 checks, exit 0): obstruction table + <=1e6 trial-division
+  `Audit11X16C.py` (258 checks, exit 0): obstruction table + <=1e6 trial-division
   completeness.
 - 2026-11-28 23:58 +08:00 — receipt written: ../Audit/OvernightAudit11x16.md.
   Verdict: REJECT the two new price closures as stated (Euler-allocation port
@@ -45,7 +45,7 @@
   and the frozen Root222 level docs; did not read worker discovery/packaging scripts.
 - 2026-11-29 00:10 +08:00 — ran both worker verifiers: VerifyBounds19222.py EXIT 0,
   CheckBounds19222.py EXIT 0 (fresh outputs reproduce the recorded ones).
-- 2026-11-29 00:35 +08:00 — wrote/ran audit_19x222.py (197 checks, exit 0):
+- 2026-11-29 00:35 +08:00 — wrote/ran Audit19X222.py (197 checks, exit 0):
   domains 53/144, 47/192, 36/146, 28/113, 14/60, 10/44; SHA-pinned reduction to
   the five branches with all 12 used overlay exclusions independently re-priced
   (>10^2400, via embedded ECPP+Pocklington); five branch bounds 1605/2224/1714/
@@ -58,11 +58,11 @@
   unasserted second/third domain counts; g undecidable so lemma conditional).
   Task-20 marked complete.
 - 2026-11-29 01:10 +08:00 — claimed task-22 (three NEGATIVE reports). Read
-  Overnight3-12/3-6/11-18 Report.md + Verify.py + certificates and the frozen
+  Overnight312/3-6/11-18 Report.md + Verify.py + certificates and the frozen
   theory docs; did not read worker discovery scripts.
 - 2026-11-29 01:20 +08:00 — ran all three Verify.py: (3,12) EXIT 0 (~2.8 s),
   (3,6) EXIT 0 (~5.6 s), (11,18) EXIT 0 (~13 s).
-- 2026-11-29 02:10 +08:00 — wrote/ran audit_neg_3x.py (148 checks, exit 0):
+- 2026-11-29 02:10 +08:00 — wrote/ran AuditNeg3X.py (148 checks, exit 0):
   (3,12) reconstruction/branch sizes (1155/1222/1139 XD digits), candidate
   tables 257/347/801 <= coverage bounds 614/562/1723, witness-family logic and
   the universal e=36 witness for ALL 1405 candidate bases, survivor counts
@@ -71,11 +71,11 @@
   identities, 19+1 committed packets, missing files (Rough256.py/Inverse256.py/
   TopBlocks.md) absent from all refs, W1 9585x98 = 838930 exact pairs and exact
   Phi_37 checks.
-- 2026-11-29 02:30 +08:00 — wrote/ran audit_neg_1118.py (332 checks, exit 0):
+- 2026-11-29 02:30 +08:00 — wrote/ran AuditNeg1118.py (332 checks, exit 0):
   domain 37/127, residual 21, X*D floor10 table 56..1972 and X*D<10^1986<B,
   empty-forest identity, small roots/improved bounds, 15 accepted forests
   (max gain 1879, floor 3395) + nested f=9; committed inventory; PROMINENT:
-  untracked bank + Overnight11-18b evidence independently verified (six D
+  untracked bank + Overnight1118B evidence independently verified (six D
   fully factored, full-fiber floors 515/1154/1298/1942/1772/1992 all <B; open
   split children {1,2,4,6,10}/{1,2}/{1}; max open floor 2393) -> no key
   reopened, but (11,18) obstruction wording must be read as "missing COMMITTED
@@ -86,10 +86,10 @@
   reopens a key. Task-22 marked complete.
 - 2026-11-29 00:12 +08:00 — claimed task-28 (fact-check Overnight2400/REPORT.md).
   Audited version sha256 912a9b83a1c638a7dc0d6a90cda7c5ae01d9f00c32754232837c013f23b3e0cd
-  (no refresh had landed by 00:12). Wrote/ran audit_report_factcheck.py: 95 checks,
+  (no refresh had landed by 00:12). Wrote/ran AuditReportFactcheck.py: 95 checks,
   2 hard failures (both corrections: bank labels 30/26/4 vs artefact 20/16/4;
   §4.3 391 vs certificate 389), 11 soft warnings. Verified: 47 long SHA-256
-  (all matched at audit start; Overnight3-6/Certificate.json is a generated file
+  (all matched at audit start; Overnight36/Certificate.json is a generated file
   embedding the mutable Results.json hash -> regenerated 09506b00 on replay), 33
   truncated hashes, all referenced paths, ledger (3072/3031/41/50/33,
   INCOMPLETE_FRONTIER, HEAD 851/848, worktree now 858/855 with 2 later corrected

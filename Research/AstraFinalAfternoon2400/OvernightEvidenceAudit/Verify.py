@@ -135,8 +135,8 @@ def main():
     assert fb["format"]["groups_checked"] > 50
     for key in ("11,18", "31,2", "7,34"):
         assert key in fb["queries"] and fb["queries"][key]["n_pairs"] >= 12
-    assert fb["tfile_coverage"]["t1200.txt"]["11,18"]["entries"] >= 1
-    assert fb["tfile_coverage"]["t1200.txt"]["31,2"]["entries"] >= 1
+    assert fb["tfile_coverage"]["T1200.txt"]["11,18"]["entries"] >= 1
+    assert fb["tfile_coverage"]["T1200.txt"]["31,2"]["entries"] >= 1
     cost = fb["cost"]
     assert cost["eta_lirmm_hours"] > 3 and cost["eta_github_hours"] > 5
     print("PASS B-verify: reachability metadata, format sample, query lists and "
@@ -185,15 +185,15 @@ def main():
                         "~21-42 kB/s (~4.5-9 h) from this environment.",
         },
         "evidence": {
-            "missing_references.json": hfile(HERE / "missing_references.json"),
-            "reference_inventory.json": hfile(HERE / "reference_inventory.json"),
-            "missing_classified.json": hfile(HERE / "missing_classified.json"),
+            "MissingReferences.json": hfile(HERE / "MissingReferences.json"),
+            "ReferenceInventory.json": hfile(HERE / "ReferenceInventory.json"),
+            "MissingClassified.json": hfile(HERE / "MissingClassified.json"),
             "Report.md": hfile(HERE / "Report.md"),
             "FactorBankRecon.md": hfile(HERE / "FactorBankRecon.md"),
-            "factor_bank_recon.json": hfile(HERE / "factor_bank_recon.json"),
-            "lirmm_head.txt": hfile(HERE / "lirmm_head.txt"),
-            "release_assets.json": hfile(HERE / "release_assets.json"),
-            "sample_1MB.gz": hfile(HERE / "sample_1MB.gz"),
+            "FactorBankRecon.json": hfile(HERE / "FactorBankRecon.json"),
+            "LirmmHead.txt": hfile(HERE / "LirmmHead.txt"),
+            "ReleaseAssets.json": hfile(HERE / "ReleaseAssets.json"),
+            "Sample1MB.gz": hfile(HERE / "Sample1MB.gz"),
         },
         "scripts": {name: hfile(HERE / name) for name in (
             "ScanReferences.py", "Classify.py", "FactorBankRecon.py",

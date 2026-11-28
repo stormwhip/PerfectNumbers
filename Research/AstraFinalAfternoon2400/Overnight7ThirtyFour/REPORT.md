@@ -152,8 +152,8 @@ open because their certified forests are short of `10^2400` (e.g. f=30 reached
 | `Verify.py` | primary stdlib-only verifier (independent domain + 2 recurrences + authentication) |
 | `Recheck.py` | independent second replay on frozen sealed machinery |
 | `Work/certs/*.json` | per-fiber forest certificates (roots/owners/head/bounds) |
-| `Work/verifyv2.log`, `Work/recheckv2.log` | exact v2 acceptance logs (exit 0) |
-| `Work/verify6.log`, `Work/recheck4.log` | v1 acceptance logs (exit 0) |
+| `Work/Verifyv2.log`, `Work/Recheckv2.log` | exact v2 acceptance logs (exit 0) |
+| `Work/Verify6.log`, `Work/Recheck4.log` | v1 acceptance logs (exit 0) |
 | `Harvest.py`/`Harvest3.py` + `union_edges*.json` | harvested activation-edge / ECPP pools (discovery only) |
 | `FastGrow.py`, `FastForest.py`, `FactorOracle.py`, `RootBank.py`, `Pock.py`, `Sealer.py` | discovery/sealing (never used by acceptance) |
 | `PROGRESS.md` | running progress log |

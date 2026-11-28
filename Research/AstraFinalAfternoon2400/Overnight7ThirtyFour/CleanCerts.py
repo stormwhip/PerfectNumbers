@@ -27,7 +27,7 @@ def main(head=64):
         rows = {(7, 34), (T, f)}
         roots = [int(x) for x in d['roots']]
         bad = set(int(x) for x in json.loads(
-            (HERE / 'Work' / 'badprimes.json').read_text()))
+            (HERE / 'Work' / 'Badprimes.json').read_text()))
         roots = [r for r in roots if r not in bad]
         owners = {int(q): int(z) for q, z in d['owners']}
         forbidden = {7, T, 19}

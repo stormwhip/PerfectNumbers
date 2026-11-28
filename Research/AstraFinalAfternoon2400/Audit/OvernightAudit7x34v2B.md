@@ -1,7 +1,7 @@
 # Independent second-reviewer audit: (7,34) v2 sealed packet
 
 **Task `task-33`** (owner `root3-856`, branch `overnight-frontier-2400`, no commits). Audit
-artifacts: `Research/AstraFinalAfternoon2400/OvernightAudit/audit7x34.py` and its run log.
+artifacts: `Research/AstraFinalAfternoon2400/OvernightAudit/Audit7X34.py` and its run log.
 This receipt: `Research/AstraFinalAfternoon2400/Audit/OvernightAudit7x34v2B.md`.
 
 **VERDICT: VERIFIED_CONDITIONAL** -- the sealed packet's 11/21 first-fiber claim, both strict
@@ -33,7 +33,7 @@ claims under them.
 
 ## 3. What the reviewer recomputed (own code, no worker code)
 
-`audit7x34.py` re-implements, from scratch:
+`Audit7X34.py` re-implements, from scratch:
 
 1. deterministic 64-bit MR and an independent **projective ECPP level replay** (own point
    arithmetic and Hasse/projective checks) for all ECPP chains;
@@ -106,7 +106,7 @@ fiber is an independent strict exclusion of its own exact prefix.
 
 ```text
 python -I -S -B -X int_max_str_digits=0 \
-  Research/AstraFinalAfternoon2400/OvernightAudit/audit7x34.py \
+  Research/AstraFinalAfternoon2400/OvernightAudit/Audit7X34.py \
   Research/AstraFinalAfternoon2400/Overnight7ThirtyFour/Sealed7x34v2.json.gz
 -> exit 0 in 170.4 s
    11/11 per-first PASS lines: both recurrences strict, floors exactly the table above
@@ -138,13 +138,13 @@ python -I -S -B -X int_max_str_digits=0 \
 | item | sha256 |
 |---|---|
 | sealed packet | `aaed0fcdc5b9b2be1f149a028caafeb7626fb2add6475a7e12ef54c5e64f86a9` |
-| `OvernightAudit/audit7x34.py` | `6c071d9dc29375acdaa04d2864fde42aa752c7baeef2c27df202696867358f9b` |
-| `OvernightAudit/audit7x34_run.log` | `d073bca3b9206c52a42fde5a6b9a4de3a19cb361f16da86612d3baec0a71b079` |
+| `OvernightAudit/Audit7X34.py` | `6c071d9dc29375acdaa04d2864fde42aa752c7baeef2c27df202696867358f9b` |
+| `OvernightAudit/Audit7X34Run.log` | `d073bca3b9206c52a42fde5a6b9a4de3a19cb361f16da86612d3baec0a71b079` |
 
 Corroboration only (not acceptance evidence): the worker's own `Verify.py` was replayed after
 this audit and also exited 0 in 170.9 s with the same floors/OPEN set and 1883/121 auth counts
-(`OvernightAudit/worker_verify7x34.log`). The acceptance evidence for this receipt is the
-reviewer's independent `audit7x34.py` run above.
+(`OvernightAudit/WorkerVerify7X34.log`). The acceptance evidence for this receipt is the
+reviewer's independent `Audit7X34.py` run above.
 
-Audit code: `OvernightAudit/audit7x34.py` (stdlib only; own MR/ECPP/Pocklington/domain/both
-recurrences). Run log: `OvernightAudit/audit7x34_run.log` (exit 0, 170.4 s).
+Audit code: `OvernightAudit/Audit7X34.py` (stdlib only; own MR/ECPP/Pocklington/domain/both
+recurrences). Run log: `OvernightAudit/Audit7X34Run.log` (exit 0, 170.4 s).

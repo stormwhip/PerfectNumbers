@@ -13,7 +13,7 @@ from MaskedForest import exact_absence_bound
 
 T = 77192844961
 HERE = Path(__file__).resolve().parent
-BAD = set(int(x) for x in json.loads((HERE / 'Work' / 'badprimes.json').read_text()))
+BAD = set(int(x) for x in json.loads((HERE / 'Work' / 'Badprimes.json').read_text()))
 
 
 def prune(owners, banned):

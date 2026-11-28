@@ -14,7 +14,7 @@ def main(path):
         big.add(int(z))
     big |= set(cert['roots'])
     big = {p for p in big if p >= 2 ** 64}
-    u2 = json.loads((HERE / 'union_edges2.json').read_text())
+    u2 = json.loads((HERE / 'UnionEdges2.json').read_text())
     keys = set(int(k) for k in u2['ecpp_keys'])
     miss = big - keys
     print('forest', path, 'nodes', len(big), 'has ecpp', len(big) - len(miss),
@@ -22,7 +22,7 @@ def main(path):
     if miss:
         print('missing bit lengths', sorted(p.bit_length() for p in miss)[:40],
               flush=True)
-        (HERE / 'Work' / 'missing_ecpp.json').write_text(
+        (HERE / 'Work' / 'MissingEcpp.json').write_text(
             json.dumps(sorted(miss)))
 
 

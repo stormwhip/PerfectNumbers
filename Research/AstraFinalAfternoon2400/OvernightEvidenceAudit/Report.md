@@ -4,7 +4,7 @@ Generated deterministically by `ScanReferences.py` + `Classify.py` (stdlib only)
 
 - committed paths indexed: **21779**; text files scanned: **2549**; files with local references: **1578**
 - ledgers parsed: **20**; ledger reference fields: **3849**
-- missing local targets: **417** (COSMETIC: 21, DISCOVERY-ONLY: 389, VERIFIER-MISSING: 7); full per-target data in `missing_classified.json`
+- missing local targets: **417** (COSMETIC: 21, DISCOVERY-ONLY: 389, VERIFIER-MISSING: 7); full per-target data in `MissingClassified.json`
 
 ## Severity S0 — BROKEN DOCUMENTED ENTRY POINT
 
@@ -659,4 +659,4 @@ Impact: does not affect the replay of the three accepted full keys ((31,6) price
 
 - No accepted ledger entry has lost its primary verifier, certificate or proof document (S1 empty).
 - The ten evidence gaps found in earlier work are classified: `AtomTradeoff.py` → DISCOVERY-ONLY; `AuditPairCap12.py` → DISCOVERY-ONLY; `PairCap12.py` → DISCOVERY-ONLY; `InverseBoundary12.py` → DISCOVERY-ONLY; `Inverse150.md` → COSMETIC; `Rough256.py` → DISCOVERY-ONLY; `Inverse256.py` → DISCOVERY-ONLY; `TopBlocks.md` → DISCOVERY-ONLY; `ProbeForest.py` → DISCOVERY-ONLY; `TrialForest-*-None-*.json` → DISCOVERY-ONLY; `/home/storm/opn` → DISCOVERY-ONLY; `D11.json.gz` → DISCOVERY-ONLY; `LowOne.json.gz` → DISCOVERY-ONLY; `RootNet1.json.gz` → DISCOVERY-ONLY; `MergedLow2.json.gz` → DISCOVERY-ONLY; `DeepPrimary2.json.gz` → DISCOVERY-ONLY; `PartialTwo.json.gz` → DISCOVERY-ONLY; `Check31Masks` → VERIFIER-MISSING; `AuditSummary2400.json` → COSMETIC; `AuditTeichmuller2400.json` → COSMETIC; `RemainingBeforeGapSupply2400.json` → COSMETIC
-- Every missing target and the full per-target citation/dependent data are in `missing_classified.json`; re-running `python -I -S -B -X int_max_str_digits=0 Verify.py` reproduces these tables.
+- Every missing target and the full per-target citation/dependent data are in `MissingClassified.json`; re-running `python -I -S -B -X int_max_str_digits=0 Verify.py` reproduces these tables.

@@ -36,14 +36,14 @@ BADPRIMES = set()
 
 def load_badprimes():
     global BADPRIMES
-    p = HERE / 'Work' / 'badprimes.json'
+    p = HERE / 'Work' / 'Badprimes.json'
     if p.exists():
         BADPRIMES = set(int(x) for x in json.loads(p.read_text()))
 
 
 def oracle_load():
     global ORACLE_PATH
-    ORACLE_PATH = HERE / 'Work' / 'factor_cache.json'
+    ORACLE_PATH = HERE / 'Work' / 'FactorCache.json'
     if ORACLE_PATH.exists():
         raw = json.loads(ORACLE_PATH.read_text())
         for k, v in raw.items():
@@ -74,11 +74,11 @@ def load():
         return
     oracle_load()
     load_badprimes()
-    d = json.loads((HERE / 'union_edges.json').read_text())
+    d = json.loads((HERE / 'UnionEdges.json').read_text())
     PARENT = {int(k): v for k, v in d['parent'].items()}
     ROOTSET = set(d['roots']) | set(FIXED)
     nodes = set(PARENT) | set(PARENT.values()) | ROOTSET
-    p2 = HERE / 'union_edges2.json'
+    p2 = HERE / 'UnionEdges2.json'
     if p2.exists():
         d2 = json.loads(p2.read_text())
         nodes |= set(int(x) for x in d2.get('nodes', ()))
@@ -121,7 +121,7 @@ class Grow:
             if D % p == 0:
                 roots.add(p)
         # medium compelled primes found by RootBank discovery
-        rb = HERE / 'Work' / 'root_bank.json'
+        rb = HERE / 'Work' / 'RootBank.json'
         if rb.exists():
             bank = json.loads(rb.read_text())
             for p in bank.get(str(f), {}):

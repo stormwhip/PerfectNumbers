@@ -72,7 +72,7 @@ def main():
                                   for w in wit]}), flush=True)
     (HERE / 'Obstruction.json').write_text(json.dumps(table, indent=1))
     # ECPP inventory
-    gen = json.loads((HERE / 'ecpp_gen.json').read_text())
+    gen = json.loads((HERE / 'EcppGen.json').read_text())
     inv = sorted((len(str(k)), len(v)) for k, v in gen.items())
     print('generated chains', len(gen), 'max subject digits', max(d for d, _ in inv) if inv else 0)
     print('digit histogram', {d: sum(1 for x, _ in inv if x == d) for d in sorted({x for x, _ in inv})})

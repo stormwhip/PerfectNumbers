@@ -196,7 +196,7 @@ if __name__ == '__main__':
     HERE = Path(__file__).resolve().parent
     maxD = int(sys.argv[1]) if len(sys.argv) > 1 else 420
     cps = class_polynomials(maxD, 6, verbose=True)
-    (HERE / 'classpolys.json').write_text(json.dumps({str(k): v for k, v in cps.items()}))
+    (HERE / 'Classpolys.json').write_text(json.dumps({str(k): v for k, v in cps.items()}))
     print('stored', len(cps), 'class polynomials')
     # self-test: all coefficients integral and constant term via known small D
     import sympy

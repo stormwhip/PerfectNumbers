@@ -79,7 +79,7 @@ def factor_sigma_cached(z, e, budget=1.2):
 
 
 def load():
-    d = json.loads((HERE / 'union_edges.json').read_text())
+    d = json.loads((HERE / 'UnionEdges.json').read_text())
     return ({int(k): v for k, v in d['parent'].items()}, set(d['roots']))
 
 

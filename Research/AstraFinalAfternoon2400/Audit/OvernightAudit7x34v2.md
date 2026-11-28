@@ -15,9 +15,9 @@ ledger/doc edited, nothing committed; writes only under `OvernightAudit/` + this
 |---|---|
 | worker `Verify.py Sealed7x34v2.json.gz` | **0** (11/21, OPEN 10, min floor 10^2402, ECPP 1883 / Pocklington 121) |
 | worker `Recheck.py Sealed7x34v2.json.gz` | **0** (same floors/open set, sha `aaed0fcd…f86a9`) |
-| my delta audit `OvernightAudit/audit_7x34_v2.py` | **0** (299,147 checks) |
+| my delta audit `OvernightAudit/Audit7X34V2.py` | **0** (299,147 checks) |
 
-Logs: `OvernightAudit/worker_7x34v2_{verify,recheck}.txt`, `audit_7x34_v2_output.txt`.
+Logs: `OvernightAudit/worker_7x34v2_{verify,recheck}.txt`, `Audit7X34V2Output.txt`.
 
 ## 2. What I recomputed (delta over my v1 audit)
 
@@ -73,5 +73,5 @@ acyclic, reachable; heads 64 or 96); each bound is a strict unrounded integer `>
 
 ## 6. Files
 
-`OvernightAudit/audit_7x34_v2.py` (SHA-256 `079801441cdf25a8a9de9d2d557f5ff43f8f8099658869b5f4317edf49c77cbe`)
+`OvernightAudit/Audit7X34V2.py` (SHA-256 `079801441cdf25a8a9de9d2d557f5ff43f8f8099658869b5f4317edf49c77cbe`)
 and its output; worker logs; this receipt `Audit/OvernightAudit7x34v2.md`.

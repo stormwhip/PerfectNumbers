@@ -1,6 +1,6 @@
 """Discovery: deep partial factorisation of a specific list of sigma emissions.
 
-Appends discovered prime factors to Work/factor_cache.json so that FastGrow can
+Appends discovered prime factors to Work/FactorCache.json so that FastGrow can
 attach them on the next growth pass.
 """
 import json
@@ -17,7 +17,7 @@ from FactorOracle import factor_partial
 from FastForest import sigma_odd
 
 HERE = Path(__file__).resolve().parent
-CACHE = HERE / 'Work' / 'factor_cache.json'
+CACHE = HERE / 'Work' / 'FactorCache.json'
 
 
 def main(emissions, budget):

@@ -17,13 +17,13 @@ edited, nothing committed; new files only under `OvernightAudit/` and this recei
 |---|---|
 | `python -I -S -B -X int_max_str_digits=0 .../Overnight7ThirtyFour/Verify.py .../Sealed7x34.json.gz` (worker) | **0** (96.6 s) |
 | `python -I -S -B -X int_max_str_digits=0 .../Overnight7ThirtyFour/Recheck.py .../Sealed7x34.json.gz` (worker) | **0** (108.3 s) |
-| `python -I -S -B -X int_max_str_digits=0 .../OvernightAudit/audit_7x34_packet.py` (mine, packet) | **0** (132,536 checks) |
-| `python -I -S -B -X int_max_str_digits=0 .../OvernightAudit/audit_7x34_frozen.py` (mine, frozen 57) | **0** (278,124 checks) |
+| `python -I -S -B -X int_max_str_digits=0 .../OvernightAudit/Audit7X34Packet2.py` (mine, packet) | **0** (132,536 checks) |
+| `python -I -S -B -X int_max_str_digits=0 .../OvernightAudit/Audit7X34Frozen.py` (mine, frozen 57) | **0** (278,124 checks) |
 | frozen replays `Propagation/Verify34Forest.py` (packets a–f, a replayed in chunks) and `Verify34Masks.py` | **0** (all 52 frozen forests = 25+18+5+2+1+1, both recurrences, ECPP labels; masks 6 records → 5 firsts) |
 
 Captured logs: `OvernightAudit/worker_7x34_{verify,recheck}.txt`,
 `OvernightAudit/audit_7x34_{packet,frozen}_output.txt`,
-`OvernightAudit/frozen_7x34_replay_*.txt`, `frozen_7x34_masks.txt`.
+`OvernightAudit/frozen_7x34_replay_*.txt`, `Frozen7X34Masks.txt`.
 
 ## 2. What I recomputed independently (frozen side first)
 
@@ -98,5 +98,5 @@ closure empties 0 shards. The packet claims PARTIAL and does not claim key/shard
 
 ## 5. Files
 
-`OvernightAudit/audit_7x34_packet.py`, `audit_7x34_frozen.py`, `replay_34_chunk.py` and their
+`OvernightAudit/Audit7X34Packet2.py`, `Audit7X34Frozen.py`, `Replay34Chunk.py` and their
 output/logs; this receipt `Audit/OvernightAudit7x34B.md`.

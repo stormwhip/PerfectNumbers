@@ -1,10 +1,10 @@
-# Audit receipt — `Overnight3-856` (`Q_s = 2·3^s − 1`, window 680 ≤ s ≤ 856)
+# Audit receipt — `Overnight3856` (`Q_s = 2·3^s − 1`, window 680 ≤ s ≤ 856)
 
 - **Task:** team task-9, independent adversarial audit (auditor `auditor-one`).
 - **Repository:** `E:\PerfectNumbers`, branch `overnight-frontier-2400` (not switched,
   nothing committed: `git status` shows only untracked directories, HEAD `1ed12990`).
-- **Audited deliverable:** `Research/AstraFinalAfternoon2400/Overnight3-856/`
-  (`REPORT.md`, `certificate.json`).  The worker's builder/discovery code was **not**
+- **Audited deliverable:** `Research/AstraFinalAfternoon2400/Overnight3856/`
+  (`REPORT.md`, `Certificate.json`).  The worker's builder/discovery code was **not**
   read or imported; only the published report/certificate and my own arithmetic were used.
 - **Date:** 2026-11-28/29 (+08:00).
 - **Verdict: ACCEPT WITH SCOPE.**
@@ -19,32 +19,32 @@
 
 | file | SHA-256 | matches REPORT.md? |
 |---|---|---|
-| `certificate.json` | `4d53f948427a10f4a29c87a097a4febddc3c28fb08c3b30b44361ec598ec714a` | yes |
-| `verify_certificate.py` | `d2d58ca186a04002803cc3ee32aadc0a9cdb7b163303de16e84ace23793b3f98` | yes |
-| `tamper_test.py` | `2568a0d2c2b3299e26515c31b53f499299aecb4214a07886eb1026a36b6f1306` | yes |
+| `Certificate.json` | `4d53f948427a10f4a29c87a097a4febddc3c28fb08c3b30b44361ec598ec714a` | yes |
+| `VerifyCertificate.py` | `d2d58ca186a04002803cc3ee32aadc0a9cdb7b163303de16e84ace23793b3f98` | yes |
+| `TamperTest.py` | `2568a0d2c2b3299e26515c31b53f499299aecb4214a07886eb1026a36b6f1306` | yes |
 
 ## 2. Exact commands and exit statuses
 
-From `Research/AstraFinalAfternoon2400/Overnight3-856/`:
+From `Research/AstraFinalAfternoon2400/Overnight3856/`:
 
 ```
-python -I -S -B -X int_max_str_digits=0 verify_certificate.py certificate.json
+python -I -S -B -X int_max_str_digits=0 VerifyCertificate.py Certificate.json
     -> EXIT 0   (all PASS lines; prints "EXIT 0"; cert sha256 echoed correctly)
-python -I -S -B -X int_max_str_digits=0 tamper_test.py
+python -I -S -B -X int_max_str_digits=0 TamperTest.py
     -> EXIT 0   ("PASS: all 10 mutations rejected")
 ```
 
 My own audit (from `Research/AstraFinalAfternoon2400/OvernightAudit/`):
 
 ```
-python -I -S -B -X int_max_str_digits=0 audit_r1_856.py ../Overnight3-856/certificate.json
+python -I -S -B -X int_max_str_digits=0 AuditR1856.py ../Overnight3856/Certificate.json
     -> EXIT 0   ("AUDIT R1: ALL 1980 INDEPENDENT CHECKS PASSED")
 ```
 
-Logs kept here: `OvernightAudit/audit_r1_856.py`,
-`OvernightAudit/r1_audit_output.txt`,
-`OvernightAudit/worker_r1_verify_output.txt`,
-`OvernightAudit/worker_r1_tamper_output.txt`.
+Logs kept here: `OvernightAudit/AuditR1856.py`,
+`OvernightAudit/R1AuditOutput.txt`,
+`OvernightAudit/WorkerR1VerifyOutput.txt`,
+`OvernightAudit/WorkerR1TamperOutput.txt`.
 
 ## 3. What I recomputed myself (stdlib only, own code, no worker imports)
 
@@ -94,7 +94,7 @@ Logs kept here: `OvernightAudit/audit_r1_856.py`,
 
 ## 4. Worker verifier and tamper test (run, not relied on)
 
-`verify_certificate.py` recomputes the index lists, family membership and every
+`VerifyCertificate.py` recomputes the index lists, family membership and every
 certificate integer itself (deterministic MR for divisors, exact `Q_s` arithmetic,
 Fermat witnesses) and only asserts the certificate's declared scope strings — it does
 not take any certificate-supplied number on trust for the arithmetic.  Its 10-mutation

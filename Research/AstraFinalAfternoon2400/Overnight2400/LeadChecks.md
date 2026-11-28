@@ -13,10 +13,10 @@ prime exists in that window. Conditional only; no key/shard closure.
 
 Lead checks (2026-11-28):
 
-* `python -I -S -B -X int_max_str_digits=0 verify_certificate.py certificate.json`
+* `python -I -S -B -X int_max_str_digits=0 VerifyCertificate.py Certificate.json`
   -> exit 0. PASS lines: 177 indices re-derived; 90 family/87 remainder; every
   Q_s composite; 81 explicit prime divisors; 87 base-2 Fermat witnesses.
-* `python tamper_test.py` -> exit 0, all 10 mutations rejected.
+* `python TamperTest.py` -> exit 0, all 10 mutations rejected.
 * Independent lead recomputation (plain Python, not worker code) for a sample:
   * s in {680,691,692,740,743,800}: `pow(2,Q_s-1,Q_s) != 1` (all True).
   * (683,29), (684,127), (699,189571801), (710,33413134491943),
@@ -41,11 +41,11 @@ shard closure.
 
 Lead checks (2026-11-28):
 
-* `python -I -S -B -X int_max_str_digits=0 verify.py --quiet` -> exit 0
+* `python -I -S -B -X int_max_str_digits=0 Verify.py --quiet` -> exit 0
   (2526 machine checks; conclusion printed).
-* `python -I -S -B -X int_max_str_digits=0 verify_deep_cofactor.py` -> exit 0
+* `python -I -S -B -X int_max_str_digits=0 VerifyDeepCofactor.py` -> exit 0
   (66 machine checks).
-* `python tamper_test.py` -> exit 0, 9/9 mutations rejected.
+* `python TamperTest.py` -> exit 0, 9/9 mutations rejected.
 * Independent lead recomputation (plain Python) of the paper-level finite
   facts: A has 397 decimal digits, C has 358, D = A*C 755, X*D > 10^1508;
   61^499 < 10^892 < 61^500; all nine (ell,t,sign) rows satisfy

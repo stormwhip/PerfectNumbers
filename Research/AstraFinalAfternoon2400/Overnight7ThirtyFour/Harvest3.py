@@ -12,7 +12,7 @@ from pathlib import Path
 R = Path(r'E:\PerfectNumbers\Research')
 DIRS = ['AstraFinalAfternoon2400', 'NightSevenForest', 'Session20261126',
         'ElevenThirteen', 'ThreeChainNext', 'RootFiveNext']
-OUT = Path(__file__).resolve().parent / 'union_edges2.json'
+OUT = Path(__file__).resolve().parent / 'UnionEdges2.json'
 CAP = 2_200_000
 
 

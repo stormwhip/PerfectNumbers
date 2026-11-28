@@ -17,7 +17,7 @@ from sympy.ntheory import ecm
 
 T = 77192844961
 HERE = Path(__file__).resolve().parent
-OUT = HERE / 'Work' / 'root_bank.json'
+OUT = HERE / 'Work' / 'RootBank.json'
 RESIDUAL = [1, 4, 6, 10, 16, 18, 22, 24, 28, 30, 34, 36, 40, 42, 46, 52, 58,
             60, 66, 72, 78]
 FIXED = [29, 2801, 4733, 2127431041]

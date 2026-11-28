@@ -155,7 +155,7 @@ def main():
             if closed:
                 break
     # persist best states
-    (HERE / 'grow_states.json').write_text(json.dumps(
+    (HERE / 'GrowStates.json').write_text(json.dumps(
         {f'{h}:{head}': {'row': [[31, 2], [331, h]], 'roots': st[0],
                          'owners': sorted([q, z] for q, z in st[1].items()),
                          'head': st[2], 'digits': len(str(b)) - 1, 'closed': closed}

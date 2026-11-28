@@ -32,8 +32,8 @@ complete `(7,34)` closure **closes no shard**: 0 new closed shards is correct.
 
 ## 1. Pivot and factorization 鈥?independently recomputed
 
-Script: `OvernightAudit/audit7x34_domain.py` (stdlib only; imports only my own
-`audit7x34_lib.py`, no worker/discovery code).
+Script: `OvernightAudit/Audit7X34Domain.py` (stdlib only; imports only my own
+`Audit7X34Lib.py`, no worker/discovery code).
 
 * `sigma(7^34) = (7^35鈭?)/6 = 29路2801路4733路2127431041路77192844961` exactly
   (exact product equality, not a claimed factor list).
@@ -78,13 +78,13 @@ replay) down to a deterministic `<2^64` prime.
   exponents the worker must cover.
 
 Script/result hashes (current):
-`audit7x34_lib.py` `d94b98f60e9d23d993da9943e649fedd9c4ce2665f71a2fd394101d8cf58b404`;
-`audit7x34_domain.py` `5d5f68f6051d1e124b8387d6cc68f17a455e3f42a3703208209caed2473bb576`;
-`audit7x34_domain_out.txt` `e8e1c58032f7845dd6444518383f990ae0b2124e60cf3bc85e602d5738b9222d`.
+`Audit7X34Lib.py` `d94b98f60e9d23d993da9943e649fedd9c4ce2665f71a2fd394101d8cf58b404`;
+`Audit7X34Domain.py` `5d5f68f6051d1e124b8387d6cc68f17a455e3f42a3703208209caed2473bb576`;
+`Audit7X34DomainOut.txt` `e8e1c58032f7845dd6444518383f990ae0b2124e60cf3bc85e602d5738b9222d`.
 
 Commands:
 ```
-python -I -S -B -X int_max_str_digits=0 OvernightAudit/audit7x34_domain.py
+python -I -S -B -X int_max_str_digits=0 OvernightAudit/Audit7X34Domain.py
 ```
 Result: `FROZEN DOMAIN REPLAY: PASS (550 checks)`; runtime ~7.8 min.
 
@@ -92,7 +92,7 @@ Result: `FROZEN DOMAIN REPLAY: PASS (550 checks)`; runtime ~7.8 min.
 
 ## 4. Packet audit plan (executed when the sealed packet lands)
 
-Independent auditor: `OvernightAudit/audit7x34_packet.py` (to be run on the
+Independent auditor: `OvernightAudit/Audit7X34Packet.py` (to be run on the
 sealed file; no worker code imported).
 
 Checklist:
@@ -153,7 +153,7 @@ odd-prime forest scope); 00:59 seal failed `Verify.py` on an uncertified
 249-bit prime (missing Pocklington/ECPP row). Both are intermediate working
 artefacts; the 01:08 seal above is the first valid partial seal.
 
-**Independent audit (`OvernightAudit/audit7x34_packet.py`, no worker code
+**Independent audit (`OvernightAudit/Audit7X34Packet.py`, no worker code
 imported).** PASS: 99 checks without the worker verifiers, 101 with them.
 Independently rebuilt the exact 78-value domain / tail 217 / max 108; every
 record's rows equal `((7,34),(t,f))` and the exact domain case for its `f`;
@@ -185,20 +185,20 @@ owners not compelled, single parent, full reachability, and both recurrences
 recomputed (table above). No bound is transferred between rows; the 5 records
 are disjoint first-exponent branches, so there is no double counting.
 
-**Pruning of the 4 uncertifiable large leaves 鈥?honest.** `Work/badprimes.json`
+**Pruning of the 4 uncertifiable large leaves 鈥?honest.** `Work/Badprimes.json`
 contains 4 primes of 261, 306, 347, 358 bits. None is certifiable even from the
 packet's own pools (my PrimeBook raises `uncertified prime` for each; two appear
 in the declared Pocklington roster but their rows do not complete a Pocklington
 proof). **None of the 4 appears anywhere in the sealed trees.** The worker logs
 show the dropped leaves and the re-grow: `f=46` first dropped to `C10 2346
-PASS False`, then was re-grown (`f46b.log`) to `C10 2473 abs10 2473 PASS True`;
-the final `clean2.log`/`prunecerts3.log` PASS floors are exactly the independent
+PASS False`, then was re-grown (`F46B.log`) to `C10 2473 abs10 2473 PASS True`;
+the final `Clean2.log`/`Prunecerts3.log` PASS floors are exactly the independent
 floors above. So no uncertified prime carries any accepted bound.
 
 **Worker verifiers (run, not trusted):** `Verify.py` exit 0, `Recheck.py`
 exit 0 on this packet; both report the same floors and the same OPEN set
-(outputs captured in `OvernightAudit/worker_verify_7x34_try3.txt` and
-`audit7x34_packet_out.txt`).
+(outputs captured in `OvernightAudit/WorkerVerify7X34Try3.txt` and
+`Audit7X34PacketOut.txt`).
 
 **Verdict: `VERIFIED_CONDITIONAL (7,34)` 鈥?PARTIAL 5/21.** The five first
 exponents `{46,58,66,72,78}` are strictly excluded; the complete-key claim is
@@ -224,23 +224,23 @@ non-empty 鈥?**0 new closed shards expected**, and that is not a defect.
 
 | file | sha256 |
 |---|---|
-| `OvernightAudit/audit7x34_lib.py` | `02fdaa191fdae0aa3550f6c9e8dc418b5fbf7cf04404c0e017453fed286d9fcb` |
-| `OvernightAudit/audit7x34_domain.py` | `5d5f68f6051d1e124b8387d6cc68f17a455e3f42a3703208209caed2473bb576` |
-| `OvernightAudit/audit7x34_domain_out.txt` | `e8e1c58032f7845dd6444518383f990ae0b2124e60cf3bc85e602d5738b9222d` |
-| `OvernightAudit/audit7x34_packet.py` | `abab943f7fe0c3846f184fa221cf0138e27d5bfa6d6ed7684480192c66fef6bf` |
-| `OvernightAudit/audit7x34_packet_out.txt` | `e52385f4064d929597bb1c0c13ad35d19b812eb690dafc53880ded25087edc7b` |
-| `OvernightAudit/sealed_audit_floors.txt` | `45371eabaf6cc531792acb8057c45ec613acdbd9e95016c4b88469c9203d05ab` |
-| `OvernightAudit/worker_verify_7x34_try3.txt` | `56a5660f7664bd92d854aa72f92a2941759e07416553c343befbdfa019804b99` |
-| `OvernightAudit/audit7x34_packet_early.txt` | `1cc3590357fed894efdb28bf414db5c165f6e7ef017a9e3eebcdba1e97a85d9f` |
+| `OvernightAudit/Audit7X34Lib.py` | `02fdaa191fdae0aa3550f6c9e8dc418b5fbf7cf04404c0e017453fed286d9fcb` |
+| `OvernightAudit/Audit7X34Domain.py` | `5d5f68f6051d1e124b8387d6cc68f17a455e3f42a3703208209caed2473bb576` |
+| `OvernightAudit/Audit7X34DomainOut.txt` | `e8e1c58032f7845dd6444518383f990ae0b2124e60cf3bc85e602d5738b9222d` |
+| `OvernightAudit/Audit7X34Packet.py` | `abab943f7fe0c3846f184fa221cf0138e27d5bfa6d6ed7684480192c66fef6bf` |
+| `OvernightAudit/Audit7X34PacketOut.txt` | `e52385f4064d929597bb1c0c13ad35d19b812eb690dafc53880ded25087edc7b` |
+| `OvernightAudit/SealedAuditFloors.txt` | `45371eabaf6cc531792acb8057c45ec613acdbd9e95016c4b88469c9203d05ab` |
+| `OvernightAudit/WorkerVerify7X34Try3.txt` | `56a5660f7664bd92d854aa72f92a2941759e07416553c343befbdfa019804b99` |
+| `OvernightAudit/Audit7X34PacketEarly.txt` | `1cc3590357fed894efdb28bf414db5c165f6e7ef017a9e3eebcdba1e97a85d9f` |
 
 Audited packet: `Overnight7ThirtyFour/Sealed7x34.json.gz`
 sha256 `b3ad1d54993975ea415682cb03ff0b2b8387e64e293176b5b0f04e51afc429f4`.
 
 Commands:
 ```
-python -I -S -B -X int_max_str_digits=0 OvernightAudit/audit7x34_domain.py
-python -I -S -B -X int_max_str_digits=0 OvernightAudit/audit7x34_packet.py \
+python -I -S -B -X int_max_str_digits=0 OvernightAudit/Audit7X34Domain.py
+python -I -S -B -X int_max_str_digits=0 OvernightAudit/Audit7X34Packet.py \
     Overnight7ThirtyFour/Sealed7x34.json.gz            # full (runs worker verifiers too)
-python -I -S -B -X int_max_str_digits=0 OvernightAudit/audit7x34_packet.py \
+python -I -S -B -X int_max_str_digits=0 OvernightAudit/Audit7X34Packet.py \
     Overnight7ThirtyFour/Sealed7x34.json.gz --no-workers  # per-row floors only
 ```

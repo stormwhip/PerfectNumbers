@@ -3,10 +3,10 @@
 **Auditor:** `root31-268` (independent of worker `root3-856`; no build/discovery/
 FactorDB files were read as evidence, only `REPORT.md` + the certificates).
 **Task:** team task-18. **Date:** 2026-11-28 (session time).
-**Scope audited:** `Research/AstraFinalAfternoon2400/Overnight3-856/`
+**Scope audited:** `Research/AstraFinalAfternoon2400/Overnight3856/`
 
-* required: `certificate_m1_m5_m17.json` — m in {1,5,17}, 680 <= s <= 856;
-* optional: `certificate_m_le_1001.json` — 334 multipliers, m <= 1001, gcd(m,6)=1.
+* required: `CertificateM1M5M17.json` — m in {1,5,17}, 680 <= s <= 856;
+* optional: `CertificateMLe1001.json` — 334 multipliers, m <= 1001, gcd(m,6)=1.
 
 **Verdict**
 * Required scope: **ACCEPT** (independently re-derived, 3,322 machine checks).
@@ -27,13 +27,13 @@ FactorDB files were read as evidence, only `REPORT.md` + the certificates).
 
 | certificate | sha256 | matches REPORT |
 |---|---|---|
-| `certificate_m1_m5_m17.json` | `594cec00abfe3b318b94a396c4e57a642b9631fea23edd20de2d41958ef0d073` | yes |
-| `certificate_m_le_1001.json` | `66044847bf271ee5dee5f8c3f331247967b050da6f9704beb126a7ec4d5cab2f` | yes |
-| legacy `certificate.json` (v1, m=1) | `4d53f948427a10f4a29c87a097a4febddc3c28fb08c3b30b44361ec598ec714a` | yes |
+| `CertificateM1M5M17.json` | `594cec00abfe3b318b94a396c4e57a642b9631fea23edd20de2d41958ef0d073` | yes |
+| `CertificateMLe1001.json` | `66044847bf271ee5dee5f8c3f331247967b050da6f9704beb126a7ec4d5cab2f` | yes |
+| legacy `Certificate.json` (v1, m=1) | `4d53f948427a10f4a29c87a097a4febddc3c28fb08c3b30b44361ec598ec714a` | yes |
 
 ## 2. Required-scope audit (m = 1, 5, 17) — PASS
 
-Independent stdlib reimplementation (`OvernightAudit/audit_required_3x856.py`):
+Independent stdlib reimplementation (`OvernightAudit/AuditRequired3X856.py`):
 
 1. **Candidates (531).** For every (m,s), s = 680..856, recomputed
    `q = 2*m*3^s - 1`, checked `q+1 = 2*m*3^s`, `q = 1 (mod 4)` (Euler role) and
@@ -70,13 +70,13 @@ Independent stdlib reimplementation (`OvernightAudit/audit_required_3x856.py`):
 
 Command (from repo root):
 ```
-python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/OvernightAudit/audit_required_3x856.py
+python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/OvernightAudit/AuditRequired3X856.py
 ```
 Result: `REQUIRED AUDIT: PASS (3322 checks)`; runtime ~2 s.
 
 ## 3. Optional-scope audit (m <= 1001) — PASS WITH SCOPE
 
-Independent stdlib reimplementation (`OvernightAudit/audit_optional_3x856.py`):
+Independent stdlib reimplementation (`OvernightAudit/AuditOptional3X856.py`):
 
 1. **Counts.** Multipliers are exactly `{odd m <= 1001, gcd(m,6)=1}` (334
    values), window 177, so 59,118 = 334*177 candidates; scope fields consistent.
@@ -105,7 +105,7 @@ Independent stdlib reimplementation (`OvernightAudit/audit_optional_3x856.py`):
 
 Command:
 ```
-python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/OvernightAudit/audit_optional_3x856.py
+python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/OvernightAudit/AuditOptional3X856.py
 ```
 Result: `OPTIONAL AUDIT: PASS (76656 checks; full structural audit, 8573
 families; 1871 records / 14 Lucas proofs sampled)`; runtime ~30 s.
@@ -113,16 +113,16 @@ families; 1871 records / 14 Lucas proofs sampled)`; runtime ~30 s.
 ## 4. Worker verifier and tamper test (re-run by the auditor)
 
 ```
-cd Research/AstraFinalAfternoon2400/Overnight3-856
-python -I -S -B -X int_max_str_digits=0 verify_certificate.py certificate_m1_m5_m17.json
+cd Research/AstraFinalAfternoon2400/Overnight3856
+python -I -S -B -X int_max_str_digits=0 VerifyCertificate.py CertificateM1M5M17.json
   -> EXIT 0 (1.5 s), all PASS, verdict m=1/5 excluded, m=17 one open survivor
-python -I -S -B -X int_max_str_digits=0 verify_certificate.py certificate_m_le_1001.json
+python -I -S -B -X int_max_str_digits=0 VerifyCertificate.py CertificateMLe1001.json
   -> EXIT 0 (129.5 s), all PASS, 334 declared multipliers, 214 open survivors
-python -I -S -B -X int_max_str_digits=0 tamper_test.py
+python -I -S -B -X int_max_str_digits=0 TamperTest.py
   -> EXIT 0: all 15 mutations rejected; legacy v1 certificate also accepted
 ```
-Captured in `OvernightAudit/worker_verify_required.txt`,
-`worker_verify_optional.txt`, `worker_tamper.txt`.
+Captured in `OvernightAudit/WorkerVerifyRequired.txt`,
+`WorkerVerifyOptional.txt`, `WorkerTamper.txt`.
 
 **Optional-scope limitation (explicit).** The independent audit fully checks the
 structure/families/counts of all 59,118 candidates and re-verifies a 10.6%
@@ -156,10 +156,10 @@ required, the audit script can be extended to all 17,674 records / 214 proofs
 
 | file | sha256 |
 |---|---|
-| `OvernightAudit/audit_required_3x856.py` | `74439ca3c497e431833b1e1594976e8d866c68161d541b24cfef9717e2ad3a84` |
-| `OvernightAudit/audit_optional_3x856.py` | `dde4aa28d5d2fc8d3a7e3a87b5781a5585d10eb712fd305f579b909644cdddad` |
-| `OvernightAudit/audit_required_out.txt` | captured PASS output |
-| `OvernightAudit/audit_optional_out.txt` | captured PASS output |
-| `OvernightAudit/worker_verify_required.txt` | worker verifier, EXIT 0 |
-| `OvernightAudit/worker_verify_optional.txt` | worker verifier, EXIT 0 |
-| `OvernightAudit/worker_tamper.txt` | 15/15 mutations rejected |
+| `OvernightAudit/AuditRequired3X856.py` | `74439ca3c497e431833b1e1594976e8d866c68161d541b24cfef9717e2ad3a84` |
+| `OvernightAudit/AuditOptional3X856.py` | `dde4aa28d5d2fc8d3a7e3a87b5781a5585d10eb712fd305f579b909644cdddad` |
+| `OvernightAudit/AuditRequiredOut.txt` | captured PASS output |
+| `OvernightAudit/AuditOptionalOut.txt` | captured PASS output |
+| `OvernightAudit/WorkerVerifyRequired.txt` | worker verifier, EXIT 0 |
+| `OvernightAudit/WorkerVerifyOptional.txt` | worker verifier, EXIT 0 |
+| `OvernightAudit/WorkerTamper.txt` | 15/15 mutations rejected |

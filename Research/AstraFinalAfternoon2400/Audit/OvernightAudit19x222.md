@@ -1,14 +1,14 @@
-# Audit receipt — `Overnight19-222` (canonical (19,222), five-branch NON_CLOSED packet)
+# Audit receipt — `Overnight19222` (canonical (19,222), five-branch NON_CLOSED packet)
 
 - **Task:** team task-20, independent adversarial audit (auditor `auditor-one`).
 - **Repository:** `E:\PerfectNumbers`, branch `overnight-frontier-2400` (not switched,
   nothing committed).  My new files are only under
   `Research/AstraFinalAfternoon2400/OvernightAudit/` and this receipt.
-- **Audited deliverable:** `Research/AstraFinalAfternoon2400/Overnight19-222/`
+- **Audited deliverable:** `Research/AstraFinalAfternoon2400/Overnight19222/`
   (`REPORT.md`, `Overnight19222.json.gz`, `VerifyBounds19222.py`,
   `CheckBounds19222.py`).  The worker's discovery/packaging scripts
   (`BuildPacket.py`, `FreshBuild.py`, `Polish.py`, `Reparent.py`,
-  `MergeForests.py`, `mkstart.py`) and the WSL factor bank were **not** read or
+  `MergeForests.py`, `Mkstart.py`) and the WSL factor bank were **not** read or
   imported as evidence; the two verifiers were read for logic review and run only
   as cross-checks.
 - **Date:** 2026-11-28/29 (+08:00).
@@ -38,24 +38,24 @@ discovery-side statement) are listed in §6.
 From the repository root (all stdlib, `python -I -S -B -X int_max_str_digits=0`):
 
 ```
-python ... Research/AstraFinalAfternoon2400/Overnight19-222/VerifyBounds19222.py
+python ... Research/AstraFinalAfternoon2400/Overnight19222/VerifyBounds19222.py
     -> EXIT 0  (prints domains, REDUCTION lines, five BRANCH bounds,
                 two CONDITIONAL lines, final "VERDICT NON_CLOSED")
-python ... Research/AstraFinalAfternoon2400/Overnight19-222/CheckBounds19222.py
+python ... Research/AstraFinalAfternoon2400/Overnight19222/CheckBounds19222.py
     -> EXIT 0  (independent DP: five "OPEN … floor … (<2400)" lines + PASS)
 ```
 
 My own audit:
 
 ```
-python ... Research/AstraFinalAfternoon2400/OvernightAudit/audit_19x222.py
+python ... Research/AstraFinalAfternoon2400/OvernightAudit/Audit19X222.py
     -> EXIT 0  ("AUDIT 19x222: ALL 197 INDEPENDENT CHECKS PASSED")
 ```
 
-Logs: `OvernightAudit/audit_19x222_output.txt`,
-`OvernightAudit/worker_19x222_verify_output.txt`,
-`OvernightAudit/worker_19x222_check_output.txt`.  The fresh outputs reproduce the
-recorded `verify.out.txt` / `check.out.txt` lines.
+Logs: `OvernightAudit/Audit19X222Output.txt`,
+`OvernightAudit/Worker19X222VerifyOutput.txt`,
+`OvernightAudit/Worker19X222CheckOutput.txt`.  The fresh outputs reproduce the
+recorded `Verify.out.txt` / `Check.out.txt` lines.
 
 ## 2. What I recomputed independently (no worker code imported)
 
