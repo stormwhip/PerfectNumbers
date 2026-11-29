@@ -70,6 +70,13 @@ def replay(row):
     old=tr['owners']+dx['add'];own=dict(old);assert len(own)==len(old)
     nodes=set(tr['roots'])|set(extra[row-1])|set(own);assert not nodes.intersection(dict(P));assert all(q in nodes for q in own.values())
     roots=set(q for q in nodes if D%q==0);own={q:z for q,z in own.items() if q not in roots}
+    return lower(P,roots,own,head,row)
+
+def lower(P,roots,own,head,row,ban=()):
+    X=prod(q**h for q,h in P);S=prod(sigma(q,h) for q,h in P);locked=sum(h%2 for q,h in P);assert locked<=1 and all(not h%2 or h%4==q%4==1 for q,h in P);assert head>0 and (S%2==1 if not locked else S%4==2)
+    D=strip(S//(1+locked),X);assert X*D<=B and gcd(D,X)==1
+    nodes=set(roots)|set(own);assert not set(roots)&own.keys() and not nodes.intersection(dict(P))
+    assert all(D%q==0 for q in roots) and all(D%q and z in nodes for q,z in own.items());assert all(val(S,p)<=h for p,h in P)
     # Construct unique valid descendants from each root, with no search-witness weights.
     children={q:[] for q in nodes}
     for q,z in own.items():children[z].append(q)
@@ -78,6 +85,7 @@ def replay(row):
         p=queue.pop();assert p not in seen;seen.add(p);queue.extend(children[p])
     assert seen==nodes
     assert all(prime(p) for p in nodes|set(dict(P)))
+    banprod=prod(ban);assert not set(ban)&nodes and gcd(banprod,X*S)==1
     mask=prod(nodes)*X*D
     # Budget e=0 or 1 permits at most one special component in the subtree.
     @cache
@@ -85,10 +93,14 @@ def replay(row):
         best=B+1
         for special in range(1+int(e and p%4==1)):
             h=k+((1-k)%4 if special else k%2);step=4 if special else 2
-            for j in range(head):
+            if special and gcd(p+1,banprod)!=1:continue
+            j=0
+            while j<head:
                 size=p**h
                 if size>=best:break
-                out=sigma(p,h)//(1+special);live=[(c,val(out,c)) for c in children[p] if out%c==0]
+                out=sigma(p,h)//(1+special)
+                if gcd(out,banprod)>1:h+=step;continue
+                j+=1;live=[(c,val(out,c)) for c in children[p] if out%c==0]
                 base=size*strip(out,mask); comps=[dp(c,a,0) for c,a in live];cost=base*prod(comps)
                 if e and not special:
                     for (c,a),v in zip(live,comps):best=min(best,cost//v*dp(c,a,1))
@@ -98,4 +110,4 @@ def replay(row):
     hs={q:val(D,q) for q in roots};mass=X*D//prod(q**h for q,h in hs.items());vs={q:dp(q,h,0) for q,h in hs.items()};z=mass*prod(vs.values());z=min([z]+([] if locked else [z//vs[q]*dp(q,h,1) for q,h in hs.items()]))
     f=len(str(z))-1;print('row',row,'roots/edges',len(roots),len(own),'Euler locked',locked,'floor',f,'ECPP primes total',len(used),flush=True);return z>B
 if __name__=='__main__':
-    rows=list(map(int,sys.argv[1:])) or [2,3,4,5];assert all(replay(row) for row in rows)
+    rows=list(map(int,sys.argv[1:])) or [1,2,3,4,5];assert all(replay(row) for row in rows)

@@ -1,0 +1,989 @@
+{
+ "status": "INCOMPLETE_FRONTIER",
+ "frozenMain": "e9e164c2790cb203181592acf4382df5c959a789",
+ "legacyLedgerEntries": {
+  "VERIFIED_CONDITIONAL": 867,
+  "VERIFIED_FULL": 3
+ },
+ "legacyLedgerIsUnmodified": true,
+ "newFullKeys": [
+  {
+   "key": [
+    19,
+    222
+   ],
+   "status": "VERIFIED_FULL",
+   "arithmetic": "F/Full19.py",
+   "scope": "19^222 exactly; first canonical root; all Euler roles; no additional condition",
+   "terminals": [
+    [
+     1,
+     22,
+     2,
+     2401
+    ],
+    [
+     1,
+     22,
+     16,
+     2407
+    ],
+    [
+     18,
+     2,
+     10,
+     2405
+    ],
+    [
+     18,
+     22,
+     6,
+     2411
+    ],
+    [
+     18,
+     22,
+     10,
+     2402
+    ]
+   ],
+   "independentReview": "F/Full19.md"
+  }
+ ],
+ "newClosedShards": [
+  "P19_I00046"
+ ],
+ "projection": {
+  "total": 3072,
+  "closed": 3032,
+  "open": 40,
+  "singleton": 32,
+  "keys": 49,
+  "shardRemainders": {
+   "P19_I00000": [
+    [
+     19,
+     2
+    ],
+    [
+     19,
+     8
+    ],
+    [
+     19,
+     14
+    ],
+    [
+     19,
+     20
+    ],
+    [
+     19,
+     32
+    ]
+   ],
+   "P19_I00001": [
+    [
+     19,
+     4
+    ],
+    [
+     19,
+     14
+    ]
+   ],
+   "P19_I00002": [
+    [
+     19,
+     6
+    ],
+    [
+     19,
+     20
+    ],
+    [
+     19,
+     48
+    ]
+   ],
+   "P19_I00003": [
+    [
+     19,
+     10
+    ],
+    [
+     19,
+     32
+    ]
+   ],
+   "P19_I00004": [
+    [
+     19,
+     12
+    ]
+   ],
+   "P19_I00005": [
+    [
+     19,
+     16
+    ]
+   ],
+   "P19_I00006": [
+    [
+     19,
+     18
+    ]
+   ],
+   "P19_I00009": [
+    [
+     19,
+     30
+    ]
+   ],
+   "P19_I00013": [
+    [
+     19,
+     46
+    ]
+   ],
+   "P19_I00057": [
+    [
+     19,
+     276
+    ]
+   ],
+   "P19_I00070": [
+    [
+     19,
+     358
+    ]
+   ],
+   "P19_I00082": [
+    [
+     19,
+     432
+    ]
+   ],
+   "P7_I00002": [
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     24
+    ],
+    [
+     7,
+     34
+    ]
+   ],
+   "P7_I00003": [
+    [
+     7,
+     6
+    ],
+    [
+     7,
+     34
+    ]
+   ],
+   "P7_I00004": [
+    [
+     7,
+     10
+    ]
+   ],
+   "P7_I00005": [
+    [
+     7,
+     12
+    ]
+   ],
+   "P7_I00006": [
+    [
+     7,
+     16
+    ]
+   ],
+   "P7_I00007": [
+    [
+     7,
+     18
+    ]
+   ],
+   "P7_I00087": [
+    [
+     7,
+     456
+    ]
+   ],
+   "P7_I00092": [
+    [
+     7,
+     486
+    ]
+   ],
+   "P7_I00109": [
+    [
+     7,
+     600
+    ]
+   ],
+   "P7_I00130": [
+    [
+     7,
+     738
+    ]
+   ],
+   "P7_I00139": [
+    [
+     7,
+     808
+    ]
+   ],
+   "P7_I00154": [
+    [
+     7,
+     906
+    ]
+   ],
+   "P11_I00001": [
+    [
+     11,
+     4
+    ]
+   ],
+   "P11_I00002": [
+    [
+     11,
+     6
+    ],
+    [
+     11,
+     48
+    ]
+   ],
+   "P11_I00005": [
+    [
+     11,
+     16
+    ]
+   ],
+   "P11_I00006": [
+    [
+     11,
+     18
+    ]
+   ],
+   "P31_I00000": [
+    [
+     31,
+     2
+    ]
+   ],
+   "P31_I00055": [
+    [
+     31,
+     268
+    ]
+   ],
+   "P31_I00086": [
+    [
+     31,
+     456
+    ]
+   ],
+   "P31_I00089": [
+    [
+     31,
+     466
+    ]
+   ],
+   "P13_I00001": [
+    [
+     13,
+     2
+    ],
+    [
+     13,
+     8
+    ]
+   ],
+   "P13_I00002": [
+    [
+     13,
+     4
+    ]
+   ],
+   "P13_I00003": [
+    [
+     13,
+     6
+    ]
+   ],
+   "P13_I00111": [
+    [
+     13,
+     612
+    ]
+   ],
+   "P13_I00113": [
+    [
+     13,
+     618
+    ]
+   ],
+   "P3_I00005": [
+    [
+     3,
+     6
+    ]
+   ],
+   "P3_I00007": [
+    [
+     3,
+     12
+    ]
+   ],
+   "P3_I00149": [
+    [
+     3,
+     856
+    ]
+   ]
+  }
+ },
+ "methodScopedResults": [
+  {
+   "key": [
+    3,
+    856
+   ],
+   "status": "VERIFIED_CONDITIONAL",
+   "records": [
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "E3: external Euler exponent 1, s>0; m<=1001 excluded, all 59118 cells. Additional source-order and period cuts only in stated domains.",
+     "reference": "E/EulerSource.md"
+    }
+   ]
+  },
+  {
+   "key": [
+    7,
+    4
+   ],
+   "status": "VERIFIED_CONDITIONAL",
+   "records": [
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Transplant of a different key's forest after recalculating root ownership; not claimed historically disjoint.",
+     "reference": "B/Cross.py"
+    }
+   ]
+  },
+  {
+   "key": [
+    7,
+    6
+   ],
+   "status": "VERIFIED_CONDITIONAL",
+   "records": [
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Transplant of a different key's forest after recalculating root ownership; not claimed historically disjoint.",
+     "reference": "B/Cross.py"
+    }
+   ]
+  },
+  {
+   "key": [
+    7,
+    12
+   ],
+   "status": "VERIFIED_CONDITIONAL",
+   "records": [
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "At Q^42 and v173=6 or 10, conditional tails, not the first fiber.",
+     "reference": "B/Phase2.md"
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+     "reference": "Pivots/7-12.json"
+    }
+   ]
+  },
+  {
+   "key": [
+    7,
+    18
+   ],
+   "status": "VERIFIED_CONDITIONAL",
+   "records": [
+    {
+     "kind": "complete first fibers",
+     "pivot": 4534166740403,
+     "even": [
+      58
+     ],
+     "odd": [],
+     "replay": [
+      "F/BatchAudit.py",
+      "Matrix/EulerOdd/Check.py",
+      "Matrix/EulerOdd/SurplusAudit.py",
+      "Matrix/EulerOdd/Child105.py"
+     ]
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+     "reference": "Pivots/7-18.json"
+    }
+   ]
+  },
+  {
+   "key": [
+    7,
+    24
+   ],
+   "status": "VERIFIED_CONDITIONAL",
+   "records": [
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Transplant of a different key's forest after recalculating root ownership; not claimed historically disjoint.",
+     "reference": "B/Cross.py"
+    }
+   ]
+  },
+  {
+   "key": [
+    7,
+    34
+   ],
+   "status": "VERIFIED_CONDITIONAL",
+   "records": [
+    {
+     "kind": "complete first fibers",
+     "pivot": 77192844961,
+     "values": [
+      10,
+      18,
+      30
+     ],
+     "replay": [
+      "B/Verify.py",
+      "B/More34.py 30"
+     ]
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+     "reference": "Pivots/7-34.json"
+    }
+   ]
+  },
+  {
+   "key": [
+    11,
+    4
+   ],
+   "status": "VERIFIED_CONDITIONAL",
+   "records": [
+    {
+     "kind": "complete first fibers",
+     "pivot": 3221,
+     "even": [
+      226,
+      228,
+      232,
+      236,
+      238,
+      240,
+      242,
+      246,
+      250,
+      252,
+      256,
+      260,
+      262,
+      266,
+      268,
+      270,
+      276,
+      280,
+      282,
+      292,
+      306,
+      310,
+      312
+     ],
+     "odd": [
+      137,
+      141,
+      145,
+      149,
+      157,
+      165,
+      169,
+      173,
+      177,
+      185,
+      193,
+      201,
+      205,
+      213,
+      217,
+      221,
+      225,
+      241,
+      249,
+      253,
+      257,
+      261,
+      273,
+      285,
+      297
+     ],
+     "replay": [
+      "F/BatchAudit.py",
+      "Matrix/EulerOdd/Check.py",
+      "Matrix/EulerOdd/SurplusAudit.py",
+      "Matrix/EulerOdd/Child105.py"
+     ]
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+     "reference": "Pivots/11-4.json"
+    }
+   ]
+  },
+  {
+   "key": [
+    11,
+    6
+   ],
+   "status": "VERIFIED_CONDITIONAL",
+   "records": [
+    {
+     "kind": "complete first fibers",
+     "pivot": 45319,
+     "even": [
+      204,
+      210,
+      214,
+      222,
+      226,
+      228
+     ],
+     "odd": [],
+     "replay": [
+      "F/BatchAudit.py",
+      "Matrix/EulerOdd/Check.py",
+      "Matrix/EulerOdd/SurplusAudit.py",
+      "Matrix/EulerOdd/Child105.py"
+     ]
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+     "reference": "Pivots/11-6.json"
+    }
+   ]
+  },
+  {
+   "key": [
+    11,
+    16
+   ],
+   "status": "VERIFIED_CONDITIONAL",
+   "records": [
+    {
+     "kind": "complete first fibers",
+     "pivot": 50544702849929377,
+     "even": [
+      60
+     ],
+     "odd": [],
+     "replay": [
+      "F/BatchAudit.py",
+      "Matrix/EulerOdd/Check.py",
+      "Matrix/EulerOdd/SurplusAudit.py",
+      "Matrix/EulerOdd/Child105.py"
+     ]
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "f=52 requires alpha=1 and i=18..33 for the intersection of the published cuts; not a list of realizable numbers.",
+     "reference": "Lattice/README.md"
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+     "reference": "Pivots/11-16.json"
+    }
+   ]
+  },
+  {
+   "key": [
+    11,
+    18
+   ],
+   "status": "VERIFIED_CONDITIONAL",
+   "records": [
+    {
+     "kind": "complete first fibers",
+     "pivot": 6115909044841454629,
+     "even": [
+      52
+     ],
+     "odd": [],
+     "replay": [
+      "F/BatchAudit.py",
+      "Matrix/EulerOdd/Check.py",
+      "Matrix/EulerOdd/SurplusAudit.py",
+      "Matrix/EulerOdd/Child105.py"
+     ]
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "f=46 anonymous overlap; i>=34 excluded, low depth not exhausted.",
+     "reference": "Lattice/README.md"
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+     "reference": "Pivots/11-18.json"
+    }
+   ]
+  },
+  {
+   "key": [
+    11,
+    48
+   ],
+   "status": "VERIFIED_CONDITIONAL",
+   "records": [
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+     "reference": "Pivots/11-48.json"
+    }
+   ]
+  },
+  {
+   "key": [
+    13,
+    2
+   ],
+   "status": "VERIFIED_CONDITIONAL",
+   "records": [
+    {
+     "kind": "complete first fibers",
+     "pivot": 61,
+     "even": [
+      534,
+      536,
+      540,
+      542,
+      544,
+      546,
+      554,
+      556,
+      562,
+      568,
+      570,
+      576,
+      578,
+      586,
+      588,
+      592,
+      598,
+      600,
+      612,
+      616,
+      618,
+      628,
+      630,
+      640,
+      642,
+      646,
+      652,
+      658
+     ],
+     "odd": [],
+     "replay": [
+      "F/BatchAudit.py",
+      "Matrix/EulerOdd/Check.py",
+      "Matrix/EulerOdd/SurplusAudit.py",
+      "Matrix/EulerOdd/Child105.py"
+     ]
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+     "reference": "Pivots/13-2.json"
+    }
+   ]
+  },
+  {
+   "key": [
+    13,
+    4
+   ],
+   "status": "VERIFIED_CONDITIONAL",
+   "records": [
+    {
+     "kind": "complete first fibers",
+     "pivot": 30941,
+     "even": [
+      178,
+      180,
+      182,
+      186,
+      190,
+      192,
+      196,
+      198,
+      210,
+      212,
+      218,
+      222,
+      226,
+      228,
+      238,
+      240
+     ],
+     "odd": [
+      101,
+      105,
+      117,
+      121,
+      133,
+      137,
+      141,
+      145,
+      165,
+      177,
+      185
+     ],
+     "replay": [
+      "F/BatchAudit.py",
+      "Matrix/EulerOdd/Check.py",
+      "Matrix/EulerOdd/SurplusAudit.py",
+      "Matrix/EulerOdd/Child105.py"
+     ]
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+     "reference": "Pivots/13-4.json"
+    }
+   ]
+  },
+  {
+   "key": [
+    13,
+    6
+   ],
+   "status": "VERIFIED_CONDITIONAL",
+   "records": [
+    {
+     "kind": "complete first fibers",
+     "pivot": 5229043,
+     "even": [
+      156,
+      162,
+      166
+     ],
+     "odd": [],
+     "replay": [
+      "F/BatchAudit.py",
+      "Matrix/EulerOdd/Check.py",
+      "Matrix/EulerOdd/SurplusAudit.py",
+      "Matrix/EulerOdd/Child105.py"
+     ]
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+     "reference": "Pivots/13-6.json"
+    }
+   ]
+  },
+  {
+   "key": [
+    13,
+    8
+   ],
+   "status": "VERIFIED_CONDITIONAL",
+   "records": [
+    {
+     "kind": "complete first fibers",
+     "pivot": 1609669,
+     "even": [
+      154,
+      156,
+      162,
+      166,
+      168,
+      172,
+      178,
+      180
+     ],
+     "odd": [
+      133,
+      141,
+      145
+     ],
+     "replay": [
+      "F/BatchAudit.py",
+      "Matrix/EulerOdd/Check.py",
+      "Matrix/EulerOdd/SurplusAudit.py",
+      "Matrix/EulerOdd/Child105.py"
+     ]
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+     "reference": "Pivots/13-8.json"
+    }
+   ]
+  },
+  {
+   "key": [
+    19,
+    30
+   ],
+   "status": "VERIFIED_CONDITIONAL",
+   "records": [
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+     "reference": "Pivots/19-30.json"
+    }
+   ]
+  },
+  {
+   "key": [
+    19,
+    46
+   ],
+   "status": "VERIFIED_CONDITIONAL",
+   "records": [
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+     "reference": "Pivots/19-46.json"
+    }
+   ]
+  },
+  {
+   "key": [
+    19,
+    276
+   ],
+   "status": "VERIFIED_CONDITIONAL",
+   "records": [
+    {
+     "kind": "complete first fibers",
+     "pivot": 1176672733,
+     "values": [
+      8,
+      16
+     ],
+     "replay": [
+      "Hybrid/StateReplay.py",
+      "../AstraFinalAfternoon2400/Audit/CheckFirst16Q1.py",
+      "../AstraFinalAfternoon2400/Nineteen/VerifyEven276.py"
+     ]
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "at f=28 complete subfibers v_U=8,12; other anonymous and ordinary-source conditions have separate scopes.",
+     "reference": "Hybrid/StateReplay.py"
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+     "reference": "Pivots/19-276.json"
+    }
+   ]
+  },
+  {
+   "key": [
+    19,
+    432
+   ],
+   "status": "VERIFIED_CONDITIONAL",
+   "records": [
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Weighted two-target masks for f=6,12,14,16 (mask=1 inside, 2 outside, 3 both); structured residual is a relaxation.",
+     "reference": "Dual432.py",
+     "tables": [
+      "Pivots/dual432-6.json",
+      "Pivots/dual432-12.json",
+      "Pivots/dual432-14.json",
+      "Pivots/dual432-16.json"
+     ]
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+     "reference": "Pivots/19-432.json"
+    }
+   ]
+  },
+  {
+   "key": [
+    31,
+    2
+   ],
+   "status": "VERIFIED_CONDITIONAL",
+   "records": [
+    {
+     "kind": "complete first fibers",
+     "pivot": 331,
+     "values": [
+      172,
+      280
+     ],
+     "replay": [
+      "Hybrid/Check31.py"
+     ]
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+     "reference": "Pivots/31-2.json"
+    }
+   ]
+  },
+  {
+   "key": [
+    31,
+    268
+   ],
+   "status": "VERIFIED_CONDITIONAL",
+   "records": [
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "v_3229=102: H (#ordinary exponents >=4) >=5; 3-free H>=15.",
+     "reference": "D/H4/FinalTheorem.md"
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Partial inside/outer Euler coordinates; not a whole fiber.",
+     "reference": "Lattice/README.md"
+    }
+   ]
+  }
+ ],
+ "domainMatrix": "Matrix/Current.json",
+ "baselineMatrix": "Matrix/Rows.json",
+ "counting": "No global disjoint-count assertion for overlapping condition, coordinate, terminal, congruence-class, and necessary-condition packets. Do not add their sizes to the historic 867."
+}
