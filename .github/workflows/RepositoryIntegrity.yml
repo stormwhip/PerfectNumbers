@@ -40,7 +40,7 @@ jobs:
         run: python3 Sources/Python/RepositoryStructureChecks.py
       - name: Check Astra ledger, projection and independent Euler bounds
         run: |
-          python3 -I -S -B Research/AstraFinalAfternoon2400/Verify.py ledger projection root31-x2-first400-independent
+          python3 -I -S -B Research/AstraFinalAfternoon2400/Verify.py ledger projection root31-x2-first400-independent root19-222-f1g42-independent
           python3 -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/Audit/Check31Masks.py
       - name: Check FinalSprint packet hashes and exact shard projection
         run: python3 -I -S -B Sources/Python/FinalSprintLedgerChecks.py
