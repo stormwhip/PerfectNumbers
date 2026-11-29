@@ -22,12 +22,15 @@ def run():
   else:hi=m
  p.cut=lo;assert const*p.pwupper(lo)<2
  nbytes=(len(p.qs)+7)//8;out=[];nm=0;generic=[];dest=p.outdir/'Root3H2.gz'
- with dest.open('wb') as fd,gzip.GzipFile(filename='',fileobj=fd,mode='wb',mtime=0) as z:
+ # Acceptance must be read-only: compare every recomputed row with the
+ # unpacked certificate, independent of gzip header/timestamp conventions.
+ with gzip.open(dest,'rb') as z:
   for r in p.rs:
-   m=p.solve(r);z.write(m.to_bytes(nbytes,'little'));nm+=m.bit_count()
+   m=p.solve(r);assert z.read(nbytes)==m.to_bytes(nbytes,'little');nm+=m.bit_count()
    while m:
     k=m&-m;m-=k;q=p.qs[k.bit_length()-1]
     if not r or not q:generic.append((r,q))
     if len(out)<80:out.append((r,q))
+  assert not z.read(1), 'unexpected extra mask rows'
  print('root3 H2',len(p.rs),len(p.qs),'coarse pairs',nm,'gen',generic,'sample',out)
 if __name__=='__main__':run()
