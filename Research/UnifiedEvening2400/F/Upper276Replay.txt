@@ -1,0 +1,34 @@
+BEGIN root19-U-position: C:\Users\hp\AppData\Local\Programs\Python\Python311\python.exe -I -S -B -X int_max_str_digits=0 Research\AstraFinalAfternoon2400\Pricing\VerifyT28U.py
+5 EXCLUDED abundance
+17 EXCLUDED abundance
+13 EXCLUDED (4, 2617.2654154171496)
+21 EXCLUDED (4, 3159.8932818107705)
+25 EXCLUDED (4, 3431.2072150075815)
+final rare source U^9, 1109^2, 13^276; losses: 20
+1 EXCLUDED by strict rare-source joint terminals
+final rare source U^9, 1109^2, 13^276; losses: 20
+9 EXCLUDED by strict rare-source joint terminals
+raw Euler tail 53 live [1, 5, 9, 13, 17, 21, 25] excluded [5, 17, 13, 21, 25, 1, 9]
+U^26 excluded by ordinary 1109; U even 2..24 outside packet
+END root19-U-position: exit=0, wall_seconds=573.781
+BEGIN root19-U-high-ordinary: C:\Users\hp\AppData\Local\Programs\Python\Python311\python.exe -I -S -B -X int_max_str_digits=0 Research\AstraFinalAfternoon2400\Pricing\OrdinaryU28.py
+14 loss support done: 10
+14 powered price bounds ready
+14 cap [276, 27, 13] loss 10 closed quantities [0, 19591, 88993] survives 0 sample []
+16 loss support done: 4
+16 powered price bounds ready
+16 cap [276, 27, 15] loss 4 EXCLUDED uniform Euler cap
+18 loss support done: 4
+18 powered price bounds ready
+18 cap [276, 27, 17] loss 4 EXCLUDED uniform Euler cap
+20 loss support done: 4
+20 powered price bounds ready
+20 cap [276, 27, 19] loss 4 EXCLUDED uniform Euler cap
+22 loss support done: 4
+22 powered price bounds ready
+22 cap [276, 27, 21] loss 4 EXCLUDED uniform Euler cap
+24 loss support done: 4
+24 powered price bounds ready
+24 cap [276, 27, 23] loss 4 EXCLUDED uniform Euler cap
+END root19-U-high-ordinary: exit=0, wall_seconds=285.016
+PASS 2 selected commands (Astra packet scope only; not historical end-to-end replay).

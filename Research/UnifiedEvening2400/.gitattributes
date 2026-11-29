@@ -1,0 +1,14 @@
+# Byte-level pinning for verifier and certificate replay across platforms.
+*.py text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.txt text eol=lf
+*.tsv text eol=lf
+*.md text eol=lf
+*.gz binary
+# Frozen B hash manifest was computed on the exact packed JSON bytes, CRLF included.
+B/NineteenChains*.json -text
+B/NineteenEdges*.json -text
+# B/All.py pins the original bytes of every named input (including CRLF JSON).
+B/*.json -text whitespace=trailing-space,cr-at-eol
+B/*.py -text whitespace=trailing-space,cr-at-eol

@@ -1,0 +1,3731 @@
+[
+ {
+  "key": [
+   19,
+   2
+  ],
+  "shards": [
+   "P19_I00000"
+  ],
+  "frozen_astra_ids": [],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [],
+  "additional_conditional_refs": [],
+  "registered_records": [],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   19,
+   4
+  ],
+  "shards": [
+   "P19_I00001"
+  ],
+  "frozen_astra_ids": [],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [],
+  "additional_conditional_refs": [],
+  "registered_records": [],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   19,
+   6
+  ],
+  "shards": [
+   "P19_I00002"
+  ],
+  "frozen_astra_ids": [],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {
+   "701": [
+    173,
+    177,
+    181,
+    185,
+    189,
+    193,
+    197,
+    201,
+    205,
+    209,
+    213,
+    217,
+    221,
+    225,
+    229,
+    233,
+    237,
+    241,
+    245,
+    249,
+    253,
+    257,
+    261,
+    265,
+    269,
+    273,
+    277,
+    281,
+    285,
+    289,
+    293,
+    297,
+    301,
+    305,
+    309,
+    313,
+    317,
+    321,
+    325,
+    329,
+    333,
+    337,
+    341,
+    345,
+    349,
+    353,
+    357,
+    361,
+    365,
+    369,
+    373,
+    377,
+    381,
+    385,
+    389,
+    393,
+    397,
+    401,
+    405,
+    409,
+    413,
+    417
+   ],
+   "70841": [
+    101,
+    105,
+    109,
+    113,
+    117,
+    121,
+    125,
+    129,
+    133,
+    137,
+    141,
+    145,
+    149,
+    153,
+    157,
+    161,
+    165,
+    169,
+    173,
+    177,
+    181,
+    185,
+    189,
+    193,
+    197,
+    201,
+    205,
+    209,
+    213,
+    217,
+    221,
+    225,
+    229,
+    233,
+    237,
+    241,
+    245
+   ]
+  },
+  "pivot_packets": [],
+  "additional_conditional_refs": [],
+  "registered_records": [],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   19,
+   8
+  ],
+  "shards": [
+   "P19_I00000"
+  ],
+  "frozen_astra_ids": [],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {
+   "29989": [
+    181,
+    185,
+    189,
+    193,
+    197,
+    201,
+    205,
+    209,
+    213,
+    217,
+    221,
+    225,
+    229,
+    233,
+    237,
+    241,
+    245,
+    249,
+    253,
+    257,
+    261,
+    265
+   ]
+  },
+  "pivot_packets": [],
+  "additional_conditional_refs": [],
+  "registered_records": [],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   19,
+   10
+  ],
+  "shards": [
+   "P19_I00003"
+  ],
+  "frozen_astra_ids": [],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {
+   "104281": [
+    161,
+    165,
+    169,
+    173,
+    177,
+    181,
+    185,
+    189,
+    193,
+    197,
+    201,
+    205,
+    209,
+    213,
+    217,
+    221,
+    225,
+    229,
+    233,
+    237
+   ]
+  },
+  "pivot_packets": [],
+  "additional_conditional_refs": [],
+  "registered_records": [],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   19,
+   12
+  ],
+  "shards": [
+   "P19_I00004"
+  ],
+  "frozen_astra_ids": [],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [],
+  "additional_conditional_refs": [],
+  "registered_records": [],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   19,
+   14
+  ],
+  "shards": [
+   "P19_I00000",
+   "P19_I00001"
+  ],
+  "frozen_astra_ids": [],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [],
+  "additional_conditional_refs": [],
+  "registered_records": [],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   19,
+   16
+  ],
+  "shards": [
+   "P19_I00005"
+  ],
+  "frozen_astra_ids": [],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [],
+  "additional_conditional_refs": [],
+  "registered_records": [],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   19,
+   18
+  ],
+  "shards": [
+   "P19_I00006"
+  ],
+  "frozen_astra_ids": [],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {
+   "109912203092239643840221": [
+    37,
+    41,
+    45,
+    49
+   ]
+  },
+  "pivot_packets": [],
+  "additional_conditional_refs": [],
+  "registered_records": [],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   19,
+   20
+  ],
+  "shards": [
+   "P19_I00000",
+   "P19_I00002"
+  ],
+  "frozen_astra_ids": [],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {
+   "701": [
+    169,
+    173,
+    177,
+    181,
+    185,
+    189,
+    193,
+    197,
+    201,
+    205,
+    209,
+    213,
+    217,
+    221,
+    225,
+    229,
+    233,
+    237,
+    241,
+    245,
+    249,
+    253,
+    257,
+    261,
+    265,
+    269,
+    273,
+    277,
+    281,
+    285,
+    289,
+    293,
+    297,
+    301,
+    305,
+    309,
+    313,
+    317,
+    321,
+    325,
+    329,
+    333,
+    337,
+    341,
+    345,
+    349,
+    353,
+    357,
+    361,
+    365,
+    369,
+    373,
+    377,
+    381,
+    385,
+    389,
+    393,
+    397,
+    401,
+    405,
+    409,
+    413
+   ],
+   "70841": [
+    101,
+    105,
+    109,
+    113,
+    117,
+    121,
+    125,
+    129,
+    133,
+    137,
+    141,
+    145,
+    149,
+    153,
+    157,
+    161,
+    165,
+    169,
+    173,
+    177,
+    181,
+    185,
+    189,
+    193,
+    197,
+    201,
+    205,
+    209,
+    213,
+    217,
+    221,
+    225,
+    229,
+    233,
+    237,
+    241
+   ]
+  },
+  "pivot_packets": [],
+  "additional_conditional_refs": [],
+  "registered_records": [],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   19,
+   30
+  ],
+  "shards": [
+   "P19_I00009"
+  ],
+  "frozen_astra_ids": [],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [
+   "19-30.json"
+  ],
+  "additional_conditional_refs": [
+   "Pivots/19-30.json"
+  ],
+  "registered_records": [
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+    "reference": "Pivots/19-30.json"
+   }
+  ],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   19,
+   32
+  ],
+  "shards": [
+   "P19_I00000",
+   "P19_I00003"
+  ],
+  "frozen_astra_ids": [],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {
+   "2113": [
+    241,
+    245,
+    249,
+    253,
+    257,
+    261,
+    265,
+    269,
+    273,
+    277,
+    281,
+    285,
+    289,
+    293,
+    297,
+    301,
+    305,
+    309,
+    313,
+    317,
+    321,
+    325,
+    329,
+    333,
+    337,
+    341,
+    345,
+    349
+   ],
+   "104281": [
+    161,
+    165,
+    169,
+    173,
+    177,
+    181,
+    185,
+    189,
+    193,
+    197,
+    201,
+    205,
+    209,
+    213,
+    217,
+    221,
+    225,
+    229
+   ]
+  },
+  "pivot_packets": [],
+  "additional_conditional_refs": [],
+  "registered_records": [],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   19,
+   46
+  ],
+  "shards": [
+   "P19_I00013"
+  ],
+  "frozen_astra_ids": [
+   "19-46-joint-q6-price-81pairs"
+  ],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [
+   "19-46.json"
+  ],
+  "additional_conditional_refs": [
+   "Pivots/19-46.json"
+  ],
+  "registered_records": [
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+    "reference": "Pivots/19-46.json"
+   }
+  ],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   19,
+   48
+  ],
+  "shards": [
+   "P19_I00002"
+  ],
+  "frozen_astra_ids": [],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {
+   "701": [
+    169,
+    173,
+    177,
+    181,
+    185,
+    189,
+    193,
+    197,
+    201,
+    205,
+    209,
+    213,
+    217,
+    221,
+    225,
+    229,
+    233,
+    237,
+    241,
+    245,
+    249,
+    253,
+    257,
+    261,
+    265,
+    269,
+    273,
+    277,
+    281,
+    285,
+    289,
+    293,
+    297,
+    301,
+    305,
+    309,
+    313,
+    317,
+    321,
+    325,
+    329,
+    333,
+    337,
+    341,
+    345,
+    349,
+    353,
+    357,
+    361,
+    365,
+    369,
+    373,
+    377,
+    381,
+    385,
+    389,
+    393,
+    397
+   ],
+   "70841": [
+    101,
+    105,
+    109,
+    113,
+    117,
+    121,
+    125,
+    129,
+    133,
+    137,
+    141,
+    145,
+    149,
+    153,
+    157,
+    161,
+    165,
+    169,
+    173,
+    177,
+    181,
+    185,
+    189,
+    193,
+    197,
+    201,
+    205,
+    209,
+    213,
+    217,
+    221,
+    225,
+    229,
+    233
+   ]
+  },
+  "pivot_packets": [],
+  "additional_conditional_refs": [],
+  "registered_records": [],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   19,
+   358
+  ],
+  "shards": [
+   "P19_I00070"
+  ],
+  "frozen_astra_ids": [],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [],
+  "additional_conditional_refs": [
+   "TwoPivots/Ledger.json",
+   "TwoPivots/Review.md",
+   "TwoPivots/VerifyAll.py",
+   "RemainingSix.py"
+  ],
+  "registered_records": [
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "967/968 two-pivot cells excluded. The grid emits six deep paths at (2,2); the exact abundance test RemainingSix.py excludes their z=2 family, leaving z=12 and the final v463 in {2,4,8} with all listed ancestors.",
+    "reference": "TwoPivots/Ledger.json",
+    "replay": [
+     "TwoPivots/VerifyAll.py",
+     "RemainingSix.py"
+    ],
+    "postAbundanceRemaining": {
+     "cell": [
+      2,
+      2
+     ],
+     "exactPrefix": [
+      [
+       8584856467150423,
+       12
+      ],
+      [
+       324645287203809159386654709300291800177,
+       2
+      ],
+      [
+       211954071644251,
+       18
+      ],
+      [
+       184495308458869,
+       2
+      ],
+      [
+       1873,
+       2
+      ]
+     ],
+     "lastPivot": 463,
+     "lastExponents": [
+      2,
+      4,
+      8
+     ]
+    }
+   }
+  ],
+  "note": "母格 91 个中，组合证书余 1 个有序精确对，逐对见 Ledger，不是两投影之积。",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   19,
+   432
+  ],
+  "shards": [
+   "P19_I00082"
+  ],
+  "frozen_astra_ids": [],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [
+   "19-432.json"
+  ],
+  "additional_conditional_refs": [
+   "Dual432.py",
+   "A/Pricing432.md",
+   "A/Accepted.json",
+   "A/VerifyAll.py",
+   "Pivots/19-432.json"
+  ],
+  "registered_records": [
+   {
+    "kind": "complete first fibers",
+    "pivot": 11842464881317660217,
+    "values": [
+     1,
+     12,
+     14
+    ],
+    "replay": [
+     "A/VerifyAll.py"
+    ]
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Weighted two-target masks for f=6,12,14,16 (mask=1 inside, 2 outside, 3 both); structured residual is a relaxation.",
+    "reference": "Dual432.py",
+    "tables": [
+     "Pivots/dual432-6.json",
+     "Pivots/dual432-12.json",
+     "Pivots/dual432-14.json",
+     "Pivots/dual432-16.json"
+    ]
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+    "reference": "Pivots/19-432.json"
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "The compact witness packs leave 5 exact descendants under f=6, 7 under f=16; f=1,12,14 have none.",
+    "reference": "A/Accepted.json"
+   }
+  ],
+  "note": "完整排首 1、12、14；仅余首 6、16，各余 5、7 个精确后裔，见 Accepted。",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   7,
+   4
+  ],
+  "shards": [
+   "P7_I00002"
+  ],
+  "frozen_astra_ids": [],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {
+   "2801": [
+    141,
+    145,
+    153,
+    157,
+    165,
+    169,
+    177,
+    181,
+    189,
+    193,
+    201,
+    205,
+    213,
+    217,
+    225,
+    229,
+    237,
+    241,
+    249,
+    253,
+    261,
+    265,
+    273,
+    277,
+    285,
+    289,
+    297,
+    301,
+    309,
+    313,
+    321,
+    325,
+    333,
+    337,
+    345
+   ]
+  },
+  "pivot_packets": [],
+  "additional_conditional_refs": [
+   "B/Cross.py",
+   "D/README.md"
+  ],
+  "registered_records": [
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Transplant of a different key's forest after recalculating root ownership; not claimed historically disjoint.",
+    "reference": "B/Cross.py"
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+    "reference": "D/README.md"
+   }
+  ],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   7,
+   6
+  ],
+  "shards": [
+   "P7_I00003"
+  ],
+  "frozen_astra_ids": [],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {
+   "29": [
+    237,
+    241,
+    245,
+    249,
+    253,
+    257,
+    261,
+    265,
+    273,
+    277,
+    281,
+    285,
+    289,
+    293,
+    297,
+    301,
+    309,
+    313,
+    317,
+    321,
+    325,
+    329,
+    333,
+    337,
+    345,
+    349,
+    353,
+    357,
+    361,
+    365,
+    369,
+    373,
+    381,
+    385,
+    389,
+    393,
+    397,
+    401,
+    405,
+    409,
+    417,
+    421,
+    425,
+    429,
+    433,
+    437,
+    441,
+    445,
+    453,
+    457,
+    461,
+    465,
+    469,
+    473,
+    477,
+    481,
+    489,
+    493,
+    497,
+    501,
+    505,
+    509,
+    513,
+    517,
+    525,
+    529,
+    533,
+    537,
+    541,
+    545,
+    549,
+    553,
+    561,
+    565,
+    569,
+    573,
+    577,
+    581,
+    585,
+    589,
+    597,
+    601,
+    605,
+    609,
+    613,
+    617,
+    621,
+    625,
+    633,
+    637,
+    641,
+    645,
+    649,
+    653,
+    657,
+    661,
+    669,
+    673,
+    677,
+    681,
+    685,
+    689,
+    693,
+    697,
+    705,
+    709,
+    713,
+    717,
+    721,
+    725,
+    729,
+    733,
+    741,
+    745,
+    749,
+    753,
+    757,
+    761,
+    765,
+    769,
+    777,
+    781,
+    785,
+    789,
+    793,
+    797,
+    801,
+    805,
+    813,
+    817
+   ],
+   "4733": [
+    97,
+    101,
+    105,
+    109,
+    113,
+    117,
+    121,
+    129,
+    133,
+    137,
+    141,
+    145,
+    149,
+    153,
+    157,
+    165,
+    169,
+    173,
+    177,
+    181,
+    185,
+    189,
+    193,
+    201,
+    205,
+    209,
+    213,
+    217,
+    221,
+    225,
+    229,
+    237,
+    241,
+    245,
+    249,
+    253,
+    257,
+    261,
+    265,
+    273,
+    277,
+    281,
+    285,
+    289,
+    293,
+    297,
+    301,
+    309,
+    313,
+    317,
+    321,
+    325
+   ]
+  },
+  "pivot_packets": [],
+  "additional_conditional_refs": [
+   "B/Cross.py",
+   "D/README.md"
+  ],
+  "registered_records": [
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Transplant of a different key's forest after recalculating root ownership; not claimed historically disjoint.",
+    "reference": "B/Cross.py"
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+    "reference": "D/README.md"
+   }
+  ],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   7,
+   10
+  ],
+  "shards": [
+   "P7_I00004"
+  ],
+  "frozen_astra_ids": [],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [],
+  "additional_conditional_refs": [],
+  "registered_records": [],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   7,
+   12
+  ],
+  "shards": [
+   "P7_I00005"
+  ],
+  "frozen_astra_ids": [
+   "7-12-12-T2-10-forest",
+   "7-12-12-T2-16-forest",
+   "7-12-12-T2-22-forest",
+   "7-12-42-160-forest",
+   "7-12-42-162-forest",
+   "7-12-42-164-forest",
+   "7-12-42-168-forest",
+   "7-12-42-170-forest",
+   "7-12-42-174-forest",
+   "7-12-42-178-forest",
+   "7-12-42-186-forest",
+   "7-12-42-188-forest",
+   "7-12-42-194-forest",
+   "7-12-12b-64",
+   "7-12-12b-66",
+   "7-12-12b-68",
+   "7-12-12b-70",
+   "7-12-12b-72",
+   "7-12-12b-74",
+   "7-12-12b-76",
+   "7-12-12b-84",
+   "7-12-12b-86",
+   "7-12-12b-88",
+   "7-12-12b-90",
+   "7-12-12b-92",
+   "7-12-12b-94",
+   "7-12-12b-98",
+   "7-12-12b-100",
+   "7-12-12b-102",
+   "7-12-12b-104",
+   "7-12-12b-108",
+   "7-12-12b-110",
+   "7-12-12b-112",
+   "7-12-12b-114",
+   "7-12-12b-116",
+   "7-12-12b-118",
+   "7-12-12b-122",
+   "7-12-12b-128",
+   "7-12-12b-132",
+   "7-12-12b-134",
+   "7-12-12b-140",
+   "7-12-12b-142",
+   "7-12-12b-144",
+   "7-12-12b-146",
+   "7-12-12b-152",
+   "7-12-12b-154",
+   "7-12-c-0-forest",
+   "7-12-c-1-forest",
+   "7-12-c-2-forest",
+   "7-12-c-3-forest",
+   "7-12-c-4-forest",
+   "7-12-c-5-forest",
+   "7-12-c-6-forest",
+   "7-12-c-7-forest",
+   "7-12-c-8-forest",
+   "7-12-c-9-forest",
+   "7-12-c-10-forest",
+   "7-12-c-11-forest",
+   "7-12-c-12-forest",
+   "7-12-d-0-forest",
+   "7-12-d-1-forest",
+   "7-12-d-2-forest",
+   "7-12-d-3-forest",
+   "7-12-d-4-forest",
+   "7-12-d-5-forest",
+   "7-12-d-6-forest",
+   "7-12-d-7-forest",
+   "7-12-d-8-forest",
+   "7-12-d-9-forest",
+   "7-12-d-10-forest",
+   "7-12-d-11-forest",
+   "7-12-d-12-forest",
+   "7-12-e-0-forest",
+   "7-12-e-1-forest",
+   "7-12-e-2-forest",
+   "7-12-first42-18-wave2",
+   "7-12-first42-24-wave2",
+   "7-12-first42-190-wave2",
+   "7-12-first42-166-wave2",
+   "7-12-first42-150-wave2",
+   "7-12-first42-42-wave2",
+   "7-12-first42-48-wave2",
+   "7-12-first42-40-wave2",
+   "7-12-first42-58-wave2",
+   "7-12-first42-16-wave2",
+   "7-12-first42-36-wave2",
+   "7-12-first42-78-wave2",
+   "7-12-first42-106-wave2",
+   "7-12-first42-1-wave2",
+   "7-12-first42-8-wave2",
+   "7-12-first42-12-wave2",
+   "7-12-first42-30-wave2",
+   "7-12-first42-4-wave2",
+   "7-12-q42-h6-3x0",
+   "7-12-q42-h10-3x0",
+   "7-12-q42-h6-3x2",
+   "7-12-q42-h6-3x4",
+   "7-12-q42-h2-3x4",
+   "7-12-q42-h6-3x6",
+   "7-12-q42-h2-3tail",
+   "7-12-q42-h6-3tail",
+   "7-12-q42-h10-3tail"
+  ],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [
+   "7-12.json"
+  ],
+  "additional_conditional_refs": [
+   "B/Seven12.py",
+   "B/Phase2.md",
+   "Pivots/7-12.json"
+  ],
+  "registered_records": [
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "At Q^42 and v173=6 or 10, conditional tails, not the first fiber.",
+    "reference": "B/Phase2.md"
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+    "reference": "Pivots/7-12.json"
+   }
+  ],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   7,
+   16
+  ],
+  "shards": [
+   "P7_I00006"
+  ],
+  "frozen_astra_ids": [],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {
+   "14009": [
+    37,
+    41,
+    45,
+    49,
+    57,
+    61,
+    65,
+    69,
+    73,
+    77,
+    81,
+    85,
+    93,
+    97,
+    101,
+    105,
+    109,
+    113,
+    117,
+    121,
+    129,
+    133,
+    137,
+    141,
+    145,
+    149,
+    153,
+    157,
+    165,
+    169,
+    173,
+    177,
+    181,
+    185,
+    189,
+    193,
+    201,
+    205,
+    209,
+    213,
+    217,
+    221,
+    225,
+    229,
+    237,
+    241,
+    245,
+    249,
+    253,
+    257,
+    261,
+    265,
+    273,
+    277,
+    281,
+    285
+   ]
+  },
+  "pivot_packets": [],
+  "additional_conditional_refs": [],
+  "registered_records": [],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   7,
+   18
+  ],
+  "shards": [
+   "P7_I00007"
+  ],
+  "frozen_astra_ids": [],
+  "net_complete_firsts": {
+   "even": [
+    58
+   ],
+   "odd": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [
+   "7-18.json"
+  ],
+  "additional_conditional_refs": [
+   "F/BatchAudit.py",
+   "Matrix/EulerOdd/Check.py",
+   "Matrix/EulerOdd/SurplusAudit.py",
+   "Matrix/EulerOdd/Child105.py",
+   "Pivots/7-18.json"
+  ],
+  "registered_records": [
+   {
+    "kind": "complete first fibers",
+    "pivot": 4534166740403,
+    "even": [
+     58
+    ],
+    "odd": [],
+    "replay": [
+     "F/BatchAudit.py",
+     "Matrix/EulerOdd/Check.py",
+     "Matrix/EulerOdd/SurplusAudit.py",
+     "Matrix/EulerOdd/Child105.py"
+    ]
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+    "reference": "Pivots/7-18.json"
+   }
+  ],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   7,
+   24
+  ],
+  "shards": [
+   "P7_I00002"
+  ],
+  "frozen_astra_ids": [],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {
+   "2801": [
+    141,
+    145,
+    153,
+    157,
+    165,
+    169,
+    177,
+    181,
+    189,
+    193,
+    201,
+    205,
+    213,
+    217,
+    225,
+    229,
+    237,
+    241,
+    249,
+    253,
+    261,
+    265,
+    273,
+    277,
+    285,
+    289,
+    297,
+    301,
+    309,
+    313,
+    321,
+    325,
+    333,
+    337
+   ]
+  },
+  "pivot_packets": [],
+  "additional_conditional_refs": [
+   "B/Cross.py",
+   "D/README.md"
+  ],
+  "registered_records": [
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Transplant of a different key's forest after recalculating root ownership; not claimed historically disjoint.",
+    "reference": "B/Cross.py"
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+    "reference": "D/README.md"
+   }
+  ],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   7,
+   34
+  ],
+  "shards": [
+   "P7_I00002",
+   "P7_I00003"
+  ],
+  "frozen_astra_ids": [
+   "7-34-first-69",
+   "7-34-first-73",
+   "7-34-first-74",
+   "7-34-first-76",
+   "7-34-first-77",
+   "7-34-first-80",
+   "7-34-first-81",
+   "7-34-first-84",
+   "7-34-first-85",
+   "7-34-first-86",
+   "7-34-first-88",
+   "7-34-first-90",
+   "7-34-first-92",
+   "7-34-first-93",
+   "7-34-first-94",
+   "7-34-first-96",
+   "7-34-first-97",
+   "7-34-first-98",
+   "7-34-first-100",
+   "7-34-first-101",
+   "7-34-first-102",
+   "7-34-first-104",
+   "7-34-first-105",
+   "7-34-first-106",
+   "7-34-first-108",
+   "7-34-first-5",
+   "7-34-first-13",
+   "7-34-first-20",
+   "7-34-first-25",
+   "7-34-first-29",
+   "7-34-first-33",
+   "7-34-first-38",
+   "7-34-first-41",
+   "7-34-first-44",
+   "7-34-first-49",
+   "7-34-first-50",
+   "7-34-first-56",
+   "7-34-first-57",
+   "7-34-first-61",
+   "7-34-first-62",
+   "7-34-first-64",
+   "7-34-first-65",
+   "7-34-first-68",
+   "7-34-first-32",
+   "7-34-first-37",
+   "7-34-first-45",
+   "7-34-first-70",
+   "7-34-first-82",
+   "7-34-first-26",
+   "7-34-first-48",
+   "7-34-late-first-2",
+   "7-34-late-first-8",
+   "7-34-late-first-9",
+   "7-34-late-first-12",
+   "7-34-late-first-14",
+   "7-34-late-first-21",
+   "7-34-late-first-54",
+   "7-34-first-46",
+   "7-34-first-58",
+   "7-34-first-66",
+   "7-34-first-72",
+   "7-34-first-78",
+   "7-34-first-34",
+   "7-34-first-36",
+   "7-34-first-40",
+   "7-34-first-42",
+   "7-34-first-52",
+   "7-34-first-60"
+  ],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {
+   "29": [
+    237,
+    241,
+    245,
+    249,
+    253,
+    257,
+    261,
+    265,
+    273,
+    277,
+    281,
+    285,
+    289,
+    293,
+    297,
+    301,
+    309,
+    313,
+    317,
+    321,
+    325,
+    329,
+    333,
+    337,
+    345,
+    349,
+    353,
+    357,
+    361,
+    365,
+    369,
+    373,
+    381,
+    385,
+    389,
+    393,
+    397,
+    401,
+    405,
+    409,
+    417,
+    421,
+    425,
+    429,
+    433,
+    437,
+    441,
+    445,
+    453,
+    457,
+    461,
+    465,
+    469,
+    473,
+    477,
+    481,
+    489,
+    493,
+    497,
+    501,
+    505,
+    509,
+    513,
+    517,
+    525,
+    529,
+    533,
+    537,
+    541,
+    545,
+    549,
+    553,
+    561,
+    565,
+    569,
+    573,
+    577,
+    581,
+    585,
+    589,
+    597,
+    601,
+    605,
+    609,
+    613,
+    617,
+    621,
+    625,
+    633,
+    637,
+    641,
+    645,
+    649,
+    653,
+    657,
+    661,
+    669,
+    673,
+    677,
+    681,
+    685,
+    689,
+    693,
+    697,
+    705,
+    709,
+    713,
+    717,
+    721,
+    725,
+    729,
+    733,
+    741,
+    745,
+    749,
+    753,
+    757,
+    761,
+    765,
+    769,
+    777,
+    781,
+    785,
+    789,
+    793,
+    797,
+    801
+   ],
+   "2801": [
+    141,
+    145,
+    153,
+    157,
+    165,
+    169,
+    177,
+    181,
+    189,
+    193,
+    201,
+    205,
+    213,
+    217,
+    225,
+    229,
+    237,
+    241,
+    249,
+    253,
+    261,
+    265,
+    273,
+    277,
+    285,
+    289,
+    297,
+    301,
+    309,
+    313,
+    321,
+    325,
+    333,
+    337
+   ],
+   "4733": [
+    97,
+    101,
+    105,
+    109,
+    113,
+    117,
+    121,
+    129,
+    133,
+    137,
+    141,
+    145,
+    149,
+    153,
+    157,
+    165,
+    169,
+    173,
+    177,
+    181,
+    185,
+    189,
+    193,
+    201,
+    205,
+    209,
+    213,
+    217,
+    221,
+    225,
+    229,
+    237,
+    241,
+    245,
+    249,
+    253,
+    257,
+    261,
+    265,
+    273,
+    277,
+    281,
+    285,
+    289,
+    293,
+    297,
+    301,
+    309,
+    313,
+    317
+   ],
+   "2127431041": [
+    93,
+    97,
+    101,
+    105,
+    109,
+    113,
+    117,
+    121
+   ]
+  },
+  "pivot_packets": [
+   "7-34.json"
+  ],
+  "additional_conditional_refs": [
+   "B/Report.md",
+   "B/Phase2.md",
+   "B/More34.py",
+   "B/All.py",
+   "Pivots/7-34.json",
+   "D/README.md"
+  ],
+  "registered_records": [
+   {
+    "kind": "complete first fibers",
+    "pivot": 77192844961,
+    "values": [
+     10,
+     18,
+     28,
+     30
+    ],
+    "replay": [
+     "B/All.py"
+    ]
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+    "reference": "Pivots/7-34.json"
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+    "reference": "D/README.md"
+   }
+  ],
+  "note": "t 首域余 1,4,6,16,22,24（本轮减 10,18,28,30）。",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   7,
+   456
+  ],
+  "shards": [
+   "P7_I00087"
+  ],
+  "frozen_astra_ids": [],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [],
+  "additional_conditional_refs": [],
+  "registered_records": [],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   7,
+   486
+  ],
+  "shards": [
+   "P7_I00092"
+  ],
+  "frozen_astra_ids": [],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [],
+  "additional_conditional_refs": [
+   "TwoPivots/Ledger.json",
+   "TwoPivots/Review.md"
+  ],
+  "registered_records": [
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "68 further distinct cells beyond 905/1517; 544 remain.",
+    "reference": "TwoPivots/Ledger.json"
+   }
+  ],
+  "note": "母格 612 个中，组合证书余 544 个有序精确对，逐对见 Ledger，不是两投影之积。",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   7,
+   600
+  ],
+  "shards": [
+   "P7_I00109"
+  ],
+  "frozen_astra_ids": [],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {
+   "1682801": [
+    65,
+    69,
+    73,
+    77,
+    81,
+    85,
+    93,
+    97,
+    101,
+    105,
+    109
+   ]
+  },
+  "pivot_packets": [],
+  "additional_conditional_refs": [],
+  "registered_records": [],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   7,
+   738
+  ],
+  "shards": [
+   "P7_I00130"
+  ],
+  "frozen_astra_ids": [],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [],
+  "additional_conditional_refs": [],
+  "registered_records": [],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   7,
+   808
+  ],
+  "shards": [
+   "P7_I00139"
+  ],
+  "frozen_astra_ids": [
+   "7-808-euler-window-708-808",
+   "7-808-conditional-squarefree-two-primes"
+  ],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [],
+  "additional_conditional_refs": [],
+  "registered_records": [],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   7,
+   906
+  ],
+  "shards": [
+   "P7_I00154"
+  ],
+  "frozen_astra_ids": [],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [],
+  "additional_conditional_refs": [],
+  "registered_records": [],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   11,
+   4
+  ],
+  "shards": [
+   "P11_I00001"
+  ],
+  "frozen_astra_ids": [
+   "11-4-189-first-forest",
+   "11-4-204-first-forest",
+   "11-4-229-first-forest",
+   "11-4-234-first-forest",
+   "11-4-245-first-forest",
+   "11-4-248-first-forest",
+   "11-4-254-first-forest",
+   "11-4-264-first-forest",
+   "11-4-274-first-forest",
+   "11-4-277-first-forest",
+   "11-4-278-first-forest",
+   "11-4-281-first-forest",
+   "11-4-284-first-forest",
+   "11-4-288-first-forest",
+   "11-4-289-first-forest",
+   "11-4-290-first-forest",
+   "11-4-294-first-forest",
+   "11-4-296-first-forest",
+   "11-4-298-first-forest",
+   "11-4-301-first-forest",
+   "11-4-302-first-forest",
+   "11-4-304-first-forest",
+   "11-4-308-first-forest",
+   "11-4-309-first-forest",
+   "11-4-313-first-forest",
+   "11-4-316-first-forest",
+   "11-4-317-first-forest",
+   "11-4-318-first-forest",
+   "11-4-320-first-forest",
+   "11-4-322-first-forest",
+   "11-4-324-first-forest",
+   "11-4-325-first-forest",
+   "11-4-326-first-forest",
+   "11-4-329-first-forest",
+   "11-4-330-first-forest",
+   "11-4-332-first-forest",
+   "11-4-333-first-forest",
+   "11-4-334-first-forest",
+   "11-4-336-first-forest",
+   "11-4-337-first-forest",
+   "11-4-338-first-forest",
+   "11-4-340-first-forest"
+  ],
+  "net_complete_firsts": {
+   "even": [
+    226,
+    228,
+    232,
+    236,
+    238,
+    240,
+    242,
+    246,
+    250,
+    252,
+    256,
+    260,
+    262,
+    266,
+    268,
+    270,
+    276,
+    280,
+    282,
+    292,
+    306,
+    310,
+    312
+   ],
+   "odd": [
+    141,
+    145,
+    149,
+    157,
+    165,
+    169,
+    173,
+    177,
+    185,
+    193,
+    201,
+    205,
+    213,
+    217,
+    221,
+    225,
+    241,
+    249,
+    253,
+    257,
+    261,
+    273,
+    285,
+    297
+   ],
+   "odd_surplus": [
+    137
+   ]
+  },
+  "extra_euler_pivots": {
+   "5": [
+    1149,
+    1153,
+    1161,
+    1165,
+    1173,
+    1177,
+    1185,
+    1189,
+    1197,
+    1201,
+    1209,
+    1213,
+    1221,
+    1225,
+    1233,
+    1237,
+    1245,
+    1249,
+    1257,
+    1261,
+    1269,
+    1273,
+    1281,
+    1285,
+    1293,
+    1297,
+    1305,
+    1309,
+    1317,
+    1321,
+    1329,
+    1333,
+    1341,
+    1345,
+    1353,
+    1357,
+    1365,
+    1369,
+    1377,
+    1381,
+    1389,
+    1393,
+    1401,
+    1405,
+    1413,
+    1417,
+    1425,
+    1429,
+    1437,
+    1441,
+    1449,
+    1453,
+    1461,
+    1465,
+    1473,
+    1477,
+    1485,
+    1489,
+    1497,
+    1501,
+    1509,
+    1513,
+    1521,
+    1525,
+    1533,
+    1537,
+    1545,
+    1549,
+    1557,
+    1561,
+    1569,
+    1573,
+    1581,
+    1585,
+    1593,
+    1597,
+    1605,
+    1609,
+    1617,
+    1621,
+    1629,
+    1633,
+    1641,
+    1645,
+    1653,
+    1657,
+    1665,
+    1669,
+    1677,
+    1681,
+    1689,
+    1693,
+    1701,
+    1705
+   ]
+  },
+  "pivot_packets": [
+   "11-4.json"
+  ],
+  "additional_conditional_refs": [
+   "F/BatchAudit.py",
+   "Matrix/EulerOdd/Check.py",
+   "Matrix/EulerOdd/SurplusAudit.py",
+   "Matrix/EulerOdd/Child105.py",
+   "Pivots/11-4.json",
+   "D/README.md"
+  ],
+  "registered_records": [
+   {
+    "kind": "complete first fibers",
+    "pivot": 3221,
+    "even": [
+     226,
+     228,
+     232,
+     236,
+     238,
+     240,
+     242,
+     246,
+     250,
+     252,
+     256,
+     260,
+     262,
+     266,
+     268,
+     270,
+     276,
+     280,
+     282,
+     292,
+     306,
+     310,
+     312
+    ],
+    "odd": [
+     137,
+     141,
+     145,
+     149,
+     157,
+     165,
+     169,
+     173,
+     177,
+     185,
+     193,
+     201,
+     205,
+     213,
+     217,
+     221,
+     225,
+     241,
+     249,
+     253,
+     257,
+     261,
+     273,
+     285,
+     297
+    ],
+    "replay": [
+     "F/BatchAudit.py",
+     "Matrix/EulerOdd/Check.py",
+     "Matrix/EulerOdd/SurplusAudit.py",
+     "Matrix/EulerOdd/Child105.py"
+    ]
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+    "reference": "Pivots/11-4.json"
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+    "reference": "D/README.md"
+   }
+  ],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   11,
+   6
+  ],
+  "shards": [
+   "P11_I00002"
+  ],
+  "frozen_astra_ids": [
+   "11-6-142-first-forest",
+   "11-6-154-first-forest",
+   "11-6-164-first-forest",
+   "11-6-186-first-forest",
+   "11-6-194-first-forest",
+   "11-6-200-first-forest",
+   "11-6-208-first-forest",
+   "11-6-212-first-forest",
+   "11-6-218-first-forest",
+   "11-6-220-first-forest",
+   "11-6-232-first-forest",
+   "11-6-234-first-forest",
+   "11-6-236-first-forest",
+   "11-6-238-first-forest",
+   "11-6-240-first-forest",
+   "11-6-246-first-forest",
+   "11-6-248-first-forest",
+   "11-6-250-first-forest",
+   "11-6-252-first-forest",
+   "11-6-254-first-forest",
+   "11-6-256-first-forest"
+  ],
+  "net_complete_firsts": {
+   "even": [
+    204,
+    210,
+    214,
+    222,
+    226,
+    228
+   ],
+   "odd": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [
+   "11-6.json"
+  ],
+  "additional_conditional_refs": [
+   "F/BatchAudit.py",
+   "Matrix/EulerOdd/Check.py",
+   "Matrix/EulerOdd/SurplusAudit.py",
+   "Matrix/EulerOdd/Child105.py",
+   "Pivots/11-6.json",
+   "D/README.md"
+  ],
+  "registered_records": [
+   {
+    "kind": "complete first fibers",
+    "pivot": 45319,
+    "even": [
+     204,
+     210,
+     214,
+     222,
+     226,
+     228
+    ],
+    "odd": [],
+    "replay": [
+     "F/BatchAudit.py",
+     "Matrix/EulerOdd/Check.py",
+     "Matrix/EulerOdd/SurplusAudit.py",
+     "Matrix/EulerOdd/Child105.py"
+    ]
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+    "reference": "Pivots/11-6.json"
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+    "reference": "D/README.md"
+   }
+  ],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   11,
+   16
+  ],
+  "shards": [
+   "P11_I00005"
+  ],
+  "frozen_astra_ids": [
+   "11-16-9-first-forest",
+   "11-16-14-first-forest",
+   "11-16-20-first-forest",
+   "11-16-21-first-forest",
+   "11-16-32-first-forest",
+   "11-16-33-first-forest",
+   "11-16-34-first-forest",
+   "11-16-37-first-forest",
+   "11-16-38-first-forest",
+   "11-16-44-first-forest",
+   "11-16-45-first-forest",
+   "11-16-48-first-forest",
+   "11-16-49-first-forest",
+   "11-16-50-first-forest",
+   "11-16-54-first-forest",
+   "11-16-56-first-forest",
+   "11-16-57-first-forest",
+   "11-16-58-first-forest",
+   "11-16-61-first-forest",
+   "11-16-62-first-forest",
+   "11-16-64-first-forest",
+   "11-16-66-first-forest",
+   "11-16-68-first-forest",
+   "11-16-69-first-forest",
+   "11-16-70-first-forest",
+   "11-16-26-nested-first",
+   "11-16-25-mixed-first",
+   "11-16-13-nested-first",
+   "11-16-10-nested-first",
+   "11-16-f52-external-euler-i-le-11",
+   "11-16-f60-external-euler-i-le-35"
+  ],
+  "net_complete_firsts": {
+   "even": [
+    60
+   ],
+   "odd": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [
+   "11-16.json"
+  ],
+  "additional_conditional_refs": [
+   "F/Report.md",
+   "Lattice/README.md",
+   "F/BatchAudit.py",
+   "Matrix/EulerOdd/Check.py",
+   "Matrix/EulerOdd/SurplusAudit.py",
+   "Matrix/EulerOdd/Child105.py",
+   "Pivots/11-16.json",
+   "D/README.md"
+  ],
+  "registered_records": [
+   {
+    "kind": "complete first fibers",
+    "pivot": 50544702849929377,
+    "even": [
+     60
+    ],
+    "odd": [],
+    "replay": [
+     "F/BatchAudit.py",
+     "Matrix/EulerOdd/Check.py",
+     "Matrix/EulerOdd/SurplusAudit.py",
+     "Matrix/EulerOdd/Child105.py"
+    ]
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "f=52 requires alpha=1 and i=18..33 for the intersection of the published cuts; not a list of realizable numbers.",
+    "reference": "Lattice/README.md"
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+    "reference": "Pivots/11-16.json"
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+    "reference": "D/README.md"
+   }
+  ],
+  "note": "60 已在126内；52 下外部一次且 i 在 18..33，再交格包深层约束。",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   11,
+   18
+  ],
+  "shards": [
+   "P11_I00006"
+  ],
+  "frozen_astra_ids": [
+   "11-18-14-first-forest",
+   "11-18-21-first-forest",
+   "11-18-29-first-forest",
+   "11-18-32-first-forest",
+   "11-18-38-first-forest",
+   "11-18-44-first-forest",
+   "11-18-45-first-forest",
+   "11-18-49-first-forest",
+   "11-18-50-first-forest",
+   "11-18-53-first-forest",
+   "11-18-54-first-forest",
+   "11-18-57-first-forest",
+   "11-18-58-first-forest",
+   "11-18-60-first-forest",
+   "11-18-61-first-forest",
+   "11-18-9-nested-first"
+  ],
+  "net_complete_firsts": {
+   "even": [
+    52
+   ],
+   "odd": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [
+   "11-18.json"
+  ],
+  "additional_conditional_refs": [
+   "F/BatchAudit.py",
+   "Matrix/EulerOdd/Check.py",
+   "Matrix/EulerOdd/SurplusAudit.py",
+   "Matrix/EulerOdd/Child105.py",
+   "Lattice/README.md",
+   "Pivots/11-18.json",
+   "D/README.md"
+  ],
+  "registered_records": [
+   {
+    "kind": "complete first fibers",
+    "pivot": 6115909044841454629,
+    "even": [
+     52
+    ],
+    "odd": [],
+    "replay": [
+     "F/BatchAudit.py",
+     "Matrix/EulerOdd/Check.py",
+     "Matrix/EulerOdd/SurplusAudit.py",
+     "Matrix/EulerOdd/Child105.py"
+    ]
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "f=46 anonymous overlap; i>=34 excluded, low depth not exhausted.",
+    "reference": "Lattice/README.md"
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+    "reference": "Pivots/11-18.json"
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+    "reference": "D/README.md"
+   }
+  ],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   11,
+   48
+  ],
+  "shards": [
+   "P11_I00002"
+  ],
+  "frozen_astra_ids": [
+   "11-48-38-first-forest",
+   "11-48-40-first-forest",
+   "11-48-42-first-forest",
+   "11-48-44-first-forest",
+   "11-48-14-nested-first",
+   "11-48-24-nested-first",
+   "11-48-26-nested-first",
+   "11-48-32-nested-first",
+   "11-48-36-joint-lattice"
+  ],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [
+   "11-48.json"
+  ],
+  "additional_conditional_refs": [
+   "B/All.py",
+   "Pivots/11-48.json",
+   "D/README.md"
+  ],
+  "registered_records": [
+   {
+    "kind": "complete first fibers",
+    "pivot": 100641220283951395639601683,
+    "values": [
+     2,
+     8,
+     10,
+     18,
+     22,
+     28,
+     30
+    ],
+    "replay": [
+     "B/All.py"
+    ]
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+    "reference": "Pivots/11-48.json"
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+    "reference": "D/README.md"
+   }
+  ],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   31,
+   2
+  ],
+  "shards": [
+   "P31_I00000"
+  ],
+  "frozen_astra_ids": [
+   "31-2-16-forest",
+   "31-2-18-forest",
+   "31-2-22-forest",
+   "31-2-28-forest",
+   "31-2-30-forest",
+   "31-2-34-forest",
+   "31-2-36-forest",
+   "31-2-42-forest",
+   "31-2-46-forest",
+   "31-2-52-forest",
+   "31-2-58-forest",
+   "31-2-60-forest",
+   "31-2-64-forest",
+   "31-2-66-forest",
+   "31-2-70-forest",
+   "31-2-72-forest",
+   "31-2-78-forest",
+   "31-2-82-forest",
+   "31-2-84-forest",
+   "31-2-88-forest",
+   "31-2-90-forest",
+   "31-2-94-forest",
+   "31-2-96-forest",
+   "31-2-100-forest",
+   "31-2-102-forest",
+   "31-2-106-forest",
+   "31-2-108-forest",
+   "31-2-112-forest",
+   "31-2-114-forest",
+   "31-2-118-forest",
+   "31-2-124-forest",
+   "31-2-126-forest",
+   "31-2-132-forest",
+   "31-2-136-forest",
+   "31-2-138-forest",
+   "31-2-144-forest",
+   "31-2-148-forest",
+   "31-2-154-forest",
+   "31-2-160-forest",
+   "31-2-166-forest",
+   "31-2-168-forest",
+   "31-2-174-forest",
+   "31-2-180-forest",
+   "31-2-184-forest",
+   "31-2-190-forest",
+   "31-2-198-forest",
+   "31-2-202-forest",
+   "31-2-204-forest",
+   "31-2-210-forest",
+   "31-2-214-forest",
+   "31-2-216-forest",
+   "31-2-220-forest",
+   "31-2-228-forest",
+   "31-2-232-forest",
+   "31-2-234-forest",
+   "31-2-238-forest",
+   "31-2-244-forest",
+   "31-2-246-forest",
+   "31-2-256-forest",
+   "31-2-258-forest",
+   "31-2-264-forest",
+   "31-2-270-forest",
+   "31-2-286-forest",
+   "31-2-288-forest",
+   "31-2-292-forest",
+   "31-2-294-forest",
+   "31-2-298-forest",
+   "31-2-300-forest",
+   "31-2-304-forest",
+   "31-2-306-forest",
+   "31-2-312-forest",
+   "31-2-322-forest",
+   "31-2-324-forest",
+   "31-2-328-forest",
+   "31-2-330-forest",
+   "31-2-334-forest",
+   "31-2-336-forest",
+   "31-2-342-forest",
+   "31-2-346-forest",
+   "31-2-348-forest",
+   "31-2-352-forest",
+   "31-2-354-forest",
+   "31-2-358-forest",
+   "31-2-360-forest",
+   "31-2-364-forest",
+   "31-2-366-forest",
+   "31-2-370-forest",
+   "31-2-372-forest",
+   "31-2-376-forest",
+   "31-2-378-forest",
+   "31-2-390-forest",
+   "31-2-394-forest",
+   "31-2-396-forest",
+   "31-2-402-forest",
+   "31-2-408-forest",
+   "31-2-412-forest",
+   "31-2-414-forest",
+   "31-2-418-forest",
+   "31-2-424-forest",
+   "31-2-426-forest",
+   "31-2-430-forest",
+   "31-2-432-forest",
+   "31-2-436-forest",
+   "31-2-438-forest",
+   "31-2-442-forest",
+   "31-2-444-forest",
+   "31-2-448-forest",
+   "31-2-454-forest",
+   "31-2-456-forest",
+   "31-2-460-forest",
+   "31-2-462-forest",
+   "31-2-466-forest",
+   "31-2-468-forest",
+   "31-2-474-forest",
+   "31-2-262-forest",
+   "31-2-310-forest",
+   "31-2-420-forest",
+   "31-2-268-first",
+   "31-2-276-first",
+   "31-2-400-first",
+   "31-2-12-followup",
+   "31-2-24-followup",
+   "31-2-40-followup",
+   "31-2-48-followup",
+   "31-2-156-followup",
+   "31-2-162-followup",
+   "31-2-196-followup",
+   "31-2-226-followup",
+   "31-2-316-followup",
+   "31-2-382-followup",
+   "31-2-388-followup"
+  ],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [
+   "31-2.json"
+  ],
+  "additional_conditional_refs": [
+   "F/Nested31.py",
+   "Hybrid/Check31.py",
+   "Pivots/31-2.json"
+  ],
+  "registered_records": [
+   {
+    "kind": "complete first fibers",
+    "pivot": 331,
+    "values": [
+     172,
+     280
+    ],
+    "replay": [
+     "Hybrid/Check31.py",
+     "F/Nested31.py"
+    ]
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+    "reference": "Pivots/31-2.json"
+   }
+  ],
+  "note": "v331 从旧 12 个删 172、280，余 10 个。",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   31,
+   268
+  ],
+  "shards": [
+   "P31_I00055"
+  ],
+  "frozen_astra_ids": [
+   "31-268-208-upper",
+   "31-268-214-upper",
+   "31-268-216-upper",
+   "31-268-222-upper",
+   "31-268-226-upper",
+   "31-268-228-upper",
+   "31-268-106-forest",
+   "31-268-108-forest",
+   "31-268-112-forest",
+   "31-268-114-forest",
+   "31-268-118-forest",
+   "31-268-120-forest",
+   "31-268-124-forest",
+   "31-268-130-forest",
+   "31-268-132-forest",
+   "31-268-136-forest",
+   "31-268-142-forest",
+   "31-268-144-forest",
+   "31-268-148-forest",
+   "31-268-150-forest",
+   "31-268-154-forest",
+   "31-268-160-forest",
+   "31-268-162-forest",
+   "31-268-166-forest",
+   "31-268-168-forest",
+   "31-268-172-forest",
+   "31-268-174-forest",
+   "31-268-178-forest",
+   "31-268-180-forest",
+   "31-268-184-forest",
+   "31-268-186-forest",
+   "31-268-190-forest",
+   "31-268-192-forest",
+   "31-268-196-forest",
+   "31-268-198-forest",
+   "31-268-202-forest",
+   "31-268-204-forest",
+   "31-268-220-forest",
+   "31-268-6-forest",
+   "31-268-18-forest",
+   "31-268-22-forest",
+   "31-268-28-forest",
+   "31-268-30-forest",
+   "31-268-34-forest",
+   "31-268-36-forest",
+   "31-268-40-forest",
+   "31-268-42-forest",
+   "31-268-46-forest",
+   "31-268-48-forest",
+   "31-268-52-forest",
+   "31-268-54-forest",
+   "31-268-58-forest",
+   "31-268-60-forest",
+   "31-268-64-forest",
+   "31-268-66-forest",
+   "31-268-70-forest",
+   "31-268-76-forest",
+   "31-268-100-forest",
+   "31-268-126-forest",
+   "31-268-138-forest",
+   "31-268-4-forest",
+   "31-268-10-forest",
+   "31-268-12-forest",
+   "31-268-16-forest",
+   "31-268-24-forest",
+   "31-268-72-forest",
+   "31-268-78-forest",
+   "31-268-82-forest",
+   "31-268-84-forest",
+   "31-268-88-forest",
+   "31-268-90-forest",
+   "31-268-94-forest",
+   "31-268-96-forest",
+   "31-268-156-joint-euler",
+   "31-268-210-joint-euler",
+   "31-268-h102-H3-3divh1-euler61",
+   "31-268-h102-deep-cofactor"
+  ],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [],
+  "additional_conditional_refs": [
+   "C/README.md",
+   "C/Negative.md",
+   "D/H4/FinalTheorem.md",
+   "D/H4/FiveTwoTheorem.md",
+   "F/FiveHigh.md",
+   "Lattice/README.md",
+   "D/README.md"
+  ],
+  "registered_records": [
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "v_3229=102: H (#ordinary exponents >=4) >=5; 3-free H>=15.",
+    "reference": "D/H4/FinalTheorem.md"
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Partial inside/outer Euler coordinates; not a whole fiber.",
+    "reference": "Lattice/README.md"
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "H>=5; if 3 is absent H>=17; if H=5 then 3^4 divides N. Other completed scopes and provenance in the cited evidence.",
+    "reference": "D/README.md"
+   }
+  ],
+  "note": "H≥5；H=5 且 v3=2 不可能，无3侧 H≥17。",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   31,
+   456
+  ],
+  "shards": [
+   "P31_I00086"
+  ],
+  "frozen_astra_ids": [],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [],
+  "additional_conditional_refs": [],
+  "registered_records": [],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   31,
+   466
+  ],
+  "shards": [
+   "P31_I00089"
+  ],
+  "frozen_astra_ids": [],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [],
+  "additional_conditional_refs": [],
+  "registered_records": [],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   13,
+   2
+  ],
+  "shards": [
+   "P13_I00001"
+  ],
+  "frozen_astra_ids": [
+   "13-2-318-first-forest",
+   "13-2-364-first-forest",
+   "13-2-376-first-forest",
+   "13-2-384-first-forest",
+   "13-2-428-first-forest",
+   "13-2-434-first-forest",
+   "13-2-446-first-forest",
+   "13-2-450-first-forest",
+   "13-2-454-first-forest",
+   "13-2-484-first-forest",
+   "13-2-492-first-forest",
+   "13-2-500-first-forest",
+   "13-2-504-first-forest",
+   "13-2-510-first-forest",
+   "13-2-516-first-forest",
+   "13-2-524-first-forest",
+   "13-2-532-first-forest",
+   "13-2-538-first-forest",
+   "13-2-550-first-forest",
+   "13-2-552-first-forest",
+   "13-2-558-first-forest",
+   "13-2-560-first-forest",
+   "13-2-564-first-forest",
+   "13-2-572-first-forest",
+   "13-2-574-first-forest",
+   "13-2-580-first-forest",
+   "13-2-582-first-forest",
+   "13-2-590-first-forest",
+   "13-2-594-first-forest",
+   "13-2-596-first-forest",
+   "13-2-604-first-forest",
+   "13-2-606-first-forest",
+   "13-2-608-first-forest",
+   "13-2-610-first-forest",
+   "13-2-614-first-forest",
+   "13-2-622-first-forest",
+   "13-2-624-first-forest",
+   "13-2-626-first-forest",
+   "13-2-632-first-forest",
+   "13-2-634-first-forest",
+   "13-2-636-first-forest",
+   "13-2-644-first-forest",
+   "13-2-648-first-forest",
+   "13-2-650-first-forest",
+   "13-2-654-first-forest",
+   "13-2-660-first-forest",
+   "13-2-662-first-forest",
+   "13-2-664-first-forest",
+   "13-2-666-first-forest",
+   "13-2-668-first-forest",
+   "13-2-670-first-forest"
+  ],
+  "net_complete_firsts": {
+   "even": [
+    534,
+    536,
+    540,
+    542,
+    544,
+    546,
+    554,
+    556,
+    562,
+    568,
+    570,
+    576,
+    578,
+    586,
+    588,
+    592,
+    598,
+    600,
+    612,
+    616,
+    618,
+    628,
+    630,
+    640,
+    642,
+    646,
+    652,
+    658
+   ],
+   "odd": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [
+   "13-2.json"
+  ],
+  "additional_conditional_refs": [
+   "F/BatchAudit.py",
+   "Matrix/EulerOdd/Check.py",
+   "Matrix/EulerOdd/SurplusAudit.py",
+   "Matrix/EulerOdd/Child105.py",
+   "Pivots/13-2.json"
+  ],
+  "registered_records": [
+   {
+    "kind": "complete first fibers",
+    "pivot": 61,
+    "even": [
+     534,
+     536,
+     540,
+     542,
+     544,
+     546,
+     554,
+     556,
+     562,
+     568,
+     570,
+     576,
+     578,
+     586,
+     588,
+     592,
+     598,
+     600,
+     612,
+     616,
+     618,
+     628,
+     630,
+     640,
+     642,
+     646,
+     652,
+     658
+    ],
+    "odd": [],
+    "replay": [
+     "F/BatchAudit.py",
+     "Matrix/EulerOdd/Check.py",
+     "Matrix/EulerOdd/SurplusAudit.py",
+     "Matrix/EulerOdd/Child105.py"
+    ]
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+    "reference": "Pivots/13-2.json"
+   }
+  ],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   13,
+   4
+  ],
+  "shards": [
+   "P13_I00002"
+  ],
+  "frozen_astra_ids": [
+   "13-4-113-first-forest",
+   "13-4-157-first-forest",
+   "13-4-173-first-forest",
+   "13-4-176-first-forest",
+   "13-4-193-first-forest",
+   "13-4-200-first-forest",
+   "13-4-201-first-forest",
+   "13-4-205-first-forest",
+   "13-4-208-first-forest",
+   "13-4-213-first-forest",
+   "13-4-217-first-forest",
+   "13-4-220-first-forest",
+   "13-4-221-first-forest",
+   "13-4-225-first-forest",
+   "13-4-232-first-forest",
+   "13-4-236-first-forest",
+   "13-4-241-first-forest",
+   "13-4-245-first-forest",
+   "13-4-246-first-forest",
+   "13-4-248-first-forest",
+   "13-4-250-first-forest",
+   "13-4-252-first-forest",
+   "13-4-253-first-forest",
+   "13-4-256-first-forest",
+   "13-4-257-first-forest",
+   "13-4-261-first-forest",
+   "13-4-262-first-forest",
+   "13-4-266-first-forest"
+  ],
+  "net_complete_firsts": {
+   "even": [
+    178,
+    180,
+    182,
+    186,
+    190,
+    192,
+    196,
+    198,
+    210,
+    212,
+    218,
+    222,
+    226,
+    228,
+    238,
+    240
+   ],
+   "odd": [
+    117,
+    121,
+    133,
+    137,
+    141,
+    145,
+    165,
+    177,
+    185
+   ],
+   "odd_surplus": [
+    101
+   ],
+   "odd_child": [
+    105
+   ]
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [
+   "13-4.json"
+  ],
+  "additional_conditional_refs": [
+   "F/BatchAudit.py",
+   "Matrix/EulerOdd/Check.py",
+   "Matrix/EulerOdd/SurplusAudit.py",
+   "Matrix/EulerOdd/Child105.py",
+   "Pivots/13-4.json",
+   "D/README.md"
+  ],
+  "registered_records": [
+   {
+    "kind": "complete first fibers",
+    "pivot": 30941,
+    "even": [
+     178,
+     180,
+     182,
+     186,
+     190,
+     192,
+     196,
+     198,
+     210,
+     212,
+     218,
+     222,
+     226,
+     228,
+     238,
+     240
+    ],
+    "odd": [
+     101,
+     105,
+     117,
+     121,
+     133,
+     137,
+     141,
+     145,
+     165,
+     177,
+     185
+    ],
+    "replay": [
+     "F/BatchAudit.py",
+     "Matrix/EulerOdd/Check.py",
+     "Matrix/EulerOdd/SurplusAudit.py",
+     "Matrix/EulerOdd/Child105.py"
+    ]
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+    "reference": "Pivots/13-4.json"
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+    "reference": "D/README.md"
+   }
+  ],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   13,
+   6
+  ],
+  "shards": [
+   "P13_I00003"
+  ],
+  "frozen_astra_ids": [
+   "13-6-54-first-forest",
+   "13-6-64-first-forest",
+   "13-6-84-first-forest",
+   "13-6-94-first-forest",
+   "13-6-114-first-forest",
+   "13-6-120-first-forest",
+   "13-6-142-first-forest",
+   "13-6-144-first-forest",
+   "13-6-148-first-forest",
+   "13-6-154-first-forest",
+   "13-6-168-first-forest",
+   "13-6-172-first-forest",
+   "13-6-178-first-forest",
+   "13-6-124-nested-first",
+   "13-6-150-nested-first"
+  ],
+  "net_complete_firsts": {
+   "even": [
+    156,
+    162,
+    166
+   ],
+   "odd": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [
+   "13-6.json"
+  ],
+  "additional_conditional_refs": [
+   "F/BatchAudit.py",
+   "Matrix/EulerOdd/Check.py",
+   "Matrix/EulerOdd/SurplusAudit.py",
+   "Matrix/EulerOdd/Child105.py",
+   "Pivots/13-6.json",
+   "D/README.md"
+  ],
+  "registered_records": [
+   {
+    "kind": "complete first fibers",
+    "pivot": 5229043,
+    "even": [
+     156,
+     162,
+     166
+    ],
+    "odd": [],
+    "replay": [
+     "F/BatchAudit.py",
+     "Matrix/EulerOdd/Check.py",
+     "Matrix/EulerOdd/SurplusAudit.py",
+     "Matrix/EulerOdd/Child105.py"
+    ]
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+    "reference": "Pivots/13-6.json"
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+    "reference": "D/README.md"
+   }
+  ],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   13,
+   8
+  ],
+  "shards": [
+   "P13_I00001"
+  ],
+  "frozen_astra_ids": [
+   "13-8-132-first-forest",
+   "13-8-142-first-forest",
+   "13-8-153-first-forest",
+   "13-8-157-first-forest",
+   "13-8-160-first-forest",
+   "13-8-165-first-forest",
+   "13-8-174-first-forest",
+   "13-8-177-first-forest",
+   "13-8-181-first-forest",
+   "13-8-184-first-forest",
+   "13-8-186-first-forest",
+   "13-8-190-first-forest",
+   "13-8-192-first-forest"
+  ],
+  "net_complete_firsts": {
+   "even": [
+    154,
+    156,
+    162,
+    166,
+    168,
+    172,
+    178,
+    180
+   ],
+   "odd": [
+    133,
+    141,
+    145
+   ]
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [
+   "13-8.json"
+  ],
+  "additional_conditional_refs": [
+   "F/BatchAudit.py",
+   "Matrix/EulerOdd/Check.py",
+   "Matrix/EulerOdd/SurplusAudit.py",
+   "Matrix/EulerOdd/Child105.py",
+   "Pivots/13-8.json",
+   "D/README.md"
+  ],
+  "registered_records": [
+   {
+    "kind": "complete first fibers",
+    "pivot": 1609669,
+    "even": [
+     154,
+     156,
+     162,
+     166,
+     168,
+     172,
+     178,
+     180
+    ],
+    "odd": [
+     133,
+     141,
+     145
+    ],
+    "replay": [
+     "F/BatchAudit.py",
+     "Matrix/EulerOdd/Check.py",
+     "Matrix/EulerOdd/SurplusAudit.py",
+     "Matrix/EulerOdd/Child105.py"
+    ]
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
+    "reference": "Pivots/13-8.json"
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+    "reference": "D/README.md"
+   }
+  ],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   13,
+   612
+  ],
+  "shards": [
+   "P13_I00111"
+  ],
+  "frozen_astra_ids": [
+   "13-612-high-linear",
+   "13-612-euler-position-exponent",
+   "13-612-source-location"
+  ],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [],
+  "additional_conditional_refs": [],
+  "registered_records": [],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   13,
+   618
+  ],
+  "shards": [
+   "P13_I00113"
+  ],
+  "frozen_astra_ids": [
+   "13-618-high-linear",
+   "13-618-euler-position-exponent",
+   "13-618-source-location"
+  ],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [],
+  "additional_conditional_refs": [],
+  "registered_records": [],
+  "note": "",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   3,
+   6
+  ],
+  "shards": [
+   "P3_I00005"
+  ],
+  "frozen_astra_ids": [
+   "3-6-2-150-euler-high",
+   "3-6-2-150-euler-linear-cells",
+   "3-6-156-46-linear-cells",
+   "3-6-256-linear-high"
+  ],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [],
+  "additional_conditional_refs": [
+   "D/H4/Root3Theorem.md",
+   "D/README.md"
+  ],
+  "registered_records": [
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+    "reference": "D/README.md"
+   }
+  ],
+  "note": "H=2 排尽；不更新整键。",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   3,
+   12
+  ],
+  "shards": [
+   "P3_I00007"
+  ],
+  "frozen_astra_ids": [
+   "3-12-1-108-three-units"
+  ],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [],
+  "additional_conditional_refs": [
+   "D/H4/Root3Theorem.md",
+   "Lattice/SmallKeys/README.md",
+   "D/README.md"
+  ],
+  "registered_records": [
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "A/B: H>=6 and at least 40/55 units from actual ordinary squares; C: H>=4. No whole terminal closure.",
+    "reference": "Lattice/SmallKeys/README.md"
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+    "reference": "D/README.md"
+   }
+  ],
+  "note": "H=2 排尽；不更新整键。",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ },
+ {
+  "key": [
+   3,
+   856
+  ],
+  "shards": [
+   "P3_I00149"
+  ],
+  "frozen_astra_ids": [
+   "3-856-source-outside-root-sigma",
+   "3-856-source-inside-root-sigma",
+   "3-856-e3-alpha1-m1m5m17"
+  ],
+  "net_complete_firsts": {
+   "odd": [],
+   "even": []
+  },
+  "extra_euler_pivots": {},
+  "pivot_packets": [],
+  "additional_conditional_refs": [
+   "EmitterOrder.py",
+   "E/EulerSource.md",
+   "E/Deep3/Proof.md",
+   "E/Deep3/Result.json",
+   "D/README.md"
+  ],
+  "registered_records": [
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "E3: external Euler exponent 1, s>0; m<=1001 excluded, all 59118 cells. Additional source-order and period cuts only in stated domains.",
+    "reference": "E/EulerSource.md"
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "E3 both source roles: all 44 complete depths 680..723 excluded; interior remaining s=724..856, exterior s=732..856 under this test.",
+    "reference": "E/Deep3/Result.json"
+   },
+   {
+    "kind": "scoped necessary condition / certificate set",
+    "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+    "reference": "D/README.md"
+   }
+  ],
+  "note": "E3 所有 m 排深度 680–723（44 层）；内发射底余 s≥724，外发射底余 s≥732，各至 856，再交源阶／同余／有限乘子排除。",
+  "global_refs": [
+   "E/Literature.md",
+   "MethodCoverage.md"
+  ]
+ }
+]

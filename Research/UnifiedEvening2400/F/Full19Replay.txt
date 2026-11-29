@@ -1,0 +1,330 @@
+REPLAY Research\FinalNight2400\Root222\Firsts.py
+PASS (19,222) 44/53 firsts; raw tail 144 remain [1, 2, 12, 16, 18, 22, 28, 40, 46] ECPP 604
+REPLAY Research\FinalNight2400\Root222\Two.py
+PASS root 222 further full firsts 40,46; remaining firsts [1, 2, 12, 16, 18, 22, 28] second exclusions 227 remaining exact pairs 42 ECPP 558
+REPLAY Research\FinalNight2400\Root222\Thirds.py
+PASS root-222 third packet: further full secondary 14 extra exact third children 515 ECPP 2286 remaining second prefixes 28
+Residual domains: [(1, 2, [2, 4, 12, 16, 18, 42]), (1, 4, None), (1, 16, [2, 4, 8, 12, 16, 18, 36, 40, 42]), (1, 22, [2, 4, 16, 18]), (1, 40, None), (1, 42, None), (1, 46, None), (1, 58, None), (2, 2, [2, 4, 18, 28]), (2, 16, [1, 2, 4, 18, 28]), (2, 22, [1, 2, 4, 18, 28]), (2, 46, None), (12, 2, [6]), (12, 16, [6]), (12, 22, [6]), (16, 2, [1, 12]), (16, 16, [2, 6, 8, 12, 18, 28]), (18, 2, [2, 4, 6, 8, 10, 12, 16]), (18, 12, None), (18, 16, [2, 4, 6, 8, 10, 12, 16]), (18, 22, [2, 4, 6, 8, 10, 12]), (18, 42, None), (18, 46, None), (22, 2, [12]), (22, 16, [1, 2, 4, 6, 10, 16, 22, 24, 28, 30, 36]), (28, 2, [12, 22]), (28, 16, [2, 8, 16, 22]), (28, 22, [2, 16, 22])]
+REPLAY Research\FinalNight2400\Root222\Twelve.py
+g 2 children 42 raw tail 113
+g 16 children 38 raw tail 154
+g 22 children 34 raw tail 137
+PASS (19,222) first 12 via 3 residual secondary/tertiary prefixes; 114 complete fourth children; ECPP 629
+REPLAY Research\FinalNight2400\Root222\TwentyEight.py
+PASS (19,222) first 28 exact free-Euler forest, floor 2436 vertices 380 ECPP 59
+REPLAY Research\FinalNight2400\Root222\TwentyTwo.py
+PASS (19,222) entire first 22 by preceding Thirds union; final leaves 148 ECPP 1074
+REPLAY Research\FinalNight2400\Root222\Sixteen.py
+PASS (19,222) entire first 16 by preceding Thirds union; final leaves 103 ECPP 1192
+REPLAY Research\FinalNight2400\LowSeven\Audit222.py
+FirstForests 4e3480cd38245d88950c452cbb37ab811928f8d914de8405d0174857d01ef2cb
+TwoForests 658354ebeeb33f1cea6bace9dcb55d0dbf894ef16ed3db908703299eeaf47f4f
+ThirdForests 5482cb10473208a120058f656c2942237cd220babebee7118ccd96e75c612900
+Twelve 62386c02f91bef29837814c9d7439026593fd983e3fa14907b0fcf10dbc71c63
+TwentyEight 18240cd879567e8a14344d84e894e9e557c5fa9a4af1d11f29aa420c89f67946
+TwentyTwo 8bf9dfe226b96c14ecf9aa989384007a8af260c4fc15d4d141d4142e1be09e73
+Sixteen 94ea111cdee4a201040e6f997629100036cffc98eb246186e097eca61d9f6b03
+PASS 50/53; remaining [1, 2, 18] actual terminal rows by packet [44, 229, 529, 114, 1, 148, 103] 14 extra completed secondary pairs; no key/shard credit
+REPLAY Research\UnifiedEvening2400\F\GeminiBlobs.py
+[ACCEPTED] H_h85 CLOSED (exc_bases=1, log10_lb=2401.83 > 2400)
+[ACCEPTED] H_h108 CLOSED (windows=108, inner_div_checked=38, exc_bases=1)
+[ACCEPTED] H_h102 CLOSED (windows=102, inner_div_checked=50, exc_bases=1)
+[ACCEPTED] G_h66 CLOSED (windows=66, QR outer-Euler for i>=1, exc_bases=1)
+[ACCEPTED] B_f1_g58 complete joint order audit: 3 deficit bases, log10 lower bound 2423.528463
+[ACCEPTED] B_f1_g16_j42 complete joint order audit: 3 deficit bases, log10 lower bound 2493.516199
+[ACCEPTED] B_f1_g16_j40 complete joint order audit: 3 deficit bases, log10 lower bound 2420.560096
+[ACCEPTED] E_t1_split_1109 PARTIAL_CLOSED (136/138 closed, tail=555, OPEN=[2, 4], U19_exc=4, U1109=1)
+REPLAY Research\AstraFinalAfternoon2400\Verify.py forest222 forest222-stage2 root19-complete222f2 root19-222-f1g2 root19-three-more222 root19-222-f1g42 root19-f18extra222 root19-222-minor-first1 root19-finish116 root19-finish1816 root19-last222
+BEGIN forest222: C:\Users\hp\AppData\Local\Programs\Python\Python311\python.exe -I -S -B -X int_max_str_digits=0 Research\AstraFinalAfternoon2400\Nineteen\VerifyForest222.py
+PASS ((19, 222), (7579985624053, 1), (3705121363, 2), (3789992812027, 12)) floor log10 recurrences 2419 2419
+PASS ((19, 222), (7579985624053, 1), (3705121363, 2), (3789992812027, 42)) floor log10 recurrences 2406 2406
+PASS ((19, 222), (7579985624053, 2), (3705121363, 2), (2032322226061, 2)) floor log10 recurrences 2401 2401
+PASS ((19, 222), (7579985624053, 2), (3705121363, 2), (2032322226061, 28)) floor log10 recurrences 2406 2406
+PASS ((19, 222), (7579985624053, 18), (3705121363, 2), (108501737266216818637411, 8)) floor log10 recurrences 2421 2421
+PASS ((19, 222), (7579985624053, 18), (3705121363, 2), (108501737266216818637411, 16)) floor log10 recurrences 2405 2405
+PASS ((19, 222), (7579985624053, 18), (3705121363, 16), (108501737266216818637411, 8)) floor log10 recurrences 2400 2400
+PASS ((19, 222), (7579985624053, 18), (3705121363, 22), (108501737266216818637411, 8)) floor log10 recurrences 2418 2418
+COVER 8 new exact rows; 0 completed secondary prefixes; prime chains 157
+{"18:16": {"after": [2, 4, 6, 10, 12, 16], "before": [2, 4, 6, 8, 10, 12, 16], "closed": [8], "pivot": 108501737266216818637411, "strict_raw_tail": 49}, "18:2": {"after": [2, 4, 6, 10, 12], "before": [2, 4, 6, 8, 10, 12, 16], "closed": [8, 16], "pivot": 108501737266216818637411, "strict_raw_tail": 60}, "18:22": {"after": [2, 4, 6, 10, 12], "before": [2, 4, 6, 8, 10, 12], "closed": [8], "pivot": 108501737266216818637411, "strict_raw_tail": 44}, "1:2": {"after": [2, 4, 16, 18], "before": [2, 4, 12, 16, 18, 42], "closed": [12, 42], "pivot": 3789992812027, "strict_raw_tail": 144}, "2:2": {"after": [4, 18], "before": [2, 4, 18, 28], "closed": [2, 28], "pivot": 2032322226061, "strict_raw_tail": 145}}
+END forest222: exit=0, wall_seconds=2.703
+BEGIN forest222-stage2: C:\Users\hp\AppData\Local\Programs\Python\Python311\python.exe -I -S -B -X int_max_str_digits=0 Research\AstraFinalAfternoon2400\Nineteen\VerifyForest222Stage2.py
+PASS root222 stage2 ((19, 222), (7579985624053, 1), (3705121363, 2), (3789992812027, 2)) floor10 [2411, 2411]
+PASS root222 stage2 ((19, 222), (7579985624053, 1), (3705121363, 2), (3789992812027, 4)) floor10 [2405, 2405]
+PASS root222 stage2 ((19, 222), (7579985624053, 2), (3705121363, 2), (2032322226061, 4)) floor10 [2405, 2405]
+PASS root222 stage2 ((19, 222), (7579985624053, 2), (3705121363, 2), (2032322226061, 18)) floor10 [2401, 2401]
+PASS root222 stage2 ((19, 222), (7579985624053, 2), (3705121363, 46)) floor10 [2400, 2400]
+PASS root222 stage2 ((19, 222), (7579985624053, 18), (3705121363, 2), (108501737266216818637411, 2)) floor10 [2402, 2402]
+PASS root222 stage2 ((19, 222), (7579985624053, 18), (3705121363, 2), (108501737266216818637411, 12)) floor10 [2406, 2406]
+COVER 7 new leaves; 2 closed second windows; ECPP 255 Pocklington 22
+{"18:2": {"after": [4, 6, 10], "before": [2, 4, 6, 10, 12], "closed": [2, 12], "pivot": 108501737266216818637411, "raw_tail": 60}, "1:2": {"after": [16, 18], "before": [2, 4, 16, 18], "closed": [2, 4], "pivot": 3789992812027, "raw_tail": 144}, "2:2": {"after": [], "before": [4, 18], "closed": [4, 18], "pivot": 2032322226061, "raw_tail": 145}, "2:46": {"after": [], "before": null, "closed": [null], "pivot": null, "raw_tail": null}}
+END forest222-stage2: exit=0, wall_seconds=8.157
+BEGIN root19-complete222f2: C:\Users\hp\AppData\Local\Programs\Python\Python311\python.exe -I -S -B -X int_max_str_digits=0 Research\AstraFinalAfternoon2400\Nineteen\VerifyFirst222F2.py
+PASS [19^222,7579985624053^2,3705121363^16,2032322226061^1]: v_339512567(S)=1; all external sources impossible
+PASS [19^222,7579985624053^2,3705121363^22,2032322226061^1]: v_339512567(S)=1; all external sources impossible
+PASS ((19, 222), (7579985624053, 1), (3705121363, 2), (3789992812027, 12)) floor log10 recurrences 2419 2419
+PASS ((19, 222), (7579985624053, 1), (3705121363, 2), (3789992812027, 42)) floor log10 recurrences 2406 2406
+PASS ((19, 222), (7579985624053, 2), (3705121363, 2), (2032322226061, 2)) floor log10 recurrences 2401 2401
+PASS ((19, 222), (7579985624053, 2), (3705121363, 2), (2032322226061, 28)) floor log10 recurrences 2406 2406
+PASS ((19, 222), (7579985624053, 18), (3705121363, 2), (108501737266216818637411, 8)) floor log10 recurrences 2421 2421
+PASS ((19, 222), (7579985624053, 18), (3705121363, 2), (108501737266216818637411, 16)) floor log10 recurrences 2405 2405
+PASS ((19, 222), (7579985624053, 18), (3705121363, 16), (108501737266216818637411, 8)) floor log10 recurrences 2400 2400
+PASS ((19, 222), (7579985624053, 18), (3705121363, 22), (108501737266216818637411, 8)) floor log10 recurrences 2418 2418
+COVER 8 new exact rows; 0 completed secondary prefixes; prime chains 157
+{"18:16": {"after": [2, 4, 6, 10, 12, 16], "before": [2, 4, 6, 8, 10, 12, 16], "closed": [8], "pivot": 108501737266216818637411, "strict_raw_tail": 49}, "18:2": {"after": [2, 4, 6, 10, 12], "before": [2, 4, 6, 8, 10, 12, 16], "closed": [8, 16], "pivot": 108501737266216818637411, "strict_raw_tail": 60}, "18:22": {"after": [2, 4, 6, 10, 12], "before": [2, 4, 6, 8, 10, 12], "closed": [8], "pivot": 108501737266216818637411, "strict_raw_tail": 44}, "1:2": {"after": [2, 4, 16, 18], "before": [2, 4, 12, 16, 18, 42], "closed": [12, 42], "pivot": 3789992812027, "strict_raw_tail": 144}, "2:2": {"after": [4, 18], "before": [2, 4, 18, 28], "closed": [2, 28], "pivot": 2032322226061, "strict_raw_tail": 145}}
+PASS root222 stage2 ((19, 222), (7579985624053, 1), (3705121363, 2), (3789992812027, 2)) floor10 [2411, 2411]
+PASS root222 stage2 ((19, 222), (7579985624053, 1), (3705121363, 2), (3789992812027, 4)) floor10 [2405, 2405]
+PASS root222 stage2 ((19, 222), (7579985624053, 2), (3705121363, 2), (2032322226061, 4)) floor10 [2405, 2405]
+PASS root222 stage2 ((19, 222), (7579985624053, 2), (3705121363, 2), (2032322226061, 18)) floor10 [2401, 2401]
+PASS root222 stage2 ((19, 222), (7579985624053, 2), (3705121363, 46)) floor10 [2400, 2400]
+PASS root222 stage2 ((19, 222), (7579985624053, 18), (3705121363, 2), (108501737266216818637411, 2)) floor10 [2402, 2402]
+PASS root222 stage2 ((19, 222), (7579985624053, 18), (3705121363, 2), (108501737266216818637411, 12)) floor10 [2406, 2406]
+COVER 7 new leaves; 2 closed second windows; ECPP 255 Pocklington 22
+{"18:2": {"after": [4, 6, 10], "before": [2, 4, 6, 10, 12], "closed": [2, 12], "pivot": 108501737266216818637411, "raw_tail": 60}, "1:2": {"after": [16, 18], "before": [2, 4, 16, 18], "closed": [2, 4], "pivot": 3789992812027, "raw_tail": 144}, "2:2": {"after": [], "before": [4, 18], "closed": [4, 18], "pivot": 2032322226061, "raw_tail": 145}, "2:46": {"after": [], "before": null, "closed": [null], "pivot": null, "raw_tail": null}}
+PASS stage3 ((19, 222), (7579985624053, 1), (3705121363, 2), (3789992812027, 18)) [2408, 2408]
+PASS stage3 ((19, 222), (7579985624053, 2), (3705121363, 16), (2032322226061, 2)) [2401, 2401]
+PASS stage3 ((19, 222), (7579985624053, 2), (3705121363, 16), (2032322226061, 4)) [2426, 2426]
+PASS stage3 ((19, 222), (7579985624053, 2), (3705121363, 16), (2032322226061, 18)) [2412, 2412]
+PASS stage3 ((19, 222), (7579985624053, 2), (3705121363, 16), (2032322226061, 28)) [2422, 2422]
+COVER 5 new terminals; 1 completed second window; ECPP 66 Pocklington 5
+{"1:2": {"before": [16, 18], "closed": [18], "pivot": 3789992812027, "remaining": [16], "strict_raw_tail": 144}, "2:16": {"before": [2, 4, 18, 28], "closed": [2, 4, 18, 28], "pivot": 2032322226061, "remaining": [], "strict_raw_tail": 123}}
+PASS root222 f=2,g=22,j=4; local absences 7 and 11; strict floors [2426, 2426] prime chains 21 raw tail 114
+PASS (19,222) f=2 g=22 j=2, strict floors [2407, 2407] roots 7 edges 707 ECPP 111
+PASS j18 child 1 floor10 [2401, 2401]
+PASS j18 child 4 floor10 [2402, 2402]
+PASS j18 child 5 floor10 [2404, 2404]
+PASS j18 child 6 floor10 [2406, 2406]
+PASS j18 child 8 floor10 [2419, 2419]
+PASS j18 child 9 floor10 [2429, 2429]
+PASS j18 child 10 floor10 [2409, 2409]
+PASS j18 child 12 floor10 [2400, 2400]
+PASS j18 child 13 floor10 [2429, 2429]
+PASS j18 child 14 floor10 [2404, 2404]
+PASS j18 child 16 floor10 [2406, 2406]
+PASS j18 child 17 floor10 [2427, 2427]
+PASS j18 child 18 floor10 [2406, 2406]
+PASS j18 child 20 floor10 [2426, 2426]
+PASS j18 child 21 floor10 [2428, 2428]
+PASS j18 child 22 floor10 [2643, 2643]
+PASS j18 child 24 floor10 [2402, 2402]
+PASS j18 child 25 floor10 [2436, 2436]
+PASS j18 child 26 floor10 [2406, 2406]
+PASS j18 child 28 floor10 [2406, 2406]
+PASS j18 child 29 floor10 [2503, 2503]
+PASS j18 child 30 floor10 [2413, 2413]
+PASS j18 child 32 floor10 [2429, 2429]
+PASS j18 child 33 floor10 [2516, 2516]
+PASS j18 child 34 floor10 [2411, 2411]
+PASS j18 child 36 floor10 [2402, 2402]
+PASS j18 child 37 floor10 [2480, 2480]
+PASS j18 child 38 floor10 [2400, 2400]
+PASS j18 child 40 floor10 [2400, 2400]
+PASS j18 child 41 floor10 [2797, 2797]
+PASS j18 child 42 floor10 [2409, 2409]
+PASS j18 child 44 floor10 [2503, 2503]
+PASS j18 child 45 floor10 [2423, 2423]
+PASS j18 child 46 floor10 [2404, 2404]
+PASS j18 child 48 floor10 [2404, 2404]
+PASS j18 child 49 floor10 [2595, 2595]
+PASS j18 child 50 floor10 [2432, 2432]
+PASS j18 child 52 floor10 [2404, 2404]
+PASS j18 child 53 floor10 [2434, 2434]
+PASS j18 child 54 floor10 [2633, 2633]
+PASS j18 child 56 floor10 [2638, 2638]
+PASS j18 child 57 floor10 [2501, 2501]
+PASS j18 child 58 floor10 [2407, 2407]
+PASS j18 child 60 floor10 [2403, 2403]
+PASS j18 child 61 floor10 [2471, 2471]
+PASS j18 child 62 floor10 [2561, 2561]
+COVER j18 46 of 47 strict tail 126 remaining [2] ECPP 200
+PASS j28 child 1 [2416, 2416]
+PASS j28 child 2 [2406, 2406]
+PASS j28 child 4 [2401, 2401]
+PASS j28 child 5 [2422, 2422]
+PASS j28 child 6 [2405, 2405]
+PASS j28 child 8 [2410, 2410]
+PASS j28 child 9 [2403, 2403]
+PASS j28 child 10 [2416, 2416]
+PASS j28 child 12 [2421, 2421]
+PASS j28 child 13 [2456, 2456]
+PASS j28 child 14 [2497, 2497]
+PASS j28 child 16 [2440, 2440]
+PASS j28 child 17 [2528, 2528]
+PASS j28 child 18 [2423, 2423]
+PASS j28 child 20 [2567, 2567]
+CLOSED entire f=2,g=22,j=28; raw tail 41 children 15 ECPP 55 remaining j=18 in union
+PASS final j18 low child 2
+PASS final j18 low child 4
+PASS final j18 low child 6
+PASS final j18 low child 8
+PASS final j18 low child 10
+PASS final j18 low child 12
+PASS final j18 low child 14
+PASS final j18 low child 16
+PASS final j18 low child 18
+PASS final j18 low child 20
+PASS final j18 low child 22
+PASS final j18 low child 24
+PASS final j18 low child 26
+PASS final j18 low child 28
+PASS final j18 low child 30
+PASS final j18 low child 32
+PASS final j18 low child 34
+PASS final j18 low child 36
+PASS final j18 low child 38
+PASS final j18 low child 40
+PASS final j18 low child 42
+PASS final j18 low child 44
+PASS final j18 low child 46
+PASS final j18 low child 48
+COVER j18 low 24 of 24 strict raw tail 97 remaining [] ECPP 113
+COMPLETE (19,222) canonical exact first exponent 2, raw first tail 144 second tail 189 remaining f=[1,18]
+END root19-complete222f2: exit=0, wall_seconds=17.640
+BEGIN root19-222-f1g2: C:\Users\hp\AppData\Local\Programs\Python\Python311\python.exe -I -S -B -X int_max_str_digits=0 Research\AstraFinalAfternoon2400\Nineteen\VerifyRoot222F1G2.py
+PASS canonical root 222 f=1,g=2,j=16 dual floors [2405, 2405] ECPP 178 COMPLETE second prefix f=1,g=2 in union
+END root19-222-f1g2: exit=0, wall_seconds=1.735
+BEGIN root19-three-more222: C:\Users\hp\AppData\Local\Programs\Python\Python311\python.exe -I -S -B -X int_max_str_digits=0 Research\AstraFinalAfternoon2400\Nineteen\VerifyMore222.py
+PASS (18, 42) [2405, 2405]
+PASS (18, 46) [2400, 2400]
+PASS (1, 40, 2) [2490, 2490]
+PASS (1, 40, 4) [2411, 2411]
+PASS (1, 40, 6) [2485, 2485]
+PASS (1, 40, 8) [2538, 2538]
+PASS (1, 40, 10) [2447, 2447]
+PASS (1, 40, 12) [2448, 2448]
+PASS (1, 40, 14) [3122, 3122]
+PASS (1, 40, 16) [2401, 2401]
+PASS (1, 40, 18) [2952, 2952]
+PASS (1, 40, 20) [3223, 3223]
+PASS (1, 40, 22) [2477, 2477]
+PASS (1, 40, 24) [2846, 2846]
+PASS (1, 40, 26) [2991, 2991]
+PASS (1, 40, 28) [2591, 2591]
+PASS (1, 40, 30) [2693, 2693]
+PASS (1, 40, 32) [3512, 3512]
+PASS (1, 40, 34) [3498, 3498]
+PASS (1, 40, 36) [2757, 2757]
+PASS (1, 40, 38) [3563, 3563]
+PASS (1, 40, 40) [2840, 2840]
+PASS (1, 40, 42) [2896, 2896]
+COMPLETE second windows [(1, 40), (18, 42), (18, 46)] 23 strict leaves; ECPP 203 no first or shard closure
+END root19-three-more222: exit=0, wall_seconds=5.421
+BEGIN root19-222-f1g42: C:\Users\hp\AppData\Local\Programs\Python\Python311\python.exe -I -S -B -X int_max_str_digits=0 Research\AstraFinalAfternoon2400\Nineteen\Verify222F1G42.py
+PASS canonical (19,222) f1:g42 complete; no live q valuation; strict raw tail 4 unique raw even head exceeds by integer size floor 2517 levels 50
+END root19-222-f1g42: exit=0, wall_seconds=2.922
+BEGIN root19-f18extra222: C:\Users\hp\AppData\Local\Programs\Python\Python311\python.exe -I -S -B -X int_max_str_digits=0 Research\AstraFinalAfternoon2400\Nineteen\Verify18Extra222.py
+PASS 12 None [2405, 2405]
+PASS 2 4 [2406, 2406]
+PASS 22 4 [2400, 2400]
+COMPLETE first18 g12 second window; one leaf each in g2/g22; ECPP 140
+END root19-f18extra222: exit=0, wall_seconds=1.828
+BEGIN root19-222-minor-first1: C:\Users\hp\AppData\Local\Programs\Python\Python311\python.exe -I -S -B -X int_max_str_digits=0 Research\AstraFinalAfternoon2400\Nineteen\VerifyFirst1FinishMinor222.py
+PASS f1 minor (4, 2) [2469, 2469]
+PASS f1 minor (4, 4) [2534, 2534]
+PASS f1 minor (4, 6) [2589, 2589]
+PASS f1 minor (4, 8) [2637, 2637]
+PASS f1 minor (4, 10) [2411, 2411]
+PASS f1 minor (4, 12) [2471, 2471]
+PASS f1 minor (4, 14) [3326, 3326]
+PASS f1 minor (4, 16) [2644, 2644]
+PASS f1 minor (4, 18) [2724, 2724]
+PASS f1 minor (4, 20) [3574, 3574]
+PASS f1 minor (4, 22) [2915, 2915]
+PASS f1 minor (4, 24) [3435, 3435]
+PASS f1 minor (4, 26) [3433, 3433]
+PASS f1 minor (4, 28) [3167, 3167]
+PASS f1 minor (4, 30) [3267, 3267]
+PASS f1 minor (4, 32) [3727, 3727]
+PASS f1 minor (4, 34) [4275, 4275]
+PASS f1 minor (4, 36) [3520, 3520]
+PASS f1 minor (4, 38) [3971, 3971]
+PASS f1 minor (4, 40) [3704, 3704]
+PASS f1 minor (46, 2) [2439, 2439]
+PASS f1 minor (46, 4) [2402, 2402]
+PASS f1 minor (46, 6) [2414, 2414]
+PASS f1 minor (46, 8) [2420, 2420]
+PASS f1 minor (46, 10) [2408, 2408]
+PASS f1 minor (46, 12) [2446, 2446]
+PASS f1 minor (46, 14) [3067, 3067]
+PASS f1 minor (46, 16) [2402, 2402]
+PASS f1 minor (46, 18) [2823, 2823]
+PASS f1 minor (46, 20) [3104, 3104]
+PASS f1 minor (46, 22) [2460, 2460]
+PASS f1 minor (46, 24) [2783, 2783]
+PASS f1 minor (46, 26) [2873, 2873]
+PASS f1 minor (46, 28) [2462, 2462]
+PASS f1 minor (46, 30) [2552, 2552]
+PASS f1 minor (46, 32) [3393, 3393]
+PASS f1 minor (46, 34) [3439, 3439]
+PASS f1 minor (46, 36) [2627, 2627]
+PASS f1 minor (46, 38) [3441, 3441]
+PASS f1 minor (22, 18) [2404, 2404]
+COMPLETE two second windows [4,46]; one exact third at g22,j18; strict terminal count 40 ECPP 159
+END root19-222-minor-first1: exit=0, wall_seconds=13.875
+BEGIN root19-finish116: C:\Users\hp\AppData\Local\Programs\Python\Python311\python.exe -I -S -B -X int_max_str_digits=0 Research\AstraFinalAfternoon2400\Nineteen\Verify222Finish116.py
+PASS 16 [2404, 2404]
+PASS 18 [2466, 2466]
+PASS 36 [2402, 2402]
+COMPLETE second 16 under first 1 at (19,222); raw tail 123 ECPP 52 no first/key closure
+END root19-finish116: exit=0, wall_seconds=0.860
+BEGIN root19-finish1816: C:\Users\hp\AppData\Local\Programs\Python\Python311\python.exe -I -S -B -X int_max_str_digits=0 Research\AstraFinalAfternoon2400\Nineteen\Verify222Finish1816.py
+PASS 12 [2413, 2413]
+PASS 16 [2430, 2430]
+COMPLETE second 16 under first 18 at (19,222); ECPP 8 no first/key closure
+END root19-finish1816: exit=0, wall_seconds=0.312
+BEGIN root19-last222: C:\Users\hp\AppData\Local\Programs\Python\Python311\python.exe -I -S -B -X int_max_str_digits=0 Research\AstraFinalAfternoon2400\Nineteen\VerifyLast18And1222.py
+PASS 1 16 2 [2413, 2413]
+PASS 1 16 4 [2402, 2402]
+PASS 1 16 8 [2422, 2422]
+PASS 1 16 12 [2444, 2444]
+PASS 1 22 4 [2400, 2400]
+PASS 18 2 6 [2449, 2449]
+PASS 18 16 2 [2402, 2402]
+PASS 18 16 4 [2401, 2401]
+PASS 18 16 6 [2406, 2406]
+PASS 18 16 10 [2419, 2419]
+PASS 18 22 2 [2402, 2402]
+PASS 18 22 12 [2416, 2416]
+COMPLETE additional disjoint exact cuts 12 ECPP 440 new residual {'1:16': [16, 18, 36], '1:22': [2, 16], '18:2': [10], '18:16': [12, 16], '18:22': [6, 10]}
+END root19-last222: exit=0, wall_seconds=9.313
+PASS 11 selected commands (Astra packet scope only; not historical end-to-end replay).
+REPLAY Research\AstraFinalAfternoon2400\Overnight19222\VerifyBounds19222.py
+PASS first pivot v_T in 53 values, strict raw tail 144
+PASS first f=1: second pivot domain 47 values, strict raw tail 192
+PASS first f=18: second pivot domain 36 values, strict raw tail 146
+PASS second prefix (1,22): pivot domain 28 values, strict raw tail 113
+PASS second prefix (18,2): pivot domain 14 values, strict raw tail 60
+PASS second prefix (18,22): pivot domain 10 values, strict raw tail 44
+REDUCTION (1,22): domain 28 = frozen split 24 + 4; accepted overlays cover 2; remaining exact set [2, 16]
+REDUCTION (18,2): domain 14 = frozen split 7 + 7; accepted overlays cover 6; remaining exact set [10]
+REDUCTION (18,22): domain 10 = frozen split 4 + 6; accepted overlays cover 4; remaining exact set [6, 10]
+BRANCH (1,22;2): strict lower bounds 10^1605 and 10^1605 (< 10^2400), gap 795 digits
+BRANCH (1,22;16): strict lower bounds 10^2224 and 10^2224 (< 10^2400), gap 176 digits
+BRANCH (18,2;10): strict lower bounds 10^1714 and 10^1714 (< 10^2400), gap 686 digits
+BRANCH (18,22;6): strict lower bounds 10^2189 and 10^2189 (< 10^2400), gap 211 digits
+BRANCH (18,22;10): strict lower bounds 10^2311 and 10^2311 (< 10^2400), gap 89 digits
+PASS five branches remain open; 409 prime certificates exactly consumed
+CONDITIONAL (18,22;6): if the square-part root of D is <= 10^51 and the Euler prime does not divide D, then N > 10^2400 (X*D^2 > B*G^2 verified)
+CONDITIONAL (18,22;10): if the square-part root of D is <= 10^189 and the Euler prime does not divide D, then N > 10^2400 (X*D^2 > B*G^2 verified)
+VERDICT NON_CLOSED: five exact branches remain; no closure claimed.
+REPLAY Research\UnifiedEvening2400\F\PartitionAudit.py
+exact remainder 1 22 3789992812027 [2, 16]
+exact remainder 18 2 108501737266216818637411 [10]
+exact remainder 18 22 108501737266216818637411 [6, 10]
+Hypothetical independent projection ['P19_I00046'] (3032, 40, 49, 32)
+REPLAY Research\UnifiedEvening2400\B\Nineteen.py 1
+f= 0 roots/edges 6 1734 bounds 2401 2401
+REPLAY Research\UnifiedEvening2400\B\Nineteen.py 2
+f= 0 roots/edges 4 1852 bounds 2407 2407
+REPLAY Research\UnifiedEvening2400\B\Nineteen.py 3
+f= 0 roots/edges 6 1083 bounds 2405 2405
+REPLAY Research\UnifiedEvening2400\B\Nineteen.py 4
+f= 0 roots/edges 6 1451 bounds 2411 2411
+REPLAY Research\UnifiedEvening2400\B\Nineteen.py 5
+f= 0 roots/edges 4 1502 bounds 2402 2402
+REPLAY Research\UnifiedEvening2400\F\ForestAudit.py 1 2 3 4 5
+row 1 roots/edges 6 1734 Euler locked 1 floor 2401 ECPP primes total 330
+row 2 roots/edges 4 1852 Euler locked 1 floor 2407 ECPP primes total 525
+row 3 roots/edges 6 1083 Euler locked 0 floor 2405 ECPP primes total 594
+row 4 roots/edges 6 1451 Euler locked 0 floor 2411 ECPP primes total 640
+row 5 roots/edges 4 1502 Euler locked 0 floor 2402 ECPP primes total 641
+PASS (19,222) excluded; research projection 3032/40/49/32; historical files unmodified.
