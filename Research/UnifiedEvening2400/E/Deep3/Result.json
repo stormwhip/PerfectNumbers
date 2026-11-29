@@ -1,0 +1,23 @@
+{
+  "status": "VERIFIED_CONDITIONAL",
+  "canonical_key": [3, 856],
+  "assumptions": ["odd perfect N <= 10^2400", "3^856 exactly divides N", "7,11,13,19,31 do not divide N", "Euler q has exponent 1", "q does not divide (3^857-1)/2", "q+1=2*m*3^s and gcd(m,6)=1", "680<=s<=856"],
+  "full_key_exclusions": 0,
+  "new_closed_shards": 0,
+  "scope": "Euler multiplier m unrestricted; interior/exterior refer to the ordinary emitter of q relative to A",
+  "closed_s_inclusive": [680, 723],
+  "closed_depths": 44,
+  "remaining_s_interior_inclusive": [724,856],
+  "remaining_s_exterior_inclusive": [732,856],
+  "accounting": {"L":30000,"K":900000000,"owned_parent_packages":653,"grandchild_activations":29},
+  "roughness_passes": [[3000000000,5142000000001,145815020],[10000000000,17140000000001,489876662]],
+  "short_windows": [
+    {"s":720,"m_max":8185,"no_order":94,"fermat_failure":138,"conditional_subgroup_rows":4,"survivors":0},
+    {"s":721,"m_max":5792,"no_order":56,"fermat_failure":101,"conditional_subgroup_rows":2,"survivors":0},
+    {"s":722,"m_max":19309233,"no_order":197354,"fermat_failure":340944,"conditional_subgroup_rows":9627,"survivors":0},
+    {"s":723,"m_max":2145470,"no_order":21716,"fermat_failure":37883,"conditional_subgroup_rows":1070,"survivors":0}
+  ],
+  "positive_supplier_sieve": {"stride":10284,"last_k":50000000000,"prime_lower_bound":514200000000002,"counts_by_shard":[425228735,426013327,425820629,425621633,425418735,425241401,425080235,424920991]},
+  "verification": ["Replay.py"],
+  "sources": ["Proof.md", "../../../AstraFinalAfternoon2400/Three/Proof856.md", "../../../AstraFinalAfternoon2400/Three/Range.cpp"]
+}

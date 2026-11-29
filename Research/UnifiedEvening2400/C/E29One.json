@@ -1,0 +1,36 @@
+{
+  "by_exponent": [
+    {
+      "g": 34,
+      "loss_degree": 4,
+      "outside": false,
+      "inside": false
+    },
+    {
+      "g": 104,
+      "loss_degree": 10,
+      "outside": true,
+      "inside": true
+    },
+    {
+      "g": 144,
+      "loss_degree": 4,
+      "outside": true,
+      "inside": true
+    },
+    {
+      "g": 244,
+      "loss_degree": 4,
+      "outside": true,
+      "inside": true
+    },
+    {
+      "g": 314,
+      "loss_degree": 10,
+      "outside": true,
+      "inside": true
+    }
+  ],
+  "r_max_outside": 88381730605575,
+  "r_max_inside": 137035444495033009082
+}
