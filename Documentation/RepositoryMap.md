@@ -1,8 +1,11 @@
 # PerfectNumbers 仓库目录与文件职责
 
-**更新于 2026-11-28。** 当前数学状态见 [CurrentStatus2400.md](CurrentStatus2400.md)。V21 为冻结搜索基线，V2 验证器与 Frontier 搜索器为候选系统。
+**更新于 2026-11-29。** 当前数学状态见 [CurrentStatus2400.md](CurrentStatus2400.md)。V21 为冻结搜索基线，V2 验证器与 Frontier 搜索器为候选系统。
 
 ## 合并证明与文档归档
+
+- [LiteratureBreakthrough2400](../Research/LiteratureBreakthrough2400/ResearchReport.md)：PR #15 的第三轮理论、纸面审计和待复验清单。
+- [过夜综合报告](../Research/AstraFinalAfternoon2400/Overnight2400/REPORT.md)：PR #16 的 19 条条件记录、封包、撤回及障碍；[重命名映射](../Research/AstraFinalAfternoon2400/Overnight2400/RenameMap.md)保存历史路径对应，[证据审计](../Research/AstraFinalAfternoon2400/OvernightEvidenceAudit/Report.md)保存缺失目标清单。现行账本为 867 条条件和 3 条完整键记录。
 
 - [UnitBalance2400](../Research/UnitBalance2400/Readme.md) 与 [JointConservation2400](../Research/JointConservation2400/ResearchReport.md) 保存 PR #13、#14 纯理论成果及[合并审阅](../Research/JointConservation2400/MergeReview.md)，不改正式覆盖账本。
 
@@ -31,6 +34,7 @@ PerfectNumbers/
 ├── References/                         # 原始论文及参考资料
 ├── Research/
 │   ├── UnitBalance2400/               # 第一轮理论：单位守恒、回边与平方余量
+│   ├── LiteratureBreakthrough2400/     # 第三轮理论、文献、验证计划
 │   ├── JointConservation2400/         # 第二轮理论、联合势、共享来源及独立审阅
 │   ├── AstraFinalAfternoon2400/        # PR #12 当前完整键、活动账本、余集及复验
 │   ├── KimiFrontier/                   # PR #11 撤回审计及历史记录
