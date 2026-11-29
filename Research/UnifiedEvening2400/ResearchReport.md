@@ -8,9 +8,9 @@
 |接纳 `(19,222)` 后|3032/3072|40|49|32|
 |再接纳 `(19,276)` 后|**3033/3072**|**39**|**48**|**31**|
 
-**第二个整键如何绕开 341 位合数：** 仍将该合数整体留在强制输出中，只在已认证的其他素底上穷尽实际指数。首域70项、裸尾188；[冻结的 374 叶证书](Hybrid/Tree276.json.gz)是15次分割与历史覆盖相接后的新终端。53个直接过丰、6个固定强迫与已证禁素冲突、315个正规森林，独立验算 1,570 个超64位素数主题，无任何缺叶。[完整证明与分割](Hybrid/Report.md) · [独立审阅](F/Full276.md)。[^hist]
+**第二个整键如何绕开 341 位合数：** 仍将该合数整体留在强制输出中，只在已认证的其他素底上穷尽实际指数。首域70项、裸尾188；[冻结的 374 叶证书](Hybrid/Tree276.json.gz)是15次分割与历史覆盖相接后的新终端。53个直接过丰、6个固定强迫与已证禁素冲突、315个正规森林，独立验算 1,570 个超64位素数主题，无任何缺叶。[完整证明与分割](Hybrid/Report.md) · [独立审阅](F/Full276.md)。
 
-[^hist]: 374 个新末端已经从零独立全验，冻结的历史 64 包及各必要旁支也全部在本轮完成冷重放（exit 0）。[历史64包回执](F/Base276Replay.txt)、[运行边界](ReleaseTests.md)、[全冷入口](F/Full276Gate.py)。`--scope-only` 不能代替算术。
+**冷重放状态：** 374 个新末端已经从零独立全验，冻结的历史 64 包及各必要旁支也全部在本轮完成冷重放（exit 0）。[历史64包回执](F/Base276Replay.txt)、[运行边界](ReleaseTests.md)、[全冷入口](F/Full276Gate.py)。`--scope-only` 不能代替算术。
 
 [证明索引](Proof.md)给定理及其精确假设；[独立验收笔记](F/Full19.md)给覆盖与整数证书；[本轮结果账本](Results.json)与[冻结历史账本](../AstraFinalAfternoon2400/Results.json)各自独立。没有重写已合并 PR 的历史计数。PR [12](https://github.com/stormwhip/PerfectNumbers/pull/12) 提供三个旧完整键，[13](https://github.com/stormwhip/PerfectNumbers/pull/13)、[14](https://github.com/stormwhip/PerfectNumbers/pull/14) 提供分拆 Euler、联合守恒与回边界，[15](https://github.com/stormwhip/PerfectNumbers/pull/15) 提供小高底与返流归约，[16](https://github.com/stormwhip/PerfectNumbers/pull/16) 提供五末端基线和大规模可重用森林。冻结主线已经包含历史过夜报告称缺失的 [Check31Masks](../AstraFinalAfternoon2400/Audit/Check31Masks.py)，[Astra 统一入口](../AstraFinalAfternoon2400/Verify.py)只重放其清单列出的命令，不能由 `PASS` 推出完备历史覆盖。详见[门禁与证据审计](F/Report.md)。
 
