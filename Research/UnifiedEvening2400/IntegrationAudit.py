@@ -10,6 +10,9 @@ def run():
     if not __debug__:raise ValueError('assertions required')
     doc=json.loads((H/'Results.json').read_bytes());f=doc['newFullKeys'];assert [v['key'] for v in f]==[[19,222],[19,276]] and all(v['status']=='VERIFIED_FULL' for v in f)
     assert len(doc['projection']['shardRemainders'])==39 and doc['newClosedShards']==['P19_I00046','P19_I00057']
+    # Exact bytes: changing both a certificate and its local editable digest table
+    # must not silently lower the announced acceptance scope.
+    assert sha256((H/'B/Accepted.json').read_bytes()).hexdigest()=='4f111874eed59f7a35c2cea914d50f37380ebfd268377516e1509c11893c1079'
     for v in f:
         assert (H/v['arithmetic'].split()[0]).is_file() and (H/v['independentReview']).is_file()
         if 'sha256' in v:assert sha256((H/v['newPacket']).read_bytes()).hexdigest()==v['sha256']

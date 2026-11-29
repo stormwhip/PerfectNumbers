@@ -1,0 +1,94 @@
+BEGIN first19x276x1: C:\Users\hp\AppData\Local\Programs\Python\Python311\python.exe -I -S -B -X int_max_str_digits=0 Research\AstraFinalAfternoon2400\Pricing\Verify276T1.py --independent
+PASS frozen audited children h=6,8,...,276 (136 total); no historical h=2 or h=4 reused
+19 loss bases: [7, 11, 2819, 50861873345780402884936679951661802178227889579340165624821] U = 9780802717140396864655758374640878767259745231096845875416538463966039091922948897598273872135745996935753061610211867742369701468321/121886696427612433584688593470084935383819611715908963847322572977200353979893853240865544680700457379726981212200841566072442729
+Baseline: 495c59f55456a70994ce7848487e0c4e262c1984
+OPEN h=2: 45 of 1723 exact source rows survived raw tests: [(13, 276), (29, 276), (53, 276), (67, 276), (83, 276), (103, 276), (131, 276), (139, 276), (167, 276), (199, 276), (233, 276), (239, 276), (251, 276), (257, 276), (271, 276), (277, 276), (313, 276), (353, 276), (359, 276), (373, 276), (397, 276), (401, 276), (433, 276), (467, 276), (487, 276), (509, 276), (571, 276), (593, 276), (653, 276), (719, 276), (769, 276), (773, 276), (797, 276), (811, 276), (827, 276), (863, 276), (887, 276), (929, 276), (967, 276), (983, 276), (991, 276), (1009, 276), (1033, 276), (1039, 276), (1063, 276)]
+EXCLUDED h=4: all 9 exact source triples via strict raw size: [(13, 29, 53), (13, 29, 67), (13, 29, 83), (13, 29, 103), (13, 29, 131), (13, 29, 139), (13, 29, 167), (13, 53, 67), (13, 53, 83)]
+single target passed: 29
+single target passed: 53
+single target passed: 83
+single target passed: 131
+single target passed: 167
+single target passed: 233
+single target passed: 239
+single target passed: 251
+single target passed: 257
+single target passed: 313
+single target passed: 353
+single target passed: 359
+single target passed: 373
+single target passed: 397
+single target passed: 401
+single target passed: 433
+single target passed: 467
+single target passed: 487
+single target passed: 509
+single target passed: 571
+single target passed: 593
+single target passed: 653
+single target passed: 719
+single target passed: 769
+single target passed: 773
+single target passed: 797
+single target passed: 811
+single target passed: 827
+single target passed: 863
+single target passed: 887
+single target passed: 929
+single target passed: 967
+single target passed: 983
+single target passed: 991
+single target passed: 1009
+single target passed: 1033
+single target passed: 1039
+single target passed: 1063
+joint target lacks nominal margin: 13
+joint target passed: 67
+joint target passed: 103
+joint target passed: 139
+joint target passed: 199
+joint target passed: 271
+joint target passed: 277
+h=2 joint missing-target prices: remaining [13]
+PASS fixed Euler, target demands (276, 3) 19-loss bases [7, 11, 2819, 50861873345780402884936679951661802178227889579340165624821] U19 < 10^6
+277-order prime bases below 63700 : 1616 ; all lift to depth exactly 1
+9 complete triples: [(13, 29, 53), (13, 29, 67), (13, 29, 83), (13, 29, 103), (13, 29, 131), (13, 29, 139), (13, 29, 167), (13, 53, 67), (13, 53, 83)]
+Minimum terminal floor(log10 N lower): 3100
+PASS independent exact source domain: 1723 candidates, 45 live, all exponent 276
+PASS inbound single-target prices leave [13, 67, 103, 139, 199, 271, 277]
+PASS joint rational prices leave precisely [13]
+PASS entire exact (19^276,1176672733^1,1109^2,13^276) emitter state
+L raw domain/tail: [2, 4, 6, 8, 10, 12, 14, 16, 18] 39 strict floor10: {'4': 2520, '6': 2635, '8': 2909, '10': 3191, '12': 3469, '14': 3742, '16': 4025, '18': 4302}
+E raw domain/tail: [2, 4, 6, 8, 10] 23 strict floor10: {'2': 2414, '4': 2423, '6': 2415, '8': 2507, '10': 2600}
+EXCLUDED parent fiber (19,276), t=1176672733 exponent 1: 138/138 live children, strict raw tail 555
+Accounting: one first-pivot parent fiber; no additional key or shard closure.
+END first19x276x1: exit=0, wall_seconds=1418.938
+BEGIN first19x276x18: C:\Users\hp\AppData\Local\Programs\Python\Python311\python.exe -I -S -B -X int_max_str_digits=0 Research\AstraFinalAfternoon2400\Nineteen\VerifyFirst18.py
+PASS: entire first exponent 18 at (19,276), exact pivot 1176672733
+Strict floor10: [2412, 2412] forest roots 6 edges 551 ECPP 39
+First raw live 70 tail 188 remaining (this packet alone) [1, 2, 8, 16, 28]
+END first19x276x18: exit=0, wall_seconds=2.546
+BEGIN root19-first16-Q1: C:\Users\hp\AppData\Local\Programs\Python\Python311\python.exe -I -S -B -X int_max_str_digits=0 Research\AstraFinalAfternoon2400\Nineteen\VerifyFirst16Q1.py
+PASS f16, Q1, R exponent 2 ordinary-only integer floors [2416, 2416]
+PASS f16, Q1, R exponent 4 ordinary-only integer floors [2403, 2403]
+PASS f16, Q1, R exponent 6 ordinary-only integer floors [2420, 2420]
+PASS f16, Q1, R exponent 8 ordinary-only integer floors [2418, 2418]
+PASS f16, Q1, R exponent 10 ordinary-only integer floors [2424, 2424]
+PASS f16, Q1, R exponent 12 ordinary-only integer floors [2472, 2472]
+PASS f16, Q1, R exponent 14 ordinary-only integer floors [2494, 2494]
+PASS f16, Q1, R exponent 16 ordinary-only integer floors [2638, 2638]
+COMPLETE f16 second window Q^1; raw tail 35 ECPP chains 57 remaining exact Q exponents [2,4]
+END root19-first16-Q1: exit=0, wall_seconds=0.297
+BEGIN root19-even-forest: C:\Users\hp\AppData\Local\Programs\Python\Python311\python.exe -I -S -B -X int_max_str_digits=0 Research\AstraFinalAfternoon2400\Nineteen\VerifyEven276.py
+PASS (19,276) 16 exact second 90938047640154004421283567941471211810894981635972737129272047925640491256883059096525979990283681579529 5 floor10 [2404, 2404]
+PASS (19,276) 16 exact second 90938047640154004421283567941471211810894981635972737129272047925640491256883059096525979990283681579529 6 floor10 [2408, 2408]
+COVER (19,276) 16 pivot 90938047640154004421283567941471211810894981635972737129272047925640491256883059096525979990283681579529 strict raw tail 15 remaining [1, 2, 4] OPEN
+PASS (19,276) 18 exact second 2395723558714191605903463333646981101789939140815259939 4 floor10 [2403, 2403]
+PASS (19,276) 18 exact second 2395723558714191605903463333646981101789939140815259939 6 floor10 [2410, 2410]
+PASS (19,276) 18 exact second 2395723558714191605903463333646981101789939140815259939 8 floor10 [2417, 2417]
+PASS (19,276) 18 exact second 2395723558714191605903463333646981101789939140815259939 10 floor10 [2429, 2429]
+PASS (19,276) 18 exact second 2395723558714191605903463333646981101789939140815259939 12 floor10 [2537, 2537]
+COVER (19,276) 18 pivot 2395723558714191605903463333646981101789939140815259939 strict raw tail 27 remaining [2] OPEN
+Exact used ECPP chains: 49
+END root19-even-forest: exit=0, wall_seconds=2.594
+PASS 4 selected commands (Astra packet scope only; not historical end-to-end replay).

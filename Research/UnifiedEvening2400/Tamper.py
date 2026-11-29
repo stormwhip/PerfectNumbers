@@ -25,7 +25,9 @@ if __name__=='__main__':
                 for r in range(1,s):
                     if gcd(r,s)==1:assert divisors(n,s,r)==[a for a in range(r,n+1,s) if n%a==0]
     # Corrected Euler price: a real prime q has nonlinear t-return while i=0.
-    q=14*t+11;pratt=P.primes(x['pratt']);assert (q+1)%t and P.G(q,33)%t==0 and q%4==1 and 33%4==1
+    q=14*t+11
+    from StateReplay import C
+    assert q<2**64 and C.pc.prime64(q) and (q+1)%t and P.G(q,33)%t==0 and q%4==1 and 33%4==1
     # Small symmetric counterexample, direct trial certification.
     assert 61%14 and 14%61 and P.G(13,5)%61==0
     print('PASS missing domain, changed exact exponent, duplicate root, forged ECPP, invalid generator, exhaustive small divisor-class oracle and Euler nonlinear regression')
