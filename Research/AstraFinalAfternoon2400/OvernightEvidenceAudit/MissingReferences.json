@@ -1,0 +1,5078 @@
+{
+ "missing": {
+  "basename:10_2400.md": {
+   "citations": [
+    {
+     "file": "Research/Session20261122/Reports/CertifiedRoadblockDual.md",
+     "line": 6
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "10_2400.md"
+  },
+  "basename:Ab280_0.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 9
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_0.json.gz"
+  },
+  "basename:Ab280_1.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 18
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_1.json.gz"
+  },
+  "basename:Ab280_10.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 27
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_10.json.gz"
+  },
+  "basename:Ab280_11.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 36
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_11.json.gz"
+  },
+  "basename:Ab280_12.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 45
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_12.json.gz"
+  },
+  "basename:Ab280_13.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 54
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_13.json.gz"
+  },
+  "basename:Ab280_14.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 63
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_14.json.gz"
+  },
+  "basename:Ab280_2.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 72
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_2.json.gz"
+  },
+  "basename:Ab280_21.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 81
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_21.json.gz"
+  },
+  "basename:Ab280_23.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 90
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_23.json.gz"
+  },
+  "basename:Ab280_24.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 99
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_24.json.gz"
+  },
+  "basename:Ab280_25.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 108
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_25.json.gz"
+  },
+  "basename:Ab280_26.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 117
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_26.json.gz"
+  },
+  "basename:Ab280_27.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 126
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_27.json.gz"
+  },
+  "basename:Ab280_28.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 135
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_28.json.gz"
+  },
+  "basename:Ab280_29.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 144
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_29.json.gz"
+  },
+  "basename:Ab280_3.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 153
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_3.json.gz"
+  },
+  "basename:Ab280_30.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 162
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_30.json.gz"
+  },
+  "basename:Ab280_31.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 171
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_31.json.gz"
+  },
+  "basename:Ab280_32.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 180
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_32.json.gz"
+  },
+  "basename:Ab280_33.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 189
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_33.json.gz"
+  },
+  "basename:Ab280_34.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 198
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_34.json.gz"
+  },
+  "basename:Ab280_35.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 207
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_35.json.gz"
+  },
+  "basename:Ab280_36.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 216
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_36.json.gz"
+  },
+  "basename:Ab280_37.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 225
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_37.json.gz"
+  },
+  "basename:Ab280_38.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 234
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_38.json.gz"
+  },
+  "basename:Ab280_39.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 243
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_39.json.gz"
+  },
+  "basename:Ab280_4.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 252
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_4.json.gz"
+  },
+  "basename:Ab280_40.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 261
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_40.json.gz"
+  },
+  "basename:Ab280_45.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 270
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_45.json.gz"
+  },
+  "basename:Ab280_49.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 279
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_49.json.gz"
+  },
+  "basename:Ab280_5.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 288
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_5.json.gz"
+  },
+  "basename:Ab280_54.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 297
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_54.json.gz"
+  },
+  "basename:Ab280_58.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 306
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_58.json.gz"
+  },
+  "basename:Ab280_6.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 315
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_6.json.gz"
+  },
+  "basename:Ab280_60.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 324
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_60.json.gz"
+  },
+  "basename:Ab280_61.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 333
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_61.json.gz"
+  },
+  "basename:Ab280_63.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 342
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_63.json.gz"
+  },
+  "basename:Ab280_7.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 351
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_7.json.gz"
+  },
+  "basename:Ab280_75.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 360
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_75.json.gz"
+  },
+  "basename:Ab280_79.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 369
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_79.json.gz"
+  },
+  "basename:Ab280_8.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 378
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_8.json.gz"
+  },
+  "basename:Ab280_84.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 387
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_84.json.gz"
+  },
+  "basename:Ab280_85.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 396
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_85.json.gz"
+  },
+  "basename:Ab280_88.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 405
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_88.json.gz"
+  },
+  "basename:Ab280_9.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 414
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_9.json.gz"
+  },
+  "basename:Ab280_90.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 423
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_90.json.gz"
+  },
+  "basename:Ab280_91.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 432
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_91.json.gz"
+  },
+  "basename:Ab280_93.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 441
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Ab280_93.json.gz"
+  },
+  "basename:AbBook0_1_2_3_14.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 450
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "AbBook0_1_2_3_14.json.gz"
+  },
+  "basename:AbBook21_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 459
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "AbBook21_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40.json.gz"
+  },
+  "basename:AbBook4_9_10_11_12_13.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 468
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "AbBook4_9_10_11_12_13.json.gz"
+  },
+  "basename:AbBook5_6_7.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 477
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "AbBook5_6_7.json.gz"
+  },
+  "basename:All568.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 6
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/All568.py"
+  },
+  "basename:AllRegions.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/NoFive990/Readme.md",
+     "line": 5
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "AllRegions.py"
+  },
+  "basename:AtomCut.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 52
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/AtomCut.py"
+  },
+  "basename:AtomTradeoff.py": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Three/ProofAtoms.md",
+     "line": 15
+    },
+    {
+     "file": "Research/FinalNight2400/Three/Release.md",
+     "line": 19
+    }
+   ],
+   "kind": "command",
+   "n_citations": 2,
+   "raw": "Research/FinalNight2400/Three/AtomTradeoff.py"
+  },
+  "basename:AuditEulerSourceIntervals2400.json": {
+   "citations": [
+    {
+     "file": "Records/ExperimentLog.md",
+     "line": 95
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "Build/AuditEulerSourceIntervals2400.json"
+  },
+  "basename:AuditPairCap12.py": {
+   "citations": [
+    {
+     "file": "Research/AstraFinalAfternoon2400/Three/KernelBounds.md",
+     "line": 20
+    }
+   ],
+   "kind": "md-link",
+   "n_citations": 1,
+   "raw": "AuditPairCap12.py"
+  },
+  "basename:AuditSummary2400.json": {
+   "citations": [
+    {
+     "file": ".github/workflows/RepositoryIntegrity.yml",
+     "line": 64
+    },
+    {
+     "file": "Documentation/Proof2400.md",
+     "line": 164
+    },
+    {
+     "file": "Records/ExperimentLog.md",
+     "line": 441
+    },
+    {
+     "file": "Research/IndicatorCapacity/Readme.md",
+     "line": 80
+    },
+    {
+     "file": "Research/Night2400/Receipts/Mainline.md",
+     "line": 11
+    },
+    {
+     "file": "Research/SupplierBatch/PerfectNumbers2400BatchReport.md",
+     "line": 96
+    }
+   ],
+   "kind": "command",
+   "n_citations": 6,
+   "raw": "Build/AuditSummary2400.json"
+  },
+  "basename:AuditTeichmuller2400.json": {
+   "citations": [
+    {
+     "file": "Documentation/Proof2400.md",
+     "line": 167
+    },
+    {
+     "file": "Records/ExperimentLog.md",
+     "line": 451
+    },
+    {
+     "file": "Research/TeichmullerValuation/Readme.md",
+     "line": 105
+    }
+   ],
+   "kind": "command",
+   "n_citations": 3,
+   "raw": "Build/AuditTeichmuller2400.json"
+  },
+  "basename:Band11b.json.gz": {
+   "citations": [
+    {
+     "file": "Research/MiddaySupply/Proof.md",
+     "line": 33
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "Band11b.json.gz"
+  },
+  "basename:Base.json.gz": {
+   "citations": [
+    {
+     "file": "Research/MiddayTerminal/Common.py",
+     "line": 10
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Base.json.gz"
+  },
+  "basename:Basis17.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 26
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Hard/Basis17.json"
+  },
+  "basename:Batch.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 27
+    },
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 53
+    }
+   ],
+   "kind": "string",
+   "n_citations": 2,
+   "raw": "Hard/Batch.py"
+  },
+  "basename:Broken.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/PacketTests.py",
+     "line": 17
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Broken.json.gz"
+  },
+  "basename:CandidateDualP3.json": {
+   "citations": [
+    {
+     "file": "Research/IndicatorCapacity/Readme.md",
+     "line": 84
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "CandidateDualP3.json"
+  },
+  "basename:CandidateDualP5.json": {
+   "citations": [
+    {
+     "file": "Research/IndicatorCapacity/Readme.md",
+     "line": 84
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "CandidateDualP5.json"
+  },
+  "basename:Candidates.json": {
+   "citations": [
+    {
+     "file": "Research/Nov25/Three/Scout.py",
+     "line": 20
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "upstream/Research/EveningRoot3/Candidates.json"
+  },
+  "basename:Certificate2Fiber196.json.gz": {
+   "citations": [
+    {
+     "file": "Research/AstraFinalAfternoon2400/ThirtyOne/RootTwoFollowup.md",
+     "line": 3
+    }
+   ],
+   "kind": "md-link",
+   "n_citations": 1,
+   "raw": "Certificate2Fiber196.json.gz"
+  },
+  "basename:Certificate2Followup130.json.gz": {
+   "citations": [
+    {
+     "file": "Research/AstraFinalAfternoon2400/ThirtyOne/RootTwoFollowup.md",
+     "line": 3
+    }
+   ],
+   "kind": "md-link",
+   "n_citations": 1,
+   "raw": "Certificate2Followup130.json.gz"
+  },
+  "basename:CheapSource13.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anonymous/Finite13Manifest.json",
+     "line": 4
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "CheapSource13.py"
+  },
+  "basename:Check276.py": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Root222/Ten276Review.md",
+     "line": 5
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "Research/FinalNight2400/Ten276/Check276.py"
+  },
+  "basename:Check31Masks.py": {
+   "citations": [
+    {
+     "file": "Research/AstraFinalAfternoon2400/Audit/Root31EulerReceipt.md",
+     "line": 7
+    },
+    {
+     "file": "Research/AstraFinalAfternoon2400/Audit/Root31EulerReceipt.md",
+     "line": 11
+    }
+   ],
+   "kind": "md-link",
+   "n_citations": 2,
+   "raw": "Check31Masks.py"
+  },
+  "basename:Check698Wheel.py": {
+   "citations": [
+    {
+     "file": "Research/AstraFinalAfternoon2400/Audit/Root3Native698Receipt.md",
+     "line": 7
+    }
+   ],
+   "kind": "md-link",
+   "n_citations": 1,
+   "raw": "Check698Wheel.py"
+  },
+  "basename:CheckCut.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 28
+    },
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 70
+    }
+   ],
+   "kind": "string",
+   "n_citations": 2,
+   "raw": "Hard/CheckCut.py"
+  },
+  "basename:CheckOuter.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 71
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/CheckOuter.py"
+  },
+  "basename:ClassC8Certificate.json": {
+   "citations": [
+    {
+     "file": "Records/ExternalReviews/GeminiProgressReview20261123.md",
+     "line": 52
+    },
+    {
+     "file": "Records/ExternalReviews/GeminiProgressReviewV5.md",
+     "line": 27
+    },
+    {
+     "file": "Research/Session20261123/Reports/ResearchResultV5.md",
+     "line": 65
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 3,
+   "raw": "ClassC8Certificate.json"
+  },
+  "basename:CofactorDepth13.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anonymous/Finite13Manifest.json",
+     "line": 5
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "CofactorDepth13.py"
+  },
+  "basename:CohortCRT.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 7
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/CohortCRT.py"
+  },
+  "basename:ColdOuter.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 72
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/ColdOuter.py"
+  },
+  "basename:ColdWide.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 29
+    },
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 73
+    }
+   ],
+   "kind": "string",
+   "n_citations": 2,
+   "raw": "Hard/ColdWide.py"
+  },
+  "basename:CombineGuard13.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anonymous/Finite13Manifest.json",
+     "line": 6
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "CombineGuard13.py"
+  },
+  "basename:Combo568.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 8
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/Combo568.py"
+  },
+  "basename:CutDeeper156.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Three/Partial156.py",
+     "line": 9
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "CutDeeper156.json.gz"
+  },
+  "basename:D11.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Three/JoinOne.py",
+     "line": 19
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "D11.json.gz"
+  },
+  "basename:DB.json": {
+   "citations": [
+    {
+     "file": "Research/Nov25/Three/README.md",
+     "line": 9
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "DB.json"
+  },
+  "basename:DeepPrimary2.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Three/JoinTwo.py",
+     "line": 8
+    },
+    {
+     "file": "Research/FinalNight2400/Three/SquareMixedRows.py",
+     "line": 106
+    }
+   ],
+   "kind": "string",
+   "n_citations": 2,
+   "raw": "DeepPrimary2.json.gz"
+  },
+  "basename:DeepSingle13.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anonymous/Finite13Manifest.json",
+     "line": 7
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "DeepSingle13.py"
+  },
+  "basename:DenseSource13.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anonymous/Finite13Manifest.json",
+     "line": 11
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "DenseSource13.py"
+  },
+  "basename:DoubleSquare568-0.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 10
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/DoubleSquare568-0.json.gz"
+  },
+  "basename:DoubleSquare568-1.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 11
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/DoubleSquare568-1.json.gz"
+  },
+  "basename:DoubleSquare568-2.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 12
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/DoubleSquare568-2.json.gz"
+  },
+  "basename:DoubleSquare568-3.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 13
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/DoubleSquare568-3.json.gz"
+  },
+  "basename:E18Upper.md": {
+   "citations": [
+    {
+     "file": "Research/AstraFinalAfternoon2400/Nineteen/Even276.md",
+     "line": 16
+    },
+    {
+     "file": "Research/AstraFinalAfternoon2400/Nineteen/First18.md",
+     "line": 15
+    },
+    {
+     "file": "Research/AstraFinalAfternoon2400/Nineteen/ReleaseInventory.md",
+     "line": 30
+    }
+   ],
+   "kind": "md-link",
+   "n_citations": 3,
+   "raw": "E18Upper.md"
+  },
+  "basename:ECPP.json.gz": {
+   "citations": [
+    {
+     "file": "Research/NightThree/Verify.py",
+     "line": 158
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "ECPP.json.gz"
+  },
+  "basename:EulerStair.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 14
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/EulerStair.py"
+  },
+  "basename:EulerStairCommon568.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 15
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/EulerStairCommon568.json.gz"
+  },
+  "basename:ExactCap.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/NoFive990/Readme.md",
+     "line": 7
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "ExactCap.py"
+  },
+  "basename:ExternalDouble.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 16
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/ExternalDouble.py"
+  },
+  "basename:ExternalHybrid.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 30
+    },
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 74
+    }
+   ],
+   "kind": "string",
+   "n_citations": 2,
+   "raw": "Hard/ExternalHybrid.py"
+  },
+  "basename:FactorCut.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 31
+    },
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 76
+    }
+   ],
+   "kind": "string",
+   "n_citations": 2,
+   "raw": "Hard/FactorCut.py"
+  },
+  "basename:FamilyReplay.py": {
+   "citations": [
+    {
+     "file": "Research/NightLowRoute/Release/IndexLift.md",
+     "line": 9
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "FamilyReplay.py"
+  },
+  "basename:Fast2122.txt": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 7
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Base/Fast2122.txt"
+  },
+  "basename:FinalInner.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 78
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/FinalInner.py"
+  },
+  "basename:FinalOuter.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 79
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/FinalOuter.py"
+  },
+  "basename:FinalRanges.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anonymous/Finite13Manifest.json",
+     "line": 12
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "FinalRanges.py"
+  },
+  "basename:FiniteEmitter13.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anonymous/Finite13Manifest.json",
+     "line": 13
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "FiniteEmitter13.py"
+  },
+  "basename:FlowHull.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 33
+    },
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 80
+    }
+   ],
+   "kind": "string",
+   "n_citations": 2,
+   "raw": "Hard/FlowHull.py"
+  },
+  "basename:ForcedPrimeScan2400.json": {
+   "citations": [
+    {
+     "file": "Records/ExperimentLog.md",
+     "line": 430
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "Build/ForcedPrimeScan2400.json"
+  },
+  "basename:ForestScout.json": {
+   "citations": [
+    {
+     "file": "Research/MiddayThree/README.md",
+     "line": 60
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "ForestScout.json"
+  },
+  "basename:FourFibers.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/More312/Proof.md",
+     "line": 5
+    },
+    {
+     "file": "Research/FinalNight2400/More312/Proof.md",
+     "line": 7
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 2,
+   "raw": "FourFibers.json.gz"
+  },
+  "basename:Free.py": {
+   "citations": [
+    {
+     "file": "Research/MiddayFive/README.md",
+     "line": 40
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "Free.py"
+  },
+  "basename:FullPrices.txt": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 17
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/FullPrices.txt"
+  },
+  "basename:Generated.json": {
+   "citations": [
+    {
+     "file": "Research/Night2400/G6/Seal.py",
+     "line": 48
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "trials/Generated.json"
+  },
+  "basename:HardTree.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Three/PriceOther.py",
+     "line": 33
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "HardTree.json.gz"
+  },
+  "basename:HighBook55_12363.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 555
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "HighBook55_12363.json.gz"
+  },
+  "basename:HighBook59_443.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 559
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "HighBook59_443.json.gz"
+  },
+  "basename:HighRoots.md": {
+   "citations": [
+    {
+     "file": "Research/AstraFinalAfternoon2400/ThirtyOne/Verify.md",
+     "line": 24
+    }
+   ],
+   "kind": "md-link",
+   "n_citations": 1,
+   "raw": "HighRoots.md"
+  },
+  "basename:HighSTail13.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anonymous/Finite13Manifest.json",
+     "line": 14
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "HighSTail13.py"
+  },
+  "basename:Hull.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 35
+    },
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 82
+    }
+   ],
+   "kind": "string",
+   "n_citations": 2,
+   "raw": "Hard/Hull.py"
+  },
+  "basename:Hull11.json.gz": {
+   "citations": [
+    {
+     "file": "Research/MiddaySupply/Proof.md",
+     "line": 32
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "Hull11.json.gz"
+  },
+  "basename:Hull11Discover.json": {
+   "citations": [
+    {
+     "file": "Research/MiddaySupply/Proof.md",
+     "line": 32
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "Hull11Discover.json"
+  },
+  "basename:Hybrid280_41.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 1389
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Hybrid280_41.json.gz"
+  },
+  "basename:Hybrid280_44.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 1398
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Hybrid280_44.json.gz"
+  },
+  "basename:Hybrid280_46.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 1407
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Hybrid280_46.json.gz"
+  },
+  "basename:Hybrid280_51.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 1416
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Hybrid280_51.json.gz"
+  },
+  "basename:Hybrid280_55.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 1425
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Hybrid280_55.json.gz"
+  },
+  "basename:Hybrid280_71.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 1434
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Hybrid280_71.json.gz"
+  },
+  "basename:Hybrid280_74.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 1443
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Hybrid280_74.json.gz"
+  },
+  "basename:Hybrid280_76.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 1452
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Hybrid280_76.json.gz"
+  },
+  "basename:Hybrid280_81.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Ten276/Release280/Equivalence.json",
+     "line": 1461
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Hybrid280_81.json.gz"
+  },
+  "basename:IndependentBand11b.json": {
+   "citations": [
+    {
+     "file": "Research/MiddaySupply/Proof.md",
+     "line": 33
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "IndependentBand11b.json"
+  },
+  "basename:IndependentBatch11.json": {
+   "citations": [
+    {
+     "file": "Research/MiddaySupply/Proof.md",
+     "line": 31
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "IndependentBatch11.json"
+  },
+  "basename:IndependentHull11.json": {
+   "citations": [
+    {
+     "file": "Research/MiddaySupply/Proof.md",
+     "line": 32
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "IndependentHull11.json"
+  },
+  "basename:Inflow13.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anonymous/Finite13Manifest.json",
+     "line": 18
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Inflow13.py"
+  },
+  "basename:IntegerCut.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 36
+    },
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 99
+    }
+   ],
+   "kind": "string",
+   "n_citations": 2,
+   "raw": "Hard/IntegerCut.py"
+  },
+  "basename:Integrated568.md": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 18
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/Integrated568.md"
+  },
+  "basename:Intern13x568-0-1.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 19
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/Intern13x568-0-1.json.gz"
+  },
+  "basename:Intern13x568-0-2.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 20
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/Intern13x568-0-2.json.gz"
+  },
+  "basename:Intern13x568-0-3.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 21
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/Intern13x568-0-3.json.gz"
+  },
+  "basename:Intern13x568-1-1.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 22
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/Intern13x568-1-1.json.gz"
+  },
+  "basename:Intern13x568-1-2.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 23
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/Intern13x568-1-2.json.gz"
+  },
+  "basename:Intern13x568-1-3.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 24
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/Intern13x568-1-3.json.gz"
+  },
+  "basename:Intern13x568-2-1.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 25
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/Intern13x568-2-1.json.gz"
+  },
+  "basename:Intern13x568-2-2.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 26
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/Intern13x568-2-2.json.gz"
+  },
+  "basename:Intern13x568-2-3.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 27
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/Intern13x568-2-3.json.gz"
+  },
+  "basename:Intern13x568-3-1.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 28
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/Intern13x568-3-1.json.gz"
+  },
+  "basename:Intern13x568-3-2.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 29
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/Intern13x568-3-2.json.gz"
+  },
+  "basename:Intern13x568-3-3.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 30
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/Intern13x568-3-3.json.gz"
+  },
+  "basename:InternalEuler568.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 31
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/InternalEuler568.py"
+  },
+  "basename:InternalPrefix13.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anonymous/Finite13Manifest.json",
+     "line": 20
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "InternalPrefix13.py"
+  },
+  "basename:Inverse150.md": {
+   "citations": [
+    {
+     "file": "Research/AstraFinalAfternoon2400/Three/KernelBounds.md",
+     "line": 18
+    }
+   ],
+   "kind": "md-link",
+   "n_citations": 1,
+   "raw": "Inverse150.md"
+  },
+  "basename:Inverse256.py": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Three/Rough256.md",
+     "line": 18
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "Research/FinalNight2400/Three/Inverse256.py"
+  },
+  "basename:InverseBoundary12.py": {
+   "citations": [
+    {
+     "file": "Research/AstraFinalAfternoon2400/Three/KernelBounds.md",
+     "line": 18
+    }
+   ],
+   "kind": "md-link",
+   "n_citations": 1,
+   "raw": "InverseBoundary12.py"
+  },
+  "basename:KeyFactors.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 38
+    },
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 101
+    }
+   ],
+   "kind": "string",
+   "n_citations": 2,
+   "raw": "Hard/KeyFactors.json"
+  },
+  "basename:LargeDegree13.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anonymous/Finite13Manifest.json",
+     "line": 23
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "LargeDegree13.py"
+  },
+  "basename:Last.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 39
+    },
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 102
+    }
+   ],
+   "kind": "string",
+   "n_citations": 2,
+   "raw": "Hard/Last.py"
+  },
+  "basename:Lattice568.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 32
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/Lattice568.py"
+  },
+  "basename:LowOne.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Three/JoinOne.py",
+     "line": 19
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "LowOne.json.gz"
+  },
+  "basename:Mask19x30Scope.py": {
+   "citations": [
+    {
+     "file": "Research/Night2400/Receipts/Review19x30.md",
+     "line": 16
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "Research/Night2400/ReceiptsA/Mask19x30Scope.py"
+  },
+  "basename:MergedLow2.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Three/JoinOne.py",
+     "line": 59
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "MergedLow2.json.gz"
+  },
+  "basename:More.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 40
+    },
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 103
+    }
+   ],
+   "kind": "string",
+   "n_citations": 2,
+   "raw": "Hard/More.json"
+  },
+  "basename:Multiplicity568.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 33
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/Multiplicity568.py"
+  },
+  "basename:NOTES.md": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 106
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/NOTES.md"
+  },
+  "basename:NetProof.py": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Three/ProofScarce.md",
+     "line": 5
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "Research/FinalNight2400/Three/NetProof.py"
+  },
+  "basename:NextFlow.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 42
+    },
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 105
+    }
+   ],
+   "kind": "string",
+   "n_citations": 2,
+   "raw": "Hard/NextFlow.py"
+  },
+  "basename:NoFive990.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/NoFive990/Readme.md",
+     "line": 5
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "NoFive990.py"
+  },
+  "basename:Nonquadratic.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anonymous/Finite13Manifest.json",
+     "line": 25
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Nonquadratic.py"
+  },
+  "basename:OpenManifest.json": {
+   "citations": [
+    {
+     "file": "Records/ExternalReviews/GeminiProgressReview20261123.md",
+     "line": 49
+    },
+    {
+     "file": "Research/Session20261123/Reports/ResearchResultV5.md",
+     "line": 191
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 2,
+   "raw": "OpenManifest.json"
+  },
+  "basename:OpenManifest_v2.json": {
+   "citations": [
+    {
+     "file": "Records/ExternalReviews/GeminiProgressReview20261123.md",
+     "line": 50
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "OpenManifest_v2.json"
+  },
+  "basename:OpenManifest_v5.json": {
+   "citations": [
+    {
+     "file": "Records/ExternalReviews/GeminiProgressReviewV5.md",
+     "line": 46
+    },
+    {
+     "file": "Research/Session20261123/Reports/ResearchResultV5.md",
+     "line": 192
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 2,
+   "raw": "OpenManifest_v5.json"
+  },
+  "basename:Oracles.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 107
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/Oracles.py"
+  },
+  "basename:OrderTight13.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anonymous/Finite13Manifest.json",
+     "line": 26
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "OrderTight13.py"
+  },
+  "basename:OuterFlow.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 43
+    },
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 133
+    }
+   ],
+   "kind": "string",
+   "n_citations": 2,
+   "raw": "Hard/OuterFlow.py"
+  },
+  "basename:Outside.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 44
+    },
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 134
+    }
+   ],
+   "kind": "string",
+   "n_citations": 2,
+   "raw": "Hard/Outside.py"
+  },
+  "basename:P3_e1162_complete.json": {
+   "citations": [
+    {
+     "file": "Research/P3I00193Review/Candidate/Report.md",
+     "line": 75
+    },
+    {
+     "file": "Research/P3I00193Review/Candidate/VerifyP31162.py",
+     "line": 508
+    },
+    {
+     "file": "Research/P3I00193Review/Readme.md",
+     "line": 11
+    }
+   ],
+   "kind": "command",
+   "n_citations": 3,
+   "raw": "P3_e1162_complete.json"
+  },
+  "basename:PairCap12.py": {
+   "citations": [
+    {
+     "file": "Research/AstraFinalAfternoon2400/Three/KernelBounds.md",
+     "line": 20
+    }
+   ],
+   "kind": "md-link",
+   "n_citations": 1,
+   "raw": "PairCap12.py"
+  },
+  "basename:Partial66.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Three/Partial66.py",
+     "line": 8
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Partial66.json.gz"
+  },
+  "basename:PartialTwo.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Three/JoinTwo.py",
+     "line": 20
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "PartialTwo.json.gz"
+  },
+  "basename:PerfectNumbers2400_Gemini_Standalone.md": {
+   "citations": [
+    {
+     "file": "Research/P3I00193Review/Candidate/Report.md",
+     "line": 5
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "PerfectNumbers2400_Gemini_Standalone.md"
+  },
+  "basename:PerfectNumbers2400_Gemini_Standalone_Handoff.md": {
+   "citations": [
+    {
+     "file": "Records/ExternalReviews/GeminiProgressReview20261123.md",
+     "line": 3
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "PerfectNumbers2400_Gemini_Standalone_Handoff.md"
+  },
+  "basename:Prefix13.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anonymous/Finite13Manifest.json",
+     "line": 28
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Prefix13.py"
+  },
+  "basename:Prelude.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 168
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Prelude.py"
+  },
+  "basename:Prelude990.py": {
+   "citations": [
+    {
+     "file": "Research/FinalSprint/Proof990.md",
+     "line": 3
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "Prelude990.py"
+  },
+  "basename:PriceAudit.py": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Seven882/FullReceipt.md",
+     "line": 21
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "PriceAudit.py"
+  },
+  "basename:PriceReceipt.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 34
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/PriceReceipt.json"
+  },
+  "basename:PrimeCutoffProduct.bin": {
+   "citations": [
+    {
+     "file": "Research/Session20261122/Cpp/ProofTreeV21Profile.cpp",
+     "line": 1086
+    },
+    {
+     "file": "Research/Session20261122/Cpp/ProofTreeV22.cpp",
+     "line": 1112
+    },
+    {
+     "file": "Research/Session20261122/Cpp/ProofTreeV23.cpp",
+     "line": 1078
+    },
+    {
+     "file": "Research/Session20261122/Cpp/ProofTreeV24.cpp",
+     "line": 1074
+    },
+    {
+     "file": "Sources/Cpp/PrimeCutoffCert.cpp",
+     "line": 74
+    },
+    {
+     "file": "Sources/Cpp/ProofTreeV21.cpp",
+     "line": 1078
+    },
+    {
+     "file": "Sources/Python/Run2400Scheduler.py",
+     "line": 22
+    },
+    {
+     "file": "Sources/Python/Run2400SchedulerTests.py",
+     "line": 10
+    }
+   ],
+   "kind": "string",
+   "n_citations": 8,
+   "raw": "PrimeCutoffProduct.bin"
+  },
+  "basename:PrimesWanted.json": {
+   "citations": [
+    {
+     "file": "Research/MiddayThree/README.md",
+     "line": 60
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "PrimesWanted.json"
+  },
+  "basename:ProofCoreTestsV10.cpp": {
+   "citations": [
+    {
+     "file": "Records/ExperimentLog.md",
+     "line": 252
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "ProofCoreTestsV10.cpp"
+  },
+  "basename:ProofCoreTestsV14.cpp": {
+   "citations": [
+    {
+     "file": "Documentation/ForcedPrimeDualCuts.md",
+     "line": 90
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "ProofCoreTestsV14.cpp"
+  },
+  "basename:ProofCoreTestsV15.cpp": {
+   "citations": [
+    {
+     "file": "Documentation/ForcedPrimeDualCuts.md",
+     "line": 90
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "ProofCoreTestsV15.cpp"
+  },
+  "basename:ProofTreeReduced.cpp": {
+   "citations": [
+    {
+     "file": "Records/ExperimentLog.md",
+     "line": 260
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "ProofTreeReduced.cpp"
+  },
+  "basename:ProofTreeV13Optimized.cpp": {
+   "citations": [
+    {
+     "file": "Documentation/ForcedPrimeDualCuts.md",
+     "line": 87
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "ProofTreeV13Optimized.cpp"
+  },
+  "basename:ProofTreeV14.cpp": {
+   "citations": [
+    {
+     "file": "Documentation/ForcedPrimeDualCuts.md",
+     "line": 88
+    },
+    {
+     "file": "Records/ExperimentLog.md",
+     "line": 338
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 2,
+   "raw": "ProofTreeV14.cpp"
+  },
+  "basename:ProofTreeV15.cpp": {
+   "citations": [
+    {
+     "file": "Documentation/ForcedPrimeDualCuts.md",
+     "line": 89
+    },
+    {
+     "file": "Records/ExperimentLog.md",
+     "line": 338
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 2,
+   "raw": "ProofTreeV15.cpp"
+  },
+  "basename:ProofTreeV17.cpp": {
+   "citations": [
+    {
+     "file": "Records/ExperimentLog.md",
+     "line": 382
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "ProofTreeV17.cpp"
+  },
+  "basename:ProofTreeV8.cpp": {
+   "citations": [
+    {
+     "file": "Records/ExperimentLog.md",
+     "line": 210
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "ProofTreeV8.cpp"
+  },
+  "basename:Quad568.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 36
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/Quad568.py"
+  },
+  "basename:QuickPrices.txt": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 37
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Recursive/Anon568/QuickPrices.txt"
+  },
+  "basename:Rare276.md": {
+   "citations": [
+    {
+     "file": "Research/AstraFinalAfternoon2400/Nineteen/ReleaseInventory.md",
+     "line": 29
+    }
+   ],
+   "kind": "md-link",
+   "n_citations": 1,
+   "raw": "Rare276.md"
+  },
+  "basename:Recursive13x568.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anon568/Check.py",
+     "line": 16
+    },
+    {
+     "file": "Research/Session20261126/Anon568/Manifest.json",
+     "line": 41
+    }
+   ],
+   "kind": "string",
+   "n_citations": 2,
+   "raw": "Recursive/Recursive13x568.json.gz"
+  },
+  "basename:Refine.py": {
+   "citations": [
+    {
+     "file": "Research/MiddayForest/README.md",
+     "line": 20
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "Refine.py"
+  },
+  "basename:RemainingBeforeGapSupply2400.json": {
+   "citations": [
+    {
+     "file": "Documentation/Proof2400.md",
+     "line": 169
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "Build/RemainingBeforeGapSupply2400.json"
+  },
+  "basename:Replacement.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Session20261122/Reports/CertifiedTerminalAndBoundaryProfile.md",
+     "line": 25
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "Replacement.json.gz"
+  },
+  "basename:ResearchResult_v5.md": {
+   "citations": [
+    {
+     "file": "Research/Session20261123/Reports/ResearchResultV5.md",
+     "line": 1
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "ResearchResult_v5.md"
+  },
+  "basename:ReviewNewFiber16.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Night2400/Receipts/F4SixteenDeltaReview.md",
+     "line": 6
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "Research/Night2400/F4/ReviewNewFiber16.json.gz"
+  },
+  "basename:ReviewNewFiber2.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Night2400/Receipts/F4TwoDeltaReview.md",
+     "line": 6
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "Research/Night2400/F4/ReviewNewFiber2.json.gz"
+  },
+  "basename:ReviewOldPacket.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Night2400/Receipts/F4SixteenDelta.py",
+     "line": 9
+    },
+    {
+     "file": "Research/Night2400/Receipts/F4TwoDelta.py",
+     "line": 9
+    }
+   ],
+   "kind": "string",
+   "n_citations": 2,
+   "raw": "ReviewOldPacket.json.gz"
+  },
+  "basename:Root3No5Certificate.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261123/Reports/ResearchResultV5.md",
+     "line": 69
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "Root3No5Certificate.json"
+  },
+  "basename:Root3No5QotherCertificate.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261123/Reports/ResearchResultV5.md",
+     "line": 69
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "Root3No5QotherCertificate.json"
+  },
+  "basename:Root3ShardLPCertificate.json": {
+   "citations": [
+    {
+     "file": "Records/ExternalReviews/GeminiProgressReview20261123.md",
+     "line": 54
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "Root3ShardLPCertificate.json"
+  },
+  "basename:Root3_Ultra_V3Certificate.json": {
+   "citations": [
+    {
+     "file": "Records/ExternalReviews/GeminiProgressReviewV5.md",
+     "line": 31
+    },
+    {
+     "file": "Research/Session20261123/Reports/ResearchResultV5.md",
+     "line": 70
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 2,
+   "raw": "Root3_Ultra_V3Certificate.json"
+  },
+  "basename:Root5No17Certificate.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261123/Reports/ResearchResultV5.md",
+     "line": 89
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "Root5No17Certificate.json"
+  },
+  "basename:Root5ShardLPCertificate.json": {
+   "citations": [
+    {
+     "file": "Records/ExternalReviews/GeminiProgressReview20261123.md",
+     "line": 53
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "Root5ShardLPCertificate.json"
+  },
+  "basename:Root5_Ultra_V3Certificate.json": {
+   "citations": [
+    {
+     "file": "Records/ExternalReviews/GeminiProgressReviewV5.md",
+     "line": 30
+    },
+    {
+     "file": "Research/Session20261123/Reports/ResearchResultV5.md",
+     "line": 195
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 2,
+   "raw": "Root5_Ultra_V3Certificate.json"
+  },
+  "basename:RootClassAudit.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261123/Reports/RootClassValuationAudit2400.md",
+     "line": 112
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "RootClassAudit.json"
+  },
+  "basename:RootManifest.json": {
+   "citations": [
+    {
+     "file": "Records/ExternalReviews/GeminiProgressReview20261123.md",
+     "line": 48
+    },
+    {
+     "file": "Records/ExternalReviews/GeminiProgressReviewV5.md",
+     "line": 45
+    },
+    {
+     "file": "Research/Session20261123/Reports/ResearchResultV5.md",
+     "line": 190
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 3,
+   "raw": "RootManifest.json"
+  },
+  "basename:RootNet1.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Three/JoinOne.py",
+     "line": 19
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "RootNet1.json.gz"
+  },
+  "basename:RootOrderOptimizer.py": {
+   "citations": [
+    {
+     "file": "Records/ExperimentLog.md",
+     "line": 274
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "RootOrderOptimizer.py"
+  },
+  "basename:RootOrderProfiler.cpp": {
+   "citations": [
+    {
+     "file": "Records/ExperimentLog.md",
+     "line": 273
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "RootOrderProfiler.cpp"
+  },
+  "basename:Rough256.py": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Three/Rough256.md",
+     "line": 8
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "Research/FinalNight2400/Three/Rough256.py"
+  },
+  "basename:ScarceSeal.py": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Three/ProofScarce.md",
+     "line": 6
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "Research/FinalNight2400/Three/ScarceSeal.py"
+  },
+  "basename:ScoutForest.py": {
+   "citations": [
+    {
+     "file": "Research/MiddayThree/README.md",
+     "line": 60
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "ScoutForest.py"
+  },
+  "basename:Screen.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 45
+    },
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 135
+    }
+   ],
+   "kind": "string",
+   "n_citations": 2,
+   "raw": "Hard/Screen.py"
+  },
+  "basename:Seven28Projected.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Night2400/D2/Pack.py",
+     "line": 36
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Seven28Projected.json.gz"
+  },
+  "basename:Single13-612-3.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anonymous/Finite13Manifest.json",
+     "line": 34
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Single13-612-3.json.gz"
+  },
+  "basename:Single13-612-9.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anonymous/Finite13Manifest.json",
+     "line": 35
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Single13-612-9.json.gz"
+  },
+  "basename:Single13-618-3.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anonymous/Finite13Manifest.json",
+     "line": 36
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Single13-618-3.json.gz"
+  },
+  "basename:Single13-618-9.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anonymous/Finite13Manifest.json",
+     "line": 37
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Single13-618-9.json.gz"
+  },
+  "basename:SingleLoss.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint/LegacySingle.py",
+     "line": 2
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "theory-lab/SingleLoss.py"
+  },
+  "basename:SmallSource13.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anonymous/Finite13Manifest.json",
+     "line": 38
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "SmallSource13.py"
+  },
+  "basename:Source13.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anonymous/Finite13Manifest.json",
+     "line": 39
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Source13.py"
+  },
+  "basename:Special.json": {
+   "citations": [
+    {
+     "file": "Research/Night2400/G2/BuildPacket.py",
+     "line": 29
+    },
+    {
+     "file": "Research/Night2400/G2/Special.py",
+     "line": 17
+    }
+   ],
+   "kind": "string",
+   "n_citations": 2,
+   "raw": "trials/Special.json"
+  },
+  "basename:StandaloneReference2400.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261123/Reports/ResearchResultV5.md",
+     "line": 21
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "StandaloneReference2400.py"
+  },
+  "basename:StrictDirect.py": {
+   "citations": [
+    {
+     "file": "Research/FinalSprint/Proof970.md",
+     "line": 25
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "StrictDirect.py"
+  },
+  "basename:StrictInterval.py": {
+   "citations": [
+    {
+     "file": "Research/FinalSprint/Full970.md",
+     "line": 13
+    },
+    {
+     "file": "Research/FinalSprint/Proof970.md",
+     "line": 25
+    }
+   ],
+   "kind": "command",
+   "n_citations": 2,
+   "raw": "model/Next/Lower/StrictInterval.py"
+  },
+  "basename:Sweep13.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anonymous/Finite13Manifest.json",
+     "line": 42
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Sweep13.py"
+  },
+  "basename:Switch.py": {
+   "citations": [
+    {
+     "file": "Research/MiddayForest/README.md",
+     "line": 20
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "Switch.py"
+  },
+  "basename:TailInflow13.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Anonymous/Finite13Manifest.json",
+     "line": 45
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "TailInflow13.py"
+  },
+  "basename:TargetedPrefixCertificates.py": {
+   "citations": [
+    {
+     "file": "Documentation/ForcedPrimeDualCuts.md",
+     "line": 91
+    },
+    {
+     "file": "Records/ExperimentLog.md",
+     "line": 340
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 2,
+   "raw": "TargetedPrefixCertificates.py"
+  },
+  "basename:Teich862.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/SupplyForest/Recursive/Teich862.md",
+     "line": 13
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "parity-lab/Teich862.py"
+  },
+  "basename:TerminalCoprimeCertificate.json": {
+   "citations": [
+    {
+     "file": "Records/ExternalReviews/GeminiProgressReview20261123.md",
+     "line": 51
+    },
+    {
+     "file": "Records/ExternalReviews/GeminiProgressReviewV5.md",
+     "line": 26
+    },
+    {
+     "file": "Research/Session20261123/Reports/ResearchResultV5.md",
+     "line": 61
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 3,
+   "raw": "TerminalCoprimeCertificate.json"
+  },
+  "basename:TopBlocks.md": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Three/ProofFirstTwo.md",
+     "line": 11
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "TopBlocks.md"
+  },
+  "basename:Trial1108.cpp": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Check.py",
+     "line": 17
+    },
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 18
+    }
+   ],
+   "kind": "string",
+   "n_citations": 2,
+   "raw": "Base/Trial1108.cpp"
+  },
+  "basename:Trial1108Results.txt": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 19
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Base/Trial1108Results.txt"
+  },
+  "basename:Trial990.cpp": {
+   "citations": [
+    {
+     "file": "Research/FinalSprint/RootThree.py",
+     "line": 18
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Partial/Base/Trial990.cpp"
+  },
+  "basename:UnifiedIndependentVerifier.py": {
+   "citations": [
+    {
+     "file": "Records/ExternalReviews/GeminiProgressReview20261123.md",
+     "line": 5
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "UnifiedIndependentVerifier.py"
+  },
+  "basename:VerifyR22Checkpoint.py": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Nineteen/ProofR22Checkpoint.md",
+     "line": 5
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "Research/FinalNight2400/Nineteen/VerifyR22Checkpoint.py"
+  },
+  "basename:VerifyRare276.py": {
+   "citations": [
+    {
+     "file": "Research/AstraFinalAfternoon2400/Audit/Root19H2Receipt.md",
+     "line": 17
+    }
+   ],
+   "kind": "md-link",
+   "n_citations": 1,
+   "raw": "../Nineteen/VerifyRare276.py"
+  },
+  "basename:WideLast.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 47
+    },
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 166
+    }
+   ],
+   "kind": "string",
+   "n_citations": 2,
+   "raw": "Hard/WideLast.py"
+  },
+  "basename:WindowForest.py": {
+   "citations": [
+    {
+     "file": "Research/MiddayThree/README.md",
+     "line": 60
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "WindowForest.py"
+  },
+  "basename:abcheck.py": {
+   "citations": [
+    {
+     "file": "Research/FinalSprint/Proof970.md",
+     "line": 14
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "abcheck.py"
+  },
+  "basename:bad.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/SupplyForest/Breakpoint/Tests.py",
+     "line": 10
+    },
+    {
+     "file": "Research/Session20261126/SupplyForest/Tests.py",
+     "line": 19
+    }
+   ],
+   "kind": "string",
+   "n_citations": 2,
+   "raw": "bad.json.gz"
+  },
+  "basename:bank.json.gz": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Support/TreeReplay.py",
+     "line": 16
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "bank.json.gz"
+  },
+  "basename:case14-31aea2ad62770adf-14.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 54
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/case14-31aea2ad62770adf-14.json"
+  },
+  "basename:case14-bc8289449353e459-14.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 55
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/case14-bc8289449353e459-14.json"
+  },
+  "basename:case17-06b1db6bf341c6a9-17.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 56
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/case17-06b1db6bf341c6a9-17.json"
+  },
+  "basename:case18-1960ab8bedf83d9a-18.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 57
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/case18-1960ab8bedf83d9a-18.json"
+  },
+  "basename:case18-45aae7e5c39bbf80-18.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 58
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/case18-45aae7e5c39bbf80-18.json"
+  },
+  "basename:case18-886dd02b8d743dc8-18.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 59
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/case18-886dd02b8d743dc8-18.json"
+  },
+  "basename:case18-f504df8908fe0bfc-18.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 60
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/case18-f504df8908fe0bfc-18.json"
+  },
+  "basename:case20-03406820f6e8291a-20.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 61
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/case20-03406820f6e8291a-20.json"
+  },
+  "basename:case21-dcca2be91667dcc6-21.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 62
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/case21-dcca2be91667dcc6-21.json"
+  },
+  "basename:case23-8d24a1f9595886b8-23.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 63
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/case23-8d24a1f9595886b8-23.json"
+  },
+  "basename:case25-5af16a3708823ba6-25.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 64
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/case25-5af16a3708823ba6-25.json"
+  },
+  "basename:case26-858652cbaf7bed4f-26.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 65
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/case26-858652cbaf7bed4f-26.json"
+  },
+  "basename:case28-b695e4fc2dd02081-28.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 66
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/case28-b695e4fc2dd02081-28.json"
+  },
+  "basename:case28-b944d7858d0379b4-28.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 67
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/case28-b944d7858d0379b4-28.json"
+  },
+  "basename:case28-ce3152b993e3ef9a-28.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 68
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/case28-ce3152b993e3ef9a-28.json"
+  },
+  "basename:case28-f18c5dd5a1619e28-28.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 69
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/case28-f18c5dd5a1619e28-28.json"
+  },
+  "basename:check.py": {
+   "citations": [
+    {
+     "file": "Research/P3I00193Review/InputManifest.json",
+     "line": 6
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "check.py"
+  },
+  "basename:check970.py": {
+   "citations": [
+    {
+     "file": "Research/FinalSprint/Full970.md",
+     "line": 11
+    },
+    {
+     "file": "Research/FinalSprint/Root970.py",
+     "line": 17
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 2,
+   "raw": "check970.py"
+  },
+  "basename:check990.py": {
+   "citations": [
+    {
+     "file": "Research/FinalSprint/Proof990.md",
+     "line": 29
+    },
+    {
+     "file": "Research/FinalSprint/RootThree.py",
+     "line": 20
+    }
+   ],
+   "kind": "command",
+   "n_citations": 2,
+   "raw": "check990.py"
+  },
+  "basename:cold970.py": {
+   "citations": [
+    {
+     "file": "Research/FinalSprint/Proof970.md",
+     "line": 12
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "cold970.py"
+  },
+  "basename:cover970.py": {
+   "citations": [
+    {
+     "file": "Research/FinalSprint/Proof970.md",
+     "line": 13
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "cover970.py"
+  },
+  "basename:cyclotomic_finder.cpp": {
+   "citations": [
+    {
+     "file": "Research/Session20261123/Reports/ResearchResultV5.md",
+     "line": 15
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "cyclotomic_finder.cpp"
+  },
+  "basename:dag_boost_v3.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261123/Reports/ResearchResultV5.md",
+     "line": 37
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "dag_boost_v3.py"
+  },
+  "basename:dag_parallel_v4.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261123/Reports/ResearchResultV5.md",
+     "line": 38
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "dag_parallel_v4.py"
+  },
+  "basename:exact_iv.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261123/Reports/ResearchResultV5.md",
+     "line": 15
+    },
+    {
+     "file": "Research/Session20261123/Reports/ResearchResultV5.md",
+     "line": 27
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 2,
+   "raw": "exact_iv.py"
+  },
+  "basename:exthyb0.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 75
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/exthyb0.json"
+  },
+  "basename:facts.dat": {
+   "citations": [
+    {
+     "file": "Research/Nov25/Compose/Scout.py",
+     "line": 32
+    },
+    {
+     "file": "Research/Session20261122/Cpp/ProofTreeV21Profile.cpp",
+     "line": 1090
+    },
+    {
+     "file": "Research/Session20261122/Cpp/ProofTreeV22.cpp",
+     "line": 1116
+    },
+    {
+     "file": "Research/Session20261122/Cpp/ProofTreeV23.cpp",
+     "line": 1082
+    },
+    {
+     "file": "Research/Session20261122/Cpp/ProofTreeV24.cpp",
+     "line": 1078
+    },
+    {
+     "file": "Research/Session20261126/Discover.py",
+     "line": 15
+    },
+    {
+     "file": "Sources/Cpp/BuildIndex.cpp",
+     "line": 47
+    },
+    {
+     "file": "Sources/Cpp/ProofTreeV21.cpp",
+     "line": 1082
+    },
+    {
+     "file": "Sources/Cpp/ProofTreeV21Frontier.cpp",
+     "line": 632
+    },
+    {
+     "file": "Sources/Python/Run2400Scheduler.py",
+     "line": 22
+    },
+    {
+     "file": "Sources/Python/Run2400SchedulerTests.py",
+     "line": 10
+    }
+   ],
+   "kind": "string",
+   "n_citations": 11,
+   "raw": "facts.dat"
+  },
+  "basename:facts.idx": {
+   "citations": [
+    {
+     "file": "Research/Nov25/Compose/Scout.py",
+     "line": 32
+    },
+    {
+     "file": "Research/Nov25/Three/ChainScout.py",
+     "line": 41
+    },
+    {
+     "file": "Research/Session20261122/Cpp/ProofTreeV21Profile.cpp",
+     "line": 1090
+    },
+    {
+     "file": "Research/Session20261122/Cpp/ProofTreeV22.cpp",
+     "line": 1116
+    },
+    {
+     "file": "Research/Session20261122/Cpp/ProofTreeV23.cpp",
+     "line": 1082
+    },
+    {
+     "file": "Research/Session20261122/Cpp/ProofTreeV24.cpp",
+     "line": 1078
+    },
+    {
+     "file": "Research/Session20261126/Discover.py",
+     "line": 15
+    },
+    {
+     "file": "Sources/Cpp/BuildIndex.cpp",
+     "line": 115
+    },
+    {
+     "file": "Sources/Cpp/ProofTreeV21.cpp",
+     "line": 1082
+    },
+    {
+     "file": "Sources/Cpp/ProofTreeV21Frontier.cpp",
+     "line": 632
+    },
+    {
+     "file": "Sources/Python/Run2400Scheduler.py",
+     "line": 22
+    },
+    {
+     "file": "Sources/Python/Run2400SchedulerTests.py",
+     "line": 10
+    }
+   ],
+   "kind": "string",
+   "n_citations": 12,
+   "raw": "facts.idx"
+  },
+  "basename:fast.py": {
+   "citations": [
+    {
+     "file": "Research/FinalSprint/Proof990.md",
+     "line": 13
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "fast.py"
+  },
+  "basename:final_push_v5.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261123/Reports/ResearchResultV5.md",
+     "line": 39
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "final_push_v5.py"
+  },
+  "basename:hullcut0.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 83
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/hullcut0.json"
+  },
+  "basename:hullcut1.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 84
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/hullcut1.json"
+  },
+  "basename:hullcut10.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 85
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/hullcut10.json"
+  },
+  "basename:hullcut11.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 86
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/hullcut11.json"
+  },
+  "basename:hullcut12.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 87
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/hullcut12.json"
+  },
+  "basename:hullcut16.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 88
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/hullcut16.json"
+  },
+  "basename:hullcut2.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 89
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/hullcut2.json"
+  },
+  "basename:hullcut23.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 90
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/hullcut23.json"
+  },
+  "basename:hullcut3.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 91
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/hullcut3.json"
+  },
+  "basename:hullcut30.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 92
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/hullcut30.json"
+  },
+  "basename:hullcut4.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 93
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/hullcut4.json"
+  },
+  "basename:hullcut5.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 94
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/hullcut5.json"
+  },
+  "basename:hullcut6.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 95
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/hullcut6.json"
+  },
+  "basename:hullcut7.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 96
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/hullcut7.json"
+  },
+  "basename:hullcut8.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 97
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/hullcut8.json"
+  },
+  "basename:hullcut9.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 98
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/hullcut9.json"
+  },
+  "basename:in.bin": {
+   "citations": [
+    {
+     "file": "Research/Session20261122/Python/FrontierWorkerDriver.py",
+     "line": 72
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "in.bin"
+  },
+  "basename:lp_dual_solver.cpp": {
+   "citations": [
+    {
+     "file": "Research/Session20261123/Reports/ResearchResultV5.md",
+     "line": 15
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "lp_dual_solver.cpp"
+  },
+  "basename:n.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261122/Reports/IndependentProofIntegration2400.md",
+     "line": 37
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "n.py"
+  },
+  "basename:outercut1.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 108
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/outercut1.json"
+  },
+  "basename:outercut10.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 109
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/outercut10.json"
+  },
+  "basename:outercut11.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 110
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/outercut11.json"
+  },
+  "basename:outercut12.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 111
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/outercut12.json"
+  },
+  "basename:outercut2.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 112
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/outercut2.json"
+  },
+  "basename:outercut29.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 113
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/outercut29.json"
+  },
+  "basename:outercut3.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 114
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/outercut3.json"
+  },
+  "basename:outercut30.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 115
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/outercut30.json"
+  },
+  "basename:outercut31.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 116
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/outercut31.json"
+  },
+  "basename:outercut32.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 117
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/outercut32.json"
+  },
+  "basename:outercut33.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 118
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/outercut33.json"
+  },
+  "basename:outercut34.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 119
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/outercut34.json"
+  },
+  "basename:outercut35.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 120
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/outercut35.json"
+  },
+  "basename:outercut36.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 121
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/outercut36.json"
+  },
+  "basename:outercut37.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 122
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/outercut37.json"
+  },
+  "basename:outercut38.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 123
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/outercut38.json"
+  },
+  "basename:outercut39.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 124
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/outercut39.json"
+  },
+  "basename:outercut4.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 125
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/outercut4.json"
+  },
+  "basename:outercut40.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 126
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/outercut40.json"
+  },
+  "basename:outercut41.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 127
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/outercut41.json"
+  },
+  "basename:outercut5.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 128
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/outercut5.json"
+  },
+  "basename:outercut6.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 129
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/outercut6.json"
+  },
+  "basename:outercut7.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 130
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/outercut7.json"
+  },
+  "basename:outercut8.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 131
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/outercut8.json"
+  },
+  "basename:outercut9.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 132
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/outercut9.json"
+  },
+  "basename:packet.json.gz": {
+   "citations": [
+    {
+     "file": "Research/MiddayGraph/Check.py",
+     "line": 3
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "packet.json.gz"
+  },
+  "basename:pending-0.json": {
+   "citations": [
+    {
+     "file": "Records/ExternalReviews/GeminiCyclotomicAudit20261124.md",
+     "line": 71
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "pending-0.json"
+  },
+  "basename:perfectnumbers2400_shardproof_report.md": {
+   "citations": [
+    {
+     "file": "Research/P3I00193Review/Readme.md",
+     "line": 9
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "perfectnumbers2400_shardproof_report.md"
+  },
+  "basename:perfectnumbers2400_verified_progress_report.md": {
+   "citations": [
+    {
+     "file": "Records/ExternalReviews/GeminiProgressReview20261123.md",
+     "line": 3
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "perfectnumbers2400_verified_progress_report.md"
+  },
+  "basename:pilot.json": {
+   "citations": [
+    {
+     "file": "Records/ExternalReviews/GeminiCyclotomicAudit20261124.md",
+     "line": 70
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "pilot.json"
+  },
+  "basename:prereq.py": {
+   "citations": [
+    {
+     "file": "Research/FinalSprint/Proof990.md",
+     "line": 3
+    },
+    {
+     "file": "Research/FinalSprint/Proof990.md",
+     "line": 28
+    },
+    {
+     "file": "Research/FinalSprint/RootThree.py",
+     "line": 20
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 3,
+   "raw": "prereq.py"
+  },
+  "basename:report.py": {
+   "citations": [
+    {
+     "file": "Research/NightUniformReview/Review.md",
+     "line": 32
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "report.py"
+  },
+  "basename:results-0-0-41-pack.json": {
+   "citations": [
+    {
+     "file": "Research/NightUniformReview/Review.md",
+     "line": 3
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "results-0-0-41-pack.json"
+  },
+  "basename:rho128.cpp": {
+   "citations": [
+    {
+     "file": "Research/Session20261123/Reports/ResearchResultV5.md",
+     "line": 15
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "rho128.cpp"
+  },
+  "basename:root3_presence5_dags.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261123/Reports/ResearchResultV5.md",
+     "line": 89
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "root3_presence5_dags.py"
+  },
+  "basename:root5_ultra_v3.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261123/Reports/ResearchResultV5.md",
+     "line": 33
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "root5_ultra_v3.py"
+  },
+  "basename:rows.md": {
+   "citations": [
+    {
+     "file": "Research/NightUniformReview/Review.md",
+     "line": 3
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 1,
+   "raw": "rows.md"
+  },
+  "basename:run_milestone2.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261123/Reports/ResearchResultV5.md",
+     "line": 30
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "run_milestone2.py"
+  },
+  "basename:scale_closures.py": {
+   "citations": [
+    {
+     "file": "Research/Session20261123/Reports/ResearchResultV5.md",
+     "line": 36
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "scale_closures.py"
+  },
+  "basename:sieve_A.cpp": {
+   "citations": [
+    {
+     "file": "Research/P3I00193Review/Candidate/Report.md",
+     "line": 92
+    },
+    {
+     "file": "Research/P3I00193Review/InputManifest.json",
+     "line": 26
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 2,
+   "raw": "sieve_A.cpp"
+  },
+  "basename:splitresume-0-6-1.json": {
+   "citations": [
+    {
+     "file": "Research/Night2400/G8/SealResume.py",
+     "line": 10
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "trials/splitresume-0-6-1.json"
+  },
+  "basename:trans.py": {
+   "citations": [
+    {
+     "file": "Research/FinalSprint/Proof970.md",
+     "line": 11
+    }
+   ],
+   "kind": "command",
+   "n_citations": 1,
+   "raw": "trans.py"
+  },
+  "basename:tree13.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 46
+    },
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 137
+    }
+   ],
+   "kind": "string",
+   "n_citations": 2,
+   "raw": "Hard/tree13.json"
+  },
+  "basename:tree14.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 138
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/tree14.json"
+  },
+  "basename:tree15.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 139
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/tree15.json"
+  },
+  "basename:tree16.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 140
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/tree16.json"
+  },
+  "basename:tree17.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 141
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/tree17.json"
+  },
+  "basename:tree18.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 142
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/tree18.json"
+  },
+  "basename:tree19.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 143
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/tree19.json"
+  },
+  "basename:tree20.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 144
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/tree20.json"
+  },
+  "basename:tree21.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 145
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/tree21.json"
+  },
+  "basename:tree22.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 146
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/tree22.json"
+  },
+  "basename:tree23.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 147
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/tree23.json"
+  },
+  "basename:tree24.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 148
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/tree24.json"
+  },
+  "basename:tree25.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 149
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/tree25.json"
+  },
+  "basename:tree26.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 150
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/tree26.json"
+  },
+  "basename:tree27.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 151
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/tree27.json"
+  },
+  "basename:tree28.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 152
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/tree28.json"
+  },
+  "basename:tree29.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 153
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/tree29.json"
+  },
+  "basename:tree30.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 154
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/tree30.json"
+  },
+  "basename:tree31.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 155
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/tree31.json"
+  },
+  "basename:tree32.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 156
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/tree32.json"
+  },
+  "basename:tree33.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 157
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/tree33.json"
+  },
+  "basename:tree34.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 158
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/tree34.json"
+  },
+  "basename:tree35.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 159
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/tree35.json"
+  },
+  "basename:tree36.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 160
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/tree36.json"
+  },
+  "basename:tree37.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 161
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/tree37.json"
+  },
+  "basename:tree38.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 162
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/tree38.json"
+  },
+  "basename:tree39.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 163
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/tree39.json"
+  },
+  "basename:tree40.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 164
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/tree40.json"
+  },
+  "basename:tree41.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 165
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/tree41.json"
+  },
+  "basename:verify_P3_1162.py": {
+   "citations": [
+    {
+     "file": "Research/P3I00193Review/Candidate/Report.md",
+     "line": 34
+    },
+    {
+     "file": "Research/P3I00193Review/InputManifest.json",
+     "line": 11
+    },
+    {
+     "file": "Research/P3I00193Review/Readme.md",
+     "line": 11
+    }
+   ],
+   "kind": "mention",
+   "n_citations": 3,
+   "raw": "verify_P3_1162.py"
+  },
+  "basename:verify_forest.py": {
+   "citations": [
+    {
+     "file": "Research/P3I00193Review/InputManifest.json",
+     "line": 16
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "verify_forest.py"
+  },
+  "basename:widez16-278-bdd6c89f3e519905598a-16.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 167
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Next/widez16-278-bdd6c89f3e519905598a-16.json"
+  },
+  "basename:widezF13-278-db416e9e2142c96e45b0-13.json": {
+   "citations": [
+    {
+     "file": "Research/Session20261126/Joint1108/Manifest.json",
+     "line": 48
+    }
+   ],
+   "kind": "string",
+   "n_citations": 1,
+   "raw": "Hard/widezF13-278-db416e9e2142c96e45b0-13.json"
+  },
+  "external:/home/storm/opn": {
+   "citations": [
+    {
+     "file": "Research/AstraFinalAfternoon2400/ElevenThirteen/SecondTree.py",
+     "line": 104
+    }
+   ],
+   "kind": "external",
+   "n_citations": 1,
+   "raw": "/home/storm/opn"
+  },
+  "external:/home/storm/opn/facts.dat": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Sieve/TableGCD.cpp",
+     "line": 15
+    }
+   ],
+   "kind": "external",
+   "n_citations": 1,
+   "raw": "/home/storm/opn/facts.dat"
+  },
+  "external:/home/storm/opn/facts.idx": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Sieve/TableGCD.cpp",
+     "line": 15
+    }
+   ],
+   "kind": "external",
+   "n_citations": 1,
+   "raw": "/home/storm/opn/facts.idx"
+  },
+  "external:/mnt/e/PerfectNumbers/Build/Night2400/LinuxTools/usr/bin/gp-2.17": {
+   "citations": [
+    {
+     "file": "Research/Night2400/D/Pack.py",
+     "line": 38
+    },
+    {
+     "file": "Research/Night2400/D2/Pack.py",
+     "line": 26
+    },
+    {
+     "file": "Research/Night2400/G/BuildPacket.py",
+     "line": 56
+    },
+    {
+     "file": "Research/Night2400/G2/BuildPacket.py",
+     "line": 72
+    },
+    {
+     "file": "Research/Night2400/G3/Seal.py",
+     "line": 41
+    },
+    {
+     "file": "Research/Night2400/G4/Seal.py",
+     "line": 42
+    },
+    {
+     "file": "Research/Night2400/G4/SealSupport.py",
+     "line": 34
+    },
+    {
+     "file": "Research/Night2400/G5/Seal.py",
+     "line": 60
+    },
+    {
+     "file": "Research/Night2400/G6/Seal.py",
+     "line": 43
+    },
+    {
+     "file": "Research/Night2400/G6/SealConditional.py",
+     "line": 45
+    },
+    {
+     "file": "Research/Night2400/G7/Seal.py",
+     "line": 63
+    },
+    {
+     "file": "Research/Night2400/G8/Seal.py",
+     "line": 64
+    },
+    {
+     "file": "Research/Night2400/G8/SealResume.py",
+     "line": 19
+    }
+   ],
+   "kind": "external",
+   "n_citations": 13,
+   "raw": "/mnt/e/PerfectNumbers/Build/Night2400/LinuxTools/usr/bin/gp-2.17"
+  },
+  "external:/mnt/e/PerfectNumbers/NightCache/ecm/pkg/usr": {
+   "citations": [
+    {
+     "file": "Research/Nov25/Boost/ECM.py",
+     "line": 9
+    },
+    {
+     "file": "Research/Nov25/Three/RootECM.py",
+     "line": 11
+    }
+   ],
+   "kind": "external",
+   "n_citations": 2,
+   "raw": "/mnt/e/PerfectNumbers/NightCache/ecm/pkg/usr"
+  },
+  "glob:*-*-*-*.json": {
+   "citations": [
+    {
+     "file": "Research/Night2400/G6/SealConditional.py",
+     "line": 17
+    }
+   ],
+   "kind": "glob",
+   "n_citations": 1,
+   "raw": "*-*-*-*.json"
+  },
+  "glob:*-0-{f}-{i}.json": {
+   "citations": [
+    {
+     "file": "Research/Night2400/G3/Seal.py",
+     "line": 15
+    },
+    {
+     "file": "Research/Night2400/G4/Seal.py",
+     "line": 16
+    },
+    {
+     "file": "Research/Night2400/G6/Seal.py",
+     "line": 16
+    }
+   ],
+   "kind": "glob",
+   "n_citations": 3,
+   "raw": "*-0-{f}-{i}.json"
+  },
+  "glob:*-{q}x{k}.json.gz": {
+   "citations": [
+    {
+     "file": "Research/MiddaySupport/RefinedOnly3.py",
+     "line": 20
+    }
+   ],
+   "kind": "glob",
+   "n_citations": 1,
+   "raw": "*-{q}x{k}.json.gz"
+  },
+  "glob:*.receipt": {
+   "citations": [
+    {
+     "file": "Research/Midday/AdaptiveSeeds.py",
+     "line": 22
+    }
+   ],
+   "kind": "glob",
+   "n_citations": 1,
+   "raw": "*.receipt"
+  },
+  "glob:*DB.json": {
+   "citations": [
+    {
+     "file": "Research/Nov25/Three/ChainScout.py",
+     "line": 51
+    }
+   ],
+   "kind": "glob",
+   "n_citations": 1,
+   "raw": "*DB.json"
+  },
+  "glob:*{p}_{e}.json": {
+   "citations": [
+    {
+     "file": "Research/Nov25/Boost/Search.py",
+     "line": 91
+    },
+    {
+     "file": "Research/Nov25/Compose/Scout.py",
+     "line": 89
+    }
+   ],
+   "kind": "glob",
+   "n_citations": 2,
+   "raw": "*{p}_{e}.json"
+  },
+  "glob:A6_*.json": {
+   "citations": [
+    {
+     "file": "Research/Nov25/Compose/Scout.py",
+     "line": 87
+    }
+   ],
+   "kind": "glob",
+   "n_citations": 1,
+   "raw": "A6_*.json"
+  },
+  "glob:AugDeep*.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Three/JoinOne.py",
+     "line": 48
+    }
+   ],
+   "kind": "glob",
+   "n_citations": 1,
+   "raw": "AugDeep*.json.gz"
+  },
+  "glob:AugOne*.json.gz": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Three/JoinOne.py",
+     "line": 45
+    }
+   ],
+   "kind": "glob",
+   "n_citations": 1,
+   "raw": "AugOne*.json.gz"
+  },
+  "glob:Even430F12J*.json": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Seven430/Price12.py",
+     "line": 64
+    }
+   ],
+   "kind": "glob",
+   "n_citations": 1,
+   "raw": "Even430F12J*.json"
+  },
+  "glob:Even430F{f}J*.json": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Seven430/Score.py",
+     "line": 22
+    }
+   ],
+   "kind": "glob",
+   "n_citations": 1,
+   "raw": "Even430F{f}J*.json"
+  },
+  "glob:Mend?.json": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Eleven456/Joint.py",
+     "line": 71
+    }
+   ],
+   "kind": "glob",
+   "n_citations": 1,
+   "raw": "Mend?.json"
+  },
+  "glob:TrialForest-*-None-*.json": {
+   "citations": [
+    {
+     "file": "Research/AstraFinalAfternoon2400/ElevenThirteen/ForestPacket.py",
+     "line": 14
+    }
+   ],
+   "kind": "glob",
+   "n_citations": 1,
+   "raw": "TrialForest-*-None-*.json"
+  },
+  "glob:base-*.json": {
+   "citations": [
+    {
+     "file": "Research/Night2400/D2/Search.py",
+     "line": 36
+    }
+   ],
+   "kind": "glob",
+   "n_citations": 1,
+   "raw": "base-*.json"
+  },
+  "glob:nov25-until-1000-scratch/Research/Nov25/*/best*.json": {
+   "citations": [
+    {
+     "file": "Research/Midday/SeedScan.py",
+     "line": 15
+    }
+   ],
+   "kind": "glob",
+   "n_citations": 1,
+   "raw": "nov25-until-1000-scratch/Research/Nov25/*/best*.json"
+  },
+  "glob:overnight/Research/NightLowRoute/*.json": {
+   "citations": [
+    {
+     "file": "Research/Midday/SeedScan.py",
+     "line": 15
+    }
+   ],
+   "kind": "glob",
+   "n_citations": 1,
+   "raw": "overnight/Research/NightLowRoute/*.json"
+  },
+  "glob:overnight/Research/NightSevenForest/*.json": {
+   "citations": [
+    {
+     "file": "Research/Midday/SeedScan.py",
+     "line": 15
+    }
+   ],
+   "kind": "glob",
+   "n_citations": 1,
+   "raw": "overnight/Research/NightSevenForest/*.json"
+  },
+  "module:AllCut": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/SevenNext/EvenAnchor.py",
+     "line": 44
+    }
+   ],
+   "kind": "import",
+   "n_citations": 1,
+   "raw": "AllCut"
+  },
+  "module:Check31Masks": {
+   "citations": [
+    {
+     "file": "Research/AstraFinalAfternoon2400/Audit/Check31LastPrices.py",
+     "line": 10
+    },
+    {
+     "file": "Research/AstraFinalAfternoon2400/Audit/Check31Price316.py",
+     "line": 10
+    },
+    {
+     "file": "Research/AstraFinalAfternoon2400/Audit/Check31Price400.py",
+     "line": 8
+    }
+   ],
+   "kind": "import",
+   "n_citations": 3,
+   "raw": "Check31Masks"
+  },
+  "module:EulerDualBounds": {
+   "citations": [
+    {
+     "file": "Sources/Python/IntervalCertificate61.py",
+     "line": 289
+    }
+   ],
+   "kind": "import",
+   "n_citations": 1,
+   "raw": "EulerDualBounds"
+  },
+  "module:Finance": {
+   "citations": [
+    {
+     "file": "Research/NightThree/Joint.py",
+     "line": 77
+    }
+   ],
+   "kind": "import",
+   "n_citations": 1,
+   "raw": "Finance"
+  },
+  "module:Find30Factors": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/SevenNext/Anchor438B.py",
+     "line": 31
+    },
+    {
+     "file": "Research/FinalNight2400/SevenNext/Cap42Index.py",
+     "line": 53
+    },
+    {
+     "file": "Research/FinalNight2400/SevenNext/Price67Cut.py",
+     "line": 64
+    },
+    {
+     "file": "Research/FinalNight2400/SevenNext/Seven438Joint.py",
+     "line": 70
+    },
+    {
+     "file": "Research/FinalNight2400/SevenNext/Seven438One.py",
+     "line": 43
+    }
+   ],
+   "kind": "import",
+   "n_citations": 5,
+   "raw": "Find30Factors"
+  },
+  "module:Five": {
+   "citations": [
+    {
+     "file": "Research/Nov25/ProofJobs.py",
+     "line": 11
+    }
+   ],
+   "kind": "import",
+   "n_citations": 1,
+   "raw": "Five"
+  },
+  "module:Holes": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Seven882/OnePrice.py",
+     "line": 18
+    },
+    {
+     "file": "Research/FinalNight2400/Seven882/Special.py",
+     "line": 42
+    }
+   ],
+   "kind": "import",
+   "n_citations": 2,
+   "raw": "Holes"
+  },
+  "module:ProbeForest": {
+   "citations": [
+    {
+     "file": "Research/AstraFinalAfternoon2400/ElevenThirteen/SecondTree.py",
+     "line": 64
+    }
+   ],
+   "kind": "import",
+   "n_citations": 1,
+   "raw": "ProbeForest"
+  },
+  "module:Report": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Eleven456/Aux6.py",
+     "line": 47
+    }
+   ],
+   "kind": "import",
+   "n_citations": 1,
+   "raw": "Report"
+  },
+  "module:Seven": {
+   "citations": [
+    {
+     "file": "Research/Nov25/ProofJobs.py",
+     "line": 17
+    }
+   ],
+   "kind": "import",
+   "n_citations": 1,
+   "raw": "Seven"
+  },
+  "module:SourcePhi": {
+   "citations": [
+    {
+     "file": "Research/NightThree/Joint.py",
+     "line": 65
+    }
+   ],
+   "kind": "import",
+   "n_citations": 1,
+   "raw": "SourcePhi"
+  },
+  "module:SquareWitness": {
+   "citations": [
+    {
+     "file": "Research/MiddaySupply/Joint.py",
+     "line": 73
+    }
+   ],
+   "kind": "import",
+   "n_citations": 1,
+   "raw": "SquareWitness"
+  },
+  "module:Survey": {
+   "citations": [
+    {
+     "file": "Research/FinalNight2400/Eleven456/Joint.py",
+     "line": 70
+    }
+   ],
+   "kind": "import",
+   "n_citations": 1,
+   "raw": "Survey"
+  },
+  "module:check": {
+   "citations": [
+    {
+     "file": "Research/P3I00193Review/Candidate/VerifyForest.py",
+     "line": 10
+    },
+    {
+     "file": "Research/P3I00193Review/Candidate/VerifyP31162.py",
+     "line": 15
+    },
+    {
+     "file": "Research/P3I00193Review/JointPoolExperiment.py",
+     "line": 16
+    },
+    {
+     "file": "Research/P3I00193Review/RebuildDual.py",
+     "line": 13
+    },
+    {
+     "file": "Research/P3I00193Review/ResidualAudit.py",
+     "line": 9
+    },
+    {
+     "file": "Research/P3I00193Review/Tests.py",
+     "line": 12
+    },
+    {
+     "file": "Research/P3I00193Review/VerifyDualRational.py",
+     "line": 14
+    },
+    {
+     "file": "Research/P3I00193Review/WeightedForestExperiment.py",
+     "line": 14
+    }
+   ],
+   "kind": "import",
+   "n_citations": 8,
+   "raw": "check"
+  },
+  "module:facts": {
+   "citations": [
+    {
+     "file": "Research/Midday/SeedScan.py",
+     "line": 12
+    },
+    {
+     "file": "Research/Nov25/Boost/Search.py",
+     "line": 11
+    },
+    {
+     "file": "Research/Nov25/Seven/Search.py",
+     "line": 17
+    },
+    {
+     "file": "Research/Nov25/Three/ChainScout.py",
+     "line": 44
+    }
+   ],
+   "kind": "import",
+   "n_citations": 4,
+   "raw": "facts"
+  }
+ },
+ "repo": {
+  "baseline_commit": "1ed1299024757bb401b512a82cf0b86e60c0275d",
+  "files_with_references": 1578,
+  "objects": 21779,
+  "scanned_text_files": 2549,
+  "tracked": 21585
+ }
+}

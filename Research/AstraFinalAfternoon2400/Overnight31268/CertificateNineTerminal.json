@@ -1,0 +1,409 @@
+{
+  "schema": "overnight31-268/nine-terminal-euler61/v1",
+  "title": "Machine-checkable H=3, 3|h+1 nine-terminal Euler=61 exclusion for canonical (31,268)",
+  "role": "claims bundle; Verify.py is the independent verification entry point and re-derives every number below",
+  "generated_utc": "2026-11-28T14:24:29Z",
+  "scope": {
+    "key": {
+      "p": 31,
+      "v_p": 268
+    },
+    "first_fiber": {
+      "s": 3229,
+      "v_s": 102
+    },
+    "H": 3,
+    "high_ordinary_bases": [
+      3,
+      31,
+      3229
+    ],
+    "subdomain": "3 | (exponent of 3) + 1  (equivalently e_3 = 2 mod 3)",
+    "euler_prime": 61,
+    "excluded": "canonical (31,268) with v_3229 = 102, H = 3 and 3 | h+1 (whole subdomain; all Euler cases)",
+    "not_excluded": [
+      "H >= 4",
+      "H = 3 with 3 not dividing h+1",
+      "any h=102 subdomain outside H=3, 3|h+1"
+    ]
+  },
+  "constants": {
+    "p": 31,
+    "v_p": 268,
+    "s": 3229,
+    "v_s": 102,
+    "euler_q": 61,
+    "forbidden_primes": [
+      7,
+      19
+    ],
+    "fixed_high_bases": [
+      3,
+      31,
+      3229
+    ],
+    "banned_alpha_plus1_primes": [
+      5,
+      11,
+      17,
+      23,
+      29,
+      41
+    ],
+    "N_decimal_digits_max": 2400,
+    "XD_decimal_digits_min": 1508,
+    "h_min": 8,
+    "h_max": 212,
+    "alpha_min": 93,
+    "alpha_max": 237,
+    "alpha_residue": 9,
+    "alpha_modulus": 12,
+    "ell_min": 47,
+    "ell_max": 119,
+    "ell_modulus": 6,
+    "ell_residue": 5
+  },
+  "hypotheses": [
+    {
+      "id": "H0",
+      "statement": "N is an odd perfect number with N < 10^2400; canonical root 31: 31^268 || N and 19, 7, 11 do not divide N; the first fiber at pivot 3229 is v_3229(N) = 102.",
+      "source": "project frozen frontier (JointConservation2400/Root31x268.md; AstraFinalAfternoon2400/ThirtyOne/Proof.md)"
+    },
+    {
+      "id": "H1",
+      "statement": "H = 3 structure: the high ordinary bases are exactly {3, 31, 3229} (exponents h (even), 268, 102), there is a unique Euler prime q with q^alpha || N and q = alpha = 1 mod 4 (alpha odd), and every other prime base has exponent exactly 2.",
+      "source": "PivotBuckets.md / ThirdBaseThree.md (H=3 bucket theorem)"
+    },
+    {
+      "id": "H2",
+      "statement": "h <= 212 in the positive-class Euler case q = 1 mod 3.",
+      "source": "PaidSquares.md (paid-square mass; finite endpoint 3^214 (6^160 160!)^2 > 10^892 is re-checked by Verify.py)"
+    },
+    {
+      "id": "L1",
+      "statement": "If x^e || N and t is an odd prime with t | sigma(x^e), then t | N.  If moreover x is a square base (e = 2) and t is not one of the fixed high bases or the Euler prime, then t^2 || N.",
+      "source": "elementary, from 2N = prod sigma(p^e_p)"
+    },
+    {
+      "id": "L2",
+      "statement": "If q is the Euler prime (q = 1 mod 4, alpha odd), then (q+1)/2 divides sigma(q^alpha).",
+      "source": "elementary: q+1 | q^(alpha+1)-1 and gcd((q+1)/2,(q-1)/2)=1"
+    },
+    {
+      "id": "L3",
+      "statement": "For a positive-class Euler prime, the 3-unit identity U(sigma(q^alpha)) = q (mod 3), where U(n)=n/3^v3(n) mod 3. All ingredients U(sigma(31^268))=2, U(sigma(s^102))=1, U(sigma(3^h))=1 and U(F(x))=1 are re-checked numerically.",
+      "source": "unit conservation (CubicPricing.md section on remaining 3^a high layers); proof in REPORT.md"
+    },
+    {
+      "id": "L4",
+      "statement": "Every prime divisor of F(x)=x^2+x+1 is 3 or = 1 mod 3.",
+      "source": "elementary: p | F(x), p != 3 => ord_p(x)=3 | p-1"
+    }
+  ],
+  "derived": {
+    "alpha_allowed": [
+      93,
+      105,
+      117,
+      141,
+      165,
+      177,
+      201,
+      213,
+      225
+    ],
+    "ell_allowed": [
+      47,
+      53,
+      59,
+      71,
+      83,
+      89,
+      101,
+      107,
+      113
+    ],
+    "g_bound": 10019809801
+  },
+  "alpha_eliminations": [
+    {
+      "divisor": 5,
+      "kind": "direct",
+      "note": "61 % 5 == 1, so sigma(61^alpha) = alpha+1 (mod 5); 5 | alpha+1 would force 5 | N."
+    },
+    {
+      "divisor": 11,
+      "kind": "forced_prime",
+      "forced": 23,
+      "exponent_multiple": 22,
+      "chain": [
+        23,
+        7
+      ]
+    },
+    {
+      "divisor": 17,
+      "kind": "forced_prime",
+      "forced": 103,
+      "exponent_multiple": 34,
+      "chain": [
+        103,
+        3571,
+        181,
+        79,
+        7
+      ]
+    },
+    {
+      "divisor": 23,
+      "kind": "forced_prime",
+      "forced": 47,
+      "exponent_multiple": 46,
+      "chain": [
+        47,
+        37,
+        7
+      ]
+    },
+    {
+      "divisor": 29,
+      "kind": "forced_prime",
+      "forced": 59,
+      "exponent_multiple": 58,
+      "chain": [
+        59,
+        3541,
+        19
+      ]
+    },
+    {
+      "divisor": 41,
+      "kind": "forced_prime",
+      "forced": 83,
+      "exponent_multiple": 82,
+      "chain": [
+        83,
+        19
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "ell": 47,
+      "sign": 1,
+      "t": 283,
+      "chain": [
+        283,
+        73,
+        1801,
+        7
+      ]
+    },
+    {
+      "ell": 53,
+      "sign": 1,
+      "t": 107,
+      "chain": [
+        107,
+        7
+      ]
+    },
+    {
+      "ell": 59,
+      "sign": 1,
+      "t": 401909,
+      "chain": [
+        401909,
+        7
+      ]
+    },
+    {
+      "ell": 71,
+      "sign": 1,
+      "t": 2557,
+      "chain": [
+        2557,
+        7
+      ]
+    },
+    {
+      "ell": 83,
+      "sign": -1,
+      "t": 5479,
+      "chain": [
+        5479,
+        19
+      ]
+    },
+    {
+      "ell": 89,
+      "sign": 1,
+      "t": 179,
+      "chain": [
+        179,
+        7
+      ]
+    },
+    {
+      "ell": 101,
+      "sign": 1,
+      "t": 205852747,
+      "chain": [
+        205852747,
+        7
+      ]
+    },
+    {
+      "ell": 107,
+      "sign": -1,
+      "t": 9631,
+      "chain": [
+        9631,
+        151,
+        7
+      ]
+    },
+    {
+      "ell": 113,
+      "sign": -1,
+      "t": 227,
+      "chain": [
+        227,
+        73,
+        1801,
+        7
+      ]
+    }
+  ],
+  "q_forcing": {
+    "nodes": [
+      13,
+      61,
+      97,
+      3169,
+      3348577,
+      3737657091169,
+      181,
+      79
+    ],
+    "terminal": 7,
+    "comment": "13 | N because ord_13(3)=3 and 3 | h+1; 13 is not Euler because (13+1)/2 = 7; all chain nodes are 1 mod 3, so a negative-class Euler lies outside the chain and the whole chain is forced, ending in forbidden 7.",
+    "u_exclusion": {
+      "u": 3348577,
+      "a": 1674289,
+      "b": 934415109937,
+      "chain": [
+        1674289,
+        934415109937,
+        79,
+        7
+      ],
+      "comment": "if q = u then a=(u+1)/2 | sigma(u^alpha), a^2 || N, F(a) = 3b forces b^2 || N, 79 | F(b) forces 79^2 || N, 7 | F(79) contradicts 7 not dividing N."
+    }
+  },
+  "pocklington": [
+    {
+      "n": 401909,
+      "d": [
+        [
+          59,
+          228832
+        ],
+        [
+          131,
+          363019
+        ]
+      ]
+    },
+    {
+      "n": 205852747,
+      "d": [
+        [
+          30881,
+          14311932
+        ]
+      ]
+    },
+    {
+      "n": 1674289,
+      "d": [
+        [
+          11,
+          350233
+        ],
+        [
+          151,
+          1548613
+        ]
+      ]
+    },
+    {
+      "n": 934415109937,
+      "d": [
+        [
+          12979,
+          339415616672
+        ],
+        [
+          151,
+          466246353972
+        ]
+      ]
+    },
+    {
+      "n": 3348577,
+      "d": [
+        [
+          7,
+          8899
+        ],
+        [
+          11,
+          3274964
+        ],
+        [
+          151,
+          1086862
+        ]
+      ]
+    },
+    {
+      "n": 3737657091169,
+      "d": [
+        [
+          19,
+          1495054154803
+        ],
+        [
+          151,
+          3056644550965
+        ],
+        [
+          4519,
+          488653181978
+        ]
+      ]
+    }
+  ],
+  "identities_documented": [
+    "F(13) = 3*61",
+    "F(61) = 3*13*97",
+    "F(97) = 3*3169",
+    "F(3169) = 3*3348577",
+    "F(3348577) = 3*3737657091169",
+    "181 | F(3737657091169)",
+    "79 | F(181)",
+    "7 | F(79)",
+    "F(1674289) = 3*934415109937",
+    "79 | F(934415109937)",
+    "F(103) = 3*3571",
+    "181 | F(3571)",
+    "79 | F(181)",
+    "F(47) = 37*61",
+    "7 | F(37)",
+    "F(59) = 3541",
+    "19 | F(3541)",
+    "19 | F(83)",
+    "F(23) = 7*79"
+  ]
+}

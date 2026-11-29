@@ -1,0 +1,4 @@
+  File "E:\PerfectNumbers\Research\AstraFinalAfternoon2400\Overnight31Two\Attach.py", line 104
+    from sympy.ntheory import ecm as _ecm`n                res = _ecm(n, B1=50000, B2=500000, max_curve=120)
+                                         ^
+SyntaxError: invalid syntax

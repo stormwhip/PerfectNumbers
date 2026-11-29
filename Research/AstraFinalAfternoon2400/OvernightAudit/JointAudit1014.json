@@ -1,0 +1,342 @@
+{
+"22,2": {
+"VgtB": false,
+"E": 0,
+"Vbits": 6718
+},
+"22,4": {
+"VgtB": false,
+"E": 0,
+"Vbits": 6919
+},
+"22,6": {
+"VgtB": false,
+"E": 0,
+"Vbits": 7120
+},
+"22,8": {
+"VgtB": false,
+"E": 0,
+"Vbits": 7320
+},
+"22,10": {
+"VgtB": false,
+"E": 0,
+"Vbits": 7521
+},
+"22,12": {
+"VgtB": false,
+"E": 0,
+"Vbits": 7722
+},
+"22,14": {
+"VgtB": false,
+"E": 0,
+"Vbits": 7922
+},
+"22,16": {
+"VgtB": true,
+"E": 0,
+"Vbits": 8123
+},
+"22,18": {
+"VgtB": true,
+"E": 0,
+"Vbits": 8323
+},
+"22,20": {
+"VgtB": true,
+"E": 0,
+"Vbits": 8524
+},
+"22,22": {
+"VgtB": true,
+"E": 0,
+"Vbits": 8725
+},
+"22,24": {
+"VgtB": true,
+"E": 0,
+"Vbits": 8925
+},
+"22,26": {
+"VgtB": true,
+"E": 0,
+"Vbits": 9126
+},
+"22,28": {
+"VgtB": true,
+"E": 0,
+"Vbits": 9326
+},
+"22,30": {
+"VgtB": true,
+"E": 0,
+"Vbits": 9527
+},
+"22,32": {
+"VgtB": true,
+"E": 0,
+"Vbits": 9728
+},
+"22,34": {
+"VgtB": true,
+"E": 0,
+"Vbits": 9928
+},
+"24,2": {
+"VgtB": false,
+"E": 0,
+"Vbits": 7002
+},
+"24,4": {
+"VgtB": false,
+"E": 0,
+"Vbits": 7203
+},
+"24,6": {
+"VgtB": false,
+"E": 0,
+"Vbits": 7403
+},
+"24,8": {
+"VgtB": false,
+"E": 0,
+"Vbits": 7604
+},
+"24,10": {
+"VgtB": false,
+"E": 0,
+"Vbits": 7805
+},
+"24,12": {
+"VgtB": true,
+"E": 0,
+"Vbits": 8005
+},
+"24,14": {
+"VgtB": true,
+"E": 0,
+"Vbits": 8206
+},
+"24,16": {
+"VgtB": true,
+"E": 0,
+"Vbits": 8406
+},
+"24,18": {
+"VgtB": true,
+"E": 0,
+"Vbits": 8607
+},
+"24,20": {
+"VgtB": true,
+"E": 0,
+"Vbits": 8808
+},
+"24,22": {
+"VgtB": true,
+"E": 0,
+"Vbits": 9008
+},
+"24,24": {
+"VgtB": true,
+"E": 0,
+"Vbits": 9209
+},
+"24,26": {
+"VgtB": true,
+"E": 0,
+"Vbits": 9410
+},
+"24,28": {
+"VgtB": true,
+"E": 0,
+"Vbits": 9610
+},
+"24,30": {
+"VgtB": true,
+"E": 0,
+"Vbits": 9811
+},
+"24,32": {
+"VgtB": true,
+"E": 0,
+"Vbits": 10011
+},
+"24,34": {
+"VgtB": true,
+"E": 0,
+"Vbits": 10212
+},
+"26,2": {
+"VgtB": false,
+"E": 0,
+"Vbits": 7282
+},
+"26,4": {
+"VgtB": false,
+"E": 0,
+"Vbits": 7482
+},
+"26,6": {
+"VgtB": false,
+"E": 0,
+"Vbits": 7683
+},
+"26,8": {
+"VgtB": false,
+"E": 0,
+"Vbits": 7883
+},
+"26,10": {
+"VgtB": true,
+"E": 0,
+"Vbits": 8084
+},
+"26,12": {
+"VgtB": true,
+"E": 0,
+"Vbits": 8285
+},
+"26,14": {
+"VgtB": true,
+"E": 0,
+"Vbits": 8485
+},
+"26,16": {
+"VgtB": true,
+"E": 0,
+"Vbits": 8686
+},
+"26,18": {
+"VgtB": true,
+"E": 0,
+"Vbits": 8887
+},
+"26,20": {
+"VgtB": true,
+"E": 0,
+"Vbits": 9087
+},
+"26,22": {
+"VgtB": true,
+"E": 0,
+"Vbits": 9288
+},
+"26,24": {
+"VgtB": true,
+"E": 0,
+"Vbits": 9488
+},
+"26,26": {
+"VgtB": true,
+"E": 0,
+"Vbits": 9689
+},
+"26,28": {
+"VgtB": true,
+"E": 0,
+"Vbits": 9890
+},
+"26,30": {
+"VgtB": true,
+"E": 0,
+"Vbits": 10090
+},
+"26,32": {
+"VgtB": true,
+"E": 0,
+"Vbits": 10291
+},
+"26,34": {
+"VgtB": true,
+"E": 0,
+"Vbits": 10491
+},
+"28,2": {
+"VgtB": false,
+"E": 0,
+"Vbits": 7570
+},
+"28,4": {
+"VgtB": false,
+"E": 0,
+"Vbits": 7770
+},
+"28,6": {
+"VgtB": false,
+"E": 0,
+"Vbits": 7971
+},
+"28,8": {
+"VgtB": true,
+"E": 0,
+"Vbits": 8171
+},
+"28,10": {
+"VgtB": true,
+"E": 0,
+"Vbits": 8372
+},
+"28,12": {
+"VgtB": true,
+"E": 0,
+"Vbits": 8573
+},
+"28,14": {
+"VgtB": true,
+"E": 0,
+"Vbits": 8773
+},
+"28,16": {
+"VgtB": true,
+"E": 0,
+"Vbits": 8974
+},
+"28,18": {
+"VgtB": true,
+"E": 0,
+"Vbits": 9174
+},
+"28,20": {
+"VgtB": true,
+"E": 0,
+"Vbits": 9375
+},
+"28,22": {
+"VgtB": true,
+"E": 0,
+"Vbits": 9576
+},
+"28,24": {
+"VgtB": true,
+"E": 0,
+"Vbits": 9776
+},
+"28,26": {
+"VgtB": true,
+"E": 0,
+"Vbits": 9977
+},
+"28,28": {
+"VgtB": true,
+"E": 0,
+"Vbits": 10178
+},
+"28,30": {
+"VgtB": true,
+"E": 0,
+"Vbits": 10378
+},
+"28,32": {
+"VgtB": true,
+"E": 0,
+"Vbits": 10579
+},
+"28,34": {
+"VgtB": true,
+"E": 0,
+"Vbits": 10779
+}
+}

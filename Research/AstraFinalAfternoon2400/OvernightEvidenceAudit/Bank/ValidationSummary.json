@@ -1,0 +1,29 @@
+{
+ "anchor_checks": 5,
+ "bank_absent_bases": [
+  "77192844961 (7,34)"
+ ],
+ "blocks": 91,
+ "d_fully_factored": [
+  "11,16:f=1",
+  "11,16:f=12",
+  "11,16:f=2",
+  "11,16:f=4",
+  "11,16:f=6",
+  "11,18:f=1",
+  "11,18:f=10",
+  "11,18:f=2",
+  "11,18:f=22",
+  "11,18:f=28",
+  "11,18:f=4",
+  "31,2:f=4",
+  "31,2:f=6",
+  "7,34:f=1"
+ ],
+ "d_partial": 58,
+ "dump_sha256": "4e8a16e6f4cf12d1d0d2517bc2f1929d4332bd1c85252a574ffdc12d965d73b0",
+ "factors": 184,
+ "fibers": 72,
+ "first_level_factor_checks": 74,
+ "raw_sha256": "3f5eba200b6854d4019d2646c3357fa282437e0c2f8e6f63e1aeb0f0c4fc365f"
+}

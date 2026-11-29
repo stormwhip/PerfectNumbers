@@ -18689,6 +18689,429 @@
       "Certificate": "Propagation/Reserved438x12-orbit48root34f.json.gz",
       "Verifier": "Propagation/Verify34Forest.py",
       "IndependentReview": "Audit/Root34LateReceipt.md"
+    },
+    {
+      "Id": "31-268-h102-H3-3divh1-euler61",
+      "Key": [
+        31,
+        268
+      ],
+      "Status": "VERIFIED_CONDITIONAL",
+      "Conditions": {
+        "Exact": [
+          [
+            3229,
+            102
+          ]
+        ],
+        "H": 3,
+        "Euler": 61,
+        "h_congruence": "3 | h+1"
+      },
+      "Proof": "Overnight31268/REPORT.md",
+      "Certificate": "Overnight31268/CertificateNineTerminal.json",
+      "Verifier": "Overnight31268/Verify.py",
+      "IndependentReview": "Audit/OvernightAudit31x268.md"
+    },
+    {
+      "Id": "31-268-h102-deep-cofactor",
+      "Key": [
+        31,
+        268
+      ],
+      "Status": "VERIFIED_CONDITIONAL",
+      "Conditions": {
+        "Exact": [
+          [
+            3229,
+            102
+          ]
+        ],
+        "Statement": "no divisor x of A has 3229-depth>=58; no divisor of C has depth>=53"
+      },
+      "Proof": "Overnight31268/REPORT.md",
+      "Certificate": "Overnight31268/CertificateDeepCofactor.json",
+      "Verifier": "Overnight31268/VerifyDeepCofactor.py",
+      "IndependentReview": "Audit/OvernightAudit31x268.md"
+    },
+    {
+      "Id": "19-222-18-22-6-parity",
+      "Key": [
+        19,
+        222
+      ],
+      "Status": "VERIFIED_CONDITIONAL",
+      "Conditions": {
+        "Exact": [
+          [
+            7579985624053,
+            18
+          ],
+          [
+            3705121363,
+            22
+          ],
+          [
+            108501737266216818637411,
+            6
+          ]
+        ],
+        "Euler": "external, Euler not dividing D",
+        "SquarePartRoot": "g <= 10^51"
+      },
+      "Proof": "Overnight19222/REPORT.md",
+      "Certificate": "Overnight19222/Overnight19222.json.gz",
+      "Verifier": "Overnight19222/VerifyBounds19222.py",
+      "IndependentReview": "Audit/OvernightAudit19x222.md"
+    },
+    {
+      "Id": "19-222-18-22-10-parity",
+      "Key": [
+        19,
+        222
+      ],
+      "Status": "VERIFIED_CONDITIONAL",
+      "Conditions": {
+        "Exact": [
+          [
+            7579985624053,
+            18
+          ],
+          [
+            3705121363,
+            22
+          ],
+          [
+            108501737266216818637411,
+            10
+          ]
+        ],
+        "Euler": "external, Euler not dividing D",
+        "SquarePartRoot": "g <= 10^189"
+      },
+      "Proof": "Overnight19222/REPORT.md",
+      "Certificate": "Overnight19222/Overnight19222.json.gz",
+      "Verifier": "Overnight19222/VerifyBounds19222.py",
+      "IndependentReview": "Audit/OvernightAudit19x222.md"
+    },
+    {
+      "Id": "3-856-e3-alpha1-m1m5m17",
+      "Key": [
+        3,
+        856
+      ],
+      "Status": "VERIFIED_CONDITIONAL",
+      "Conditions": {
+        "Euler": "external Euler prime, alpha=1",
+        "Multiplier": [
+          1,
+          5,
+          17
+        ],
+        "Depths": [
+          680,
+          856
+        ],
+        "Survivors": [
+          [
+            17,
+            827
+          ]
+        ]
+      },
+      "Proof": "Overnight3856/REPORT.md",
+      "Certificate": "Overnight3856/CertificateM1M5M17.json",
+      "Verifier": "Overnight3856/VerifyCertificate.py",
+      "IndependentReview": "Audit/OvernightAudit3x856v2.md"
+    },
+    {
+      "Id": "11-16-f52-external-euler-i-le-11",
+      "Key": [
+        11,
+        16
+      ],
+      "Status": "VERIFIED_CONDITIONAL",
+      "Conditions": {
+        "Exact": [
+          [
+            50544702849929377,
+            52
+          ]
+        ],
+        "Euler": "external, alpha=1 with i=v_t(q+1)<=11, or alpha>=5 any i"
+      },
+      "Proof": "Overnight1116/REPORT.md",
+      "Certificate": "Overnight1116/Certificate11X16.json",
+      "Verifier": "Overnight1116/Verify11X16.py",
+      "IndependentReview": "Audit/OvernightAudit11x16v2.md"
+    },
+    {
+      "Id": "11-16-f60-external-euler-i-le-35",
+      "Key": [
+        11,
+        16
+      ],
+      "Status": "VERIFIED_CONDITIONAL",
+      "Conditions": {
+        "Exact": [
+          [
+            50544702849929377,
+            60
+          ]
+        ],
+        "Euler": "external, alpha=1 with i=v_t(q+1)<=35, or alpha>=5 any i"
+      },
+      "Proof": "Overnight1116/REPORT.md",
+      "Certificate": "Overnight1116/Certificate11X16.json",
+      "Verifier": "Overnight1116/Verify11X16.py",
+      "IndependentReview": "Audit/OvernightAudit11x16v2.md"
+    },
+    {
+      "Id": "19-46-joint-q6-price-81pairs",
+      "Key": [
+        19,
+        46
+      ],
+      "Status": "VERIFIED_CONDITIONAL",
+      "Conditions": {
+        "Exact": [
+          [
+            70169234660105574400577005075855017842743056666917902427141,
+            6
+          ]
+        ],
+        "ExcludedPairs": "81 of 238 even (v_A6,v_D) pairs, strict V>10^2400",
+        "ForcedPrimes": [
+          43,
+          23,
+          71
+        ],
+        "Q12": "(a,j) 564->222 pairs; 81 outside / 141 inside"
+      },
+      "Proof": "Overnight1946/REPORT.md",
+      "Certificate": "Overnight1946/Certificate.json",
+      "Verifier": "Overnight1946/VerifyCertificate.py",
+      "IndependentReview": "Audit/OvernightAudit19x46.md"
+    },
+    {
+      "Id": "7-34-first-46",
+      "Key": [
+        7,
+        34
+      ],
+      "Status": "VERIFIED_CONDITIONAL",
+      "Conditions": {
+        "Exact": [
+          [
+            77192844961,
+            46
+          ]
+        ]
+      },
+      "Proof": "Overnight7ThirtyFour/REPORT.md",
+      "Certificate": "Overnight7ThirtyFour/Sealed7x34.json.gz",
+      "Verifier": "Overnight7ThirtyFour/Verify.py",
+      "IndependentReview": "Audit/OvernightAudit7x34.md"
+    },
+    {
+      "Id": "7-34-first-58",
+      "Key": [
+        7,
+        34
+      ],
+      "Status": "VERIFIED_CONDITIONAL",
+      "Conditions": {
+        "Exact": [
+          [
+            77192844961,
+            58
+          ]
+        ]
+      },
+      "Proof": "Overnight7ThirtyFour/REPORT.md",
+      "Certificate": "Overnight7ThirtyFour/Sealed7x34.json.gz",
+      "Verifier": "Overnight7ThirtyFour/Verify.py",
+      "IndependentReview": "Audit/OvernightAudit7x34.md"
+    },
+    {
+      "Id": "7-34-first-66",
+      "Key": [
+        7,
+        34
+      ],
+      "Status": "VERIFIED_CONDITIONAL",
+      "Conditions": {
+        "Exact": [
+          [
+            77192844961,
+            66
+          ]
+        ]
+      },
+      "Proof": "Overnight7ThirtyFour/REPORT.md",
+      "Certificate": "Overnight7ThirtyFour/Sealed7x34.json.gz",
+      "Verifier": "Overnight7ThirtyFour/Verify.py",
+      "IndependentReview": "Audit/OvernightAudit7x34.md"
+    },
+    {
+      "Id": "7-34-first-72",
+      "Key": [
+        7,
+        34
+      ],
+      "Status": "VERIFIED_CONDITIONAL",
+      "Conditions": {
+        "Exact": [
+          [
+            77192844961,
+            72
+          ]
+        ]
+      },
+      "Proof": "Overnight7ThirtyFour/REPORT.md",
+      "Certificate": "Overnight7ThirtyFour/Sealed7x34.json.gz",
+      "Verifier": "Overnight7ThirtyFour/Verify.py",
+      "IndependentReview": "Audit/OvernightAudit7x34.md"
+    },
+    {
+      "Id": "7-34-first-78",
+      "Key": [
+        7,
+        34
+      ],
+      "Status": "VERIFIED_CONDITIONAL",
+      "Conditions": {
+        "Exact": [
+          [
+            77192844961,
+            78
+          ]
+        ]
+      },
+      "Proof": "Overnight7ThirtyFour/REPORT.md",
+      "Certificate": "Overnight7ThirtyFour/Sealed7x34.json.gz",
+      "Verifier": "Overnight7ThirtyFour/Verify.py",
+      "IndependentReview": "Audit/OvernightAudit7x34.md"
+    },
+    {
+      "Id": "7-34-first-34",
+      "Key": [
+        7,
+        34
+      ],
+      "Status": "VERIFIED_CONDITIONAL",
+      "Conditions": {
+        "Exact": [
+          [
+            77192844961,
+            34
+          ]
+        ]
+      },
+      "Proof": "Overnight7ThirtyFour/REPORT.md",
+      "Certificate": "Overnight7ThirtyFour/Sealed7x34v2.json.gz",
+      "Verifier": "Overnight7ThirtyFour/Verify.py",
+      "IndependentReview": "Audit/OvernightAudit7x34v2.md"
+    },
+    {
+      "Id": "7-34-first-36",
+      "Key": [
+        7,
+        34
+      ],
+      "Status": "VERIFIED_CONDITIONAL",
+      "Conditions": {
+        "Exact": [
+          [
+            77192844961,
+            36
+          ]
+        ]
+      },
+      "Proof": "Overnight7ThirtyFour/REPORT.md",
+      "Certificate": "Overnight7ThirtyFour/Sealed7x34v2.json.gz",
+      "Verifier": "Overnight7ThirtyFour/Verify.py",
+      "IndependentReview": "Audit/OvernightAudit7x34v2.md"
+    },
+    {
+      "Id": "7-34-first-40",
+      "Key": [
+        7,
+        34
+      ],
+      "Status": "VERIFIED_CONDITIONAL",
+      "Conditions": {
+        "Exact": [
+          [
+            77192844961,
+            40
+          ]
+        ]
+      },
+      "Proof": "Overnight7ThirtyFour/REPORT.md",
+      "Certificate": "Overnight7ThirtyFour/Sealed7x34v2.json.gz",
+      "Verifier": "Overnight7ThirtyFour/Verify.py",
+      "IndependentReview": "Audit/OvernightAudit7x34v2.md"
+    },
+    {
+      "Id": "7-34-first-42",
+      "Key": [
+        7,
+        34
+      ],
+      "Status": "VERIFIED_CONDITIONAL",
+      "Conditions": {
+        "Exact": [
+          [
+            77192844961,
+            42
+          ]
+        ]
+      },
+      "Proof": "Overnight7ThirtyFour/REPORT.md",
+      "Certificate": "Overnight7ThirtyFour/Sealed7x34v2.json.gz",
+      "Verifier": "Overnight7ThirtyFour/Verify.py",
+      "IndependentReview": "Audit/OvernightAudit7x34v2.md"
+    },
+    {
+      "Id": "7-34-first-52",
+      "Key": [
+        7,
+        34
+      ],
+      "Status": "VERIFIED_CONDITIONAL",
+      "Conditions": {
+        "Exact": [
+          [
+            77192844961,
+            52
+          ]
+        ]
+      },
+      "Proof": "Overnight7ThirtyFour/REPORT.md",
+      "Certificate": "Overnight7ThirtyFour/Sealed7x34v2.json.gz",
+      "Verifier": "Overnight7ThirtyFour/Verify.py",
+      "IndependentReview": "Audit/OvernightAudit7x34v2.md"
+    },
+    {
+      "Id": "7-34-first-60",
+      "Key": [
+        7,
+        34
+      ],
+      "Status": "VERIFIED_CONDITIONAL",
+      "Conditions": {
+        "Exact": [
+          [
+            77192844961,
+            60
+          ]
+        ]
+      },
+      "Proof": "Overnight7ThirtyFour/REPORT.md",
+      "Certificate": "Overnight7ThirtyFour/Sealed7x34v2.json.gz",
+      "Verifier": "Overnight7ThirtyFour/Verify.py",
+      "IndependentReview": "Audit/OvernightAudit7x34v2.md"
     }
   ]
 }

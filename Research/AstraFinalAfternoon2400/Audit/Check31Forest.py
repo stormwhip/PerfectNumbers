@@ -118,6 +118,11 @@ def accept(path, only=None):
             from Check31Price316 import check
             assert check(row)
             return True
+        if n['type']=='price2_400':
+            from Check31Price400 import ROW, main as check400
+            assert e==2 and row==ROW and set(n)=={'type'}
+            check400()
+            return True
         if n['type'] in ('price6','joint6'):
             # Bound only the corresponding pinned exact scope; component primes
             # are inherited from the fully verified mandatory split chain.

@@ -13,10 +13,9 @@ b441659c4610a2994d1c59f65e9945dd39bfa112c411a2fedb956f2c133b0181  Research/Night
 
 ```text
 python -I -S -B -X int_max_str_digits=0 Research/Night2400/Mask19x30.py
-python -I -S -B -X int_max_str_digits=0 Research/Night2400/ReceiptsA/Mask19x30Scope.py
 ```
 
-Candidate cold replay: 2026-11-27 04:58:11.6039905 → 05:02:17.8487590 UTC+08:00, stopwatch 246.233828 s, exit 0. Independently rederived the ordinary domain and each conditional domain, exit 0. The standalone audit reuses the preserved integer domain routine in reviewer snapshot `2a0f5152dd796dbf1a2dfdcd291b54ef6ae0389c`, not candidate imports. It also verifies that each of the nine masked forests explicitly includes all stipulated present primes as roots.
+Candidate cold replay: 2026-11-27 04:58:11.6039905 → 05:02:17.8487590 UTC+08:00, stopwatch 246.233828 s, exit 0. The separate historical `Mask19x30Scope.py` audit independently rederived the ordinary domain and each conditional domain, exit 0. Its script is not archived in this repository; the command above replays the same three mask exclusions, not that independent audit. The historical audit reused the integer domain routine in reviewer snapshot `2a0f5152dd796dbf1a2dfdcd291b54ef6ae0389c`, not candidate imports. It also verifies that each of the nine masked forests explicitly includes all stipulated present primes as roots.
 
 Ordinary pivot `243270318891483838103593381595151809701`, 19/23 covered, unresolved `[1,2,12,18]`, size tail 62, 301 ordinary ECPP entries. Within every listed mask, forbidden-emission testing eliminates ordinary residual exponent 2; the exact residual complement `[1,12,18]` is closed by three forests per mask. Both candidate forest recursions must prove a strict integer threshold, not merely the reported floors. 325 ECPP entries in the mask packet.
 

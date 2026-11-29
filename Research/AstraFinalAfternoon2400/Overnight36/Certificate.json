@@ -1,0 +1,279 @@
+{
+ "base_arithmetic": {
+  "P398581": 398581,
+  "q547": 547,
+  "sig36": 1093
+ },
+ "branches": {
+  "B156": {
+   "D_digits": 758,
+   "S_digits": 768,
+   "XD_digits": 1525,
+   "X_digits": 768,
+   "budget_digits": 876,
+   "residual": [
+    155,
+    45
+   ],
+   "vQ_in_Phi157": 1
+  },
+  "B2-102": {
+   "D_digits": 572,
+   "XD_digits": 1152,
+   "X_digits": 581,
+   "budget_digits": 1249,
+   "residual": [
+    1,
+    101,
+    5
+   ]
+  },
+  "B2-108": {
+   "D_digits": 605,
+   "XD_digits": 1219,
+   "X_digits": 614,
+   "budget_digits": 1182,
+   "residual": [
+    1,
+    107,
+    5
+   ]
+  },
+  "B2-150": {
+   "D_digits": 841,
+   "XD_digits": 1690,
+   "X_digits": 850,
+   "budget_digits": 711,
+   "residual": [
+    1,
+    149,
+    5
+   ]
+  },
+  "B256": {
+   "D_digits": 778,
+   "XD_digits": 1559,
+   "X_digits": 781,
+   "budget_digits": 842,
+   "residual": 255
+  }
+ },
+ "claim": "canonical key (3,6): independent reconstruction of the exact remaining domain, evidence audit and precise obstruction",
+ "conclusion": "PARTIAL / blocked for full closure. The exact remaining domain is v_1093 in {2,156,256}; under 2: v_398581 in {102,108,150}; under 156: v_2035349=46. Branches B2-102 and B2-108 have no committed covering reduction; B2-150 and B156 only force an unenumerated new high base z<=10^8 with free exponent; B256 has only conditional trade bounds. For every candidate z the exponent e=36 (or any e=l-1 with prime l>31) passes every local test, so banned-factor and square-row chains cannot close any branch.",
+ "evidence_audit": {
+  "closed_first_packets": {
+   "closed": [
+    1,
+    5,
+    8,
+    16,
+    18,
+    22,
+    96,
+    102,
+    106,
+    126,
+    130,
+    148,
+    166,
+    180,
+    190,
+    192,
+    196,
+    226,
+    240,
+    250
+   ],
+   "remaining": [
+    2,
+    156,
+    256
+   ]
+  },
+  "covering_reductions": {
+   "B156": "5666 Euler windows remain and force a 4th high base z<=1e8 (OtherKeys.md)",
+   "B2-102": null,
+   "B2-108": null,
+   "B2-150": "Euler>=5 excluded by V>B; Euler=1 leaves 1005 cells and forces a new high base z<=1e8 (OtherKeys.md)",
+   "B256": "only conditional trade bounds (b>=117 ... conditional on all exponents >=2 and Euler outside D); free high Euler open"
+  },
+  "frozen_astra_state": {
+   "B150_cells_left": 1005,
+   "B156_windows_left": 5666,
+   "B256_j_remaining": [
+    0,
+    197
+   ]
+  },
+  "missing_citations": [
+   {
+    "cited_by": "Rough256.md",
+    "path": "Research/FinalNight2400/Three/Rough256.py",
+    "was_expected": false
+   },
+   {
+    "cited_by": "Rough256.md",
+    "path": "Research/FinalNight2400/Three/Inverse256.py",
+    "was_expected": false
+   },
+   {
+    "cited_by": "ProofFirstTwo.md",
+    "path": "Research/FinalNight2400/Three/TopBlocks.md",
+    "was_expected": false
+   }
+  ],
+  "residuals": {
+   "B150_highEuler_floor": 2517,
+   "B156_residual": [
+    155,
+    45
+   ],
+   "B256_freeHighEuler_floor": 2330,
+   "B256_residual": 255,
+   "B2_150_residual": [
+    1,
+    149,
+    5
+   ]
+  }
+ },
+ "frozen_euler_and_trade": {
+  "bs": {
+   "0": 117,
+   "16": 109,
+   "32": 101,
+   "64": 85,
+   "100": 67
+  },
+  "euler": {
+   "B156": "1510/7176 linear Euler-supply windows rejected, 5666 remain, v_Q(e+1)>=2; must contain a 4th ordinary high base z<=1e8",
+   "B2-102": "no covering reduction in committed evidence",
+   "B2-108": "no covering reduction in committed evidence",
+   "B2-150": "Euler >=5 excluded (V>B, frozen NoteLow floor 2517); Euler=1: 795/1800 supply cells excluded, 1005 remain with j=v_P(q+1)>=22, must contain a new high base z<=1e8",
+   "B256": "Euler=1 with j=v_1093(q+1) in [198,255] excluded; j<=197 and Euler>=5 remain; no small-high-base reduction"
+  },
+  "logC_U1": "1486.2200895472001"
+ },
+ "frozen_inputs": {
+  "AstraFinalAfternoon2400/Results.json": "871987b640867816a4e6986b747934573825173a4f64688dbc408c0f20b8c4aa",
+  "FinalNight2400/Results.json": "89a2f2d3cb2c4343bf1ea0cc2835af761c5ea15d541ba382fa7884712e84fd96",
+  "Inventory.md": "4c2ceaeac18da5662c762911db2727e35a2190db0afc27a77eeea43ade990eee",
+  "Report.md": "3ac380fb6f21ba387823b3e9dd83ab0dedbf5f21eebc2ff358dcd1cb94d89c07"
+ },
+ "obstruction": {
+  "branch_status": {
+   "B156": {
+    "XD_digits": 1525,
+    "budget_digits": 876,
+    "covering_reduction": "5666 Euler windows remain; the branch forces a 4th ordinary high base z <= 10^8 (OtherKeys.md)",
+    "prefix": "3^6 * 1093^156 * 2035349^46",
+    "why": "no finite candidate table and no exponent bound; witness family applies to every z"
+   },
+   "B2-102": {
+    "XD_digits": 1152,
+    "budget_digits": 1249,
+    "covering_reduction": null,
+    "prefix": "3^6 * 1093^2 * 398581^102",
+    "why": "external Euler prime; no committed reduction forces a finite witness set; strictly harder than the open (3,12) A branch which even has the full 614-table"
+   },
+   "B2-108": {
+    "XD_digits": 1219,
+    "budget_digits": 1182,
+    "covering_reduction": null,
+    "prefix": "3^6 * 1093^2 * 398581^108",
+    "why": "same anonymous block Phi_109(398581) as the open (3,12) B branch, but with an external Euler prime"
+   },
+   "B2-150": {
+    "XD_digits": 1690,
+    "budget_digits": 711,
+    "covering_reduction": "Euler>=5 excluded; Euler=1 leaves 1005 cells and forces a new high base z <= 10^8 (OtherKeys.md)",
+    "prefix": "3^6 * 1093^2 * 398581^150",
+    "why": "no finite candidate table and no exponent bound; witness family applies to every z"
+   },
+   "B256": {
+    "XD_digits": 1559,
+    "budget_digits": 842,
+    "covering_reduction": "conditional trade only: b>=117 (and branch values for i>0) assuming all unassigned exponents >=2 and Euler outside D",
+    "prefix": "3^6 * 1093^256",
+    "why": "free high Euler not excluded (frozen floor 2330); the cited verifier Rough256.py is missing from the repository"
+   }
+  },
+  "exact_Phi37": {
+   "exact_checked": 1222,
+   "exponent": 36
+  },
+  "statement": {
+   "branch_with_unenumerated_witness": [
+    "B2-150",
+    "B156"
+   ],
+   "branch_without_reduction": [
+    "B2-102",
+    "B2-108",
+    "B256"
+   ],
+   "key_obstruction": "free high-base exponent; e=l-1 with prime l>31 passes all local tests",
+   "why_previous_chains_fail": "square-row chains require exact exponent 2; the supply budgets (v3=6, v1093=256/156/2, vP=150/102/108, vQ=46) are necessary conditions but give no contradiction",
+   "witness_exponent": 36
+  },
+  "witness_family": {
+   "n_ell": 98,
+   "n_z": 9585,
+   "pairs": 838930,
+   "zmax": 100000
+  }
+ },
+ "prior_verifier_replay": [
+  {
+   "needles": [
+    "PASS independent 150 Hensel and source partition",
+    "'basic': 545",
+    "'internal Euler possible': 631",
+    "'exterior Euler open': 390",
+    "'source': 217",
+    "'parity': 17",
+    "7918cc639dfd359b96d3f604e08b42d4a630492b2b78068b07f08318f6ac30ae"
+   ],
+   "script": "Research/AstraFinalAfternoon2400/Three/Audit150.py",
+   "summary": "PASS independent 150 Hensel and source partition {'basic': 545, 'internal Euler possible': 631, 'exterior Euler open': 390, 'source': 217, 'parity': 17} 7918cc639dfd359b96d3f604e08b42d4a630492b2b78068b07f08318f6ac30ae"
+  },
+  {
+   "needles": [
+    "excluded 1510",
+    "667992a751f962deea97e7010a1ca7d7485d7628d51c8cac61fbdea7295e5fdc"
+   ],
+   "script": "Research/AstraFinalAfternoon2400/Three/Audit156.py",
+   "summary": "independent 156/46 excluded 1510 digest 667992a751f962deea97e7010a1ca7d7485d7628d51c8cac61fbdea7295e5fdc"
+  },
+  {
+   "needles": [
+    "1093^256, Euler exponent one 58",
+    "8235eb4c63f40530a1393d24727ea67b4254ee4527e6f445254a5e94dd351046",
+    "remaining bounds 0 197"
+   ],
+   "script": "Research/AstraFinalAfternoon2400/Three/Valuation256.py",
+   "summary": "1093^256, Euler exponent one 58 8235eb4c63f40530a1393d24727ea67b4254ee4527e6f445254a5e94dd351046 remaining bounds 0 197"
+  }
+ ],
+ "remaining_domain": {
+  "firsts": [
+   2,
+   156,
+   256
+  ],
+  "second_2035349": 46,
+  "second_398581": [
+   102,
+   108,
+   150
+  ]
+ },
+ "scope": "no branch, exact key or shard is closed; frontier unchanged",
+ "scripts": {
+  "EvidenceAudit.py": "97638e122fd5819e61a3521e8eaef36527f1aa1faf2bf1985d7f59e28c74e37e",
+  "Obstruction.py": "9208bf1ea89a05067820a73e65c89852566c1a6c62601a84a738cef0e65a718e",
+  "Reconstruct.py": "d7bd1c802f93c0ab1e14783be164acafe8a2e79eeb71155cc08a6a42ef427fa0",
+  "Replay.py": "1b967d3336e7f56120ab79b1cfd813f9b94fbe5a5dd4c179d42f441965750aaa",
+  "Verify.py": "24c7fc1f7fe9d1ee5dc3b5b946b5a030ef9f694d38d85739179f7e42bd3e3f45"
+ }
+}

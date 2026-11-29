@@ -1,0 +1,8 @@
+﻿from pathlib import Path
+H=Path("Research/AstraFinalAfternoon2400/Overnight31Two")
+keys={int(x) for x in (H/"ecpp_keys.txt").read_text().split()}
+tests=[139276115173213046824415109666635497,64052570190114121438862809713476378349193,
+2666646205915356518705859666420550301,6755433595930199415761,58497625434537497535717101,
+2505057461019761,769621051]
+for q in tests:
+    print(q, "digits",len(str(q)), "certified:", q in keys)

@@ -1,0 +1,848 @@
+{
+ "accepted_forest_gains": [
+  {
+   "achieved": 2423,
+   "f": 14,
+   "gain": 1879,
+   "mandatory_digits": 544
+  },
+  {
+   "achieved": 2427,
+   "f": 21,
+   "gain": 1621,
+   "mandatory_digits": 806
+  },
+  {
+   "achieved": 2737,
+   "f": 29,
+   "gain": 1629,
+   "mandatory_digits": 1108
+  },
+  {
+   "achieved": 2493,
+   "f": 32,
+   "gain": 1273,
+   "mandatory_digits": 1220
+  },
+  {
+   "achieved": 2504,
+   "f": 38,
+   "gain": 1058,
+   "mandatory_digits": 1446
+  },
+  {
+   "achieved": 2679,
+   "f": 44,
+   "gain": 1008,
+   "mandatory_digits": 1671
+  },
+  {
+   "achieved": 2403,
+   "f": 45,
+   "gain": 694,
+   "mandatory_digits": 1709
+  },
+  {
+   "achieved": 2577,
+   "f": 49,
+   "gain": 718,
+   "mandatory_digits": 1859
+  },
+  {
+   "achieved": 2436,
+   "f": 50,
+   "gain": 539,
+   "mandatory_digits": 1897
+  },
+  {
+   "achieved": 2523,
+   "f": 53,
+   "gain": 514,
+   "mandatory_digits": 2009
+  },
+  {
+   "achieved": 3395,
+   "f": 54,
+   "gain": 1349,
+   "mandatory_digits": 2046
+  },
+  {
+   "achieved": 2493,
+   "f": 57,
+   "gain": 333,
+   "mandatory_digits": 2160
+  },
+  {
+   "achieved": 2402,
+   "f": 58,
+   "gain": 205,
+   "mandatory_digits": 2197
+  },
+  {
+   "achieved": 2401,
+   "f": 60,
+   "gain": 128,
+   "mandatory_digits": 2273
+  },
+  {
+   "achieved": 2407,
+   "f": 61,
+   "gain": 97,
+   "mandatory_digits": 2310
+  }
+ ],
+ "claim": "canonical key (11,18): independent reconstruction of the exact first-pivot domain, verification of the committed forest and nested packets, residual bounds and precise obstruction",
+ "conclusion": "PARTIAL / blocked by missing discovery/factorization evidence. The exact remaining first exponents at (11,18) are [1,2,4,5,8,10,12,16,17,22,24,25,26,28,30,33,36,40,42,46,52] (21). All 15 first forests and the nested first 9 are independently re-verified. Every residual has mandatory X*D < 10^1986 < 10^2400; closing one needs a nonempty forest with a gain of at least the reported required_gain, but no prime factor of any residual D is in committed evidence and the discovery driver/factor bank were never committed. This is not a generic-resistance obstruction (an accepted forest achieved gain 10^1879), so the blocker is evidence/tooling, not proven mathematics.",
+ "domain": {
+  "accepted_first_forests": [
+   14,
+   21,
+   29,
+   32,
+   38,
+   44,
+   45,
+   49,
+   50,
+   53,
+   54,
+   57,
+   58,
+   60,
+   61
+  ],
+  "live_firsts": [
+   1,
+   2,
+   4,
+   5,
+   8,
+   9,
+   10,
+   12,
+   14,
+   16,
+   17,
+   21,
+   22,
+   24,
+   25,
+   26,
+   28,
+   29,
+   30,
+   32,
+   33,
+   36,
+   38,
+   40,
+   42,
+   44,
+   45,
+   46,
+   49,
+   50,
+   52,
+   53,
+   54,
+   57,
+   58,
+   60,
+   61
+  ],
+  "nested_closed_first": 9,
+  "raw_strict_tail": 127,
+  "residual_firsts": [
+   1,
+   2,
+   4,
+   5,
+   8,
+   10,
+   12,
+   16,
+   17,
+   22,
+   24,
+   25,
+   26,
+   28,
+   30,
+   33,
+   36,
+   40,
+   42,
+   46,
+   52
+  ]
+ },
+ "evidence_audit": {
+  "E1": {
+   "ecpp_chains": 17801,
+   "missing_discovery": [
+    "ProbeForest.py (discovery driver)",
+    "TrialForest-*-None-*.json (source packets)",
+    "/home/storm/opn factor bank (external, non-repo)"
+   ]
+  },
+  "E2": {
+   "forest_firsts": [
+    14,
+    21,
+    29,
+    32,
+    38,
+    44,
+    45,
+    49,
+    50,
+    53,
+    54,
+    57,
+    58,
+    60,
+    61
+   ],
+   "nested_first": 9,
+   "total": 16
+  },
+  "E3": {
+   "nested_sha256": "176c08f4cfa07b1b8a584befff0aa9896a6704db93599c9f28891a5e4c1238ea",
+   "packets": [
+    "Second-11-18-9.json.gz"
+   ],
+   "residual": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10,
+    12,
+    16,
+    17,
+    22,
+    24,
+    25,
+    26,
+    28,
+    30,
+    33,
+    36,
+    40,
+    42,
+    46,
+    52
+   ]
+  },
+  "E4": {
+   "factor_bank_discovery_only": true,
+   "nested_md_residual": 21
+  }
+ },
+ "obstruction": {
+  "O2": {
+   "empty_forest_identity": true,
+   "max_local_digits": 1986,
+   "required_gain_top": 428
+  },
+  "O3": {
+   "accepted_example": 14,
+   "accepted_max_achieved": 3395,
+   "accepted_max_gain": 1879,
+   "residual_required_gain": {
+    "1": 2344,
+    "2": 2307,
+    "4": 2231,
+    "5": 2194,
+    "8": 2081,
+    "10": 2007,
+    "12": 1931,
+    "16": 1781,
+    "17": 1743,
+    "22": 1555,
+    "24": 1480,
+    "25": 1443,
+    "26": 1405,
+    "28": 1330,
+    "30": 1255,
+    "33": 1142,
+    "36": 1029,
+    "40": 879,
+    "42": 804,
+    "46": 653,
+    "52": 428
+   },
+   "residuals_below_accepted_gain": [
+    16,
+    17,
+    22,
+    24,
+    25,
+    26,
+    28,
+    30,
+    33,
+    36,
+    40,
+    42,
+    46,
+    52
+   ]
+  },
+  "O4": {
+   "missing_discovery": [
+    "ProbeForest.py (discovery driver; imported by SecondTree.discover)",
+    "TrialForest-*-None-*.json (forest source packets for --pack)",
+    "/home/storm/opn read-only factor bank (external, not in repo)"
+   ],
+   "status": "STOP (evidence/tooling obstruction, not generic resistance)"
+  }
+ },
+ "pivot": 6115909044841454629,
+ "prior_verifier_replay": [
+  {
+   "needles": [
+    "9 targeted shards; 11 keys; 7 singleton shards"
+   ],
+   "script": "Research/AstraFinalAfternoon2400/ElevenThirteen/Coverage.py",
+   "summary": "13 618 anonymous 2287 bits historical masks [48, 112, 176, 240]"
+  },
+  {
+   "needles": [
+    "PASS 212 complete conditional first-pivot fibers; 92 ECPP certificates"
+   ],
+   "script": "Research/AstraFinalAfternoon2400/ElevenThirteen/ForestPacket.py",
+   "summary": "PASS 212 complete conditional first-pivot fibers; 92 ECPP certificates; full keys []"
+  },
+  {
+   "needles": [
+    "PASS independent domain + arithmetic; distinct ECPP 92 conditional fibers 212 SHA256"
+   ],
+   "script": "Research/AstraFinalAfternoon2400/Audit/Check11and13Forest.py",
+   "summary": "PASS independent domain + arithmetic; distinct ECPP 92 conditional fibers 212 SHA256 141fa902e99953ad720e34360ed7e456a83c90133be31b092fcbfec4029f978f"
+  },
+  {
+   "needles": [
+    "PASS independent complete first fiber (11, 18, 9)",
+    "nested 1 strict forests 11 ECPP 20 floor 2400"
+   ],
+   "script": "Research/AstraFinalAfternoon2400/Audit/CheckNested11and13.py",
+   "summary": "PASS independent complete first fiber (13, 6, 150) initial strict tail 357 nested 2 strict forests 19 ECPP 1 floor 2400"
+  },
+  {
+   "needles": [
+    "PASS Second-11-18-9.json.gz (11, 1, 2400)"
+   ],
+   "script": "Research/AstraFinalAfternoon2400/ElevenThirteen/SecondTree.py",
+   "summary": "PASS Second-11-18-9.json.gz (11, 1, 2400)"
+  }
+ ],
+ "residual_bounds": [
+  {
+   "D_digits": 18,
+   "X_digits": 37,
+   "closed": false,
+   "f": 1,
+   "improved_digits": 61,
+   "mandatory_digits": 56,
+   "required_gain": 2344,
+   "residual_cofactor_digits": 16,
+   "small_roots": [
+    [
+     5,
+     1
+    ],
+    [
+     31,
+     1
+    ]
+   ]
+  },
+  {
+   "D_digits": 37,
+   "X_digits": 56,
+   "closed": false,
+   "f": 2,
+   "improved_digits": 112,
+   "mandatory_digits": 93,
+   "required_gain": 2307,
+   "residual_cofactor_digits": 30,
+   "small_roots": [
+    [
+     3,
+     1
+    ],
+    [
+     79,
+     1
+    ],
+    [
+     17881,
+     1
+    ]
+   ]
+  },
+  {
+   "D_digits": 75,
+   "X_digits": 93,
+   "closed": false,
+   "f": 4,
+   "improved_digits": 190,
+   "mandatory_digits": 169,
+   "required_gain": 2231,
+   "residual_cofactor_digits": 65,
+   "small_roots": [
+    [
+     101,
+     1
+    ],
+    [
+     6221,
+     1
+    ],
+    [
+     13421,
+     1
+    ]
+   ]
+  },
+  {
+   "D_digits": 93,
+   "X_digits": 112,
+   "closed": false,
+   "f": 5,
+   "improved_digits": 261,
+   "mandatory_digits": 206,
+   "required_gain": 2194,
+   "residual_cofactor_digits": 80,
+   "small_roots": [
+    [
+     3,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     13,
+     1
+    ],
+    [
+     31,
+     1
+    ],
+    [
+     79,
+     1
+    ],
+    [
+     2473,
+     1
+    ],
+    [
+     17881,
+     1
+    ]
+   ]
+  },
+  {
+   "D_digits": 150,
+   "X_digits": 169,
+   "closed": false,
+   "f": 8,
+   "improved_digits": 346,
+   "mandatory_digits": 319,
+   "required_gain": 2081,
+   "residual_cofactor_digits": 141,
+   "small_roots": [
+    [
+     3,
+     2
+    ],
+    [
+     79,
+     1
+    ],
+    [
+     109,
+     1
+    ],
+    [
+     17881,
+     1
+    ]
+   ]
+  },
+  {
+   "D_digits": 186,
+   "X_digits": 206,
+   "closed": false,
+   "f": 10,
+   "improved_digits": 402,
+   "mandatory_digits": 393,
+   "required_gain": 2007,
+   "residual_cofactor_digits": 185,
+   "small_roots": [
+    [
+     23,
+     1
+    ]
+   ]
+  },
+  {
+   "D_digits": 225,
+   "X_digits": 244,
+   "closed": false,
+   "f": 12,
+   "improved_digits": 485,
+   "mandatory_digits": 469,
+   "required_gain": 1931,
+   "residual_cofactor_digits": 219,
+   "small_roots": [
+    [
+     53,
+     1
+    ],
+    [
+     157,
+     1
+    ],
+    [
+     313,
+     1
+    ]
+   ]
+  },
+  {
+   "D_digits": 300,
+   "X_digits": 319,
+   "closed": false,
+   "f": 16,
+   "improved_digits": 619,
+   "mandatory_digits": 619,
+   "required_gain": 1781,
+   "residual_cofactor_digits": 300,
+   "small_roots": []
+  },
+  {
+   "D_digits": 319,
+   "X_digits": 338,
+   "closed": false,
+   "f": 17,
+   "improved_digits": 735,
+   "mandatory_digits": 657,
+   "required_gain": 1743,
+   "residual_cofactor_digits": 298,
+   "small_roots": [
+    [
+     3,
+     2
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     13,
+     1
+    ],
+    [
+     31,
+     1
+    ],
+    [
+     79,
+     1
+    ],
+    [
+     109,
+     1
+    ],
+    [
+     181,
+     1
+    ],
+    [
+     307,
+     1
+    ],
+    [
+     2473,
+     1
+    ],
+    [
+     17881,
+     1
+    ]
+   ]
+  },
+  {
+   "D_digits": 413,
+   "X_digits": 432,
+   "closed": false,
+   "f": 22,
+   "improved_digits": 853,
+   "mandatory_digits": 845,
+   "required_gain": 1555,
+   "residual_cofactor_digits": 408,
+   "small_roots": [
+    [
+     47,
+     1
+    ],
+    [
+     1381,
+     1
+    ]
+   ]
+  },
+  {
+   "D_digits": 450,
+   "X_digits": 469,
+   "closed": false,
+   "f": 24,
+   "improved_digits": 957,
+   "mandatory_digits": 920,
+   "required_gain": 1480,
+   "residual_cofactor_digits": 435,
+   "small_roots": [
+    [
+     101,
+     1
+    ],
+    [
+     6221,
+     1
+    ],
+    [
+     13421,
+     1
+    ],
+    [
+     199601,
+     1
+    ]
+   ]
+  },
+  {
+   "D_digits": 469,
+   "X_digits": 488,
+   "closed": false,
+   "f": 25,
+   "improved_digits": 988,
+   "mandatory_digits": 957,
+   "required_gain": 1443,
+   "residual_cofactor_digits": 460,
+   "small_roots": [
+    [
+     5,
+     1
+    ],
+    [
+     31,
+     1
+    ],
+    [
+     53,
+     1
+    ],
+    [
+     157,
+     1
+    ],
+    [
+     313,
+     1
+    ]
+   ]
+  },
+  {
+   "D_digits": 488,
+   "X_digits": 507,
+   "closed": false,
+   "f": 26,
+   "improved_digits": 1050,
+   "mandatory_digits": 995,
+   "required_gain": 1405,
+   "residual_cofactor_digits": 471,
+   "small_roots": [
+    [
+     3,
+     3
+    ],
+    [
+     79,
+     1
+    ],
+    [
+     109,
+     1
+    ],
+    [
+     541,
+     1
+    ],
+    [
+     16903,
+     1
+    ],
+    [
+     17881,
+     1
+    ]
+   ]
+  },
+  {
+   "D_digits": 526,
+   "X_digits": 544,
+   "closed": false,
+   "f": 28,
+   "improved_digits": 1085,
+   "mandatory_digits": 1070,
+   "required_gain": 1330,
+   "residual_cofactor_digits": 521,
+   "small_roots": [
+    [
+     66643,
+     1
+    ]
+   ]
+  },
+  {
+   "D_digits": 563,
+   "X_digits": 582,
+   "closed": false,
+   "f": 30,
+   "improved_digits": 1145,
+   "mandatory_digits": 1145,
+   "required_gain": 1255,
+   "residual_cofactor_digits": 563,
+   "small_roots": []
+  },
+  {
+   "D_digits": 619,
+   "X_digits": 638,
+   "closed": false,
+   "f": 33,
+   "improved_digits": 1291,
+   "mandatory_digits": 1258,
+   "required_gain": 1142,
+   "residual_cofactor_digits": 610,
+   "small_roots": [
+    [
+     5,
+     1
+    ],
+    [
+     31,
+     1
+    ],
+    [
+     137,
+     1
+    ],
+    [
+     42773,
+     1
+    ]
+   ]
+  },
+  {
+   "D_digits": 676,
+   "X_digits": 695,
+   "closed": false,
+   "f": 36,
+   "improved_digits": 1417,
+   "mandatory_digits": 1371,
+   "required_gain": 1029,
+   "residual_cofactor_digits": 662,
+   "small_roots": [
+    [
+     37,
+     1
+    ],
+    [
+     149,
+     1
+    ],
+    [
+     86137,
+     1
+    ],
+    [
+     208459,
+     1
+    ]
+   ]
+  },
+  {
+   "D_digits": 751,
+   "X_digits": 770,
+   "closed": false,
+   "f": 40,
+   "improved_digits": 1521,
+   "mandatory_digits": 1521,
+   "required_gain": 879,
+   "residual_cofactor_digits": 751,
+   "small_roots": []
+  },
+  {
+   "D_digits": 789,
+   "X_digits": 807,
+   "closed": false,
+   "f": 42,
+   "improved_digits": 1599,
+   "mandatory_digits": 1596,
+   "required_gain": 804,
+   "residual_cofactor_digits": 785,
+   "small_roots": [
+    [
+     4817,
+     1
+    ]
+   ]
+  },
+  {
+   "D_digits": 864,
+   "X_digits": 882,
+   "closed": false,
+   "f": 46,
+   "improved_digits": 1757,
+   "mandatory_digits": 1747,
+   "required_gain": 653,
+   "residual_cofactor_digits": 860,
+   "small_roots": [
+    [
+     2351,
+     1
+    ]
+   ]
+  },
+  {
+   "D_digits": 976,
+   "X_digits": 995,
+   "closed": false,
+   "f": 52,
+   "improved_digits": 1986,
+   "mandatory_digits": 1972,
+   "required_gain": 428,
+   "residual_cofactor_digits": 974,
+   "small_roots": [
+    [
+     107,
+     1
+    ]
+   ]
+  }
+ ],
+ "scope": "21 residual first exponents remain; no key or shard is closed",
+ "scripts": {
+  "EvidenceAudit.py": "cbef7500719299cf2c43e4d908ae3f32543b8abe4e6c6cd0e3e806e60ce6de5f",
+  "Obstruction.py": "de862bc2ff86522b4ce10e2849d291483464506ecaf6f26742d4ab7cd861aeb7",
+  "Reconstruct.py": "7c0db2f09f4300dc0d3a68c19db8ad4cb3fccefcdebd0105ea57374fa8dc15ee",
+  "ReplayPackets.py": "54e4ed5a0459dcb0d8fb4c75f32b9a4cee5041a504cb48e26353742c62a119b8",
+  "Verify.py": "8374e3fb0ca6abf2e5214c4f3ab67b20bf722b9c8639757c17a31d5c6258a72e"
+ }
+}

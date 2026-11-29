@@ -1,0 +1,12 @@
+3-856 tamper :: exit 0 :: 16s
+PASS: all 15 mutations rejected; verifier checks are load-bearing | PASS: legacy v1 (m=1) certificate also accepted (exit 0)
+31-268 tamper :: exit 0 :: 3s
+ | TAMPER TEST: PASS (all 9 mutations detected)
+31-268b tamper :: exit 0 :: 8s
+ | TAMPER TEST: PASS (all 6 mutations detected)
+31-268c tamper :: exit 0 :: 21s
+ | TAMPER TEST: PASS (all 6 mutations detected)
+11-16 tamper :: exit 0 :: 113s
+ | TAMPER TEST: PASS (all 11 mutations detected)
+validate_dump :: exit 0 :: 0s
+  D partially factored for 58 fibers; (7,34) base absent from the bank | VALIDATE PASS

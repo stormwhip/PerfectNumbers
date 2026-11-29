@@ -1,0 +1,6 @@
+    +chain digits 25 depth 1 time 0.8
+  r000 h   4 bound10  1589 own 23651 +1 mv0 wit  8 193.53s
+  r001 h   4 bound10  1589 own 23651 +0 mv0 wit  8 0.50s
+HEAD 128 h 4 best10 1589 own 23651 newchains 1
+  r000 h   4 bound10  1589 own 23651 +0 mv0 wit  8 188.81s
+HEAD 256 h 4 best10 1589 own 23651 newchains 0

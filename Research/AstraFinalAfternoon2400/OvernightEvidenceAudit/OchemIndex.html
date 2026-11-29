@@ -1,0 +1,127 @@
+<html><head><title>Odd perfect numbers</title></head>
+<body>
+We consider an <a href="https://en.wikipedia.org/wiki/Perfect_number#Odd_perfect_numbers">odd perfect number</a> (OPN for short) N, its total number &Omega;(N) of prime factors (counting multiplicities), and
+its number &omega;(N) of distinct prime factors.<br><br>
+
+NEW: GPT 6.2 Astra found a 2-letter 24-state Turing machine that starts on a blank tape and stops if an OPN exists. Here are the suitable <a href="opn24.py">python file</a> and <a href="OddPerfect24.lean">lean file</a>.<br><br>
+
+Michael Rao wrote a <a href="http://www.arthy.org/opn/">program</a> producing a tree similar to the one in
+<a href="http://wwwmaths.anu.edu.au/~brent/pub/pub116.html">[Brent, Cohen, te Riele]</a> that proves that N > 10<sup>300</sup>.<br>
+We use it to prove that:<br>
+(1) N > 10<sup>1500</sup> (since then, we have pushed the computation to N > 10<sup>2200</sup>),<br>
+(2) &Omega;(N) >= 101 (since then, we have pushed the computation to &Omega;(N) >= 121),<br>
+(3) the largest component (i.e. factor p<sup>a</sup> with p prime) of an OPN is > 10<sup>62</sup>.<br>
+(4) &Omega;(N) >= 2&omega;(N)+51 (since then, we have pushed the computation to &Omega;(N) >= 2&omega;(N)+55).<br>
+(5) If we consider the Euler form N=p<sup>e</sup>*m<sup>2</sup> where p is prime and e = 1 (mod 4), then m > 10<sup>1000</sup>.<br>
+<!--We are producing the files sizefacts.txt, nbrpfacts.txt, and cmpfacts.txt containing the needed factors for the respective results.<br> -->
+<br>
+We obtain (1), (2), and (3) in <a href="opn.pdf">this paper</a> and (4) in <a href="opnf.pdf">this paper</a>.<br>
+Using (2), (4), and the result in <a href="http://math.colgate.edu/~integers/x79/x79.pdf">[Clayton, Hansen]</a>, we get
+&Omega;(N) >= max(115, 2&omega;(N)+51, (99&omega;(N)-187)/37).<br>
+The bound (5) is unpublished. It is tailor-made to boost <a href="https://web.archive.org/web/20191127074056/http://oddperfect.org/pomerance.html">Carl Pomerance's heuristic argument</a>,
+since we can replace m > 10<sup>75</sup> by m > 10<sup>1000</sup>.<br>
+<br>
+The proof tree looks like <a href="540.log">this</a> (26Mb for the bound N > 10<sup>540</sup>).<br>
+The <a href="opn_slide.pdf">slides</a> of a talk in Montpellier (2014).<br>
+<br>
+<h3>Differences with [BCR]:</h3>
+- We forbid the factors 127,19,7,11,331,31,97,61,13,398581,1093,3,5,307,17 instead of 127,19,7,11,31,13,3,5.<br>
+- We branch on the overall largest available prime factor instead of branching on the largest available prime factor "from the previous line".<br>
+- We do not use the arguments of the B25 and B30 bounds described in [BCR].<br>
+- We use instead a method to circumvent the roadblocks similar to the one used in
+<a href="https://www.ams.org/journals/mcom/2007-76-260/S0025-5718-07-02033-9/S0025-5718-07-02033-9.pdf">[Hare]</a>
+to show &Omega;(N) >= 75. It is described below.<br>
+- In the end, we have to conclude that an odd perfect number not divisible by any of the forbidden factors must be greater than the target bound.
+To do this, we use an improved version of the argument in [BCR] that is described below.<br>
+<br>
+<h3>Composites</h3>
+<a href="t570.txt">t570</a> (2/2025) <a href="t600.txt">t600</a> (2/2025) <a href="t800.txt">t800</a> (2/2025)
+<a href="t1000.txt">t1000</a> (2/2025) <a href="T1200.txt">t1200</a> (2/2025) <a href="t1600.txt">t1600</a> (2/2025) <a href="t2300.txt">t2300</a> (2/2025)<br>
+tXXXX contains composite numbers encountered when targetting the lower bound 10<sup>XXXX</sup>.<br>
+The format is "p q c" where c is a composite factor of &sigma;(p<sup>q</sup>).<br>
+There are all and only the composites that appear firstly on their respective branch:<br>
+If you factor one of them, then the proof tree will be reduced, and this factorization will not become useless
+because of the factorization of some other number.<br><br>
+<!--<a href="bound_on_m.txt">This file</a> contains extra composites encountered in the proof that m > 10<sup>950, where N=p<sup>e*m<sup>2.<br><br>-->
+<h3>Roadblocks</h3>
+<!--The roadblocks up to 10<sup>1000 are in <a href="rb1000.txt">rb1000.txt</a>.<br> -->
+<!--It might soon be out of date, check <a href="http://factorization.ath.cx/">factorDB</a> before starting sieving.<br> -->
+<!-- Notice that the weight of the worst composite, &sigma;(&sigma;(11<sup>18)<sup>16), drops from 4234364 to 3532930, thanks to various factorization.<br>-->
+<!-- <h3>Reserved for NFS:</h3>
+Everything in t400.txt, Chris K. (done)<br>
+Frank Schickel is running msieve on the C9x in T1200.txt.<br> 
+C9x and C100 in T1200.txt, Warut Roonguthai. (done)<br>
+Composites with at most 120 digits in t500.txt, Warut Roonguthai.<br>
+<br>-->
+A <a href="mwrb2200.txt">list</a> of the most difficult composites for the proof of N > 10<sup>2200</sup>.<br>
+The format for p<sup>q</sup>-1 is "p q-1 composite weight", where "weight" is the number of roadblocks involving the composite.<br>
+The list and the weights are not updated very often but every (partialy) factored composite is removed within a few days.<br>
+
+<!-- Many thanks to Tom Womack who obtained &sigma;(191<sup>102)=P115*P118 and &sigma;(2801<sup>78)=P85*P184
+and to Ryan Propper who factored several composites on previous versions of that list. Ryan also cleared the t450 file.<br>-->
+<br>
+<h3>Known factors</h3>
+The format for prime factors in <a href="checkfacts.txt">checkfacts.txt</a> (12/2022, 2.5 Gb) is the same as in Brent's tables:<br>
+"p q+1 f" where f is a factor of &sigma;(p<sup>q</sup>). p, q+1, and f are prime.<br>
+The compressed file <a href="checkfacts.txt.gz">checkfacts.txt.gz</a> (12/2022) is 660 Mb.<br>
+<br>
+<h3>If you want to help us finding factors</h3>
+<!-- If you plan to do intense ECM (or NFS) on a particular number, check first the reservations above and
+the factors in <a href="checkfacts.txt">checkfacts.txt</a> (don't forget to refresh the pages), because it is updated more often than the tXXX.txt files.<br>
+Such precautions are not necessary if you want to run a bunch of curves on a whole file:<br>
+awk '{print $NF}' t800.txt > t800.in<br>
+nohup ./ecm 3e6 < t800.in > t800_01.out &<br>
+grep 'prime factor' t*.out | awk '{print $NF}' | sort -u > factors.txt<br>
+Then post or email me the factors.<br>-->
+Look at the <a href="https://mersenneforum.org/forumdisplay.php?f=183">threads about OPNs</a>
+at the Mersenne forum. <br>
+<br>
+<h3>Circumventing roadblocks</h3>
+Given a roadblock, we compute an upper bound on the smallest not-yet-considered factor of the OPN.<br>
+Then we branch on all prime factors below this bound (except the forbidden or already considered ones).<br>
+<br>
+Example: Consider the roadblock &sigma;(11<sup>18</sup>) = 6115909044841454629, &sigma;(6115909044841454629<sup>16</sup>) = C301.<br>
+To ensure that the unknown factors of C301 have a negligible contribution to the abundancy,
+we check that C301 has no factor less than 10<sup>9</sup>.<br>
+Thus, there are at most 301/9=33 such prime factors and each of them contributes at most 1+10<sup>-9</sup> to the abundancy.<br>
+So the abundancy of the factors 11<sup>18</sup>, 6115909044841454629<sup>16</sup>, and C301 is at most (1+1/10)*(1+1/6115909044841454628)*(1+10<sup>-9</sup>)<sup>33</sup> < 1.10000004.<br>
+Suppose our target bound is 10<sup>2100</sup> and p is the smallest prime factor of the OPN distinct from 11.<br>
+Suppose p=853. We must have at least 511 other prime factors >= 853 because 1.10000004*(1+1/853)<sup>510</sup> < 2.<br>
+But then 11<sup>18</sup>*6115909044841454629<sup>16</sup>*C301*853<sup>511</sup> > 10<sup>2117</sup>.<br>
+So we have to rule out every prime factor smaller than 853 except 19, 127, 7 (forbidden) and 11 (already considered).<br>
+<br>
+When branching on a prime in order to circumvent a roadblock, we might encounter a new roadblock, so we have
+to apply this method recursively.<br>
+<br>
+NB: I should eventually change this example since the factors of the C301 are known now.<br>
+<br>
+<h3>End game</h3>
+Once enough small primes are forbidden, [BCR] considers the contribution (multiplicative increasing)
+of each prime p to both the abundancy that has to reach the value 2 and the OPN that should remain smaller than 10<sup>300</sup>.<br>
+Smaller primes p are prefered since their contribution to the abundancy (less than p/(p-1)) is higher and
+their contribution to the OPN (at least p<sup>2</sup>, except for the special prime) is lower.<br>
+With these rules, the best thing to do is to take every allowed prime in order.
+Then, the OPN gets bigger than 10<sup>300</sup> before that the abundancy reaches 2. <br>
+<br>
+As the target bound increases, we forbid more small primes so that this argument still works.<br>
+We also refine the argument. We consider the component (i.e., the prime together with its exponent)
+rather than the prime alone, and we use a bit more the fact that some factors are forbidden.<br>
+The efficiency of the component p<sup>a</sup> is defined as eff(p,a) = ln(&sigma;(p<sup>a</sup>)/p<sup>a</sup>)/ln(p<sup>a</sup>).<br>
+We deal with multiplicative increasings, which expains the logarithms, and then make the ratio between the contribution
+of the component p<sup>a</sup> to the abundancy and to the OPN.<br>
+Remarks:<br>
+a < b implies eff(p,a) > eff(p,b)<br>
+p < q implies eff(p,a) > eff(q,a)<br>
+<br>
+Then:<br>
+- for each allowed prime p, we find the smallest a such that &sigma;(p<sup>a</sup>) is not divisible by 4 or some forbidden factor.<br>
+Example: Consider p=23. &sigma;(23<sup>1</sup>), &sigma;(23<sup>2</sup>), &sigma;(23<sup>3</sup>), are respectively divisible by 4, 7, 4. So the exponent of 23 is at least 4.<br>
+- we sort these components p<sup>a</sup> by decreasing efficiency.<br>
+- we compute the product of such components as long as the abundancy of the product remains smaller than 2.<br>
+<br>
+This product is greater than 10<sup>1735</sup>, as shown by this maple <a href="efficiency.txt">code</a>.<br>
+<br>
+<h3>Older stuff (not used in this work):</h3>
+<a href="abundant.txt">abundant.txt</a> is an idea to reduce a little the proof tree.<br>
+<a href="E_q_k.c">E_q_k.c</a> is a C/GMP code to compute the set E(q,k) in [BCR].
+</body></html>

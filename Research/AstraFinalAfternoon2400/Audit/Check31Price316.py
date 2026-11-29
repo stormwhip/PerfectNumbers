@@ -64,6 +64,7 @@ def check(row):
     for p,oo,c in zip((P,T),os,C):
         tab((m,y,o-3) for o in oo if o>3 and 3**(o-3)<p**(2*c) for m,bb in roots(p,o,c)[1:] for y in bb)
     U=prod(w)
+    assert notes==[10 if f==52 else 6,0,0],notes
     assert x*(P**C[0]*T**C[1])**2>B*U
     print('PASS independent (31,2),331^316 special price on exponent',f,'losses',notes,flush=True)
     return True

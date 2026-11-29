@@ -1,0 +1,11 @@
+  r000 h 250 bound10  1358 own     5 +5 mv0 wit  2 0.23s
+  r001 h 250 bound10  1438 own     9 +4 mv0 wit  2 0.27s
+  r002 h 250 bound10  1442 own     9 +0 mv0 wit  4 0.07s
+HEAD 64 h 250 best10 1442 own 9
+  r000 h 250 bound10  1442 own     9 +0 mv0 wit  4 0.00s
+HEAD 128 h 250 best10 1442 own 9
+  r000 h 250 bound10  1442 own     9 +0 mv0 wit  4 0.00s
+HEAD 256 h 250 best10 1442 own 9
+  r000 h 250 bound10  1442 own     9 +0 mv0 wit  4 0.00s
+HEAD 512 h 250 best10 1442 own 9
+SWEEP DONE h 250 best10 1442

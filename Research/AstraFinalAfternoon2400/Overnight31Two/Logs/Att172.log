@@ -1,0 +1,37 @@
+    +chain digits 37 depth 3 time 4.8
+  r000 h 172 bound10  2271 own 11113 +1 mv0 wit  9 58.08s
+    +chain digits 21 depth 1 time 2.3
+  r001 h 172 bound10  2272 own 11118 +5 mv8 wit 12 3.26s
+  r002 h 172 bound10  2232 own 11124 +6 mv2 wit 11 0.54s
+  r003 h 172 bound10  2281 own 11128 +4 mv0 wit  7 0.63s
+  r004 h 172 bound10  2295 own 11131 +3 mv1 wit  7 0.68s
+  r005 h 172 bound10  2296 own 11133 +2 mv1 wit  8 0.33s
+  r006 h 172 bound10  2296 own 11138 +5 mv4 wit 11 0.32s
+  r007 h 172 bound10  2298 own 11146 +8 mv19 wit 22 16.25s
+    +chain digits 29 depth 1 time 0.2
+  r008 h 172 bound10  2082 own 11150 +4 mv9 wit 13 1.95s
+    +chain digits 36 depth 3 time 0.4
+  r009 h 172 bound10  1948 own 11152 +2 mv4 wit  7 0.85s
+  r010 h 172 bound10  2216 own 11156 +4 mv3 wit 12 0.60s
+  r011 h 172 bound10  2309 own 11163 +7 mv7 wit 13 1.39s
+  r012 h 172 bound10  2301 own 11174 +11 mv17 wit 25 0.93s
+  r013 h 172 bound10  2207 own 11176 +2 mv4 wit  9 0.79s
+  r014 h 172 bound10  2314 own 11180 +4 mv0 wit  9 0.78s
+  r015 h 172 bound10  2319 own 11189 +9 mv15 wit 18 0.77s
+  r016 h 172 bound10  2182 own 11198 +9 mv10 wit 15 0.48s
+  r017 h 172 bound10  2244 own 11214 +16 mv14 wit 18 0.70s
+  r018 h 172 bound10  2322 own 11216 +2 mv2 wit 11 0.42s
+  r019 h 172 bound10  2326 own 11224 +8 mv13 wit 17 0.64s
+    +chain digits 22 depth 1 time 0.1
+  r020 h 172 bound10  2196 own 11233 +9 mv8 wit 12 1.87s
+    +chain digits 23 depth 1 time 0.0
+  r021 h 172 bound10  2132 own 11251 +18 mv25 wit 28 1.06s
+  r022 h 172 bound10  2151 own 11253 +2 mv4 wit  8 0.16s
+  r023 h 172 bound10  2225 own 11259 +6 mv18 wit 22 1.21s
+  r024 h 172 bound10  1942 own 11265 +6 mv7 wit 15 1.87s
+  r025 h 172 bound10  2223 own 11270 +5 mv2 wit 11 0.47s
+  r026 h 172 bound10  2226 own 11274 +4 mv8 wit 14 0.37s
+  r027 h 172 bound10  2334 own 11274 +0 mv0 wit  8 0.18s
+HEAD 128 h 172 best10 2334 own 11274 newchains 6
+  r000 h 172 bound10  2334 own 11274 +0 mv0 wit  8 54.54s
+HEAD 256 h 172 best10 2334 own 11274 newchains 0

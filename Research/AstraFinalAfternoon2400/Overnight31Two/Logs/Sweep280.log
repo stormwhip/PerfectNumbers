@@ -1,0 +1,59 @@
+  r000 h 280 bound10  2097 own 10618 +5 mv2 wit 11 73.31s
+  r001 h 280 bound10  2023 own 10626 +8 mv1 wit  9 0.45s
+  r002 h 280 bound10  2099 own 10627 +1 mv2 wit  5 0.75s
+  r003 h 280 bound10  2101 own 10636 +9 mv10 wit 11 17.42s
+  r004 h 280 bound10  1909 own 10637 +1 mv4 wit  9 0.25s
+  r005 h 280 bound10  1943 own 10637 +0 mv3 wit  8 0.61s
+  r006 h 280 bound10  2027 own 10640 +3 mv4 wit  9 0.44s
+  r007 h 280 bound10  2101 own 10643 +3 mv6 wit 12 0.62s
+  r008 h 280 bound10  2026 own 10649 +6 mv3 wit  8 0.68s
+  r009 h 280 bound10  2026 own 10654 +5 mv4 wit  9 0.39s
+  r010 h 280 bound10  2028 own 10655 +1 mv6 wit  6 0.22s
+  r011 h 280 bound10  2031 own 10657 +2 mv1 wit  5 0.34s
+  r012 h 280 bound10  2108 own 10663 +6 mv10 wit 17 0.71s
+  r013 h 280 bound10  2032 own 10668 +5 mv7 wit  8 0.52s
+  r014 h 280 bound10  2032 own 10672 +4 mv1 wit  5 0.37s
+  r015 h 280 bound10  2106 own 10677 +5 mv4 wit 10 0.49s
+  r016 h 280 bound10  2086 own 10679 +2 mv8 wit 11 0.51s
+  r017 h 280 bound10  2109 own 10685 +6 mv8 wit 10 0.67s
+  r018 h 280 bound10  1923 own 10685 +0 mv2 wit  3 0.09s
+  r019 h 280 bound10  2109 own 10687 +2 mv4 wit  7 0.36s
+  r020 h 280 bound10  2110 own 10690 +3 mv3 wit  8 0.52s
+  r021 h 280 bound10  2112 own 10692 +2 mv2 wit  6 0.46s
+  r022 h 280 bound10  2041 own 10697 +5 mv4 wit 10 0.44s
+  r023 h 280 bound10  1943 own 10697 +0 mv3 wit  8 0.31s
+  r024 h 280 bound10  2037 own 10699 +2 mv1 wit  8 0.29s
+  r025 h 280 bound10  2113 own 10703 +4 mv6 wit 11 0.52s
+  r026 h 280 bound10  2032 own 10705 +2 mv7 wit  8 0.21s
+  r027 h 280 bound10  2045 own 10709 +4 mv2 wit  8 0.32s
+  r028 h 280 bound10  2120 own 10714 +5 mv5 wit  8 0.55s
+  r029 h 280 bound10  2025 own 10724 +10 mv11 wit 14 0.53s
+  r030 h 280 bound10  2038 own 10724 +0 mv12 wit 10 0.47s
+  r031 h 280 bound10  2046 own 10727 +3 mv8 wit 13 0.31s
+  r032 h 280 bound10  2107 own 10731 +4 mv5 wit 12 0.39s
+  r033 h 280 bound10  2120 own 10736 +5 mv2 wit  9 0.52s
+  r034 h 280 bound10  2046 own 10743 +7 mv5 wit  9 0.52s
+  r035 h 280 bound10  2118 own 10749 +6 mv10 wit 11 0.51s
+  r036 h 280 bound10  1925 own 10749 +0 mv2 wit  4 0.09s
+  r037 h 280 bound10  2118 own 10755 +6 mv5 wit  8 0.52s
+  r038 h 280 bound10  2050 own 10759 +4 mv6 wit  7 0.31s
+  r039 h 280 bound10  1943 own 10759 +0 mv3 wit  8 0.17s
+  r040 h 280 bound10  2039 own 10762 +3 mv2 wit  9 0.51s
+  r041 h 280 bound10  2075 own 10769 +7 mv4 wit 10 0.61s
+  r042 h 280 bound10  2050 own 10773 +4 mv8 wit  8 0.37s
+  r043 h 280 bound10  1923 own 10778 +5 mv2 wit  9 0.36s
+  r044 h 280 bound10  1927 own 10778 +0 mv1 wit  5 0.20s
+  r045 h 280 bound10  2123 own 10778 +0 mv1 wit  9 0.16s
+  r046 h 280 bound10  2125 own 10779 +1 mv3 wit 14 0.51s
+  r047 h 280 bound10  2110 own 10781 +2 mv8 wit 12 0.53s
+  r048 h 280 bound10  2128 own 10781 +0 mv0 wit  9 0.50s
+HEAD 64 h 280 best10 2128 own 10781
+  r000 h 280 bound10  2128 own 10781 +0 mv0 wit  9 61.66s
+HEAD 128 h 280 best10 2128 own 10781
+  r000 h 280 bound10  2128 own 10781 +0 mv0 wit  9 61.08s
+HEAD 256 h 280 best10 2128 own 10781
+  r000 h 280 bound10  2128 own 10781 +0 mv0 wit  9 57.77s
+HEAD 512 h 280 best10 2128 own 10781
+  r000 h 280 bound10  2128 own 10781 +0 mv0 wit  9 55.23s
+HEAD 1024 h 280 best10 2128 own 10781
+SWEEP DONE h 280 best10 2128

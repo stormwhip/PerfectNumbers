@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from posixpath import dirname, normpath
 import re
 import subprocess
 import sys
@@ -17,6 +18,26 @@ PLATFORM_PARTS = {".github", "workflows", ".gitignore"}
 # The ECPP loaders address these generated certificates by a truncated SHA-256
 # of the decimal prime. The lowercase hash stem is part of the on-disk format.
 ECPP_CERTIFICATE = re.compile(r"Research/(?:NightOrder|NightMerge)/ECPP/[0-9a-f]{24}\.json\.gz")
+# Keep the published paths used by the Astra replay, ledger and frozen receipts.
+# This is an exact compatibility set, not a naming rule for new packets.
+ASTRA = "Research/AstraFinalAfternoon2400"
+LEGACY_PACKET_PATHS = frozenset({
+    f"{ASTRA}/Root808/Lattice1-227.json.gz",
+    *(f"{ASTRA}/ElevenThirteen/Second-{key}-{first}.json.gz"
+      for key, firsts in (("11-16", (10, 13, 25, 26)), ("11-18", (9,)),
+                          ("11-48", (14, 24, 26, 32)), ("13-6", (124, 150)))
+      for first in firsts),
+    *(f"{ASTRA}/Propagation/Reserved438x12-{tag}.json.gz" for tag in (
+        "10", "12-14-16-18-20-24", "26", "high2", "orbit48", "orbit48compact",
+        "orbit48finalsq", "orbit48no3", "orbit48root34a", "orbit48root34b",
+        "orbit48root34c", "orbit48root34d", "orbit48root34e", "orbit48root34f",
+        "orbit48root34m", "orbit48sq", "orbit48sqmid", "orbit48strong",
+        "orbit48strong18", "orbit48strong22", "orbit48strongextra", "orbit48strongmore",
+        "orbit48strongtail", "orbit48ten", "orbit48tenfresh", "orbit48tenhard",
+        "orbit48tenhard10", "orbit48tenhardfinal", "orbit48tenlow", "orbit48tennested",
+        "price2", "sub2",
+    )),
+})
 
 
 def tracked_files() -> list[str]:
@@ -43,12 +64,20 @@ def resolve_href(source: str, href: str) -> Path | None:
     relative = unquote(parsed.path)
     if not relative:
         return None
-    return (ROOT / source).parent.joinpath(relative).resolve()
+    return (ROOT / source).parent / relative
 
 
 def main() -> int:
     failures: list[str] = []
     paths = tracked_files()
+    # Git stores exact path spelling even on case-insensitive worktrees. Only
+    # accept published targets, not untracked files or case-folded aliases.
+    published = set(paths) | {"."}
+    for rel in paths:
+        parent = dirname(rel)
+        while parent and parent not in published:
+            published.add(parent)
+            parent = dirname(parent)
     for rel in paths:
         segments = rel.split("/")
         for idx, segment in enumerate(segments):
@@ -64,7 +93,8 @@ def main() -> int:
                 if not separator or not EXTENSION.fullmatch(ext):
                     failures.append(f"invalid file suffix: {rel}")
                     break
-                if not FILE_NAME.fullmatch(base) and not ECPP_CERTIFICATE.fullmatch(rel):
+                if (not FILE_NAME.fullmatch(base) and not ECPP_CERTIFICATE.fullmatch(rel)
+                        and rel not in LEGACY_PACKET_PATHS):
                     failures.append(f"non-PascalCase file: {rel}")
                     break
             elif not FILE_NAME.fullmatch(segment):
@@ -83,10 +113,12 @@ def main() -> int:
             target = resolve_href(rel, href)
             if target is None:
                 continue
-            if not target.is_relative_to(ROOT):
+            resolved = target.resolve()
+            if not target.is_relative_to(ROOT) or not resolved.is_relative_to(ROOT):
                 failures.append(f"link escapes repository: {rel}: {href}")
-            elif not target.exists():
-                failures.append(f"missing local link: {rel}: {href}")
+            elif (normpath(target.relative_to(ROOT).as_posix()) not in published
+                  or not target.exists()):
+                failures.append(f"missing, untracked or mis-cased local link: {rel}: {href}")
 
     if failures:
         for item in failures:

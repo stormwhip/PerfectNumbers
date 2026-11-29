@@ -1,0 +1,32 @@
+  r000 h 150 bound10  1032 own     3 +3 mv0 wit  2 0.45s
+  r001 h 150 bound10  1167 own     8 +5 mv1 wit  5 0.24s
+  r002 h 150 bound10  1244 own    16 +8 mv1 wit  8 0.18s
+  r003 h 150 bound10  1254 own    20 +4 mv1 wit  3 0.39s
+  r004 h 150 bound10  1276 own    26 +6 mv0 wit  7 0.26s
+  r005 h 150 bound10  1321 own    36 +10 mv2 wit  8 0.08s
+  r006 h 150 bound10  1329 own    39 +3 mv0 wit  4 0.44s
+  r007 h 150 bound10  1332 own    45 +6 mv2 wit  8 0.12s
+  r008 h 150 bound10  1370 own    61 +16 mv0 wit  8 0.17s
+  r009 h 150 bound10  1372 own    65 +4 mv1 wit  6 0.09s
+  r010 h 150 bound10  1381 own    72 +7 mv0 wit  7 0.88s
+  r011 h 150 bound10  1414 own    84 +12 mv3 wit 11 0.21s
+  r012 h 150 bound10  1423 own    93 +9 mv6 wit 11 0.37s
+  r013 h 150 bound10  1437 own   105 +12 mv5 wit 12 0.26s
+  r014 h 150 bound10  1448 own   110 +5 mv0 wit 10 0.37s
+  r015 h 150 bound10  1448 own   114 +4 mv1 wit  6 0.17s
+  r016 h 150 bound10  1462 own   123 +9 mv4 wit 14 0.15s
+  r017 h 150 bound10  1467 own   127 +4 mv0 wit 10 0.14s
+  r018 h 150 bound10  1474 own   129 +2 mv1 wit  4 0.53s
+  r019 h 150 bound10  1477 own   142 +13 mv3 wit 10 0.20s
+  r020 h 150 bound10  1495 own   143 +1 mv1 wit  8 0.23s
+  r021 h 150 bound10  1502 own   150 +7 mv4 wit 10 0.43s
+  r022 h 150 bound10  1502 own   154 +4 mv2 wit  6 0.03s
+  r023 h 150 bound10  1504 own   154 +0 mv0 wit  9 0.19s
+HEAD 64 h 150 best10 1504 own 154
+  r000 h 150 bound10  1504 own   154 +0 mv0 wit  9 0.01s
+HEAD 128 h 150 best10 1504 own 154
+  r000 h 150 bound10  1504 own   154 +0 mv0 wit  9 0.02s
+HEAD 256 h 150 best10 1504 own 154
+  r000 h 150 bound10  1504 own   154 +0 mv0 wit  9 0.01s
+HEAD 512 h 150 best10 1504 own 154
+SWEEP DONE h 150 best10 1504

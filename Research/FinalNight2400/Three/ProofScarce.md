@@ -2,8 +2,9 @@
 
 At v3=6, v1093=1, canonical earlier primes 19,7,11,31,13 absent and an odd perfect N≤B=10^2400, the exact v547 exponents **262,268,280,282** are impossible. They were four of the 28 remaining after [the initial LowOne+Six release](Release.md); this yields at least 136/160 covered, 24 open. No primary or shard claim.
 
-    python -I -S -B -X int_max_str_digits=0 Research/FinalNight2400/Three/NetProof.py
-    python -I -S -B -X int_max_str_digits=0 Research/FinalNight2400/Three/ScarceSeal.py
+The original standalone `NetProof.py` and `ScarceSeal.py` are not archived in this repository. The same four exclusions are replayable as part of the subsequent [complete first-fiber proof](FirstOne.md), using its consolidated packet and verifier (not the historical standalone runs):
+
+    python -I -S -B -X int_max_str_digits=0 Research/FinalNight2400/Three/JoinOne.py OneComplete.json.gz
 
 At a fixed ordinary extension P with 1093^1 already assigned, put X=∏z^h, S=σ(X)/2, D=S/gcd(S,X), a=v3(X)−v3(S) and c=v547(X)−v547(S). All unassigned primes are ordinary. For each r^f exactly dividing N outside X, let u=v3(σ(r^f)), v=v547(σ(r^f)), and for a chosen integer λ≥1 set g(r,f)=r^f/(λ^u 547^(2v)). The actual sums of u,v are exactly a,c. In particular
 

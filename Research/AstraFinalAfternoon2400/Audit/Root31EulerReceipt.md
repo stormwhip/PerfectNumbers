@@ -8,7 +8,7 @@ Full finite [allocation verifier](Check31Masks.py) independently reconstructs bo
 
 If q is internal to one block, the other is coprime to it and nonsquare, so it needs an additional ordinary prime factor ≥`10^8+1`. The internal block's own cost is bounded by `max(block,q^α)`, not by their product. If q is external, each mutually coprime nonsquare block has a distinct ordinary square-completion factor, justifying the square of the lower factor bound (not squarefreeness). One independent exterior inequality is `N>(2/3)Xq^(α+1)` because some other ordinary source emits q; it is not multiplied with the preceding mass bill.
 
-`python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/ThirtyOne/AnonymousEuler.py` and the independent `python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/Audit/Check31Masks.py` both exited 0. The latter uses the reverse CRT construction and exact output powers, and recomputes complete matrix digests (102/156/210):
+The [applicant check](../ThirtyOne/AnonymousEuler.py) and the reconstructed independent checker give the same non-price matrix digests (102/156/210). Run the latter with `python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/Audit/Check31Masks.py`. It uses the reverse CRT construction and exact integer powers. To reproduce the recorded digests, the matrix includes the redundant `j=f` row even though one unit of 3229 supply is already fixed. The digests are regression checks, not substitutes for reconstructing the bounds:
 
 ```text
 0f4785bb763766e918432a6b63b0c4a80696c79592896dd83cac92c9c7883f7a

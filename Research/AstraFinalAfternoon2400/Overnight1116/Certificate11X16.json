@@ -1,0 +1,927 @@
+{
+  "accepted_25": [
+    9,
+    14,
+    20,
+    21,
+    32,
+    33,
+    34,
+    37,
+    38,
+    44,
+    45,
+    48,
+    49,
+    50,
+    54,
+    56,
+    57,
+    58,
+    61,
+    62,
+    64,
+    66,
+    68,
+    69,
+    70
+  ],
+  "domain": {
+    "live": [
+      1,
+      2,
+      4,
+      6,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      16,
+      18,
+      20,
+      21,
+      22,
+      24,
+      25,
+      26,
+      28,
+      30,
+      32,
+      33,
+      34,
+      36,
+      37,
+      38,
+      40,
+      42,
+      44,
+      45,
+      46,
+      48,
+      49,
+      50,
+      52,
+      54,
+      56,
+      57,
+      58,
+      60,
+      61,
+      62,
+      64,
+      66,
+      68,
+      69,
+      70
+    ],
+    "live_count": 47,
+    "raw_strict_tail": 143,
+    "rejected_count": 95
+  },
+  "frozen_inputs": {
+    "ElevenThirteen/Forests.json.gz": "141fa902e99953ad720e34360ed7e456a83c90133be31b092fcbfec4029f978f",
+    "ElevenThirteen/Second-11-16-10.json.gz": "77618e12e17c01c99fb4b8f899641dee2763b4c9baef9aa1011230bd7c8f3f04",
+    "ElevenThirteen/Second-11-16-13.json.gz": "a7b772587e78e66d57060cb99f25b52ab052e84ded7a64987f31eb677b0a0b10",
+    "ElevenThirteen/Second-11-16-25.json.gz": "76d740a16a12f33694491bc7d043cee8e4de829372fbf5242fb2b55183c9ad9a",
+    "ElevenThirteen/Second-11-16-26.json.gz": "49d9f7a2ed23a932c6306e5cfb1fd2321c6906b19bfe70d9e0c91846ff2cdef1"
+  },
+  "nested_covered": [
+    10,
+    13,
+    25,
+    26
+  ],
+  "nested_expected": {
+    "10": {
+      "forests": 4,
+      "prices": 0,
+      "splits": 1
+    },
+    "13": {
+      "forests": 4,
+      "prices": 0,
+      "splits": 1
+    },
+    "25": {
+      "forests": 56,
+      "prices": 1,
+      "splits": 3
+    },
+    "26": {
+      "forests": 57,
+      "prices": 0,
+      "splits": 2
+    }
+  },
+  "obstruction": {
+    "1": {
+      "D_digits": 17,
+      "cofactor_is_one": true,
+      "forced_first_fiber_mass_digits": 50,
+      "full_level1_bound_digits_if_D_split": 67,
+      "known_factor_digit_lengths": [
+        12,
+        4,
+        2
+      ],
+      "known_prime_factors": [
+        "23",
+        "4591",
+        "239337374873"
+      ],
+      "unfactored_cofactor_digits": 1
+    },
+    "12": {
+      "D_digits": 201,
+      "cofactor_is_one": true,
+      "forced_first_fiber_mass_digits": 418,
+      "full_level1_bound_digits_if_D_split": 618,
+      "known_factor_digit_lengths": [
+        190,
+        6,
+        4,
+        3
+      ],
+      "known_prime_factors": [
+        "131",
+        "9803",
+        "138139",
+        "1567332597576874620641026248386077993521707632848664352115632674236856215693576216839331299802761803477707786809194022544219636206283912080706306545755926830233552435492126785660314716808983"
+      ],
+      "unfactored_cofactor_digits": 1
+    },
+    "16": {
+      "D_digits": 268,
+      "cofactor_is_one": true,
+      "forced_first_fiber_mass_digits": 552,
+      "full_level1_bound_digits_if_D_split": 819,
+      "known_factor_digit_lengths": [
+        171,
+        47,
+        23,
+        15,
+        5,
+        5,
+        3,
+        2
+      ],
+      "known_prime_factors": [
+        "17",
+        "919",
+        "48859",
+        "52973",
+        "635404800686317",
+        "14822560656614495265863",
+        "42132862728740477562260303941858662575948068801",
+        "113097261985161253470076920992715259172999351115531450228737923032707623947086204237999295967240182291910568538808775965316179823843499003055206625053441125584003181095291"
+      ],
+      "unfactored_cofactor_digits": 1
+    },
+    "18": {
+      "D_digits": 301,
+      "cofactor_is_one": false,
+      "forced_first_fiber_mass_digits": 618,
+      "full_level1_bound_digits_if_D_split": 919,
+      "known_factor_digit_lengths": [
+        3
+      ],
+      "known_prime_factors": [
+        "457"
+      ],
+      "unfactored_cofactor_digits": 299
+    },
+    "2": {
+      "D_digits": 34,
+      "cofactor_is_one": false,
+      "forced_first_fiber_mass_digits": 84,
+      "full_level1_bound_digits_if_D_split": 117,
+      "known_factor_digit_lengths": [
+        6,
+        4,
+        2,
+        2,
+        1
+      ],
+      "known_prime_factors": [
+        "3",
+        "31",
+        "37",
+        "3529",
+        "123127"
+      ],
+      "unfactored_cofactor_digits": 22
+    },
+    "22": {
+      "D_digits": 368,
+      "cofactor_is_one": false,
+      "forced_first_fiber_mass_digits": 752,
+      "full_level1_bound_digits_if_D_split": 1120,
+      "known_factor_digit_lengths": [
+        6
+      ],
+      "known_prime_factors": [
+        "828277"
+      ],
+      "unfactored_cofactor_digits": 362
+    },
+    "24": {
+      "D_digits": 401,
+      "cofactor_is_one": false,
+      "forced_first_fiber_mass_digits": 819,
+      "full_level1_bound_digits_if_D_split": 1220,
+      "known_factor_digit_lengths": [
+        43,
+        25,
+        4
+      ],
+      "known_prime_factors": [
+        "4951",
+        "3772162179805889112204931",
+        "1730263451729489729947159213315224702803351"
+      ],
+      "unfactored_cofactor_digits": 331
+    },
+    "28": {
+      "D_digits": 468,
+      "cofactor_is_one": false,
+      "forced_first_fiber_mass_digits": 953,
+      "full_level1_bound_digits_if_D_split": 1420,
+      "known_factor_digit_lengths": [
+        2
+      ],
+      "known_prime_factors": [
+        "59"
+      ],
+      "unfactored_cofactor_digits": 466
+    },
+    "30": {
+      "D_digits": 502,
+      "cofactor_is_one": false,
+      "forced_first_fiber_mass_digits": 1019,
+      "full_level1_bound_digits_if_D_split": 1520,
+      "known_factor_digit_lengths": [],
+      "known_prime_factors": [],
+      "unfactored_cofactor_digits": 502
+    },
+    "36": {
+      "D_digits": 602,
+      "cofactor_is_one": false,
+      "forced_first_fiber_mass_digits": 1220,
+      "full_level1_bound_digits_if_D_split": 1821,
+      "known_factor_digit_lengths": [
+        5
+      ],
+      "known_prime_factors": [
+        "26641"
+      ],
+      "unfactored_cofactor_digits": 597
+    },
+    "4": {
+      "D_digits": 67,
+      "cofactor_is_one": true,
+      "forced_first_fiber_mass_digits": 151,
+      "full_level1_bound_digits_if_D_split": 218,
+      "known_factor_digit_lengths": [
+        43,
+        25
+      ],
+      "known_prime_factors": [
+        "3772162179805889112204931",
+        "1730263451729489729947159213315224702803351"
+      ],
+      "unfactored_cofactor_digits": 1
+    },
+    "40": {
+      "D_digits": 669,
+      "cofactor_is_one": false,
+      "forced_first_fiber_mass_digits": 1353,
+      "full_level1_bound_digits_if_D_split": 2022,
+      "known_factor_digit_lengths": [
+        4
+      ],
+      "known_prime_factors": [
+        "5741"
+      ],
+      "unfactored_cofactor_digits": 665
+    },
+    "42": {
+      "D_digits": 702,
+      "cofactor_is_one": false,
+      "forced_first_fiber_mass_digits": 1420,
+      "full_level1_bound_digits_if_D_split": 2122,
+      "known_factor_digit_lengths": [],
+      "known_prime_factors": [],
+      "unfactored_cofactor_digits": 702
+    },
+    "46": {
+      "D_digits": 769,
+      "cofactor_is_one": false,
+      "forced_first_fiber_mass_digits": 1554,
+      "full_level1_bound_digits_if_D_split": 2322,
+      "known_factor_digit_lengths": [],
+      "known_prime_factors": [],
+      "unfactored_cofactor_digits": 769
+    },
+    "52": {
+      "D_digits": 869,
+      "cofactor_is_one": false,
+      "forced_first_fiber_mass_digits": 1754,
+      "full_level1_bound_digits_if_D_split": 2623,
+      "known_factor_digit_lengths": [
+        6,
+        5
+      ],
+      "known_prime_factors": [
+        "38903",
+        "987391"
+      ],
+      "unfactored_cofactor_digits": 859
+    },
+    "6": {
+      "D_digits": 101,
+      "cofactor_is_one": true,
+      "forced_first_fiber_mass_digits": 218,
+      "full_level1_bound_digits_if_D_split": 318,
+      "known_factor_digit_lengths": [
+        82,
+        13,
+        5,
+        2
+      ],
+      "known_prime_factors": [
+        "43",
+        "12377",
+        "5722211438623",
+        "5475277541726238405125259342322504969443195573355870434824945080462384094169397859"
+      ],
+      "unfactored_cofactor_digits": 1
+    },
+    "60": {
+      "D_digits": 1003,
+      "cofactor_is_one": false,
+      "forced_first_fiber_mass_digits": 2022,
+      "full_level1_bound_digits_if_D_split": 3024,
+      "known_factor_digit_lengths": [
+        3,
+        2
+      ],
+      "known_prime_factors": [
+        "61",
+        "367"
+      ],
+      "unfactored_cofactor_digits": 998
+    },
+    "8": {
+      "D_digits": 134,
+      "cofactor_is_one": false,
+      "forced_first_fiber_mass_digits": 284,
+      "full_level1_bound_digits_if_D_split": 418,
+      "known_factor_digit_lengths": [
+        6,
+        6,
+        4,
+        3,
+        2,
+        2,
+        1
+      ],
+      "known_prime_factors": [
+        "3",
+        "31",
+        "37",
+        "883",
+        "3529",
+        "123127",
+        "590077"
+      ],
+      "unfactored_cofactor_digits": 113
+    }
+  },
+  "price_closed": [],
+  "price_ibranch": {
+    "52": {
+      "F": [
+        "2554766986187658885401253887608129",
+        "2111377674535255285545615254209921"
+      ],
+      "Q_formula": "max(5, 2*t^i - 1)  (q = 1 mod 4 and q = -1 mod t^i)",
+      "alpha1_closed_i": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "alpha1_floors": {
+        "0": 2589,
+        "1": 2572,
+        "10": 2422,
+        "11": 2405,
+        "12": 2388,
+        "13": 2372,
+        "14": 2355,
+        "15": 2338,
+        "16": 2321,
+        "17": 2305,
+        "18": 2288,
+        "19": 2271,
+        "2": 2555,
+        "20": 2255,
+        "21": 2238,
+        "22": 2221,
+        "23": 2205,
+        "24": 2188,
+        "25": 2171,
+        "26": 2154,
+        "27": 2138,
+        "28": 2121,
+        "29": 2104,
+        "3": 2539,
+        "30": 2088,
+        "31": 2071,
+        "32": 2054,
+        "33": 2038,
+        "34": 2021,
+        "35": 2004,
+        "36": 1987,
+        "37": 1971,
+        "38": 1954,
+        "39": 1937,
+        "4": 2522,
+        "40": 1921,
+        "41": 1904,
+        "42": 1887,
+        "43": 1870,
+        "44": 1854,
+        "45": 1837,
+        "46": 1820,
+        "47": 1804,
+        "48": 1787,
+        "49": 1770,
+        "5": 2505,
+        "50": 1754,
+        "51": 1737,
+        "6": 2489,
+        "7": 2472,
+        "8": 2455,
+        "9": 2438
+      },
+      "alpha1_open_i": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "alpha_ge5_closed_i": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "alpha_ge5_open_i": [],
+      "alpha_split": "Euler exponent alpha = 1 mod 4, so alpha = 1 or alpha >= 5; alpha <= 3433 because 5^3434 > 10^2400",
+      "bound_alpha1": "N >= 11^16 * t^f * Q(i) * t^(2(d-i)) / F",
+      "bound_alpha_ge5": "N >= 11^16 * t^f * Q(i)^5 * t^(2(d-i)) / F",
+      "d": 51,
+      "e_equals_i": "e = v_t(sigma(q^alpha)) = i because (alpha+1)/2 <= 1717 < t",
+      "i_domain": "0 <= i <= d; i > d contradicts the t-supply identity",
+      "loss_candidates": [
+        "121"
+      ],
+      "verdict": "only alpha=1 with i in [12,51] remains open at f=52"
+    },
+    "60": {
+      "F": [
+        "2554766986187658885401253887608129",
+        "2111377674535255285545615254209921"
+      ],
+      "Q_formula": "max(5, 2*t^i - 1)  (q = 1 mod 4 and q = -1 mod t^i)",
+      "alpha1_closed_i": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "alpha1_floors": {
+        "0": 2990,
+        "1": 2973,
+        "10": 2823,
+        "11": 2806,
+        "12": 2789,
+        "13": 2772,
+        "14": 2756,
+        "15": 2739,
+        "16": 2722,
+        "17": 2706,
+        "18": 2689,
+        "19": 2672,
+        "2": 2956,
+        "20": 2656,
+        "21": 2639,
+        "22": 2622,
+        "23": 2605,
+        "24": 2589,
+        "25": 2572,
+        "26": 2555,
+        "27": 2539,
+        "28": 2522,
+        "29": 2505,
+        "3": 2940,
+        "30": 2489,
+        "31": 2472,
+        "32": 2455,
+        "33": 2438,
+        "34": 2422,
+        "35": 2405,
+        "36": 2388,
+        "37": 2372,
+        "38": 2355,
+        "39": 2338,
+        "4": 2923,
+        "40": 2321,
+        "41": 2305,
+        "42": 2288,
+        "43": 2271,
+        "44": 2255,
+        "45": 2238,
+        "46": 2221,
+        "47": 2205,
+        "48": 2188,
+        "49": 2171,
+        "5": 2906,
+        "50": 2154,
+        "51": 2138,
+        "52": 2121,
+        "53": 2104,
+        "54": 2088,
+        "55": 2071,
+        "56": 2054,
+        "57": 2038,
+        "58": 2021,
+        "59": 2004,
+        "6": 2889,
+        "7": 2873,
+        "8": 2856,
+        "9": 2839
+      },
+      "alpha1_open_i": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "alpha_ge5_closed_i": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "alpha_ge5_open_i": [],
+      "alpha_split": "Euler exponent alpha = 1 mod 4, so alpha = 1 or alpha >= 5; alpha <= 3433 because 5^3434 > 10^2400",
+      "bound_alpha1": "N >= 11^16 * t^f * Q(i) * t^(2(d-i)) / F",
+      "bound_alpha_ge5": "N >= 11^16 * t^f * Q(i)^5 * t^(2(d-i)) / F",
+      "d": 59,
+      "e_equals_i": "e = v_t(sigma(q^alpha)) = i because (alpha+1)/2 <= 1717 < t",
+      "i_domain": "0 <= i <= d; i > d contradicts the t-supply identity",
+      "loss_candidates": [
+        "121"
+      ],
+      "verdict": "only alpha=1 with i in [36,59] remains open at f=60"
+    }
+  },
+  "price_retraction": {
+    "audit_finding": "for even f the Euler prime is external, so i = v_t(q+1) can be nonzero; the correct bound is 11^16 t^f Q(i) t^(2(d-i))/F with Q(i)=max(5,2t^i-1), which only closes i <= 11 (f=52) and i <= 35 (f=60) in the alpha=1 branch",
+    "old_claim_data": {
+      "note": "the old fixed-Euler-only floors were 2588 (f=52) and 2989 (f=60); they correspond to i=0 and are not a proof of closure",
+      "price_closed": [
+        52,
+        60
+      ]
+    },
+    "retracted_claim": "52 and 60 were claimed closed by the weight-two t-price in the fixed-Euler form",
+    "status": "RETRACTED; f=52 and f=60 are NOT closed"
+  },
+  "recovered_from": "ElevenThirteen/ForestCoverage.json + Nested.md (exact lists) and Forests.json.gz / Second packets",
+  "residual_16_retracted": [
+    1,
+    2,
+    4,
+    6,
+    8,
+    12,
+    16,
+    18,
+    22,
+    24,
+    28,
+    30,
+    36,
+    40,
+    42,
+    46
+  ],
+  "residual_18": [
+    1,
+    2,
+    4,
+    6,
+    8,
+    12,
+    16,
+    18,
+    22,
+    24,
+    28,
+    30,
+    36,
+    40,
+    42,
+    46,
+    52,
+    60
+  ],
+  "residual_22": [
+    1,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    13,
+    16,
+    18,
+    22,
+    24,
+    25,
+    26,
+    28,
+    30,
+    36,
+    40,
+    42,
+    46,
+    52,
+    60
+  ],
+  "role": "claims bundle; Verify11X16.py is the independent acceptance entry point",
+  "schema": "overnight11-16/partial-first-fiber/v2",
+  "scope": {
+    "canonical_absences": [
+      19,
+      7
+    ],
+    "closed_here": "25 prior forests (from Forests.json.gz) + 4 nested packets (10,13,25,26) independently replayed",
+    "covered_first_fibers": 29,
+    "exponent": 16,
+    "first_pivot_relation": "sigma(11^16) = 50544702849929377 = t",
+    "forced_first_pivot": "50544702849929377",
+    "key_status": "key (11,16) / shard P11_I00005 NOT closed",
+    "not_closed": "the residual 18 first exponents (see residual_18). The earlier claim that 52 and 60 are closed is RETRACTED (fixed-Euler price applied to an external Euler prime); only alpha>=5 and alpha=1 with small i are excluded there (see price_ibranch).",
+    "residual_count": 18,
+    "root": 11,
+    "value_bound": "N < 10^2400"
+  },
+  "t_pratt": {
+    "T": "50544702849929377",
+    "T_minus_1_factors": [
+      [
+        2,
+        5,
+        5
+      ],
+      [
+        3,
+        1,
+        2
+      ],
+      [
+        11,
+        1,
+        2
+      ],
+      [
+        17,
+        1,
+        2
+      ],
+      [
+        61,
+        1,
+        2
+      ],
+      [
+        7321,
+        1,
+        2
+      ],
+      [
+        6304673,
+        1,
+        2
+      ]
+    ]
+  },
+  "title": "Canonical (11,16): independent replay of 25 accepted + 4 nested first fibers; corrected external-Euler i-branch for the weight-two t-price; exact residual 18"
+}

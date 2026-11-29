@@ -1,0 +1,68 @@
+{
+ "blocks": {
+  "phi17": "Q(104d)*R(42d), both probable prime",
+  "phi29": "U(24d)*composite(231d)",
+  "phi3_known": true,
+  "phi9_known": true
+ },
+ "domain": {
+  "complete_firsts": [
+   1,
+   18
+  ],
+  "entries": 221,
+  "remaining_firsts": [
+   2,
+   8,
+   16,
+   28
+  ]
+ },
+ "fibers": {
+  "16": {
+   "D_digits": 490,
+   "X_digits": 499,
+   "floor": 1014,
+   "known_D_digits": 4,
+   "owners": 28,
+   "roots": 1,
+   "unaccounted_D_digits": 486
+  },
+  "2": {
+   "D_digits": 363,
+   "X_digits": 372,
+   "floor": 1147,
+   "known_D_digits": 22,
+   "owners": 225,
+   "roots": 5,
+   "unaccounted_D_digits": 341
+  },
+  "28": {
+   "D_digits": 598,
+   "X_digits": 607,
+   "floor": 1232,
+   "known_D_digits": 4,
+   "owners": 28,
+   "roots": 1,
+   "unaccounted_D_digits": 595
+  },
+  "8": {
+   "D_digits": 416,
+   "X_digits": 426,
+   "floor": 1357,
+   "known_D_digits": 47,
+   "owners": 238,
+   "roots": 8,
+   "unaccounted_D_digits": 369
+  }
+ },
+ "prefix": {
+  "CB_composite": true,
+  "CB_digits": 341,
+  "S19_digits": 353,
+  "v_1109": 1,
+  "v_t": 1
+ },
+ "snapshot_sha256": "465f634266b09396ad751f23054fba6f5263348c990963a65928f27f201e5105",
+ "triage_sha256": "bdf8f9fdd1e0d562050df5b1597a9ef5a7fc23c0980f006775470598ea24dc95"
+}
