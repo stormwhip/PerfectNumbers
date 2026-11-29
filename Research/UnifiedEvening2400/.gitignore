@@ -1,4 +1,19 @@
 # Local discovery toolchain, not a mathematical proof input.
 /B/Discovery/
+/TwoPivots/Native/
+*.exe
+*.deb
+/Hybrid/Scratch/
+/Hybrid/Intense/
+/Hybrid/Partitions/
+/Hybrid/Deep/
+/Hybrid/Final*/
+/Hybrid/Swap/
+/Hybrid/Tree276-*.json
+/Hybrid/Grow*.json
+/Hybrid/AddedChains*.json
+/Hybrid/Extra276.json
+/Hybrid/Trace*.json
+/F/Rough*/
 __pycache__/
 *.pyc
