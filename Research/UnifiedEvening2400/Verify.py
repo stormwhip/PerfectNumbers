@@ -20,7 +20,7 @@ GROUPS={
  'abundance':['D/All.py','F/ThreeHighAudit.py','F/FourHighAudit.py','F/FiveHighAudit.py'],
  'lattice':['Lattice/Check.py','Lattice/SmallKeys/Check.py'],
  'targets':['A/VerifyAll.py'],
- 'twopivots':['TwoPivots/VerifyAll.py'],
+ 'twopivots':['TwoPivots/VerifyAll.py','RemainingSix.py'],
  'negative':['Tamper.py'],
 }
 def run(path,*args):
