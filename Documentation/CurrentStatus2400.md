@@ -16,7 +16,7 @@
 
 负结果：`(3,12)` 三终端支、`(3,6)` 五分支（含 `e=36` 见证族）与 `(11,18)` 的 21 条残余首指数均已精确重建但未闭合；`(19,276)` 余首值 2、8、16、28 受 341 位匿名合数 `CB` 的因式分解阻断；`(31,2)` 为 **NO-GO**（0/12 可认证；h=172 差 66 位、h=280 发现侧差 163 位；h=192 结构性上界 `~10^978`），但本轮产出可复用仓库内 ECPP/AGK 生成器 `EcppGen.py`（104 条新链）。[过夜综合报告](../Research/AstraFinalAfternoon2400/Overnight2400/REPORT.md) · [(7,34) 封包报告](../Research/AstraFinalAfternoon2400/Overnight7ThirtyFour/REPORT.md) · [(19,46) 报告](../Research/AstraFinalAfternoon2400/Overnight1946/REPORT.md) · [(19,276) 障碍图](../Research/AstraFinalAfternoon2400/Overnight19276/Report.md) · [(31,2) 最终报告](../Research/AstraFinalAfternoon2400/Overnight31Two/REPORT.md)
 
-基础设施：仓库级引用审计发现 417 个缺失本地目标（389 discovery-only / 21 cosmetic / 7 verifier-missing，其中 S0 为统一入口 `Research/AstraFinalAfternoon2400/Verify.py` 因缺少 `Audit/Check31Masks.py` 而损坏，S2 为 5 个缺失回放程序）；本地 WSL checkfacts 银行工具与因子转储给出 72 个残余纤维中 14 个完全分解的强制 `D`（`(7,34)` 的强制基 `77192844961` 不在银行中）。[证据审计](../Research/AstraFinalAfternoon2400/OvernightEvidenceAudit/Report.md) · [银行转储说明](../Research/AstraFinalAfternoon2400/OvernightEvidenceAudit/bank/READMEBank.md)
+基础设施：仓库级引用审计发现 417 个缺失本地目标（389 discovery-only / 21 cosmetic / 7 verifier-missing，其中 S0 为统一入口 `Research/AstraFinalAfternoon2400/Verify.py` 因缺少 `Audit/Check31Masks.py` 而损坏，S2 为 5 个缺失回放程序）；本地 WSL checkfacts 银行工具与因子转储给出 72 个残余纤维中 14 个完全分解的强制 `D`（`(7,34)` 的强制基 `77192844961` 不在银行中）。[证据审计](../Research/AstraFinalAfternoon2400/OvernightEvidenceAudit/Report.md) · [银行转储说明](../Research/AstraFinalAfternoon2400/OvernightEvidenceAudit/Bank/READMEBank.md)
 
 ## 2026-11-28：理论研究 PR #13、#14 已合并
 

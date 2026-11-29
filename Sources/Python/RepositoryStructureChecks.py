@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from posixpath import dirname, normpath
 import re
 import subprocess
 import sys
@@ -63,12 +64,20 @@ def resolve_href(source: str, href: str) -> Path | None:
     relative = unquote(parsed.path)
     if not relative:
         return None
-    return (ROOT / source).parent.joinpath(relative).resolve()
+    return (ROOT / source).parent / relative
 
 
 def main() -> int:
     failures: list[str] = []
     paths = tracked_files()
+    # Git stores exact path spelling even on case-insensitive worktrees. Only
+    # accept published targets, not untracked files or case-folded aliases.
+    published = set(paths) | {"."}
+    for rel in paths:
+        parent = dirname(rel)
+        while parent and parent not in published:
+            published.add(parent)
+            parent = dirname(parent)
     for rel in paths:
         segments = rel.split("/")
         for idx, segment in enumerate(segments):
@@ -104,10 +113,12 @@ def main() -> int:
             target = resolve_href(rel, href)
             if target is None:
                 continue
-            if not target.is_relative_to(ROOT):
+            resolved = target.resolve()
+            if not target.is_relative_to(ROOT) or not resolved.is_relative_to(ROOT):
                 failures.append(f"link escapes repository: {rel}: {href}")
-            elif not target.exists():
-                failures.append(f"missing local link: {rel}: {href}")
+            elif (normpath(target.relative_to(ROOT).as_posix()) not in published
+                  or not target.exists()):
+                failures.append(f"missing, untracked or mis-cased local link: {rel}: {href}")
 
     if failures:
         for item in failures:
