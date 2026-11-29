@@ -4,12 +4,14 @@
 
 ## 合并证明与文档归档
 
+- [UnifiedEvening2400](../Research/UnifiedEvening2400/Readme.md)：PR #17 完整键、条件域、[主线余集](../Research/UnifiedEvening2400/OpenFrontier.json)、[投影检查](../Research/UnifiedEvening2400/CheckPublishedFrontier.py)与[复验入口](../Research/UnifiedEvening2400/Verify.py)。历史 Astra 账本保持原始字节，坐标命名与哈希固定封包暂保留。
+
 - [LiteratureBreakthrough2400](../Research/LiteratureBreakthrough2400/ResearchReport.md)：PR #15 的第三轮理论、纸面审计和待复验清单。
-- [过夜综合报告](../Research/AstraFinalAfternoon2400/Overnight2400/REPORT.md)：PR #16 的 19 条条件记录、封包、撤回及障碍；[重命名映射](../Research/AstraFinalAfternoon2400/Overnight2400/RenameMap.md)保存历史路径对应，[证据审计](../Research/AstraFinalAfternoon2400/OvernightEvidenceAudit/Report.md)保存缺失目标清单。现行账本为 867 条条件和 3 条完整键记录。
+- [过夜综合报告](../Research/AstraFinalAfternoon2400/Overnight2400/REPORT.md)：PR #16 的 19 条条件记录、封包、撤回及障碍；[重命名映射](../Research/AstraFinalAfternoon2400/Overnight2400/RenameMap.md)保存历史路径对应，[证据审计](../Research/AstraFinalAfternoon2400/OvernightEvidenceAudit/Report.md)保存缺失目标清单。冻结历史账本为 867 条条件和 3 条完整键记录。
 
 - [UnitBalance2400](../Research/UnitBalance2400/Readme.md) 与 [JointConservation2400](../Research/JointConservation2400/ResearchReport.md) 保存 PR #13、#14 纯理论成果及[合并审阅](../Research/JointConservation2400/MergeReview.md)，不改正式覆盖账本。
 
-- [AstraFinalAfternoon2400](../Research/AstraFinalAfternoon2400/Proof.md) 保存 PR #12 的三个完整精确键、活动条件账本、当前逐片余集和独立核验入口；[Kimi 撤回记录](../Research/KimiFrontier/November28/Retraction.md) 保存 PR #11 数学覆盖审计。
+- [AstraFinalAfternoon2400](../Research/AstraFinalAfternoon2400/Proof.md) 保存 PR #12 的三个完整精确键、冻结条件账本、历史逐片余集和独立核验入口；[Kimi 撤回记录](../Research/KimiFrontier/November28/Retraction.md) 保存 PR #11 数学覆盖审计。
 
 - [总证明](Proof2400.md)汇总数学推导和复验入口。[FinalNight2400](../Research/FinalNight2400/Proof.md)、[逐片余集](../Research/FinalNight2400/OpenFrontier.json)及[复验入口](../Research/FinalNight2400/Verify.py)记录 PR #10 历史冻结前沿；[Gemini 增量](../Research/GeminiFrontier/Review.md)保留冻结基线；[夜间证书索引](../Research/Night2400/README.md)保留历史快照。[晚间证明](../Research/FinalSprint/Proof.md)和[冻结账本](../Research/FinalSprint/Delta.json)给出本批的输入。[Session20261126](../Research/Session20261126/Readme.md)、[Midday](../Research/Midday/README.md)、[EveningMerge](../Research/EveningMerge/VerifyFrontier.py)及[NightMerge](../Research/NightMerge/ParallelReplay.py)保存历史批次。
 
@@ -33,10 +35,11 @@ PerfectNumbers/
 ├── Records/                            # 里程碑、历史实验、验收清单
 ├── References/                         # 原始论文及参考资料
 ├── Research/
+│   ├── UnifiedEvening2400/            # PR #17 两个完整键、当前余集及批量条件证书
 │   ├── UnitBalance2400/               # 第一轮理论：单位守恒、回边与平方余量
 │   ├── LiteratureBreakthrough2400/     # 第三轮理论、文献、验证计划
 │   ├── JointConservation2400/         # 第二轮理论、联合势、共享来源及独立审阅
-│   ├── AstraFinalAfternoon2400/        # PR #12 当前完整键、活动账本、余集及复验
+│   ├── AstraFinalAfternoon2400/        # PR #12 历史完整键、冻结账本、余集及复验
 │   ├── KimiFrontier/                   # PR #11 撤回审计及历史记录
 │   ├── FinalNight2400/                 # PR #10 证明、条件账本、余集及复验
 │   ├── GeminiFrontier/                 # 冻结主线逐片余集、审阅及复验

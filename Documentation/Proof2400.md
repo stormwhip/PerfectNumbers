@@ -4,7 +4,9 @@
 
 记 $B=10^{2400}$，$\sigma(n)=\sum_{d\mid n}d$，$I(n)=\sigma(n)/n$，$v_p(n)$ 为 $p$-赋值，$\operatorname{odd}(n)=n/2^{v_2(n)}$。以下取 $N$ 为满足 $\sigma(N)=2N$ 且 $N\le B$ 的假想奇数。由 Euler 结构，$N=q^aM^2$，其中 $q$ 为素数、$q\nmid M$ 且 $q\equiv a\equiv1\pmod4$。
 
-**命题 1（当前已证明范围）。** 与八根均互素的情形满足 $\log_{10}N\ge4183.209493$，见[独立证书](../Research/Session20261122/Python/TerminalCertificate.py)。含根类共 3,072 个规范分片，main 已有 **3,031 个闭合，41 个开放**；开放分片含 **50 个不同的 $(p,e)$**。根 5 与根 17 的规范类均已闭合。见[逐片余集](../Research/AstraFinalAfternoon2400/OpenFrontier.json)及[逐根分布](CurrentStatus2400.md)。
+**命题 1（当前已证明范围）。** 与八根均互素的情形满足 $\log_{10}N\ge4183.209493$，见[独立证书](../Research/Session20261122/Python/TerminalCertificate.py)。含根类共 3,072 个规范分片，main 已有 **3,033 个闭合，39 个开放**；开放分片含 **48 个不同的 $(p,e)$**。根 5 与根 17 的规范类均已闭合。见[逐片余集](../Research/UnifiedEvening2400/OpenFrontier.json)及[逐根分布](CurrentStatus2400.md)。
+
+**11 月 29 日晚间增量命题（PR #17）。** 对任何奇完全数 \(N\)，若 \(v_{19}(N)\in\{222,276\}\)，则 \(N>10^{2400}\)。根 19 为规范根序第一项。两个完整键均覆盖真实指数、Euler 全部位置、历史分支与严格尺寸尾；前者五个最终整数下界严格超界，后者经 15 个分割点覆盖 374 个新增末端。分别见[222 完整证明](../Research/UnifiedEvening2400/F/Full19.md)与[276 完整证明](../Research/UnifiedEvening2400/F/Full276.md)。从冻结余集精确移除两键后，恰清空两个单键片。其余条件域见[新证明与方法索引](../Research/UnifiedEvening2400/Proof.md)，不增加整键计数。合并审阅独立重算集合差，算术引用原冷重放回执。[审阅](../Research/UnifiedEvening2400/MergeReview.md)。
 
 **11 月 29 日条件增量（PR #15、#16）。** 第三轮理论的高底见证集、三高归约和返流必要条件见[理论报告](../Research/LiteratureBreakthrough2400/ResearchReport.md)。过夜批次登记 19 条条件记录，涉及 $(7,34),(31,268),(3,856),(19,222),(11,16),(19,46)$；不新增完整键，逐片余集不变。完整条件及算术回执见[过夜总报告](../Research/AstraFinalAfternoon2400/Overnight2400/REPORT.md)与[账本](../Research/AstraFinalAfternoon2400/Results.json)。其中 $(11,16)$ 原整纤维声明已撤回，仅保留修正的外部 Euler 子域。本次合并复核账本增量与证据路径，未重新执行全部算术。
 
@@ -290,3 +292,13 @@ $$
 ## 11 月 28 日后续条件证明
 
 在规范禁素与精确前缀条件下，(7,16)、(7,18)、(19,222)、(19,276) 共取得 143 个局部子域排除。联合定价的补充引理以有效长度的最小公倍数分配指数预算，覆盖十九的阶 9、第二目标的高阶及 LTE；另由 Euler 平方原子和同源消去验收 H/G，并以互素有效长度证明 E 的双目标乘积定价。见[完整补证与审阅](../Research/GeminiFrontier/November28/Review.md)及[精确整数复验](../Research/GeminiFrontier/November28/ReviewVerify.py)。完整键仍开放，3029/3072 的全局投影保持不变。
+
+## PR #17 主线复验
+
+```sh
+python -I -S -B Research/UnifiedEvening2400/CheckPublishedFrontier.py
+python -I -S -B Research/UnifiedEvening2400/Verify.py ledger negative
+python -I -S -B Research/UnifiedEvening2400/Verify.py full19 full276
+```
+
+投影检查与算术门禁分离；全历史回放与 72 小时验收仍需执行。[依赖及范围](../Research/UnifiedEvening2400/ReplayScope.md)。

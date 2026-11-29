@@ -4,17 +4,17 @@
 
 ## 问题 1　穷尽现行前沿
 
-**已知。** 八根互素类已排除。令 $A_s$ 为[逐片余集](../Research/AstraFinalAfternoon2400/OpenFrontier.json) 的 `ShardRemainders` 中分片 $s$ 的剩余指数集合。main 的 3,072 片中已有 **3,031** 片闭合，**41** 片满足 $A_s\ne\varnothing$；去重后有 **50** 个 $(p,e)$。
+**已知。** 八根互素类已排除。令 $A_s$ 为[逐片余集](../Research/UnifiedEvening2400/OpenFrontier.json) 的 `ShardRemainders` 中分片 $s$ 的剩余指数集合。main 的 3,072 片中已有 **3,033** 片闭合，**39** 片满足 $A_s\ne\varnothing$；去重后有 **48** 个 $(p,e)$。
 
 **求证。** 对每个上述 $(p,e)$，在规范根 $p$ 及 $p^e\parallel N$ 的条件下推出矛盾。整除型分片对 $e+1$ 的条件是 $d+1\mid e+1$，精确型要求 $e=d$。证明可以共享，但每个分片须覆盖其整个 $A_s$。
 
-最新三个完整排除键见[证明索引](../Research/AstraFinalAfternoon2400/Proof.md)。条件结果及精确子域见[检查点](../Research/AstraFinalAfternoon2400/Checkpoint.md)和[活动账本](../Research/AstraFinalAfternoon2400/Results.json)。
+最新两个完整排除键 $(19,222),(19,276)$ 见[证明索引](../Research/UnifiedEvening2400/Proof.md)。最新条件域见[覆盖矩阵](../Research/UnifiedEvening2400/MethodCoverage.md)与[叠加账本](../Research/UnifiedEvening2400/Results.json)。
 
 ## 问题 2　支持分割与拼接
 
 **历史统计。** 在当时的 244 个实际指数上，SupportSplit 筛后余 6,556 个 $(p,e,H)$。合并晚间前已排除的完整指数、389 个条件证书及命中集 $\{3,5,17,19\}$ 后，[冻结支持位图](../Research/Session20261126/OpenSupport.json)余 3,259 个组合。再应用[990 的无五引理](../Research/Session20261126/NoFive990/Readme.md)，当时余 3,257 个。这些不是现行支持数。
 
-**现行范围。** 对问题 1 的 50 个待证键研究支持分割。$(19,316)$ 与 $(7,28)$ 已由[夜间证书](../Research/Night2400/README.md)覆盖所有合法支持和分支，可用作拼接的复验实例。
+**现行范围。** 对问题 1 的 48 个待证键研究支持分割。$(19,316)$ 与 $(7,28)$ 已由[夜间证书](../Research/Night2400/README.md)覆盖所有合法支持和分支，可用作拼接的复验实例。
 
 **求证。** 对某个 $(p,e)$ 的每个剩余 $H$，在 $q\mid N$（$q\in H$）与 $q\nmid N$（$q\in S_8\setminus H$）下给出矛盾证书，其中 $S_8=\{19,7,11,31,13,3,5,17\}$。分支若取 $v_q(N)$ 的有限精确前缀，须覆盖所有相容指数及其完整尾段。
 
@@ -34,7 +34,7 @@
 
 **回归对照。** 1162 的[完整覆盖](../Research/Session20261126/Joint/Additional.md)与[旧候选审计](../Research/P3I00193Review/Readme.md)说明共用因子为何必须核账；1108 有[完整独立验收](../Research/Session20261126/Joint1108/Readme.md)。晚间完成的 [970](../Research/FinalSprint/Full970.md)、[990](../Research/FinalSprint/Proof990.md)也仅覆盖各自的精确指数，不能移用到 856。
 
-**第三轮与过夜余域。** $(31,268)$ 须覆盖三高剩余及四高以上的全部指数；$(7,34)$ 的十个开放首纤维为 $1,4,6,10,16,18,22,24,28,30$；$(3,856)$ 的外部一次 Euler 短窗仍有 $(m,s)=(17,827)$；$(11,16)$ 须保留修正后未排除的外部 Euler 区间。见[理论计划](../Research/LiteratureBreakthrough2400/VerificationPlan.md)与[过夜总报告](../Research/AstraFinalAfternoon2400/Overnight2400/REPORT.md)。
+**现行余域。** $(19,358)$ 剩余末底 463 指数 2、4、8；$(19,432)$ 余 5+7 个精确深前缀；$(31,268)$ 继续覆盖全部未排高底层；$(3,856)$ E3 一次 Euler 内外来源共同排除深度 680–723，其余见[逐键覆盖矩阵](../Research/UnifiedEvening2400/MethodCoverage.md)。
 
 ## 问题 5　最终独立验收
 
@@ -46,10 +46,10 @@
 
 历史 $(19,58)$ 的 C10 子域已由[完整键回执](../Research/FinalNight2400/Audit/TenReceipt.md)覆盖，不再列作待证问题。
 
-**11 月 28 日接续域。** 最新接受域见[检查点](../Research/AstraFinalAfternoon2400/Checkpoint.md)。$(19,276)$ 首值 1、18 已由 PR #12 的新证明排除，仍余 2、8、16、28。PR #11 的[撤回候选](../Research/KimiFrontier/November28/Retraction.md)不作为依据。$(19,222)$ 剩余五个第三值及其他最新缺口见[下一步计划](NextPlan2400.md)。
+**已闭合历史任务。** $(19,222),(19,276)$ 已由 PR #17 的完整证书排除，不再列为研究缺口。历史撤回仍见[撤回说明](../Research/KimiFrontier/November28/Retraction.md)。
 
 ## 问题 6　联合守恒与共享来源
 
 **已知。** PR #13、#14 给出单位群同态、逐行丰度势、合并模数回边与共享乘子三次界，详见[第二轮理论](../Research/JointConservation2400/ResearchReport.md)及[独立审阅](../Research/JointConservation2400/MergeReview.md)。
 
-**求证。** 对每个困难前缀构造覆盖全部可选素幂和尾部的逐行联合势，严格推出尺寸超支或守恒矛盾。根 31 的最后 102 前缀须保留低坐标内部及外部 Euler；根 19 的五前缀须覆盖剩余 19 供给；根三的平方余量需排除整个相容参数域。
+**求证。** 对每个困难前缀构造覆盖全部可选素幂和尾部的逐行联合势，严格推出尺寸超支或守恒矛盾。根 31 的最后 102 前缀须保留低坐标内部及外部 Euler；根 19 的 358、432 精确余域须覆盖剩余 19 供给；根三的平方余量需排除整个相容参数域。

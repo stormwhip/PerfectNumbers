@@ -4,6 +4,10 @@
 
 This log separates **imported historical claims**, **directly observed experiments**, and **proof-checked results**. Dates use YYYY-MM-DD.
 
+## 2026-11-29 PR #17 合并审阅
+
+冻结基线 `e9e164c2`；审阅 `b8323b31`；合并 `dbecf654`。独立集合差核验两个单键片、39 个开放片、48 个不同键、31 个单键片、52 个片键关联；374 个末端回执标识唯一。审阅核心验证器及已提交冷重放日志；本次未重跑完整算术，GitHub 未返回 PR head 的 CI 状态。保留历史原始字节与证书路径。[合并审阅](../Research/UnifiedEvening2400/MergeReview.md) · [主线余集](../Research/UnifiedEvening2400/OpenFrontier.json)。
+
 ## 2026-11-28 PR #13、#14 理论审阅
 
 两轮纯理论提交已依序合并。独立任意精度整数复算根 19 五前缀的 15 个余数、赋值、单位及 2677 条件下界；核查根 31 两块互素性、模 8、旧零坐标外位尺寸比较及根 31、7 的末端阈值。订正旧摘要关于 102 外部高次 Euler 的过宽结论。未运行历史验证器或搜索实验。无新增完整键、闭片，3031/3072 保持不变。[审阅](../Research/JointConservation2400/MergeReview.md)。
