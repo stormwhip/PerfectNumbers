@@ -4,15 +4,28 @@
 
 目标定理为：对每个奇完全数 $N$，均有 $N>10^{2400}$。
 
-main 当前状态（PR #11–#14 已合并）为 **`INCOMPLETE_FRONTIER`**。相对冻结基线 3029/3072，新增完整精确键 $(7,438)$、$(31,6)$、$(7,48)$，闭合两个分片；现为 **3031/3072**，仍有 **41 个开放分片、50 个精确键、33 个单指数分片**。全局下界尚未证明。[证明索引](Research/AstraFinalAfternoon2400/Proof.md) · [研究检查点](Research/AstraFinalAfternoon2400/Checkpoint.md) · [机器可读投影](Research/AstraFinalAfternoon2400/OpenFrontier.json) · [验收范围](Research/AstraFinalAfternoon2400/Validation.md)。PR #11 仅合并[撤回记录](Research/KimiFrontier/November28/Retraction.md)，不计新增证明。
+## 当前状态
 
-## 最新理论研究（PR #13、#14）
+**`INCOMPLETE_FRONTIER`**（2026-11-29，PR #11–#16 已合并）。目标下界尚未证明。
 
-两轮理论研究均已合并。新增回边赋值界、赋值—单位—丰度联合对偶、共享来源三次界、圆分块奇偶修正及平方余量方程；对 $(31,456),(31,466)$ 得 $v_{31}(q+1)\le401$，对 $(7,738)$ 得 $v_7(q+1)\le709$。根 19 的五前缀整数表已独立复算；其中四个前缀排除 2677 供给两份 19。根 31 的 $(31,268)$ 余域仍开放，旧全外位高次 Euler 摘要已订正。新增完整键和分片均为 0，不改变现行账本。
+| 规范分片 | 已闭合 | 开放 | 开放精确键 | 单键开放分片 |
+|---:|---:|---:|---:|---:|
+| 3072 | 3031 | 41 | 50 | 33 |
 
-[第一轮理论](Research/UnitBalance2400/Readme.md) · [第二轮理论](Research/JointConservation2400/ResearchReport.md) · [合并审阅](Research/JointConservation2400/MergeReview.md)
+现行[逐片余集](Research/AstraFinalAfternoon2400/OpenFrontier.json)与[活动账本](Research/AstraFinalAfternoon2400/Results.json)为统计依据。活动账本共 870 条，其中 867 条条件记录、3 条完整键记录；本轮仅新增 19 条条件记录，完整键与闭片增量均为零。
 
-**过夜增量（2026-11-29 凌晨）。** 前沿保持 **3031/3072、41 开放分片、50 精确键、33 单指数片**，新增完整键与新闭片均为 **0**；新增登记 **19** 条局部 `VERIFIED_CONDITIONAL`（最终账本 `Results.json` 870 = 867 条件 + 3 完整键；活动条件 848→867，+19）；`(31,268)` 九终端 `H=3,3|e_3+1,Euler=61` 子域与深度 58/53 整数陈述；`(3,856)` 乘子 `{1,5,17}` 的 `E3/α=1` 窗口，幸存 `(17,827)` 开放；`(19,222)` 两条平方根作用域奇偶条件；**修正后**的 `(11,16)` `f=52/60` `i`-分支），并撤回 v1 的 `(11,16)` 两条整纤维闭合（29/47 覆盖、18 残余）。`(7,34)` 已封 **v2 部分包**（11/21 首纤维严格排除，floor `10^2402…10^2682`，开放 `{1,4,6,10,16,18,22,24,28,30}`；键未闭合，整键闭合也清空 0 片）；`(19,46)` 登记 81 对联合价格排除；`(3,12)`、`(3,6)`（含 `e=36` 见证族）、`(11,18)` 仍开放；`(19,276)` 余首值 2、8、16、28 受 341 位匿名合数 `CB` 因式分解阻断；`(31,2)` 为 NO-GO（0/12 可认证；h=172 差 66 位、h=280 发现侧差 163 位；h=192 结构性上限 `~10^978`），但本轮产出可复用 ECPP 生成器 `EcppGen.py`（104 条新链）。基础设施审计另发现 417 个缺失本地目标（含 **S0**：统一入口 `Research/AstraFinalAfternoon2400/Verify.py` 在冻结 main 上因缺少 `Audit/Check31Masks.py` 而损坏，属**先行基线缺陷**，非过夜分支引入）与本地 WSL checkfacts 银行转储（72 个残余纤维中 14 个强制 `D` 完全分解；`(7,34)` 的基 `77192844961` 不在银行中）。详见[过夜综合报告](Research/AstraFinalAfternoon2400/Overnight2400/REPORT.md) · [(7,34) 封包报告](Research/AstraFinalAfternoon2400/Overnight7ThirtyFour/REPORT.md) · [(31,2) 最终报告](Research/AstraFinalAfternoon2400/Overnight31Two/REPORT.md) · [证据审计](Research/AstraFinalAfternoon2400/OvernightEvidenceAudit/Report.md) · [银行转储说明](Research/AstraFinalAfternoon2400/OvernightEvidenceAudit/Bank/READMEBank.md)。
+## 研究成果与证据索引
+
+| 研究 | 内容与验收范围 |
+|---|---|
+| [完整键证明](Research/AstraFinalAfternoon2400/Proof.md) | PR #12 完整排除三键，清空两个分片 |
+| [第一轮理论](Research/UnitBalance2400/Readme.md) · [第二轮理论](Research/JointConservation2400/ResearchReport.md) | 单位守恒、联合赋值与共享来源 |
+| [第三轮理论（PR #15）](Research/LiteratureBreakthrough2400/ResearchReport.md) · [纸面审计](Research/LiteratureBreakthrough2400/FinalAudit.md) | 小高底见证集、三高归约、内部返流；部分算术仍待冷重放 |
+| [过夜研究（PR #16）](Research/AstraFinalAfternoon2400/Overnight2400/REPORT.md) | (7,34) 排除 11/21 首纤维；(31,268)、(3,856)、(19,222)、(11,16)、(19,46) 局部结果 |
+| [证据审计](Research/AstraFinalAfternoon2400/OvernightEvidenceAudit/Report.md) · [因子库](Research/AstraFinalAfternoon2400/OvernightEvidenceAudit/Bank/READMEBank.md) | 历史缺失引用、因子库与复现障碍；Check31Masks.py 已补入 |
+| [撤回记录](Research/KimiFrontier/November28/Retraction.md) · [(11,16) 撤回](Research/AstraFinalAfternoon2400/Overnight1116/RETRACTION.md) | 保存失效论证及修正范围 |
+
+本次合并独立比较两份 JSON 账本：原有 851 条保持不变，新增 19 条均为条件结果，且其证明、证书、验证器、审阅文件均出现在 PR #16 变更清单中；逐片余集除条件计数外完全不变。算术验收沿用提交附带的独立审计回执；本次合并未运行完整冷重放。
 
 | 文档 | 内容 |
 |---|---|
