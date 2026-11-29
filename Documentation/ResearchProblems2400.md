@@ -34,6 +34,8 @@
 
 **回归对照。** 1162 的[完整覆盖](../Research/Session20261126/Joint/Additional.md)与[旧候选审计](../Research/P3I00193Review/Readme.md)说明共用因子为何必须核账；1108 有[完整独立验收](../Research/Session20261126/Joint1108/Readme.md)。晚间完成的 [970](../Research/FinalSprint/Full970.md)、[990](../Research/FinalSprint/Proof990.md)也仅覆盖各自的精确指数，不能移用到 856。
 
+**第三轮与过夜余域。** $(31,268)$ 须覆盖三高剩余及四高以上的全部指数；$(7,34)$ 的十个开放首纤维为 $1,4,6,10,16,18,22,24,28,30$；$(3,856)$ 的外部一次 Euler 短窗仍有 $(m,s)=(17,827)$；$(11,16)$ 须保留修正后未排除的外部 Euler 区间。见[理论计划](../Research/LiteratureBreakthrough2400/VerificationPlan.md)与[过夜总报告](../Research/AstraFinalAfternoon2400/Overnight2400/REPORT.md)。
+
 ## 问题 5　最终独立验收
 
 完整证书须覆盖八根互素类及 3,072 个含根分片。独立验证器须从冻结输入重建分支、因子条件与终端不等式，并输出可重算的分片并集。72 小时评估另需给出固定机器、证书快照、峰值资源和恢复实测。
