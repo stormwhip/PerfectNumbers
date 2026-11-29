@@ -1,5 +1,9 @@
 # 当前证明状态
 
+## 2026-11-29：PR #15、#16 合并审阅
+
+第三轮理论研究见[总报告](../Research/LiteratureBreakthrough2400/ResearchReport.md)与[纸面审计](../Research/LiteratureBreakthrough2400/FinalAudit.md)：423 项高底见证上界、三高归约、联合返流；不新增完整键。合并时独立比较账本：原 851 条记录无删改，新 19 条条件记录的四件套路径均在提交清单中，逐片余集除条件计数外完全一致。沿用原提交的算术回执，本次未完成独立冷重放。PR #16 最终提交已补入 [Check31Masks.py](../Research/AstraFinalAfternoon2400/Audit/Check31Masks.py)；下文的缺失入口描述为历史发现。
+
 ## 2026-11-29 凌晨：过夜条件增量与证据审计
 
 全局状态仍为 `INCOMPLETE_FRONTIER`：**3031/3072 闭合、41 个开放分片、50 个精确键、33 个单键开放分片**。本轮过夜**新增完整键 0、新闭片 0**；新增登记 **19** 条 `VERIFIED_CONDITIONAL` 条件排除（活动条件记录 848 → **867** 条；`Results.json` 870 = 867 条件 + 3 完整键）。本轮只登记局部条件，不作整键或分片投影。
