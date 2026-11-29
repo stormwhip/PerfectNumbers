@@ -55,7 +55,7 @@ def main():
                     split_counts[2]+=1;continue
                 assert 4*X*X*3*A*q**(a+3)*rest>9*B*B*U*A
                 split_counts[3]+=1
-    assert sum(split_counts)==2400
+    assert split_counts==[1484,916,0,0],split_counts
     print('PASS (31,2),331^400 exact; complete Euler windows',split_counts,'U ceil',U,'one excess label',flush=True)
 
 

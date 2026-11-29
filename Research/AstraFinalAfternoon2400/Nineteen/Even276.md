@@ -13,4 +13,4 @@ The checker independently rebuilds the first-pivot raw domain (70 live, tail 188
 python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/Nineteen/VerifyEven276.py
 ```
 
-The [cold verification](VerifyEven276.py) exited 0. This packet alone closes neither first fiber nor complete key nor shard; the separate [E18Upper.md](E18Upper.md) refines but does not close the remaining exact `f=18,q²` branch. No PR #11 result is used.
+The [cold verification](VerifyEven276.py) exited 0. This packet alone closes neither first fiber nor complete key nor shard; the unarchived historical `E18Upper.md` refined but did not close the remaining exact `f=18,q²` branch. The later [whole first-fiber proof](First18.md) closes `f=18` directly and does not rely on that refinement. No PR #11 result is used.

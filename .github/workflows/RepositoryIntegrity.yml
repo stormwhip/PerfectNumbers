@@ -8,6 +8,7 @@ on:
       - 'Records/**'
       - 'Readme.md'
       - 'Research/FinalSprint/**'
+      - 'Research/AstraFinalAfternoon2400/**'
       - 'Research/Night2400/**'
       - 'Research/GeminiFrontier/**'
       - 'Sources/Python/FinalSprintLedgerChecks.py'
@@ -32,8 +33,15 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The Astra projection independently reads its frozen Git baseline.
+          fetch-depth: 0
       - name: Verify PascalCase paths and Markdown links
         run: python3 Sources/Python/RepositoryStructureChecks.py
+      - name: Check Astra ledger, projection and independent Euler bounds
+        run: |
+          python3 -I -S -B Research/AstraFinalAfternoon2400/Verify.py ledger projection root31-x2-first400-independent
+          python3 -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/Audit/Check31Masks.py
       - name: Check FinalSprint packet hashes and exact shard projection
         run: python3 -I -S -B Sources/Python/FinalSprintLedgerChecks.py
       - name: Check Night2400 shard projection
