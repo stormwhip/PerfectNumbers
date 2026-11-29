@@ -773,13 +773,53 @@
   "pivot_packets": [],
   "additional_conditional_refs": [
    "TwoPivots/Ledger.json",
-   "TwoPivots/Review.md"
+   "TwoPivots/Review.md",
+   "TwoPivots/VerifyAll.py",
+   "RemainingSix.py"
   ],
   "registered_records": [
    {
     "kind": "scoped necessary condition / certificate set",
-    "scope": "967/968 two-pivot cells excluded. Sole (2,2) has six remaining deep paths; see last_children (not six additional pairs).",
-    "reference": "TwoPivots/Ledger.json"
+    "scope": "967/968 two-pivot cells excluded. The grid emits six deep paths at (2,2); the exact abundance test RemainingSix.py excludes their z=2 family, leaving z=12 and the final v463 in {2,4,8} with all listed ancestors.",
+    "reference": "TwoPivots/Ledger.json",
+    "replay": [
+     "TwoPivots/VerifyAll.py",
+     "RemainingSix.py"
+    ],
+    "postAbundanceRemaining": {
+     "cell": [
+      2,
+      2
+     ],
+     "exactPrefix": [
+      [
+       8584856467150423,
+       12
+      ],
+      [
+       324645287203809159386654709300291800177,
+       2
+      ],
+      [
+       211954071644251,
+       18
+      ],
+      [
+       184495308458869,
+       2
+      ],
+      [
+       1873,
+       2
+      ]
+     ],
+     "lastPivot": 463,
+     "lastExponents": [
+      2,
+      4,
+      8
+     ]
+    }
    }
   ],
   "note": "母格 91 个中，组合证书余 1 个有序精确对，逐对见 Ledger，不是两投影之积。",

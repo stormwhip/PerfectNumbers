@@ -32,7 +32,9 @@ def make():
     for k in subjects:
         z=tuple(map(int,k.split(':')));domain(z,'Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.','Pivots/'+k.replace(':','-')+'.json')
     domain((3,856),'E3 both source roles: all 44 complete depths 680..723 excluded; interior remaining s=724..856, exterior s=732..856 under this test.','E/Deep3/Result.json')
-    domain((19,358),'967/968 two-pivot cells excluded. Sole (2,2) has six remaining deep paths; see last_children (not six additional pairs).','TwoPivots/Ledger.json')
+    domain((19,358),'967/968 two-pivot cells excluded. The grid emits six deep paths at (2,2); the exact abundance test RemainingSix.py excludes their z=2 family, leaving z=12 and the final v463 in {2,4,8} with all listed ancestors.','TwoPivots/Ledger.json')
+    bykey[19,358][-1]['replay']=['TwoPivots/VerifyAll.py','RemainingSix.py']
+    bykey[19,358][-1]['postAbundanceRemaining']={'cell':[2,2],'exactPrefix':[[8584856467150423,12],[324645287203809159386654709300291800177,2],[211954071644251,18],[184495308458869,2],[1873,2]],'lastPivot':463,'lastExponents':[2,4,8]}
     domain((7,486),'68 further distinct cells beyond 905/1517; 544 remain.','TwoPivots/Ledger.json')
     domain((19,432),'The compact witness packs leave 5 exact descendants under f=6, 7 under f=16; f=1,12,14 have none.','A/Accepted.json')
     domain((3,12),'A/B: H>=6 and at least 40/55 units from actual ordinary squares; C: H>=4. No whole terminal closure.','Lattice/SmallKeys/README.md')

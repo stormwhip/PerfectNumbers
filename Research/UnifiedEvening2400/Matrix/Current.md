@@ -18,7 +18,7 @@
 |19,32|[第 12 行](Keys.md#L18)|[Ω](EulerOdd/Proof.md) |0|
 |19,46|[第 13 行](Keys.md#L19)|[P](../Pivots/19-46.json) · [19-46.json](../Pivots/19-46.json) |0|
 |19,48|[第 14 行](Keys.md#L20)|[Ω](EulerOdd/Proof.md) |0|
-|19,358|[第 17 行](Keys.md#L23)|[Ledger.json](../TwoPivots/Ledger.json) · [Review.md](../TwoPivots/Review.md) 母格 91 个中，组合证书余 1 个有序精确对，逐对见 Ledger，不是两投影之积。|0|
+|19,358|[第 17 行](Keys.md#L23)|[Ledger.json](../TwoPivots/Ledger.json) · [Review.md](../TwoPivots/Review.md) · [VerifyAll.py](../TwoPivots/VerifyAll.py) · [RemainingSix.py](../RemainingSix.py) 母格 91 个中，组合证书余 1 个有序精确对，逐对见 Ledger，不是两投影之积。|0|
 |19,432|[第 18 行](Keys.md#L24)|[P](../Pivots/19-432.json) · [Dual432.py](../Dual432.py) · [Pricing432.md](../A/Pricing432.md) · [Accepted.json](../A/Accepted.json) · [VerifyAll.py](../A/VerifyAll.py) · [19-432.json](../Pivots/19-432.json) 完整排首 1、12、14；仅余首 6、16，各余 5、7 个精确后裔，见 Accepted。|0|
 |7,4|[第 19 行](Keys.md#L25)|[Ω](EulerOdd/Proof.md) · [Cross.py](../B/Cross.py) · [README.md](../D/README.md) |0|
 |7,6|[第 20 行](Keys.md#L26)|[Ω](EulerOdd/Proof.md) · [Cross.py](../B/Cross.py) · [README.md](../D/README.md) |0|
