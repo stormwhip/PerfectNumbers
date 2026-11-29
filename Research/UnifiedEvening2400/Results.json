@@ -48,17 +48,36 @@
     ]
    ],
    "independentReview": "F/Full19.md"
+  },
+  {
+   "key": [
+    19,
+    276
+   ],
+   "status": "VERIFIED_FULL",
+   "scope": "19^276 exactly; all completions, all Euler roles; no additional condition",
+   "arithmetic": "F/Full276.py --history",
+   "newPacket": "Hybrid/Tree276.json.gz",
+   "sha256": "6e2db9a6b5c85f5eec058e6e3e05fdb1a643dd936793f9a098e690c93e6627da",
+   "newTerminalCounts": {
+    "integerForest": 315,
+    "overabundance": 53,
+    "forcedForbiddenCollision": 6
+   },
+   "independentReview": "F/Full276.md",
+   "historicalInterface": "Frozen 64/70 first-fiber packet; f=1,18 overlays; Q=1,5,6 and U Euler+upper ordinary children. New arithmetic independently cold replayed."
   }
  ],
  "newClosedShards": [
-  "P19_I00046"
+  "P19_I00046",
+  "P19_I00057"
  ],
  "projection": {
   "total": 3072,
-  "closed": 3032,
-  "open": 40,
-  "singleton": 32,
-  "keys": 49,
+  "closed": 3033,
+  "open": 39,
+  "singleton": 31,
+  "keys": 48,
   "shardRemainders": {
    "P19_I00000": [
     [
@@ -144,12 +163,6 @@
     [
      19,
      46
-    ]
-   ],
-   "P19_I00057": [
-    [
-     19,
-     276
     ]
    ],
    "P19_I00070": [
@@ -358,6 +371,39 @@
   {
    "key": [
     3,
+    6
+   ],
+   "status": "VERIFIED_CONDITIONAL",
+   "records": [
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+     "reference": "D/README.md"
+    }
+   ]
+  },
+  {
+   "key": [
+    3,
+    12
+   ],
+   "status": "VERIFIED_CONDITIONAL",
+   "records": [
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "A/B: H>=6 and at least 40/55 units from actual ordinary squares; C: H>=4. No whole terminal closure.",
+     "reference": "Lattice/SmallKeys/README.md"
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+     "reference": "D/README.md"
+    }
+   ]
+  },
+  {
+   "key": [
+    3,
     856
    ],
    "status": "VERIFIED_CONDITIONAL",
@@ -366,6 +412,16 @@
      "kind": "scoped necessary condition / certificate set",
      "scope": "E3: external Euler exponent 1, s>0; m<=1001 excluded, all 59118 cells. Additional source-order and period cuts only in stated domains.",
      "reference": "E/EulerSource.md"
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "E3 both source roles: all 44 complete depths 680..723 excluded; interior remaining s=724..856, exterior s=732..856 under this test.",
+     "reference": "E/Deep3/Result.json"
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+     "reference": "D/README.md"
     }
    ]
   },
@@ -380,6 +436,11 @@
      "kind": "scoped necessary condition / certificate set",
      "scope": "Transplant of a different key's forest after recalculating root ownership; not claimed historically disjoint.",
      "reference": "B/Cross.py"
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+     "reference": "D/README.md"
     }
    ]
   },
@@ -394,6 +455,11 @@
      "kind": "scoped necessary condition / certificate set",
      "scope": "Transplant of a different key's forest after recalculating root ownership; not claimed historically disjoint.",
      "reference": "B/Cross.py"
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+     "reference": "D/README.md"
     }
    ]
   },
@@ -455,6 +521,11 @@
      "kind": "scoped necessary condition / certificate set",
      "scope": "Transplant of a different key's forest after recalculating root ownership; not claimed historically disjoint.",
      "reference": "B/Cross.py"
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+     "reference": "D/README.md"
     }
    ]
   },
@@ -471,17 +542,36 @@
      "values": [
       10,
       18,
+      28,
       30
      ],
      "replay": [
-      "B/Verify.py",
-      "B/More34.py 30"
+      "B/All.py"
      ]
     },
     {
      "kind": "scoped necessary condition / certificate set",
      "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
      "reference": "Pivots/7-34.json"
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+     "reference": "D/README.md"
+    }
+   ]
+  },
+  {
+   "key": [
+    7,
+    486
+   ],
+   "status": "VERIFIED_CONDITIONAL",
+   "records": [
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "68 further distinct cells beyond 905/1517; 544 remain.",
+     "reference": "TwoPivots/Ledger.json"
     }
    ]
   },
@@ -558,6 +648,11 @@
      "kind": "scoped necessary condition / certificate set",
      "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
      "reference": "Pivots/11-4.json"
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+     "reference": "D/README.md"
     }
    ]
   },
@@ -591,6 +686,11 @@
      "kind": "scoped necessary condition / certificate set",
      "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
      "reference": "Pivots/11-6.json"
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+     "reference": "D/README.md"
     }
    ]
   },
@@ -624,6 +724,11 @@
      "kind": "scoped necessary condition / certificate set",
      "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
      "reference": "Pivots/11-16.json"
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+     "reference": "D/README.md"
     }
    ]
   },
@@ -657,6 +762,11 @@
      "kind": "scoped necessary condition / certificate set",
      "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
      "reference": "Pivots/11-18.json"
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+     "reference": "D/README.md"
     }
    ]
   },
@@ -668,9 +778,30 @@
    "status": "VERIFIED_CONDITIONAL",
    "records": [
     {
+     "kind": "complete first fibers",
+     "pivot": 100641220283951395639601683,
+     "values": [
+      2,
+      8,
+      10,
+      18,
+      22,
+      28,
+      30
+     ],
+     "replay": [
+      "B/All.py"
+     ]
+    },
+    {
      "kind": "scoped necessary condition / certificate set",
      "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
      "reference": "Pivots/11-48.json"
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+     "reference": "D/README.md"
     }
    ]
   },
@@ -781,6 +912,11 @@
      "kind": "scoped necessary condition / certificate set",
      "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
      "reference": "Pivots/13-4.json"
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+     "reference": "D/README.md"
     }
    ]
   },
@@ -811,6 +947,11 @@
      "kind": "scoped necessary condition / certificate set",
      "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
      "reference": "Pivots/13-6.json"
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+     "reference": "D/README.md"
     }
    ]
   },
@@ -850,6 +991,11 @@
      "kind": "scoped necessary condition / certificate set",
      "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
      "reference": "Pivots/13-8.json"
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "Low-count ordinary high-base restrictions; canonical absences and per-key roles required.",
+     "reference": "D/README.md"
     }
    ]
   },
@@ -889,19 +1035,6 @@
    "status": "VERIFIED_CONDITIONAL",
    "records": [
     {
-     "kind": "complete first fibers",
-     "pivot": 1176672733,
-     "values": [
-      8,
-      16
-     ],
-     "replay": [
-      "Hybrid/StateReplay.py",
-      "../AstraFinalAfternoon2400/Audit/CheckFirst16Q1.py",
-      "../AstraFinalAfternoon2400/Nineteen/VerifyEven276.py"
-     ]
-    },
-    {
      "kind": "scoped necessary condition / certificate set",
      "scope": "at f=28 complete subfibers v_U=8,12; other anonymous and ordinary-source conditions have separate scopes.",
      "reference": "Hybrid/StateReplay.py"
@@ -916,10 +1049,36 @@
   {
    "key": [
     19,
+    358
+   ],
+   "status": "VERIFIED_CONDITIONAL",
+   "records": [
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "967/968 two-pivot cells excluded. Sole (2,2) has six remaining deep paths; see last_children (not six additional pairs).",
+     "reference": "TwoPivots/Ledger.json"
+    }
+   ]
+  },
+  {
+   "key": [
+    19,
     432
    ],
    "status": "VERIFIED_CONDITIONAL",
    "records": [
+    {
+     "kind": "complete first fibers",
+     "pivot": 11842464881317660217,
+     "values": [
+      1,
+      12,
+      14
+     ],
+     "replay": [
+      "A/VerifyAll.py"
+     ]
+    },
     {
      "kind": "scoped necessary condition / certificate set",
      "scope": "Weighted two-target masks for f=6,12,14,16 (mask=1 inside, 2 outside, 3 both); structured residual is a relaxation.",
@@ -935,6 +1094,11 @@
      "kind": "scoped necessary condition / certificate set",
      "scope": "Complete arithmetic masks for the named first-pivot exponents; 2 rows are alpha=1 and alpha>=5. Omitted first exponents remain unaffected.",
      "reference": "Pivots/19-432.json"
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "The compact witness packs leave 5 exact descendants under f=6, 7 under f=16; f=1,12,14 have none.",
+     "reference": "A/Accepted.json"
     }
    ]
   },
@@ -953,7 +1117,8 @@
       280
      ],
      "replay": [
-      "Hybrid/Check31.py"
+      "Hybrid/Check31.py",
+      "F/Nested31.py"
      ]
     },
     {
@@ -979,6 +1144,11 @@
      "kind": "scoped necessary condition / certificate set",
      "scope": "Partial inside/outer Euler coordinates; not a whole fiber.",
      "reference": "Lattice/README.md"
+    },
+    {
+     "kind": "scoped necessary condition / certificate set",
+     "scope": "H>=5; if 3 is absent H>=17; if H=5 then 3^4 divides N. Other completed scopes and provenance in the cited evidence.",
+     "reference": "D/README.md"
     }
    ]
   }

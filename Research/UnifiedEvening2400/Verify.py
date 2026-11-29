@@ -6,19 +6,21 @@ from pathlib import Path
 import sys,subprocess,argparse,time
 H=Path(__file__).resolve().parent; ROOT=H.parents[1]
 GROUPS={
- 'ledger':['Index.py','Matrix/Build.py','Matrix/Delta.py','Matrix/Current.py'],
+ 'ledger':['Index.py','Matrix/Build.py','Matrix/Delta.py','Matrix/Current.py','IntegrationAudit.py'],
  'full19':['F/Full19.py'],
+ 'full276':['F/Full276Gate.py','Hybrid/TreeReplay.py --full'],
  'even':['RunPivots.py','F/BatchAudit.py','F/PriceAudit.py','F/EmissionAudit.py'],
  'odd':['Matrix/EulerOdd/Check.py','Matrix/EulerOdd/Audit.py','Matrix/EulerOdd/NetDelta.py','Matrix/EulerOdd/More.py','Matrix/EulerOdd/Audit.py --more','Matrix/EulerOdd/Surplus.py','Matrix/EulerOdd/SurplusAudit.py','Matrix/EulerOdd/Child105.py'],
  'forest':['B/All.py'],
  'hybrid':['Hybrid/StateReplay.py','F/Nested276.py','Hybrid/Check31.py','F/Nested31.py'],
  'dual432':['Dual432.py'],
  'sources':['EmitterOrder.py','E/CheckFrontier.py','E/VerifyPairs.py','E/HighOrder.py --low 151','E/OrderCylinders.py --cut 151','E/AllExponents.py'],
- 'anonymous':['C/Check.py','C/Chain1163.py'],
- 'abundance':['D/Verify.py','F/ThreeHighAudit.py','D/H4/NoThreeExact.py','D/H4/ThreeTwo.py','D/H4/Seal.py','D/H4/DeepSieve.py','D/H4/Final29.py','D/H4/FiveHighSeal.py','F/FourHighAudit.py'],
- 'lattice':['Lattice/Check.py'],
- 'targets':['A/Check.py --long','A/VerifyAll.py'],
- 'twopivots':['TwoPivots/Verify.py'],
+ 'depths':['E/Deep3/Replay.py'],
+ 'anonymous':['C/Check.py','C/Chain1163.py','C/Shared/Verify.py'],
+ 'abundance':['D/All.py','F/ThreeHighAudit.py','F/FourHighAudit.py','F/FiveHighAudit.py'],
+ 'lattice':['Lattice/Check.py','Lattice/SmallKeys/Check.py'],
+ 'targets':['A/VerifyAll.py'],
+ 'twopivots':['TwoPivots/VerifyAll.py'],
  'negative':['Tamper.py'],
 }
 def run(path,*args):

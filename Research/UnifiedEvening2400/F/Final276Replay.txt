@@ -1,0 +1,391 @@
+packet 6e2db9a6b5c85f5eec058e6e3e05fdb1a643dd936793f9a098e690c93e6627da positive leaves 374 open 0 exact missing []
+SPLIT [276] prime 1176672733 length 70 strict tail 188 history [1, 4, 5, 6, 9, 10, 12, 13, 14, 17, 18, 20, 21, 22, 24, 25, 26, 29, 30, 32, 33, 34, 36, 37, 38, 40, 41, 42, 44, 45, 46, 48, 49, 50, 52, 53, 54, 56, 57, 58, 60, 61, 62, 64, 65, 66, 68, 69, 70, 72, 73, 74, 76, 77, 78, 80, 81, 82, 84, 85, 86, 88, 89, 90, 92, 93]
+SPLIT [276, 2] prime 400067671 length 48 strict tail 195 history []
+SPLIT [276, 2, 2] prime 4103952353318767 length 26 strict tail 107 history []
+SPLIT [276, 2, 2, 18] prime 5835509 length 61 strict tail 163 history []
+SPLIT [276, 2, 2, 18, 22] prime 349471 length 36 strict tail 146 history []
+SPLIT [276, 2, 2, 28] prime 349471 length 35 strict tail 143 history []
+SPLIT [276, 2, 18] prime 11545852353542399977872676567202255114767865123168521082403450097134053630410295027730443479954447842861913004223659060347753186604657 length 4 strict tail 12 history []
+SPLIT [276, 2, 30] prime 55572872471989 length 32 strict tail 86 history []
+SPLIT [276, 2, 30, 6] prime 139602956801685574475253262353596159731478971912554951962670618298451493483158521 length 5 strict tail 14 history []
+SPLIT [276, 2, 30, 6, 2] prime 349471 length 34 strict tail 140 history []
+SPLIT [276, 2, 30, 10] prime 349471 length 40 strict tail 164 history []
+SPLIT [276, 2, 30, 12] prime 349471 length 38 strict tail 154 history []
+SPLIT [276, 16] prime 90938047640154004421283567941471211810894981635972737129272047925640491256883059096525979990283681579529 length 5 strict tail 15 history [1, 5, 6]
+SPLIT [276, 28] prime 244980869729503357305949 length 20 strict tail 53 history [1, 5, 9, 13, 14, 16, 17, 18, 20, 21, 22, 24, 25, 26]
+SPLIT [276, 28, 10] prime 235797225653123861 length 17 strict tail 45 history []
+row 276 leaf 1 [276, 2, 2, 2] roots/edges 10 1652 Euler locked 0 floor 2402 ECPP primes total 274
+row 276 leaf 2 [276, 2, 2, 4] roots/edges 8 1434 Euler locked 0 floor 2423 ECPP primes total 285
+row 276 leaf 3 [276, 2, 2, 6] roots/edges 8 1417 Euler locked 0 floor 2408 ECPP primes total 290
+row 276 leaf 4 [276, 2, 2, 8] roots/edges 12 1531 Euler locked 0 floor 2451 ECPP primes total 290
+row 276 leaf 5 [276, 2, 2, 10] roots/edges 10 1562 Euler locked 0 floor 2401 ECPP primes total 322
+row 276 leaf 6 [276, 2, 2, 12] roots/edges 10 1412 Euler locked 0 floor 2524 ECPP primes total 327
+row 276 leaf 7 [276, 2, 2, 14] roots/edges 16 1565 Euler locked 0 floor 3566 ECPP primes total 327
+row 276 leaf 8 [276, 2, 2, 16] roots/edges 9 1406 Euler locked 0 floor 2462 ECPP primes total 328
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 1))
+row 276 leaf 10 [276, 2, 2, 18, 2] roots/edges 7 1615 Euler locked 0 floor 2408 ECPP primes total 345
+row 276 leaf 11 [276, 2, 2, 18, 4] roots/edges 9 1511 Euler locked 0 floor 2531 ECPP primes total 351
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 5))
+row 276 leaf 13 [276, 2, 2, 18, 6] roots/edges 10 1520 Euler locked 0 floor 2488 ECPP primes total 356
+row 276 leaf 14 [276, 2, 2, 18, 8] roots/edges 8 1538 Euler locked 0 floor 2407 ECPP primes total 356
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 9))
+row 276 leaf 16 [276, 2, 2, 18, 10] roots/edges 11 1502 Euler locked 0 floor 2596 ECPP primes total 358
+row 276 leaf 17 [276, 2, 2, 18, 12] roots/edges 6 1529 Euler locked 0 floor 2400 ECPP primes total 359
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 13))
+row 276 leaf 19 [276, 2, 2, 18, 14] roots/edges 12 1535 Euler locked 0 floor 2869 ECPP primes total 359
+row 276 leaf 20 [276, 2, 2, 18, 16] roots/edges 9 1489 Euler locked 0 floor 2615 ECPP primes total 360
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 17))
+row 276 leaf 22 [276, 2, 2, 18, 18] roots/edges 10 1484 Euler locked 0 floor 2574 ECPP primes total 361
+row 276 leaf 23 [276, 2, 2, 18, 20] roots/edges 12 1520 Euler locked 0 floor 2793 ECPP primes total 361
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 21))
+row 276 leaf 25 [276, 2, 2, 18, 22, 2] roots/edges 8 1277 Euler locked 0 floor 2407 ECPP primes total 378
+FORCED-BUT-BANNED ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 22), (349471, 4)) [5]
+row 276 leaf 27 [276, 2, 2, 18, 22, 6] roots/edges 8 1065 Euler locked 0 floor 2478 ECPP primes total 379
+row 276 leaf 28 [276, 2, 2, 18, 22, 8] roots/edges 8 1257 Euler locked 0 floor 2435 ECPP primes total 379
+row 276 leaf 29 [276, 2, 2, 18, 22, 10] roots/edges 11 1017 Euler locked 0 floor 2449 ECPP primes total 384
+row 276 leaf 30 [276, 2, 2, 18, 22, 12] roots/edges 11 1006 Euler locked 0 floor 2463 ECPP primes total 384
+FORCED-BUT-BANNED ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 22), (349471, 14)) [5]
+row 276 leaf 32 [276, 2, 2, 18, 22, 16] roots/edges 8 993 Euler locked 0 floor 2621 ECPP primes total 384
+row 276 leaf 33 [276, 2, 2, 18, 22, 18] roots/edges 11 995 Euler locked 0 floor 2685 ECPP primes total 386
+row 276 leaf 34 [276, 2, 2, 18, 22, 20] roots/edges 16 1311 Euler locked 0 floor 3140 ECPP primes total 386
+row 276 leaf 35 [276, 2, 2, 18, 22, 22] roots/edges 9 987 Euler locked 0 floor 2437 ECPP primes total 386
+FORCED-BUT-BANNED ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 22), (349471, 24)) [5]
+row 276 leaf 37 [276, 2, 2, 18, 22, 26] roots/edges 9 1256 Euler locked 0 floor 2649 ECPP primes total 386
+row 276 leaf 38 [276, 2, 2, 18, 22, 28] roots/edges 9 987 Euler locked 0 floor 2608 ECPP primes total 386
+row 276 leaf 39 [276, 2, 2, 18, 22, 30] roots/edges 7 1125 Euler locked 0 floor 2402 ECPP primes total 391
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 22), (349471, 32))
+FORCED-BUT-BANNED ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 22), (349471, 34)) [5]
+row 276 leaf 42 [276, 2, 2, 18, 22, 36] roots/edges 7 986 Euler locked 0 floor 2839 ECPP primes total 391
+row 276 leaf 43 [276, 2, 2, 18, 22, 38] roots/edges 14 1276 Euler locked 0 floor 3312 ECPP primes total 391
+row 276 leaf 44 [276, 2, 2, 18, 22, 40] roots/edges 8 996 Euler locked 0 floor 2460 ECPP primes total 392
+row 276 leaf 45 [276, 2, 2, 18, 22, 42] roots/edges 7 987 Euler locked 0 floor 2711 ECPP primes total 392
+FORCED-BUT-BANNED ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 22), (349471, 44)) [5]
+row 276 leaf 47 [276, 2, 2, 18, 22, 46] roots/edges 6 1018 Euler locked 0 floor 2414 ECPP primes total 394
+row 276 leaf 48 [276, 2, 2, 18, 22, 48] roots/edges 9 1045 Euler locked 0 floor 2845 ECPP primes total 394
+row 276 leaf 49 [276, 2, 2, 18, 22, 50] roots/edges 12 1262 Euler locked 0 floor 3519 ECPP primes total 394
+row 276 leaf 50 [276, 2, 2, 18, 22, 52] roots/edges 5 987 Euler locked 0 floor 2414 ECPP primes total 394
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 22), (349471, 54))
+row 276 leaf 52 [276, 2, 2, 18, 22, 56] roots/edges 14 1265 Euler locked 0 floor 3705 ECPP primes total 394
+row 276 leaf 53 [276, 2, 2, 18, 22, 58] roots/edges 5 987 Euler locked 0 floor 2481 ECPP primes total 394
+row 276 leaf 54 [276, 2, 2, 18, 22, 60] roots/edges 5 987 Euler locked 0 floor 2503 ECPP primes total 394
+row 276 leaf 55 [276, 2, 2, 18, 22, 62] roots/edges 17 1310 Euler locked 0 floor 3609 ECPP primes total 394
+FORCED-BUT-BANNED ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 22), (349471, 64)) [5]
+row 276 leaf 57 [276, 2, 2, 18, 22, 66] roots/edges 5 987 Euler locked 0 floor 2570 ECPP primes total 394
+row 276 leaf 58 [276, 2, 2, 18, 22, 68] roots/edges 13 1256 Euler locked 0 floor 3483 ECPP primes total 394
+row 276 leaf 59 [276, 2, 2, 18, 22, 70] roots/edges 5 987 Euler locked 0 floor 2614 ECPP primes total 394
+row 276 leaf 60 [276, 2, 2, 18, 22, 72] roots/edges 5 987 Euler locked 0 floor 2636 ECPP primes total 394
+row 276 leaf 61 [276, 2, 2, 18, 24] roots/edges 9 1499 Euler locked 0 floor 2640 ECPP primes total 394
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 25))
+row 276 leaf 63 [276, 2, 2, 18, 26] roots/edges 9 1519 Euler locked 0 floor 2627 ECPP primes total 394
+row 276 leaf 64 [276, 2, 2, 18, 28] roots/edges 5 1640 Euler locked 0 floor 2401 ECPP primes total 396
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 29))
+row 276 leaf 66 [276, 2, 2, 18, 30] roots/edges 5 1509 Euler locked 0 floor 2401 ECPP primes total 396
+row 276 leaf 67 [276, 2, 2, 18, 32] roots/edges 14 1517 Euler locked 0 floor 3065 ECPP primes total 396
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 33))
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 34))
+row 276 leaf 70 [276, 2, 2, 18, 36] roots/edges 7 1482 Euler locked 0 floor 2477 ECPP primes total 396
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 37))
+row 276 leaf 72 [276, 2, 2, 18, 38] roots/edges 9 1519 Euler locked 0 floor 3013 ECPP primes total 396
+row 276 leaf 73 [276, 2, 2, 18, 40] roots/edges 6 1482 Euler locked 0 floor 2529 ECPP primes total 396
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 41))
+row 276 leaf 75 [276, 2, 2, 18, 42] roots/edges 5 1484 Euler locked 0 floor 2554 ECPP primes total 396
+row 276 leaf 76 [276, 2, 2, 18, 44] roots/edges 13 1534 Euler locked 0 floor 3281 ECPP primes total 396
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 45))
+row 276 leaf 78 [276, 2, 2, 18, 46] roots/edges 5 1484 Euler locked 0 floor 2608 ECPP primes total 396
+row 276 leaf 79 [276, 2, 2, 18, 48] roots/edges 11 1482 Euler locked 0 floor 2907 ECPP primes total 396
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 49))
+row 276 leaf 81 [276, 2, 2, 18, 50] roots/edges 12 1525 Euler locked 0 floor 3368 ECPP primes total 396
+row 276 leaf 82 [276, 2, 2, 18, 52] roots/edges 5 1484 Euler locked 0 floor 2689 ECPP primes total 396
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 53))
+row 276 leaf 84 [276, 2, 2, 18, 54] roots/edges 15 1498 Euler locked 0 floor 3362 ECPP primes total 396
+row 276 leaf 85 [276, 2, 2, 18, 56] roots/edges 13 1520 Euler locked 0 floor 3370 ECPP primes total 396
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 57))
+row 276 leaf 87 [276, 2, 2, 18, 58] roots/edges 5 1484 Euler locked 0 floor 2770 ECPP primes total 396
+row 276 leaf 88 [276, 2, 2, 18, 60] roots/edges 6 1484 Euler locked 0 floor 2803 ECPP primes total 396
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 61))
+row 276 leaf 90 [276, 2, 2, 18, 62] roots/edges 14 1467 Euler locked 0 floor 3472 ECPP primes total 396
+row 276 leaf 91 [276, 2, 2, 18, 64] roots/edges 12 1497 Euler locked 0 floor 3425 ECPP primes total 396
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 65))
+row 276 leaf 93 [276, 2, 2, 18, 66] roots/edges 5 1484 Euler locked 0 floor 2879 ECPP primes total 396
+row 276 leaf 94 [276, 2, 2, 18, 68] roots/edges 9 1518 Euler locked 0 floor 3181 ECPP primes total 396
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 69))
+row 276 leaf 96 [276, 2, 2, 18, 70] roots/edges 5 1484 Euler locked 0 floor 2933 ECPP primes total 396
+row 276 leaf 97 [276, 2, 2, 18, 72] roots/edges 5 1484 Euler locked 0 floor 2960 ECPP primes total 396
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 73))
+row 276 leaf 99 [276, 2, 2, 18, 74] roots/edges 12 1535 Euler locked 0 floor 3681 ECPP primes total 396
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 76))
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 77))
+row 276 leaf 102 [276, 2, 2, 18, 78] roots/edges 5 1484 Euler locked 0 floor 3041 ECPP primes total 396
+row 276 leaf 103 [276, 2, 2, 18, 80] roots/edges 9 1519 Euler locked 0 floor 3358 ECPP primes total 396
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 18), (5835509, 81))
+row 276 leaf 105 [276, 2, 2, 20] roots/edges 13 1540 Euler locked 0 floor 3384 ECPP primes total 396
+row 276 leaf 106 [276, 2, 2, 22] roots/edges 11 1414 Euler locked 0 floor 2707 ECPP primes total 400
+row 276 leaf 107 [276, 2, 2, 24] roots/edges 8 1434 Euler locked 0 floor 3048 ECPP primes total 400
+row 276 leaf 108 [276, 2, 2, 26] roots/edges 12 1531 Euler locked 0 floor 3012 ECPP primes total 400
+row 276 leaf 109 [276, 2, 2, 28, 2] roots/edges 7 1362 Euler locked 0 floor 2403 ECPP primes total 412
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 28), (349471, 4))
+row 276 leaf 111 [276, 2, 2, 28, 6] roots/edges 7 1137 Euler locked 0 floor 2402 ECPP primes total 412
+row 276 leaf 112 [276, 2, 2, 28, 8] roots/edges 7 1337 Euler locked 0 floor 2454 ECPP primes total 412
+row 276 leaf 113 [276, 2, 2, 28, 10] roots/edges 10 1090 Euler locked 0 floor 2404 ECPP primes total 412
+row 276 leaf 114 [276, 2, 2, 28, 12] roots/edges 10 1096 Euler locked 0 floor 2500 ECPP primes total 412
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 28), (349471, 14))
+row 276 leaf 116 [276, 2, 2, 28, 16] roots/edges 7 1084 Euler locked 0 floor 2434 ECPP primes total 412
+row 276 leaf 117 [276, 2, 2, 28, 18] roots/edges 10 1086 Euler locked 0 floor 2719 ECPP primes total 412
+row 276 leaf 118 [276, 2, 2, 28, 20] roots/edges 15 1390 Euler locked 0 floor 3165 ECPP primes total 412
+row 276 leaf 119 [276, 2, 2, 28, 22] roots/edges 8 1078 Euler locked 0 floor 2471 ECPP primes total 412
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 28), (349471, 24))
+row 276 leaf 121 [276, 2, 2, 28, 26] roots/edges 8 1336 Euler locked 0 floor 2660 ECPP primes total 412
+row 276 leaf 122 [276, 2, 2, 28, 28] roots/edges 8 1078 Euler locked 0 floor 2557 ECPP primes total 412
+row 276 leaf 123 [276, 2, 2, 28, 30] roots/edges 6 1192 Euler locked 0 floor 2409 ECPP primes total 412
+row 276 leaf 124 [276, 2, 2, 28, 32] roots/edges 13 1344 Euler locked 0 floor 3227 ECPP primes total 412
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 28), (349471, 34))
+row 276 leaf 126 [276, 2, 2, 28, 36] roots/edges 6 1077 Euler locked 0 floor 2872 ECPP primes total 412
+row 276 leaf 127 [276, 2, 2, 28, 38] roots/edges 13 1355 Euler locked 0 floor 3331 ECPP primes total 412
+row 276 leaf 128 [276, 2, 2, 28, 40] roots/edges 7 1076 Euler locked 0 floor 2405 ECPP primes total 412
+row 276 leaf 129 [276, 2, 2, 28, 42] roots/edges 6 1078 Euler locked 0 floor 2732 ECPP primes total 412
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 28), (349471, 44))
+row 276 leaf 131 [276, 2, 2, 28, 46] roots/edges 5 1087 Euler locked 0 floor 2404 ECPP primes total 413
+row 276 leaf 132 [276, 2, 2, 28, 48] roots/edges 8 1136 Euler locked 0 floor 2888 ECPP primes total 413
+row 276 leaf 133 [276, 2, 2, 28, 50] roots/edges 11 1342 Euler locked 0 floor 3539 ECPP primes total 413
+row 276 leaf 134 [276, 2, 2, 28, 52] roots/edges 4 1078 Euler locked 0 floor 2449 ECPP primes total 413
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 28), (349471, 54))
+row 276 leaf 136 [276, 2, 2, 28, 56] roots/edges 13 1345 Euler locked 0 floor 3636 ECPP primes total 413
+row 276 leaf 137 [276, 2, 2, 28, 58] roots/edges 4 1078 Euler locked 0 floor 2515 ECPP primes total 413
+row 276 leaf 138 [276, 2, 2, 28, 60] roots/edges 4 1078 Euler locked 0 floor 2538 ECPP primes total 413
+row 276 leaf 139 [276, 2, 2, 28, 62] roots/edges 16 1389 Euler locked 0 floor 3634 ECPP primes total 413
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 2), (4103952353318767, 28), (349471, 64))
+row 276 leaf 141 [276, 2, 2, 28, 66] roots/edges 4 1078 Euler locked 0 floor 2604 ECPP primes total 413
+row 276 leaf 142 [276, 2, 2, 28, 68] roots/edges 12 1335 Euler locked 0 floor 3497 ECPP primes total 413
+row 276 leaf 143 [276, 2, 2, 28, 70] roots/edges 4 1078 Euler locked 0 floor 2649 ECPP primes total 413
+row 276 leaf 144 [276, 2, 2, 30] roots/edges 5 1637 Euler locked 0 floor 2403 ECPP primes total 413
+row 276 leaf 145 [276, 2, 2, 32] roots/edges 15 1534 Euler locked 0 floor 3703 ECPP primes total 413
+row 276 leaf 146 [276, 2, 2, 34] roots/edges 13 1439 Euler locked 0 floor 3998 ECPP primes total 413
+row 276 leaf 147 [276, 2, 2, 36] roots/edges 5 1400 Euler locked 0 floor 2532 ECPP primes total 413
+row 276 leaf 148 [276, 2, 2, 38] roots/edges 15 1533 Euler locked 0 floor 4041 ECPP primes total 413
+row 276 leaf 149 [276, 2, 2, 40] roots/edges 5 1400 Euler locked 0 floor 2657 ECPP primes total 413
+row 276 leaf 150 [276, 2, 2, 42] roots/edges 7 1397 Euler locked 0 floor 2735 ECPP primes total 413
+row 276 leaf 151 [276, 2, 2, 44] roots/edges 18 1563 Euler locked 0 floor 4539 ECPP primes total 413
+row 276 leaf 152 [276, 2, 2, 46] roots/edges 5 1400 Euler locked 0 floor 2844 ECPP primes total 413
+row 276 leaf 153 [276, 2, 2, 48] roots/edges 8 1406 Euler locked 0 floor 3545 ECPP primes total 413
+row 276 leaf 154 [276, 2, 2, 50] roots/edges 15 1531 Euler locked 0 floor 5405 ECPP primes total 413
+row 276 leaf 155 [276, 2, 2, 52] roots/edges 6 1399 Euler locked 0 floor 3051 ECPP primes total 413
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 4))
+row 276 leaf 157 [276, 2, 6] roots/edges 10 1518 Euler locked 0 floor 2464 ECPP primes total 437
+row 276 leaf 158 [276, 2, 8] roots/edges 9 1673 Euler locked 0 floor 2422 ECPP primes total 441
+row 276 leaf 159 [276, 2, 10] roots/edges 8 1660 Euler locked 0 floor 2400 ECPP primes total 470
+row 276 leaf 160 [276, 2, 12] roots/edges 8 1407 Euler locked 0 floor 2477 ECPP primes total 480
+row 276 leaf 161 [276, 2, 14] roots/edges 15 1923 Euler locked 0 floor 3079 ECPP primes total 543
+row 276 leaf 162 [276, 2, 16] roots/edges 9 1393 Euler locked 0 floor 2424 ECPP primes total 551
+row 276 leaf 163 [276, 2, 18, 1] roots/edges 11 1506 Euler locked 1 floor 2672 ECPP primes total 558
+row 276 leaf 164 [276, 2, 18, 2] roots/edges 6 1613 Euler locked 0 floor 2400 ECPP primes total 558
+row 276 leaf 165 [276, 2, 18, 4] roots/edges 5 1506 Euler locked 0 floor 2894 ECPP primes total 558
+row 276 leaf 166 [276, 2, 18, 5] roots/edges 12 1503 Euler locked 1 floor 3735 ECPP primes total 558
+row 276 leaf 167 [276, 2, 20] roots/edges 15 1653 Euler locked 0 floor 3231 ECPP primes total 558
+row 276 leaf 168 [276, 2, 22] roots/edges 10 1381 Euler locked 0 floor 2649 ECPP primes total 564
+row 276 leaf 169 [276, 2, 24] roots/edges 13 1696 Euler locked 0 floor 2524 ECPP primes total 564
+row 276 leaf 170 [276, 2, 26] roots/edges 9 1613 Euler locked 0 floor 2625 ECPP primes total 564
+row 276 leaf 171 [276, 2, 28] roots/edges 8 1362 Euler locked 0 floor 2574 ECPP primes total 566
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 30), (55572872471989, 1))
+row 276 leaf 173 [276, 2, 30, 2] roots/edges 8 1580 Euler locked 0 floor 2405 ECPP primes total 570
+row 276 leaf 174 [276, 2, 30, 4] roots/edges 11 1526 Euler locked 0 floor 2458 ECPP primes total 572
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 30), (55572872471989, 5))
+row 276 leaf 176 [276, 2, 30, 6, 1] roots/edges 9 1749 Euler locked 1 floor 2408 ECPP primes total 580
+row 276 leaf 177 [276, 2, 30, 6, 2, 2] roots/edges 9 1304 Euler locked 0 floor 2406 ECPP primes total 580
+row 276 leaf 178 [276, 2, 30, 6, 2, 4] roots/edges 9 1192 Euler locked 0 floor 2566 ECPP primes total 580
+row 276 leaf 179 [276, 2, 30, 6, 2, 6] roots/edges 9 1090 Euler locked 0 floor 2418 ECPP primes total 580
+row 276 leaf 180 [276, 2, 30, 6, 2, 8] roots/edges 9 1304 Euler locked 0 floor 2470 ECPP primes total 580
+row 276 leaf 181 [276, 2, 30, 6, 2, 10] roots/edges 12 1048 Euler locked 0 floor 2485 ECPP primes total 580
+row 276 leaf 182 [276, 2, 30, 6, 2, 12] roots/edges 12 1050 Euler locked 0 floor 2511 ECPP primes total 580
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 30), (55572872471989, 6), (139602956801685574475253262353596159731478971912554951962670618298451493483158521, 2), (349471, 14))
+row 276 leaf 184 [276, 2, 30, 6, 2, 16] roots/edges 9 1037 Euler locked 0 floor 2453 ECPP primes total 580
+row 276 leaf 185 [276, 2, 30, 6, 2, 18] roots/edges 12 1040 Euler locked 0 floor 2771 ECPP primes total 580
+row 276 leaf 186 [276, 2, 30, 6, 2, 20] roots/edges 17 1357 Euler locked 0 floor 3095 ECPP primes total 580
+row 276 leaf 187 [276, 2, 30, 6, 2, 22] roots/edges 10 1031 Euler locked 0 floor 2487 ECPP primes total 580
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 30), (55572872471989, 6), (139602956801685574475253262353596159731478971912554951962670618298451493483158521, 2), (349471, 24))
+row 276 leaf 189 [276, 2, 30, 6, 2, 26] roots/edges 10 1303 Euler locked 0 floor 2676 ECPP primes total 580
+row 276 leaf 190 [276, 2, 30, 6, 2, 28] roots/edges 10 1031 Euler locked 0 floor 2582 ECPP primes total 580
+row 276 leaf 191 [276, 2, 30, 6, 2, 30] roots/edges 8 1149 Euler locked 0 floor 2408 ECPP primes total 580
+row 276 leaf 192 [276, 2, 30, 6, 2, 32] roots/edges 15 1320 Euler locked 0 floor 3315 ECPP primes total 580
+row 276 leaf 193 [276, 2, 30, 6, 2, 34] roots/edges 13 1232 Euler locked 0 floor 3744 ECPP primes total 580
+row 276 leaf 194 [276, 2, 30, 6, 2, 36] roots/edges 8 1030 Euler locked 0 floor 2890 ECPP primes total 580
+row 276 leaf 195 [276, 2, 30, 6, 2, 38] roots/edges 15 1322 Euler locked 0 floor 3292 ECPP primes total 580
+row 276 leaf 196 [276, 2, 30, 6, 2, 40] roots/edges 9 1030 Euler locked 0 floor 2416 ECPP primes total 580
+row 276 leaf 197 [276, 2, 30, 6, 2, 42] roots/edges 8 1031 Euler locked 0 floor 2756 ECPP primes total 580
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 30), (55572872471989, 6), (139602956801685574475253262353596159731478971912554951962670618298451493483158521, 2), (349471, 44))
+row 276 leaf 199 [276, 2, 30, 6, 2, 46] roots/edges 7 1030 Euler locked 0 floor 2405 ECPP primes total 580
+row 276 leaf 200 [276, 2, 30, 6, 2, 48] roots/edges 10 1089 Euler locked 0 floor 2890 ECPP primes total 580
+row 276 leaf 201 [276, 2, 30, 6, 2, 50] roots/edges 13 1309 Euler locked 0 floor 3337 ECPP primes total 580
+row 276 leaf 202 [276, 2, 30, 6, 2, 52] roots/edges 6 1031 Euler locked 0 floor 2465 ECPP primes total 580
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 30), (55572872471989, 6), (139602956801685574475253262353596159731478971912554951962670618298451493483158521, 2), (349471, 54))
+row 276 leaf 204 [276, 2, 30, 6, 2, 56] roots/edges 15 1313 Euler locked 0 floor 3687 ECPP primes total 580
+row 276 leaf 205 [276, 2, 30, 6, 2, 58] roots/edges 6 1031 Euler locked 0 floor 2532 ECPP primes total 580
+row 276 leaf 206 [276, 2, 30, 6, 2, 60] roots/edges 6 1031 Euler locked 0 floor 2554 ECPP primes total 580
+row 276 leaf 207 [276, 2, 30, 6, 2, 62] roots/edges 18 1356 Euler locked 0 floor 3565 ECPP primes total 580
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 30), (55572872471989, 6), (139602956801685574475253262353596159731478971912554951962670618298451493483158521, 2), (349471, 64))
+row 276 leaf 209 [276, 2, 30, 6, 2, 66] roots/edges 6 1031 Euler locked 0 floor 2620 ECPP primes total 580
+row 276 leaf 210 [276, 2, 30, 6, 2, 68] roots/edges 14 1303 Euler locked 0 floor 3490 ECPP primes total 580
+row 276 leaf 211 [276, 2, 30, 6, 4] roots/edges 8 1740 Euler locked 0 floor 2858 ECPP primes total 580
+row 276 leaf 212 [276, 2, 30, 6, 5] roots/edges 10 1740 Euler locked 1 floor 3063 ECPP primes total 580
+row 276 leaf 213 [276, 2, 30, 6, 6] roots/edges 7 1744 Euler locked 0 floor 3017 ECPP primes total 580
+row 276 leaf 214 [276, 2, 30, 8] roots/edges 8 1538 Euler locked 0 floor 2414 ECPP primes total 580
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 30), (55572872471989, 9))
+row 276 leaf 216 [276, 2, 30, 10, 2] roots/edges 8 1461 Euler locked 0 floor 2402 ECPP primes total 605
+row 276 leaf 217 [276, 2, 30, 10, 4] roots/edges 9 1181 Euler locked 0 floor 2421 ECPP primes total 605
+row 276 leaf 218 [276, 2, 30, 10, 6] roots/edges 8 1120 Euler locked 0 floor 2461 ECPP primes total 605
+row 276 leaf 219 [276, 2, 30, 10, 8] roots/edges 8 1371 Euler locked 0 floor 2417 ECPP primes total 605
+row 276 leaf 220 [276, 2, 30, 10, 10] roots/edges 11 1059 Euler locked 0 floor 2407 ECPP primes total 605
+row 276 leaf 221 [276, 2, 30, 10, 12] roots/edges 11 1065 Euler locked 0 floor 2472 ECPP primes total 605
+row 276 leaf 222 [276, 2, 30, 10, 14] roots/edges 12 1454 Euler locked 0 floor 3018 ECPP primes total 605
+row 276 leaf 223 [276, 2, 30, 10, 16] roots/edges 8 1036 Euler locked 0 floor 2493 ECPP primes total 606
+row 276 leaf 224 [276, 2, 30, 10, 18] roots/edges 11 1033 Euler locked 0 floor 2634 ECPP primes total 606
+row 276 leaf 225 [276, 2, 30, 10, 20] roots/edges 16 1351 Euler locked 0 floor 2957 ECPP primes total 606
+row 276 leaf 226 [276, 2, 30, 10, 22] roots/edges 9 1034 Euler locked 0 floor 2401 ECPP primes total 606
+row 276 leaf 227 [276, 2, 30, 10, 24] roots/edges 9 788 Euler locked 0 floor 2787 ECPP primes total 606
+row 276 leaf 228 [276, 2, 30, 10, 26] roots/edges 9 1296 Euler locked 0 floor 2538 ECPP primes total 606
+row 276 leaf 229 [276, 2, 30, 10, 28] roots/edges 9 1024 Euler locked 0 floor 2446 ECPP primes total 606
+row 276 leaf 230 [276, 2, 30, 10, 30] roots/edges 7 1252 Euler locked 0 floor 2403 ECPP primes total 610
+row 276 leaf 231 [276, 2, 30, 10, 32] roots/edges 14 1314 Euler locked 0 floor 3075 ECPP primes total 610
+row 276 leaf 232 [276, 2, 30, 10, 34] roots/edges 13 1238 Euler locked 0 floor 3409 ECPP primes total 610
+row 276 leaf 233 [276, 2, 30, 10, 36] roots/edges 7 1023 Euler locked 0 floor 2753 ECPP primes total 610
+row 276 leaf 234 [276, 2, 30, 10, 38] roots/edges 14 1316 Euler locked 0 floor 3156 ECPP primes total 610
+row 276 leaf 235 [276, 2, 30, 10, 40] roots/edges 8 1046 Euler locked 0 floor 2438 ECPP primes total 611
+row 276 leaf 236 [276, 2, 30, 10, 42] roots/edges 7 1024 Euler locked 0 floor 2621 ECPP primes total 611
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 30), (55572872471989, 10), (349471, 44))
+row 276 leaf 238 [276, 2, 30, 10, 46] roots/edges 6 1166 Euler locked 0 floor 2401 ECPP primes total 613
+row 276 leaf 239 [276, 2, 30, 10, 48] roots/edges 9 1082 Euler locked 0 floor 2755 ECPP primes total 613
+row 276 leaf 240 [276, 2, 30, 10, 50] roots/edges 12 1302 Euler locked 0 floor 3205 ECPP primes total 613
+row 276 leaf 241 [276, 2, 30, 10, 52] roots/edges 5 1187 Euler locked 0 floor 2400 ECPP primes total 624
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 30), (55572872471989, 10), (349471, 54))
+row 276 leaf 243 [276, 2, 30, 10, 56] roots/edges 14 1306 Euler locked 0 floor 3549 ECPP primes total 624
+row 276 leaf 244 [276, 2, 30, 10, 58] roots/edges 5 1037 Euler locked 0 floor 2405 ECPP primes total 624
+row 276 leaf 245 [276, 2, 30, 10, 60] roots/edges 5 1024 Euler locked 0 floor 2417 ECPP primes total 624
+row 276 leaf 246 [276, 2, 30, 10, 62] roots/edges 17 1349 Euler locked 0 floor 3427 ECPP primes total 624
+row 276 leaf 247 [276, 2, 30, 10, 64] roots/edges 17 824 Euler locked 0 floor 4170 ECPP primes total 624
+row 276 leaf 248 [276, 2, 30, 10, 66] roots/edges 5 1024 Euler locked 0 floor 2483 ECPP primes total 624
+row 276 leaf 249 [276, 2, 30, 10, 68] roots/edges 13 1296 Euler locked 0 floor 3352 ECPP primes total 624
+row 276 leaf 250 [276, 2, 30, 10, 70] roots/edges 5 1024 Euler locked 0 floor 2528 ECPP primes total 624
+row 276 leaf 251 [276, 2, 30, 10, 72] roots/edges 5 1024 Euler locked 0 floor 2550 ECPP primes total 624
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 30), (55572872471989, 10), (349471, 74))
+row 276 leaf 253 [276, 2, 30, 10, 76] roots/edges 14 1100 Euler locked 0 floor 3617 ECPP primes total 624
+row 276 leaf 254 [276, 2, 30, 10, 78] roots/edges 7 1022 Euler locked 0 floor 2628 ECPP primes total 624
+row 276 leaf 255 [276, 2, 30, 10, 80] roots/edges 9 1296 Euler locked 0 floor 3136 ECPP primes total 624
+row 276 leaf 256 [276, 2, 30, 12, 2] roots/edges 7 1405 Euler locked 0 floor 2402 ECPP primes total 624
+row 276 leaf 257 [276, 2, 30, 12, 4] roots/edges 8 1183 Euler locked 0 floor 2469 ECPP primes total 624
+row 276 leaf 258 [276, 2, 30, 12, 6] roots/edges 7 1104 Euler locked 0 floor 2439 ECPP primes total 624
+row 276 leaf 259 [276, 2, 30, 12, 8] roots/edges 7 1311 Euler locked 0 floor 2400 ECPP primes total 624
+row 276 leaf 260 [276, 2, 30, 12, 10] roots/edges 10 1059 Euler locked 0 floor 2444 ECPP primes total 624
+row 276 leaf 261 [276, 2, 30, 12, 12] roots/edges 10 1044 Euler locked 0 floor 2431 ECPP primes total 624
+row 276 leaf 262 [276, 2, 30, 12, 14] roots/edges 11 1456 Euler locked 0 floor 3051 ECPP primes total 624
+row 276 leaf 263 [276, 2, 30, 12, 16] roots/edges 7 1037 Euler locked 0 floor 2550 ECPP primes total 624
+row 276 leaf 264 [276, 2, 30, 12, 18] roots/edges 10 1034 Euler locked 0 floor 2688 ECPP primes total 624
+row 276 leaf 265 [276, 2, 30, 12, 20] roots/edges 15 1352 Euler locked 0 floor 3014 ECPP primes total 624
+row 276 leaf 266 [276, 2, 30, 12, 22] roots/edges 8 1025 Euler locked 0 floor 2405 ECPP primes total 624
+row 276 leaf 267 [276, 2, 30, 12, 24] roots/edges 8 1180 Euler locked 0 floor 2778 ECPP primes total 624
+row 276 leaf 268 [276, 2, 30, 12, 26] roots/edges 8 1297 Euler locked 0 floor 2595 ECPP primes total 624
+row 276 leaf 269 [276, 2, 30, 12, 28] roots/edges 8 1025 Euler locked 0 floor 2501 ECPP primes total 624
+row 276 leaf 270 [276, 2, 30, 12, 30] roots/edges 6 1212 Euler locked 0 floor 2402 ECPP primes total 624
+row 276 leaf 271 [276, 2, 30, 12, 32] roots/edges 13 1315 Euler locked 0 floor 3120 ECPP primes total 624
+row 276 leaf 272 [276, 2, 30, 12, 34] roots/edges 12 1241 Euler locked 0 floor 3456 ECPP primes total 624
+row 276 leaf 273 [276, 2, 30, 12, 36] roots/edges 6 1024 Euler locked 0 floor 2808 ECPP primes total 624
+row 276 leaf 274 [276, 2, 30, 12, 38] roots/edges 13 1317 Euler locked 0 floor 3212 ECPP primes total 624
+row 276 leaf 275 [276, 2, 30, 12, 40] roots/edges 7 1035 Euler locked 0 floor 2421 ECPP primes total 624
+row 276 leaf 276 [276, 2, 30, 12, 42] roots/edges 6 1025 Euler locked 0 floor 2676 ECPP primes total 624
+row 276 leaf 277 [276, 2, 30, 12, 44] roots/edges 11 1439 Euler locked 0 floor 3546 ECPP primes total 624
+row 276 leaf 278 [276, 2, 30, 12, 46] roots/edges 5 1099 Euler locked 0 floor 2403 ECPP primes total 624
+row 276 leaf 279 [276, 2, 30, 12, 48] roots/edges 8 1083 Euler locked 0 floor 2810 ECPP primes total 624
+row 276 leaf 280 [276, 2, 30, 12, 50] roots/edges 11 1303 Euler locked 0 floor 3261 ECPP primes total 624
+row 276 leaf 281 [276, 2, 30, 12, 52] roots/edges 4 1079 Euler locked 0 floor 2400 ECPP primes total 624
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 30), (55572872471989, 12), (349471, 54))
+row 276 leaf 283 [276, 2, 30, 12, 56] roots/edges 13 1307 Euler locked 0 floor 3605 ECPP primes total 624
+row 276 leaf 284 [276, 2, 30, 12, 58] roots/edges 4 1025 Euler locked 0 floor 2449 ECPP primes total 624
+row 276 leaf 285 [276, 2, 30, 12, 60] roots/edges 4 1025 Euler locked 0 floor 2471 ECPP primes total 624
+row 276 leaf 286 [276, 2, 30, 12, 62] roots/edges 16 1351 Euler locked 0 floor 3483 ECPP primes total 624
+row 276 leaf 287 [276, 2, 30, 12, 64] roots/edges 16 1198 Euler locked 0 floor 4215 ECPP primes total 624
+row 276 leaf 288 [276, 2, 30, 12, 66] roots/edges 4 1025 Euler locked 0 floor 2538 ECPP primes total 624
+row 276 leaf 289 [276, 2, 30, 12, 68] roots/edges 12 1297 Euler locked 0 floor 3409 ECPP primes total 624
+row 276 leaf 290 [276, 2, 30, 12, 70] roots/edges 4 1025 Euler locked 0 floor 2582 ECPP primes total 624
+row 276 leaf 291 [276, 2, 30, 12, 72] roots/edges 4 1025 Euler locked 0 floor 2605 ECPP primes total 624
+row 276 leaf 292 [276, 2, 30, 12, 74] roots/edges 11 1444 Euler locked 0 floor 3880 ECPP primes total 624
+row 276 leaf 293 [276, 2, 30, 12, 76] roots/edges 13 1101 Euler locked 0 floor 3662 ECPP primes total 624
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 30), (55572872471989, 13))
+row 276 leaf 295 [276, 2, 30, 14] roots/edges 14 1542 Euler locked 0 floor 3001 ECPP primes total 624
+row 276 leaf 296 [276, 2, 30, 16] roots/edges 6 1566 Euler locked 0 floor 2401 ECPP primes total 624
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 30), (55572872471989, 17))
+row 276 leaf 298 [276, 2, 30, 18] roots/edges 5 1522 Euler locked 0 floor 2419 ECPP primes total 624
+row 276 leaf 299 [276, 2, 30, 20] roots/edges 11 1536 Euler locked 0 floor 2978 ECPP primes total 624
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 30), (55572872471989, 21))
+row 276 leaf 301 [276, 2, 30, 22] roots/edges 5 1522 Euler locked 0 floor 2529 ECPP primes total 624
+row 276 leaf 302 [276, 2, 30, 24] roots/edges 13 1524 Euler locked 0 floor 3024 ECPP primes total 624
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 30), (55572872471989, 25))
+row 276 leaf 304 [276, 2, 30, 26] roots/edges 9 1537 Euler locked 0 floor 2917 ECPP primes total 624
+row 276 leaf 305 [276, 2, 30, 28] roots/edges 5 1522 Euler locked 0 floor 2694 ECPP primes total 624
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 30), (55572872471989, 29))
+row 276 leaf 307 [276, 2, 30, 30] roots/edges 6 1521 Euler locked 0 floor 2747 ECPP primes total 624
+row 276 leaf 308 [276, 2, 30, 32] roots/edges 9 1537 Euler locked 0 floor 3072 ECPP primes total 624
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 30), (55572872471989, 33))
+row 276 leaf 310 [276, 2, 30, 34] roots/edges 13 1525 Euler locked 0 floor 3524 ECPP primes total 624
+row 276 leaf 311 [276, 2, 30, 36] roots/edges 5 1522 Euler locked 0 floor 2914 ECPP primes total 624
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 30), (55572872471989, 37))
+row 276 leaf 313 [276, 2, 30, 38] roots/edges 9 1537 Euler locked 0 floor 3237 ECPP primes total 624
+row 276 leaf 314 [276, 2, 30, 40] roots/edges 5 1522 Euler locked 0 floor 3024 ECPP primes total 624
+ABUNDANT ((19, 276), (1176672733, 2), (400067671, 30), (55572872471989, 41))
+row 276 leaf 316 [276, 2, 30, 42] roots/edges 5 1522 Euler locked 0 floor 3079 ECPP primes total 624
+row 276 leaf 317 [276, 2, 32] roots/edges 10 1600 Euler locked 0 floor 3285 ECPP primes total 624
+row 276 leaf 318 [276, 2, 34] roots/edges 15 1764 Euler locked 0 floor 3393 ECPP primes total 624
+row 276 leaf 319 [276, 2, 36] roots/edges 7 1406 Euler locked 0 floor 2477 ECPP primes total 628
+row 276 leaf 320 [276, 2, 38] roots/edges 10 1594 Euler locked 0 floor 3467 ECPP primes total 628
+row 276 leaf 321 [276, 2, 40] roots/edges 7 1403 Euler locked 0 floor 2417 ECPP primes total 633
+row 276 leaf 322 [276, 2, 42] roots/edges 7 1431 Euler locked 0 floor 2402 ECPP primes total 642
+row 276 leaf 323 [276, 2, 44] roots/edges 19 1921 Euler locked 0 floor 3626 ECPP primes total 642
+row 276 leaf 324 [276, 2, 46] roots/edges 8 1383 Euler locked 0 floor 2503 ECPP primes total 644
+row 276 leaf 325 [276, 2, 48] roots/edges 11 1428 Euler locked 0 floor 2965 ECPP primes total 644
+row 276 leaf 326 [276, 2, 50] roots/edges 12 1592 Euler locked 0 floor 3495 ECPP primes total 644
+row 276 leaf 327 [276, 2, 52] roots/edges 6 1383 Euler locked 0 floor 2434 ECPP primes total 645
+row 276 leaf 328 [276, 2, 54] roots/edges 13 1710 Euler locked 0 floor 3625 ECPP primes total 645
+row 276 leaf 329 [276, 2, 56] roots/edges 9 1597 Euler locked 0 floor 3612 ECPP primes total 645
+row 276 leaf 330 [276, 2, 58] roots/edges 6 1362 Euler locked 0 floor 2490 ECPP primes total 646
+row 276 leaf 331 [276, 2, 60] roots/edges 7 1371 Euler locked 0 floor 2480 ECPP primes total 646
+row 276 leaf 332 [276, 2, 62] roots/edges 20 1676 Euler locked 0 floor 4034 ECPP primes total 646
+row 276 leaf 333 [276, 2, 64] roots/edges 13 1704 Euler locked 0 floor 3879 ECPP primes total 646
+row 276 leaf 334 [276, 2, 66] roots/edges 11 1362 Euler locked 0 floor 2715 ECPP primes total 647
+row 276 leaf 335 [276, 2, 68] roots/edges 13 1588 Euler locked 0 floor 3821 ECPP primes total 647
+row 276 leaf 336 [276, 2, 70] roots/edges 6 1362 Euler locked 0 floor 2638 ECPP primes total 647
+row 276 leaf 337 [276, 2, 72] roots/edges 7 1362 Euler locked 0 floor 2703 ECPP primes total 647
+row 276 leaf 338 [276, 2, 74] roots/edges 19 1921 Euler locked 0 floor 4160 ECPP primes total 647
+row 276 leaf 339 [276, 2, 76] roots/edges 14 1440 Euler locked 0 floor 4077 ECPP primes total 647
+row 276 leaf 340 [276, 2, 78] roots/edges 8 1362 Euler locked 0 floor 2784 ECPP primes total 647
+row 276 leaf 341 [276, 2, 80] roots/edges 10 1612 Euler locked 0 floor 3556 ECPP primes total 647
+row 276 leaf 342 [276, 2, 82] roots/edges 5 1362 Euler locked 0 floor 2796 ECPP primes total 647
+row 276 leaf 343 [276, 2, 84] roots/edges 14 1703 Euler locked 0 floor 4038 ECPP primes total 647
+row 276 leaf 344 [276, 2, 86] roots/edges 10 1588 Euler locked 0 floor 4289 ECPP primes total 647
+row 276 leaf 345 [276, 2, 88] roots/edges 6 1362 Euler locked 0 floor 2937 ECPP primes total 647
+row 276 leaf 346 [276, 2, 90] roots/edges 14 1434 Euler locked 0 floor 4398 ECPP primes total 647
+row 276 leaf 347 [276, 2, 92] roots/edges 8 1608 Euler locked 0 floor 3914 ECPP primes total 647
+row 276 leaf 348 [276, 2, 94] roots/edges 13 1706 Euler locked 0 floor 4239 ECPP primes total 647
+row 276 leaf 349 [276, 2, 96] roots/edges 6 1362 Euler locked 0 floor 3064 ECPP primes total 647
+row 276 leaf 350 [276, 8] roots/edges 9 750 Euler locked 0 floor 2400 ECPP primes total 668
+row 276 leaf 351 [276, 16, 2] roots/edges 6 1277 Euler locked 0 floor 2402 ECPP primes total 924
+row 276 leaf 352 [276, 16, 4] roots/edges 3 471 Euler locked 0 floor 2412 ECPP primes total 980
+row 276 leaf 353 [276, 28, 2] roots/edges 7 955 Euler locked 0 floor 2426 ECPP primes total 1096
+row 276 leaf 354 [276, 28, 4] roots/edges 7 1815 Euler locked 0 floor 2413 ECPP primes total 1402
+row 276 leaf 355 [276, 28, 6] roots/edges 10 1371 Euler locked 0 floor 2605 ECPP primes total 1421
+row 276 leaf 356 [276, 28, 8] roots/edges 8 684 Euler locked 0 floor 2404 ECPP primes total 1421
+row 276 leaf 357 [276, 28, 10, 1] roots/edges 8 744 Euler locked 1 floor 2402 ECPP primes total 1459
+row 276 leaf 358 [276, 28, 10, 2] roots/edges 7 714 Euler locked 0 floor 2404 ECPP primes total 1485
+row 276 leaf 359 [276, 28, 10, 4] roots/edges 7 551 Euler locked 0 floor 2515 ECPP primes total 1493
+row 276 leaf 360 [276, 28, 10, 5] roots/edges 16 783 Euler locked 1 floor 3062 ECPP primes total 1493
+row 276 leaf 361 [276, 28, 10, 6] roots/edges 8 522 Euler locked 0 floor 2508 ECPP primes total 1498
+row 276 leaf 362 [276, 28, 10, 8] roots/edges 11 635 Euler locked 0 floor 2574 ECPP primes total 1498
+row 276 leaf 363 [276, 28, 10, 9] roots/edges 15 699 Euler locked 1 floor 3197 ECPP primes total 1498
+row 276 leaf 364 [276, 28, 10, 10] roots/edges 7 522 Euler locked 0 floor 2438 ECPP primes total 1505
+row 276 leaf 365 [276, 28, 10, 12] roots/edges 8 545 Euler locked 0 floor 2432 ECPP primes total 1510
+row 276 leaf 366 [276, 28, 10, 13] roots/edges 16 681 Euler locked 1 floor 3384 ECPP primes total 1510
+row 276 leaf 367 [276, 28, 10, 14] roots/edges 13 658 Euler locked 0 floor 3293 ECPP primes total 1510
+row 276 leaf 368 [276, 28, 10, 16] roots/edges 7 505 Euler locked 0 floor 2670 ECPP primes total 1511
+row 276 leaf 369 [276, 28, 10, 17] roots/edges 20 782 Euler locked 1 floor 3497 ECPP primes total 1511
+row 276 leaf 370 [276, 28, 10, 18] roots/edges 4 612 Euler locked 0 floor 2402 ECPP primes total 1521
+row 276 leaf 371 [276, 28, 10, 20] roots/edges 14 639 Euler locked 0 floor 3569 ECPP primes total 1521
+row 276 leaf 372 [276, 28, 10, 21] roots/edges 14 671 Euler locked 1 floor 3388 ECPP primes total 1521
+row 276 leaf 373 [276, 28, 10, 22] roots/edges 2 506 Euler locked 0 floor 2425 ECPP primes total 1521
+row 276 leaf 374 [276, 28, 12] roots/edges 5 892 Euler locked 0 floor 2405 ECPP primes total 1570
+PASS arithmetic of all new leaves+exact complements, requires inherited history.

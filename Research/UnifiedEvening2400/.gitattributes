@@ -10,5 +10,5 @@
 B/NineteenChains*.json -text
 B/NineteenEdges*.json -text
 # B/All.py pins the original bytes of every named input (including CRLF JSON).
-B/*.json -text
-B/*.py -text
+B/*.json -text whitespace=trailing-space,cr-at-eol
+B/*.py -text whitespace=trailing-space,cr-at-eol
