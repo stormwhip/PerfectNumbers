@@ -2,13 +2,15 @@
 
 **main 当前前沿：3031/3072 闭合，41 片开放，50 个精确键，33 个单指数片。** 全局状态 `INCOMPLETE_FRONTIER`。按[逐片余集](../Research/AstraFinalAfternoon2400/OpenFrontier.json)派工，按[逐键证明](../Research/AstraFinalAfternoon2400/Proof.md)验收；保留规范根先序缺失假设。
 
-## 理论攻坚优先级（PR #13、#14）
+## 理论攻坚优先级（PR #13–#15）
 
 1. $(31,268)$：使用共享来源三次界、乘子截断及圆分块特征，分别覆盖低坐标内外 Euler；零坐标格已有 $q<10^{430}$，外部高次 Euler 不得预删。
 2. $(19,222)$：五前缀的独立整数复算已经完成；后四行 2677 供给至多一份 19，第五行其指数至多 156。第一行若供两份，只留指数 170。结合单位与联合赋值证明其余来源不可行。
 3. $(31,456),(31,466),(7,738)$：分别在深度上界 401、401、709 下继续低、中深度，寻找同时覆盖来源重合、丰度的逐行势证书。
 4. $(3,856)$：沿外源乘子立方界、双单位符号及平方余量端点处理完整短乘子域；内源仍需独立覆盖。
 5. 对全部 50 键建立联合单位—赋值—丰度下界；验证所有行及尾部，按实际来源分摊一次成本。寻找能排除整个键的证书，局部增益不改变账本。
+
+第三轮优先核验：按[验证清单](../Research/LiteratureBreakthrough2400/VerificationPlan.md)冷重放短证，复核小高底候选集的完整指数域、外部 Euler 与共享来源；(31,268) 三高的 Euler=61 子域已有后续条件证书。
 
 理论入口：[第一轮](../Research/UnitBalance2400/Readme.md) · [第二轮](../Research/JointConservation2400/ResearchReport.md) · [独立审阅](../Research/JointConservation2400/MergeReview.md)。
 
@@ -18,7 +20,7 @@
 
 由障碍导出的优先事项：
 
-1. **修复先行基线缺陷**：重建 `Audit/Check31Masks.py`（`prime/block/internal/R` 接口），恢复 `Research/AstraFinalAfternoon2400/Verify.py`；在此之前 `(31,2)` 的 price2_316/price2_400 路径不可复现。
+1. **复验入口修复与证据完整性**：PR #16 最终提交已补入 `Audit/Check31Masks.py`，并扩充仓库完整性 CI；从干净检出执行新增独立回放与结构检查，逐项处理剩余缺失引用。
 2. **补 `(7,34)` 剩余 10 首纤维**：`{1,4,6,10,16,18,22,24,28,30}`（f=30 已到 10^2116、f=10 到 10^2352；f=18 因两个大叶缺证书被修剪回开放）；之后才谈整键（且整键闭合仍清空 0 片）。
 3. **用 `EcppGen.py` + 递归挂接关闭 `(31,2)` 容量可行残差**：h=172（10^2334，差 66 位）、h=280（发现侧 10^2237，差 163 位）；h=192 需 `Φ_193(331)`（484 位合数）的一个因子；coordinated ownership assignment 把 DP 最小值推到 tail cap。
 4. **复用本轮资产并补文档**：`EcppGen.py`（104 条新链）、`Qbank.cpp` 活银行、253,930 sealed ECPP subjects、248,427 preserved forests、565,696 union edges、`Seal.py`/`ForestVerify.py`/`Check31Forest.py` 封包管线（重封 first-16 双验证 exit 0, floor 2411）；把 `ProbeForest.py`、`TrialForest-*` 等发现入口入仓或明确“发现—验证”边界。[证据审计](../Research/AstraFinalAfternoon2400/OvernightEvidenceAudit/Report.md)
