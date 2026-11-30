@@ -1,0 +1,54 @@
+{
+ "agent": "keys-1930",
+ "key": [19, 30],
+ "key_status": "NON_CLOSED",
+ "shard": "P19_I00009 (single-key shard; closes only when the whole exact key (19,30) is proved)",
+ "frozen_baseline": "4793cb5a (branch research/flash-overnight-2400)",
+ "before": {
+  "source": "Research/DualKeyBreakthrough2400/E (Report.md, Domain.json, Closure.json, Verify.py)",
+  "open_first_fibres": [1, 2, 12, 18],
+  "exact_live_cells": 214,
+  "closed_cells": 4,
+  "open_cells": 210
+ },
+ "after": {
+  "exact_live_cells": 214,
+  "closed_cells": 18,
+  "new_closed_cells": 14,
+  "open_cells": 196,
+  "closed_list": ["1_92", "1_98", "1_100", "1_102", "1_104", "1_106",
+                  "12_128", "12_132", "12_134", "12_140",
+                  "18_89", "18_94", "18_97", "18_98", "18_101", "18_104",
+                  "18_105", "18_106"],
+  "newly_closed_list": ["1_92", "1_98", "1_100", "1_102", "1_104",
+                        "12_128", "12_132", "12_134",
+                        "18_89", "18_94", "18_97", "18_98", "18_101", "18_106"],
+  "closed_by_fibre": {"1": 6, "2": 0, "12": 4, "18": 8},
+  "open_by_fibre": {"1": 47, "2": 11, "12": 66, "18": 72}
+ },
+ "method": {
+  "A": "Euler-position branched square completion: Euler=z / Euler outside certified primes / Euler in unused cofactor, minimum over branches; sieve bound R = 10^7",
+  "B": "per-cell Compose.Forest witness-driven growth: roots = certified prime divisors of exact D, owner edges = certified primes in sigma residuals, multiple rounds; all nodes deterministic primes < 2^64",
+  "combined": "bound = max(Forest.lower(), method A bound); closed cells all close on the Forest bound alone"
+ },
+ "nearest_open_gaps_bits": [
+  ["18_90", 1], ["12_138", 19], ["18_92", 19], ["1_94", 56], ["18_74", 72],
+  ["1_90", 79], ["18_102", 79], ["1_96", 83], ["1_86", 93], ["18_96", 106],
+  ["18_77", 145], ["18_86", 152]
+ ],
+ "certs": {
+  "closed_cells": "Research/FlashOvernight2400/Keys1930/certs/closed.json",
+  "residual_cells": "Research/FlashOvernight2400/Keys1930/Residual.json",
+  "coverage": "Research/FlashOvernight2400/Keys1930/Coverage.json",
+  "proof": "Research/FlashOvernight2400/Keys1930/Proof.md",
+  "verifier": "Research/FlashOvernight2400/Keys1930/Verify1930.py"
+ },
+ "verify_command": "python -I -S -B -X int_max_str_digits=0 Research/FlashOvernight2400/Keys1930/Verify1930.py",
+ "verify_command_with_frozen_history": "python -I -S -B -X int_max_str_digits=0 Research/FlashOvernight2400/Keys1930/Verify1930.py --history  (adds ~207 s frozen Night2400 packet replay)",
+ "verify_runtime_seconds": 0.8,
+ "verify_exit_code": 0,
+ "no_probable_prime": true,
+ "no_ecpp_needed_for_new_nodes": true,
+ "scope": "Only Research/FlashOvernight2400/Keys1930/ written; no commit, no frozen file modified.",
+ "full_key_remains": "196 of 214 exact cells are still open (all of fibre 2 plus low/medium h of fibres 1,12,18)."
+}

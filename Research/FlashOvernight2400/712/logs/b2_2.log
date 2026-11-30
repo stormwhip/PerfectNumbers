@@ -8,3 +8,25 @@ SINGLE 10 349 163 209 140
 NET COVER 296 REMAIN 539 within positive cube; separately j=2 also has absent 3
 shard 2 of 8 cells 5 of filtered 41
      ecpp ok 74b in 12s depth 2
+SINGLE 2 413 58 58 355
+SINGLE 6 73 7 29 44
+SINGLE 10 349 163 209 140
+NET COVER 296 REMAIN 539 within positive cube; separately j=2 also has absent 3
+grow_42-10-70_18.json 42,10,70 18 {'win': True, 'digits': 2409, 'roots': 4, 'owners': 46, 'head': 96, 'secs': 0.0, 'abs_digits': None}
+   CERT accepted_42-10-70_18.json
+{"tag": "42,10,70", "h": 18, "gap0": 823, "digits": 2409, "owners": 46, "certs": 1, "win": true, "secs": 194.2, "certified": true}
+     ecpp ok 75b in 4s depth 1
+     ecpp ok 66b in 5s depth 1
+     ecpp ok 119b in 4s depth 2
+     ecpp ok 139b in 11s depth 2
+     ecpp ok 79b in 4s depth 1
+     ecpp ok 126b in 7s depth 4
+     ecpp ok 66b in 4s depth 1
+{"tag": "12,2,78", "h": 10, "gap0": 1325, "digits": 2218, "owners": 188, "certs": 7, "win": false, "secs": 95.3}
+     ecpp ok 94b in 6s depth 2
+     ecpp ok 122b in 10s depth 4
+     ecpp ok 67b in 3s depth 1
+     ecpp ok 68b in 6s depth 1
+     ecpp ok 87b in 13s depth 1
+     ecpp ok 71b in 6s depth 1
+     ecpp ok 84b in 8s depth 1

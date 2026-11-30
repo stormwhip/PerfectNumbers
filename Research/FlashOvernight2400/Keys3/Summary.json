@@ -217,6 +217,8 @@
     "statement": "In the E3 domain (external Euler prime, alpha=1, 680 <= s = v3(q+1) <= 856) every declared-window multiplier m <= 1001 (odd, gcd(m,6)=1) is excluded as an Euler prime of an odd perfect N <= 10^2400 with 3^856 || N.",
     "mechanism": "the emitter of q is a primitive ordinary component: ord_q(r) = f+1 = d, f even, 3 does not divide d, d | q-1, r^(d-1) <= B/(3^856 q M[k]), r >= 5 (M = ordinary 3-unit tariff); for every admissible d all phi(d) canonical residues of exact order d mod q exceed the size bound, so no emitter exists",
     "survivors_before": 215,
+    "distinct_m_s_pairs": 214,
+    "note": "the required list and the optional list share the pair (17,827); 215 survivor rows = 214 distinct (m,s) pairs",
     "survivors_after": 0,
     "excluded_no_admissible_order": 47,
     "excluded_all_orders_by_size": 168,
@@ -270,7 +272,8 @@
    "G/36/Verify.py": "PASS (first-value-2 residual domain)",
    "Overnight3856 VerifyCertificate M1M5M17": "PASS (required scope: 1 survivor)",
    "Overnight3856 VerifyCertificate MLe1001": "PASS (all 214 Lucas n+1 proofs)",
-   "High156.py": "PASS: Kp,Kt 326438659 3791; V 3407; global high floor 2527"
+   "High156.py": "PASS: Kp,Kt 326438659 3791; V 3407; global high floor 2527",
+   "Keys3/Verify3.py --full (2026-11-30)": "PASS (5 min 34 s): all five frozen verifiers replayed, exit 0"
   }
  },
  "boundaries": [

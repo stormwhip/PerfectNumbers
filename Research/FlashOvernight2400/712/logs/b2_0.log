@@ -11,3 +11,10 @@ shard 0 of 8 cells 6 of filtered 41
      ecpp ok 87b in 17s depth 1
      ecpp ok 122b in 12s depth 4
      ecpp ok 67b in 4s depth 1
+     ecpp ok 68b in 4s depth 1
+     ecpp ok 71b in 10s depth 1
+     ecpp ok 73b in 8s depth 2
+{"tag": "12,2,2", "h": 100, "gap0": 802, "digits": 2332, "owners": 118, "certs": 7, "win": false, "secs": 219.4}
+{"tag": "12,2,6", "h": 18, "gap0": 1216, "digits": 2034, "owners": 0, "certs": 0, "win": false, "secs": 0.5}
+     ecpp ok 99b in 5s depth 2
+     ecpp ok 67b in 3s depth 1

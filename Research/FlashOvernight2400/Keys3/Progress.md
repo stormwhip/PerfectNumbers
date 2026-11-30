@@ -39,6 +39,13 @@
   默认模式 EXIT 0（约 22 s）。
 * `BuildSummary.py` → `Summary.json`；`Proof.md`（83 行）写清定理引用、新计算、覆盖边界。
 
+## 22:31 Verify3 --full 全部 PASS
+* `Verify3.py --full`：A/B/C 三段 + 五个冻结验证器重放全部 PASS，`EXIT 0`，用时 5 min 34 s。
+  （B/36 只重放默认入口：其 `--full` 的 Premium36 深搜属于可选冷验，未计入；默认入口已确认
+  804/1207/2450。）
+* `certs/Emitter856Residues.json.gz` 与 `Emitter856Orders.json` 交叉核对：214 个 distinct
+  (m,s) 键（215 行中 required/optional 共用 (17,827)）、131484 个残类、逐阶最小残类全部一致。
+
 ## 22:26 状态
 * 交付物齐备：`Proof.md`、`Summary.json`、`Progress.md`、`Verify3.py`、`Residual36/312/3856.json`、
   `certs/Emitter856Orders.json`（433 KB）、`certs/Emitter856Residues.json.gz`（23.7 MB）、

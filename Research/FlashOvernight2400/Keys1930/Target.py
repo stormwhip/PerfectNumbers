@@ -76,7 +76,8 @@ def find_factors(n, budget=15.0, B1=2000, B2=20000, curves=20):
             continue
         g = ecm_split(m, B1, B2, curves)
         if g is None and time.time() - t0 < budget * 0.55:
-            g = ecm_split(m, min(B1 * 5, 50000), min(B2 * 5, 500000), curves)
+            g = ecm_split(m, min(B1 * 5, 50000), min(B2 * 5, 500000),
+                          max(4, curves // 2))
         if g:
             todo.append(g)
             todo.append(m // g)
@@ -180,12 +181,17 @@ class Cell:
             self.add_roots(found, added)
         return added[0]
 
-    def factor_residual(self, Cc, budget=1.5):
-        return find_factors(Cc, budget=budget, B1=500, B2=5000, curves=12)
+    def factor_residual(self, Cc, budget=0.4):
+        if Cc.bit_length() > 500:
+            return {}
+        return find_factors(Cc, budget=budget, B1=500, B2=5000, curves=8)
 
-    def add_children(self, nodes, extra_options=1):
+    def add_children(self, nodes, extra_options=1, round_budget=25.0):
         added = 0
+        t0 = time.time()
         for z in nodes:
+            if time.time() - t0 > round_budget:
+                break
             h = self.h.get(z, 1)
             opts = [(h + h % 2 + 2 * k, 0) for k in range(extra_options)]
             if z % 4 == 1:
@@ -229,7 +235,7 @@ class Cell:
         return int(self.c['bound'])
 
 
-def run(key, u_budget=20.0, rounds=6, cell_budget=140.0, verbose=True):
+def run(key, u_budget=12.0, rounds=6, cell_budget=150.0, verbose=True):
     t0 = time.time()
     g = Cell(key)
     uadd = g.add_structural_roots(u_budget)
@@ -241,11 +247,12 @@ def run(key, u_budget=20.0, rounds=6, cell_budget=140.0, verbose=True):
     if val > best:
         best, best_low, best_owners = val, low, {}
     hist = []
+    new_nodes = list(g.roots)
     for r in range(rounds):
         if time.time() - t0 > cell_budget:
             break
-        nodes = g.roots + list(g.owners)
-        added = g.add_children(nodes)
+        before = len(g.owners)
+        added = g.add_children(new_nodes, round_budget=25.0)
         low, _ = g.bound()
         val = low * g.k_eff()
         hist.append((len(g.roots) + len(g.owners), added, low.bit_length(), val.bit_length()))
@@ -258,6 +265,9 @@ def run(key, u_budget=20.0, rounds=6, cell_budget=140.0, verbose=True):
                   flush=True)
         if added == 0:
             break
+        # only nodes discovered in this round are rescanned next round
+        new_nodes = [q for q in g.owners if q not in set(new_nodes)][:before + added]
+        new_nodes = list(g.owners)[before:]
     rec = {'key': key, 'u_added': uadd, 'roots': g.roots,
            'owners': [[int(q), int(z)] for q, z in best_owners.items()],
            'best': str(best), 'best_bits': best.bit_length(),

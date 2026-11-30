@@ -117,7 +117,7 @@ python -I -S -B -X int_max_str_digits=0 Research/FlashOvernight2400/Keys3/Verify
   13/6 高 α 对、225 上限；独立重算 5 分支的 `X`、`D` 位数、需求与文档 gap 算术。
 * **C** (3,12)：独立重算 `A/B/C` 的 `X`、`D`、需求、位数、`VDK_0` 阈值、C 支 `e` 界。
 * `--full`：子进程重放冻结验证器 `B/36/Verify.py`、`G/Verify.py`、`G/36/Verify.py`、
-  `VerifyCertificate.py`（required + optional）。
+  `VerifyCertificate.py`（required + optional）。本包实测 **PASS，exit 0，5 min 34 s**（2026-11-30）。
 
 本会话已完成的冻结重放（全部 `EXIT 0`）：`B/36 Verify.py`（默认，确认 804/1207/2450）、
 `G/Verify.py`、`G/36/Verify.py`、`Overnight3856` required 证书、optional 证书（全部 214 个

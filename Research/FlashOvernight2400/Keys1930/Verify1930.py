@@ -187,6 +187,19 @@ def main():
     print('  No probable prime and no uncertified composite is used for any '
           'exclusion.', flush=True)
 
+    # ---- (6) optional: replay the frozen packet closing the other 19 fibres
+    if '--history' in sys.argv[1:]:
+        import time
+        t0 = time.time()
+        sys.path.insert(0, str(R / 'Night2400'))
+        from VerifyFibers import verify as verify_packet    # noqa: E402
+        rep = verify_packet(R / 'Night2400/Fibers19x30.json.gz')
+        assert rep['domain'] == cov['first_domain']
+        assert rep['covered'] == sorted(cov['historical_closed'])
+        assert rep['open'] == [1, 2, 12, 18]
+        print('PASS  frozen Night2400 packet replayed: 19 first fibres closed, '
+              'open = [1,2,12,18] (%.0fs)' % (time.time() - t0), flush=True)
+
 
 if __name__ == '__main__':
     main()

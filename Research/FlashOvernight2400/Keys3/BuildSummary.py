@@ -121,6 +121,9 @@ def main():
                                   'residues of exact order d mod q exceed the size bound, so no '
                                   'emitter exists'),
                     'survivors_before': em['counts']['survivors_total'],
+                    'distinct_m_s_pairs': 214,
+                    'note': 'the required list and the optional list share the pair (17,827); '
+                            '215 survivor rows = 214 distinct (m,s) pairs',
                     'survivors_after': 0,
                     'excluded_no_admissible_order': em['counts']['excluded_no_admissible_order'],
                     'excluded_all_orders_by_size': em['counts']['excluded_all_orders_by_size'],
@@ -171,7 +174,9 @@ def main():
                 'G/36/Verify.py': 'PASS (first-value-2 residual domain)',
                 'Overnight3856 VerifyCertificate M1M5M17': 'PASS (required scope: 1 survivor)',
                 'Overnight3856 VerifyCertificate MLe1001': 'PASS (all 214 Lucas n+1 proofs)',
-                'High156.py': 'PASS: Kp,Kt 326438659 3791; V 3407; global high floor 2527'}},
+                'High156.py': 'PASS: Kp,Kt 326438659 3791; V 3407; global high floor 2527',
+                'Keys3/Verify3.py --full (2026-11-30)': 'PASS (5 min 34 s): all five frozen '
+                                                        'verifiers replayed, exit 0'}},
         'boundaries': [
             'no new full key and no new closed shard; the global status is unchanged',
             'the (3,856) result is conditional on the frozen primitive-emitter theorem and the '

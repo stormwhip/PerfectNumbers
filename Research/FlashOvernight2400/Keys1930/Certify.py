@@ -1,9 +1,10 @@
-"""Build the (19,30) certificate set.
+"""Build the (19,30) certificate set (v2, includes targeted-root runs).
 
 Inputs (produced in this directory):
   Cells.json   exact rebuilt 214 cells with D, base, certified factorisation to 1e7
-  Growth.json  per-cell witness-driven forest graphs (roots/owners/head) and
-               best round bound
+  Growth.json  per-cell witness-driven forest graphs (plain growth)
+  Target.json  targeted structural-ECM runs: new roots from U / C_12 / C_18 /
+               Phi_d(q_f) pieces plus deeper growth graphs
 
 Outputs:
   certs/closed.json  every cell whose exact integer lower bound is > 10^2400
@@ -12,16 +13,14 @@ Outputs:
 
 For every closed cell the certificate is:
   * rows => exact State (Compose.State), exact D and base;
-  * roots = certified primes dividing D (all < 2^64, deterministic MR);
+  * roots = certified primes (< 2^64, deterministic MR) dividing D;
   * owners = child->parent edges (all primes < 2^64) for Compose.Forest;
   * head, and the exact integer Forest.lower() bound.
-The bound is a valid lower bound for N by the frozen forest accounting; it is
-recomputed by Verify1930.py from the frozen baseline modules only.
+Closed cells in this run close on the forest bound alone (no U/kernel assumption).
 """
 from pathlib import Path
 import json
 import sys
-from math import prod
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -30,41 +29,89 @@ import Compose as C
 import PrimeCheck as pc
 
 B = Lib.B
-HEAD = 32
+HEAD_GROWTH = 32
+HEAD_TARGET = 48
+
+
+def forest_low(st, roots, owners, head):
+    low, mark = C.Forest(st, roots, owners, head).lower()
+    return low
 
 
 def main():
     cells = json.loads((HERE / 'Cells.json').read_text())
     growth = json.loads((HERE / 'Growth.json').read_text())
-    dom = json.loads((Lib.R / 'DualKeyBreakthrough2400/E/Domain.json').read_text())
+    target = {}
+    tp = HERE / 'Target.json'
+    if tp.exists():
+        target = json.loads(tp.read_text())
+
+    # shared fibre factors found in any Target run (C_12 / C_18 factors)
+    shared = {12: set(), 18: set()}
+    for rec in target.values():
+        for fstr, ps in rec.get('cf_found', {}).items():
+            f = int(fstr)
+            if f in shared:
+                shared[f].update(int(p) for p in ps)
 
     closed = []
     resid = []
     for key in sorted(cells, key=lambda k: tuple(map(int, k.split('_')))):
         c = cells[key]
-        g = growth[key]
+        f = int(c['f'])
         rows = [(int(z), int(e)) for z, e in c['rows']]
         st = C.State(rows)
         assert str(st.D) == c['D'] and str(st.base) == c['base']
-        roots = [int(p) for p, d in c['known']]
-        owners = {int(q): int(z) for q, z in g['owners']}
+        known = [int(p) for p, d in c['known']]
+        for p in known:
+            assert st.D % p == 0
+
+        # ---- candidate forest graphs ----
+        cands = []   # (low, roots, owners, head)
+        # (0) plain roots only
+        r0 = list(known)
+        cands.append((forest_low(st, r0, {}, HEAD_GROWTH), r0, {}, HEAD_GROWTH))
+        # (1) plain growth graph with augmented roots
+        g = growth.get(key)
+        owners1 = {int(q): int(z) for q, z in g['owners']} if g else {}
+        r1 = list(known)
+        for p in sorted(shared.get(f, ())):
+            if st.D % p == 0 and p not in r1:
+                r1.append(p)
+        cands.append((forest_low(st, r1, owners1, HEAD_GROWTH), r1, owners1, HEAD_GROWTH))
+        # (2) targeted graph (roots may include new ECM primes; deeper growth)
+        t = target.get(key)
+        if t:
+            r2 = sorted(set(int(p) for p in t['roots']))
+            owners2 = {int(q): int(z) for q, z in t['owners']}
+            V = set(r2) | set(owners2)
+            ok = True
+            for p in V:
+                if not (p < 2**64 and pc.prime64(p)):
+                    ok = False
+            for p in r2:
+                if st.D % p:
+                    ok = False
+            if ok:
+                cands.append((forest_low(st, r2, owners2, HEAD_TARGET), r2, owners2, HEAD_TARGET))
+
+        low, roots, owners, head = max(cands, key=lambda t: t[0])
         edges = [[q, z] for q, z in owners.items()]
         V = set(roots) | set(owners)
-        for q, z in owners.items():
-            assert z in V and q not in roots
+        for q in V:
+            assert q < 2**64 and pc.prime64(q)
+        for q in roots:
+            assert st.D % q == 0
+        for q in owners:
             assert st.D % q != 0
-        prime = pc.prime64
-        C.validate_forest(st, roots, edges, HEAD, prime)
-        low, mark = C.Forest(st, roots, owners, HEAD).lower()
-        base = st.base
+        C.validate_forest(st, roots, edges, head, lambda q: q < 2**64 and pc.prime64(q))
+
         U = int(c['U'])
         fixed = st.fixed_euler
-        # kernel-prime parity gain (only needed if the forest bound alone fails)
-        if U != 1 and not c['U_square'] and (fixed or U % 4 == 3):
-            K = Lib.next_prime_above(int(c['sieve']))
-        else:
-            K = 1
+        K = (Lib.next_prime_above(int(c['sieve']))
+             if (U != 1 and not c['U_square'] and (fixed or U % 4 == 3)) else 1)
         eul = int(c['bound'])
+        total_bits = low.bit_length()
         if low > B:
             method, total = 'forest', low
         elif eul > B:
@@ -72,35 +119,32 @@ def main():
         elif low * K > B:
             method, total = 'forest_kernel', low * K
         else:
-            method, total = max((('forest', low), ('euler', eul),
-                                 ('forest_kernel', low * K)), key=lambda t: t[1])
+            method, total = 'forest', low
+
         rec = {
-            'key': key, 'f': int(c['f']), 'h': int(c['h']),
+            'key': key, 'f': f, 'h': int(c['h']),
             'rows': c['rows'], 'D': c['D'], 'D_bits': int(c['D_bits']),
             'base': c['base'], 'base_bits': int(c['base_bits']),
-            'roots': roots, 'owners': edges, 'head': HEAD,
+            'roots': roots, 'owners': edges, 'head': head,
             'n_nodes': len(V), 'forest_bound': str(low),
             'forest_bits': low.bit_length(),
             'euler_bound': str(eul), 'euler_bits': eul.bit_length(),
             'kernel_prime': str(K), 'total': str(total),
             'total_bits': total.bit_length(), 'method': method,
             'fixed_euler': bool(fixed),
+            'U': c['U'], 'U_bits': int(c['U_bits']),
+            'U_mod4': int(c['U_mod4']), 'U_square': bool(c['U_square']),
+            'sieve': int(c['sieve']),
         }
-        if method in ('euler', 'forest_kernel'):
-            rec['U'] = c['U']
-            rec['U_bits'] = int(c['U_bits'])
-            rec['U_mod4'] = int(c['U_mod4'])
-            rec['U_square'] = bool(c['U_square'])
-            rec['sieve'] = int(c['sieve'])
         if total > B:
             closed.append(rec)
         else:
             resid.append(rec)
 
-    # ---- coverage data (frozen E/Domain.json is the registered baseline) ----
     hsets = {}
     for f in (1, 2, 12, 18):
         hsets[f] = sorted(int(k.split('_')[1]) for k in cells if k.split('_')[0] == str(f))
+    dom = json.loads((Lib.R / 'DualKeyBreakthrough2400/E/Domain.json').read_text())
     cover = {
         'key': [Lib.P, Lib.E],
         'baseline_evidence': 'Research/DualKeyBreakthrough2400/E/{Domain.json,Closure.json,Verify.py}',
@@ -130,12 +174,13 @@ def main():
     print('cells=%d closed=%d residual=%d' % (len(cells), len(closed), len(resid)))
     print('closed:', [r['key'] for r in closed])
     for r in closed:
-        print('  %-7s method=%-13s total_bits=%4d forest_bits=%4d euler_bits=%4d nodes=%d'
+        print('  %-7s method=%-13s total_bits=%4d forest_bits=%4d euler_bits=%4d '
+              'roots=%3d nodes=%d head=%d'
               % (r['key'], r['method'], r['total_bits'], r['forest_bits'],
-                 r['euler_bits'], r['n_nodes']))
+                 r['euler_bits'], len(r['roots']), r['n_nodes'], r['head']))
     op = sorted(resid, key=lambda r: r['total_bits'], reverse=True)
     print('top residual by total_bits:',
-          [(r['key'], r['total_bits']) for r in op[:20]])
+          [(r['key'], r['total_bits']) for r in op[:16]])
     print('B bit length', B.bit_length())
 
 
