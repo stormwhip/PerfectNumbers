@@ -3,6 +3,7 @@ from pathlib import Path
 import sys,json
 sys.path.insert(0,str(Path(__file__).resolve().parent));from Reserve256 import *
 from TargetPrime import discounts
+from FermatJoint import run as pow5
 
 def K(P,cap,X):
     lim=B//X;mx=lim.bit_length()+1;L=1

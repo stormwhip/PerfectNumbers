@@ -15,6 +15,9 @@ def main(full):
             invoke('LocalBlocks.py',h,f,j,'--tax')
         for h in (102,108):
             invoke('EulerHead.py',h,305);invoke('EulerSmallPrice.py',h);invoke('TargetPrime.py',h)
+    if '--late' in sys.argv:
+        invoke('Inner150.py',150,39);invoke('SetDifference.py');invoke('Tariff.py',6);invoke('LinearFast.py',256,6,'--premium');invoke('LocalBlocks.py',256,6,80,'--tax')
+        for h in (102,108):invoke('HighTwo.py',h);invoke('HighJoint.py',h);invoke('BindHeights.py',h)
     cnt={}
     for h,f,j in ((150,8,45),(256,11,80)):
         z=json.loads((H/f'Local-{h}-{f}-{j}-Tax.json').read_bytes());labs={(int(s),i,d) for s,rows in z.items() for i,d in rows};assert len(labs)==sum(map(len,z.values()));mn=min(map(int,z));mx=max(map(int,z));cnt[str(h)]={'true_cells':len(labs),'depths':len(z),'min':mn,'max':mx}

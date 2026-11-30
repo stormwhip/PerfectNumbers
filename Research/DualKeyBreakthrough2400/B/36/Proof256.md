@@ -6,4 +6,4 @@
 
 以 c'=1 或 2，`r^c'|D` 且 `D/r^c'≥R`，所以亏区为一显式有界 AP。短类在 r 或余因子 `D/r^c'` 侧穷举较短一边；长类每段拥有两条可验的整数多项式：验证缩放绝对值范数小于 `L^(c'k)`、平移后系数的 D 次幂整除，且两式在整段无共同整数零点。若存在因子 r，两个值都被 r^(c'k) 整除，却绝对值小于该数，因此都为0，矛盾；恢复核[整数多项式验算](../../../UnifiedEvening2400/Lattice/SmallKeys/Powers.py)，不用 FLINT。711个多项式带，直接测试25644个本体与12个余因子。
 
-删去全部块内行，在余真实行上只花一次全局亏额 U，块内逐行收费后得 **`N^11 ≥ V^11 D > B^11`**，floor10=2401。因此该首支强制 Euler 指数 1，没有关闭一次 Euler、首支或整键。`python -I -S -B -X int_max_str_digits=0 Research/DualKeyBreakthrough2400/B/36/Tariff.py 11` 重放[完整证书](Tariff11.json.gz)。
+删去全部块内行，在余真实行上只花一次全局亏额 U，块内逐行收费后得 **`N^11 ≥ V^11 D > B^11`**，floor10=2401。因此该首支强制 Euler 指数 1，没有关闭一次 Euler、首支或整键。`python -I -S -B -X int_max_str_digits=0 Research/DualKeyBreakthrough2400/B/36/Tariff.py 11` 重放[完整证书](Tariff11.json.gz)。更强的 f=6 证书在相同证明下已生成：直接 16049 个本体与 12 个余因子、1649 个可验多项式带，得 `V^6D>B^6`，floor **2459**；改参数为 `6` 即可重放 [六分之一包](Tariff6.json.gz)。它还把一次投影的中间1320格降为1207格（严格子集），见[最新表](Local-256-6-80-Tax.json)。

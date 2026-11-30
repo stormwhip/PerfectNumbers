@@ -24,13 +24,20 @@ def graph_tail(pk,r,bad,rec):
  return out
 
 def checktail(name,key):
- d,ck=packet(name);pk=states()[key];rec=d['rows'][key];pp=rec['pool'];forced=rec['forced'];s=A.C.State(pk);assert all(ck(p) and p not in s.rows and s.D%p==0 for p in forced);assert len(pp)==len(set(pp)) and all(ck(p) and p!=19 and p not in forced and p not in s.rows for p in pp);U={str(i) for i in range(1<<len(pp)) if key!='42,2,0' or all(p!=3 or not(i>>j&1) for j,p in enumerate(pp))};assert set(rec['cases'])==U
+ d,ck=packet(name);pk=states()[key];rec=d['rows'][key];verify_case(pk,key,rec,ck);print('TAIL PASS',key,flush=True)
+
+def verify_case(pk,key,rec,ck):
+ pp=rec['pool'];forced=rec['forced'];s=A.C.State(pk);assert all(ck(p) and p not in s.rows and s.D%p==0 for p in forced);assert len(pp)==len(set(pp)) and all(ck(p) and p!=19 and p not in forced and p not in s.rows for p in pp);U={str(i) for i in range(1<<len(pp)) if key!='42,2,0' or all(p!=3 or not(i>>j&1) for j,p in enumerate(pp))};assert set(rec['cases'])==U
  for ms,c in rec['cases'].items():
   pos={p for j,p in enumerate(pp) if int(ms)>>j&1};neg=set(pp)-pos;lo=lower(pk,forced,pos)
   if c.get('abundant'):assert lo>2;continue
   roots=c['roots'];assert set(roots)==set(forced)|pos;bad=set(c['bad']);assert {19}|neg<=bad;assert all(p not in roots and p not in s.rows and ck(p) and lo*aff(p,1)>2 for p in bad-{19}-neg);st=A.C.State(pk,present=pos,absent=sorted(bad-{19}));assert not st.conflict;ed=graph_tail(pk,roots,bad,c);hd=c['head'];A.C.validate_forest(st,roots,ed,hd,ck);assert A.C.Forest(st,roots,ed,hd).lower()[0]>B
- print('TAIL PASS',key,flush=True)
+
+def verify_fiber(name,key,j):
+ d,ck=packet(name);pk=states()[key];v=d['rows'][key];z=v['pivot'];assert ck(z);bad=(19,3) if key=='42,2,0' else (19,);opts,t=A.child_domain(pk,bad,z);assert t==v['tail'] and set(opts)==set(map(str,v['direct'])) and set(v['closed'])<=set(opts);verify_case(opts[str(j)],key,v['closed'][str(j)],ck);print('TRANSFER',key,j,flush=True)
 if __name__=='__main__':
  assert __debug__;from multiprocessing import Pool
  name=sys.argv[1];d,_=packet(name);jobs=int(sys.argv[2]) if len(sys.argv)>2 else 1
- with Pool(jobs) as p:p.starmap(checktail,[(name,k) for k in d['rows']])
+ with Pool(jobs) as p:
+  if name.startswith('Transfer'):p.starmap(verify_fiber,[(name,k,j) for k,r in d['rows'].items() for j in r['closed']])
+  else:p.starmap(checktail,[(name,k) for k in d['rows']])

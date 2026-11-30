@@ -49,7 +49,7 @@ def audit(f,cap=300000,box_mode=False,cross_mode=False,section=(0,1)):
   for z,ys in vc:
    m=t*z;inv=pow(t,-1,z)
    for x,y in product(xs,ys):check(x+t*((y-x)*inv%z),m,2)
- for t,o,k in [(p,5,268),(p,15,268),(s,269,101),(s,807,101)]:
+ for t,o,k in ([(p,5,268),(p,15,268),(s,269,101),(s,807,101)] if section[0]==0 else []):
   if R**(20*(o-3)*(f-1))>=t**(k*39*f):continue
   for m,rr in lifts(t,o,k):
    for r in rr:check(r,m,o-3)

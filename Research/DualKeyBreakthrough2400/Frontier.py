@@ -130,7 +130,11 @@ def thirty_one():
                                                               'projection is 20, not 27'),
                                     meaning='(268,101) axes; 369 is the alpha=1 envelope, not a per-alpha '
                                             'feasible count'),
-                    origin=dict(remaining=1),
+                    origin=dict(remaining=1,
+                                alphaBound=85,
+                                meaning='q=5 gives alpha<=85, q=17 gives <=21, other small q <=77 from the '
+                                        '1/12 table, and q>1000 is excluded from alpha=57 on; so the origin '
+                                        'needs alpha<=85, but the point stays open'),
                     distinctProjection=dict(remaining=24716,
                                             meaning='(i,j) projection 24346+369+1; the alpha>=5 layer is '
                                                     'contained in the alpha=1 projection and is not added'),

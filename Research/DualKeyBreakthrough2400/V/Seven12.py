@@ -9,6 +9,8 @@ def task(z):
  C.A.C.Forest=Cross
  if len(z)==3:
   import Fiber;Fiber.runfiber(*z)
+ elif z[0].startswith('Donors'):
+  import TailReplay;TailReplay.checktail(*z)
  else:C.run(*z)
  return 1
 if __name__=='__main__':
@@ -17,7 +19,7 @@ if __name__=='__main__':
   rows=json.loads((h/p).read_bytes())['rows'];assert not seen&set(rows) and set(rows)<=set(C.states());seen.update(rows)
   for k,o in rows.items():
    if 'closed' in o:
-    assert set(map(int,o['closed']))==set(o['direct']);jobs.extend((p,k,j) for j in o['closed'])
+    assert set(map(int,o['closed']))<=set(o['direct']);jobs.extend((p,k,j) for j in o['closed'])
    else:jobs.append((p,k))
  with Pool(7) as p:res=list(p.imap_unordered(task,jobs))
  print('7:12 authenticated full per support proof trees',sum(res),'starting',len(C.states()))

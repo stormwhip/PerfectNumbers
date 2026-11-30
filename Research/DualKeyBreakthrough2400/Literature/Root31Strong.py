@@ -32,6 +32,9 @@ class Strong(Ledger):
    for q in self.ix.factors(row[3]):assert q in self.nodes
   return super().score(P,row)
 if __name__=='__main__':
- assert __debug__;hh=int(sys.argv[1]);hd=int(sys.argv[2]);s=Strong(hh,hd,'--discover' not in sys.argv);a=s.siblings(hh);z={'h':hh,'head':hd,'rows':a};fp=HERE/f'Root31Strong{hh}.json';print('activated',len(s.seen),sum(q>=2**64 for q in s.seen),flush=True)
+ assert __debug__;hh=int(sys.argv[1]);hd=int(sys.argv[2]);fp0=HERE/f'Root31Strong{hh}.json'
+ if '--save' in sys.argv and fp0.exists() and json.loads(fp0.read_bytes())['head']==hd:
+  print('already sealed; use --verify for cold replay',hh);sys.exit(0)
+ s=Strong(hh,hd,'--discover' not in sys.argv);a=s.siblings(hh);z={'h':hh,'head':hd,'rows':a};fp=HERE/f'Root31Strong{hh}.json';print('activated',len(s.seen),sum(q>=2**64 for q in s.seen),flush=True)
  if '--save' in sys.argv and s.auth:fp.write_text(json.dumps(z,separators=(',',':'))+'\n',encoding='utf8')
  elif '--verify' in sys.argv:assert json.loads(fp.read_bytes())==json.loads(json.dumps(z))

@@ -25,7 +25,20 @@ def cross(Z,a,M,v,lo,hi,R,stats):
         if low>high:stats[0]+=1;return
         if (high-low)//M>300 and wx>300 and wy>300:
             mid=(i+j)//2;scan(i,mid);scan(mid+1,j);return
-        for W in range(low,high+1,M):
+        if (high-low)//M>=25 and (A!=0 or B!=0):
+            # If a true integer root exists, the polynomial must also have a root modulo every small prime.
+            # For t not dividing BZ, its residue w is (A*r+B*Z/r^a-A*v-B*k0)/M. Sieve the progression in W.
+            N=(high-low)//M+1;allowed=bytearray(b'\1')*N
+            for t in (3,5,7,11,13,17,19,23,29,37,41,43,47,53,59,61):
+                if M%t==0 or Z%t==0:continue
+                inv=pow(M,-1,t);base0=((low*M+A*v+B*k0)%t);step0=M*M%t
+                ok={(A*r+B*(Z%t)*pow(r,-a,t)-base0)*pow(step0,-1,t)%t for r in range(1,t)}
+                for ix in set(range(t))-ok:
+                    if ix<N:allowed[ix::t]=bytes(1+(N-1-ix)//t)
+                if not any(allowed):break
+            vals=(low+M*k for k,z in enumerate(allowed) if z)
+        else:vals=range(low,high+1,M)
+        for W in vals:
             stats[1]+=1
             if B==0:
                 if W%A==0 and i<=W//A<=j:checked(W//A)
