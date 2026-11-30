@@ -1,0 +1,47 @@
+{
+  "key": "(11,48)",
+  "status": "PROVED_FULL_KEY",
+  "first_domain": [
+    2,
+    4,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    36,
+    38,
+    40,
+    42,
+    44
+  ],
+  "first_tail": 90,
+  "covered_first": 19,
+  "remaining_first": [],
+  "f12_cells": 15,
+  "f12_aux": 28,
+  "f16_cells": 20,
+  "f16_aux": 56,
+  "new_cells": {
+    "12:2": 2404,
+    "12:4": 2538,
+    "12:6": 2473
+  },
+  "fixed_pr22_checks": 6,
+  "shard": "P11_I00002",
+  "shard_remaining_after": [
+    [
+      11,
+      6
+    ]
+  ],
+  "new_closed_shards": 0,
+  "seconds": 332.51
+}
