@@ -4,7 +4,7 @@ on:
     paths:
       - 'Research/ClaudeOpus2400/**'
       - 'Research/FlashOvernight2400/Keys11/**'
-      - '.github/workflows/pr23-proof-replay.yml'
+      - '.github/workflows/PR23ProofReplay.yml'
   workflow_dispatch:
 permissions:
   contents: read
