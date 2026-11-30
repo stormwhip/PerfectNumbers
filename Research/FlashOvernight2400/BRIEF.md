@@ -30,3 +30,13 @@
 - 优先"能完整闭合的键"；不能闭合时交付精确新排除/余域缩小 + 证书 + 验证器。
 - 每 30–40 分钟向 lead 发一条 ≤150 字进度消息（状态/新数字/障碍/下一步）。
 - 新增素数证书用仓库 EcppGen.py（已装 sympy）；验证器必须 stdlib 离线。
+
+## 7. 集成交付规范（每个子智能体目录）
+每个智能体在自己的目录提供：
+1) Summary.json（UTF-8）：{"name","status","keys":[...],"before":{...},"after":{...},"newClosed":{...},"residual":{...},"certificates":[相对路径...],"verifier":"VerifyX.py","verify_cmd":"python -I -S -B -X int_max_str_digits=0 <path>","verify_seconds":..,"verified_by":"author-replay|V","notes":"..."}。
+   数字必须能由你的 verifier 重放；不同层/不同 α/不同键不可相加，必要时用嵌套结构注明。
+2) VerifyX.py：离线、stdlib、Python≥3.11、失败非零退出；从仓库根运行；总耗时尽量 <15 分钟。
+3) Proof.md：≤150 行，写清覆盖论证、Euler 位置、每素素证来源、未闭合余域与障碍。
+4) 证书 JSON 全部在你自己目录内；不写冻结目录；不 commit/push。
+5) 每 30–40 分钟向 lead 发 ≤150 字进度；完成一个里程碑（一批闭格/一个键状态变化）立即发。
+6) 最终验收只看：Summary.json + VerifyX.py + 证书 + Proof.md 四件套。缺一不可。
