@@ -1,0 +1,116 @@
+{
+ "baseline": "32fec6a0cdc70ac96ed735ed4d9f33f792b2554b",
+ "key": [
+  3,
+  6
+ ],
+ "firstValue": 2,
+ "shard": "P3_I00005",
+ "status": "NON_CLOSED",
+ "newClosedShards": [],
+ "frozenInputs": {
+  "Prices.py": "8f17e238d663fa090380ece5eb9e560be8517e4618f63a94059fc26201d7912e",
+  "CleanPrice.py": "f12ef34c1a818201daed1f5d38f0ba4546b70e529d6c8c44685cb2e52091fa4c",
+  "Explore.py": "1526fa78eaf893ee4548bd6952743c9c3164c053bd0259e5e8b9a00bc7ca1008",
+  "Emitters.py": "b52eb1be5d2ff7fac92bc726d394acad5cf95dbe7d4bb1c6a6636e4fe794995a",
+  "TwoSided.py": "5608cb0a93e569ec2d0380d3383bcfd5481f1704f0b69a940ea8837a4b4ea25a",
+  "Strengthen150.py": "7e442aba771dd2ca0b7aaf210a5d067d4eb8c7cc5a8f0d907b0433edfda760cd",
+  "AuxiliaryTriple150.py": "336fcf04fd764e2b0d6baff0ce88758cb8c8e4757910877ff7075c636b900d5a"
+ },
+ "identities": {
+  "sigma(3^6)": 1093,
+  "sigma(1093^2)": "3*398581"
+ },
+ "branches": {
+  "102": {
+   "X_digits": 581,
+   "D_digits": 572,
+   "demand_p": 101,
+   "demand_3": 5,
+   "demand_1093": 1,
+   "XDK_digits": 1163,
+   "V_floor": 1711,
+   "V_gt_B": false,
+   "b_contradiction_max": -1,
+   "Qext_digits": 619,
+   "Qint_digits": 1238,
+   "q_le_D_digits": 572
+  },
+  "108": {
+   "X_digits": 614,
+   "D_digits": 605,
+   "demand_p": 107,
+   "demand_3": 5,
+   "demand_1093": 1,
+   "XDK_digits": 1230,
+   "V_floor": 1812,
+   "V_gt_B": false,
+   "b_contradiction_max": 2,
+   "Qext_digits": 586,
+   "Qint_digits": 1171,
+   "q_le_D_digits": 605
+  },
+  "150": {
+   "X_digits": 850,
+   "D_digits": 841,
+   "demand_p": 149,
+   "demand_3": 5,
+   "demand_1093": 1,
+   "XDK_digits": 1701,
+   "V_floor": 2517,
+   "V_gt_B": true,
+   "b_contradiction_max": 86,
+   "Qext_digits": 350,
+   "Qint_digits": 700,
+   "q_le_D_digits": 841
+  }
+ },
+ "highEuler": {
+  "h102": "V=10^1711 < B: alpha>=5 NOT excluded",
+  "h108": "V=10^1812 < B: alpha>=5 NOT excluded",
+  "h150": "V=10^2517 > B: alpha>=5 EXCLUDED (verified)"
+ },
+ "kernelBounds": {
+  "Phi_103(398581)": {
+   "K_gt": 150000000000,
+   "candidates": 112332
+  },
+  "Phi_109(398581)": {
+   "K_gt": 120000000000,
+   "candidates": 84858
+  },
+  "Phi_151(398581)": {
+   "K_gt": 150000000000,
+   "candidates": 76612
+  }
+ },
+ "h150_eulerOne": {
+  "total_cells": 1800,
+  "frozen_cuts": "545 basic + 217 source + 17 parity = 779; +16 auxiliary = 795",
+  "cells_remaining": 1005,
+  "remaining_by_frozen_type": {
+   "internal Euler possible": 615,
+   "exterior Euler open": 390
+  },
+  "q_bound_external_emitter_digits": 350,
+  "q_bound_internal_emitter_digits": 700,
+  "q_le_D_digits": 841,
+  "EMIT_SQUARE_kills_q_outside_D_external_emitter": 538,
+  "exterior_cells_all_killed_by_EMIT_SQUARE": 390,
+  "residual": "1005 cells; for every one at least the q|D sub-case and the q-outside-D/internal-emitter sub-case remain open; no cell is excluded"
+ },
+ "verdict": {
+  "closed": false,
+  "residual": [
+   "h=102 (v_398581=102): OPEN, entire layer",
+   "h=108 (v_398581=108): OPEN, entire layer; only b>=3 internal p-units forced",
+   "h=150 (v_398581=150): alpha>=5 EXCLUDED; alpha=1 grid has 1005 cells remaining (615 internal-Euler + 390 exterior-type), none fully excluded"
+  ],
+  "whyNotClosed": [
+   "h=102: V=10^1711 and V*D*K0=10^2294 both < 10^2400; the target supply b from the D-support is free, so min_b max(V, VDK0/p^(2b)) = V",
+   "h=108: V*D*K0=10^2428 > B*p^4 forces b>=3, but for b>=3 the b-free floor is again V=10^1812",
+   "h=150: alpha>=5 excluded; in the alpha=1 grid the Euler-prime q is only bounded by EMIT-SQUARE when q is outside D and emitted from outside D; the q|D sub-case (q<=D=10^841) and the q-outside-D/internal-emitter sub-case (q<10^700) are not excluded",
+   "no available tool bounds b above or excludes q|D; both need new input on the anonymous block Phi_{h+1}(398581) (beyond K>endpoint) or a new abundance/parity lemma"
+  ]
+ }
+}

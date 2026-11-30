@@ -8,14 +8,20 @@ p=1093;rows=((3,6),(p,256));fixed,odd,X,S,D,_=get_context(rows);R0=10**7+1
 @cache
 def root(n,k):
     if n<2:return n
-    if k>30:
+    if k>30 and n.bit_length()<20000:
         lo=0;hi=1<<((n.bit_length()+k-1)//k)
         while hi-lo>1:
             mid=(hi+lo)//2
             if mid**k<=n:lo=mid
             else:hi=mid
         return lo
-    x=1<<((n.bit_length()+k-1)//k)
+    # Tight certified upper start: top 63 bits of the result; avoids k slow initial Newton steps. No floating-point proof.
+    shift=max(0,(n.bit_length()-1)//k-62);small=n>>(shift*k);lo=0;hi=1<<((small.bit_length()+k-1)//k)
+    while hi-lo>1:
+        mid=(hi+lo)//2
+        if mid**k<=small:lo=mid
+        else:hi=mid
+    x=hi<<shift
     while True:
         z=((k-1)*x+n//x**(k-1))//k
         if z>=x:return x

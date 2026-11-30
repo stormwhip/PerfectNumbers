@@ -5,11 +5,15 @@ from math import gcd,prod
 from functools import cache
 v=Path(__file__).resolve().parent;A=v.parent/'A';sys.path.insert(0,str(A));import Split as S
 B=S.B
+# Optional acceleration only; standard-library math is the default.
+if '--gmp' in sys.argv:
+ sys.path.insert(0,str(A/'scratch/dep'));from gmpy2 import mpz,gcd
+else:mpz=int
 
 def double(st,r,edges,head):
  kids={p:[] for p in set(r)|{q for q,p in edges}}
  for q,p in edges:kids[p].append(q)
- U=st.X*st.D*prod(r)*prod(q for q,p in edges);ban=prod(st.bad)
+ U=mpz(st.X*st.D*prod(r)*prod(q for q,p in edges));ban=mpz(prod(st.bad))
  def combine(ds):
   a=b=1
   for c,d in ds:a,b=a*c,min(a*d,b*c)

@@ -20,13 +20,21 @@ class Replay:
   # Only reachable vertices can be active. Other labels need not be removed from residuals.
   self.ix=Index(seen|{31,331});self.mask=prod(seen)*31*331
  @cache
+ def henselcap(self,p):
+  # 331-adic depth of p^330-1, truncated at the entire available column; LTE for every (e+1).
+  return 331**min(self.h-1,val(p**330-1,331))
+ @cache
  def row(self,p,e):
   y=sig(p,e)//(2 if e%2 else 1);ch=[(c,val(y,c)) for c in self.children[p] if y%c==0];return y,self.ix.outside(y),ch
  @cache
  def node(self,p,c,mode):
   if mode==1:return min(self.node(p,c,3),self.node(p,c,2)) if p%4==1 and gcd(p+1,self.bad)==1 else self.node(p,c,3)
   sp=mode==2;e=c+((1-c)%4 if sp else c%2);best=B**(self.d or 1)+1;step=4 if sp else 2;ct=0
-  def bare(e):return p**((self.d-1)*e+c if self.d else e)
+  def bare(e):
+   if not self.d:return p**e
+   a=p**((self.d-1)*e+c);den=2*31**2*self.henselcap(p)*(e+1)
+   # Full ordinary/Euler output stripped only of fixed targets is covered at least once, including owned children whose incoming q^k is explicitly credited inside their node. Uniform monotone size-tail bound despite denominator e+1.
+   return max(a,a*p**e//den)
   while ct<self.head and bare(e)<best:
    if any((e+1)%r==0 if p%r==1 else pow(p,e+1,r)==1 for r in (7,11,19)) or sig(p,e)%31**3==0:e+=step;continue
    ct+=1;y,out,kids=self.row(p,e);z=self.d

@@ -4,6 +4,18 @@
 
 This log separates **imported historical claims**, **directly observed experiments**, and **proof-checked results**. Dates use YYYY-MM-DD.
 
+## 2026-11-30 双键攻坚轮（研究分支，未合并）
+
+冻结基线 `32fec6a0cdc70ac96ed735ed4d9f33f792b2554b`。[研究分支](https://github.com/stormwhip/PerfectNumbers/pull/21)从该 SHA 独立重建余集，得 3037 闭、35 开、44 键、27 单键片、48 关联，与冻结基线逐边相同；**新增完整键 0、新增闭片 0**。
+
+* **(7,34)**：首次把第三真轴显式建出——41 个真二级行共 1253 个第三真格，已排 746，余 **507**（逐首 53/300/154），4 个真次行整行排尽。V 独立复算每一批。
+* **(31,268)**：高次双正（$\alpha\ge5,i,j>0$）78 → **58**，逐 $\alpha$ 余 58/6/1/0/0/0，故必 $\alpha\in\{5,9,13\}$；全 $\alpha$ 双正在 $q<10^{592}$ 下排 **2691/27068**（相对冻结 2251 净增 440），余 24377；高次低坐标单轴 30 → 27。
+* **Euler 截断**：EMIT-SQUARE 给 $q<10^{602}$（$R=10^8$）、$10^{599}$、$10^{598}$；COFACTOR-POWER 与 JOINED-CUT 再压到 $10^{595}$、$10^{593}$、$10^{592}$。五档全部由 V 以不同算法复核。
+* **通用引理**：Euler 返流—平方补齐联合余商（44 键扫描 27 键 floor 提高、0 闭键）、Euler 行移出供给账本、第三真轴完整性、单所有者森林、$R$-粗分段筛到 $10^{11}$，及迁移配方 P0–P7。
+* 失败与边界：$(3,12)$ 两首值余域精确重建但未闭，且 B 支被证"尺寸/价格路线原理上不可闭合"；$(19,30)$、$(19,46)$、$(31,2)$、$(3,6)$ 均未闭；$(31,268)$ 原点 $(0,0)$ 与小原点 $q$ 在现有引理下不可判。
+
+[总报告](../Research/DualKeyBreakthrough2400/Report.md) · [证明与引理](../Research/DualKeyBreakthrough2400/Proof.md) · [独立核验](../Research/DualKeyBreakthrough2400/V/Audit.md) · [余域](../Research/DualKeyBreakthrough2400/Frontier.json) · [看板数据未变](#)（无新账本，`Dashboard/Build.py` 本地重建输出仍为 3037/3072）。
+
 ## 2026-11-30 PR #20 合并审阅
 
 冻结基线 `144dad248cf17788bc013cd6beff6b123790b1ba`；审阅 head `56f66fa7b34de9495ebad0f98ae898c42df8e94c`；合并 `9ad6c0fc9dff9b5fcd8c1c4e197216d1afd9a171`。独立重算集合差及两个方向的映射：仅清空 P7_I00092、P7_I00154，3037 闭、35 开、44 键、27 单键片、48 关联。逐根开放数 3/0/10/4/5/0/9/4（根序 3/5/7/11/13/17/19/31）。审阅两条整键证明摘要、编排入口及 V 回执；[看板 CI](https://github.com/stormwhip/PerfectNumbers/actions/runs/46395769707)通过。重型算术采用提交内的分段复验记录，本次合并审阅未重新执行全部算术。未改变冻结证书字节。[证据](../Research/Conserved2400/V/Audit.md) · [现行余集](../Research/Conserved2400/OpenFrontier.json)。

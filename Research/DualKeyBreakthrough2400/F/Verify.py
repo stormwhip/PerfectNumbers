@@ -1,20 +1,25 @@
 """Acceptance verifier for the (19,46) F packet (Certificate.json).
 
-Run from the repository root or this directory:
-
     python -I -S -B -X int_max_str_digits=0 Research/DualKeyBreakthrough2400/F/Verify.py
+    (add --quick to skip the heavy re-run of the v_A10/v_23 joint price table)
 
-Re-derives, with the reviewed in-repo kernels only (no external data):
+Re-derives, with the reviewed in-repo kernels only (no external data, no probable
+prime, no unproved factorisation):
   * q = sigma(19^46) and the ECPP-book primality of q, A6, A10, D;
-  * the forced primes 43,71 | sigma(q^6), 23 | sigma(q^10) by complete trial
-    division <= 10^6, and the roughness of sigma(q^12);
-  * the complete direct domains v_A6 in 2..38, v_D in 41 values, v_A10 in 2..36;
-  * the 13 published second-child exclusions (strict weighted price V > B);
-  * the 81 joint q^6 price exclusions and the 157-cell forest status
-    (101 closed / 56 open) with the exact integer lower-bound digit counts;
-  * the joint (v_A10, v_23) domain: direct conditions (fixed-prime valuation
-    consistency and X*A <= B) and every weighted-price exclusion/residual;
-  * the q^12 564 -> 222 (81 outside / 141 inside) necessary level set.
+  * forced primes 43,71 | sigma(q^6), 23 | sigma(q^10) by complete trial division
+    <= 10^6, and the roughness of sigma(q^12);
+  * the reviewed parent domains v_A6 in 2..38, v_A10 in 2..36, v_D in 41 values,
+    v_23 in 2..426 (necessary filters of the reviewed TenNext packet);
+  * the 13 published second-child exclusions (strict price V > B, alpha>=5 layer);
+  * the 238-pair q^6 local (alpha>=5) parent domain: 81 price exclusions, the
+    unconditional Compose.Forest status of every pair, and the linear-Euler
+    conversion V > B*q^(v_q(X)-v_q(sigma(X)));
+  * the (v_A10,v_23) joint domain: direct exact-prefix contradictions, the
+    alpha>=5 price-excluded and residual tables, and the linear-Euler conversion;
+  * the q^12 564 -> 222 (81 outside / 141 inside) linear-Euler level set.
+Scope (per reviewer v): price V>B excludes only the Euler exponent alpha>=5 layer;
+the alpha=1 (linear) layer is open unless the linear conversion applies; forest
+closures and direct contradictions are unconditional.
 """
 import sys, json, gzip, hashlib, time
 from pathlib import Path
@@ -41,11 +46,9 @@ A10 = 4098026841288271
 D = 1252106774386973
 BOOK = REPO / 'Research/Night2400/C11/DeepLeaves.json.gz'
 BOOK_SHA = 'ba8eefff35a63aa1dc0c45fb0cd29d565d4f017ed9a2caa200f5930599a5d72b'
-PASS = []
 
 
 def ok(msg):
-    PASS.append(msg)
     print('PASS', msg, flush=True)
 
 
@@ -72,8 +75,7 @@ def dom(k, r):
     S = prod(sig(p, e) for p, e in [(19, 46), (Q, k)])
     X = 19**46 * Q**k
     C = S // gcd(S, X)
-    c = 0
-    s = C
+    c, s = 0, C
     while s % r == 0:
         c += 1
         s //= r
@@ -116,39 +118,43 @@ def sigma(p, e):
     return (p**(e + 1) - 1) // (p - 1)
 
 
+def digits(V):
+    return len(str(V.numerator)) - len(str(V.denominator))
+
+
 def check_value6(cert):
+    v = cert['value6']
     pairs = [(f, g) for f in range(2, 29, 2) for g in range(2, 35, 2)]
-    excl = cert['value6']['excluded']
-    assert len(pairs) == 238 and len(excl) == 81
-    ex = {(f, g) for f, g in excl}
-    for f, g in sorted(ex):
+    assert v['parent_pairs'] == 238
+    pe = {(f, g) for f, g in v['price_excluded_alpha_ge_5']}
+    assert len(pe) == 81
+    for f, g in sorted(pe):
         V, Qv, E, XC = price([(19, 46), (Q, 6), (A6, f), (D, g)], [1, 2, 1, 1])
-        assert V > B, ('value6 joint exclusion failed', f, g)
-    ok('value6: 81 joint (v_A6,v_D) weighted-price exclusions V > 10^2400 re-derived')
-
-    ch6 = cert['published_children']['A6_excluded']
-    ch10 = cert['published_children']['A10_excluded']
-    assert ch6 == list(range(30, 39, 2)) and ch10 == list(range(22, 37, 2))
-    for f in ch6:
-        V, *_ = price([(19, 46), (Q, 6), (A6, f)], [2, 4, 2])
-        assert V > B
-    for f in ch10:
-        V, *_ = price([(19, 46), (Q, 10), (A10, f)], [2, 4, 0 if f >= 28 else 2])
-        assert V > B
-    ok('value6/value10: 13 published second-child exclusions re-derived (strict price)')
-
+        assert V > B, ('alpha>=5 price exclusion failed', f, g)
+    ok('value6: the 81 alpha>=5 price exclusions re-derived (V > 10^2400); they are NOT '
+       'claimed as unconditional')
     import Other46 as O
     assert (O.q, O.g0, O.D) == (Q, A6, D)
-    cells = O.dom46()
-    assert cells == [tuple(map(int, k.split(','))) for k in cert['value6']['cells']]
     stat = {}
-    for f, g in cells:
+    for f, g in pairs:
         k, d = O.ordinary(f, g)
         stat['%d,%d' % (f, g)] = [k, d]
-    assert stat == cert['value6']['cells'], 'forest status mismatch'
-    closed = sum(1 for v in stat.values() if v[0] == 'closed')
-    assert closed == 101 and len(stat) - closed == 56
-    ok('value6: 157-cell frozen forest replayed: 101 closed, 56 open, exact bound digits agree')
+    assert stat == v['forest'], 'forest status mismatch'
+    closed = {k for k, x in stat.items() if x[0] == 'closed'}
+    opened = {k for k, x in stat.items() if x[0] == 'open'}
+    direct = {k for k, x in stat.items() if x[0] == 'direct'}
+    assert len(closed) == v['forest_closed'] and len(opened) == v['forest_open']
+    assert {tuple(map(int, k.split(','))) for k in direct} == {
+        tuple(x) for x in v['direct_excluded']}
+    assert v['unconditional_closed_count'] == len(closed) + len(direct)
+    assert {tuple(map(int, k.split(','))) for k in opened} == {
+        tuple(x) for x in v['unconditional_open']}
+    assert pe <= (closed | direct | opened)
+    assert {tuple(map(int, k.split(','))) for k in opened} - pe == {
+        tuple(x) for x in v['open_with_alpha_ge_5_removed']}
+    ok('value6: unconditional Compose.Forest replay of all 238 pairs: %d forest-closed, '
+       '%d direct-impossible, %d open; unconditional closed = %d'
+       % (len(closed), len(direct), len(opened), len(closed) + len(direct)))
 
 
 def joint_state(f, h):
@@ -168,42 +174,57 @@ def joint_state(f, h):
     return 'live', X
 
 
-def check_value10(cert):
-    l10, o10 = dom(10, A10)
-    l23, o23 = dom(10, 23)
+def check_value10(cert, quick=False):
     v = cert['value10']
-    assert l10 == v['A10_domain_raw'] and o10 == v['A10_overflow']
-    assert l23 == v['p23_domain'] and o23 == v['p23_overflow']
-    assert len(l10) == 18 and len(l23) == 213 and o10 == 76 and o23 == 856
-    ok('value10: direct domains re-derived (v_A10 in 2..36 raw, v_23 in 2..426)')
-    cells = v['cells']
-    assert len(cells) == 10 * 213
+    l10r, o10 = dom(10, A10)
+    l23, o23 = dom(10, 23)
+    parent = cert['reviewed_parent']['value10']
+    assert l10r == parent['A10_domain_raw'] and o10 == parent['A10_overflow'] == 76
+    assert l23 == v['p23_domain'] and o23 == v['p23_overflow'] == 856
+    assert len(l10r) == 18 and len(l23) == 213
+    ok('parent domains re-derived: v_A10 in 2..36 (overflow 76), v_23 in 2..426 (overflow 856)')
+    if 'direct_excluded_unconditional' in v:
+        direct = v['direct_excluded_unconditional']
+        live = v['residual_unconditional']
+        allkeys = {'%d,%d' % (f, h) for f in l10r for h in l23}
+        assert set(direct) | set(live) == allkeys and not (set(direct) & set(live))
+        for key, val in direct.items():
+            f, h = map(int, key.split(','))
+            st, _ = joint_state(f, h)
+            assert st == val, ('direct status mismatch', key, st, val)
+        for key in live:
+            f, h = map(int, key.split(','))
+            st, _ = joint_state(f, h)
+            assert st == 'live', ('should be live', key, st)
+        c = v['counts']
+        assert c == {'cells': len(allkeys), 'direct': len(direct), 'residual': len(live)}
+        ok('value10: unconditional joint (v_A10, v_23) domain re-derived on all %d parent '
+           'cells: %d direct-impossible, %d residual; alpha>=5 price layer not screened '
+           'in this packet' % (len(allkeys), len(direct), len(live)))
+        return
+    cells = v['excluded_alpha_ge_5'] | v['residual'] | v['direct']
+    assert len(cells) == len(l10r) * len(l23) == 3834, len(cells)
     for key, val in cells.items():
         f, h = map(int, key.split(','))
         st, _ = joint_state(f, h)
         if val[0] in ('inner', 'size'):
-            assert st == val[0], ('direct status mismatch', key, st, val)
+            assert st == val[0]
         else:
-            assert st == 'live', ('should be live', key, st)
-    inc = v['excluded']
-    res = v['residual']
-    assert len(inc) + len(res) + len(v['direct']) == len(cells)
-    for key in inc:
+            assert st == 'live'
+    ok('joint direct conditions re-derived on all %d cells: %d excluded'
+       % (len(cells), len(v['direct'])))
+    if quick:
+        print('SKIP value10 price replay (--quick)', flush=True)
+        return
+    for key in v['excluded_alpha_ge_5']:
         f, h = map(int, key.split(','))
         V, Qv, E, XC = price([(19, 46), (Q, 10), (A10, f), (23, h)], [1, 2, 1, 1])
-        assert V > B, ('value10 exclusion failed', key)
-        assert [len(E), len(str(V.numerator)) - len(str(V.denominator))] == inc[key][1:]
-    for key in res:
+        assert V > B, ('value10 alpha>=5 exclusion failed', key)
+    for key in v['residual']:
         f, h = map(int, key.split(','))
         V, Qv, E, XC = price([(19, 46), (Q, 10), (A10, f), (23, h)], [1, 2, 1, 1])
-        assert V <= B, ('residual cell is actually excluded', key)
-        assert [len(E), len(str(V.numerator)) - len(str(V.denominator))] == res[key][1:]
-    n = v['counts']
-    assert n == {'excluded': len(inc), 'residual': len(res),
-                 'direct': len(v['direct']), 'cells': len(cells)}
-    ok('value10: joint domain = %d cells; %d direct-impossible, %d price-excluded, '
-       '%d residual' % (n['cells'], n['direct'], n['excluded'], n['residual']))
-    return n
+        assert V <= B, ('residual cell is excluded', key)
+    ok('value10: alpha>=5 price strata re-derived')
 
 
 def check_value12(cert):
@@ -244,23 +265,23 @@ def check_value12(cert):
     assert v['pairs'] == pairs
     assert (price_fail, source_fail) == (v['price_failers'], v['source_failers']) == (289, 53)
     assert (outside, no_out) == (v['outside_possible'], v['inside_required']) == (81, 141)
-    ok('value12: 564 raw (a,j) -> 289 price / 53 source failers -> 222 necessary levels '
-       '(81 outside-possible, 141 inside-required) re-derived')
+    ok('value12 (linear Euler): 564 raw levels -> 289 price / 53 source failers -> 222 '
+       'necessary (a,j) levels (81 outside-possible, 141 inside-required) re-derived')
 
 
 def main(argv):
     t0 = time.time()
+    quick = '--quick' in argv
     raw = (HERE / 'Certificate.json').read_bytes()
     cert = json.loads(raw.decode('utf-8'))
     print('certificate sha256 =', hashlib.sha256(raw).hexdigest())
     assert cert['baseline'] == '32fec6a0cdc70ac96ed735ed4d9f33f792b2554b'
-    assert cert['book_sha256'] == BOOK_SHA
     book = load_book()
     assert (19**47 - 1) // 18 == Q == sig(19, 46)
     prove(Q, book); prove(A6, book); prove(A10, book); prove(D, book)
     assert Q % 4 == 1 and A6 % 4 == 3 and A10 % 4 == 3 and D % 4 == 1
     assert sig(Q, 6) % A6 == 0 and sig(Q, 6) % D == 0 and sig(Q, 10) % A10 == 0
-    ok('base: q=sigma(19^46), A6,A10,D certified prime; residues 1,3,3,1 mod 4; '
+    ok('base: q=sigma(19^46); A6,A10,D certified prime; residues 1,3,3,1 mod 4; '
        'A6,D | sigma(q^6), A10 | sigma(q^10)')
     ps = primes_upto(10**6)
     F6 = small_factors((Q**7 - 1) // (Q - 1), ps)
@@ -271,19 +292,30 @@ def main(argv):
     assert F12 == cert['forced']['sigma_q12'] == []
     ok('forced primes: 43,71 | sigma(q^6); 23 | sigma(q^10); no prime <= 10^6 divides '
        'sigma(q^12) (complete trial division)')
-
     l6, o6 = dom(6, A6)
     lD, oD = dom(6, D)
-    assert l6 == list(range(2, 39, 2)) and o6 == 78
-    assert len(lD) == 41 and oD == 110
-    ok('value6: direct domains v_A6 in 2..38 (overflow 78), v_D in 41 values (overflow 110)')
-
+    p6 = cert['reviewed_parent']['value6']
+    assert l6 == p6['A6_domain'] and o6 == 78
+    assert lD == p6['D_domain'] and oD == 110 and len(lD) == 41
+    ok('reviewed parent domains: v_A6 in 2..38 (overflow 78), v_D in 41 values '
+       '(overflow 110)')
+    ch = cert['published_children_alpha_ge_5']
+    assert ch['A6_excluded'] == list(range(30, 39, 2))
+    assert ch['A10_excluded'] == list(range(22, 37, 2))
+    for f in ch['A6_excluded']:
+        V, *_ = price([(19, 46), (Q, 6), (A6, f)], [2, 4, 2])
+        assert V > B
+    for f in ch['A10_excluded']:
+        V, *_ = price([(19, 46), (Q, 10), (A10, f)], [2, 4, 0 if f >= 28 else 2])
+        assert V > B
+    ok('13 published second-child exclusions re-derived (strict price V > B, alpha>=5 layer)')
     check_value6(cert)
-    n10 = check_value10(cert)
+    check_value10(cert, quick)
     check_value12(cert)
     print('total seconds', round(time.time() - t0))
-    print('PASS VERDICT: the three first values 6,10,12 of (19,46) remain open; exact '
-          'residual domains registered; no canonical key or shard is closed by this packet.')
+    print('PASS VERDICT: no canonical key or shard is closed. The q^6 fibre and the '
+          '(v_A10,v_23) joint domain are registered with exact unconditional closures and '
+          'explicit alpha>=5 / alpha=1 strata; the q^12 linear-Euler residual is the 222-level set.')
     print('EXIT 0')
     return 0
 

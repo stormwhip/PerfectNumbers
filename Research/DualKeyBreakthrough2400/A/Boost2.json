@@ -88,9 +88,19 @@
  },
  "local": {},
  "locals": [
-  "Graft1.json"
+  "Graft1.json",
+  "Graft2.json"
  ],
  "splits": [
-  "Split1.json"
+  "Split1.json",
+  "Split3.json"
+ ],
+ "deep": [
+  "Nested1.json"
+ ],
+ "fourths": [
+  "Four1.json",
+  "Four2.json",
+  "Four3.json"
  ]
 }

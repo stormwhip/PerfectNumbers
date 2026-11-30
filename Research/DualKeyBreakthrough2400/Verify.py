@@ -54,8 +54,7 @@ def main():
     assert seven['thirdCellsRemaining'] == results['targets'][0]['remaining']
     assert seven['thirdCellsExcluded'] + seven['thirdCellsRemaining'] == seven['thirdCells']
     assert one['highDoublePositive']['union'] == results['targets'][1]['remaining']
-    assert sum(one['highDoublePositive']['refinedByAlpha'].values()) == 0 or \
-           one['highDoublePositive']['union'] == len(one['highDoublePositive']['cells'])
+    assert one['highDoublePositive']['union'] == len(one['highDoublePositive']['cells'])
     assert one['allAlphaScreening']['excluded'] + one['allAlphaScreening']['remaining'] == 27068
     print('PASS frontier/results agree: 0 new keys, 7:34 %d/%d, 31:268 high %d cells, all-alpha %d/%d'
           % (seven['thirdCellsRemaining'], seven['thirdCells'], one['highDoublePositive']['union'],

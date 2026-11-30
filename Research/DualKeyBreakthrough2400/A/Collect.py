@@ -9,7 +9,7 @@ def calc(ix=None):
  def add(label,keys):
   kk=list(keys);assert len(kk)==len(set(kk)) and set(kk)<=old and not seen.intersection(kk),label;seen.update(kk);stages.append((label,len(kk),len(old-seen)))
  add('batch',ix['batch']['excluded'])
- for g in ('locals','splits','fourths','extra_layers'):
+ for g in ('locals','splits','deep','fourths','extra_layers'):
   for name in ix.get(g,[]):add(name,json.loads((H/name).read_bytes())['rows'])
  out={tag:{'pivot':int(piv[tag]['pivot']),'j':[j for j in row['remain'] if tag+','+str(j) not in seen]} for tag,row in src.items() if row['remain']};assert len(out)==40;return out,stages
 if __name__=='__main__':
