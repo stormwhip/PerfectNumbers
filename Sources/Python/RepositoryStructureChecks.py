@@ -39,6 +39,10 @@ LEGACY_PACKET_PATHS = frozenset({
     )),
 })
 
+# Exact historical paths from PR #17. New files in the packet still follow
+# the standard naming rules, and every Markdown link is still checked.
+UNIFIED_EVENING_LEGACY = ROOT / "Records/UnifiedEveningLegacyPaths.txt"
+
 
 def tracked_files() -> list[str]:
     proc = subprocess.run(
@@ -70,6 +74,10 @@ def resolve_href(source: str, href: str) -> Path | None:
 def main() -> int:
     failures: list[str] = []
     paths = tracked_files()
+    unified_evening_legacy = {
+        path for path in UNIFIED_EVENING_LEGACY.read_text(encoding="utf-8").splitlines()
+        if path and not path.startswith("#")
+    }
     # Git stores exact path spelling even on case-insensitive worktrees. Only
     # accept published targets, not untracked files or case-folded aliases.
     published = set(paths) | {"."}
@@ -84,6 +92,8 @@ def main() -> int:
             if segment in PLATFORM_PARTS and (
                 segment != "workflows" or (idx > 0 and segments[idx - 1] == ".github")
             ):
+                continue
+            if idx == len(segments) - 1 and rel in unified_evening_legacy:
                 continue
             if segment.startswith("."):
                 failures.append(f"noncanonical dot path: {rel}")

@@ -4,7 +4,9 @@
 
 记 $B=10^{2400}$，$\sigma(n)=\sum_{d\mid n}d$，$I(n)=\sigma(n)/n$，$v_p(n)$ 为 $p$-赋值，$\operatorname{odd}(n)=n/2^{v_2(n)}$。以下取 $N$ 为满足 $\sigma(N)=2N$ 且 $N\le B$ 的假想奇数。由 Euler 结构，$N=q^aM^2$，其中 $q$ 为素数、$q\nmid M$ 且 $q\equiv a\equiv1\pmod4$。
 
-**命题 1（当前已证明范围）。** 与八根均互素的情形满足 $\log_{10}N\ge4183.209493$，见[独立证书](../Research/Session20261122/Python/TerminalCertificate.py)。含根类共 3,072 个规范分片，main 已有 **3,033 个闭合，39 个开放**；开放分片含 **48 个不同的 $(p,e)$**。根 5 与根 17 的规范类均已闭合。见[逐片余集](../Research/UnifiedEvening2400/OpenFrontier.json)及[逐根分布](CurrentStatus2400.md)。
+**命题 1（当前已证明范围）。** 与八根均互素的情形满足 $\log_{10}N\ge4183.209493$，见[独立证书](../Research/Session20261122/Python/TerminalCertificate.py)。含根类共 3,072 个规范分片，已有 **3,034 个闭合，38 个开放**；开放分片含 **47 个不同的 $(p,e)$**。根 5 与根 17 的规范类均已闭合。见[逐片余集](../Research/Root19x358/OpenFrontier.json)及[逐根分布](CurrentStatus2400.md)。
+
+**11 月 30 日增量命题。** 对任何奇完全数 $N$，若 $v_{19}(N)=358$，则 $N>10^{2400}$。历史证明排除 968 格中的 967 格，并对剩余格的六条深路径排除三条。最后三条由强制素数与普通指数森林排除。完整覆盖重放和逐片投影见[证明与复验](../Research/Root19x358/Proof.md)。
 
 **11 月 29 日晚间增量命题（PR #17）。** 对任何奇完全数 \(N\)，若 \(v_{19}(N)\in\{222,276\}\)，则 \(N>10^{2400}\)。根 19 为规范根序第一项。两个完整键均覆盖真实指数、Euler 全部位置、历史分支与严格尺寸尾；前者五个最终整数下界严格超界，后者经 15 个分割点覆盖 374 个新增末端。分别见[222 完整证明](../Research/UnifiedEvening2400/F/Full19.md)与[276 完整证明](../Research/UnifiedEvening2400/F/Full276.md)。从冻结余集精确移除两键后，恰清空两个单键片。其余条件域见[新证明与方法索引](../Research/UnifiedEvening2400/Proof.md)，不增加整键计数。合并审阅独立重算集合差，算术引用原冷重放回执。[审阅](../Research/UnifiedEvening2400/MergeReview.md)。
 

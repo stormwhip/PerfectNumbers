@@ -4,7 +4,7 @@
 
 ## 问题 1　穷尽现行前沿
 
-**已知。** 八根互素类已排除。令 $A_s$ 为[逐片余集](../Research/UnifiedEvening2400/OpenFrontier.json) 的 `ShardRemainders` 中分片 $s$ 的剩余指数集合。main 的 3,072 片中已有 **3,033** 片闭合，**39** 片满足 $A_s\ne\varnothing$；去重后有 **48** 个 $(p,e)$。
+**已知。** 八根互素类已排除。令 $A_s$ 为[逐片余集](../Research/Root19x358/OpenFrontier.json) 的 `ShardRemainders` 中分片 $s$ 的剩余指数集合。3,072 片中已有 **3,034** 片闭合，**38** 片满足 $A_s\ne\varnothing$；去重后有 **47** 个 $(p,e)$。
 
 **求证。** 对每个上述 $(p,e)$，在规范根 $p$ 及 $p^e\parallel N$ 的条件下推出矛盾。整除型分片对 $e+1$ 的条件是 $d+1\mid e+1$，精确型要求 $e=d$。证明可以共享，但每个分片须覆盖其整个 $A_s$。
 
@@ -34,7 +34,7 @@
 
 **回归对照。** 1162 的[完整覆盖](../Research/Session20261126/Joint/Additional.md)与[旧候选审计](../Research/P3I00193Review/Readme.md)说明共用因子为何必须核账；1108 有[完整独立验收](../Research/Session20261126/Joint1108/Readme.md)。晚间完成的 [970](../Research/FinalSprint/Full970.md)、[990](../Research/FinalSprint/Proof990.md)也仅覆盖各自的精确指数，不能移用到 856。
 
-**现行余域。** $(19,358)$ 剩余末底 463 指数 2、4、8；$(19,432)$ 余 5+7 个精确深前缀；$(31,268)$ 继续覆盖全部未排高底层；$(3,856)$ E3 一次 Euler 内外来源共同排除深度 680–723，其余见[逐键覆盖矩阵](../Research/UnifiedEvening2400/MethodCoverage.md)。
+**现行余域。** $(19,432)$ 余 5+7 个精确深前缀；$(31,268)$ 继续覆盖全部未排高底层；$(3,856)$ E3 一次 Euler 内外来源共同排除深度 680–723，其余见[逐键覆盖矩阵](../Research/UnifiedEvening2400/MethodCoverage.md)。
 
 ## 问题 5　最终独立验收
 
@@ -46,10 +46,10 @@
 
 历史 $(19,58)$ 的 C10 子域已由[完整键回执](../Research/FinalNight2400/Audit/TenReceipt.md)覆盖，不再列作待证问题。
 
-**已闭合历史任务。** $(19,222),(19,276)$ 已由 PR #17 的完整证书排除，不再列为研究缺口。历史撤回仍见[撤回说明](../Research/KimiFrontier/November28/Retraction.md)。
+**已闭合历史任务。** $(19,222),(19,276)$ 已由 PR #17 排除，$(19,358)$ 见[完整证明](../Research/Root19x358/Proof.md)。历史撤回仍见[撤回说明](../Research/KimiFrontier/November28/Retraction.md)。
 
 ## 问题 6　联合守恒与共享来源
 
 **已知。** PR #13、#14 给出单位群同态、逐行丰度势、合并模数回边与共享乘子三次界，详见[第二轮理论](../Research/JointConservation2400/ResearchReport.md)及[独立审阅](../Research/JointConservation2400/MergeReview.md)。
 
-**求证。** 对每个困难前缀构造覆盖全部可选素幂和尾部的逐行联合势，严格推出尺寸超支或守恒矛盾。根 31 的最后 102 前缀须保留低坐标内部及外部 Euler；根 19 的 358、432 精确余域须覆盖剩余 19 供给；根三的平方余量需排除整个相容参数域。
+**求证。** 对每个困难前缀构造覆盖全部可选素幂和尾部的逐行联合势，严格推出尺寸超支或守恒矛盾。根 31 的最后 102 前缀须保留低坐标内部及外部 Euler；根 19 的 432 精确余域须覆盖剩余 19 供给；根三的平方余量需排除整个相容参数域。

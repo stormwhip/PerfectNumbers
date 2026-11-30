@@ -10,7 +10,8 @@
 
 ## 合并证明与文档归档
 
-- [UnifiedEvening2400](../Research/UnifiedEvening2400/Readme.md)：PR #17 完整键、条件域、[主线余集](../Research/UnifiedEvening2400/OpenFrontier.json)、[投影检查](../Research/UnifiedEvening2400/CheckPublishedFrontier.py)与[复验入口](../Research/UnifiedEvening2400/Verify.py)。历史 Astra 账本保持原始字节，坐标命名与哈希固定封包暂保留。
+- [Root19x358](../Research/Root19x358/Proof.md)：完整排除 $(19,358)$，含[算术复验](../Research/Root19x358/Check.py)、[主线余集](../Research/Root19x358/OpenFrontier.json)和[投影检查](../Research/Root19x358/CheckProjection.py)。
+- [UnifiedEvening2400](../Research/UnifiedEvening2400/Readme.md)：PR #17 完整键、条件域、[历史余集](../Research/UnifiedEvening2400/OpenFrontier.json)、[投影检查](../Research/UnifiedEvening2400/CheckPublishedFrontier.py)与[复验入口](../Research/UnifiedEvening2400/Verify.py)。历史 Astra 账本保持原始字节，坐标命名与哈希固定封包暂保留。
 
 - [LiteratureBreakthrough2400](../Research/LiteratureBreakthrough2400/ResearchReport.md)：PR #15 的第三轮理论、纸面审计和待复验清单。
 - [过夜综合报告](../Research/AstraFinalAfternoon2400/Overnight2400/REPORT.md)：PR #16 的 19 条条件记录、封包、撤回及障碍；[重命名映射](../Research/AstraFinalAfternoon2400/Overnight2400/RenameMap.md)保存历史路径对应，[证据审计](../Research/AstraFinalAfternoon2400/OvernightEvidenceAudit/Report.md)保存缺失目标清单。冻结历史账本为 867 条条件和 3 条完整键记录。
