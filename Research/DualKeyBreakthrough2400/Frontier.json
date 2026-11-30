@@ -1292,7 +1292,7 @@
    "total": 514,
    "excluded": 455,
    "remaining": 59,
-   "note": "7/29/3/20 including the 3 does not divide N branch whose v_30103 axis shrinks 56->21; the 1196 fourth indices come from 153 open parents and are never added; singleton shard P7_I00005 stays open",
+   "note": "7/29/3/20 including the 3 does not divide N branch whose v_30103 axis shrinks 56->21; the 706 named child wins (deduplicated fourth indices from open parents) are never added; singleton shard P7_I00005 stays open",
    "paths": [
     "A/Next712/Report.md",
     "A/Next712/Residual.json"

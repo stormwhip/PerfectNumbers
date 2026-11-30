@@ -180,7 +180,7 @@ def main():
                          paths=['G/Full.md', 'G/36/Full.md']),
             '7,12': dict(status='NON_CLOSED', unit='true prefixes', total=514, excluded=455, remaining=59,
                          note='7/29/3/20 including the 3 does not divide N branch whose v_30103 axis '
-                              'shrinks 56->21; the 1196 fourth indices come from 153 open parents and are '
+                              'shrinks 56->21; the 706 named child wins (deduplicated fourth indices from open parents) are '
                               'never added; singleton shard P7_I00005 stays open',
                          paths=['A/Next712/Report.md', 'A/Next712/Residual.json']),
             '11,48': dict(status='NON_CLOSED', unit='first values', note='first value v_t=4 closed (19->17); '
