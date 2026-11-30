@@ -61,6 +61,12 @@ def thirty_one():
         assert set(stacked16[k]) <= set(stacked16['5']), k
     union16 = sorted({t for v in stacked16.values() for t in v})
     assert len(union16) == 43
+    res12 = json.loads((HERE/'Theory'/'ReserveGrid12.json').read_text(encoding='utf8'))
+    stacked12 = {k: [tuple(x) for x in v] for k, v in res12['remaining_by_alpha'].items()}
+    assert res12['f'] == 12
+    assert [len(stacked12[k]) for k in ('5', '9', '13', '17', '21', '25')] == [25, 2, 1, 0, 0, 0]
+    union12 = sorted({t for v in stacked12.values() for t in v})
+    assert len(union12) == 25
     sizes = {k: len(v) for k, v in stacked.items()}
     frozen = json.loads((HERE/'Literature'/'Euler.json').read_text(encoding='utf8'))['remaining_by_exact_alpha']
     frozen_sizes = {k: len(v) for k, v in frozen.items()}
@@ -75,6 +81,10 @@ def thirty_one():
                     frozenByAlpha=frozen_sizes,
                     refundByAlpha=sizes,
                     retention16ByAlpha={k: len(v) for k, v in stacked16.items()},
+                    retention12ByAlpha={k: len(v) for k, v in stacked12.items()},
+                    retention12Note='V independently checked the 1/12 price-output side (25/2/1); '
+                                    'the all-internal-source cost core is still running, so 25 is not '
+                                    'yet a formal upper bound',
                     cellsByAlpha={k: [list(t) for t in v] for k, v in stacked16.items()},
                     union=43, unionFrozen=58, alphaSet=[5, 9, 13], cells=[list(t) for t in union16],
                     cellSets={'refund': [list(t) for t in union],

@@ -2,3 +2,5 @@
 PASS base: q=sigma(19^46); A6,A10,D certified prime; residues 1,3,3,1 mod 4; A6,D | sigma(q^6), A10 | sigma(q^10)
 PASS forced primes: 43,71 | sigma(q^6); 23 | sigma(q^10); no prime <= 10^6 divides sigma(q^12) (complete trial division)
 PASS reviewed parent domains: v_A6 in 2..38 (overflow 78), v_D in 41 values (overflow 110)
+PASS 13 published second-child exclusions re-derived (strict price V > B, alpha>=5 layer)
+PASS value6: the 81 alpha>=5 price exclusions re-derived (V > 10^2400); they are NOT claimed as unconditional

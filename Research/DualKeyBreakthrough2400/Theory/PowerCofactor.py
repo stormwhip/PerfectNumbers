@@ -7,7 +7,7 @@ H=Path(__file__).resolve().parent;B=10**2400;p,s=31,3229
 X=p**268*s**102; A=(p**269-1)//(30*s); C=(s**103-1)//3228;L=X*A*C;R=10**11+1;K=10**56
 @cache
 def root(n,d):
-    if d==1:return n
+    if n<2 or d==1:return n
     if d==2:return isqrt(n)
     a=1<<((n.bit_length()+d-1)//d)
     while True:

@@ -403,6 +403,15 @@
      "21": 0,
      "25": 0
     },
+    "retention12ByAlpha": {
+     "5": 25,
+     "9": 2,
+     "13": 1,
+     "17": 0,
+     "21": 0,
+     "25": 0
+    },
+    "retention12Note": "V independently checked the 1/12 price-output side (25/2/1); the all-internal-source cost core is still running, so 25 is not yet a formal upper bound",
     "cellsByAlpha": {
      "5": [
       [

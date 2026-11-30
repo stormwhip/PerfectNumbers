@@ -13,7 +13,14 @@ def cross(Z,a,M,v,lo,hi,R,stats):
         if i>j:return
         y0=(max(R,(Z+(v+M*j)**a-1)//(v+M*j)**a)-k0+M-1)//M;y1=(Z//(v+M*i)**a-k0)//M
         if y0>y1:return
-        wx=j-i;wy=y1-y0;A,B=min(forms,key=lambda u:u[0]*wx+abs(u[1])*wy)
+        wx=j-i;wy=y1-y0
+        # Either form is valid; locate the crossing of monotone |A| and |B| via binary search.
+        lowidx=0;highidx=len(forms)-1
+        while highidx-lowidx>1:
+            k=(lowidx+highidx)//2;aa,bb=forms[k]
+            if aa*wx>abs(bb)*wy:lowidx=k
+            else:highidx=k
+        A,B=min((forms[lowidx],forms[highidx]),key=lambda u:u[0]*wx+abs(u[1])*wy)
         low=A*i+min(B*y0,B*y1);high=A*j+max(B*y0,B*y1);low+=(B*b-low)%M
         if low>high:stats[0]+=1;return
         if (high-low)//M>300 and wx>300 and wy>300:

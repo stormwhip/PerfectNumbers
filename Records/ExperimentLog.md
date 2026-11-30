@@ -4,17 +4,17 @@
 
 This log separates **imported historical claims**, **directly observed experiments**, and **proof-checked results**. Dates use YYYY-MM-DD.
 
-## 2026-11-30 双键攻坚轮（研究分支，未合并）
+## 2026-11-30 双键攻坚轮（研究分支，PR #21）
 
-冻结基线 `32fec6a0cdc70ac96ed735ed4d9f33f792b2554b`。[研究分支](https://github.com/stormwhip/PerfectNumbers/pull/21)从该 SHA 独立重建余集，得 3037 闭、35 开、44 键、27 单键片、48 关联，与冻结基线逐边相同；**新增完整键 0、新增闭片 0**。
+冻结基线 `32fec6a0cdc70ac96ed735ed4d9f33f792b2554b`。[PR #21](https://github.com/stormwhip/PerfectNumbers/pull/21) 从该 SHA 独立重建余集（3037 闭、35 开、44 键、27 单键片、48 关联，与冻结基线逐边相同），随后**新增完整键 1 个：$(7,34)$；新增闭片 0**；登记后 3037 闭、35 开、**43 键、28 单键片、46 关联**。
 
-* **(7,34)**：首次把第三真轴显式建出——41 个真二级行共 1253 个第三真格，已排 746，余 **507**（逐首 53/300/154），4 个真次行整行排尽。V 独立复算每一批。
-* **(31,268)**：高次双正（$\alpha\ge5,i,j>0$）78 → **58**，逐 $\alpha$ 余 58/6/1/0/0/0，故必 $\alpha\in\{5,9,13\}$；全 $\alpha$ 双正在 $q<10^{592}$ 下排 **2691/27068**（相对冻结 2251 净增 440），余 24377；高次低坐标单轴 30 → 27。
-* **Euler 截断**：EMIT-SQUARE 给 $q<10^{602}$（$R=10^8$）、$10^{599}$、$10^{598}$；COFACTOR-POWER 与 JOINED-CUT 再压到 $10^{595}$、$10^{593}$、$10^{592}$。五档全部由 V 以不同算法复核。
+* **(7,34) 完整排除（`PROVED_FULL_KEY`）**：41 个真二级行共 1253 个第三真格，逐批排尽（78 单层 + 348 森林 + 172 增强 + 51 Graft1 + 18 Split1 + 84 Split2 + 403 Graft2 + 4 Nested1 + 8 Split3 + 3 Four1 + 93 个第四真枢轴任务），40 行 $j=\varnothing$，$v_T=1$ 整首排尽。V 独立复算 1253/1253（0 遗漏、0 重复）。两片与他人共享，故 0 新闭片。
+* **(31,268)**：**$\alpha\ge5$ 高双正** 78 → **58**（V 已核）→ **43**（1/16 保留层，作者双核回执）→ **25**（1/12，V 仅独核价格输出端）；**全 $\alpha$ 双正（含 $\alpha=1$）**在 $q<10^{592}$ 下排 **2722/27068**，余 **24346**——这与上面的高次层是**不同滤波器，不可相加**；高次低坐标单轴 30 → 27。
+* **Euler 截断**：EMIT-SQUARE 给 $q<10^{602}$（$R=10^8$）、$10^{599}$、$10^{598}$；COFACTOR-POWER 与 JOINED-CUT 再压到 $10^{595}$、$10^{593}$、$10^{592}$。六档全部由 V 以不同算法复核。
 * **通用引理**：Euler 返流—平方补齐联合余商（44 键扫描 27 键 floor 提高、0 闭键）、Euler 行移出供给账本、第三真轴完整性、单所有者森林、$R$-粗分段筛到 $10^{11}$，及迁移配方 P0–P7。
-* 失败与边界：$(3,12)$ 两首值余域精确重建但未闭，且 B 支被证"尺寸/价格路线原理上不可闭合"；$(19,30)$、$(19,46)$、$(31,2)$、$(3,6)$ 均未闭；$(31,268)$ 原点 $(0,0)$ 与小原点 $q$ 在现有引理下不可判。
+* 失败与边界：$(3,12)$ 两首值余域精确重建但未闭，且 B 支被证"尺寸/价格路线原理上不可闭合"；$(19,30)$ 214 格只排 4，$(19,46)$ 仅一条首纤维被覆盖，$(31,2)$ 962 直接二级格只排 128，$(3,6)$ 五支仅清高次层；$(31,268)$ 原点 $(0,0)$ 与小原点 $q$ 在现有引理下不可判。
 
-[总报告](../Research/DualKeyBreakthrough2400/Report.md) · [证明与引理](../Research/DualKeyBreakthrough2400/Proof.md) · [独立核验](../Research/DualKeyBreakthrough2400/V/Audit.md) · [余域](../Research/DualKeyBreakthrough2400/Frontier.json) · [看板数据未变](#)（无新账本，`Dashboard/Build.py` 本地重建输出仍为 3037/3072）。
+[总报告](../Research/DualKeyBreakthrough2400/Report.md) · [证明与引理](../Research/DualKeyBreakthrough2400/Proof.md) · [独立核验](../Research/DualKeyBreakthrough2400/V/Audit.md) · [新账本](../Research/DualKeyBreakthrough2400/OpenFrontier.json) · [余域](../Research/DualKeyBreakthrough2400/Frontier.json)。`Dashboard/Build.py` 本地重建输出 3037/3072、35 开、43 键、28 单键片。
 
 ## 2026-11-30 PR #20 合并审阅
 

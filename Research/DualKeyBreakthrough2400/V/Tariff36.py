@@ -48,4 +48,4 @@ if __name__=='__main__':
  assert __debug__;sys.set_int_max_str_digits(0);T.root_levels=levels;T.Powers.verify=witness;p=1093;f=11
  for d in (f,2*f):
   for o in (k for k in range(2,p) if (p-1)%k==0 and k%4):assert 5**((o*(p-1)-(4 if o==2 else 0))*(d-1))>=p**(2*d)
- T.check(f,'verify');assert ct==711;print('independently checked root sets and 711 polynomial witnesses')
+ T.check(f,'verify');assert ct==711;vv,_=T.price2(T.rows,p);assert vv**11*T.D*5**10>T.B**11;print('independently checked root sets and 711 polynomial witnesses; alpha=1 also excludes j=0')
