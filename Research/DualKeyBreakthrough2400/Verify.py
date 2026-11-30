@@ -25,7 +25,7 @@ FAST = [
 FULL = [
     # The V entry already chains every isolated check, including the boosted
     # forest, the refund layer, both roughness tiers and the independent cutoff.
-    ('V: full isolated chain', [sys.executable, '-I', '-S', '-B', '-X', 'int_max_str_digits=0', str(HERE/'V'/'Verify.py')]),
+    ('V: full isolated chain', [sys.executable, '-I', '-S', '-B', '-X', 'int_max_str_digits=0', str(HERE/'V'/'Verify.py'), '--full']),
     ('A: third-axis domain', [sys.executable, '-I', '-S', '-B', str(HERE/'A'/'Verify.py')]),
     ('A: single-owner forest', [sys.executable, '-I', '-S', '-B', str(HERE/'A'/'Forest.py')]),
     ('A: boosted forest', [sys.executable, '-I', '-S', '-B', str(HERE/'A'/'Boost.py')]),
