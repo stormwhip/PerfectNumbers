@@ -74,7 +74,9 @@ foreach($h in @(4,6,130,150,178,192,222,240,250,282)) {
   $n=if($h -in @(150,192,222)){80}else{96}
   python -I -S -B -X int_max_str_digits=0 "$d/Root31Strong.py" $h $n --verify; if($LASTEXITCODE){exit $LASTEXITCODE}
 }
-python -I -S -B -X int_max_str_digits=0 "$d/Root31Frozen.py"
+python -I -S -B -X int_max_str_digits=0 "$d/Root31Frozen.py"; if($LASTEXITCODE){exit $LASTEXITCODE}
+python -I -S -B -X int_max_str_digits=0 "$d/Root31Check.py"; if($LASTEXITCODE){exit $LASTEXITCODE}
+python -I -S -B -X int_max_str_digits=0 "$d/Root31EulerCut.py"
 ```
 
 [集合汇合](Root31Frozen.py)按同一 $h,p,e$ 做并集；每格多种收入只能取最大，再把整首所有残格取最小。两种森林用独占父子关系，每真节点只有一行、一次输入；所有选中素底互为掩码，剥后的非节点输出才可再乘。精确前缀与强迫新根切断一切进入它们的边；Euler 可在任何根或后代，根本身非 $1\bmod4$ 也允许优惠传到后代。ECPP [打包库](Root31Library.json.gz) SHA-256 `403c33a1247f97032d95f78c8c823c8836e8a1037438d4ac0412640597dd4e1e`；只对实际激活的大素底逐链重放，小标签确定性 MR64。搜索图、在线分解库、未成功的权值和试算用的其他代码不是验收前件。

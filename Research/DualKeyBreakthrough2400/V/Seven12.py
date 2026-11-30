@@ -7,7 +7,9 @@ h=v.parent/'A/Next712';sys.path.insert(0,str(h));import Check as C
 
 def task(z):
  C.A.C.Forest=Cross
- if len(z)==3:
+ if z[0].startswith('Transfer'):
+  import TailReplay;TailReplay.verify_fiber(*z)
+ elif len(z)==3:
   import Fiber;Fiber.runfiber(*z)
  elif z[0].startswith('Donors'):
   import TailReplay;TailReplay.checktail(*z)

@@ -169,17 +169,19 @@ def main():
                                'q12: 222 linear layers; price layers only for alpha>=5',
                           paths=['F/Report.md']),
             '31,2': dict(status='NON_CLOSED', unit='second-level cells', total=962, excluded=380, remaining=582,
-                         note='per-first floors 1220-2041 plus h=172 (2404) and h=280 (2401); V full '
-                              'coverage not yet signed so no key or shard is claimed',
+                         note='per-first floors 1220-2041 plus h=172 (2404) and h=280 (2401); V rebuilt the '
+                              'base domain and the 380/962 cardinality with an independent implementation '
+                              'and cold-ran 159 local trees, but did not re-derive all 380 leaves, so no '
+                              'key or shard is claimed',
                          paths=['Literature/Root31x2.md', 'Literature/Root31Frozen.json']),
             '3,12': dict(status='NON_CLOSED', unit='branches A/B/C',
                          note='branch B provably not closable by the size/price route (b free); C branch '
                               'price excludes only alpha>=5',
                          paths=['G/Full.md', 'G/36/Full.md']),
-            '7,12': dict(status='NON_CLOSED', unit='true prefixes', total=514, excluded=441, remaining=73,
-                         note='291+13+118 whole forests plus 19 by the next true axis; the 1196 fourth '
-                              'indices come from 153 open parents and are never added; singleton shard '
-                              'P7_I00005 stays open',
+            '7,12': dict(status='NON_CLOSED', unit='true prefixes', total=514, excluded=455, remaining=59,
+                         note='7/29/3/20 including the 3 does not divide N branch whose v_30103 axis '
+                              'shrinks 56->21; the 1196 fourth indices come from 153 open parents and are '
+                              'never added; singleton shard P7_I00005 stays open',
                          paths=['A/Next712/Report.md', 'A/Next712/Residual.json']),
             '11,48': dict(status='NON_CLOSED', unit='first values', note='first value v_t=4 closed (19->17); '
                                                                         'v_t=12,16 remain; shares P11_I00002 with (11,6)',

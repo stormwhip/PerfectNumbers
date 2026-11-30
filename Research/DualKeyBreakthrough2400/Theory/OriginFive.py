@@ -32,4 +32,8 @@ def run(f):
    if any(X*q**a*low[a-d]*max(D,R**((q-1)*d))<=B for d in range(a+1)):rs.append(a)
   res[q]=rs
  return res
-if __name__=='__main__':assert __debug__;print(run(12))
+if __name__=='__main__':
+ assert __debug__;res=run(12);f=H/'OriginFive.json';out={str(k):v for k,v in res.items()}
+ if '--record' in sys.argv:f.write_text(json.dumps(out,separators=(',',':'))+'\n',encoding='utf8')
+ else:assert out==json.loads(f.read_bytes())
+ print(out)
