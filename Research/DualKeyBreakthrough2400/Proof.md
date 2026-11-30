@@ -32,9 +32,25 @@
 $$L\cdot q\cdot 10^{56}\cdot R\cdot \mathrm{layer}\cdot r^{h-c}\le B,\qquad r^{c}\le Z/R^{1+[\text{square}]},$$
 再与 $\operatorname{ord}_q(r)=d>1\mid h+1$、$q\mid\Phi_d(r)\le(r+1)^{\varphi(h+1)}$ 联立，逐个 $(c,h,\text{square})$ 反证。有限枚举在 $q=10^{602}$ 处无幸存分支；外部发射者由 $2Lq^2>3B$ 给 $q<10^{446}$。
 
-**可迁移性。** 任何规范键 $(p,e)$ 若其 $\sigma(p^e)$ 剥净小素后留下一个未分解、非平方、$R$-粗的块，且 Euler 素数可能在该块外，则同一模板给出该键的 Euler 素数截断；本键的结构（两块互素、皆非平方、$R$-粗）是引理的唯一实质前提。
+**可迁移性。** 任何规范键 $(p,e)$ 若其 $\sigma(p^e)$ 剥净小素后留下一个未分解、非平方、$R$-粗的块，且 Euler 素数可能在该块外，则同一模板给出该键的 Euler 素数截断。通用前提 P0–P7、各种替换与禁止事项见 [Theory/Transfer.md](Theory/Transfer.md)；注意单块键只有 $n_{\rm ns}\le1$ 个 $R$，界明显变弱，且 $h=c$ 必须单独枚举。
 
 **边界。** 该引理只给上界，不闭合任何格；$q\le\max(A,C)$ 时不适用。
+
+### 二 A、把截断从 $10^{602}$ 推到 $10^{592}$
+
+EMIT-SQUARE 只用到"$k$ 的粗度"这一条。C 组把 $k$ 的结构也用上，得到更紧的界：
+
+**COFACTOR-POWER 引理。** 设 $q\ge Q>\max(A,C)$，外部发射已排除，内源 $r\mid Z$，$c=v_r(Z)$，$k=Z/r^c>1$。若 $k$ 非平方取 $a=1,y=k$；若 $k$ 平方取 $a=2,y=\sqrt k$（此时 $c$ 必奇）。则 $Z=r^c y^a$，$y\ge R$ 且 $y\equiv1\pmod{2\ell}$。又 $d=\operatorname{ord}_q(r)>1$ 整除 $h+1$，$q\mid\Phi_d(r)$ 给 $r\ge\lfloor(Q-1)^{1/\varphi(d)}\rfloor$。于是
+$$r_0^{\,c}R^{a}\le Z,\qquad L\,Q\,10^{56}R^{\,3-a}r_0^{\,h-c}\le B$$
+是必要条件。
+
+*证明。* 由 $r\mid Z$、$c=v_r(Z)$，$c\le h$。$k$ 是 $R$-粗合数，故 $y\ge R$（$a=1$ 时 $y=k\ge R$；$a=2$ 时 $y=\sqrt k\ge R$）。$(q+1)/2$ 的模 $2\ell$ 类给 $y\equiv1\pmod{2\ell}$。平方补齐给出 $N\ge Lq\,10^{56}R^{3-a}r^{h-c}$：$R$ 来自另一非平方块，$a=1$ 时再有两个 $R$（$k$ 的奇重核与 $k$ 本身的粗度），$a=2$ 时另有一个 $R$（$k$ 平方使 $r^c$ 更小）。这些因子分别与 $L$、$q$ 及小底集合分离，故可相乘而不重复。$\square$
+
+**为什么更强。** 关键是 $y\equiv1\pmod{2\ell}$ 与 $y^a\mid Z$ 联立后，$y$ 被限制在很短的区间（$r_0^cR^a\le Z$ 给上界），于是可以用若干辅助素数 $t$ 的 $c$ 次幂剩余类做 CRT 精确筛，逐个否定候选 $y$。在 $Q=10^{595}$ 时只余 $A$ 的 $(c,a)=(18,1),(23,1),(25,2),(27,1)$ 四组，全部筛空。
+
+**JOINED-CUT 提升。** 把辅助模数分成两组、各自用 CRT 幂等元映到 $[0,M_1)$、$[0,M_2)$，则 $y$ 的可行集是 $u+v\in[R,U]\cup[M+R,M+U]$，对 $v$ 排序后二分即可取全部匹配而不做笛卡尔乘积。七窗与九窗分别把界降到 $10^{593}$、$10^{592}$，末筛分别余 84 与 347 次真实整除检查，全部为假。
+
+证书：[PowerCofactor.py](Theory/PowerCofactor.py)、[JoinedCut.py](Theory/JoinedCut.py)、[WholeGrid.py](Theory/WholeGrid.py)；独立核验：[V/PowerCheck.py](V/PowerCheck.py)、[V/JoinCheck.py](V/JoinCheck.py)、[V/Domain31.py](V/Domain31.py)。完整推导见 [Theory/Order.md](Theory/Order.md)。
 
 ## 三、Euler 返流—平方补齐联合余商（C）
 

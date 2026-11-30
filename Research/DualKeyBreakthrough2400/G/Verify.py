@@ -144,29 +144,51 @@ def verify():
     R, fixed, odd, X, S, D, spec = certificate(rows)
     V = F(price2(rows, q)[0])
     assert odd == 0 and fixed[q] - vp(S, q) == 95 and D == sig(q, 96)
-    cert['price']['C'] = dict(V_floor_log10=floor10(V), V_gt_B=bool(V > B))
-    last = -1
-    for b in range(0, 96):
-        if V * D * K['C'] > B * q ** (2 * b):
-            last = b
-    cert['C']['b_contradiction_max'] = last
-    cert['C']['VDK_digits'] = digits(int(V * D * K['C']))
+    # CAVEAT (independent V review): price2 excludes the alpha=1 unfixed Euler
+    # emission, so V is NOT an unconditional lower bound on N in branch C.  It
+    # is recorded only as a frozen scalar diagnostic.  The unconditional branch-C
+    # size bound is the forced mass X*D*K0.
+    cert['price']['C'] = dict(V_floor_log10=floor10(V), V_gt_B=bool(V > B),
+                              conditional=True,
+                              note='excludes alpha=1 unfixed Euler emission')
+    # Forced-mass lower bounds.  Key point (V review): if the Euler prime e
+    # divides D, then e is NOT an ordinary prime, so the parity completion of
+    # D loses one factor e and only X*D is forced; if e does not divide D
+    # (in particular for A/B where e = 797161 and q does not divide D because
+    # 103 and 109 do not divide 797160), then X*D*K_act is forced.
+    forced_exterior = Xc * Dc * K['C']       # valid when e does not divide D
+    forced_interior = Xc * Dc                # always valid (X*D | N)
+    cert['C']['forced_mass'] = dict(
+        e_not_dividing_D_digits=digits(forced_exterior),
+        e_dividing_D_digits=digits(forced_interior),
+        note='e|D gives e <= D and loses one kernel factor e in the parity completion')
+    cert['C']['scalar_VDK_digits'] = digits(int(V * Dc * K['C']))
+    cert['C']['scalar_price_floor_log10'] = floor10(V)
 
     # ---------- 6. EMIT-SQUARE bound for branch C ----------
-    # If q does not divide D and the emitting ordinary base r does not divide D:
-    # X*D*K*q*r^h | N, sigma(r^h)>=q, and sigma(r^h)/r^h < r/(r-1) <= 5/4.
+    # Let e be the Euler prime.  Three exhaustive cases:
+    #  (i)   e | D              -> e <= D.
+    #  (ii)  e does not divide D, emitter base r does not divide D:
+    #        e, r^h, X, D are pairwise coprime and D*K_act | N, so
+    #        N >= X*D*K0*e*r^h;  e | sigma(r^h) and sigma(r^h) < (5/4) r^h
+    #        give r^h > (4/5)e, hence N > (4/5) X D K0 e^2.
+    #  (iii) e does not divide D, emitter base r | D: r^h is already inside
+    #        the D-support mass, so only N >= X*D*K0*e.
     mass = F(4, 5) * Xc * Dc * K['C']
     limit = B / mass
-    qmax = isqrt(limit.numerator // limit.denominator)
-    while qmax * qmax > limit:
-        qmax -= 1
-    assert qmax * qmax * mass <= B < (qmax + 1) ** 2 * mass
+    emax = isqrt(limit.numerator // limit.denominator)
+    while emax * emax * mass > B:
+        emax -= 1
+    assert F(emax) ** 2 * mass <= B < F(emax + 1) ** 2 * mass
     cert['emitSquare_C'] = dict(
-        hypothesis='q exterior to D and emitter base r exterior to X*D',
-        bound_digits=digits(qmax), statement='q strictly below 10^%d' % digits(qmax))
-    # trivial internal/inside-D bound
-    triv = B // (X * D * K['C'])
-    cert['emitSquare_C']['trivial_bound_digits'] = digits(triv)
+        case_i_e_divides_D='e <= D = 10^%d' % digits(Dc),
+        case_ii_external_emitter='e strictly below 10^%d' % digits(emax),
+        case_iii_internal_emitter='only X*D*K0*e <= B, e strictly below 10^%d'
+                                  % digits(B // (X * D * K['C'])))
+    cert['emitSquare_C']['unconditional'] = (
+        'e < max(D, 10^%d, 10^%d) = 10^%d'
+        % (digits(emax), digits(B // (X * D * K['C'])),
+           max(digits(Dc), digits(emax), digits(B // (X * D * K['C'])))))
 
     # ---------- 7. CORE-REFLUX consequences ----------
     tmax = 3 ** 12 * q ** 95
@@ -175,8 +197,11 @@ def verify():
     while qb * qb > lim:
         qb -= 1
     cert['coreReflux'] = dict(
-        AB='X square; Euler=797161^1 fixed; (q+1)/2=p, t=p, m=1: no new constraint',
-        C='(q+1)/2=t*m, t|3^12*797161^95, m|H, q*D*H square; q < 10^%d (weak)' % digits(qb))
+        AB='ordinary part 3^12*p^h is square; Euler=797161^1 fixed; (q+1)/2=p, '
+           't=p, m=1: no new constraint',
+        C='X square; (e+1)/2=t*m, t | 3^12*797161^95, m | H, e*D*H square; '
+          'when e does not divide D, m | k*w^2 gives e < 10^%d (weak; e|D gives '
+          'e <= D first)' % digits(qb))
 
     # ---------- 8. abundance identity ----------
     for h in (102, 108):
@@ -190,6 +215,10 @@ def verify():
     assert F(4, 3) - F(1, 1000) < IrestC < F(4, 3) + F(1, 1000)
 
     # ---------- 9. final verdict ----------
+    # For A/B (fixed Euler) the frozen price V is an unconditional lower bound.
+    # The b-dependent joint bound max(V, V*D*K0/p^(2b)) is valid, but b = the
+    # p-supply emitted by the D-support is free; taking the minimum over b gives
+    # back V.  Hence the kernel/D mass can only be used once b is bounded.
     V102 = price[str(102)]['V_floor_log10']
     V108 = price[str(108)]['V_floor_log10']
     cert['verdict'] = dict(
@@ -199,18 +228,36 @@ def verify():
             'v_797161=1, v_398581=108 (Euler 797161): OPEN; only b>=3 internal p-units forced',
             'v_797161=96 (anonymous Phi_97(797161), Euler exterior/unknown): OPEN',
         ],
+        b_free_size_floors={
+            'A_h102': 'max over the free b of max(V, V*D*K0/p^(2b)) is V = 10^%d' % V102,
+            'B_h108': 'b>=3 forced; b-free floor is V = 10^%d (kernel only helps after '
+                      'an upper bound on b)' % V108,
+            'C': 'unconditional forced mass is X*D (10^%d) in general and '
+                 'X*D*K0 = 10^%d when the Euler prime does not divide D; the '
+                 'conditional scalar floor is V = 10^%d (alpha=1 unfixed Euler '
+                 'emission excluded)' % (cert['C']['forced_mass']['e_dividing_D_digits'],
+                                         cert['C']['forced_mass']['e_not_dividing_D_digits'],
+                                         cert['C']['scalar_price_floor_log10']),
+        },
         whyNotClosed=[
-            'A: V*D*K has %d digits < 10^2400 even at b=0 (price floor 10^%d)' %
-            (ab['102']['VDK_digits'], V102),
-            'B: b>=3 forced (V*D*K has %d digits > 10^2400*p^4); for b>=3 no mass bound '
-            'and b may be as large as the demand 107' % ab['108']['VDK_digits'],
-            'C: V*D*K has %d digits; price floor 10^%d; gap 10^%d' %
-            (cert['C']['VDK_digits'], cert['price']['C']['V_floor_log10'],
-             digits(B // (V * Dc * K['C']))),
+            'A: with b free the best size lower bound is the price floor 10^%d < 10^2400 '
+            '(the b=0 kernel-boosted bound has %d digits but b=0 is not forced)'
+            % (V102, ab['102']['VDK_digits']),
+            'B: V*D*K0 has %d digits > 10^2400*p^4, so b>=3 is forced; but for b>=3 '
+            'max(V, V*D*K0/p^(2b)) falls to V = 10^%d < 10^2400'
+            % (ab['108']['VDK_digits'], V108),
+            'C: even granting the (conditional) frozen price floor 10^%d, the b-free '
+            'bound is 10^%d < 10^2400; the unconditional forced mass is 10^%d '
+            '(e not dividing D) resp. 10^%d (e dividing D)'
+            % (cert['C']['scalar_price_floor_log10'],
+               cert['C']['scalar_price_floor_log10'],
+               cert['C']['forced_mass']['e_not_dividing_D_digits'],
+               cert['C']['forced_mass']['e_dividing_D_digits']),
             'all three reduce to the anonymous blocks Phi_103/Phi_109(398581) and '
             'Phi_97(797161): their squarefree kernels are only bounded below and the '
             'exponents / supply allocations of their prime components are unbounded '
-            'by the present tools',
+            'by the present tools; closing needs either bounded exponents/supply '
+            'allocations or new abundance/parity lemmas, not more size bookkeeping',
         ])
     return cert
 

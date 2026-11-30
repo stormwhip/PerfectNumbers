@@ -90,9 +90,9 @@ class Replay:
   if excluded&rt.keys():return B+1
   # minimal abundancy using even components, adjust once if Euler at one root; additional ordinary discounts if exponent 1 forced.
   I=self.I*af(3,k)*prod(af(p,c+c%2) for p,c in rt.items());lo=min([I]+[I/af(p,c+c%2)*af(p,c+(1-c)%4) for p,c in rt.items() if p%4==1]);
-  if lo>=2:return B+1
+  if lo>2:return B+1
   banned=7*11*19*prod(excluded|{r for r in (5,13,17,23,29) if r not in rt and lo*af(r,1)>2});bad=prod(set(small_ban(banned)))
-  costs={p:self.node(p,c,0,bad) for p,c in rt.items()};v=base*prod(costs.values());return min([v]+[v//costs[p]*self.node(p,c,1,bad) for p,c in rt.items() if p%4==1])
+  costs={p:self.node(p,c,0,bad) for p,c in rt.items()};v=base*prod(costs.values());return min([v]+[v//costs[p]*self.node(p,c,1,bad) for p,c in rt.items()])
 @cache
 def small_ban(n):return [p for p in (5,7,11,13,17,19,23,29,37,41,43) if n%p==0]
 def run(h,hd,auth):

@@ -1,0 +1,74 @@
+[
+ {
+  "h": 4,
+  "roots_tested": 990,
+  "Zdigits": 1,
+  "mass_floor": 23
+ },
+ {
+  "h": 6,
+  "roots_tested": 1650,
+  "Zdigits": 1,
+  "mass_floor": 33
+ },
+ {
+  "h": 130,
+  "roots_tested": 42570,
+  "Zdigits": 317,
+  "mass_floor": 813
+ },
+ {
+  "h": 150,
+  "roots_tested": 49170,
+  "Zdigits": 347,
+  "mass_floor": 929
+ },
+ {
+  "h": 172,
+  "roots_tested": 56430,
+  "Zdigits": 416,
+  "mass_floor": 1074
+ },
+ {
+  "h": 178,
+  "roots_tested": 58410,
+  "Zdigits": 428,
+  "mass_floor": 1111
+ },
+ {
+  "h": 192,
+  "roots_tested": 63030,
+  "Zdigits": 484,
+  "mass_floor": 1209
+ },
+ {
+  "h": 222,
+  "roots_tested": 72930,
+  "Zdigits": 552,
+  "mass_floor": 1394
+ },
+ {
+  "h": 240,
+  "roots_tested": 78870,
+  "Zdigits": 595,
+  "mass_floor": 1506
+ },
+ {
+  "h": 250,
+  "roots_tested": 82170,
+  "Zdigits": 611,
+  "mass_floor": 1565
+ },
+ {
+  "h": 280,
+  "roots_tested": 92070,
+  "Zdigits": 681,
+  "mass_floor": 1751
+ },
+ {
+  "h": 282,
+  "roots_tested": 92730,
+  "Zdigits": 702,
+  "mass_floor": 1772
+ }
+]

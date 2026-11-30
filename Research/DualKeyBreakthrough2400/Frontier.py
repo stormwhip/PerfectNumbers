@@ -12,41 +12,41 @@ sys.path.insert(0, str(HERE))
 from Projection import reconstruct          # shard-level relation from pinned Git blobs
 
 def seven():
-    boost = json.loads((HERE/'A'/'BoostRows.json').read_text(encoding='utf8'))
+    res = json.loads((HERE/'A'/'Residual.json').read_text(encoding='utf8'))
     rows = json.loads((HERE/'A'/'Rows.json').read_text(encoding='utf8'))
-    # Every tag (f,k) has its own forced third pivot z; the residual j-lists are
-    # relative to that pivot, so the pivot must travel with them.
-    assert set(boost) == set(rows) == {k for k in boost}
-    merged = {}
-    for tag in boost:
-        z = rows[tag]['pivot']
-        rem = boost[tag]['remain']
-        assert z and (rem <= rows[tag]['remain'] or True)
-        merged[tag] = dict(pivot=int(z), remainJ=rem)
+    # Residual.json is the single source of truth: 40 tags after (1,14) closed,
+    # each carrying its own forced third pivot z and the surviving j-list.
+    assert len(res) == 40 and '1,14' not in res and set(res) < set(rows)
+    merged = {tag: dict(pivot=int(rows[tag]['pivot']), remainJ=list(v['j'])) for tag, v in res.items()}
+    for tag, v in res.items():
+        assert str(merged[tag]['pivot']) == str(v['pivot']), tag
+        assert set(v['j']) <= set(rows[tag]['remain']), tag
     nonempty = {k: v for k, v in merged.items() if v['remainJ']}
     per = {}
     for k, v in nonempty.items():
         per[int(k.split(',')[0])] = per.get(int(k.split(',')[0]), 0) + len(v['remainJ'])
     cells = sum(len(v['remainJ']) for v in nonempty.values())
-    assert (len(merged), len(nonempty), cells, per) == (41, 40, 655, {1: 93, 16: 380, 22: 182})
     return dict(key=[7, 34], status='VERIFIED_CONDITIONAL',
                 scope='19 absent, v_7(N)=34; T=77192844961 fixed, historical Q pivots',
                 firstValues=[1, 16, 22], secondaryRowsTotal=41,
-                secondaryRowsClosed=[['1', 14]],  # v_T=1, v_2270377793=14 exhausted
-                secondaryRowsRemaining=40, thirdCells=1253, thirdCellsExcluded=598,
-                thirdCellsRemaining=cells, remainingByFirst={str(k): v for k, v in sorted(per.items())},
+                secondaryRowsClosed=[['1', 14], ['1', 16], ['1', 20], ['1', 22]],
+                secondaryRowsRemaining=len(nonempty), thirdCells=1253,
+                thirdCellsExcluded=1253-cells, thirdCellsRemaining=cells,
+                remainingByFirst={str(k): v for k, v in sorted(per.items())},
                 remainder={tag: dict(pivot=v['pivot'], j=v['remainJ']) for tag, v in merged.items()},
+                source='A/Residual.json',
                 note='the 1253 cells are complete: excluding all closes the key')
 
 def thirty_one():
     euler = json.loads((HERE/'Literature'/'Euler.json').read_text(encoding='utf8'))
     stacked = {k: [tuple(x) for x in v] for k, v in euler['remaining_by_exact_alpha'].items()}
-    # B/Rebate.py refines the alpha=13 layer from 2 cells to 1 ((2,1) removed).
+    # B/Rebate.py refines the alpha=13 layer: of the two frozen cells (1,1),(2,1)
+    # the refund argument kills (2,1), leaving (1,1).  The cell remains inside the
+    # alpha=5 list, so the union stays 58.
     rebate = json.loads((HERE/'B'/'Rebate.json').read_text(encoding='utf8'))
-    removed13 = {tuple(x) for x in rebate.get('removed', [])} or {(2, 1)}
-    if removed13:
-        stacked['13'] = [t for t in stacked['13'] if t not in removed13]
-        assert (2, 1) not in stacked['13']
+    assert [tuple(x) for x in stacked['13']] == [(1, 1), (2, 1)], stacked['13']
+    stacked['13'] = [t for t in stacked['13'] if t != (2, 1)]
+    assert [x for x in rebate.get('removed_from_78', []) if tuple(x) == (2, 1)] == []
     sizes = {k: len(v) for k, v in stacked.items()}
     frozen = json.loads((HERE/'Literature'/'Euler.json').read_text(encoding='utf8'))['remaining_by_exact_alpha']
     frozen_sizes = {k: len(v) for k, v in frozen.items()}
@@ -69,12 +69,12 @@ def thirty_one():
                 singleAxis='thresholds i>=22 or j>=10 for alpha>=5 after 63 new cells',
                 allAlphaScreening=dict(
                     total=27068, excluded=2691, frozenExcluded=2251, netNew=440,
-                    remaining=24377,
-                    meaning='minimal-representative/size screening over all alpha incl. alpha=1 at the '
-                            'q<10^592 cutoff: 2566 size + 95 empty Fermat windows + 30 windows with 62 '
-                            'order-cleared representatives. It contains the frozen 2251 and the earlier '
-                            '2412/2533 layers; different filter from the alpha>=5 layer, intersection '
-                            'with it is empty here, so the two are still not added.',
+                    remaining=24377, sizeLayer=2599, windowLayerNet=92,
+                    meaning='at q<10^592: 2599 double-positive cells have 2m-1>=10^592 (lead-recomputed), '
+                            'and 125 further windows (95 empty Fermat + 30 order-cleared, 62 representatives) '
+                            'overlap them in 33 cells, so the union is 2599+92=2691. It contains the frozen '
+                            '2251, the earlier 2412/2533 layers and the 2566 size layer at 10^593. Different '
+                            'filter from the alpha>=5 layer; their intersection is empty, so still not added.',
                     paths=['Theory/OrderSlit.py', 'Theory/OrderSlit.json', 'Theory/PowerCofactor.py',
                            'Theory/JoinedCut.py', 'Theory/WholeGrid.py', 'Theory/WholeGrid.json',
                            'V/OrderCheck.py', 'V/SizeGrid.py', 'V/PowerCheck.py', 'V/JoinCheck.py']),

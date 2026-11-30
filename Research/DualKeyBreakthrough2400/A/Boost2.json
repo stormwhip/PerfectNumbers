@@ -86,5 +86,11 @@
    "22,46,38"
   ]
  },
- "local": {}
+ "local": {},
+ "locals": [
+  "Graft1.json"
+ ],
+ "splits": [
+  "Split1.json"
+ ]
 }

@@ -15,12 +15,13 @@ def universe():
   b=json.loads(pth.read_bytes());edges+=list(map(tuple,b['edges']));ec.update(b['ec'])
  ps=set(P)|extra();ec.update(json.loads((H/'Primes.json').read_bytes())['ecpp']);ec.update(json.loads((H/'More.json').read_bytes())['ecpp']);ec.update(json.loads((H/'Branch.json').read_bytes())['ecpp']);ec.update(json.loads((histdir/'NextChains.json').read_bytes()));adj=defaultdict(list)
  for q,p in edges:
-  if q not in adj[p]:adj[p].append(q)
+  adj[p].append(q)
+ for p,qs in adj.items():adj[p]=list(dict.fromkeys(qs))
  ck=A.cache(A.Recheck(certs|ec,A.old['pocklington']).prime);ps|={q for q,p in edges}|{p for q,p in edges};return ps,adj,ck
 @cache
 def confirmed(pk,ps):return frozenset(p for p in ps if p not in dict(pk) and prod(S(q,e) for q,e in pk)%p==0)
-def setup(pk,xs,extraPr=(),extraEdges=(),mode=0,prec=100):
- ps,adj,ck=universe();s=A.C.State(pk);r={p for p in ps|set(extraPr) if p not in s.rows and s.D%p==0};pool=[p for p in (3,5,11,13) if p not in r|s.rows.keys()];pos={p for p in pool if p in xs};neg=set(pool)-pos if mode else set();r|=pos;rr={p:max(1,val(s.D,p)) for p in r};plain=prod(aff(p,e) for p,e in pk)*prod(aff(p,v+v%2) for p,v in rr.items());lo=min([plain]+[plain/aff(p,v+v%2)*aff(p,v+(1-v)%4) for p,v in rr.items() if not s.fixed_euler and p%4==1]);
+def setup(pk,xs,extraPr=(),extraEdges=(),mode=0,prec=100,support=(3,5,11,13)):
+ ps,adj,ck=universe();s=A.C.State(pk);r={p for p in ps|set(extraPr) if p not in s.rows and s.D%p==0};pool=[p for p in support if p not in r|s.rows.keys()];pos={p for p in pool if p in xs};neg=set(pool)-pos if mode else set();r|=pos;rr={p:max(1,val(s.D,p)) for p in r};plain=prod(aff(p,e) for p,e in pk)*prod(aff(p,v+v%2) for p,v in rr.items());lo=min([plain]+[plain/aff(p,v+v%2)*aff(p,v+(1-v)%4) for p,v in rr.items() if not s.fixed_euler and p%4==1]);
  if lo>2:return None
  neg|={p for p in (3,5,11,13,17,23,29,31,37,41,43,47) if p not in set(rr)|s.rows.keys() and lo*aff(p,1)>2};s=A.C.State(pk,present=pos,absent=sorted(neg));assert not s.conflict;bad=s.rows.keys()|set(s.bad);seen=set(r);queue=deque(sorted(r,reverse=True));ed=[];ax=defaultdict(list)
  for q,p in extraEdges:ax[p].append(q)
