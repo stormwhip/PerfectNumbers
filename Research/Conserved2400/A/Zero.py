@@ -1,4 +1,4 @@
-"""At s>=116 any q-emitter supplies >=25 seven units (higher threshold at greater s)."""
+"""Minimum seven supply of any q-emitter: 1/8/48 at Euler depth 116/123/162."""
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent));from Check import *

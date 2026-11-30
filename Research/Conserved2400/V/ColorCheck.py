@@ -53,6 +53,18 @@ def main():
                 else:h=m
             if l>last:last=l;arg=(k,w)
         print(e,last,arg,flush=True)
+    d=ordone(8,7)*ls[906]**30
+    for b,expected in [(1,377),(8,679)]:
+        closed=[s for s in range(241,680) if 7**(8*906+23*(906-s))*(2*7**s-1)**(8+b)*2**b*d.denominator>B**8*3**b*d.numerator]
+        assert closed==list(range(241,expected+1));print('unique zero emitter positive/negative share',b,closed[0],closed[-1])
+    for b,r,expect in [(1,43,374),(8,29,679)]:
+        closed=[]
+        for s in range(241,680):
+            q=2*7**s-1;val=F(7**(8*906+23*(906-s))*q**8,d*B**8)
+            if all(val*max(F(2*q*7**j,3),r**(7**j-1))**b>7**(23*j) for j in range(1,5)):closed.append(s)
+            assert val*(F(124*q,125))**8>7**(4*(23-8))
+        assert closed==list(range(241,expect+1));print('order one share',b,'covered',closed[0],closed[-1])
+    print('negative order three with q outside Phi3: all 241..679')
 if __name__=='__main__':
     if not __debug__:raise SystemExit('assertions required')
     main()
