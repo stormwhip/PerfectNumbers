@@ -703,7 +703,7 @@ def shard(name):
         POCK_EXTRA.update({int(k): v for k, v in json.loads(
             (R / 'Research/DualKeyBreakthrough2400/B/Pock1148.json').read_bytes()).items()})
     if name.startswith('cells:'):
-        idx = [int(x) for x in name.split(':')[1:]]
+        idx = [int(x) for x in name.split(':', 1)[1].split(',')]
         files = cell_files()
         keys = sorted(files)
         res = {}

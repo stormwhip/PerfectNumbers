@@ -25,7 +25,7 @@ if __name__ == '__main__':
     # (7,4): inherited closed set from UnifiedEvening2400/B Cross packet
     if e == 4:
         inherited = {337, 338, 340, 342, 344, 345}
-    todo = [f for f in dom if f not in inherited]
+    todo = sorted((f for f in dom if f not in inherited), reverse=True)
     mine = todo[k::n]
     bk = bank()
     book = Book(bk['ecpp'], bk['pock'])

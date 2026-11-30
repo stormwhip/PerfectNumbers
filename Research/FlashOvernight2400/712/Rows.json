@@ -4,9 +4,9 @@
   "parent_rows": 59,
   "parents_closed": 0,
   "parents_open": 59,
-  "cells_closed": 5,
-  "cells_remaining": 314,
-  "certificates": 5
+  "cells_closed": 11,
+  "cells_remaining": 308,
+  "certificates": 11
  },
  "rows": {
   "12,2,2": {
@@ -285,6 +285,7 @@
    "pivot": 17189128703,
    "domain": 16,
    "closed_cells": [
+    48,
     58
    ],
    "remaining": [
@@ -301,8 +302,7 @@
     36,
     40,
     42,
-    46,
-    48
+    46
    ],
    "status": "OPEN"
   },
@@ -403,7 +403,9 @@
    "type": "pivot",
    "pivot": 105293313660391861035901,
    "domain": 9,
-   "closed_cells": [],
+   "closed_cells": [
+    22
+   ],
    "remaining": [
     1,
     2,
@@ -412,8 +414,7 @@
     10,
     12,
     16,
-    18,
-    22
+    18
    ],
    "status": "OPEN"
   },
@@ -533,15 +534,16 @@
    "type": "pivot",
    "pivot": 1050148826719336195721,
    "domain": 7,
-   "closed_cells": [],
+   "closed_cells": [
+    30
+   ],
    "remaining": [
     2,
     8,
     12,
     16,
     18,
-    22,
-    30
+    22
    ],
    "status": "OPEN"
   },
@@ -566,7 +568,9 @@
    "type": "pivot",
    "pivot": 1050148826719336195721,
    "domain": 8,
-   "closed_cells": [],
+   "closed_cells": [
+    20
+   ],
    "remaining": [
     2,
     6,
@@ -574,7 +578,6 @@
     12,
     16,
     18,
-    20,
     22
    ],
    "status": "OPEN"
@@ -615,7 +618,9 @@
    "type": "pivot",
    "pivot": 1050148826719336195721,
    "domain": 8,
-   "closed_cells": [],
+   "closed_cells": [
+    20
+   ],
    "remaining": [
     2,
     6,
@@ -623,7 +628,6 @@
     12,
     16,
     18,
-    20,
     22
    ],
    "status": "OPEN"
@@ -632,7 +636,9 @@
    "type": "pivot",
    "pivot": 1050148826719336195721,
    "domain": 8,
-   "closed_cells": [],
+   "closed_cells": [
+    20
+   ],
    "remaining": [
     2,
     6,
@@ -640,7 +646,6 @@
     12,
     16,
     18,
-    20,
     22
    ],
    "status": "OPEN"

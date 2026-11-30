@@ -43,6 +43,8 @@ class Book:
             self.used_ecpp.add(p)
             n = p
             while n >= 2 ** 64:
+                assert str(n) in self.ecpp, ('chain node lacks cert', n)
+                self.used_ecpp.add(n)
                 rows = self.ecpp[str(n)]
                 assert rows
                 for row in rows:

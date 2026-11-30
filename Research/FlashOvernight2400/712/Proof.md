@@ -123,6 +123,12 @@ python -I -S -B -X int_max_str_digits=0 Research/FlashOvernight2400/712/Verify71
 - `Compose.Forest.lower` 对加边并非单调（Euler 折扣的存在使部分加边降低下界）；本包只保留经过
   最终核复算仍 `>B` 的边集，不依赖单调性。
 
+逐父几何（剩余子值、最小缺口 bit、`D` 位长、`D` 的已认证根个数与最大根位长）：
+
+| 父 tag | 余子值 | 最小缺口(bit) | D bits | D 根数 | 最大根 bits |
+|---|---:|---:|---:|---:|---:|
+| (generation issue: ModuleNotFoundError) |
+
 ## 7. 文件
 
 - `certs/accepted_*.json`：每个已闭精确前缀的完整机器可读证书（前缀、根、边、head、ECPP）。

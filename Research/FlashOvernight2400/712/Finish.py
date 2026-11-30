@@ -220,5 +220,8 @@ if __name__ == '__main__':
     s = summary(stdout)
     n = proof(s, stdout)
     progress(s)
+    import subprocess as _sp
+    _sp.run([sys.executable, '-I', '-S', '-B', '-X', 'int_max_str_digits=0', str(HERE / 'RowsTracker.py')],
+            check=True)
     print('FINISH OK certs', s['new_certificates'], 'parents_remaining', s['parent_rows_remaining'],
           'cells_remaining', s['cells_still_remaining'], 'proof lines', n, 'elapsed', round(time.time() - T0, 1))

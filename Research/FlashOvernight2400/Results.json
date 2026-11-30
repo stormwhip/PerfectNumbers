@@ -428,19 +428,20 @@
    },
    "after": {
     "cells": 35,
-    "closed": 31,
-    "remaining": 4,
+    "closed": 32,
+    "remaining": 3,
     "remainingCells": {
-     "12,2": 2173,
-     "12,4": 2325,
-     "12,6": 2248,
-     "16,2": 2361
+     "v_t_12": [
+      2,
+      4,
+      6
+     ]
     },
-    "note": "growth still adding ~10-20 digits/round; 119 h-domains total = forest cells + auxiliary bounds"
+    "note": "v_t=16 fibre fully excluded (domain 76); first domain 19 with 18 first values excluded; 86 auxiliary cells; 32 cell certificates; full key would give +0 shards (shard shared with (11,6))"
    },
    "certificate": "Keys11/certs/ (pending)",
    "verifier": "Keys11/Verify11.py",
-   "verification": "Verify11.py being run; author certs certs/cell48_*.json + aux48_*.json; V independent check queued"
+   "verification": "author Verify11.py offline stdlib (frozen verifiers as subprocesses); final exit code reported at wrap-up"
   },
   {
    "key": "31,2",
