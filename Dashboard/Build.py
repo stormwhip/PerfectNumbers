@@ -139,8 +139,14 @@ def build(ref):
         credits.append(dict(model=model, closed=closed, overlap=overlap,
                             date=evidence['timestamp'], title=evidence['title'],
                             url=f"{GITHUB}/blob/{evidence['sha']}/{path}"))
+    scoped = []
+    tracker = 'Research/Conserved2400/Results.json'
+    if git('ls-tree', '--name-only', ref, '--', tracker).strip():
+        scoped = json.loads(git('show', f'{ref}:{tracker}'))['scopedMetrics']
+        for row in scoped:
+            require(0 <= row['removed'] <= row['total'] and row['total'] > 0, 'Invalid conditional statistic')
     return dict(
-        latest=snapshot, source=tip, ledgerUrl=f"{GITHUB}/blob/{tip['sha']}/{filename}",
+        scoped=scoped, latest=snapshot, source=tip, ledgerUrl=f"{GITHUB}/blob/{tip['sha']}/{filename}",
         status=ledger['GlobalStatus'], total=len(catalog), open=len(remainder), closed=ledger['ClosedShards'],
         keys=len(keys), singletons=ledger['SingletonShards'], roots=by_root, history=history,
         credits=credits, shards=[dict(id=shard, root=p, exponents=[e for _, e in remainder.get(shard, [])])

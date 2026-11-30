@@ -1,0 +1,13 @@
+{
+  "baselineCommit": "144dad248cf17788bc013cd6beff6b123790b1ba",
+  "status": "INCOMPLETE_FRONTIER",
+  "baselineLedger": "../JointFrontier2400/OpenFrontier.json",
+  "newFullKeys": [],
+  "newClosedShards": [],
+  "counts": {"closed":3035,"open":37,"keys":46,"singleton":29,"links":50},
+  "scopedMetrics": [
+    {"label":"7:486 · PR19 后的有序格","removed":136,"total":538,"unit":"格","scope":"经两种实现完整复验的阶段一下界；不计入闭片"},
+    {"label":"3:856 · PR19 后的深度","removed":17,"total":98,"unit":"层","scope":"759–856 中，759–775 两个发射位置、全部乘子已排；更深子域另列"},
+    {"label":"7:34 · PR19 后的首值","removed":1,"total":6,"unit":"首","scope":"完整排 v(77192844961)=24；不是完整精确键"}
+  ]
+}
