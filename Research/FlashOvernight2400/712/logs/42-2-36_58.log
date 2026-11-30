@@ -1,0 +1,39 @@
+SINGLE 2 413 58 58 355
+SINGLE 6 73 7 29 44
+SINGLE 10 349 163 209 140
+NET COVER 296 REMAIN 539 within positive cube; separately j=2 also has absent 3
+SINGLE 2 413 58 58 355
+SINGLE 6 73 7 29 44
+SINGLE 10 349 163 209 140
+NET COVER 296 REMAIN 539 within positive cube; separately j=2 also has absent 3
+[42,2,36|58] step 0 digits=2171 owners=0 certs=0
+   attached=6 log_tail=[('ecpp-ok', 77)]
+[42,2,36|58] step 1 digits=2223 owners=6 certs=1
+   attached=5 log_tail=[('ecpp-ok', 77), ('composite-64', 53), ('composite-left', 129)]
+[42,2,36|58] step 2 digits=2249 owners=11 certs=1
+   attached=10 log_tail=[('ecpp-ok', 77), ('composite-64', 53), ('composite-left', 129)]
+[42,2,36|58] step 3 digits=2272 owners=21 certs=1
+   attached=9 log_tail=[('composite-64', 53), ('composite-left', 129), ('composite-64', 64)]
+[42,2,36|58] step 4 digits=2289 owners=30 certs=1
+   attached=4 log_tail=[('composite-left', 129), ('composite-64', 64), ('composite-left', 149)]
+[42,2,36|58] step 5 digits=2294 owners=34 certs=1
+   attached=4 log_tail=[('composite-left', 129), ('composite-64', 64), ('composite-left', 149)]
+[42,2,36|58] step 6 digits=2309 owners=38 certs=1
+   attached=5 log_tail=[('composite-left', 129), ('composite-64', 64), ('composite-left', 149)]
+[42,2,36|58] step 7 digits=2318 owners=43 certs=1
+   attached=4 log_tail=[('composite-64', 64), ('composite-left', 149), ('ecpp-ok', 75)]
+[42,2,36|58] step 8 digits=2321 owners=47 certs=2
+   attached=5 log_tail=[('composite-left', 149), ('ecpp-ok', 75), ('composite-64', 55)]
+[42,2,36|58] step 9 digits=2323 owners=52 certs=2
+   attached=2 log_tail=[('ecpp-ok', 75), ('composite-64', 55), ('composite-left', 134)]
+[42,2,36|58] step 10 digits=2330 owners=54 certs=2
+   attached=5 log_tail=[('ecpp-ok', 75), ('composite-64', 55), ('composite-left', 134)]
+[42,2,36|58] step 11 digits=2330 owners=59 certs=2
+   attached=6 log_tail=[('ecpp-ok', 75), ('composite-64', 55), ('composite-left', 134)]
+[42,2,36|58] step 12 digits=2332 owners=65 certs=2
+   attached=5 log_tail=[('composite-64', 55), ('composite-left', 134), ('ecpp-ok', 81)]
+[42,2,36|58] step 13 digits=2334 owners=70 certs=3
+   attached=3 log_tail=[('composite-left', 134), ('ecpp-ok', 81), ('big-prime-left', 226)]
+[42,2,36|58] step 14 digits=2335 owners=73 certs=3
+   attached=0 log_tail=[('composite-left', 134), ('ecpp-ok', 81), ('big-prime-left', 226)]
+RESULT 42,2,36 58 digits 2335 win False new 73 certs 3

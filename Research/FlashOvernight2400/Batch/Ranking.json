@@ -1,0 +1,1437 @@
+{
+ "baseline": "4793cb5a3b215cb25e11f051a7e8c4a1281b7575",
+ "generatedBy": "Research/FlashOvernight2400/Batch/Scan.py",
+ "target": "sigma(N)=2N, N odd => N > 10^2400",
+ "B_bits": 7973,
+ "note": "42 keys = 43 open keys minus (7,12) (owned by seven-twelve). Residual counts use the key's own level/unit; different keys/branches/layers must not be added.",
+ "shardGainRule": "a key closure closes a shard only when it is the last remaining key of that shard",
+ "rows": [
+  {
+   "key": "31,2",
+   "p": 31,
+   "e": 2,
+   "class_": "P",
+   "shards": [
+    "P31_I00000"
+   ],
+   "singleton": true,
+   "shardGainIfClosed": 1,
+   "coKeys": [
+    "31,2"
+   ],
+   "residualCount": 12,
+   "residualDisplay": 12,
+   "residualUnit": "first-pivot live",
+   "residualSource": "Research/AstraFinalAfternoon2400/Overnight31Two/REPORT.md",
+   "residualNote": "143 direct first values; 131 covered; residuals {4,6,130,150,172,178,192,222,240,250,280,282}",
+   "documentedFloorDigits": 2334,
+   "gapFromDocumented": 66,
+   "gapBitsDocumented": 219.2,
+   "gapBitsBarePrefix": 7953,
+   "barePrefixBits": 20,
+   "gapSource": "Research/AstraFinalAfternoon2400/Overnight31Two/ResidualTable.json",
+   "reuseRecords": 131,
+   "reuseAssets": [
+    "Research/AstraFinalAfternoon2400/Overnight31Two/FastForest.py",
+    "Research/AstraFinalAfternoon2400/Overnight31Two/Grow31.py",
+    "Research/AstraFinalAfternoon2400/Overnight31Two/EcppGen.py",
+    "Research/AstraFinalAfternoon2400/ThirtyOne/ForestVerify.py"
+   ],
+   "score": 0.7373,
+   "status": "OPEN",
+   "rank": 1
+  },
+  {
+   "key": "19,46",
+   "p": 19,
+   "e": 46,
+   "class_": "P/J",
+   "shards": [
+    "P19_I00013"
+   ],
+   "singleton": true,
+   "shardGainIfClosed": 1,
+   "coKeys": [
+    "19,46"
+   ],
+   "residualCount": 57,
+   "residualDisplay": 57,
+   "residualUnit": "open unconditional pairs",
+   "residualSource": "Research/DualKeyBreakthrough2400/F/Report.md",
+   "residualNote": "q^6: 57/238 open; q^10: 1935/3834 open live cells; q^12: 222 linear levels; layers not additive",
+   "documentedFloorDigits": 2393,
+   "gapFromDocumented": 7,
+   "gapBitsDocumented": 23.3,
+   "gapBitsBarePrefix": 7582,
+   "barePrefixBits": 391,
+   "gapSource": "Research/DualKeyBreakthrough2400/F/Forest238.json",
+   "reuseRecords": 2,
+   "reuseAssets": [
+    "Research/DualKeyBreakthrough2400/F/Verify.py",
+    "Research/DualKeyBreakthrough2400/F/Forest238.json",
+    "Research/Conserved2400/C/Phase2/Other46.py",
+    "Research/AstraFinalAfternoon2400/Overnight31Two/EcppGen.py"
+   ],
+   "score": 0.6917,
+   "status": "OPEN",
+   "rank": 2
+  },
+  {
+   "key": "19,30",
+   "p": 19,
+   "e": 30,
+   "class_": "P/J",
+   "shards": [
+    "P19_I00009"
+   ],
+   "singleton": true,
+   "shardGainIfClosed": 1,
+   "coKeys": [
+    "19,30"
+   ],
+   "residualCount": 210,
+   "residualDisplay": 210,
+   "residualUnit": "live cells",
+   "residualSource": "Research/DualKeyBreakthrough2400/E/Report.md",
+   "residualNote": "4 of 214 exact cells closed by square completion; 210 open (each has 3000-3900-bit anonymous U)",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": 0.3,
+   "gapBitsDocumented": 1.0,
+   "gapBitsBarePrefix": 7718,
+   "barePrefixBits": 255,
+   "gapSource": "Research/DualKeyBreakthrough2400/E/Closure.json",
+   "reuseRecords": 0,
+   "reuseAssets": [
+    "Research/DualKeyBreakthrough2400/E/Verify.py",
+    "Research/DualKeyBreakthrough2400/E/Domain.json",
+    "Research/Night2400/Fibers19x30.json.gz"
+   ],
+   "score": 0.6893,
+   "status": "OPEN",
+   "rank": 3
+  },
+  {
+   "key": "3,856",
+   "p": 3,
+   "e": 856,
+   "class_": "A",
+   "shards": [
+    "P3_I00149"
+   ],
+   "singleton": true,
+   "shardGainIfClosed": 1,
+   "coKeys": [
+    "3,856"
+   ],
+   "residualCount": 1,
+   "residualDisplay": 1,
+   "residualUnit": "surviving (m,s) cell",
+   "residualSource": "Research/UnitBalance2400/Inventory.md",
+   "residualNote": "E3 external alpha=1 multipliers m in {1,5,17}: only (17,827) survives; other species open",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 5258,
+   "barePrefixBits": 2715,
+   "gapSource": "no published residual floor; bare-prefix recomputed",
+   "reuseRecords": 3,
+   "reuseAssets": [
+    "Research/AstraFinalAfternoon2400/Audit/Root3Native698Receipt.md",
+    "Research/AstraFinalAfternoon2400/Results.json (dom3 thresholds)"
+   ],
+   "score": 0.6439,
+   "status": "OPEN",
+   "rank": 4
+  },
+  {
+   "key": "3,12",
+   "p": 3,
+   "e": 12,
+   "class_": "P/A",
+   "shards": [
+    "P3_I00007"
+   ],
+   "singleton": true,
+   "shardGainIfClosed": 1,
+   "coKeys": [
+    "3,12"
+   ],
+   "residualCount": 3,
+   "residualDisplay": 3,
+   "residualUnit": "branches A/B/C",
+   "residualSource": "Research/DualKeyBreakthrough2400/G/Full.md",
+   "residualNote": "A/B/C remain; B branch proved unclosable by size/price route",
+   "documentedFloorDigits": 1809,
+   "gapFromDocumented": 591,
+   "gapBitsDocumented": 1963.3,
+   "gapBitsBarePrefix": 7934,
+   "barePrefixBits": 39,
+   "gapSource": "Research/DualKeyBreakthrough2400/G/Full.md",
+   "reuseRecords": 4,
+   "reuseAssets": [
+    "Research/DualKeyBreakthrough2400/G/Verify.py",
+    "Research/DualKeyBreakthrough2400/G/KernelWheel.py"
+   ],
+   "score": 0.6137,
+   "status": "OPEN",
+   "rank": 5
+  },
+  {
+   "key": "11,16",
+   "p": 11,
+   "e": 16,
+   "class_": "P",
+   "shards": [
+    "P11_I00005"
+   ],
+   "singleton": true,
+   "shardGainIfClosed": 1,
+   "coKeys": [
+    "11,16"
+   ],
+   "residualCount": 18,
+   "residualDisplay": 18,
+   "residualUnit": "first-pivot live",
+   "residualSource": "Research/AstraFinalAfternoon2400/Audit/OvernightAudit11x16.md",
+   "residualNote": "47 initial, 29 covered (corrected scope), 18 exact residual first exponents ForestCoverage.remaining=22",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 7862,
+   "barePrefixBits": 111,
+   "gapSource": "no published residual floor; bare-prefix recomputed",
+   "reuseRecords": 31,
+   "reuseAssets": [
+    "Research/AstraFinalAfternoon2400/ElevenThirteen/Forests.json.gz (212 forests)",
+    "Research/AstraFinalAfternoon2400/ElevenThirteen/Coverage.py",
+    "Research/DualKeyBreakthrough2400/B/Heads1148.py (11,48 second pivots)"
+   ],
+   "score": 0.5986,
+   "status": "OPEN",
+   "rank": 6
+  },
+  {
+   "key": "11,4",
+   "p": 11,
+   "e": 4,
+   "class_": "P",
+   "shards": [
+    "P11_I00001"
+   ],
+   "singleton": true,
+   "shardGainIfClosed": 1,
+   "coKeys": [
+    "11,4"
+   ],
+   "residualCount": 169,
+   "residualDisplay": 169,
+   "residualUnit": "first-pivot live",
+   "residualSource": "Research/AstraFinalAfternoon2400/ElevenThirteen/FinalReceipt.md",
+   "residualNote": "211 initial, 42 complete fibers ForestCoverage.remaining=169",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 7945,
+   "barePrefixBits": 28,
+   "gapSource": "no published residual floor; bare-prefix recomputed",
+   "reuseRecords": 42,
+   "reuseAssets": [
+    "Research/AstraFinalAfternoon2400/ElevenThirteen/Forests.json.gz (212 forests)",
+    "Research/AstraFinalAfternoon2400/ElevenThirteen/Coverage.py",
+    "Research/DualKeyBreakthrough2400/B/Heads1148.py (11,48 second pivots)"
+   ],
+   "score": 0.5818,
+   "status": "OPEN",
+   "rank": 7
+  },
+  {
+   "key": "11,18",
+   "p": 11,
+   "e": 18,
+   "class_": "P",
+   "shards": [
+    "P11_I00006"
+   ],
+   "singleton": true,
+   "shardGainIfClosed": 1,
+   "coKeys": [
+    "11,18"
+   ],
+   "residualCount": 21,
+   "residualDisplay": 21,
+   "residualUnit": "first-pivot live",
+   "residualSource": "Research/AstraFinalAfternoon2400/ElevenThirteen/FinalReceipt.md",
+   "residualNote": "37 initial, 16 complete fibers ForestCoverage.remaining=22",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 7848,
+   "barePrefixBits": 125,
+   "gapSource": "no published residual floor; bare-prefix recomputed",
+   "reuseRecords": 16,
+   "reuseAssets": [
+    "Research/AstraFinalAfternoon2400/ElevenThirteen/Forests.json.gz (212 forests)",
+    "Research/AstraFinalAfternoon2400/ElevenThirteen/Coverage.py",
+    "Research/DualKeyBreakthrough2400/B/Heads1148.py (11,48 second pivots)"
+   ],
+   "score": 0.565,
+   "status": "OPEN",
+   "rank": 8
+  },
+  {
+   "key": "31,268",
+   "p": 31,
+   "e": 268,
+   "class_": "P/J/A",
+   "shards": [
+    "P31_I00055"
+   ],
+   "singleton": true,
+   "shardGainIfClosed": 1,
+   "coKeys": [
+    "31,268"
+   ],
+   "residualCount": 24716,
+   "residualDisplay": 24716,
+   "residualUnit": "projection cells",
+   "residualSource": "Research/DualKeyBreakthrough2400/Report.md",
+   "residualNote": "distinct (i,j) projection 24346+369+1; alpha>=5 layer 25 contained, not additive",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 5317,
+   "barePrefixBits": 2656,
+   "gapSource": "no published residual floor; bare-prefix recomputed",
+   "reuseRecords": 77,
+   "reuseAssets": [
+    "Research/DualKeyBreakthrough2400/V/EulerCheck.py",
+    "Research/DualKeyBreakthrough2400/Headroom.py",
+    "Research/DualKeyBreakthrough2400/Theory/PowerCofactor.py"
+   ],
+   "score": 0.5629,
+   "status": "OPEN",
+   "rank": 9
+  },
+  {
+   "key": "13,4",
+   "p": 13,
+   "e": 4,
+   "class_": "P/L",
+   "shards": [
+    "P13_I00002"
+   ],
+   "singleton": true,
+   "shardGainIfClosed": 1,
+   "coKeys": [
+    "13,4"
+   ],
+   "residualCount": 94,
+   "residualDisplay": 94,
+   "residualUnit": "first-pivot live",
+   "residualSource": "Research/AstraFinalAfternoon2400/ElevenThirteen/FinalReceipt.md",
+   "residualNote": "122 initial, 28 complete fibers ForestCoverage.remaining=94",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 7943,
+   "barePrefixBits": 30,
+   "gapSource": "no published residual floor; bare-prefix recomputed",
+   "reuseRecords": 28,
+   "reuseAssets": [
+    "Research/AstraFinalAfternoon2400/ElevenThirteen/Forests.json.gz",
+    "Research/UnifiedEvening2400/Lattice/"
+   ],
+   "score": 0.5617,
+   "status": "OPEN",
+   "rank": 10
+  },
+  {
+   "key": "13,6",
+   "p": 13,
+   "e": 6,
+   "class_": "P/L",
+   "shards": [
+    "P13_I00003"
+   ],
+   "singleton": true,
+   "shardGainIfClosed": 1,
+   "coKeys": [
+    "13,6"
+   ],
+   "residualCount": 35,
+   "residualDisplay": 35,
+   "residualUnit": "first-pivot live",
+   "residualSource": "Research/AstraFinalAfternoon2400/ElevenThirteen/FinalReceipt.md",
+   "residualNote": "50 initial, 15 complete fibers; A=5229043 prime ForestCoverage.remaining=37",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 7928,
+   "barePrefixBits": 45,
+   "gapSource": "no published residual floor; bare-prefix recomputed",
+   "reuseRecords": 15,
+   "reuseAssets": [
+    "Research/AstraFinalAfternoon2400/ElevenThirteen/Forests.json.gz",
+    "Research/UnifiedEvening2400/Lattice/"
+   ],
+   "score": 0.5523,
+   "status": "OPEN",
+   "rank": 11
+  },
+  {
+   "key": "7,18",
+   "p": 7,
+   "e": 18,
+   "class_": "P",
+   "shards": [
+    "P7_I00007"
+   ],
+   "singleton": true,
+   "shardGainIfClosed": 1,
+   "coKeys": [
+    "7,18"
+   ],
+   "residualCount": 13,
+   "residualDisplay": 13,
+   "residualUnit": "first-pivot live",
+   "residualSource": "Research/FinalNight2400/LowSeven/Summary.md",
+   "residualNote": "14 direct-forest firsts left, Gemini 66 excluded; ownership: lead",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 7871,
+   "barePrefixBits": 102,
+   "gapSource": "no published residual floor; bare-prefix recomputed",
+   "reuseRecords": 1,
+   "reuseAssets": [
+    "Research/FinalNight2400/LowSeven/TreeAudit.py",
+    "Research/Night2400/VerifyFibers.py"
+   ],
+   "score": 0.5467,
+   "status": "OPEN",
+   "rank": 12
+  },
+  {
+   "key": "7,16",
+   "p": 7,
+   "e": 16,
+   "class_": "P",
+   "shards": [
+    "P7_I00006"
+   ],
+   "singleton": true,
+   "shardGainIfClosed": 1,
+   "coKeys": [
+    "7,16"
+   ],
+   "residualCount": 47,
+   "residualDisplay": 47,
+   "residualUnit": "first-pivot live",
+   "residualSource": "Research/FinalNight2400/LowSeven/Summary.md",
+   "residualNote": "44 of 91 first values excluded; first strict raw tail 253",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 7882,
+   "barePrefixBits": 91,
+   "gapSource": "no published residual floor; bare-prefix recomputed",
+   "reuseRecords": 1,
+   "reuseAssets": [
+    "Research/FinalNight2400/LowSeven/TreeAudit.py",
+    "Research/Night2400/VerifyFibers.py"
+   ],
+   "score": 0.5188,
+   "status": "OPEN",
+   "rank": 13
+  },
+  {
+   "key": "7,6",
+   "p": 7,
+   "e": 6,
+   "class_": "L",
+   "shards": [
+    "P7_I00003"
+   ],
+   "singleton": true,
+   "shardGainIfClosed": 1,
+   "coKeys": [
+    "7,6"
+   ],
+   "residualCount": 228,
+   "residualDisplay": 228,
+   "residualUnit": "direct second-level live",
+   "residualSource": "Research/UnifiedEvening2400/B/Report.md",
+   "residualNote": "direct domain 235, 7 excluded; A=29*4733",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 7939,
+   "barePrefixBits": 34,
+   "gapSource": "no published residual floor; bare-prefix recomputed",
+   "reuseRecords": 0,
+   "reuseAssets": [
+    "Research/UnifiedEvening2400/B/Cross.py",
+    "Research/Nov25/Compose/Compose.py",
+    "Research/DualKeyBreakthrough2400/A/Forest.py (one-owner template)"
+   ],
+   "score": 0.4942,
+   "status": "OPEN",
+   "rank": 14
+  },
+  {
+   "key": "3,6",
+   "p": 3,
+   "e": 6,
+   "class_": "P/A",
+   "shards": [
+    "P3_I00005"
+   ],
+   "singleton": true,
+   "shardGainIfClosed": 1,
+   "coKeys": [
+    "3,6"
+   ],
+   "residualCount": 4461,
+   "residualDisplay": 4461,
+   "residualUnit": "live cells (3 disjoint branches)",
+   "residualSource": "Research/DualKeyBreakthrough2400/B/36/Residuals.json",
+   "residualNote": "150_remaining_ija=804, 156_remaining_ij=2450, 256_remaining_ja=1207; not additive across branches",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 7953,
+   "barePrefixBits": 20,
+   "gapSource": "no published residual floor; bare-prefix recomputed",
+   "reuseRecords": 11,
+   "reuseAssets": [
+    "Research/DualKeyBreakthrough2400/B/36/Verify.py",
+    "Research/DualKeyBreakthrough2400/B/36/Residuals.json"
+   ],
+   "score": 0.4914,
+   "status": "OPEN",
+   "rank": 15
+  },
+  {
+   "key": "13,618",
+   "p": 13,
+   "e": 618,
+   "class_": "A",
+   "shards": [
+    "P13_I00113"
+   ],
+   "singleton": true,
+   "shardGainIfClosed": 1,
+   "coKeys": [
+    "13,618"
+   ],
+   "residualCount": null,
+   "residualDisplay": "unbounded/support-only",
+   "residualUnit": "anonymous block",
+   "residualSource": "Research/UnitBalance2400/Inventory.md",
+   "residualNote": "A: s<=532; no exact finite residual",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 3399,
+   "barePrefixBits": 4574,
+   "gapSource": "bare-prefix only (computed here)",
+   "reuseRecords": 3,
+   "reuseAssets": [
+    "Research/AstraFinalAfternoon2400/ElevenThirteen/HighLinear.md",
+    "Research/AstraFinalAfternoon2400/ElevenThirteen/ThinGeneral.md"
+   ],
+   "score": 0.4321,
+   "status": "OPEN",
+   "rank": 16
+  },
+  {
+   "key": "13,612",
+   "p": 13,
+   "e": 612,
+   "class_": "A",
+   "shards": [
+    "P13_I00111"
+   ],
+   "singleton": true,
+   "shardGainIfClosed": 1,
+   "coKeys": [
+    "13,612"
+   ],
+   "residualCount": null,
+   "residualDisplay": "unbounded/support-only",
+   "residualUnit": "anonymous block",
+   "residualSource": "Research/UnitBalance2400/Inventory.md",
+   "residualNote": "A: s<=535; no exact finite residual",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 3443,
+   "barePrefixBits": 4530,
+   "gapSource": "bare-prefix only (computed here)",
+   "reuseRecords": 3,
+   "reuseAssets": [
+    "Research/AstraFinalAfternoon2400/ElevenThirteen/HighLinear.md",
+    "Research/AstraFinalAfternoon2400/ElevenThirteen/ThinGeneral.md"
+   ],
+   "score": 0.432,
+   "status": "OPEN",
+   "rank": 17
+  },
+  {
+   "key": "7,808",
+   "p": 7,
+   "e": 808,
+   "class_": "A",
+   "shards": [
+    "P7_I00139"
+   ],
+   "singleton": true,
+   "shardGainIfClosed": 1,
+   "coKeys": [
+    "7,808"
+   ],
+   "residualCount": null,
+   "residualDisplay": "unbounded/support-only",
+   "residualUnit": "anonymous block",
+   "residualSource": "Research/UnitBalance2400/Inventory.md",
+   "residualNote": "A: linear s<=707; squarefree side needs >=3 factors",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 3436,
+   "barePrefixBits": 4537,
+   "gapSource": "bare-prefix only (computed here)",
+   "reuseRecords": 2,
+   "reuseAssets": [
+    "Research/Session20261126/Anonymous/AnonymousGuard.md",
+    "Research/Conserved2400/C/Phase2/EmitGraph.py"
+   ],
+   "score": 0.43,
+   "status": "OPEN",
+   "rank": 18
+  },
+  {
+   "key": "31,466",
+   "p": 31,
+   "e": 466,
+   "class_": "A",
+   "shards": [
+    "P31_I00089"
+   ],
+   "singleton": true,
+   "shardGainIfClosed": 1,
+   "coKeys": [
+    "31,466"
+   ],
+   "residualCount": null,
+   "residualDisplay": "unbounded/support-only",
+   "residualUnit": "anonymous block",
+   "residualSource": "Research/UnitBalance2400/Inventory.md",
+   "residualNote": "A: s<=401, high Euler s<136; no exact finite residual",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 3355,
+   "barePrefixBits": 4618,
+   "gapSource": "bare-prefix only (computed here)",
+   "reuseRecords": 0,
+   "reuseAssets": [
+    "Research/AstraFinalAfternoon2400/ThirtyOne/Proof.md"
+   ],
+   "score": 0.4263,
+   "status": "OPEN",
+   "rank": 19
+  },
+  {
+   "key": "31,456",
+   "p": 31,
+   "e": 456,
+   "class_": "A",
+   "shards": [
+    "P31_I00086"
+   ],
+   "singleton": true,
+   "shardGainIfClosed": 1,
+   "coKeys": [
+    "31,456"
+   ],
+   "residualCount": null,
+   "residualDisplay": "unbounded/support-only",
+   "residualUnit": "anonymous block",
+   "residualSource": "Research/UnitBalance2400/Inventory.md",
+   "residualNote": "A: s<=401, high Euler s<140; no exact finite residual",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 3454,
+   "barePrefixBits": 4519,
+   "gapSource": "bare-prefix only (computed here)",
+   "reuseRecords": 0,
+   "reuseAssets": [
+    "Research/AstraFinalAfternoon2400/ThirtyOne/Proof.md"
+   ],
+   "score": 0.4259,
+   "status": "OPEN",
+   "rank": 20
+  },
+  {
+   "key": "7,738",
+   "p": 7,
+   "e": 738,
+   "class_": "A",
+   "shards": [
+    "P7_I00130"
+   ],
+   "singleton": true,
+   "shardGainIfClosed": 1,
+   "coKeys": [
+    "7,738"
+   ],
+   "residualCount": null,
+   "residualDisplay": "unbounded/support-only",
+   "residualUnit": "anonymous block",
+   "residualSource": "Research/UnitBalance2400/Inventory.md",
+   "residualNote": "A: linear s<=709; no exact residual",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 3829,
+   "barePrefixBits": 4144,
+   "gapSource": "bare-prefix only (computed here)",
+   "reuseRecords": 0,
+   "reuseAssets": [
+    "Research/Session20261126/Anonymous/AnonymousGuard.md",
+    "Research/Conserved2400/C/Phase2/EmitGraph.py"
+   ],
+   "score": 0.4249,
+   "status": "OPEN",
+   "rank": 21
+  },
+  {
+   "key": "7,600",
+   "p": 7,
+   "e": 600,
+   "class_": "A",
+   "shards": [
+    "P7_I00109"
+   ],
+   "singleton": true,
+   "shardGainIfClosed": 1,
+   "coKeys": [
+    "7,600"
+   ],
+   "residualCount": null,
+   "residualDisplay": "unbounded/support-only",
+   "residualUnit": "anonymous block",
+   "residualSource": "Research/UnitBalance2400/Inventory.md",
+   "residualNote": "A: Phi_601(7) single block; no exact residual",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 4603,
+   "barePrefixBits": 3370,
+   "gapSource": "bare-prefix only (computed here)",
+   "reuseRecords": 0,
+   "reuseAssets": [
+    "Research/Session20261126/Anonymous/AnonymousGuard.md",
+    "Research/Conserved2400/C/Phase2/EmitGraph.py"
+   ],
+   "score": 0.4233,
+   "status": "OPEN",
+   "rank": 22
+  },
+  {
+   "key": "7,456",
+   "p": 7,
+   "e": 456,
+   "class_": "A",
+   "shards": [
+    "P7_I00087"
+   ],
+   "singleton": true,
+   "shardGainIfClosed": 1,
+   "coKeys": [
+    "7,456"
+   ],
+   "residualCount": null,
+   "residualDisplay": "unbounded/support-only",
+   "residualUnit": "anonymous block",
+   "residualSource": "Research/UnitBalance2400/Inventory.md",
+   "residualNote": "A: s<=707-style supply constraints only; no exact finite residual",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 5412,
+   "barePrefixBits": 2561,
+   "gapSource": "bare-prefix only (computed here)",
+   "reuseRecords": 0,
+   "reuseAssets": [
+    "Research/Session20261126/Anonymous/AnonymousGuard.md",
+    "Research/Conserved2400/C/Phase2/EmitGraph.py"
+   ],
+   "score": 0.4221,
+   "status": "OPEN",
+   "rank": 23
+  },
+  {
+   "key": "19,12",
+   "p": 19,
+   "e": 12,
+   "class_": "L",
+   "shards": [
+    "P19_I00004"
+   ],
+   "singleton": true,
+   "shardGainIfClosed": 1,
+   "coKeys": [
+    "19,12"
+   ],
+   "residualCount": null,
+   "residualDisplay": "unbounded/support-only",
+   "residualUnit": "supports",
+   "residualSource": "Research/UnitBalance2400/Inventory.md",
+   "residualNote": "L: forced 599,29251",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 7870,
+   "barePrefixBits": 103,
+   "gapSource": "bare-prefix only (computed here)",
+   "reuseRecords": 0,
+   "reuseAssets": [
+    "Research/Nov25/Compose/Compose.py",
+    "Research/UnifiedEvening2400/Matrix/EulerOdd/Proof.md",
+    "Research/Night2400/README.md"
+   ],
+   "score": 0.42,
+   "status": "OPEN",
+   "rank": 24
+  },
+  {
+   "key": "19,16",
+   "p": 19,
+   "e": 16,
+   "class_": "L",
+   "shards": [
+    "P19_I00005"
+   ],
+   "singleton": true,
+   "shardGainIfClosed": 1,
+   "coKeys": [
+    "19,16"
+   ],
+   "residualCount": null,
+   "residualDisplay": "unbounded/support-only",
+   "residualUnit": "supports",
+   "residualSource": "Research/UnitBalance2400/Inventory.md",
+   "residualNote": "L: single block; whole odd block forced",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 7836,
+   "barePrefixBits": 137,
+   "gapSource": "bare-prefix only (computed here)",
+   "reuseRecords": 0,
+   "reuseAssets": [
+    "Research/Nov25/Compose/Compose.py",
+    "Research/UnifiedEvening2400/Matrix/EulerOdd/Proof.md",
+    "Research/Night2400/README.md"
+   ],
+   "score": 0.42,
+   "status": "OPEN",
+   "rank": 25
+  },
+  {
+   "key": "19,18",
+   "p": 19,
+   "e": 18,
+   "class_": "L",
+   "shards": [
+    "P19_I00006"
+   ],
+   "singleton": true,
+   "shardGainIfClosed": 1,
+   "coKeys": [
+    "19,18"
+   ],
+   "residualCount": null,
+   "residualDisplay": "unbounded/support-only",
+   "residualUnit": "supports",
+   "residualSource": "Research/UnitBalance2400/Inventory.md",
+   "residualNote": "L: A=Phi_19(19) is prime, forced",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 7819,
+   "barePrefixBits": 154,
+   "gapSource": "bare-prefix only (computed here)",
+   "reuseRecords": 0,
+   "reuseAssets": [
+    "Research/Nov25/Compose/Compose.py",
+    "Research/UnifiedEvening2400/Matrix/EulerOdd/Proof.md",
+    "Research/Night2400/README.md"
+   ],
+   "score": 0.42,
+   "status": "OPEN",
+   "rank": 26
+  },
+  {
+   "key": "7,10",
+   "p": 7,
+   "e": 10,
+   "class_": "L",
+   "shards": [
+    "P7_I00004"
+   ],
+   "singleton": true,
+   "shardGainIfClosed": 1,
+   "coKeys": [
+    "7,10"
+   ],
+   "residualCount": null,
+   "residualDisplay": "unbounded/support-only",
+   "residualUnit": "unknown",
+   "residualSource": "Research/UnitBalance2400/Inventory.md",
+   "residualNote": "L: A=1123*293459; no residual count registered",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 7916,
+   "barePrefixBits": 57,
+   "gapSource": "bare-prefix only (computed here)",
+   "reuseRecords": 0,
+   "reuseAssets": [
+    "Research/Nov25/Compose/Compose.py",
+    "Research/Conserved2400/C/Phase2/EmitGraph.py"
+   ],
+   "score": 0.4199,
+   "status": "OPEN",
+   "rank": 27
+  },
+  {
+   "key": "13,2",
+   "p": 13,
+   "e": 2,
+   "class_": "P/L",
+   "shards": [
+    "P13_I00001"
+   ],
+   "singleton": false,
+   "shardGainIfClosed": 0,
+   "coKeys": [
+    "13,2",
+    "13,8"
+   ],
+   "residualCount": 246,
+   "residualDisplay": 246,
+   "residualUnit": "first-pivot live",
+   "residualSource": "Research/AstraFinalAfternoon2400/ElevenThirteen/FinalReceipt.md",
+   "residualNote": "297 initial, 51 complete fibers ForestCoverage.remaining=246",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 7958,
+   "barePrefixBits": 15,
+   "gapSource": "no published residual floor; bare-prefix recomputed",
+   "reuseRecords": 51,
+   "reuseAssets": [
+    "Research/AstraFinalAfternoon2400/ElevenThirteen/Forests.json.gz",
+    "Research/UnifiedEvening2400/Lattice/"
+   ],
+   "score": 0.1933,
+   "status": "OPEN",
+   "rank": 28
+  },
+  {
+   "key": "11,48",
+   "p": 11,
+   "e": 48,
+   "class_": "P",
+   "shards": [
+    "P11_I00002"
+   ],
+   "singleton": false,
+   "shardGainIfClosed": 0,
+   "coKeys": [
+    "11,6",
+    "11,48"
+   ],
+   "residualCount": 35,
+   "residualDisplay": 35,
+   "residualUnit": "second-level cells",
+   "residualSource": "Research/DualKeyBreakthrough2400/B/Partial1148.md",
+   "residualNote": "first values left {12,16}: 15 and 20 second values; v_t=4 first fully closed ForestCoverage.remaining=15",
+   "documentedFloorDigits": 2022,
+   "gapFromDocumented": 378,
+   "gapBitsDocumented": 1255.7,
+   "gapBitsBarePrefix": 7640,
+   "barePrefixBits": 333,
+   "gapSource": "Research/DualKeyBreakthrough2400/B/Heads1148.json",
+   "reuseRecords": 9,
+   "reuseAssets": [
+    "Research/AstraFinalAfternoon2400/ElevenThirteen/Forests.json.gz (212 forests)",
+    "Research/AstraFinalAfternoon2400/ElevenThirteen/Coverage.py",
+    "Research/DualKeyBreakthrough2400/B/Heads1148.py (11,48 second pivots)"
+   ],
+   "score": 0.1628,
+   "status": "OPEN",
+   "rank": 29
+  },
+  {
+   "key": "11,6",
+   "p": 11,
+   "e": 6,
+   "class_": "P",
+   "shards": [
+    "P11_I00002"
+   ],
+   "singleton": false,
+   "shardGainIfClosed": 0,
+   "coKeys": [
+    "11,6",
+    "11,48"
+   ],
+   "residualCount": 77,
+   "residualDisplay": 77,
+   "residualUnit": "first-pivot live",
+   "residualSource": "Research/AstraFinalAfternoon2400/ElevenThirteen/FinalReceipt.md",
+   "residualNote": "98 initial, 21 complete fibers ForestCoverage.remaining=77",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 7931,
+   "barePrefixBits": 42,
+   "gapSource": "no published residual floor; bare-prefix recomputed",
+   "reuseRecords": 21,
+   "reuseAssets": [
+    "Research/AstraFinalAfternoon2400/ElevenThirteen/Forests.json.gz (212 forests)",
+    "Research/AstraFinalAfternoon2400/ElevenThirteen/Coverage.py",
+    "Research/DualKeyBreakthrough2400/B/Heads1148.py (11,48 second pivots)"
+   ],
+   "score": 0.1507,
+   "status": "OPEN",
+   "rank": 30
+  },
+  {
+   "key": "13,8",
+   "p": 13,
+   "e": 8,
+   "class_": "P/L",
+   "shards": [
+    "P13_I00001"
+   ],
+   "singleton": false,
+   "shardGainIfClosed": 0,
+   "coKeys": [
+    "13,2",
+    "13,8"
+   ],
+   "residualCount": 76,
+   "residualDisplay": 76,
+   "residualUnit": "first-pivot live",
+   "residualSource": "Research/AstraFinalAfternoon2400/ElevenThirteen/FinalReceipt.md",
+   "residualNote": "89 initial, 13 complete fibers",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 7913,
+   "barePrefixBits": 60,
+   "gapSource": "no published residual floor; bare-prefix recomputed",
+   "reuseRecords": 13,
+   "reuseAssets": [
+    "Research/AstraFinalAfternoon2400/ElevenThirteen/Forests.json.gz",
+    "Research/UnifiedEvening2400/Lattice/"
+   ],
+   "score": 0.1349,
+   "status": "OPEN",
+   "rank": 31
+  },
+  {
+   "key": "7,24",
+   "p": 7,
+   "e": 24,
+   "class_": "L",
+   "shards": [
+    "P7_I00002"
+   ],
+   "singleton": false,
+   "shardGainIfClosed": 0,
+   "coKeys": [
+    "7,4",
+    "7,24"
+   ],
+   "residualCount": 40,
+   "residualDisplay": 40,
+   "residualUnit": "direct second-level live",
+   "residualSource": "Research/UnifiedEvening2400/B/Report.md",
+   "residualNote": "direct domain 43, 3 excluded; A=2801*2551*31280679788951",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 7838,
+   "barePrefixBits": 135,
+   "gapSource": "no published residual floor; bare-prefix recomputed",
+   "reuseRecords": 0,
+   "reuseAssets": [
+    "Research/UnifiedEvening2400/B/Cross.py",
+    "Research/Nov25/Compose/Compose.py",
+    "Research/DualKeyBreakthrough2400/A/Forest.py (one-owner template)"
+   ],
+   "score": 0.1198,
+   "status": "OPEN",
+   "rank": 32
+  },
+  {
+   "key": "7,4",
+   "p": 7,
+   "e": 4,
+   "class_": "L",
+   "shards": [
+    "P7_I00002"
+   ],
+   "singleton": false,
+   "shardGainIfClosed": 0,
+   "coKeys": [
+    "7,4",
+    "7,24"
+   ],
+   "residualCount": 225,
+   "residualDisplay": 225,
+   "residualUnit": "direct second-level live",
+   "residualSource": "Research/UnifiedEvening2400/B/Report.md",
+   "residualNote": "direct domain 231, 6 excluded; A=2801 prime",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 7950,
+   "barePrefixBits": 23,
+   "gapSource": "no published residual floor; bare-prefix recomputed",
+   "reuseRecords": 0,
+   "reuseAssets": [
+    "Research/UnifiedEvening2400/B/Cross.py",
+    "Research/Nov25/Compose/Compose.py",
+    "Research/DualKeyBreakthrough2400/A/Forest.py (one-owner template)"
+   ],
+   "score": 0.0944,
+   "status": "OPEN",
+   "rank": 33
+  },
+  {
+   "key": "19,48",
+   "p": 19,
+   "e": 48,
+   "class_": "L",
+   "shards": [
+    "P19_I00002"
+   ],
+   "singleton": false,
+   "shardGainIfClosed": 0,
+   "coKeys": [
+    "19,6",
+    "19,20",
+    "19,48"
+   ],
+   "residualCount": null,
+   "residualDisplay": "unbounded/support-only",
+   "residualUnit": "supports",
+   "residualSource": "Research/UnitBalance2400/Inventory.md",
+   "residualNote": "L: forced 701,70841 plus Phi_49(19)",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 7565,
+   "barePrefixBits": 408,
+   "gapSource": "bare-prefix only (computed here)",
+   "reuseRecords": 0,
+   "reuseAssets": [
+    "Research/Nov25/Compose/Compose.py",
+    "Research/UnifiedEvening2400/Matrix/EulerOdd/Proof.md",
+    "Research/Night2400/README.md"
+   ],
+   "score": 0.0202,
+   "status": "OPEN",
+   "rank": 34
+  },
+  {
+   "key": "19,32",
+   "p": 19,
+   "e": 32,
+   "class_": "L",
+   "shards": [
+    "P19_I00000",
+    "P19_I00003"
+   ],
+   "singleton": false,
+   "shardGainIfClosed": 0,
+   "coKeys": null,
+   "residualCount": null,
+   "residualDisplay": "unbounded/support-only",
+   "residualUnit": "supports",
+   "residualSource": "Research/UnitBalance2400/Inventory.md",
+   "residualNote": "L: forced 3,67,127,2113,104281",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 7701,
+   "barePrefixBits": 272,
+   "gapSource": "bare-prefix only (computed here)",
+   "reuseRecords": 0,
+   "reuseAssets": [
+    "Research/Nov25/Compose/Compose.py",
+    "Research/UnifiedEvening2400/Matrix/EulerOdd/Proof.md",
+    "Research/Night2400/README.md"
+   ],
+   "score": 0.0201,
+   "status": "OPEN",
+   "rank": 35
+  },
+  {
+   "key": "19,14",
+   "p": 19,
+   "e": 14,
+   "class_": "L",
+   "shards": [
+    "P19_I00000",
+    "P19_I00001"
+   ],
+   "singleton": false,
+   "shardGainIfClosed": 0,
+   "coKeys": null,
+   "residualCount": null,
+   "residualDisplay": "unbounded/support-only",
+   "residualUnit": "supports",
+   "residualSource": "Research/UnitBalance2400/Inventory.md",
+   "residualNote": "L: eight historical supports (all contain 3,31; no 5)",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 7853,
+   "barePrefixBits": 120,
+   "gapSource": "bare-prefix only (computed here)",
+   "reuseRecords": 0,
+   "reuseAssets": [
+    "Research/Nov25/Compose/Compose.py",
+    "Research/UnifiedEvening2400/Matrix/EulerOdd/Proof.md",
+    "Research/Night2400/README.md"
+   ],
+   "score": 0.02,
+   "status": "OPEN",
+   "rank": 36
+  },
+  {
+   "key": "19,20",
+   "p": 19,
+   "e": 20,
+   "class_": "L",
+   "shards": [
+    "P19_I00000",
+    "P19_I00002"
+   ],
+   "singleton": false,
+   "shardGainIfClosed": 0,
+   "coKeys": null,
+   "residualCount": null,
+   "residualDisplay": "unbounded/support-only",
+   "residualUnit": "supports",
+   "residualSource": "Research/UnitBalance2400/Inventory.md",
+   "residualNote": "L: forced 3 and 701/70841",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 7803,
+   "barePrefixBits": 170,
+   "gapSource": "bare-prefix only (computed here)",
+   "reuseRecords": 0,
+   "reuseAssets": [
+    "Research/Nov25/Compose/Compose.py",
+    "Research/UnifiedEvening2400/Matrix/EulerOdd/Proof.md",
+    "Research/Night2400/README.md"
+   ],
+   "score": 0.02,
+   "status": "OPEN",
+   "rank": 37
+  },
+  {
+   "key": "19,2",
+   "p": 19,
+   "e": 2,
+   "class_": "L",
+   "shards": [
+    "P19_I00000"
+   ],
+   "singleton": false,
+   "shardGainIfClosed": 0,
+   "coKeys": [
+    "19,2",
+    "19,8",
+    "19,14",
+    "19,20",
+    "19,32"
+   ],
+   "residualCount": null,
+   "residualDisplay": "unbounded/support-only",
+   "residualUnit": "supports",
+   "residualSource": "Research/UnitBalance2400/Inventory.md",
+   "residualNote": "L: complete support sieve only; no unified exact residual count",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 7955,
+   "barePrefixBits": 18,
+   "gapSource": "bare-prefix only (computed here)",
+   "reuseRecords": 0,
+   "reuseAssets": [
+    "Research/Nov25/Compose/Compose.py",
+    "Research/UnifiedEvening2400/Matrix/EulerOdd/Proof.md",
+    "Research/Night2400/README.md"
+   ],
+   "score": 0.0199,
+   "status": "OPEN",
+   "rank": 38
+  },
+  {
+   "key": "19,4",
+   "p": 19,
+   "e": 4,
+   "class_": "L",
+   "shards": [
+    "P19_I00001"
+   ],
+   "singleton": false,
+   "shardGainIfClosed": 0,
+   "coKeys": [
+    "19,4",
+    "19,14"
+   ],
+   "residualCount": null,
+   "residualDisplay": "unbounded/support-only",
+   "residualUnit": "supports",
+   "residualSource": "Research/UnitBalance2400/Inventory.md",
+   "residualNote": "L: A=151*911; complete support sieve",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 7938,
+   "barePrefixBits": 35,
+   "gapSource": "bare-prefix only (computed here)",
+   "reuseRecords": 0,
+   "reuseAssets": [
+    "Research/Nov25/Compose/Compose.py",
+    "Research/UnifiedEvening2400/Matrix/EulerOdd/Proof.md",
+    "Research/Night2400/README.md"
+   ],
+   "score": 0.0199,
+   "status": "OPEN",
+   "rank": 39
+  },
+  {
+   "key": "19,6",
+   "p": 19,
+   "e": 6,
+   "class_": "L",
+   "shards": [
+    "P19_I00002"
+   ],
+   "singleton": false,
+   "shardGainIfClosed": 0,
+   "coKeys": [
+    "19,6",
+    "19,20",
+    "19,48"
+   ],
+   "residualCount": null,
+   "residualDisplay": "unbounded/support-only",
+   "residualUnit": "supports",
+   "residualSource": "Research/UnitBalance2400/Inventory.md",
+   "residualNote": "L: A=701*70841; exact valuations not fixed",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 7921,
+   "barePrefixBits": 52,
+   "gapSource": "bare-prefix only (computed here)",
+   "reuseRecords": 0,
+   "reuseAssets": [
+    "Research/Nov25/Compose/Compose.py",
+    "Research/UnifiedEvening2400/Matrix/EulerOdd/Proof.md",
+    "Research/Night2400/README.md"
+   ],
+   "score": 0.0199,
+   "status": "OPEN",
+   "rank": 40
+  },
+  {
+   "key": "19,8",
+   "p": 19,
+   "e": 8,
+   "class_": "L",
+   "shards": [
+    "P19_I00000"
+   ],
+   "singleton": false,
+   "shardGainIfClosed": 0,
+   "coKeys": [
+    "19,2",
+    "19,8",
+    "19,14",
+    "19,20",
+    "19,32"
+   ],
+   "residualCount": null,
+   "residualDisplay": "unbounded/support-only",
+   "residualUnit": "supports",
+   "residualSource": "Research/UnitBalance2400/Inventory.md",
+   "residualNote": "L: A=3^2*127*523*29989; extra even exponent >=2",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 7904,
+   "barePrefixBits": 69,
+   "gapSource": "bare-prefix only (computed here)",
+   "reuseRecords": 0,
+   "reuseAssets": [
+    "Research/Nov25/Compose/Compose.py",
+    "Research/UnifiedEvening2400/Matrix/EulerOdd/Proof.md",
+    "Research/Night2400/README.md"
+   ],
+   "score": 0.0199,
+   "status": "OPEN",
+   "rank": 41
+  },
+  {
+   "key": "19,10",
+   "p": 19,
+   "e": 10,
+   "class_": "L",
+   "shards": [
+    "P19_I00003"
+   ],
+   "singleton": false,
+   "shardGainIfClosed": 0,
+   "coKeys": [
+    "19,10",
+    "19,32"
+   ],
+   "residualCount": null,
+   "residualDisplay": "unbounded/support-only",
+   "residualUnit": "supports",
+   "residualSource": "Research/UnitBalance2400/Inventory.md",
+   "residualNote": "L: single cyclotomic block; forced 104281",
+   "documentedFloorDigits": null,
+   "gapFromDocumented": null,
+   "gapBitsDocumented": null,
+   "gapBitsBarePrefix": 7887,
+   "barePrefixBits": 86,
+   "gapSource": "bare-prefix only (computed here)",
+   "reuseRecords": 0,
+   "reuseAssets": [
+    "Research/Nov25/Compose/Compose.py",
+    "Research/UnifiedEvening2400/Matrix/EulerOdd/Proof.md",
+    "Research/Night2400/README.md"
+   ],
+   "score": 0.0199,
+   "status": "OPEN",
+   "rank": 42
+  }
+ ]
+}

@@ -57,9 +57,11 @@ def first(a, mod, lo):
 
 def ret2(b, d, p, e, cap):
     """Minimum reflux quotient m over candidates q = 2*p^s*m - 1 dividing b, m odd,
-    q > 10^5, searched exhaustively for m < cap; returns (best, found).
-    best == cap means: no candidate with m < cap exists (all necessary conditions used)."""
+    q > 10^5, searched exhaustively for m < cap; returns (best, witness).
+    best == cap means: no candidate with m < cap exists (all necessary conditions used);
+    witness = (s, q) for the minimising candidate when best < cap, else None."""
     best = cap
+    wit = None
     t = 1
     for s in range(e + 1):
         if 2 * t - 1 > b:
@@ -79,6 +81,7 @@ def ret2(b, d, p, e, cap):
                     for m in range(a, hi + 1, 2 * d):
                         if b % (2 * t * m - 1) == 0:
                             best = m
+                            wit = (s, 2 * t * m - 1)
                             break
                 else:
                     for k in range(k0, k1 + 1, 2 * t):
@@ -88,8 +91,9 @@ def ret2(b, d, p, e, cap):
                         m = (q + 1) // (2 * t)
                         if 2 * t * m == q + 1 and a <= m <= hi and m % (2 * d) == u % (2 * d) and m < best:
                             best = m
+                            wit = (s, q)
         t *= p
-    return best
+    return best, wit
 
 
 def run(p, e):
@@ -118,15 +122,16 @@ def run(p, e):
         step = 2 * d
         q = first(1, step, SMALL + 1)
         while q <= R:
-            if SV[q] and x % q == 0:
-                c = 0
-                while x % q == 0:
-                    x //= q
-                    c += 1
-                mult[q] += c
+            if SV[q]:
                 trials += 1
-                if x == 1:
-                    break
+                if x % q == 0:
+                    c = 0
+                    while x % q == 0:
+                        x //= q
+                        c += 1
+                    mult[q] += c
+                    if x == 1:
+                        break
             q += step
         if x == 1:
             continue
@@ -143,28 +148,36 @@ def run(p, e):
     namedprod = prod(named)
     base = namedprod * prod(b[2] for b in blocks)
     opts = [base]
+    euler = []
     for r in named:
         if r % 4 == 1:
             m = (r + 1) // 2
             while m % p == 0:
                 m //= p
-            opts.append(max(base // r, lcm(namedprod // r, m)))
+            price = max(base // r, lcm(namedprod // r, m))
+            opts.append(price)
+            euler.append(dict(kind='named', id=r, m=m, found=True, witness=None, price=str(price)))
     for d, x, c, exact, xmod4, a3 in blocks:
+        if xmod4 == 3 and not exact:
+            continue                       # x = 3 (mod 4): a guaranteed 3 (mod 4) prime keeps H >= base
+        m, wit = ret2(x, d, p, e, M)
         if exact and xmod4 == 1:
-            m = ret2(x, d, p, e, M)
-            opts.append(max(base // x, m))
+            price = max(base // x, m)
         elif exact and xmod4 == 3:
-            m = ret2(x, d, p, e, M)
-            opts.append(max((base // x) * a3, m))
-        elif xmod4 == 1:
-            m = ret2(x, d, p, e, M)
-            opts.append(max(base // c, m))
-        # x = 3 (mod 4), not exact: the guaranteed 3 (mod 4) prime keeps H >= base
+            price = max((base // x) * a3, m)
+        else:
+            price = max(base // c, m)
+        opts.append(price)
+        euler.append(dict(kind='block', id=d, m=m, found=wit is not None,
+                          witness=None if wit is None else [wit[0], str(wit[1])], price=str(price)))
     h = min(opts)
     lower = p ** e * A * h
     return dict(p=p, e=e, R=R, M=M, trials=trials,
-                blocks=[[d, len(str(x)), int(exact), x % 4, len(str(c))] for d, x, c, exact, xm, a3 in blocks],
+                A_digits=len(str(A)),
+                blocks=[[d, str(x), str(c), int(exact), a3] for d, x, c, exact, xm, a3 in blocks],
                 named=[r for r in named],
+                euler=euler,
+                base=str(base), h=str(h),
                 base_digits=len(str(base)), h_digits=len(str(h)),
                 floor=len(str(lower)) - 1, lower=str(lower),
                 closed=lower > B)
@@ -202,3 +215,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+
