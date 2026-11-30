@@ -4,6 +4,10 @@
 
 This log separates **imported historical claims**, **directly observed experiments**, and **proof-checked results**. Dates use YYYY-MM-DD.
 
+## 2026-11-30 PR #20 合并审阅
+
+冻结基线 `144dad248cf17788bc013cd6beff6b123790b1ba`；审阅 head `56f66fa7b34de9495ebad0f98ae898c42df8e94c`；合并 `9ad6c0fc9dff9b5fcd8c1c4e197216d1afd9a171`。独立重算集合差及两个方向的映射：仅清空 P7_I00092、P7_I00154，3037 闭、35 开、44 键、27 单键片、48 关联。逐根开放数 3/0/10/4/5/0/9/4（根序 3/5/7/11/13/17/19/31）。审阅两条整键证明摘要、编排入口及 V 回执；[看板 CI](https://github.com/stormwhip/PerfectNumbers/actions/runs/46395769707)通过。重型算术采用提交内的分段复验记录，本次合并审阅未重新执行全部算术。未改变冻结证书字节。[证据](../Research/Conserved2400/V/Audit.md) · [现行余集](../Research/Conserved2400/OpenFrontier.json)。
+
 ## 2026-11-29 PR #17 合并审阅
 
 冻结基线 `e9e164c2`；审阅 `b8323b31`；合并 `dbecf654`。独立集合差核验两个单键片、39 个开放片、48 个不同键、31 个单键片、52 个片键关联；374 个末端回执标识唯一。审阅核心验证器及已提交冷重放日志；本次未重跑完整算术，GitHub 未返回 PR head 的 CI 状态。保留历史原始字节与证书路径。[合并审阅](../Research/UnifiedEvening2400/MergeReview.md) · [主线余集](../Research/UnifiedEvening2400/OpenFrontier.json)。
