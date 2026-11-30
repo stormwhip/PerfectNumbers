@@ -4,7 +4,9 @@
 
 记 $B=10^{2400}$，$\sigma(n)=\sum_{d\mid n}d$，$I(n)=\sigma(n)/n$，$v_p(n)$ 为 $p$-赋值，$\operatorname{odd}(n)=n/2^{v_2(n)}$。以下取 $N$ 为满足 $\sigma(N)=2N$ 且 $N\le B$ 的假想奇数。由 Euler 结构，$N=q^aM^2$，其中 $q$ 为素数、$q\nmid M$ 且 $q\equiv a\equiv1\pmod4$。
 
-**命题 1（当前已证明范围）。** 与八根均互素的情形满足 $\log_{10}N\ge4183.209493$，见[独立证书](../Research/Session20261122/Python/TerminalCertificate.py)。含根类共 3,072 个规范分片，已有 **3,035 个闭合，37 个开放**；开放分片含 **46 个不同的 $(p,e)$**。根 5 与根 17 的规范类均已闭合。见[逐片余集](../Research/JointFrontier2400/OpenFrontier.json)及[逐根分布](CurrentStatus2400.md)。
+**命题 1（当前已证明范围）。** 与八根均互素的情形满足 $\log_{10}N\ge4183.209493$，见[独立证书](../Research/Session20261122/Python/TerminalCertificate.py)。含根类共 3,072 个规范分片，已有 **3,037 个闭合，35 个开放**；开放分片含 **44 个不同的 $(p,e)$**。根 5 与根 17 的规范类均已闭合。见[逐片余集](../Research/Conserved2400/OpenFrontier.json)及[逐根分布](CurrentStatus2400.md)。
+
+**双根七指数定理。** 若 $19\nmid N$，且 $v_7(N)\in\{486,906\}$，则 $N>10^{2400}$。分别见[穷尽双枢轴全域](../Research/Conserved2400/C/CompleteProof.md)、[Euler 实际平方源的双向整数同余](../Research/Conserved2400/A/Full.md)及[独立核验](../Research/Conserved2400/V/Audit.md)。
 
 **联合前沿增量定理。** 对任何奇完全数 $N$，若 $v_{19}(N)=432$，则 $N>10^{2400}$。从 26 个相容首值的全域到 5+7 个精确深前缀，由历史覆盖、全 Euler 所有权森林及外部 Euler 保留价排尽。[完整证明与依赖](../Research/JointFrontier2400/Agents/A/Proof.md)；[跨根下界、精确条件域及未解决部分](../Research/JointFrontier2400/Proof.md)。
 

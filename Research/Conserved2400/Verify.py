@@ -19,7 +19,7 @@ def main():
     if args.full or args.cold:
         call('A/Full.py',*(['--historical'] if args.cold else []));call('C/CompleteKey.py',*(['--cold'] if args.cold else []))
     else:call('C/CompleteKey.py','--join')
-    if args.independent:call('V/Verify.py','--full');call('V/Key906.py')
+    if args.independent:call('V/Verify.py','--full');call('V/Key906.py');call('V/Key486.py')
     if args.conditional:call('B/Tier.py');call('B/Partition.py');call('B/EndpointSeal.py');call('B/OuterSeal.py');call('D/Verify.py');call('E/Delivery.py')
     print('PASS selected evidence lanes only',flush=True)
 if __name__=='__main__':main()
