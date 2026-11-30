@@ -16,7 +16,7 @@
 
 **双根七指数定理。** 若 $19\nmid N$，且 $v_7(N)\in\{486,906\}$，则 $N>10^{2400}$。分别见[穷尽双枢轴全域](../Research/Conserved2400/C/CompleteProof.md)、[Euler 实际平方源的双向整数同余](../Research/Conserved2400/A/Full.md)及[独立核验](../Research/Conserved2400/V/Audit.md)。
 
-**根七指数 34 定理（本轮）。** 若 $N$ 为奇完全数、$N\le10^{2400}$、$19\nmid N$ 且 $v_7(N)=34$，则矛盾。证明把首/次枢轴之后**第三真轴**显式建出：41 个真二级行共 1253 个真第三赋值格，逐批（单层守恒 78、单所有者森林 348、增强森林 172、Graft1 51、Split1 18、Split2 84、Graft2 403、Nested1 4、Split3 8、Four1 3、第四真枢轴 93 个任务）全部排尽，40 个真次行 $j=\varnothing$。全部比较为严格整数 $>B$ 或严格有理 $>2$。该键所在两片与 $(7,4),(7,24),(7,6)$ 共享，故只删键不加闭片：登记后 3037/3072 闭合、35 开放、43 个精确键、28 个单键片、46 关联。[证明](../Research/DualKeyBreakthrough2400/A/Full734.md) · [独立核验](../Research/DualKeyBreakthrough2400/V/Audit.md) · [新账本](../Research/DualKeyBreakthrough2400/OpenFrontier.json)。
+**根七指数 34 定理（本轮）。** 若 $N$ 为奇完全数、$N\le10^{2400}$、$19\nmid N$ 且 $v_7(N)=34$，则矛盾。证明把首/次枢轴之后**第三真轴**显式建出：41 个真二级行共 1253 个真第三赋值格，逐批（单层守恒 78、单所有者森林 348、增强森林 172、第三森林 79、Graft1 51、Split1 18、Split2 84、Graft2 403、Nested1 4、Split3 8、Four1/2/3 共 8 个第三格（其中 Four2/3 的 93 个第四指数任务单列））全部排尽，40 个真次行 $j=\varnothing$。全部比较为严格整数 $>B$ 或严格有理 $>2$。该键所在两片与 $(7,4),(7,24),(7,6)$ 共享，故只删键不加闭片：登记后 3037/3072 闭合、35 开放、43 个精确键、28 个单键片、46 关联。[证明](../Research/DualKeyBreakthrough2400/A/Full734.md) · [独立核验](../Research/DualKeyBreakthrough2400/V/Audit.md) · [新账本](../Research/DualKeyBreakthrough2400/OpenFrontier.json)。
 
 **联合前沿增量定理。** 对任何奇完全数 $N$，若 $v_{19}(N)=432$，则 $N>10^{2400}$。从 26 个相容首值的全域到 5+7 个精确深前缀，由历史覆盖、全 Euler 所有权森林及外部 Euler 保留价排尽。[完整证明与依赖](../Research/JointFrontier2400/Agents/A/Proof.md)；[跨根下界、精确条件域及未解决部分](../Research/JointFrontier2400/Proof.md)。
 
