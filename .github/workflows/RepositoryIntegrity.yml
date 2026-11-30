@@ -8,6 +8,7 @@ on:
       - 'Records/**'
       - 'Readme.md'
       - 'Research/UnifiedEvening2400/**'
+      - 'Research/FlashOvernight2400/**'
       - 'Research/Root19x358/**'
       - 'Research/JointFrontier2400/**'
       - 'Research/FinalSprint/**'
@@ -42,6 +43,8 @@ jobs:
           python3 -I -S -B Research/Root19x358/CheckProjection.py
           python3 -I -S -B Research/Root19x358/Check.py --tips-only
           python3 -I -S -B Research/JointFrontier2400/Verify.py
+          python3 -I -S -B Research/FlashOvernight2400/Ledger.py --check
+          python3 -I -S -B Research/FlashOvernight2400/V/VerifyBaseline.py
   integrity:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
