@@ -4,6 +4,8 @@
 
 ## 主线证据与验收
 
+- [JointFrontier2400](../Research/JointFrontier2400/Report.md)：完整键 $(19,432)$、割势与匿名输出、Zhu–Li 文献和软件边界、根七 Euler 指数 $\le5$。[证明](../Research/JointFrontier2400/Proof.md) · [现行余集](../Research/JointFrontier2400/OpenFrontier.json) · [验证入口](../Research/JointFrontier2400/Verify.py)。
+
 - [2026-11-30 完整性与可追溯性审计](../Records/IntegrityAudit20261130.md)：冻结提交、关键证据 blob 标识、分片投影检查及待复验边界。
 - [最新完整键证明](../Research/UnifiedEvening2400/Proof.md)、[合并审阅](../Research/UnifiedEvening2400/MergeReview.md)、[发布测试](../Research/UnifiedEvening2400/ReleaseTests.md)与[详细剩余任务](../Research/UnifiedEvening2400/NextPlan.md)共同确定 PR #17 的证据范围。
 - [Astra 证据银行](../Research/AstraFinalAfternoon2400/OvernightEvidenceAudit/Bank/READMEBank.md)、[历史撤回](../Research/AstraFinalAfternoon2400/Overnight1116/RETRACTION.md)和[第三轮纸面审计](../Research/LiteratureBreakthrough2400/FinalAudit.md)作为归档证据保留。

@@ -1,0 +1,19 @@
+{
+  "baselineCommit": "54c149443ca2260de1838bf0aa412b3c31555ba2",
+  "globalStatus": "INCOMPLETE_FRONTIER",
+  "before": {"total":3072,"closed":3034,"open":38,"keys":47,"singleton":30,"links":51},
+  "after": {"total":3072,"closed":3035,"open":37,"keys":46,"singleton":29,"links":50},
+  "newFullKeys": [{"key":[19,432],"status":"VERIFIED_FULL_KEY","proof":"Agents/A/Proof.md","certificate":"Agents/A/Patch.json","independent":"Agents/V/Audit432.py","firstTail":69,"initialFirsts":26,"finalPrefixes":[5,7],"remainingPrefixes":0}],
+  "newClosedShards": [{"id":"P19_I00082","status":"CLOSED_SHARD","removed":[19,432],"certificate":"Projection.py"}],
+  "conditional": [
+    {"key":[7,906],"status":"VERIFIED_CONDITIONAL","EulerExponents":[1,5],"eliminated":[9,13,17,21],"proof":"Seven.md"},
+    {"key":[7,486],"status":"VERIFIED_CONDITIONAL","orderedPivots":[349667,1229048719],"excludedPairs":[[6,50],[44,24],[4,50],[50,8],[44,20],[16,40]],"comparison":[544,538],"independentReimplementationPairs":[[6,50],[44,24]],"proof":"Agents/B/Proof.md"},
+    {"key":[3,856],"status":"VERIFIED_CONDITIONAL","scope":"E3 external linear Euler; internal or external ordinary emitter, all multipliers","addedDepthsInclusive":[724,758],"addedCount":35,"unionInclusive":[680,758],"proof":"Agents/C/Proof.md"},
+    {"key":[31,268],"status":"VERIFIED_CONDITIONAL","scope":"v3229=102 and alpha>=5","axes":"(65..84,0) or (0,30..36)","addedCount":27,"proof":"Agents/C/Proof.md"},
+    {"key":[7,34],"status":"VERIFIED_CONDITIONAL","scope":"relative to specified exact second pivot in each of six first fibers","primary":{"direct":321,"excluded":71,"remaining":250},"separateF24OrderedGrid":{"direct":632,"inherited":43,"shallow":183,"deep":21,"remaining":385,"excludedWholeQ":[21,22,24,25,28,29,30]},"proof":"Agents/D/Report.md"}
+  ],
+  "literature":"Agents/D/ZhuLi.md",
+  "acceptedExternalCandidateBounds":[],
+  "frontier":"OpenFrontier.json",
+  "verification":"Verify.py"
+}

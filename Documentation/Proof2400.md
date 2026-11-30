@@ -4,7 +4,9 @@
 
 记 $B=10^{2400}$，$\sigma(n)=\sum_{d\mid n}d$，$I(n)=\sigma(n)/n$，$v_p(n)$ 为 $p$-赋值，$\operatorname{odd}(n)=n/2^{v_2(n)}$。以下取 $N$ 为满足 $\sigma(N)=2N$ 且 $N\le B$ 的假想奇数。由 Euler 结构，$N=q^aM^2$，其中 $q$ 为素数、$q\nmid M$ 且 $q\equiv a\equiv1\pmod4$。
 
-**命题 1（当前已证明范围）。** 与八根均互素的情形满足 $\log_{10}N\ge4183.209493$，见[独立证书](../Research/Session20261122/Python/TerminalCertificate.py)。含根类共 3,072 个规范分片，已有 **3,034 个闭合，38 个开放**；开放分片含 **47 个不同的 $(p,e)$**。根 5 与根 17 的规范类均已闭合。见[逐片余集](../Research/Root19x358/OpenFrontier.json)及[逐根分布](CurrentStatus2400.md)。
+**命题 1（当前已证明范围）。** 与八根均互素的情形满足 $\log_{10}N\ge4183.209493$，见[独立证书](../Research/Session20261122/Python/TerminalCertificate.py)。含根类共 3,072 个规范分片，已有 **3,035 个闭合，37 个开放**；开放分片含 **46 个不同的 $(p,e)$**。根 5 与根 17 的规范类均已闭合。见[逐片余集](../Research/JointFrontier2400/OpenFrontier.json)及[逐根分布](CurrentStatus2400.md)。
+
+**联合前沿增量定理。** 对任何奇完全数 $N$，若 $v_{19}(N)=432$，则 $N>10^{2400}$。从 26 个相容首值的全域到 5+7 个精确深前缀，由历史覆盖、全 Euler 所有权森林及外部 Euler 保留价排尽。[完整证明与依赖](../Research/JointFrontier2400/Agents/A/Proof.md)；[跨根下界、精确条件域及未解决部分](../Research/JointFrontier2400/Proof.md)。
 
 **11 月 30 日增量命题。** 对任何奇完全数 $N$，若 $v_{19}(N)=358$，则 $N>10^{2400}$。历史证明排除 968 格中的 967 格，并对剩余格的六条深路径排除三条。最后三条由强制素数与普通指数森林排除。完整覆盖重放和逐片投影见[证明与复验](../Research/Root19x358/Proof.md)。
 
