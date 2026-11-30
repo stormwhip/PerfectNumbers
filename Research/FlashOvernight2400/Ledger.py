@@ -107,3 +107,8 @@ if __name__ == '__main__':
             p.write_text(json.dumps(out, indent=1, ensure_ascii=False) + '\n', encoding='utf8')
             assert json.loads(p.read_text(encoding='utf8')) == out
             print('wrote', p)
+
+    if '--check' in sys.argv:
+        published = json.loads((HERE / 'OpenFrontier.json').read_bytes())
+        assert published == out, 'published OpenFrontier.json differs from the reconstructed ledger'
+        print('PASS published frontier matches the reconstruction')
