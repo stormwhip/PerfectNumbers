@@ -59,3 +59,8 @@ def verify(h,cutoff):
 if __name__=='__main__':
     if not __debug__:raise SystemExit('Require assertions')
     verify(21,800);verify(17,20000);verify(13,200000)
+    # Interior h=9: reciprocity gives order 1 or 3 mod 7, hence u=0.
+    assert 47000000**9>10**69
+    xs=range(1+3628*((10**7-1)//3628+1),47000000,3628)
+    assert len(xs)==10198 and gcd(prod(xs),A)==1
+    print('PASS interior h=9: gcd=1 on all 10198 CRT lifts')
