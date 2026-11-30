@@ -1,0 +1,22 @@
+name: PR 23 exact proof replay
+on:
+  pull_request:
+    paths:
+      - 'Research/ClaudeOpus2400/**'
+      - '.github/workflows/pr23-proof-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact offline certificate replay
+        run: python -I -S -B -X int_max_str_digits=0 Research/ClaudeOpus2400/Verify.py
+      - name: Repository structure
+        run: python Sources/Python/RepositoryStructureChecks.py
