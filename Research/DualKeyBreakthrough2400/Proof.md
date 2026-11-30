@@ -6,10 +6,10 @@
 
 |ID|陈述|状态|证书|
 |---|---|---|---|
-|T0|规范分片余集为 3037/3072 闭合、35 开放、44 键、27 单键片、48 关联|`PROVED_FULL_KEY`（冻结域的精确重建，非新键）|[Projection.py](Projection.py)、[V/Frozen.py](V/Frozen.py)|
-|T1|$(7,34)$ 的真实余域为 1253 个第三真格中的 **655** 个|`VERIFIED_CONDITIONAL`|[A/Report.md](A/Report.md)、[V/Audit.md](V/Audit.md)|
-|T2|$(31,268)$ 在 $\alpha\ge5,i,j>0$ 层余 **58** 格，且必 $\alpha\in\{5,9,13\}$|`VERIFIED_CONDITIONAL`|[Literature/Report.md](Literature/Report.md)|
-|T3|EMIT-SQUARE：$q>\max(A,C)\Rightarrow q<10^{602}$|`PROVED_GENERAL_LEMMA`|[Headroom.py](Headroom.py)、[V/HeadCheck.py](V/HeadCheck.py)|
+|T0|规范分片余集为 3037/3072 闭合、35 开放、44 键、27 单键片、48 关联|`VERIFIED_CONDITIONAL`（冻结域的精确重建，非新键）|[Projection.py](Projection.py)、[V/Frozen.py](V/Frozen.py)|
+|T1|**$(7,34)$ 完整排除**：$19\nmid N$、$v_7(N)=34$、$N\le10^{2400}$ 时矛盾；1253 个真第三格全部排尽|`PROVED_FULL_KEY`|[A/Full734.md](A/Full734.md)、[V/Audit.md](V/Audit.md)|
+|T2|$(31,268)$ 在 $\alpha\ge5,i,j>0$ 层余 58 格（V 已核）/ 1/16 保留层余 43 格（作者双核回执）|`VERIFIED_CONDITIONAL` / `CANDIDATE`|[Literature/Report.md](Literature/Report.md)、[Theory/ReserveGrid16.json](Theory/ReserveGrid16.json)|
+|T3|EMIT-SQUARE：$q>\max(A,C)\Rightarrow q<10^{602}$（并推到 $10^{592}$）|`PROVED_GENERAL_LEMMA`|[Headroom.py](Headroom.py)、[V/HeadCheck.py](V/HeadCheck.py)|
 |T4|Euler 返流—平方补齐联合余商；44 键扫描 27 键 floor 提高、0 闭键|`PROVED_GENERAL_LEMMA`|[Theory/Proof.md](Theory/Proof.md)、[V/TheoryCheck.py](V/TheoryCheck.py)|
 |T5|Euler 行移出供给账本后的逐代表必要筛|`PROVED_GENERAL_LEMMA`|[Literature/Report.md](Literature/Report.md)|
 |T6|第三真轴完整性与单所有者森林的排除规则|`PROVED_GENERAL_LEMMA`|[A/Report.md](A/Report.md)|
@@ -24,7 +24,9 @@
 
 **引理 1.2（单所有者森林）。** 在冻结 donor 图中删去所有指向"可能根或固定节点"的箭头后，每个剩余孩子只有一个所有者。于是每棵树的收费可设为：根收 $p^e$ 与剥净**整个全局命名集**后的奇输出；子节点只在真父输出可整除时激活并带下界 $v_u(S)$。各激活来源互异，代价可乘；不同所有权图只能取最大。
 
-*排除。* 78 格由单层守恒排除，348 格与 172 格由引理 1.2 的森林价格排除，余 655。全部比较为严格整数 $>B$ 或严格有理 $>2$。$\square$
+*排除。* 78 格由单层守恒排除；348 格由引理 1.2 的森林价格排除；其余各批（172 增强森林、79、51 Graft1、18 Split1、84 Split2、403 Graft2、4 Nested1、8 Split3、3 Four1 与 93 个第四真指数任务）逐步排尽，最终 **40 个真次行全部 $j=\varnothing$**。全部比较为严格整数 $>B$ 或严格有理 $>2$；$v_T=1$ 整首排尽。$\square$
+
+**定理 1.3（整键）。** 设 $N$ 为奇完全数，$N\le10^{2400}$，$19\nmid N$，$v_7(N)=34$，则矛盾。故该规范键完整排除。它所在的两片仍与 $(7,4)$、$(7,24)$、$(7,6)$ 共享，因此**不新增闭片**：登记后 3037/3072 闭合、35 开放、43 个精确键、28 个单键开放片、46 条关联。参见 [A/Full734.md](A/Full734.md) 与 [V/Audit.md](V/Audit.md)。$\square$
 
 ## 二、EMIT-SQUARE 引理
 

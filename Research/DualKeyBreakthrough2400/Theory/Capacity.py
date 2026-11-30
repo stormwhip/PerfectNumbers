@@ -8,8 +8,9 @@ from Joint import lifts,p,s,A,C,X,product,vc
 from Internal import rt
 R=10**11+1
 
-def audit(f,cap=300000,box_mode=False):
+def audit(f,cap=300000,box_mode=False,cross_mode=False):
  from ReciprocalBox import box
+ from Crossing import cross
  cases=[];queries=0;defer=[];stats=[0,0,0]
  @cache
  def mx(m,E,G):
@@ -31,6 +32,8 @@ def audit(f,cap=300000,box_mode=False):
     r0=Z*pow(v,-c,M)%M
     ka=max(R,(Z+hi**c-1)//hi**c);kb=Z//lo**c;ka+=(r0-ka)%M
     n=(hi-lo)//M+1;nk=max(0,(kb-ka)//M+1);queries+=1
+    if cross_mode and min(n,nk)>200:
+     cross(Z,c,M,v,lo,hi,R,stats);cases.append(0);continue
     if box_mode and min(n,nk)>200:
      box(Z,c,M,v,lo,hi,R,stats);cases.append(0);continue
     if min(n,nk)>cap:defer.append((l,c,h,str(m),str(v),str(lo),str(hi),n,nk));continue
@@ -52,7 +55,8 @@ def audit(f,cap=300000,box_mode=False):
  assert all(3**(20*(t-1)*(f-1))>=t**(39*f) for t in (p,s))
  result=dict(f=f,queries=queries,completed=len(cases),tested=sum(cases),deferred=defer)
  if box_mode:result['affine_boxes,trials,empty']=stats
+ if cross_mode:result['empty_boxes,linear_forms,_']=stats
  return result
 if __name__=='__main__':
- assert __debug__;f=int(sys.argv[1]);z=audit(f,box_mode='--boxes' in sys.argv);print({k:(len(v) if k=='deferred' else v) for k,v in z.items()},flush=True);print('max misses',[(a[0],a[1],a[2],len(a[3]),min(a[-2:])) for a in sorted(z['deferred'],key=lambda a:-min(a[-2:]))[:5]])
+ assert __debug__;f=int(sys.argv[1]);z=audit(f,box_mode='--boxes' in sys.argv,cross_mode='--cross' in sys.argv);print({k:(len(v) if k=='deferred' else v) for k,v in z.items()},flush=True);print('max misses',[(a[0],a[1],a[2],len(a[3]),min(a[-2:])) for a in sorted(z['deferred'],key=lambda a:-min(a[-2:]))[:5]])
  if '--record' in sys.argv:assert not z['deferred'];(H/f'Capacity{f}.json').write_text(json.dumps(z,indent=1)+'\n',encoding='utf8')

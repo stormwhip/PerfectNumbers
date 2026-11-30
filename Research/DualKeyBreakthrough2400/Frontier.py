@@ -29,8 +29,10 @@ def seven():
     closed = [tag for tag, v in merged.items() if not v['remainJ']]
     firsts_closed = sorted({int(p) for p, _ in (t.split(',') for t in closed)} -
                            {int(p) for p, _ in (t.split(',') for t in nonempty)})
-    return dict(key=[7, 34], status='VERIFIED_CONDITIONAL',
+    return dict(key=[7, 34],
+                status='PROVED_FULL_KEY' if cells == 0 else 'VERIFIED_CONDITIONAL',
                 scope='19 absent, v_7(N)=34; T=77192844961 fixed, historical Q pivots',
+                proof_path='A/Full734.md', verification_path='V/Audit.md',
                 firstValues=[1, 16, 22], firstValuesClosed=firsts_closed,
                 secondaryRowsTotal=41, secondaryRowsClosed=[t.split(',') for t in closed],
                 secondaryRowsRemaining=len(nonempty), thirdCells=1253,
@@ -78,7 +80,11 @@ def thirty_one():
                     cellSets={'refund': [list(t) for t in union],
                               'retention16': [list(t) for t in union16]},
                     rebatePath='B/Rebate.py',
-                    retentionPath='Theory/ReserveGrid16.json'),
+                    retentionPath='Theory/ReserveGrid16.json',
+                    verification='V verified the 78->58 refund layer (per alpha 58/6/1/0/0/0); '
+                                 'the 1/16 retention layer 58->43 (43/4/1/0/0/0) has the author '
+                                 'double receipt (44730 windows, 475922 divisions, 0 open) and is '
+                                 'marked CANDIDATE until V signs it'),
                 eulerCutoff={'R_1e8': 602, 'R_1e10': 599, 'R_1e11': 598,
                              'meaning': 'q>max(A,C) implies q<10^602 (frozen), 10^598 with 1e11 roughness'},
                 alphaOneDomain='PR #19 register; 2251 double-positive coordinates are OLD exclusions, not a residual',
@@ -108,26 +114,35 @@ def thirty_one():
                 origin='(0,0) unresolved', note='the 58 cells are one layer, not the whole key')
 
 def main():
-    shard = reconstruct()
+    target = seven()
+    full = [[7, 34]] if target['thirdCellsRemaining'] == 0 else []
+    from Projection import ledger
+    led = ledger([tuple(k) for k in full])
     obj = dict(
         baselineCommit='32fec6a0cdc70ac96ed735ed4d9f33f792b2554b',
         globalStatus='INCOMPLETE_FRONTIER',
-        newFullKeys=[], newClosedShards=[], shardCounts=shard['counts'],
+        newFullKeys=full, newClosedShards=led['NewClosedShards'],
+        shardCounts=dict(closed=led['ClosedShards'], open=led['OpenShards'], keys=led['DistinctKeys'],
+                         singleton=led['SingletonShards'], links=led['Links']),
         registeredConditionalEntries=0, conditionalOverlay='Results.json',
-        targetKeys={'7,34': seven(), '31,268': thirty_one()},
+        targetKeys={'7,34': target, '31,268': thirty_one()},
         statusLegend=dict(PROVED_FULL_KEY='whole canonical key proved',
                           VERIFIED_CONDITIONAL='exact sub-domain, independently checked',
                           PROVED_GENERAL_LEMMA='statement with hypotheses and proof',
                           CANDIDATE='not independently checked', NON_CLOSED='still open'))
-    assert obj['shardCounts'] == dict(closed=3037, open=35, keys=44, singleton=27, links=48)
+    if not full:
+        assert obj['shardCounts'] == dict(closed=3037, open=35, keys=44, singleton=27, links=48)
+    else:
+        assert obj['shardCounts'] == dict(closed=3037, open=35, keys=43, singleton=28, links=46)
     path = HERE/'Frontier.json'
     text = json.dumps(obj, indent=1, ensure_ascii=False) + '\n'
     if '--write' in sys.argv:
         path.write_text(text, encoding='utf8')
     plain = json.loads(json.dumps(obj))       # tuples become lists
     assert json.loads(path.read_text(encoding='utf8')) == plain, 'Frontier.json is stale'
-    print('Frontier: 0 new keys, 3037/3072 closed; 7:34 residual %d/%d; 31:268 high %d, all-alpha %d/%d'
-          % (obj['targetKeys']['7,34']['thirdCellsRemaining'], obj['targetKeys']['7,34']['thirdCells'],
+    print('Frontier: %d new keys, %d/%d closed; 7:34 residual %d/%d; 31:268 high %d, all-alpha %d/%d'
+          % (len(full), obj['shardCounts']['closed'], 3072,
+             obj['targetKeys']['7,34']['thirdCellsRemaining'], obj['targetKeys']['7,34']['thirdCells'],
              obj['targetKeys']['31,268']['highDoublePositive']['union'],
              obj['targetKeys']['31,268']['allAlphaScreening']['excluded'],
              obj['targetKeys']['31,268']['allAlphaScreening']['total']))

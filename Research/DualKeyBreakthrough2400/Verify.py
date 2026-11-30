@@ -47,18 +47,29 @@ def main():
     frontier = json.loads((HERE/'Frontier.json').read_text(encoding='utf8'))
     results = json.loads((HERE/'Results.json').read_text(encoding='utf8'))
     assert frontier['baselineCommit'] == results['baselineCommit'] == '32fec6a0cdc70ac96ed735ed4d9f33f792b2554b'
-    assert frontier['newFullKeys'] == [] and results['newFullKeys'] == []
+    assert frontier['newFullKeys'] == results['newFullKeys']
+    assert frontier['newClosedShards'] == results['newClosedShards']
     assert frontier['shardCounts'] == results['counts']
     seven = frontier['targetKeys']['7,34']
     one = frontier['targetKeys']['31,268']
     assert seven['thirdCellsRemaining'] == results['targets'][0]['remaining']
     assert seven['thirdCellsExcluded'] + seven['thirdCellsRemaining'] == seven['thirdCells']
+    assert (seven['status'] == 'PROVED_FULL_KEY') == (seven['thirdCellsRemaining'] == 0)
     assert one['highDoublePositive']['union'] == results['targets'][1]['remaining']
     assert one['highDoublePositive']['union'] == len(one['highDoublePositive']['cells'])
     assert one['allAlphaScreening']['excluded'] + one['allAlphaScreening']['remaining'] == 27068
-    print('PASS frontier/results agree: 0 new keys, 7:34 %d/%d, 31:268 high %d cells, all-alpha %d/%d'
-          % (seven['thirdCellsRemaining'], seven['thirdCells'], one['highDoublePositive']['union'],
-             one['allAlphaScreening']['excluded'], one['allAlphaScreening']['total']))
+    # The registered ledger must be exactly the frozen relation minus the new keys.
+    led = json.loads((HERE/'OpenFrontier.json').read_text(encoding='utf8'))
+    for field in ('ClosedShards', 'OpenShards', 'DistinctKeys', 'SingletonShards'):
+        assert led[field] == frontier['shardCounts'][{'ClosedShards': 'closed', 'OpenShards': 'open',
+                                                     'DistinctKeys': 'keys', 'SingletonShards': 'singleton'}[field]]
+    assert [list(k) for k in led['NewFullKeys']] == frontier['newFullKeys']
+    print('PASS frontier/results/ledger agree: %d new key(s), %d/%d closed, %d open keys, '
+          '7:34 %d/%d, 31:268 high %d cells, all-alpha %d/%d'
+          % (len(frontier['newFullKeys']), frontier['shardCounts']['closed'], 3072,
+             frontier['shardCounts']['keys'], seven['thirdCellsRemaining'], seven['thirdCells'],
+             one['highDoublePositive']['union'], one['allAlphaScreening']['excluded'],
+             one['allAlphaScreening']['total']))
     return 0
 
 if __name__ == '__main__':

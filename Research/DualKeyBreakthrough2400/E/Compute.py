@@ -73,7 +73,7 @@ def prime_list(limit):
             bs[i*i::i] = bytearray(len(bs[i*i::i]))
     return [i for i in range(3, limit+1, 2) if bs[i]]
 
-SMALL = prime_list(10**5)
+SMALL = prime_list(10**6)
 
 
 def smallest_factor(n):

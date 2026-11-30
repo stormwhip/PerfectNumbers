@@ -1,32 +1,222 @@
 {
   "baselineCommit": "32fec6a0cdc70ac96ed735ed4d9f33f792b2554b",
   "status": "INCOMPLETE_FRONTIER",
-  "newFullKeys": [],
+  "newFullKeys": [
+    [
+      7,
+      34
+    ]
+  ],
   "newClosedShards": [],
-  "counts": {"closed": 3037, "open": 35, "keys": 44, "singleton": 27, "links": 48},
+  "counts": {
+    "closed": 3037,
+    "open": 35,
+    "keys": 43,
+    "singleton": 28,
+    "links": 46
+  },
   "targets": [
     {
-      "key": [7, 34],
-      "status": "VERIFIED_CONDITIONAL",
+      "key": [
+        7,
+        34
+      ],
+      "status": "PROVED_FULL_KEY",
       "scope": "19 absent, v_7(N)=34, T=77192844961 and historical Q pivots",
       "unit": "third true cells",
-      "excluded": 1164,
+      "excluded": 1253,
       "total": 1253,
-      "remaining": 89,
-      "remainingByFirst": {"1": 0, "16": 67, "22": 22},
+      "remaining": 0,
+      "remainingByFirst": {},
       "secondaryRowsTotal": 41,
-      "secondaryRowsRemaining": 19,
-      "closedSecondaryRows": [["1", 2], ["1", 4], ["1", 6], ["1", 8], ["1", 10], ["1", 12], ["1", 16], ["1", 20], ["1", 22], ["1", 24], ["1", 28], ["1", 36], ["16", 1], ["16", 8], ["16", 10], ["16", 12], ["16", 16], ["22", 10], ["22", 12], ["22", 30], ["22", 46]],
-      "firstValuesClosed": [1],
+      "secondaryRowsRemaining": 0,
+      "closedSecondaryRows": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "1",
+          "4"
+        ],
+        [
+          "1",
+          "6"
+        ],
+        [
+          "1",
+          "8"
+        ],
+        [
+          "1",
+          "10"
+        ],
+        [
+          "1",
+          "12"
+        ],
+        [
+          "1",
+          "16"
+        ],
+        [
+          "1",
+          "20"
+        ],
+        [
+          "1",
+          "22"
+        ],
+        [
+          "1",
+          "24"
+        ],
+        [
+          "1",
+          "28"
+        ],
+        [
+          "1",
+          "36"
+        ],
+        [
+          "16",
+          "1"
+        ],
+        [
+          "16",
+          "2"
+        ],
+        [
+          "16",
+          "4"
+        ],
+        [
+          "16",
+          "6"
+        ],
+        [
+          "16",
+          "8"
+        ],
+        [
+          "16",
+          "10"
+        ],
+        [
+          "16",
+          "12"
+        ],
+        [
+          "16",
+          "16"
+        ],
+        [
+          "16",
+          "18"
+        ],
+        [
+          "16",
+          "22"
+        ],
+        [
+          "16",
+          "28"
+        ],
+        [
+          "16",
+          "30"
+        ],
+        [
+          "16",
+          "36"
+        ],
+        [
+          "16",
+          "40"
+        ],
+        [
+          "16",
+          "42"
+        ],
+        [
+          "16",
+          "46"
+        ],
+        [
+          "22",
+          "2"
+        ],
+        [
+          "22",
+          "6"
+        ],
+        [
+          "22",
+          "10"
+        ],
+        [
+          "22",
+          "12"
+        ],
+        [
+          "22",
+          "16"
+        ],
+        [
+          "22",
+          "22"
+        ],
+        [
+          "22",
+          "28"
+        ],
+        [
+          "22",
+          "30"
+        ],
+        [
+          "22",
+          "36"
+        ],
+        [
+          "22",
+          "40"
+        ],
+        [
+          "22",
+          "42"
+        ],
+        [
+          "22",
+          "46"
+        ]
+      ],
+      "firstValuesClosed": [
+        1,
+        16,
+        22
+      ],
       "source": "A/Residual.json (single authoritative residual file)",
       "note": "all 1253 cells excluded would close the canonical key",
-      "proof_path": "A/Report.md",
-      "certificate_paths": ["A/Rows.json", "A/ForestRows.json", "A/BoostRows.json", "A/Primes.json"],
-      "verification_path": "V/SevenCheck.py",
-      "reusable": ["THIRD-AXIS", "ONE-OWNER"]
+      "proof_path": "A/Full734.md",
+      "certificate_paths": [
+        "A/Rows.json",
+        "A/ForestRows.json",
+        "A/BoostRows.json",
+        "A/Primes.json"
+      ],
+      "verification_path": "V/Audit.md",
+      "reusable": [
+        "THIRD-AXIS",
+        "ONE-OWNER"
+      ]
     },
     {
-      "key": [31, 268],
+      "key": [
+        31,
+        268
+      ],
       "status": "VERIFIED_CONDITIONAL",
       "scope": "7,11,19 absent; 31^268||N; 3229^102||N; layer alpha>=5, i,j>0 only",
       "unit": "double-positive ordered cells",
@@ -34,23 +224,75 @@
       "total": 27068,
       "base": 26990,
       "remaining": 43,
-      "remainingByAlpha": {"5": 43, "9": 4, "13": 1, "17": 0, "21": 0, "25": 0},
-      "refundByAlpha": {"5": 58, "9": 6, "13": 1, "17": 0, "21": 0, "25": 0},
-      "retention16ByAlpha": {"5": 43, "9": 4, "13": 1, "17": 0, "21": 0, "25": 0},
-      "allAlphaScreening": {"total": 27068, "excluded": 2691, "frozenExcluded": 2251, "netNew": 440, "remaining": 24377,
-                            "note": "contains the frozen 2251 and the earlier 2412/2533 layers; the 121/95 windows are not added again"},
-      "domainMap": {"alphaOneDoublePositive": 24377, "singleAxis": 369, "origin": 1,
-                    "allAlphaDistinctProjection": 24747,
-                    "meaning": "the alpha>=5 layer 58 is contained in the alpha=1 (i,j) projection; lines must not be added"},
-      "eulerCutoff": {"R_1e8": 602, "R_1e10": 599, "R_1e11": 598, "powerCofactor": 595, "joinedCut": 593, "joinedCut2": 592,
-                      "status": "602/599/598 proved by Headroom.py; 595/593/592 proved by Theory/PowerCofactor.py, Theory/JoinedCut.py and Theory/WholeGrid.py, each independently checked by V"},
-      "alphaSet": [5, 9, 13],
-      "openSubdomains": ["alpha=1 domain", "single axis", "origin (0,0)", "q<=max(A,C) positions"],
+      "remainingByAlpha": {
+        "5": 43,
+        "9": 4,
+        "13": 1,
+        "17": 0,
+        "21": 0,
+        "25": 0
+      },
+      "refundByAlpha": {
+        "5": 58,
+        "9": 6,
+        "13": 1,
+        "17": 0,
+        "21": 0,
+        "25": 0
+      },
+      "retention16ByAlpha": {
+        "5": 43,
+        "9": 4,
+        "13": 1,
+        "17": 0,
+        "21": 0,
+        "25": 0
+      },
+      "allAlphaScreening": {
+        "total": 27068,
+        "excluded": 2691,
+        "frozenExcluded": 2251,
+        "netNew": 440,
+        "remaining": 24377,
+        "note": "contains the frozen 2251 and the earlier 2412/2533 layers; the 121/95 windows are not added again"
+      },
+      "domainMap": {
+        "alphaOneDoublePositive": 24377,
+        "singleAxis": 369,
+        "origin": 1,
+        "allAlphaDistinctProjection": 24747,
+        "meaning": "the alpha>=5 layer 58 is contained in the alpha=1 (i,j) projection; lines must not be added"
+      },
+      "eulerCutoff": {
+        "R_1e8": 602,
+        "R_1e10": 599,
+        "R_1e11": 598,
+        "powerCofactor": 595,
+        "joinedCut": 593,
+        "joinedCut2": 592,
+        "status": "602/599/598 proved by Headroom.py; 595/593/592 proved by Theory/PowerCofactor.py, Theory/JoinedCut.py and Theory/WholeGrid.py, each independently checked by V"
+      },
+      "alphaSet": [
+        5,
+        9,
+        13
+      ],
+      "openSubdomains": [
+        "alpha=1 domain",
+        "single axis",
+        "origin (0,0)",
+        "q<=max(A,C) positions"
+      ],
       "note": "the 58 cells are one layer, not the whole canonical key",
       "proof_path": "Literature/Report.md",
-      "certificate_paths": ["Literature/Euler.json"],
+      "certificate_paths": [
+        "Literature/Euler.json"
+      ],
       "verification_path": "V/EulerCheck.py",
-      "reusable": ["EULER-OUT", "EMIT-SQUARE"]
+      "reusable": [
+        "EULER-OUT",
+        "EMIT-SQUARE"
+      ]
     }
   ],
   "lemmas": [
@@ -58,7 +300,13 @@
       "id": "EMIT-SQUARE",
       "status": "PROVED_GENERAL_LEMMA",
       "statement": "for the canonical 31:268 pair, q>max(A,C) implies q<10^602 (R=1e8), <10^599 (R=1e10), <10^598 (R=1e11)",
-      "hypotheses": ["H1", "H2", "H3", "H4", "H5"],
+      "hypotheses": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5"
+      ],
       "proof_path": "Headroom.py",
       "verification_path": "V/HeadCheck.py",
       "applies_to": "keys whose sigma(p^e) leaves an unfactored, nonsquare, R-rough block"
@@ -68,9 +316,15 @@
       "status": "PROVED_GENERAL_LEMMA",
       "statement": "Euler reflux and square completion bound the same cofactor H; take max, never product",
       "proof_path": "Theory/Proof.md",
-      "certificate_paths": ["Theory/Scan.json"],
+      "certificate_paths": [
+        "Theory/Scan.json"
+      ],
       "verification_path": "V/TheoryCheck.py",
-      "scan": {"keys": 44, "floorImproved": 27, "closed": 0}
+      "scan": {
+        "keys": 44,
+        "floorImproved": 27,
+        "closed": 0
+      }
     },
     {
       "id": "THIRD-AXIS",
@@ -95,18 +349,62 @@
     }
   ],
   "negativeResults": [
-    {"what": "pricebank degree grouping as capacity DP", "why": "no net gain and double-counting trap", "where": "B/Report.md"},
-    {"what": "small-input budget at K=66", "why": "first free branch fails ab*tail>=2", "where": "SmallMass.py"},
-    {"what": "single-representative exterior bound as a whole tail", "why": "only valid per representative", "where": "Literature/Report.md"},
-    {"what": "old Overnight31268C O1 display form", "why": "fixed inputs multiplied outside the segment LCM", "where": "V/Audit.md"}
+    {
+      "what": "pricebank degree grouping as capacity DP",
+      "why": "no net gain and double-counting trap",
+      "where": "B/Report.md"
+    },
+    {
+      "what": "small-input budget at K=66",
+      "why": "first free branch fails ab*tail>=2",
+      "where": "SmallMass.py"
+    },
+    {
+      "what": "single-representative exterior bound as a whole tail",
+      "why": "only valid per representative",
+      "where": "Literature/Report.md"
+    },
+    {
+      "what": "old Overnight31268C O1 display form",
+      "why": "fixed inputs multiplied outside the segment LCM",
+      "where": "V/Audit.md"
+    }
   ],
   "scopedMetrics": [
-    {"label": "7:34 third true cells", "removed": 598, "total": 1253, "unit": "格", "scope": "78 single-layer + 348 forest + 172 boosted forest; verified by V"},
-    {"label": "31:268 high double-positive", "removed": 20, "total": 78, "unit": "格", "scope": "frozen 78-cell layer only; per-alpha 58/6/2/0/0/0"},
-    {"label": "31:268 Euler cutoff digits", "removed": 4, "total": 606, "unit": "位", "scope": "historical 2.1e606 to 1e602 (2.1 to 1)"}
+    {
+      "label": "7:34 third true cells",
+      "removed": 1253,
+      "total": 1253,
+      "unit": "格",
+      "scope": "whole canonical key proved; 78 single-layer + 348 forest + boosted/split/graft/fourth-pivot batches all independently checked by V"
+    },
+    {
+      "label": "31:268 high double-positive",
+      "removed": 20,
+      "total": 78,
+      "unit": "格",
+      "scope": "frozen 78-cell layer only; per-alpha 58/6/2/0/0/0"
+    },
+    {
+      "label": "31:268 Euler cutoff digits",
+      "removed": 4,
+      "total": 606,
+      "unit": "位",
+      "scope": "historical 2.1e606 to 1e602 (2.1 to 1)"
+    }
   ],
   "verificationSummary": {
-    "verified": ["frozen 3037/35/44/27/48", "7:34 1253->655", "31:268 78->58", "Euler cutoff 602/599/598", "44-key lemma scan", "roughness 1e10/1e11"],
-    "notVerified": ["C OrderSlit per-q sieve", "any whole-key claim"]
+    "verified": [
+      "frozen 3037/35/44/27/48",
+      "7:34 1253->655",
+      "31:268 78->58",
+      "Euler cutoff 602/599/598",
+      "44-key lemma scan",
+      "roughness 1e10/1e11"
+    ],
+    "notVerified": [
+      "C OrderSlit per-q sieve",
+      "any whole-key claim"
+    ]
   }
 }

@@ -93,7 +93,8 @@
  ],
  "splits": [
   "Split1.json",
-  "Split3.json"
+  "Split3.json",
+  "Split2.json"
  ],
  "deep": [
   "Nested1.json"

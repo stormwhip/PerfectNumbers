@@ -149,7 +149,8 @@ def check_value6(cert):
     assert v['unconditional_closed_count'] == len(closed) + len(direct)
     assert {tuple(map(int, k.split(','))) for k in opened} == {
         tuple(x) for x in v['unconditional_open']}
-    assert pe <= (closed | direct | opened)
+    pe_s = {'%d,%d' % (f, g) for f, g in pe}
+    assert pe_s <= (closed | direct | opened), 'price-excluded cell outside recorded pairs'
     assert {tuple(map(int, k.split(','))) for k in opened} - pe == {
         tuple(x) for x in v['open_with_alpha_ge_5_removed']}
     ok('value6: unconditional Compose.Forest replay of all 238 pairs: %d forest-closed, '
@@ -179,7 +180,7 @@ def check_value10(cert, quick=False):
     l10r, o10 = dom(10, A10)
     l23, o23 = dom(10, 23)
     parent = cert['reviewed_parent']['value10']
-    assert l10r == parent['A10_domain_raw'] and o10 == parent['A10_overflow'] == 76
+    assert l10r == parent['A10_domain_raw'] and o10 == v['A10_overflow'] == 76
     assert l23 == v['p23_domain'] and o23 == v['p23_overflow'] == 856
     assert len(l10r) == 18 and len(l23) == 213
     ok('parent domains re-derived: v_A10 in 2..36 (overflow 76), v_23 in 2..426 (overflow 856)')
