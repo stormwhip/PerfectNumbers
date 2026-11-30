@@ -8,6 +8,8 @@
 
 **求证。** 对每个上述 $(p,e)$，在规范根 $p$ 及 $p^e\parallel N$ 的条件下推出矛盾。整除型分片对 $e+1$ 的条件是 $d+1\mid e+1$，精确型要求 $e=d$。证明可以共享，但每个分片须覆盖其整个 $A_s$。
 
+**本轮精确余域（2026-11-30 晚）。** $(7,34)$：41 个真次行上的 1253 个第三真格已排 598，余 **655**，第三坐标集合穷尽，全排即闭合该键。$(31,268)$：高次双正 78→**58**（$\alpha\in\{5,9,13\}$），另有与两匿名块无关的 Euler 截断 $q<10^{602}$（$R=10^8$）/ $10^{599}$（$10^{10}$）/ $10^{598}$（$10^{11}$）；$\alpha=1$ 全域、单轴与原点仍未闭。见[本轮报告](../Research/DualKeyBreakthrough2400/Report.md)。
+
 PR #17 的完整排除键 $(19,222),(19,276)$ 见[证明索引](../Research/UnifiedEvening2400/Proof.md)。最新条件域见[覆盖矩阵](../Research/UnifiedEvening2400/MethodCoverage.md)与[叠加账本](../Research/UnifiedEvening2400/Results.json)。
 
 ## 问题 2　支持分割与拼接
@@ -34,7 +36,7 @@ PR #17 的完整排除键 $(19,222),(19,276)$ 见[证明索引](../Research/Unif
 
 **回归对照。** 1162 的[完整覆盖](../Research/Session20261126/Joint/Additional.md)与[旧候选审计](../Research/P3I00193Review/Readme.md)说明共用因子为何必须核账；1108 有[完整独立验收](../Research/Session20261126/Joint1108/Readme.md)。晚间完成的 [970](../Research/FinalSprint/Full970.md)、[990](../Research/FinalSprint/Proof990.md)也仅覆盖各自的精确指数，不能移用到 856。
 
-**现行余域。** $(31,268)$ 高次双正格剩 78 个，低轴与一次 Euler 另计；$(3,856)$ E3 一次 Euler 内外来源共同排除至深度 775，外源另排 776–779，856 的无 5 支持已排除；$(7,34)$ 仅余首值 1、16、22。见[本轮报告](../Research/Conserved2400/Report.md)。
+**现行余域。** $(31,268)$ 高次双正格剩 **58** 个（$\alpha\in\{5,9,13\}$），低轴、一次 Euler 与原点另计；$(3,856)$ E3 一次 Euler 内外来源共同排除至深度 775，外源另排 776–779，856 的无 5 支持已排除；$(7,34)$ 余 **655** 个第三真格（1253 中已排 598）。见[本轮报告](../Research/DualKeyBreakthrough2400/Report.md)。
 
 ## 问题 5　最终独立验收
 

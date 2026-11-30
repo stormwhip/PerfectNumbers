@@ -1,5 +1,18 @@
 # 当前证明状态
 
+## 2026-11-30 晚：双键攻坚与研究（无新增整键）
+
+冻结 `32fec6a0cdc70ac96ed735ed4d9f33f792b2554b`。**新增完整键 0、新增闭片 0**；全局仍为 **3037/3072 闭合、35 开放、44 个精确键、27 个单键开放片、48 条片—键关联**。[独立重算的余集](../Research/DualKeyBreakthrough2400/Frontier.json) · [总报告](../Research/DualKeyBreakthrough2400/Report.md) · [证明与引理](../Research/DualKeyBreakthrough2400/Proof.md) · [独立核验](../Research/DualKeyBreakthrough2400/V/Audit.md)。
+
+|目标|本轮精确余域|状态|
+|---|---|---|
+|$(7,34)$|41 个真次行建成 1253 个第三真格，排 **598**、余 **655**（逐首 93/380/182）；`(f,k)=(1,14)` 整次纤维排尽，真次行 41→40|`VERIFIED_CONDITIONAL`；1253 全排即闭合该键|
+|$(31,268)$ 高次双正|78 格→**58** 格；逐 $\alpha$ 余 58/6/1/0/0/0，故必 $\alpha\in\{5,9,13\}$|`VERIFIED_CONDITIONAL`|
+|$(31,268)$ 大 Euler|$q>\max(A,C)\Rightarrow q<10^{602}$（$R=10^8$）、$<10^{599}$（$10^{10}$）、$<10^{598}$（$10^{11}$）|`PROVED_GENERAL_LEMMA` 的实例|
+|通用|Euler 返流—平方补齐联合余商；44 键扫描 27 键 floor 提高、0 闭键|`PROVED_GENERAL_LEMMA`|
+
+$(31,268)$ 的整键余域仍包含 $\alpha=1$ 全域、单轴域与原点 $(0,0)$；$(7,34)$ 的 655 格集中在低端真指数。两键均非"再排一批格"可收口。
+
 ## 2026-11-30 下午：联合供给与剩余域
 
 [分域进展及证据](../Research/Conserved2400/Report.md)基于合并 PR #19 后的 `144dad2`。新增完整键 [(7,906)](../Research/Conserved2400/A/Full.md) 与 [(7,486)](../Research/Conserved2400/C/CompleteProof.md)，对应闭片 `P7_I00154` 与 `P7_I00092`。从[冻结基线](../Research/Conserved2400/V/Baseline.json)逐边相减得[3037/3072 闭合，35 开放，44 键，27 单键片，48 关联](../Research/Conserved2400/OpenFrontier.json)。局部有序格、真实首指数、Euler 深度在[研究结果](../Research/Conserved2400/Results.json)分栏展示，不跨域求和。

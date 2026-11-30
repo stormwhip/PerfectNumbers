@@ -4,6 +4,14 @@
 
 记 $B=10^{2400}$，$\sigma(n)=\sum_{d\mid n}d$，$I(n)=\sigma(n)/n$，$v_p(n)$ 为 $p$-赋值，$\operatorname{odd}(n)=n/2^{v_2(n)}$。以下取 $N$ 为满足 $\sigma(N)=2N$ 且 $N\le B$ 的假想奇数。由 Euler 结构，$N=q^aM^2$，其中 $q$ 为素数、$q\nmid M$ 且 $q\equiv a\equiv1\pmod4$。
 
+**Euler 截断定理（EMIT-SQUARE，本轮）。** 设 $N\le10^{2400}$ 为奇完全数，$X=31^{268}3229^{102}$，$A=\Phi_{269}(31)/3229$，$C=\Phi_{103}(3229)$，$D=AC$，$L=XD$，$s=3229$，$q^\alpha$ 为 Euler 成分。若 $q>\max(A,C)$，则 $q<10^{602}$；用 $10^{10}$ 粗度得 $q<10^{599}$，用 $10^{11}$ 粗度得 $q<10^{598}$。证明把"$q$ 必须有发射者"与"未分解非平方 $R$-粗余块的平方补齐成本"合成同一不等式：$r\mid Z\in\{A,C\}$、$c=v_r(Z)$、$k=Z/r^c\ge R$ 时 $N\ge Lq\,10^{56}R\,\mathrm{layer}\,r^{h-c}$，再由 $\operatorname{ord}_q(r)=d>1\mid h+1$ 与 $q\mid\Phi_d(r)\le(r+1)^{\varphi(h+1)}$ 逐 $(c,h,\text{square})$ 反证。外部发射者由 $2Lq^2>3B$ 给 $q<10^{446}$。[证明与码证](../Research/DualKeyBreakthrough2400/Headroom.py) · [反向独立核](../Research/DualKeyBreakthrough2400/V/HeadCheck.py)。
+
+**Euler 返流—平方补齐联合余商（本轮通用引理）。** 设已知普通精确成分之积为 $X$，$F=\sigma(X)$ 剥净其支撑后余 $A$，$N=XAH$。$(q+1)/2=tm$，$t$ 为 $S$ 部、$m$ 与 $X$ 互素，则 $m\mid H$ 且 $qAH$ 为完全平方，故 $A$ 的每个非 $q$ 奇重素数都须再整除 $H$。奇重块补齐的下界与 $m$ 的下界约束**同一个** $H$，只能取 $\max$。据此对 44 个现行精确键做批量扫描：27 键的普通前缀整数 floor 严格提高，0 键闭合。[证明](../Research/DualKeyBreakthrough2400/Theory/Proof.md) · [扫描回执](../Research/DualKeyBreakthrough2400/Theory/Scan.json) · [独立核](../Research/DualKeyBreakthrough2400/V/TheoryCheck.py)。
+
+**$(7,34)$ 第三真轴命题（本轮条件成果）。** 设 $\sigma(N)=2N$、$19\nmid N$、$v_7(N)=34$，固定 $T=77192844961$。41 个真次行上共 1253 个第三真赋值格，已排 598，余 655（逐首 93/380/182）。第三坐标集合由"真赋值下界＋首个越界＋裸单调幂尾"穷尽，故 1253 全排即闭合该键。[余域](../Research/DualKeyBreakthrough2400/Frontier.json) · [证明](../Research/DualKeyBreakthrough2400/A/Report.md) · [独立核](../Research/DualKeyBreakthrough2400/V/SevenCheck.py)。
+
+**$(31,268)$ 高次双正命题（本轮条件成果）。** 在 $\gcd(N,19\cdot7\cdot11)=1$、$31^{268}\parallel N$、$3229^{102}\parallel N$ 下，Euler 成分的 $\alpha\ge5$、$i,j>0$ 有序格由冻结 78 减至 58；逐 $\alpha=5,9,13,17,21,25$ 余 58、6、1、0、0、0，旧证已排 $\alpha\ge29$，故必 $\alpha\in\{5,9,13\}$。这只覆盖该层，不含 $\alpha=1$、单轴与原点。[精确余表](../Research/DualKeyBreakthrough2400/Literature/Euler.json) · [证明](../Research/DualKeyBreakthrough2400/Literature/Report.md)。
+
 **命题 1（当前已证明范围）。** 与八根均互素的情形满足 $\log_{10}N\ge4183.209493$，见[独立证书](../Research/Session20261122/Python/TerminalCertificate.py)。含根类共 3,072 个规范分片，已有 **3,037 个闭合，35 个开放**；开放分片含 **44 个不同的 $(p,e)$**。根 5 与根 17 的规范类均已闭合。见[逐片余集](../Research/Conserved2400/OpenFrontier.json)及[逐根分布](CurrentStatus2400.md)。
 
 **双根七指数定理。** 若 $19\nmid N$，且 $v_7(N)\in\{486,906\}$，则 $N>10^{2400}$。分别见[穷尽双枢轴全域](../Research/Conserved2400/C/CompleteProof.md)、[Euler 实际平方源的双向整数同余](../Research/Conserved2400/A/Full.md)及[独立核验](../Research/Conserved2400/V/Audit.md)。
