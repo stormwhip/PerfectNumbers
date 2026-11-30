@@ -1166,7 +1166,7 @@
     "meaning": "q>max(A,C) implies q<10^602 (frozen), 10^598 with 1e11 roughness"
    },
    "alphaOneDomain": "PR #19 register; 2251 double-positive coordinates are OLD exclusions, not a residual",
-   "singleAxis": "thresholds i>=22 or j>=10 for alpha>=5 after 63 new cells",
+   "singleAxis": "alpha>=5: i>=22 or j>=10 cleared by 63 new cells earlier; 1/12 retention now leaves i<=14 or j<=6 (20 cells, V signed), and alpha>=9 leaves i<=13 or j<=5",
    "alphaOneScreening": {
     "total": 27068,
     "excluded": 2722,
@@ -1210,8 +1210,12 @@
     },
     "singleAxis": {
      "remaining": 369,
-     "highQuote": 20,
-     "meaning": "(268,101) axes, envelope not per-alpha feasible count"
+     "highVerified": {
+      "alpha5": 20,
+      "alpha9Envelope": 18,
+      "meaning": "alpha=5 leaves i<=14 or j<=6 (20 cells); alpha>=9 leaves i<=13 or j<=5 (18, envelope). V signed both by reverse CRT plus direct power comparison, so the all-high single-axis projection is 20, not 27"
+     },
+     "meaning": "(268,101) axes; 369 is the alpha=1 envelope, not a per-alpha feasible count"
     },
     "origin": {
      "remaining": 1

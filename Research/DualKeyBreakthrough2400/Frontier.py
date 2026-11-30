@@ -98,7 +98,8 @@ def thirty_one():
                 eulerCutoff={'R_1e8': 602, 'R_1e10': 599, 'R_1e11': 598,
                              'meaning': 'q>max(A,C) implies q<10^602 (frozen), 10^598 with 1e11 roughness'},
                 alphaOneDomain='PR #19 register; 2251 double-positive coordinates are OLD exclusions, not a residual',
-                singleAxis='thresholds i>=22 or j>=10 for alpha>=5 after 63 new cells',
+                singleAxis='alpha>=5: i>=22 or j>=10 cleared by 63 new cells earlier; 1/12 retention now '
+                           'leaves i<=14 or j<=6 (20 cells, V signed), and alpha>=9 leaves i<=13 or j<=5',
                 alphaOneScreening=dict(
                     total=27068, excluded=2722, frozenExcluded=2251, netNew=471,
                     remaining=24346, sizeLayer=2599, windowLayerNet=123,
@@ -120,8 +121,15 @@ def thirty_one():
                     alphaGe5DoublePositive=dict(remaining=25, byAlpha={'5': 25, '9': 2, '13': 1},
                                                 note='contained in the alpha=1 residual; not added'),
                     alphaOneDoublePositive=dict(excluded=2722, remaining=24346),
-                    singleAxis=dict(remaining=369, highQuote=20,
-                                    meaning='(268,101) axes, envelope not per-alpha feasible count'),
+                    singleAxis=dict(remaining=369,
+                                    highVerified=dict(alpha5=20, alpha9Envelope=18,
+                                                      meaning='alpha=5 leaves i<=14 or j<=6 (20 cells); '
+                                                              'alpha>=9 leaves i<=13 or j<=5 (18, envelope). '
+                                                              'V signed both by reverse CRT plus direct power '
+                                                              'comparison, so the all-high single-axis '
+                                                              'projection is 20, not 27'),
+                                    meaning='(268,101) axes; 369 is the alpha=1 envelope, not a per-alpha '
+                                            'feasible count'),
                     origin=dict(remaining=1),
                     distinctProjection=dict(remaining=24716,
                                             meaning='(i,j) projection 24346+369+1; the alpha>=5 layer is '

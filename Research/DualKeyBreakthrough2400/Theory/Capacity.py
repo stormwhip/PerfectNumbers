@@ -8,7 +8,7 @@ from Joint import lifts,p,s,A,C,X,product,vc
 from Internal import rt
 R=10**11+1
 
-def audit(f,cap=300000,box_mode=False,cross_mode=False):
+def audit(f,cap=300000,box_mode=False,cross_mode=False,section=(0,1)): 
  from ReciprocalBox import box
  from Crossing import cross
  cases=[];queries=0;defer=[];stats=[0,0,0]
@@ -44,7 +44,8 @@ def audit(f,cap=300000,box_mode=False,cross_mode=False):
     else:
      for y in range(lo,hi+1,M):assert Z%y**c
     cases.append(min(n,nk))
- for t,xs in [(1,[0]),*lifts(p,3,268)]:
+ for ix,(t,xs) in enumerate([(1,[0]),*lifts(p,3,268)]):
+  if ix%section[1]!=section[0]:continue
   for z,ys in vc:
    m=t*z;inv=pow(t,-1,z)
    for x,y in product(xs,ys):check(x+t*((y-x)*inv%z),m,2)
