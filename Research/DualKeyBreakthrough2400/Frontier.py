@@ -155,6 +155,35 @@ def main():
                          singleton=led['SingletonShards'], links=led['Links']),
         registeredConditionalEntries=0, conditionalOverlay='Results.json',
         targetKeys={'7,34': target, '31,268': thirty_one()},
+        perKeyRegisters={
+            '3,6': dict(status='NON_CLOSED', unit='branch cells',
+                        note='five historical branches; B256/B156 free high Euler cleared (floors 2459/2527); '
+                             'B2-150 804 exterior-only cells j>=39, B156 2450 exterior-only 20<=j<=45, '
+                             'B102/108 heights 273/265; first value 2 open', paths=['B/36/Report.md']),
+            '19,30': dict(status='NON_CLOSED', unit='live cells', total=214, excluded=4, remaining=210,
+                          note='4 open first values {1,2,12,18}; square-completion lemma closes '
+                               '(1,106),(12,140),(18,104),(18,105); 210 cells registered cell by cell',
+                          paths=['E/Report.md', 'E/Domain.json', 'E/Closure.json']),
+            '19,46': dict(status='NON_CLOSED', unit='layers',
+                          note='q6: 181/238 unconditional, 57 left; q10: 1899/3834, 1935 left; '
+                               'q12: 222 linear layers; price layers only for alpha>=5',
+                          paths=['F/Report.md']),
+            '31,2': dict(status='NON_CLOSED', unit='second-level cells', total=962, excluded=380, remaining=582,
+                         note='per-first floors 1220-2041 plus h=172 (2404) and h=280 (2401); V full '
+                              'coverage not yet signed so no key or shard is claimed',
+                         paths=['Literature/Root31x2.md', 'Literature/Root31Frozen.json']),
+            '3,12': dict(status='NON_CLOSED', unit='branches A/B/C',
+                         note='branch B provably not closable by the size/price route (b free); C branch '
+                              'price excludes only alpha>=5',
+                         paths=['G/Full.md', 'G/36/Full.md']),
+            '7,12': dict(status='NON_CLOSED', unit='true prefixes', total=514, excluded=441, remaining=73,
+                         note='291+13+118 whole forests plus 19 by the next true axis; the 1196 fourth '
+                              'indices come from 153 open parents and are never added; singleton shard '
+                              'P7_I00005 stays open',
+                         paths=['A/Next712/Report.md', 'A/Next712/Residual.json']),
+            '11,48': dict(status='NON_CLOSED', unit='first values', note='first value v_t=4 closed (19->17); '
+                                                                        'v_t=12,16 remain; shares P11_I00002 with (11,6)',
+                          paths=['B/Partial1148.md'])},
         statusLegend=dict(PROVED_FULL_KEY='whole canonical key proved',
                           VERIFIED_CONDITIONAL='exact sub-domain, independently checked',
                           PROVED_GENERAL_LEMMA='statement with hypotheses and proof',
