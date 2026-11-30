@@ -13,7 +13,7 @@ $S=\operatorname{odd}(\sigma(X))$，$D=\operatorname{nonsupport}(S,X)=S/\gcd(S,X
 3. 结合唯一 Euler 位置与返流商约束（$q$ 由普通行 $r^f$ 发射时 $(q+1)/2$ 的 $X$-互素部分 $m\mid H$，取 $\operatorname{lcm}$）得
 $$N\ \ge\ X\cdot A\cdot h,\qquad h=\min\{\mathcal B,\ \min_{r}\max(\mathcal B/r,\operatorname{lcm}(\mathcal N/r,m_r)),\ \min_i\max(\mathcal B/c_i,m_i)\},$$
 其中 $c_i=b_i$ 或 $a_i$，$\mathcal B=\prod_{\text{奇重小素}}r\cdot\prod_i c_i$。
-**证明。** $F\sigma(q^\alpha)\mid2N$ 逐列扣除给出 $A$ 的非 $q$ 奇重素因子全部进入 $H$；$R$-粗非平方块的奇重素因子阶恰为 $d_i$，故 $\equiv1\pmod{2d_i}$，于是 1、2 成立；Euler 只可能在至多一个位置，其余下界同时成立，取最小即 3。$\square$
+**证明。** $F\sigma(q^\alpha)\mid2N$ 逐列扣除给出 $A$ 的非 $q$ 奇重素因子全部进入 $H$；$R$-粗非平方块的奇重素因子在剥去所有可能的异常素因子（包括整除 $d_i$ 的素数）后，阶恰为 $d_i$，故 $\equiv1\pmod{2d_i}$，于是 1、2 成立；Euler 只可能在至多一个位置，其余下界同时成立，取最小即 3。$\square$
 **实例。** 43 个现行精确键：$R=10^8$（算术级数试除证书）、$M=10^7$；**28/43 键 floor 严格提高**（冻结 27/44），最大 $+21$（$(19,32):94\to115$），0 键闭合。证书 `Theory/certs/Scan2.json`；V 逐字段独立复算 PASS。
 
 ## 2. 引理 B（Euler-位置分支平方补齐）
@@ -21,10 +21,10 @@ $$N\ \ge\ X\cdot A\cdot h,\qquad h=\min\{\mathcal B,\ \min_{r}\max(\mathcal B/r,
 $$N\ \ge\ X\cdot D\cdot\prod_{\text{该支奇重非 Euler}}(r)\cdot\prod_{\text{该支根}} r^{e_r-v_r(D)}.$$
 分支下界取最小是完整下界。
 **证明。** Euler 唯一定义给出分支覆盖；偶指数补齐是 $\sigma(N)=2N$ 的必要条件（$v_r(\sigma(N))=v_r(N)$）。$\square$
-**实例。** $(19,30)$ 的 214 个活格：4 格（冻结）→ **24 格**严格 $>10^{2400}$，余 190（最近缺口 1 bit）；证书 `Keys1930/certs/closed.json`，作者 `Verify1930.py` exit 0，V 独立复算 18 格版本 PASS。
+**实例。** $(19,30)$ 的 214 个活格：4 格（冻结）→ **37 格**严格 $>10^{2400}$，余 177；证书 `Keys1930/certs/closed.json`，作者回放和 V 终版独立复算均通过。
 
 ## 3. 引理 C（圆分残块新根增强）
-**陈述。** 设 $r$ 为 $\varphi_d(t)$（$t$ 为已固定真前缀中的素底）残块中的素因子，且 $r$ 确实整除该残块（精确整除）、$r$ 经素证。则 $r\mid N$。在冻结 `Compose.Forest` 中把 $r$ 作单所有者根：$v_D(r)=1$ 时，普通（非 Euler）指数 $e_r\ge2$，森林对 $r$ 的计价由 $D$ 中的 $r^1$ 变为 $r^{e_r}\cdot\operatorname{odd}(\sigma(r^{e_r}))/\text{已剥}$, 净增益至少 $r^{e_r-1}\ge r$；若 $r\equiv3\pmod4$ 则 $r$ 不能是 Euler，恒有 $e_r$ 偶，净增益 $\ge r^3$（取 $e_r=2$ 的 $\sigma(r^2)/\text{已剥}$ 保守部分）。
+**陈述。** 设 $r$ 为 $\varphi_d(t)$（$t$ 为已固定真前缀中的素底）残块中的素因子，且 $r$ 确实整除该残块（精确整除）、$r$ 经素证。则 $r\mid N$。在冻结 `Compose.Forest` 中把 $r$ 作单所有者根：$v_D(r)=1$ 时，普通（非 Euler）指数 $e_r\ge2$，森林对 $r$ 的计价由 $D$ 中的 $r^1$ 变为 $r^{e_r}\cdot\operatorname{odd}(\sigma(r^{e_r}))/\text{已剥}$, 净增益至少 $r^{e_r-1}\ge r$；若 $r\equiv3\pmod4$，则 $e_r$ 为偶数。$e_r\ge4$ 时，素幂增益至少为 $r^3$。$e_r=2$ 时，只有在验证 $\sigma(r^2)$ 的尚未计价部分至少为 $r^2$ 后，才能使用同一增益；也可对此支直接给出逐格下界。
 **证明。** 真实整除 + 素证 ⇒ $r\mid\sigma(t^h)\mid2N$（$t^h$ 为精确前缀素幂），$r$ 奇 ⇒ $r\mid N$；Euler 奇指数限制给出指数下界；`Compose.Forest` 只对真实整除的边计价（冻结内核）。$\square$
 **实例。** $(19,46)$ $q^6$：57→**45** 无条件余格（12 格闭合，下界 $10^{2401}$–$10^{2678}$）；含 3 条 209/261/311-bit ECPP 链。证书 `Batch/certs/cert46_q6_closed.json`；`VerifyBatch.py` exit 0。
 
@@ -33,7 +33,7 @@ $$N\ \ge\ X\cdot D\cdot\prod_{\text{该支奇重非 Euler}}(r)\cdot\prod_{\text{
 $$r^{d-1}\ \le\ \operatorname{cap}:=\frac{B}{3^{856}\,q\,M[k]}$$
 （$M[k]$ 为冻结 3-单位 tariff）。对每个可行 $d$，模 $q$ 的精确 $d$ 阶元只落在 $\varphi(d)$ 个规范残类；若所有残类都给出 $>|\operatorname{cap}^{1/(d-1)}|$ 的最小代表（且 $\operatorname{cap}^{1/(d-1)}<q$），则该 $(m,s)$ 声明窗无发射者。
 **证明。** 阶整除与尺寸界来自冻结定理；残类覆盖由有限域乘法群结构（$\mathbb F_q^\times$ 循环，$d\mid q-1$）；$\operatorname{cap}^{1/(d-1)}<q$ 保证残类枚举是全部可能 $r$。$\square$
-**实例。** $(3,856)$ E3/外 Euler/$\alpha=1$/$680\le s\le856$ 内 $m\le1001$ 的 **214 个不同素幸存者**全部无发射者（168 个所有阶共 131484 残类超界；47 个无可行阶；$(17,827)$ 的 6 个 7 阶残类 396 位 > 242 位界）。整键仍 `NON_CLOSED`（内部 Euler、$\alpha\ge3$、$m>1001$ 未覆盖）。证书 `Keys3/certs/Emitter856Orders.json`；`Verify3.py` PASS。
+**实例。** $(3,856)$ E3/外 Euler/$\alpha=1$/$680\le s\le856$ 内 $m\le1001$ 的 **214 个不同素幸存者**全部无发射者（167 个所有阶共 131478 个不同残类超界；47 个无可行阶；$(17,827)$ 的 6 个 7 阶残类 396 位 > 242 位界）。整键仍 `NON_CLOSED`（内部 Euler、$\alpha\ge3$、$m>1001$ 未覆盖）。证书 `Keys3/certs/Emitter856Orders.json`；`Verify3.py` PASS。
 
 ## 5. 状态边界（防止误读）
 - 本轮**无** `PROVED_FULL_KEY`、**无**新闭片；所有上述结论均为精确子域/格/窗的 `VERIFIED_CONDITIONAL` 或引理实例，**不可相互相加**（不同 $\alpha$、不同首值、不同层、不同键）。
@@ -44,6 +44,6 @@ $$r^{d-1}\ \le\ \operatorname{cap}:=\frac{B}{3^{856}\,q\,M[k]}$$
 ## 6. 复验
 ```text
 python -I -S -B -X int_max_str_digits=0 Research/FlashOvernight2400/Verify.py           # fast: ledger + declared fast verifiers
-python -I -S -B -X int_max_str_digits=0 Research/FlashOvernight2400/Verify.py --full    # + theory/batch-price/V chains
+python -I -S -B -X int_max_str_digits=0 Research/FlashOvernight2400/Verify.py --full    # + theory/batch-price and frozen baseline fast replay
 ```
 各子目录另有 `VerifyX.py`；V 的独立入口 `V/VerifyAll.py`（`--fast` 跳过慢窗抽样）。

@@ -46,6 +46,103 @@ UNIFIED_EVENING_LEGACY = ROOT / "Records/UnifiedEveningLegacyPaths.txt"
 # No exemption for directories, Python programs, new unregistered files, or links.
 CONSERVED_PACKET_NAMES = ROOT / "Records/ConservedPacketPaths.txt"
 
+# Exact paths published by PR #21. Numeric directories and case identifiers
+# are addressed by the proof packets and replay programs; renaming them would
+# require migrating their frozen dependencies. No other path is exempt, and
+# all local Markdown links (including those in this packet) are still checked.
+FLASH_OVERNIGHT_PACKET_NAMES = ROOT / "Records/FlashOvernightFrozenPaths.txt"
+DUAL_KEY_ROOT = "Research/DualKeyBreakthrough2400/"
+DUAL_KEY_FROZEN_PATHS = frozenset(DUAL_KEY_ROOT + name for name in (
+    "B/36/Atoms.py",
+    "B/36/BindHeights-102.json",
+    "B/36/BindHeights-108.json",
+    "B/36/BindHeights.py",
+    "B/36/Branch2.py",
+    "B/36/DeepSource.py",
+    "B/36/EqualCube73.py",
+    "B/36/EulerHead.py",
+    "B/36/EulerSmallPrice.py",
+    "B/36/Exterior156.json",
+    "B/36/Exterior156.py",
+    "B/36/FermatJoint.py",
+    "B/36/Heights-102.json",
+    "B/36/Heights-108.json",
+    "B/36/High156.py",
+    "B/36/HighJoint-102.json",
+    "B/36/HighJoint-108.json",
+    "B/36/HighJoint.py",
+    "B/36/HighTwo-102.json",
+    "B/36/HighTwo-108.json",
+    "B/36/HighTwo.py",
+    "B/36/Inner-150-39.json.gz",
+    "B/36/Inner-150-45.json.gz",
+    "B/36/Inner-256-80.json.gz",
+    "B/36/Inner150.py",
+    "B/36/Internal156.json.gz",
+    "B/36/Internal156.py",
+    "B/36/Joint156.json",
+    "B/36/Joint156.py",
+    "B/36/LateHeights-102.json",
+    "B/36/LateHeights-108.json",
+    "B/36/LateHeights.py",
+    "B/36/Linear-150-8-K18.json",
+    "B/36/Linear-150-8.json",
+    "B/36/Linear-256-11-K18.json",
+    "B/36/Linear-256-11.json",
+    "B/36/Linear-256-6-K18.json",
+    "B/36/Linear.py",
+    "B/36/LinearFast.py",
+    "B/36/LinearProof.md",
+    "B/36/Local-150-8-45-Tax.json",
+    "B/36/Local-150-8-45.json",
+    "B/36/Local-256-11-80-Tax.json",
+    "B/36/Local-256-11-80.json",
+    "B/36/Local-256-6-80-Tax.json",
+    "B/36/LocalBlocks.py",
+    "B/36/Orders-150.json",
+    "B/36/Orders-256.json",
+    "B/36/Outer156.json",
+    "B/36/Premium36.py",
+    "B/36/Priced256.py",
+    "B/36/Proof156.md",
+    "B/36/Proof256.md",
+    "B/36/ProofHighTwo.md",
+    "B/36/R150/Tariff8.json.gz",
+    "B/36/Reserve256.py",
+    "B/36/Residuals.json",
+    "B/36/Results.md",
+    "B/36/Role156.json",
+    "B/36/Role156.py",
+    "B/36/SetDifference.py",
+    "B/36/SmallEuler.py",
+    "B/36/SmallPrice-102.json",
+    "B/36/SmallPrice-108.json",
+    "B/36/SplitFraction.py",
+    "B/36/TargetPrime.py",
+    "B/36/Tariff.py",
+    "B/36/Tariff11.json.gz",
+    "B/36/Tariff6.json.gz",
+    "B/36/Verify.py",
+    "B/36/WitnessBounds.py",
+    "B/Ecpp-4-4.json",
+    "B/Ecpp-4-6.json",
+    "B/Grow-4-4.json",
+    "B/Grow-4-6.json",
+    "G/36/Analyze.py",
+    "G/36/Certificate.json",
+    "G/36/Full.md",
+    "G/36/Verify.py",
+    "Literature/Root31Coupled101_51.json",
+    "Literature/Root31Coupled25_13.json",
+    "Literature/Root31Coupled3_2.json",
+    "Literature/Root31Coupled47_24.json",
+    "Literature/Root31Coupled61_31.json",
+    "Literature/Root31Vector101_51.json",
+    "Literature/Root31Vector25_13.json",
+    "Literature/Root31Vector47_24.json",
+    "PR_BODY.md",
+))
+
 
 def tracked_files() -> list[str]:
     proc = subprocess.run(
@@ -91,9 +188,19 @@ def main() -> int:
         while parent and parent not in published:
             published.add(parent)
             parent = dirname(parent)
+    flash_overnight_legacy = {
+        path for path in FLASH_OVERNIGHT_PACKET_NAMES.read_text(encoding="utf-8").splitlines()
+        if path and not path.startswith("#")
+    }
+    assert all(p.startswith("Research/FlashOvernight2400/") and p in published
+               for p in flash_overnight_legacy)
     for rel in paths:
+        if rel in flash_overnight_legacy:
+            continue
         segments = rel.split("/")
         for idx, segment in enumerate(segments):
+            if rel in DUAL_KEY_FROZEN_PATHS:
+                continue
             if segment in PLATFORM_PARTS and (
                 segment != "workflows" or (idx > 0 and segments[idx - 1] == ".github")
             ):

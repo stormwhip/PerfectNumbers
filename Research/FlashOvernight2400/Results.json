@@ -285,7 +285,7 @@
    "method": "Euler-position branched square completion + per-cell witness-driven Compose.Forest growth (all nodes < 2^64 deterministic primes)",
    "certificate": "Keys1930/certs/closed.json",
    "verifier": "Keys1930/Verify1930.py",
-   "verification": "author Verify1930 exit 0 (0.5 s): 214-cell rebuild, 37 closed cells each with Forest integer bound >10^2400, 177-cell remainder",
+   "verification": "Author replay and final V independent replay PASS for all 37 closed cells and the 177-cell residual set; see V/Verification.md §5.",
    "notes": "closest remaining gaps: 18_102 79 bit, 12_110 90, 1_96 106, 18_86 152; obstacles: shared C_18 (2276 bit) no ECM factor in 300 s; small-h f=2/f=1 cells have tiny base"
   },
   {
@@ -327,7 +327,12 @@
    "method": "reserve layers 1/10 (dual analytic kernels) and 1/11 (pure exact enumeration)",
    "certificate": "Theory/certs/Capacity10.json, Capacity11.json",
    "verifier": "Theory/VerifyTheory.py",
-   "verification": "author replay PASS (1105.8 s; V rerun PASS 995 s); V independent PASS on window counts and residual sets; 1/10 layer uses frozen CANDIDATE analytic kernels -> double-kernel cross-check only, no independent signature; 1/9 exploratory is CANDIDATE_UNVERIFIED and not claimed"
+   "verification": "author replay PASS (1105.8 s; V rerun PASS 995 s); V independent PASS on window counts and residual sets; 1/10 layer uses frozen CANDIDATE analytic kernels -> double-kernel cross-check only, no independent signature; 1/9 exploratory is CANDIDATE_UNVERIFIED and not claimed",
+   "candidateLayers": [
+    "retention10",
+    "intersection",
+    "exploratoryRetention9_CANDIDATE"
+   ]
   },
   {
    "key": "31,268",
@@ -555,12 +560,12 @@
    "status": "PROVED_GENERAL_LEMMA (instance verified)",
    "statement": "At most one =1 mod 4 prime with odd exponent in D can be the Euler prime; splitting on that position and computing the square-completion/forest bound separately yields a strictly sharper per-cell bound than a single uniform Euler discount.",
    "file": "Keys1930/Proof.md",
-   "instances": "(19,30): 4 -> 24 of 214 cells strictly above 10^2400"
+   "instances": "(19,30): 4 -> 37 of 214 cells strictly above 10^2400; V/Verification.md §5 records the final independent replay."
   },
   {
    "name": "cyclotomic residual new-root forest augmentation",
-   "status": "PROVED_GENERAL_LEMMA (instance verified)",
-   "statement": "A certified prime divisor r of a cyclotomic residual block that is a genuine forced prime of N becomes a single-owner forest root; when v_D(r)=1 and r=3 mod 4 the frozen Compose.Forest lower bound gains at least r^3 rigorously.",
+   "status": "VERIFIED_CONDITIONAL",
+   "statement": "A certified forced prime divisor r can be introduced as a single-owner forest root. If v_D(r)=1 and r=3 mod 4, exponents e_r>=4 give a gain of at least r^3 from the prime power alone. For e_r=2 an additional factor of at least r^2 must be certified after removing existing credits, or replaced by a direct certified bound. The stated batch is checked cell by cell.",
    "file": "Batch/Proof46.md",
    "instances": "(19,46) q^6: 12 cells closed"
   },
@@ -647,7 +652,7 @@
    "frozen baseline full chain (DualKey V/Verify.py --full) exit 0",
    "Lemma I 43-key recomputation field-by-field incl. independent primorial-gcd R-roughness proof",
    "(31,268) 1/10 and 1/11 window counts and residual sets 15/1/1, 19/2/1 (1/10 CANDIDATE analytic kernels boundary noted)",
-   "(19,30) 24-closed version PASS (author later extended to 37/177, pending V rerun)",
+   "(19,30) 37 closed / 177 remaining on the full 214-cell domain: final independent receipt PASS",
    "(19,46) q^6 12 closed cells independently rebuilt (57=12+45); q^10 conditional layer author-replayed",
    "(3,856) independent PASS: 214 distinct survivors, 131478 residue classes, Lucas proofs, primitive-emitter exclusions",
    "(7,12) 11 certificates independent recomputation PASS (319 = 11 + 308)",
@@ -655,7 +660,7 @@
   ],
   "partial_or_failed": [
    "Keys11 (11,48): PARTIAL - 31/32 cell verdicts agree but 6 consistency checks fail; NOT accepted; see Targets entry and V/keys11_indep.log",
-   "V/VerifyAll.py --fast includes the Keys11 stage when Keys11/Residual.json exists and is therefore expected to FAIL until the author packet is fixed; all other stages pass independently"
+   "The recorded VerifyAll --fast run is not a complete PASS. Its log includes the Keys11 failures and a Keys3 schema mismatch; see per-stage receipts in V/Verification.md."
   ],
   "found_defects": [
    "(7,12) Verify712.py missing results.append -> wrong Residual2 (reported by lead, fixed by author)",

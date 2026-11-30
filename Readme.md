@@ -10,9 +10,11 @@
 
 | 规范分片 | 已闭合 | 开放 | 开放精确键 | 单键开放分片 |
 |---:|---:|---:|---:|---:|
-| 3072 | 3037 | 35 | 44 | 27 |
+| 3072 | 3037 | 35 | 43 | 28 |
 
-规范 [(7,906)](Research/Conserved2400/A/Full.md) 和 [(7,486)](Research/Conserved2400/C/CompleteProof.md) 的完整证明分别清空 `P7_I00154` 和 `P7_I00092`；见[现行逐片余集](Research/Conserved2400/OpenFrontier.json)。本轮的[联合供给研究](Research/Conserved2400/Report.md)、[分域统计](Research/Conserved2400/Results.json)与[独立验收](Research/Conserved2400/V/Audit.md)单列条件域进展，不据局部排除改写分片数。
+PR #21 完整排除 $(7,34)$；该键涉及的两片仍有其他待证键。[现行逐片余集](Research/FlashOvernight2400/OpenFrontier.json)保留 35 个开放分片。PR #22 推进条件域，整键与闭片增量均为零。详见[合并审阅](Research/FlashOvernight2400/MergeReview.md)。
+
+规范 [(7,906)](Research/Conserved2400/A/Full.md) 和 [(7,486)](Research/Conserved2400/C/CompleteProof.md) 的完整证明分别清空 `P7_I00154` 和 `P7_I00092`；见[PR #20 冻结余集](Research/Conserved2400/OpenFrontier.json)。本轮的[联合供给研究](Research/Conserved2400/Report.md)、[分域统计](Research/Conserved2400/Results.json)与[独立验收](Research/Conserved2400/V/Audit.md)单列条件域进展，不据局部排除改写分片数。
 
 [PR #19 的整键证明](Research/JointFrontier2400/Agents/A/Proof.md)完整排除 $(19,432)$，闭合 `P19_I00082`；当时的统计见[PR #19 逐片余集](Research/JointFrontier2400/OpenFrontier.json)。[联合研究报告](Research/JointFrontier2400/Report.md)列出条件结果及独立审阅。此前[根十九 358 证明](Research/Root19x358/Proof.md)完整排除 $(19,358)$，闭合 `P19_I00070`。PR #17 完整排除 $(19,222),(19,276)$，各清空一片；历史 867 条条件记录与 3 条完整键记录保留于[冻结账本](Research/AstraFinalAfternoon2400/Results.json)，新条件按独立作用域登记。
 
