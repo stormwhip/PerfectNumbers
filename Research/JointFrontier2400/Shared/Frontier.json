@@ -1,0 +1,2225 @@
+{
+  "baseline": "54c149443ca2260de1838bf0aa412b3c31555ba2",
+  "kind": "input, not updated results",
+  "matrix_reference": "Research/UnifiedEvening2400/Matrix/Current.json (references relative to UnifiedEvening2400)",
+  "rows": [
+    {
+      "key": [
+        3,
+        6
+      ],
+      "shards": [
+        "P3_I00005"
+      ],
+      "forbidden": [
+        19,
+        7,
+        11,
+        31,
+        13
+      ],
+      "cyclotomic_indices": [
+        7
+      ],
+      "known_small_valuations": {
+        "1093": 1
+      },
+      "root_output_prime": true,
+      "roadblock": null,
+      "method_classes": "PA",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "首值 2/156/256；2 下 v398581=102/108/150，156 下 v2035349=46。",
+      "conditional_refs": [
+        "D/H4/Root3Theorem.md",
+        "D/README.md"
+      ],
+      "frozen_evidence_ids": [
+        "3-6-2-150-euler-high",
+        "3-6-2-150-euler-linear-cells",
+        "3-6-156-46-linear-cells",
+        "3-6-256-linear-high"
+      ],
+      "current_note": "H=2 排尽；不更新整键。",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        3,
+        12
+      ],
+      "shards": [
+        "P3_I00007"
+      ],
+      "forbidden": [
+        19,
+        7,
+        11,
+        31,
+        13
+      ],
+      "cyclotomic_indices": [
+        13
+      ],
+      "known_small_valuations": {
+        "797161": 1
+      },
+      "root_output_prime": true,
+      "roadblock": null,
+      "method_classes": "PA",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "首值 1/96；1 下 v398581=102/108；66 已闭，三终端仍各有子条件。",
+      "conditional_refs": [
+        "D/H4/Root3Theorem.md",
+        "Lattice/SmallKeys/README.md",
+        "D/README.md"
+      ],
+      "frozen_evidence_ids": [
+        "3-12-1-108-three-units"
+      ],
+      "current_note": "H=2 排尽；不更新整键。",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        3,
+        856
+      ],
+      "shards": [
+        "P3_I00149"
+      ],
+      "forbidden": [
+        19,
+        7,
+        11,
+        31,
+        13
+      ],
+      "cyclotomic_indices": [
+        857
+      ],
+      "known_small_valuations": {},
+      "root_output_prime": false,
+      "roadblock": {
+        "table_line": 32,
+        "t2300_line": 24878,
+        "sigma_over_C": 1,
+        "mwrb_line_weight": "5 / 4457944"
+      },
+      "method_classes": "A",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "外部一次 Euler 的小乘子窗口 m=1,5,17 仅余 (17,827)；不是所有乘子、位置的余域。",
+      "conditional_refs": [
+        "EmitterOrder.py",
+        "E/EulerSource.md",
+        "E/Deep3/Proof.md",
+        "E/Deep3/Result.json",
+        "D/README.md"
+      ],
+      "frozen_evidence_ids": [
+        "3-856-source-outside-root-sigma",
+        "3-856-source-inside-root-sigma",
+        "3-856-e3-alpha1-m1m5m17"
+      ],
+      "current_note": "E3 所有 m 排深度 680–723（44 层）；内发射底余 s≥724，外发射底余 s≥732，各至 856，再交源阶／同余／有限乘子排除。",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        7,
+        4
+      ],
+      "shards": [
+        "P7_I00002"
+      ],
+      "forbidden": [
+        19
+      ],
+      "cyclotomic_indices": [
+        5
+      ],
+      "known_small_valuations": {
+        "2801": 1
+      },
+      "root_output_prime": true,
+      "roadblock": null,
+      "method_classes": "L",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "A=2801 为素，先序缺 19；首值须包括潜在 Euler 奇次。",
+      "conditional_refs": [
+        "B/Cross.py",
+        "D/README.md"
+      ],
+      "frozen_evidence_ids": [],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        7,
+        6
+      ],
+      "shards": [
+        "P7_I00003"
+      ],
+      "forbidden": [
+        19
+      ],
+      "cyclotomic_indices": [
+        7
+      ],
+      "known_small_valuations": {
+        "29": 1,
+        "4733": 1
+      },
+      "root_output_prime": false,
+      "roadblock": null,
+      "method_classes": "L",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "A=29·4733；先序缺 19，两个底的奇次资格不能同时消费。",
+      "conditional_refs": [
+        "B/Cross.py",
+        "D/README.md"
+      ],
+      "frozen_evidence_ids": [],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        7,
+        10
+      ],
+      "shards": [
+        "P7_I00004"
+      ],
+      "forbidden": [
+        19
+      ],
+      "cyclotomic_indices": [
+        11
+      ],
+      "known_small_valuations": {
+        "1123": 1,
+        "293459": 1
+      },
+      "root_output_prime": false,
+      "roadblock": null,
+      "method_classes": "L",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "A=1123·293459；两者均为普通底，仍须真赋值与入流配合。",
+      "conditional_refs": [],
+      "frozen_evidence_ids": [],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        7,
+        12
+      ],
+      "shards": [
+        "P7_I00005"
+      ],
+      "forbidden": [
+        19
+      ],
+      "cyclotomic_indices": [
+        13
+      ],
+      "known_small_valuations": {},
+      "root_output_prime": true,
+      "roadblock": null,
+      "method_classes": "P",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "首值 {12,42}；12 下 T 的指数 2，42 下 v173 为 2、6、10。",
+      "conditional_refs": [
+        "B/Seven12.py",
+        "B/Phase2.md",
+        "Pivots/7-12.json"
+      ],
+      "frozen_evidence_ids": [
+        "7-12-12-T2-10-forest",
+        "7-12-12-T2-16-forest",
+        "7-12-12-T2-22-forest",
+        "7-12-42-160-forest",
+        "7-12-42-162-forest",
+        "7-12-42-164-forest",
+        "7-12-42-168-forest",
+        "7-12-42-170-forest",
+        "7-12-42-174-forest",
+        "7-12-42-178-forest",
+        "7-12-42-186-forest",
+        "7-12-42-188-forest",
+        "7-12-42-194-forest",
+        "7-12-12b-64",
+        "7-12-12b-66",
+        "7-12-12b-68",
+        "7-12-12b-70",
+        "7-12-12b-72",
+        "7-12-12b-74",
+        "7-12-12b-76",
+        "7-12-12b-84",
+        "7-12-12b-86",
+        "7-12-12b-88",
+        "7-12-12b-90",
+        "7-12-12b-92",
+        "7-12-12b-94",
+        "7-12-12b-98",
+        "7-12-12b-100",
+        "7-12-12b-102",
+        "7-12-12b-104",
+        "7-12-12b-108",
+        "7-12-12b-110",
+        "7-12-12b-112",
+        "7-12-12b-114",
+        "7-12-12b-116",
+        "7-12-12b-118",
+        "7-12-12b-122",
+        "7-12-12b-128",
+        "7-12-12b-132",
+        "7-12-12b-134",
+        "7-12-12b-140",
+        "7-12-12b-142",
+        "7-12-12b-144",
+        "7-12-12b-146",
+        "7-12-12b-152",
+        "7-12-12b-154",
+        "7-12-c-0-forest",
+        "7-12-c-1-forest",
+        "7-12-c-2-forest",
+        "7-12-c-3-forest",
+        "7-12-c-4-forest",
+        "7-12-c-5-forest",
+        "7-12-c-6-forest",
+        "7-12-c-7-forest",
+        "7-12-c-8-forest",
+        "7-12-c-9-forest",
+        "7-12-c-10-forest",
+        "7-12-c-11-forest",
+        "7-12-c-12-forest",
+        "7-12-d-0-forest",
+        "7-12-d-1-forest",
+        "7-12-d-2-forest",
+        "7-12-d-3-forest",
+        "7-12-d-4-forest",
+        "7-12-d-5-forest",
+        "7-12-d-6-forest",
+        "7-12-d-7-forest",
+        "7-12-d-8-forest",
+        "7-12-d-9-forest",
+        "7-12-d-10-forest",
+        "7-12-d-11-forest",
+        "7-12-d-12-forest",
+        "7-12-e-0-forest",
+        "7-12-e-1-forest",
+        "7-12-e-2-forest",
+        "7-12-first42-18-wave2",
+        "7-12-first42-24-wave2",
+        "7-12-first42-190-wave2",
+        "7-12-first42-166-wave2",
+        "7-12-first42-150-wave2",
+        "7-12-first42-42-wave2",
+        "7-12-first42-48-wave2",
+        "7-12-first42-40-wave2",
+        "7-12-first42-58-wave2",
+        "7-12-first42-16-wave2",
+        "7-12-first42-36-wave2",
+        "7-12-first42-78-wave2",
+        "7-12-first42-106-wave2",
+        "7-12-first42-1-wave2",
+        "7-12-first42-8-wave2",
+        "7-12-first42-12-wave2",
+        "7-12-first42-30-wave2",
+        "7-12-first42-4-wave2",
+        "7-12-q42-h6-3x0",
+        "7-12-q42-h10-3x0",
+        "7-12-q42-h6-3x2",
+        "7-12-q42-h6-3x4",
+        "7-12-q42-h2-3x4",
+        "7-12-q42-h6-3x6",
+        "7-12-q42-h2-3tail",
+        "7-12-q42-h6-3tail",
+        "7-12-q42-h10-3tail"
+      ],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        7,
+        16
+      ],
+      "shards": [
+        "P7_I00006"
+      ],
+      "forbidden": [
+        19
+      ],
+      "cyclotomic_indices": [
+        17
+      ],
+      "known_small_valuations": {
+        "14009": 1
+      },
+      "root_output_prime": false,
+      "roadblock": null,
+      "method_classes": "P",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "首枢轴 2767631689；旧森林并裸幂尾，并减 Gemini 后补 85、102、108。",
+      "conditional_refs": [],
+      "frozen_evidence_ids": [],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        7,
+        18
+      ],
+      "shards": [
+        "P7_I00007"
+      ],
+      "forbidden": [
+        19
+      ],
+      "cyclotomic_indices": [
+        19
+      ],
+      "known_small_valuations": {
+        "419": 1
+      },
+      "root_output_prime": false,
+      "roadblock": null,
+      "method_classes": "P",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "首枢轴 4534166740403；旧森林并裸幂尾，并减 Gemini 后补 66。",
+      "conditional_refs": [
+        "F/BatchAudit.py",
+        "Matrix/EulerOdd/Check.py",
+        "Matrix/EulerOdd/SurplusAudit.py",
+        "Matrix/EulerOdd/Child105.py",
+        "Pivots/7-18.json"
+      ],
+      "frozen_evidence_ids": [],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        7,
+        24
+      ],
+      "shards": [
+        "P7_I00002"
+      ],
+      "forbidden": [
+        19
+      ],
+      "cyclotomic_indices": [
+        5,
+        25
+      ],
+      "known_small_valuations": {
+        "2551": 1,
+        "2801": 1
+      },
+      "root_output_prime": false,
+      "roadblock": null,
+      "method_classes": "L",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "A=2801·2551·31280679788951；两个指标 5、25 的输出整除，不传递 7,4 的精确剪枝。",
+      "conditional_refs": [
+        "B/Cross.py",
+        "D/README.md"
+      ],
+      "frozen_evidence_ids": [],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        7,
+        34
+      ],
+      "shards": [
+        "P7_I00002",
+        "P7_I00003"
+      ],
+      "forbidden": [
+        19
+      ],
+      "cyclotomic_indices": [
+        5,
+        7,
+        35
+      ],
+      "known_small_valuations": {
+        "29": 1,
+        "2801": 1,
+        "4733": 1
+      },
+      "root_output_prime": false,
+      "roadblock": null,
+      "method_classes": "PL",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "首值 {1,4,6,10,16,18,22,24,28,30}，21 个旧首值中新增排除 11 个。",
+      "conditional_refs": [
+        "B/Report.md",
+        "B/Phase2.md",
+        "B/More34.py",
+        "B/All.py",
+        "Pivots/7-34.json",
+        "D/README.md"
+      ],
+      "frozen_evidence_ids": [
+        "7-34-first-69",
+        "7-34-first-73",
+        "7-34-first-74",
+        "7-34-first-76",
+        "7-34-first-77",
+        "7-34-first-80",
+        "7-34-first-81",
+        "7-34-first-84",
+        "7-34-first-85",
+        "7-34-first-86",
+        "7-34-first-88",
+        "7-34-first-90",
+        "7-34-first-92",
+        "7-34-first-93",
+        "7-34-first-94",
+        "7-34-first-96",
+        "7-34-first-97",
+        "7-34-first-98",
+        "7-34-first-100",
+        "7-34-first-101",
+        "7-34-first-102",
+        "7-34-first-104",
+        "7-34-first-105",
+        "7-34-first-106",
+        "7-34-first-108",
+        "7-34-first-5",
+        "7-34-first-13",
+        "7-34-first-20",
+        "7-34-first-25",
+        "7-34-first-29",
+        "7-34-first-33",
+        "7-34-first-38",
+        "7-34-first-41",
+        "7-34-first-44",
+        "7-34-first-49",
+        "7-34-first-50",
+        "7-34-first-56",
+        "7-34-first-57",
+        "7-34-first-61",
+        "7-34-first-62",
+        "7-34-first-64",
+        "7-34-first-65",
+        "7-34-first-68",
+        "7-34-first-32",
+        "7-34-first-37",
+        "7-34-first-45",
+        "7-34-first-70",
+        "7-34-first-82",
+        "7-34-first-26",
+        "7-34-first-48",
+        "7-34-late-first-2",
+        "7-34-late-first-8",
+        "7-34-late-first-9",
+        "7-34-late-first-12",
+        "7-34-late-first-14",
+        "7-34-late-first-21",
+        "7-34-late-first-54",
+        "7-34-first-46",
+        "7-34-first-58",
+        "7-34-first-66",
+        "7-34-first-72",
+        "7-34-first-78",
+        "7-34-first-34",
+        "7-34-first-36",
+        "7-34-first-40",
+        "7-34-first-42",
+        "7-34-first-52",
+        "7-34-first-60"
+      ],
+      "current_note": "t 首域余 1,4,6,16,22,24（本轮减 10,18,28,30）。",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        7,
+        456
+      ],
+      "shards": [
+        "P7_I00087"
+      ],
+      "forbidden": [
+        19
+      ],
+      "cyclotomic_indices": [
+        457
+      ],
+      "known_small_valuations": {},
+      "root_output_prime": false,
+      "roadblock": {
+        "table_line": 33,
+        "t2300_line": 22194,
+        "sigma_over_C": 1,
+        "mwrb_line_weight": "3 / 14517594"
+      },
+      "method_classes": "A",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "匿名块所有实际内外来源；平方补价及线性 Euler 供应分别适用，不假设无重数。",
+      "conditional_refs": [],
+      "frozen_evidence_ids": [],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        7,
+        486
+      ],
+      "shards": [
+        "P7_I00092"
+      ],
+      "forbidden": [
+        19
+      ],
+      "cyclotomic_indices": [
+        487
+      ],
+      "known_small_valuations": {
+        "349667": 1
+      },
+      "root_output_prime": false,
+      "roadblock": {
+        "table_line": 34,
+        "t2300_line": 23482,
+        "sigma_over_C": 429757778426573,
+        "mwrb_line_weight": "303 / 11777"
+      },
+      "method_classes": "J",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "双枢轴 (i,j) 余 612/1517 格；线性 Euler 入量 v_t(q+1)=i−1。",
+      "conditional_refs": [
+        "TwoPivots/Ledger.json",
+        "TwoPivots/Review.md"
+      ],
+      "frozen_evidence_ids": [],
+      "current_note": "母格 612 个中，组合证书余 544 个有序精确对，逐对见 Ledger，不是两投影之积。",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        7,
+        600
+      ],
+      "shards": [
+        "P7_I00109"
+      ],
+      "forbidden": [
+        19
+      ],
+      "cyclotomic_indices": [
+        601
+      ],
+      "known_small_valuations": {},
+      "root_output_prime": false,
+      "roadblock": {
+        "table_line": 35,
+        "t2300_line": 35906,
+        "sigma_over_C": 1682801,
+        "mwrb_line_weight": "70 / 94659"
+      },
+      "method_classes": "A",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "Φ601(7) 的全部补全；历史路障命中的是剥去 1682801 的商。",
+      "conditional_refs": [],
+      "frozen_evidence_ids": [],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        7,
+        738
+      ],
+      "shards": [
+        "P7_I00130"
+      ],
+      "forbidden": [
+        19
+      ],
+      "cyclotomic_indices": [
+        739
+      ],
+      "known_small_valuations": {},
+      "root_output_prime": false,
+      "roadblock": {
+        "table_line": 36,
+        "t2300_line": 49436,
+        "sigma_over_C": 1,
+        "mwrb_line_weight": "22 / 598156"
+      },
+      "method_classes": "A",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "匿名块内外来源，线性 s≤709；不继承 906 的 ω≥3。",
+      "conditional_refs": [],
+      "frozen_evidence_ids": [],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        7,
+        808
+      ],
+      "shards": [
+        "P7_I00139"
+      ],
+      "forbidden": [
+        19
+      ],
+      "cyclotomic_indices": [
+        809
+      ],
+      "known_small_valuations": {},
+      "root_output_prime": false,
+      "roadblock": {
+        "table_line": 37,
+        "t2300_line": 55472,
+        "sigma_over_C": 1,
+        "mwrb_line_weight": "32 / 265397"
+      },
+      "method_classes": "A",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "s≤707；只在平方自由侧要求至少三因子。",
+      "conditional_refs": [],
+      "frozen_evidence_ids": [
+        "7-808-euler-window-708-808",
+        "7-808-conditional-squarefree-two-primes"
+      ],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        7,
+        906
+      ],
+      "shards": [
+        "P7_I00154"
+      ],
+      "forbidden": [
+        19
+      ],
+      "cyclotomic_indices": [
+        907
+      ],
+      "known_small_valuations": {},
+      "root_output_prime": false,
+      "roadblock": {
+        "table_line": 38,
+        "t2300_line": 63109,
+        "sigma_over_C": 1,
+        "mwrb_line_weight": "71 / 94502"
+      },
+      "method_classes": "A",
+      "uniform_floor_log10": 1533,
+      "gap_from_reported_uniform_floor": 867,
+      "historical_scope": "ω(A)≥3、s≤679；高次 Euler 或 s=0 时 ω≥4；见第三轮更窄条件。",
+      "conditional_refs": [],
+      "frozen_evidence_ids": [],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        11,
+        4
+      ],
+      "shards": [
+        "P11_I00001"
+      ],
+      "forbidden": [
+        19,
+        7
+      ],
+      "cyclotomic_indices": [
+        5
+      ],
+      "known_small_valuations": {
+        "5": 1,
+        "3221": 1
+      },
+      "root_output_prime": false,
+      "roadblock": null,
+      "method_classes": "P",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "全 211 首值减已闭 42 纤维＝169，以下再交深层条件。",
+      "conditional_refs": [
+        "F/BatchAudit.py",
+        "Matrix/EulerOdd/Check.py",
+        "Matrix/EulerOdd/SurplusAudit.py",
+        "Matrix/EulerOdd/Child105.py",
+        "Pivots/11-4.json",
+        "D/README.md"
+      ],
+      "frozen_evidence_ids": [
+        "11-4-189-first-forest",
+        "11-4-204-first-forest",
+        "11-4-229-first-forest",
+        "11-4-234-first-forest",
+        "11-4-245-first-forest",
+        "11-4-248-first-forest",
+        "11-4-254-first-forest",
+        "11-4-264-first-forest",
+        "11-4-274-first-forest",
+        "11-4-277-first-forest",
+        "11-4-278-first-forest",
+        "11-4-281-first-forest",
+        "11-4-284-first-forest",
+        "11-4-288-first-forest",
+        "11-4-289-first-forest",
+        "11-4-290-first-forest",
+        "11-4-294-first-forest",
+        "11-4-296-first-forest",
+        "11-4-298-first-forest",
+        "11-4-301-first-forest",
+        "11-4-302-first-forest",
+        "11-4-304-first-forest",
+        "11-4-308-first-forest",
+        "11-4-309-first-forest",
+        "11-4-313-first-forest",
+        "11-4-316-first-forest",
+        "11-4-317-first-forest",
+        "11-4-318-first-forest",
+        "11-4-320-first-forest",
+        "11-4-322-first-forest",
+        "11-4-324-first-forest",
+        "11-4-325-first-forest",
+        "11-4-326-first-forest",
+        "11-4-329-first-forest",
+        "11-4-330-first-forest",
+        "11-4-332-first-forest",
+        "11-4-333-first-forest",
+        "11-4-334-first-forest",
+        "11-4-336-first-forest",
+        "11-4-337-first-forest",
+        "11-4-338-first-forest",
+        "11-4-340-first-forest"
+      ],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        11,
+        6
+      ],
+      "shards": [
+        "P11_I00002"
+      ],
+      "forbidden": [
+        19,
+        7
+      ],
+      "cyclotomic_indices": [
+        7
+      ],
+      "known_small_valuations": {
+        "43": 1,
+        "45319": 1
+      },
+      "root_output_prime": false,
+      "roadblock": null,
+      "method_classes": "P",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "98 首值减 21＝77，以下再交深层条件。",
+      "conditional_refs": [
+        "F/BatchAudit.py",
+        "Matrix/EulerOdd/Check.py",
+        "Matrix/EulerOdd/SurplusAudit.py",
+        "Matrix/EulerOdd/Child105.py",
+        "Pivots/11-6.json",
+        "D/README.md"
+      ],
+      "frozen_evidence_ids": [
+        "11-6-142-first-forest",
+        "11-6-154-first-forest",
+        "11-6-164-first-forest",
+        "11-6-186-first-forest",
+        "11-6-194-first-forest",
+        "11-6-200-first-forest",
+        "11-6-208-first-forest",
+        "11-6-212-first-forest",
+        "11-6-218-first-forest",
+        "11-6-220-first-forest",
+        "11-6-232-first-forest",
+        "11-6-234-first-forest",
+        "11-6-236-first-forest",
+        "11-6-238-first-forest",
+        "11-6-240-first-forest",
+        "11-6-246-first-forest",
+        "11-6-248-first-forest",
+        "11-6-250-first-forest",
+        "11-6-252-first-forest",
+        "11-6-254-first-forest",
+        "11-6-256-first-forest"
+      ],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        11,
+        16
+      ],
+      "shards": [
+        "P11_I00005"
+      ],
+      "forbidden": [
+        19,
+        7
+      ],
+      "cyclotomic_indices": [
+        17
+      ],
+      "known_small_valuations": {},
+      "root_output_prime": true,
+      "roadblock": null,
+      "method_classes": "P",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "47 首值减 29＝18。过夜 f=52/60 的一次 Euler 分别保留 i=12..51/36..59；本批 F 另减。",
+      "conditional_refs": [
+        "F/Report.md",
+        "Lattice/README.md",
+        "F/BatchAudit.py",
+        "Matrix/EulerOdd/Check.py",
+        "Matrix/EulerOdd/SurplusAudit.py",
+        "Matrix/EulerOdd/Child105.py",
+        "Pivots/11-16.json",
+        "D/README.md"
+      ],
+      "frozen_evidence_ids": [
+        "11-16-9-first-forest",
+        "11-16-14-first-forest",
+        "11-16-20-first-forest",
+        "11-16-21-first-forest",
+        "11-16-32-first-forest",
+        "11-16-33-first-forest",
+        "11-16-34-first-forest",
+        "11-16-37-first-forest",
+        "11-16-38-first-forest",
+        "11-16-44-first-forest",
+        "11-16-45-first-forest",
+        "11-16-48-first-forest",
+        "11-16-49-first-forest",
+        "11-16-50-first-forest",
+        "11-16-54-first-forest",
+        "11-16-56-first-forest",
+        "11-16-57-first-forest",
+        "11-16-58-first-forest",
+        "11-16-61-first-forest",
+        "11-16-62-first-forest",
+        "11-16-64-first-forest",
+        "11-16-66-first-forest",
+        "11-16-68-first-forest",
+        "11-16-69-first-forest",
+        "11-16-70-first-forest",
+        "11-16-26-nested-first",
+        "11-16-25-mixed-first",
+        "11-16-13-nested-first",
+        "11-16-10-nested-first",
+        "11-16-f52-external-euler-i-le-11",
+        "11-16-f60-external-euler-i-le-35"
+      ],
+      "current_note": "60 已在126内；52 下外部一次且 i 在 18..33，再交格包深层约束。",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        11,
+        18
+      ],
+      "shards": [
+        "P11_I00006"
+      ],
+      "forbidden": [
+        19,
+        7
+      ],
+      "cyclotomic_indices": [
+        19
+      ],
+      "known_small_valuations": {},
+      "root_output_prime": true,
+      "roadblock": null,
+      "method_classes": "P",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "37 首值减 16＝21，精确首值见过夜表；有闭子叶不推出首值整体关闭。",
+      "conditional_refs": [
+        "F/BatchAudit.py",
+        "Matrix/EulerOdd/Check.py",
+        "Matrix/EulerOdd/SurplusAudit.py",
+        "Matrix/EulerOdd/Child105.py",
+        "Lattice/README.md",
+        "Pivots/11-18.json",
+        "D/README.md"
+      ],
+      "frozen_evidence_ids": [
+        "11-18-14-first-forest",
+        "11-18-21-first-forest",
+        "11-18-29-first-forest",
+        "11-18-32-first-forest",
+        "11-18-38-first-forest",
+        "11-18-44-first-forest",
+        "11-18-45-first-forest",
+        "11-18-49-first-forest",
+        "11-18-50-first-forest",
+        "11-18-53-first-forest",
+        "11-18-54-first-forest",
+        "11-18-57-first-forest",
+        "11-18-58-first-forest",
+        "11-18-60-first-forest",
+        "11-18-61-first-forest",
+        "11-18-9-nested-first"
+      ],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        11,
+        48
+      ],
+      "shards": [
+        "P11_I00002"
+      ],
+      "forbidden": [
+        19,
+        7
+      ],
+      "cyclotomic_indices": [
+        7,
+        49
+      ],
+      "known_small_valuations": {
+        "43": 1,
+        "45319": 1
+      },
+      "root_output_prime": false,
+      "roadblock": null,
+      "method_classes": "P",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "首值 {2,4,8,10,12,16,18,22,28,30}。",
+      "conditional_refs": [
+        "B/All.py",
+        "Pivots/11-48.json",
+        "D/README.md"
+      ],
+      "frozen_evidence_ids": [
+        "11-48-38-first-forest",
+        "11-48-40-first-forest",
+        "11-48-42-first-forest",
+        "11-48-44-first-forest",
+        "11-48-14-nested-first",
+        "11-48-24-nested-first",
+        "11-48-26-nested-first",
+        "11-48-32-nested-first",
+        "11-48-36-joint-lattice"
+      ],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        13,
+        2
+      ],
+      "shards": [
+        "P13_I00001"
+      ],
+      "forbidden": [
+        19,
+        7,
+        11,
+        31
+      ],
+      "cyclotomic_indices": [
+        3
+      ],
+      "known_small_valuations": {
+        "3": 1,
+        "61": 1
+      },
+      "root_output_prime": false,
+      "roadblock": null,
+      "method_classes": "PL",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "297 首值减 51＝246，取精确支持差集。",
+      "conditional_refs": [
+        "F/BatchAudit.py",
+        "Matrix/EulerOdd/Check.py",
+        "Matrix/EulerOdd/SurplusAudit.py",
+        "Matrix/EulerOdd/Child105.py",
+        "Pivots/13-2.json"
+      ],
+      "frozen_evidence_ids": [
+        "13-2-318-first-forest",
+        "13-2-364-first-forest",
+        "13-2-376-first-forest",
+        "13-2-384-first-forest",
+        "13-2-428-first-forest",
+        "13-2-434-first-forest",
+        "13-2-446-first-forest",
+        "13-2-450-first-forest",
+        "13-2-454-first-forest",
+        "13-2-484-first-forest",
+        "13-2-492-first-forest",
+        "13-2-500-first-forest",
+        "13-2-504-first-forest",
+        "13-2-510-first-forest",
+        "13-2-516-first-forest",
+        "13-2-524-first-forest",
+        "13-2-532-first-forest",
+        "13-2-538-first-forest",
+        "13-2-550-first-forest",
+        "13-2-552-first-forest",
+        "13-2-558-first-forest",
+        "13-2-560-first-forest",
+        "13-2-564-first-forest",
+        "13-2-572-first-forest",
+        "13-2-574-first-forest",
+        "13-2-580-first-forest",
+        "13-2-582-first-forest",
+        "13-2-590-first-forest",
+        "13-2-594-first-forest",
+        "13-2-596-first-forest",
+        "13-2-604-first-forest",
+        "13-2-606-first-forest",
+        "13-2-608-first-forest",
+        "13-2-610-first-forest",
+        "13-2-614-first-forest",
+        "13-2-622-first-forest",
+        "13-2-624-first-forest",
+        "13-2-626-first-forest",
+        "13-2-632-first-forest",
+        "13-2-634-first-forest",
+        "13-2-636-first-forest",
+        "13-2-644-first-forest",
+        "13-2-648-first-forest",
+        "13-2-650-first-forest",
+        "13-2-654-first-forest",
+        "13-2-660-first-forest",
+        "13-2-662-first-forest",
+        "13-2-664-first-forest",
+        "13-2-666-first-forest",
+        "13-2-668-first-forest",
+        "13-2-670-first-forest"
+      ],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        13,
+        4
+      ],
+      "shards": [
+        "P13_I00002"
+      ],
+      "forbidden": [
+        19,
+        7,
+        11,
+        31
+      ],
+      "cyclotomic_indices": [
+        5
+      ],
+      "known_small_valuations": {
+        "30941": 1
+      },
+      "root_output_prime": true,
+      "roadblock": null,
+      "method_classes": "PL",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "122 首值减 28＝94，取精确支持差集。",
+      "conditional_refs": [
+        "F/BatchAudit.py",
+        "Matrix/EulerOdd/Check.py",
+        "Matrix/EulerOdd/SurplusAudit.py",
+        "Matrix/EulerOdd/Child105.py",
+        "Pivots/13-4.json",
+        "D/README.md"
+      ],
+      "frozen_evidence_ids": [
+        "13-4-113-first-forest",
+        "13-4-157-first-forest",
+        "13-4-173-first-forest",
+        "13-4-176-first-forest",
+        "13-4-193-first-forest",
+        "13-4-200-first-forest",
+        "13-4-201-first-forest",
+        "13-4-205-first-forest",
+        "13-4-208-first-forest",
+        "13-4-213-first-forest",
+        "13-4-217-first-forest",
+        "13-4-220-first-forest",
+        "13-4-221-first-forest",
+        "13-4-225-first-forest",
+        "13-4-232-first-forest",
+        "13-4-236-first-forest",
+        "13-4-241-first-forest",
+        "13-4-245-first-forest",
+        "13-4-246-first-forest",
+        "13-4-248-first-forest",
+        "13-4-250-first-forest",
+        "13-4-252-first-forest",
+        "13-4-253-first-forest",
+        "13-4-256-first-forest",
+        "13-4-257-first-forest",
+        "13-4-261-first-forest",
+        "13-4-262-first-forest",
+        "13-4-266-first-forest"
+      ],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        13,
+        6
+      ],
+      "shards": [
+        "P13_I00003"
+      ],
+      "forbidden": [
+        19,
+        7,
+        11,
+        31
+      ],
+      "cyclotomic_indices": [
+        7
+      ],
+      "known_small_valuations": {},
+      "root_output_prime": true,
+      "roadblock": null,
+      "method_classes": "PL",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "50 首值减 15＝35，取精确支持差集。",
+      "conditional_refs": [
+        "F/BatchAudit.py",
+        "Matrix/EulerOdd/Check.py",
+        "Matrix/EulerOdd/SurplusAudit.py",
+        "Matrix/EulerOdd/Child105.py",
+        "Pivots/13-6.json",
+        "D/README.md"
+      ],
+      "frozen_evidence_ids": [
+        "13-6-54-first-forest",
+        "13-6-64-first-forest",
+        "13-6-84-first-forest",
+        "13-6-94-first-forest",
+        "13-6-114-first-forest",
+        "13-6-120-first-forest",
+        "13-6-142-first-forest",
+        "13-6-144-first-forest",
+        "13-6-148-first-forest",
+        "13-6-154-first-forest",
+        "13-6-168-first-forest",
+        "13-6-172-first-forest",
+        "13-6-178-first-forest",
+        "13-6-124-nested-first",
+        "13-6-150-nested-first"
+      ],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        13,
+        8
+      ],
+      "shards": [
+        "P13_I00001"
+      ],
+      "forbidden": [
+        19,
+        7,
+        11,
+        31
+      ],
+      "cyclotomic_indices": [
+        3,
+        9
+      ],
+      "known_small_valuations": {
+        "3": 2,
+        "61": 1
+      },
+      "root_output_prime": false,
+      "roadblock": null,
+      "method_classes": "PL",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "89 首值减 13＝76，此外高普通基至少三个。",
+      "conditional_refs": [
+        "F/BatchAudit.py",
+        "Matrix/EulerOdd/Check.py",
+        "Matrix/EulerOdd/SurplusAudit.py",
+        "Matrix/EulerOdd/Child105.py",
+        "Pivots/13-8.json",
+        "D/README.md"
+      ],
+      "frozen_evidence_ids": [
+        "13-8-132-first-forest",
+        "13-8-142-first-forest",
+        "13-8-153-first-forest",
+        "13-8-157-first-forest",
+        "13-8-160-first-forest",
+        "13-8-165-first-forest",
+        "13-8-174-first-forest",
+        "13-8-177-first-forest",
+        "13-8-181-first-forest",
+        "13-8-184-first-forest",
+        "13-8-186-first-forest",
+        "13-8-190-first-forest",
+        "13-8-192-first-forest"
+      ],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        13,
+        612
+      ],
+      "shards": [
+        "P13_I00111"
+      ],
+      "forbidden": [
+        19,
+        7,
+        11,
+        31
+      ],
+      "cyclotomic_indices": [
+        613
+      ],
+      "known_small_valuations": {},
+      "root_output_prime": false,
+      "roadblock": {
+        "table_line": 39,
+        "t2300_line": 55336,
+        "sigma_over_C": 1,
+        "mwrb_line_weight": "36 / 222508"
+      },
+      "method_classes": "A",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "s≤535；未集成的 534 不作主线端点。高次内位等条件再取交。",
+      "conditional_refs": [],
+      "frozen_evidence_ids": [
+        "13-612-high-linear",
+        "13-612-euler-position-exponent",
+        "13-612-source-location"
+      ],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        13,
+        618
+      ],
+      "shards": [
+        "P13_I00113"
+      ],
+      "forbidden": [
+        19,
+        7,
+        11,
+        31
+      ],
+      "cyclotomic_indices": [
+        619
+      ],
+      "known_small_valuations": {},
+      "root_output_prime": false,
+      "roadblock": {
+        "table_line": 40,
+        "t2300_line": 56036,
+        "sigma_over_C": 1,
+        "mwrb_line_weight": "38 / 200867"
+      },
+      "method_classes": "A",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "s≤532；不同内外发射者条件分开取交。",
+      "conditional_refs": [],
+      "frozen_evidence_ids": [
+        "13-618-high-linear",
+        "13-618-euler-position-exponent",
+        "13-618-source-location"
+      ],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        19,
+        2
+      ],
+      "shards": [
+        "P19_I00000"
+      ],
+      "forbidden": [],
+      "cyclotomic_indices": [
+        3
+      ],
+      "known_small_valuations": {
+        "3": 1,
+        "127": 1
+      },
+      "root_output_prime": false,
+      "roadblock": null,
+      "method_classes": "L",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "含普通 3 与 127；减完整支持 {3,11,13,17,19,31}，其余支持仍保留各自深层条件。",
+      "conditional_refs": [],
+      "frozen_evidence_ids": [],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        19,
+        4
+      ],
+      "shards": [
+        "P19_I00001"
+      ],
+      "forbidden": [],
+      "cyclotomic_indices": [
+        5
+      ],
+      "known_small_valuations": {
+        "151": 1,
+        "911": 1
+      },
+      "root_output_prime": false,
+      "roadblock": null,
+      "method_classes": "L",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "A=151·911；减完整支持 {3,11,13,17,19,31}。",
+      "conditional_refs": [],
+      "frozen_evidence_ids": [],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        19,
+        6
+      ],
+      "shards": [
+        "P19_I00002"
+      ],
+      "forbidden": [],
+      "cyclotomic_indices": [
+        7
+      ],
+      "known_small_valuations": {
+        "701": 1,
+        "70841": 1
+      },
+      "root_output_prime": false,
+      "roadblock": null,
+      "method_classes": "L",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "A=701·70841；整键 ν701、ν70841 并未固定为一。",
+      "conditional_refs": [],
+      "frozen_evidence_ids": [],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        19,
+        8
+      ],
+      "shards": [
+        "P19_I00000"
+      ],
+      "forbidden": [],
+      "cyclotomic_indices": [
+        3,
+        9
+      ],
+      "known_small_valuations": {
+        "3": 2,
+        "127": 1,
+        "523": 1,
+        "29989": 1
+      },
+      "root_output_prime": false,
+      "roadblock": null,
+      "method_classes": "L",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "A=3²·127·523·29989；3 的实际偶次至少二，余流并未指定。",
+      "conditional_refs": [],
+      "frozen_evidence_ids": [],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        19,
+        10
+      ],
+      "shards": [
+        "P19_I00003"
+      ],
+      "forbidden": [],
+      "cyclotomic_indices": [
+        11
+      ],
+      "known_small_valuations": {
+        "104281": 1
+      },
+      "root_output_prime": false,
+      "roadblock": null,
+      "method_classes": "L",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "单块 Φ11(19)，强迫 104281；因子身份不定其实际指数。",
+      "conditional_refs": [],
+      "frozen_evidence_ids": [],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        19,
+        12
+      ],
+      "shards": [
+        "P19_I00004"
+      ],
+      "forbidden": [],
+      "cyclotomic_indices": [
+        13
+      ],
+      "known_small_valuations": {
+        "599": 1,
+        "29251": 1
+      },
+      "root_output_prime": false,
+      "roadblock": null,
+      "method_classes": "L",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "单块 Φ13(19)，至少 599、29251；支撑外仍可有来源。",
+      "conditional_refs": [],
+      "frozen_evidence_ids": [],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        19,
+        14
+      ],
+      "shards": [
+        "P19_I00000",
+        "P19_I00001"
+      ],
+      "forbidden": [],
+      "cyclotomic_indices": [
+        3,
+        5,
+        15
+      ],
+      "known_small_valuations": {
+        "3": 1,
+        "31": 1,
+        "127": 1,
+        "151": 1,
+        "211": 1,
+        "911": 1
+      },
+      "root_output_prime": false,
+      "roadblock": null,
+      "method_classes": "L",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "Φ3(19) 及 Φ5(19) 强迫 3、127、151、911；八种历史支持均含 3、31，禁 5。",
+      "conditional_refs": [],
+      "frozen_evidence_ids": [],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        19,
+        16
+      ],
+      "shards": [
+        "P19_I00005"
+      ],
+      "forbidden": [],
+      "cyclotomic_indices": [
+        17
+      ],
+      "known_small_valuations": {},
+      "root_output_prime": false,
+      "roadblock": null,
+      "method_classes": "L",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "单块 Φ17(19)；强迫整个奇块，而非断言为素。",
+      "conditional_refs": [],
+      "frozen_evidence_ids": [],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        19,
+        18
+      ],
+      "shards": [
+        "P19_I00006"
+      ],
+      "forbidden": [],
+      "cyclotomic_indices": [
+        19
+      ],
+      "known_small_valuations": {},
+      "root_output_prime": true,
+      "roadblock": null,
+      "method_classes": "L",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "完整 A=Φ19(19) 已认证素数；根 19 不整除自身输出。",
+      "conditional_refs": [],
+      "frozen_evidence_ids": [],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        19,
+        20
+      ],
+      "shards": [
+        "P19_I00000",
+        "P19_I00002"
+      ],
+      "forbidden": [],
+      "cyclotomic_indices": [
+        3,
+        7,
+        21
+      ],
+      "known_small_valuations": {
+        "3": 1,
+        "127": 1,
+        "701": 1,
+        "70841": 1
+      },
+      "root_output_prime": false,
+      "roadblock": null,
+      "method_classes": "L",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "Φ3(19) 与 Φ7(19) 均强制；减完整支持 {3,5,13,19}。",
+      "conditional_refs": [],
+      "frozen_evidence_ids": [],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        19,
+        30
+      ],
+      "shards": [
+        "P19_I00009"
+      ],
+      "forbidden": [],
+      "cyclotomic_indices": [
+        31
+      ],
+      "known_small_valuations": {},
+      "root_output_prime": true,
+      "roadblock": null,
+      "method_classes": "P",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "首枢轴指数 {1,2,12,18}；三个支持掩码另减，不能从所有支持删首值。",
+      "conditional_refs": [
+        "Pivots/19-30.json"
+      ],
+      "frozen_evidence_ids": [],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        19,
+        32
+      ],
+      "shards": [
+        "P19_I00000",
+        "P19_I00003"
+      ],
+      "forbidden": [],
+      "cyclotomic_indices": [
+        3,
+        11,
+        33
+      ],
+      "known_small_valuations": {
+        "3": 1,
+        "67": 1,
+        "127": 1,
+        "2113": 1,
+        "104281": 1
+      },
+      "root_output_prime": false,
+      "roadblock": null,
+      "method_classes": "L",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "指标 3、11、33；强迫 3、67、127、2113、104281。",
+      "conditional_refs": [],
+      "frozen_evidence_ids": [],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        19,
+        46
+      ],
+      "shards": [
+        "P19_I00013"
+      ],
+      "forbidden": [],
+      "cyclotomic_indices": [
+        47
+      ],
+      "known_small_valuations": {},
+      "root_output_prime": true,
+      "roadblock": null,
+      "method_classes": "PA",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "首值 {6,10,12}；6 下 238 对减具名 81 对，12 下 Euler 一次且在该输出外。",
+      "conditional_refs": [
+        "Pivots/19-46.json"
+      ],
+      "frozen_evidence_ids": [
+        "19-46-joint-q6-price-81pairs"
+      ],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        19,
+        48
+      ],
+      "shards": [
+        "P19_I00002"
+      ],
+      "forbidden": [],
+      "cyclotomic_indices": [
+        7,
+        49
+      ],
+      "known_small_valuations": {
+        "701": 1,
+        "70841": 1
+      },
+      "root_output_prime": false,
+      "roadblock": null,
+      "method_classes": "L",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "两指标 7、49；701、70841 强制，另外的块并未确定真重数。",
+      "conditional_refs": [],
+      "frozen_evidence_ids": [],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        19,
+        432
+      ],
+      "shards": [
+        "P19_I00082"
+      ],
+      "forbidden": [],
+      "cyclotomic_indices": [
+        433
+      ],
+      "known_small_valuations": {},
+      "root_output_prime": false,
+      "roadblock": {
+        "table_line": 44,
+        "t2300_line": 39722,
+        "sigma_over_C": 11842464881317660217,
+        "mwrb_line_weight": "—"
+      },
+      "method_classes": "PJ",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "首枢轴余 {1,6,12,14,16}；不能把余块当新素底。",
+      "conditional_refs": [
+        "Dual432.py",
+        "A/Pricing432.md",
+        "A/Accepted.json",
+        "A/VerifyAll.py",
+        "Pivots/19-432.json"
+      ],
+      "frozen_evidence_ids": [],
+      "current_note": "完整排首 1、12、14；仅余首 6、16，各余 5、7 个精确后裔，见 Accepted。",
+      "deep_prefix_count": 12,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        31,
+        2
+      ],
+      "shards": [
+        "P31_I00000"
+      ],
+      "forbidden": [
+        19,
+        7,
+        11
+      ],
+      "cyclotomic_indices": [
+        3
+      ],
+      "known_small_valuations": {
+        "3": 1,
+        "331": 1
+      },
+      "root_output_prime": false,
+      "roadblock": null,
+      "method_classes": "P",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "v331∈{4,6,130,150,172,178,192,222,240,250,280,282}，未封包的测值不另扣。",
+      "conditional_refs": [
+        "F/Nested31.py",
+        "Hybrid/Check31.py",
+        "Pivots/31-2.json"
+      ],
+      "frozen_evidence_ids": [
+        "31-2-16-forest",
+        "31-2-18-forest",
+        "31-2-22-forest",
+        "31-2-28-forest",
+        "31-2-30-forest",
+        "31-2-34-forest",
+        "31-2-36-forest",
+        "31-2-42-forest",
+        "31-2-46-forest",
+        "31-2-52-forest",
+        "31-2-58-forest",
+        "31-2-60-forest",
+        "31-2-64-forest",
+        "31-2-66-forest",
+        "31-2-70-forest",
+        "31-2-72-forest",
+        "31-2-78-forest",
+        "31-2-82-forest",
+        "31-2-84-forest",
+        "31-2-88-forest",
+        "31-2-90-forest",
+        "31-2-94-forest",
+        "31-2-96-forest",
+        "31-2-100-forest",
+        "31-2-102-forest",
+        "31-2-106-forest",
+        "31-2-108-forest",
+        "31-2-112-forest",
+        "31-2-114-forest",
+        "31-2-118-forest",
+        "31-2-124-forest",
+        "31-2-126-forest",
+        "31-2-132-forest",
+        "31-2-136-forest",
+        "31-2-138-forest",
+        "31-2-144-forest",
+        "31-2-148-forest",
+        "31-2-154-forest",
+        "31-2-160-forest",
+        "31-2-166-forest",
+        "31-2-168-forest",
+        "31-2-174-forest",
+        "31-2-180-forest",
+        "31-2-184-forest",
+        "31-2-190-forest",
+        "31-2-198-forest",
+        "31-2-202-forest",
+        "31-2-204-forest",
+        "31-2-210-forest",
+        "31-2-214-forest",
+        "31-2-216-forest",
+        "31-2-220-forest",
+        "31-2-228-forest",
+        "31-2-232-forest",
+        "31-2-234-forest",
+        "31-2-238-forest",
+        "31-2-244-forest",
+        "31-2-246-forest",
+        "31-2-256-forest",
+        "31-2-258-forest",
+        "31-2-264-forest",
+        "31-2-270-forest",
+        "31-2-286-forest",
+        "31-2-288-forest",
+        "31-2-292-forest",
+        "31-2-294-forest",
+        "31-2-298-forest",
+        "31-2-300-forest",
+        "31-2-304-forest",
+        "31-2-306-forest",
+        "31-2-312-forest",
+        "31-2-322-forest",
+        "31-2-324-forest",
+        "31-2-328-forest",
+        "31-2-330-forest",
+        "31-2-334-forest",
+        "31-2-336-forest",
+        "31-2-342-forest",
+        "31-2-346-forest",
+        "31-2-348-forest",
+        "31-2-352-forest",
+        "31-2-354-forest",
+        "31-2-358-forest",
+        "31-2-360-forest",
+        "31-2-364-forest",
+        "31-2-366-forest",
+        "31-2-370-forest",
+        "31-2-372-forest",
+        "31-2-376-forest",
+        "31-2-378-forest",
+        "31-2-390-forest",
+        "31-2-394-forest",
+        "31-2-396-forest",
+        "31-2-402-forest",
+        "31-2-408-forest",
+        "31-2-412-forest",
+        "31-2-414-forest",
+        "31-2-418-forest",
+        "31-2-424-forest",
+        "31-2-426-forest",
+        "31-2-430-forest",
+        "31-2-432-forest",
+        "31-2-436-forest",
+        "31-2-438-forest",
+        "31-2-442-forest",
+        "31-2-444-forest",
+        "31-2-448-forest",
+        "31-2-454-forest",
+        "31-2-456-forest",
+        "31-2-460-forest",
+        "31-2-462-forest",
+        "31-2-466-forest",
+        "31-2-468-forest",
+        "31-2-474-forest",
+        "31-2-262-forest",
+        "31-2-310-forest",
+        "31-2-420-forest",
+        "31-2-268-first",
+        "31-2-276-first",
+        "31-2-400-first",
+        "31-2-12-followup",
+        "31-2-24-followup",
+        "31-2-40-followup",
+        "31-2-48-followup",
+        "31-2-156-followup",
+        "31-2-162-followup",
+        "31-2-196-followup",
+        "31-2-226-followup",
+        "31-2-316-followup",
+        "31-2-382-followup",
+        "31-2-388-followup"
+      ],
+      "current_note": "v331 从旧 12 个删 172、280，余 10 个。",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        31,
+        268
+      ],
+      "shards": [
+        "P31_I00055"
+      ],
+      "forbidden": [
+        19,
+        7,
+        11
+      ],
+      "cyclotomic_indices": [
+        269
+      ],
+      "known_small_valuations": {
+        "3229": 1
+      },
+      "root_output_prime": false,
+      "roadblock": {
+        "table_line": 45,
+        "t2300_line": 23488,
+        "sigma_over_C": 3229,
+        "mwrb_line_weight": "80 / 73589"
+      },
+      "method_classes": "PJA",
+      "uniform_floor_log10": 1508,
+      "gap_from_reported_uniform_floor": 892,
+      "historical_scope": "v3229=102；两个强制大块联合计价，九终端子域已排，深度条件不是整域排除。",
+      "conditional_refs": [
+        "C/README.md",
+        "C/Negative.md",
+        "D/H4/FinalTheorem.md",
+        "D/H4/FiveTwoTheorem.md",
+        "F/FiveHigh.md",
+        "Lattice/README.md",
+        "D/README.md"
+      ],
+      "frozen_evidence_ids": [
+        "31-268-208-upper",
+        "31-268-214-upper",
+        "31-268-216-upper",
+        "31-268-222-upper",
+        "31-268-226-upper",
+        "31-268-228-upper",
+        "31-268-106-forest",
+        "31-268-108-forest",
+        "31-268-112-forest",
+        "31-268-114-forest",
+        "31-268-118-forest",
+        "31-268-120-forest",
+        "31-268-124-forest",
+        "31-268-130-forest",
+        "31-268-132-forest",
+        "31-268-136-forest",
+        "31-268-142-forest",
+        "31-268-144-forest",
+        "31-268-148-forest",
+        "31-268-150-forest",
+        "31-268-154-forest",
+        "31-268-160-forest",
+        "31-268-162-forest",
+        "31-268-166-forest",
+        "31-268-168-forest",
+        "31-268-172-forest",
+        "31-268-174-forest",
+        "31-268-178-forest",
+        "31-268-180-forest",
+        "31-268-184-forest",
+        "31-268-186-forest",
+        "31-268-190-forest",
+        "31-268-192-forest",
+        "31-268-196-forest",
+        "31-268-198-forest",
+        "31-268-202-forest",
+        "31-268-204-forest",
+        "31-268-220-forest",
+        "31-268-6-forest",
+        "31-268-18-forest",
+        "31-268-22-forest",
+        "31-268-28-forest",
+        "31-268-30-forest",
+        "31-268-34-forest",
+        "31-268-36-forest",
+        "31-268-40-forest",
+        "31-268-42-forest",
+        "31-268-46-forest",
+        "31-268-48-forest",
+        "31-268-52-forest",
+        "31-268-54-forest",
+        "31-268-58-forest",
+        "31-268-60-forest",
+        "31-268-64-forest",
+        "31-268-66-forest",
+        "31-268-70-forest",
+        "31-268-76-forest",
+        "31-268-100-forest",
+        "31-268-126-forest",
+        "31-268-138-forest",
+        "31-268-4-forest",
+        "31-268-10-forest",
+        "31-268-12-forest",
+        "31-268-16-forest",
+        "31-268-24-forest",
+        "31-268-72-forest",
+        "31-268-78-forest",
+        "31-268-82-forest",
+        "31-268-84-forest",
+        "31-268-88-forest",
+        "31-268-90-forest",
+        "31-268-94-forest",
+        "31-268-96-forest",
+        "31-268-156-joint-euler",
+        "31-268-210-joint-euler",
+        "31-268-h102-H3-3divh1-euler61",
+        "31-268-h102-deep-cofactor"
+      ],
+      "current_note": "H≥5；H=5 且 v3=2 不可能，无3侧 H≥17。",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        31,
+        456
+      ],
+      "shards": [
+        "P31_I00086"
+      ],
+      "forbidden": [
+        19,
+        7,
+        11
+      ],
+      "cyclotomic_indices": [
+        457
+      ],
+      "known_small_valuations": {},
+      "root_output_prime": false,
+      "roadblock": {
+        "table_line": 46,
+        "t2300_line": 55179,
+        "sigma_over_C": 1,
+        "mwrb_line_weight": "46 / 144492"
+      },
+      "method_classes": "A",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "匿名合数非平方；s≤401，高次 Euler 时 s<140，仍须考虑一次 Euler。",
+      "conditional_refs": [],
+      "frozen_evidence_ids": [],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    },
+    {
+      "key": [
+        31,
+        466
+      ],
+      "shards": [
+        "P31_I00089"
+      ],
+      "forbidden": [
+        19,
+        7,
+        11
+      ],
+      "cyclotomic_indices": [
+        467
+      ],
+      "known_small_valuations": {},
+      "root_output_prime": false,
+      "roadblock": {
+        "table_line": 47,
+        "t2300_line": 56736,
+        "sigma_over_C": 1,
+        "mwrb_line_weight": "59 / 117466"
+      },
+      "method_classes": "A",
+      "uniform_floor_log10": 1500,
+      "gap_from_reported_uniform_floor": 900,
+      "historical_scope": "匿名合数非平方；s≤401，高次 Euler 时 s<136，仍须考虑一次 Euler。",
+      "conditional_refs": [],
+      "frozen_evidence_ids": [],
+      "current_note": "",
+      "deep_prefix_count": null,
+      "euler_and_abundance_scope": "See keyed row and actual referenced hypotheses; unquantified gaps are unknown."
+    }
+  ]
+}
