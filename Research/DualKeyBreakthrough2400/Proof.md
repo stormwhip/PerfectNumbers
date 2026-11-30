@@ -52,6 +52,8 @@ $$r_0^{\,c}R^{a}\le Z,\qquad L\,Q\,10^{56}R^{\,3-a}r_0^{\,h-c}\le B$$
 
 证书：[PowerCofactor.py](Theory/PowerCofactor.py)、[JoinedCut.py](Theory/JoinedCut.py)、[WholeGrid.py](Theory/WholeGrid.py)；独立核验：[V/PowerCheck.py](V/PowerCheck.py)、[V/JoinCheck.py](V/JoinCheck.py)、[V/Domain31.py](V/Domain31.py)。完整推导见 [Theory/Order.md](Theory/Order.md)。
 
+**新颖性边界（务必如实标注）。** 用"$q$ 为素数"的假设枚举 $d$ 阶元、再对候选作全阶群检验，**不是**本项目首创：历史 [JointFrontier2400/Agents/C/Proof.md](../../JointFrontier2400/Agents/C/Proof.md) 已对 $(3,856)$ 的外部 CRT 候选用过同一手法。本轮真正新增的是 (i) 把"余因子是 $c$ 次幂"这一结构（有界 $y=r^c$）接进该检验，从而不必分解母块；(ii) 在 $(31,268)$ 上给出**无需任何因子分解**的新数值截断 $10^{592}$。不要把它报成"全项目首次"。
+
 ## 三、Euler 返流—平方补齐联合余商（C）
 
 完整陈述见 [Theory/Proof.md](Theory/Proof.md)。核心：$(q+1)/2=tm$，$t$ 为已知支持部、$m$ 与 $X$ 互素；则 $m\mid H$ 且 $qAH$ 为完全平方，故 $A$ 的每个非 $q$ 奇重素数都须再整除 $H$。对同一 Euler 位置，奇重块补齐的下界与 $m$ 的下界约束**同一个** $H$，只能取 max，**不可相乘**；不同位置取最小值。

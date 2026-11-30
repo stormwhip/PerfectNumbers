@@ -4,9 +4,12 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent));from Reserve256 import *
 sys.path.insert(0,str(R/'UnifiedEvening2400/Lattice/SmallKeys'));import Powers
 
+idx=257;cap=255
+
 def check(f,mode):
-    assert f>=2 and sig(3,6)==p and D==sig(p,256) and gcd(2*257*p*(p-1),D)==1 and prime(257) and gcd(D,3*p)==1
-    assert all(D%z for z in range(515,R0,514)) and pow(2,D-1,D)!=1
+    step=2*idx
+    assert f>=2 and D==sig(p,idx-1) and gcd(step*p*(p-1),D)==1 and prime(idx) and gcd(D,X)==1
+    assert all(D%z for z in range(step+1,R0,step)) and pow(2,D-1,D)!=1
     assert R0**120>D and all(root(D,k)**k!=D for k in range(2,120) if R0**k<=D)
     assert 5**(p**2-1)>B and 5**((p-1)*(f-1))>=p**(2*f)
     isgen=mode=='gen';fast=mode=='scan';filename=H/f'Tariff{f}.json.gz';witness=[] if isgen or fast else json.load(gzip.open(filename));ix=0;counts={'base':0,'co':0,'bands':0};maxdigits=0;examples=[]
