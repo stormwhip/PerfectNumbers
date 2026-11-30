@@ -1,0 +1,88 @@
+{
+  "baseline_sha": "de6657884532c77cde119251c34ca29d59b497d6",
+  "pr22_merge_sha": "8849a983328e8a2b4ff168e6a7b3ecae2808d132",
+  "branch": "research/claude-opus-2400-20261130",
+  "global_ledger": {
+    "status": "INCOMPLETE_FRONTIER",
+    "total_shards": 3072,
+    "closed_shards": 3037,
+    "open_shards": 35,
+    "distinct_keys": 42,
+    "singleton_shards": 29,
+    "shard_key_edges": 45,
+    "delta_full_keys": 1,
+    "delta_closed_shards": 0,
+    "new_full_keys": [[11, 48]],
+    "new_closed_shards": []
+  },
+  "results": [
+    {
+      "key": "(11,48)",
+      "status": "PROVED_FULL_KEY",
+      "shard": "P11_I00002",
+      "shard_remaining_after": [[11, 6]],
+      "first_values_total": 19,
+      "first_values_closed": 19,
+      "first_values_remaining": 0,
+      "fixed_pr22_audit_checks": 6,
+      "new_cells": {
+        "12:2": {"floor": 2404, "method": "exact abundancy 5 nmid N + absent-(5,) outgoing forest", "cert": "Research/ClaudeOpus2400/Key1148/Certs/Cell48x12x2.json"},
+        "12:4": {"floor": 2538, "method": "exact sigma(K[12]^4) root promotion", "cert": "Research/ClaudeOpus2400/Key1148/Certs/Cell48x12x4.json"},
+        "12:6": {"floor": 2473, "method": "exact sigma(K[12]^6) root promotion + 127b ECPP", "cert": "Research/ClaudeOpus2400/Key1148/Certs/Cell48x12x6.json"}
+      },
+      "verifier": "Research/ClaudeOpus2400/Key1148/Verify1148.py"
+    },
+    {
+      "key": "(7,12)",
+      "status": "VERIFIED_CONDITIONAL",
+      "shard": "P7_I00005",
+      "origin_parents": 514,
+      "parents_before": 59,
+      "parents_after": 58,
+      "newly_closed_parents": ["12,2,66"],
+      "cells_before": 308,
+      "cells_after": 304,
+      "new_cells": {
+        "12,2,66|2": {"floor": 2453, "cert": "Research/ClaudeOpus2400/Key712/Certs/Accepted12x2x66x2.json"},
+        "42,10,12|20": {"floor": 2597, "cert": "Research/ClaudeOpus2400/Key712/Certs/Accepted42x10x12x20.json"},
+        "42,10,6|20": {"floor": 2576, "cert": "Research/ClaudeOpus2400/Key712/Certs/Accepted42x10x6x20.json"},
+        "42,2,58|20": {"floor": 2507, "cert": "Research/ClaudeOpus2400/Key712/Certs/Accepted42x2x58x20.json"}
+      },
+      "residual_file": "Research/ClaudeOpus2400/Key712/Residual3.json",
+      "verifier": "Research/ClaudeOpus2400/Key712/Verify712New.py"
+    },
+    {
+      "key": "(31,268)",
+      "status": "VERIFIED_CONDITIONAL",
+      "shard": "P31_I00055",
+      "layers": {
+        "1/11": {"windows": 120368, "unresolved": 0, "high_dual_pos_remain": {"5": 19, "9": 2, "13": 1}},
+        "1/10": {
+          "status": "VERIFIED_CONDITIONAL",
+          "windows": 123205,
+          "direct_tests": 972065,
+          "exact_box_windows": 9823,
+          "affine_boxes": 3976234,
+          "affine_trials": 65582191,
+          "affine_empty": 125893,
+          "unresolved": 0,
+          "high_dual_pos_remain": {"5": 15, "9": 1, "13": 1},
+          "axis_31_open": {"5": [1,2,3,4,5,6,7,8,9,10,11], "9+": [1,2,3,4,5,6,7,8,9,10,11]},
+          "axis_3229_open": {"5": [1,2,3,4,5], "9+": [1,2,3,4]},
+          "origin_large_q_cut": 53,
+          "origin_alpha_le_pre_origin5": 141
+        }
+      },
+      "summary_file": "Research/ClaudeOpus2400/Key31268/Summary31268.json",
+      "verifier": "Research/ClaudeOpus2400/Key31268/Verify31268.py"
+    },
+    {
+      "name": "Shared Subtree Certificate Lemma + Joint Cyclotomic-Order & Source-Capacity Bound",
+      "status": "PROVED_GENERAL_LEMMA",
+      "instances": ["(7,12) 42,10,{6,10,12,18,22}|20", "(3,856)", "(31,268)", "(13,618)"],
+      "results_file": "Research/ClaudeOpus2400/Theory/TheoryResults.json",
+      "verifier": "Research/ClaudeOpus2400/Theory/JointCyclotomicBound.py"
+    }
+  ],
+  "unified_verifier": "Research/ClaudeOpus2400/Verify.py"
+}

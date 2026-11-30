@@ -1,0 +1,94 @@
+{
+  "counterexamples": {
+    "single_block_toy": "Z=45=5*3^2 (sf(Z)=5=q)",
+    "two_block_overlap_toy": "p=3,s=1,r=7,q=41=2*3*7-1 => m=r=7, lcm(m,r)=7 (not 49)"
+  },
+  "shared_subtree_712": {
+    "shared_core": "(7,12),(Q,42),(173,10),(1050148826719336195721,20)",
+    "shared_roots": 11,
+    "shared_owners": 43,
+    "head": 64,
+    "per_parent": {
+      "42,10,6": {
+        "base_digits": 1734,
+        "shared_forest_floor": 2552,
+        "gain_digits": 818,
+        "roots": 11,
+        "owners": 43,
+        "win": true
+      },
+      "42,10,10": {
+        "base_digits": 1738,
+        "shared_forest_floor": 2554,
+        "gain_digits": 816,
+        "roots": 11,
+        "owners": 43,
+        "win": true
+      },
+      "42,10,12": {
+        "base_digits": 1739,
+        "shared_forest_floor": 2558,
+        "gain_digits": 819,
+        "roots": 11,
+        "owners": 43,
+        "win": true
+      },
+      "42,10,18": {
+        "base_digits": 1745,
+        "shared_forest_floor": 2563,
+        "gain_digits": 818,
+        "roots": 11,
+        "owners": 43,
+        "win": true
+      },
+      "42,10,22": {
+        "base_digits": 1749,
+        "shared_forest_floor": 2567,
+        "gain_digits": 818,
+        "roots": 11,
+        "owners": 43,
+        "win": true
+      }
+    }
+  },
+  "exp_3_856": {
+    "key": "(3,856)",
+    "subdomain": "bare prefix 3^856, A=Phi_857(3), R=100097600001, 0<=s<=856, m<=20000",
+    "old_scan2_floor": 824,
+    "old_scan2_h": 10000000,
+    "new_non_euler_and_nonsquare_h": 100097601715,
+    "new_non_euler_and_nonsquare_floor": 828,
+    "gain_digits": 4,
+    "reflux_candidates_excluded": 6552,
+    "hits": 0,
+    "seconds": 0.02
+  },
+  "exp_31_268": {
+    "key": "(31,268)",
+    "subdomain": "two-block prefix 31^268*3229^102, A=Phi_269(31)/3229, C=Phi_103(3229), R=10^11",
+    "old_scan2_floor": 806,
+    "two_block_base_floor": 1511,
+    "single_block_comp_floor": 1522,
+    "coprime_regime_h_digits": 15,
+    "coprime_regime_floor": 1526,
+    "gain_over_single_block_in_coprime_regime": 4,
+    "overlap_crt_modulus": 55414,
+    "origin_m_checked": 2417,
+    "hits": [
+      0,
+      0
+    ],
+    "seconds": 0.0
+  },
+  "exp_13_618": {
+    "key": "(13,618)",
+    "subdomain": "bare prefix 13^618, A=Phi_619(13) == 3 (mod 4), R: 10^8 -> 2*10^8",
+    "old_scan2_floor": 1384,
+    "old_scan2_h": 100001927,
+    "new_h": 200000139,
+    "new_floor": 1385,
+    "exact_primes_tested": 8676,
+    "note": "A == 3 (mod 4) guarantees a non-Euler odd-multiplicity prime >= a_new_3 in H unconditionally",
+    "seconds": 0.19
+  }
+}

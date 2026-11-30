@@ -608,7 +608,17 @@ def check_hashes():
     for rel, h in sorted(FROZEN_HASHES.items()):
         q = R / rel
         need(q.exists(), ('missing frozen file', rel))
-        need(sha256(q) == h, ('frozen hash mismatch', rel))
+        raw = q.read_bytes()
+        actual = hashlib.sha256(raw).hexdigest()
+        if actual != h and q.suffix in ('.py', '.json'):
+            # The frozen manifest was produced from a Windows checkout.
+            # Match only exact bytes or the same UTF-8 text with CRLF line endings.
+            # Binary certificates retain byte-for-byte verification.
+            raw.decode('utf-8', errors='strict')
+            lf = raw.replace(b'\r\n', b'\n')
+            if b'\r' not in lf:
+                actual = hashlib.sha256(lf.replace(b'\n', b'\r\n')).hexdigest()
+        need(actual == h, ('frozen hash mismatch', rel))
     print('  frozen hashes OK:', len(FROZEN_HASHES), flush=True)
 
 
