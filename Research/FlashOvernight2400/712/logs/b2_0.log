@@ -1,0 +1,13 @@
+SINGLE 2 413 58 58 355
+SINGLE 6 73 7 29 44
+SINGLE 10 349 163 209 140
+NET COVER 296 REMAIN 539 within positive cube; separately j=2 also has absent 3
+SINGLE 2 413 58 58 355
+SINGLE 6 73 7 29 44
+SINGLE 10 349 163 209 140
+NET COVER 296 REMAIN 539 within positive cube; separately j=2 also has absent 3
+shard 0 of 8 cells 6 of filtered 41
+     ecpp ok 94b in 12s depth 2
+     ecpp ok 87b in 17s depth 1
+     ecpp ok 122b in 12s depth 4
+     ecpp ok 67b in 4s depth 1

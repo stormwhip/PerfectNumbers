@@ -128,5 +128,28 @@
    "closure_blocked_by": "unfixed alpha=1 Euler row can supply up to 95 units of 797161; price machine excludes alpha=1 unfixed Euler emissions, so V_C is only conditional; unconditional mass X*D = 10^1139",
    "note": "C: Euler prime unknown; B-free domain; B branch (exponents 108) is NOT closable by size/price (G/Full.md sec.4); A and C remain open"
   }
- }
+ },
+ "open_domain": {
+  "A": {
+   "euler": "q = 797161 fixed, alpha = 1",
+   "shape": "N = X*D*H, X = 3^12*797161*398581^102, D = Phi_103(398581) = s^2 K, H = K w^2 (so N/X is a square)",
+   "free_parameter": "b = number of the 101 units of 398581 supplied by D-support rows, 0 <= b <= 101 (free)",
+   "known": "K > 1.5e11; V floor 1709; V D K0 digits 2292 (usable only at b=0); b-free gap 10^691",
+   "status": "NON_CLOSED"
+  },
+  "B": {
+   "euler": "q = 797161 fixed, alpha = 1",
+   "shape": "N = X*D*H, X = 3^12*797161*398581^108, D = Phi_109(398581) = s^2 K, H = K w^2",
+   "free_parameter": "b in [0,107]; V D K0 > B p^{2b} for b<=2, hence b>=3 forced",
+   "known": "K > 1.2e11; V floor 1809; b-free gap 10^591; even squarefree D only forces b>=56 (G/Full.md sec.4)",
+   "status": "NON_CLOSED; size/price route PROVED insufficient (b free)"
+  },
+  "C": {
+   "euler": "unknown Euler prime e, alpha odd",
+   "shape": "N = X*D*H, X = 3^12*797161^96 (a square), D = Phi_97(797161) = s^2 K, H = e^alpha K w^2",
+   "known": "K > 9e10; unconditional mass X*D = 10^1139 (10^1150 if e does not divide D); e < 10^1192 (squared inequality); e < 10^1251 via EMIT-SQUARE, e < 10^626 if the emitter base is outside D, e <= D if e | D; conditional V floor 1693 (price machine omits alpha=1 unfixed Euler emission)",
+   "status": "NON_CLOSED"
+  }
+ },
+ "honest_status": "NON_CLOSED for A, B, C; no shard is closed. The three branches are not added; B is proved not closable by size/price, A and C remain open."
 }

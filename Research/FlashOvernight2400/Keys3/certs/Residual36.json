@@ -588,5 +588,77 @@
    "replay": "python -I -S -B -X int_max_str_digits=0 High156.py (exit 0, ~72 s)"
   },
   "note": "alpha=1 layers are NOT closed for any of the five branches; the B2-150/B156/B256 entries only exclude the alpha>=5 layer (b-free size/price obstruction remains for alpha=1)."
- }
+ },
+ "open_domain": {
+  "B2-102": {
+   "alpha_1_cells": {
+    "count": 1224,
+    "grid": "i in {0,1}, j in [0,101], a in [0,5]",
+    "status": "open; no sub-case closed"
+   },
+   "alpha_ge_5": {
+    "unbounded_alpha_values": 56,
+    "alpha_range": [
+     5,
+     225
+    ],
+    "exact_high_alpha_pairs": 13,
+    "alpha_upper_bound": 265,
+    "status": "open"
+   },
+   "obstruction": "b free (0<=b<=101); no factorization/kernel bound closes it; needs a b upper bound or a new abundance/parity lemma"
+  },
+  "B2-108": {
+   "alpha_1_cells": {
+    "count": 1296,
+    "grid": "i in {0,1}, j in [0,107], a in [0,5]",
+    "status": "open; no sub-case closed"
+   },
+   "alpha_ge_5": {
+    "unbounded_alpha_values": 56,
+    "alpha_range": [
+     5,
+     225
+    ],
+    "exact_high_alpha_pairs": 6,
+    "alpha_upper_bound": 253,
+    "status": "open"
+   },
+   "obstruction": "b free (0<=b<=107); b>=3 forced but b<=107; b-free gap 10^588"
+  },
+  "B2-150": {
+   "alpha_1_cells": {
+    "count": 804,
+    "grid": "[j=v_398581(q+1) in 39..106, i=v_1093(q+1) in {0}, a=v_3(q+1) in 0..5]",
+    "status": "open cells; every cell keeps the q|D and (q not| D, emitter base | D) sub-cases open"
+   },
+   "alpha_ge_5": {
+    "status": "EXCLUDED (V floor 2517 > 2400)"
+   },
+   "obstruction": "q|D and internal-emitter sub-cases have no tool; needs factor structure of Phi_151(398581) or a new lemma"
+  },
+  "B156": {
+   "alpha_1_cells": {
+    "count": 2450,
+    "grid": "[i=v_1093(q+1) in 0..133, j=v_2035349(q+1) in 20..45]",
+    "status": "open (all external)"
+   },
+   "alpha_ge_5": {
+    "status": "EXCLUDED (joint high price floor 2527 > 2400)"
+   },
+   "obstruction": "forced 4th ordinary high base z <= 10^8 exists but its exponent is free; local tests cannot exclude it (Overnight36 witness family)"
+  },
+  "B256": {
+   "alpha_1_cells": {
+    "count": 1207,
+    "grid": "[j=v_1093(q+1) in 23..196, a=v_3(q+1) in 0..5]",
+    "status": "open"
+   },
+   "alpha_ge_5": {
+    "status": "EXCLUDED (f=6 tariff V^6 D > B^6, floor 2459)"
+   },
+   "obstruction": "sum-free low-depth sub-cases and the missing Rough256/Inverse256 replays; conditional trade bounds only"
+  }
+ },
+ "honest_status": "NON_CLOSED for all five branches; no shard is closed. Counts of different branches/layers are never added: alpha=1 cells (1224/1296/804/2450/1207) and alpha>=5 layers are separate."
 }

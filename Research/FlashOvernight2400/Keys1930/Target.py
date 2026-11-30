@@ -1,15 +1,17 @@
 """Targeted attack on the nearest open (19,30) cells.
 
 For each cell:
-  phase U: factor the unfactored cofactor U of the exact D by ECM (sympy,
-           discovery only), collecting certified primes < 2^64; each becomes a
-           new compelled root with h = v_p(D).
-  phase G: witness-driven forest growth (Compose.Forest) with an extended
-           residual factoriser (trial division + ECM on small cofactors).
+  phase U: find new compelled primes by (a) ECM on the unfactored cofactor U
+           of the exact D, and (b) ECM/factorint on the structural pieces:
+           the shared fibre composite C_f (f=12,18) and the cyclotomic pieces
+           Phi_d(q_f) of sig_odd(q_f,h).  Every discovered prime r with r | D
+           becomes a new root with h = v_r(D).
+  phase G: witness-driven forest growth (Compose.Forest); the residual
+           factoriser uses trial division + ECM on small cofactors.
 Bound = max(forest_low * K_eff, Euler-branch square-completion bound).
 
-All discovery-side prime claims are re-checked with deterministic Miller-Rabin
-(prime64); composite leftovers are discarded.  Writes Target.json.
+Discovery only; every node that enters a certificate is a deterministic prime
+< 2^64 (checked with PrimeCheck.prime64).  Writes Target.json.
 """
 from pathlib import Path
 import json
@@ -25,8 +27,9 @@ from PrimeCheck import prime64
 
 B = Lib.B
 TWO64 = 2**64
+T, P, E = Lib.T, Lib.P, Lib.E
+PIVOT = Lib.PIVOT
 cells = json.loads((HERE / 'Cells.json').read_text())
-growth = json.loads((HERE / 'Growth.json').read_text()) if (HERE / 'Growth.json').exists() else {}
 _small = Lib.prime_list(10**6)
 
 from sympy.ntheory.ecm import _ecm_one_factor
@@ -43,8 +46,8 @@ def ecm_split(m, B1, B2, curves):
     return None
 
 
-def find_factors(n, budget=15.0, B1=2000, B2=20000, curves=20, min_bits=20):
-    """Certified primes < 2^64 dividing n, deterministic-verified."""
+def find_factors(n, budget=15.0, B1=2000, B2=20000, curves=20):
+    """Certified primes < 2^64 dividing n (deterministic-verified)."""
     found = {}
     for p in _small:
         if n % p == 0:
@@ -55,10 +58,11 @@ def find_factors(n, budget=15.0, B1=2000, B2=20000, curves=20, min_bits=20):
                 return found
     if n == 1:
         return found
-    stack = [n]
+    todo = [n]
     t0 = time.time()
-    while stack and time.time() - t0 < budget:
-        m = stack.pop()
+    while todo and time.time() - t0 < budget:
+        todo.sort(key=lambda x: x.bit_length())
+        m = todo.pop(0)
         if m == 1:
             continue
         if m < TWO64:
@@ -71,13 +75,57 @@ def find_factors(n, budget=15.0, B1=2000, B2=20000, curves=20, min_bits=20):
                         found[q] = found.get(q, 0) + d
             continue
         g = ecm_split(m, B1, B2, curves)
-        if g is None and time.time() - t0 < budget * 0.6:
-            g = ecm_split(m, B1 * 4, B2 * 4, curves)
+        if g is None and time.time() - t0 < budget * 0.55:
+            g = ecm_split(m, min(B1 * 5, 50000), min(B2 * 5, 500000), curves)
         if g:
-            stack.append(g)
-            stack.append(m // g)
-        # else: unfactored composite, discard
+            todo.append(g)
+            todo.append(m // g)
     return found
+
+
+def _prod(d):
+    return prod(d)
+
+
+_phi_cache = {}
+
+
+def phi_int(q, n):
+    """Exact Phi_n(q) for integer q."""
+    key = (q, n)
+    got = _phi_cache.get(key)
+    if got is not None:
+        return got
+    num = q**n - 1
+    for d in range(1, n):
+        if n % d == 0:
+            num //= phi_int(q, d)
+    _phi_cache[key] = num
+    return num
+
+
+def structure_pieces(q, h, f):
+    """Exact factors whose product is sig_odd(q,h) (times rows' small factors)."""
+    out = []
+    if f in (12, 18):
+        out.append(('Cf', CF[f]))
+    n = h + 1
+    for d in range(2, n + 1):
+        if n % d == 0:
+            out.append(('Phi%d' % d, phi_int(q, d)))
+    return out
+
+
+def _cf():
+    out = {}
+    for f in (12, 18):
+        s0 = C.State([(P, E), (T, f)])
+        out[f] = s0.D // PIVOT[f]
+    return out
+
+
+CF = _cf()
+CF_FOUND = {}
 
 
 class Cell:
@@ -95,22 +143,42 @@ class Cell:
         self.owners = {}
         self.h = {p: max(1, C.valuation(self.st.D, p)) for p in self.roots}
         self.rowprimes = set(p for p, e in self.rows)
-        self.B = B
+        self.f = int(self.c['f'])
 
-    def add_u_roots(self, budget=15.0):
-        if self.U == 1:
-            return 0
-        found = find_factors(self.U, budget=budget)
-        added = 0
-        for q, d in found.items():
-            if q in self.rowprimes or q in self.roots:
+    def add_roots(self, found, added_ref):
+        for q in found:
+            q = int(q)
+            if q in self.rowprimes or q in self.roots or q in self.owners:
                 continue
             if self.st.D % q != 0:
                 continue
             self.roots.append(q)
             self.h[q] = C.valuation(self.st.D, q)
-            added += 1
-        return added
+            added_ref[0] += 1
+
+    def add_structural_roots(self, budget=20.0):
+        added = [0]
+        # (a) direct ECM on U
+        found = find_factors(self.U, budget=budget)
+        self.add_roots(found, added)
+        # (b) shared fibre composite C_f (cached once per fibre)
+        if self.f in (12, 18):
+            if self.f not in CF_FOUND:
+                CF_FOUND[self.f] = find_factors(CF[self.f], budget=budget)
+            self.add_roots(CF_FOUND[self.f], added)
+        # (c) cyclotomic pieces of sig_odd(q,h)
+        q = int(self.rows[2][0])
+        h = int(self.rows[2][1])
+        for name, piece in structure_pieces(q, h, self.f):
+            if name == 'Cf':
+                continue
+            if piece == 1:
+                continue
+            bits = piece.bit_length()
+            b = 3.0 if bits < 250 else (6.0 if bits < 450 else 10.0)
+            found = find_factors(piece, budget=b)
+            self.add_roots(found, added)
+        return added[0]
 
     def factor_residual(self, Cc, budget=1.5):
         return find_factors(Cc, budget=budget, B1=500, B2=5000, curves=12)
@@ -130,7 +198,7 @@ class Cell:
                 if f > 1000:
                     continue
                 S = C.sig_odd(z, f)
-                U = self.st.X * self.st.D * prod(self.owners)
+                U = self.st.X * self.st.D * _prod(self.owners)
                 Cc = C.nonsupport(S, U)
                 if Cc == 1:
                     continue
@@ -147,8 +215,7 @@ class Cell:
         return added
 
     def bound(self):
-        fo = C.Forest(self.st, self.roots, self.owners, self.head)
-        return fo.lower()[0], fo.lower()[1]
+        return C.Forest(self.st, self.roots, self.owners, self.head).lower()
 
     def k_eff(self):
         U = self.U
@@ -162,13 +229,13 @@ class Cell:
         return int(self.c['bound'])
 
 
-def run(key, u_budget=15.0, rounds=6, cell_budget=110.0, verbose=True):
+def run(key, u_budget=20.0, rounds=6, cell_budget=140.0, verbose=True):
     t0 = time.time()
     g = Cell(key)
-    uadd = g.add_u_roots(u_budget)
+    uadd = g.add_structural_roots(u_budget)
     best = g.euler_bound()
-    best_owners = {}
     best_low = None
+    best_owners = {}
     low, _ = g.bound()
     val = low * g.k_eff()
     if val > best:
@@ -185,20 +252,19 @@ def run(key, u_budget=15.0, rounds=6, cell_budget=110.0, verbose=True):
         if val > best:
             best, best_low, best_owners = val, low, dict(g.owners)
         if verbose:
-            print('   %s r%d nodes=%d(+%d) added=%d low=%d val=%d closed=%s (%.0fs)'
-                  % (key, r, len(g.roots) + len(g.owners), uadd, added,
+            print('   %s r%d roots=%d nodes=%d added=%d low=%d val=%d closed=%s (%.0fs)'
+                  % (key, r, len(g.roots), len(g.roots) + len(g.owners), added,
                      low.bit_length(), val.bit_length(), best > B, time.time() - t0),
                   flush=True)
         if added == 0:
-            break
-        if best > B and best.bit_length() > B.bit_length() + 40:
             break
     rec = {'key': key, 'u_added': uadd, 'roots': g.roots,
            'owners': [[int(q), int(z)] for q, z in best_owners.items()],
            'best': str(best), 'best_bits': best.bit_length(),
            'best_low': str(best_low) if best_low is not None else None,
            'k_eff': str(g.k_eff()), 'closed': best > B, 'hist': hist,
-           'time': round(time.time() - t0, 1)}
+           'time': round(time.time() - t0, 1),
+           'cf_found': {str(f): sorted(int(p) for p in v) for f, v in CF_FOUND.items()}}
     return rec
 
 
@@ -206,15 +272,19 @@ if __name__ == '__main__':
     keys = sys.argv[1:]
     if not keys:
         keys = ['18_90', '12_138', '18_92', '1_94', '18_74', '1_90', '18_102',
-                '1_96', '1_86', '18_96', '18_77', '18_86', '12_136', '12_130',
-                '12_116', '12_124', '18_100', '18_93', '12_118', '18_85']
+                '1_96', '1_86', '18_96', '18_77', '18_86', '12_136', '12_130']
     out = json.loads((HERE / 'Target.json').read_text()) if (HERE / 'Target.json').exists() else {}
     for key in keys:
         print('==', key, flush=True)
-        rec = run(key)
-        print('   RESULT %s best_bits=%d closed=%s u_added=%d nodes=%d (%.0fs)'
+        try:
+            rec = run(key)
+        except Exception as exc:      # keep the batch alive; report the failure
+            print('   FAIL', key, repr(exc), flush=True)
+            continue
+        print('   RESULT %s best_bits=%d closed=%s u_added=%d roots=%d nodes=%d (%.0fs)'
               % (key, rec['best_bits'], rec['closed'], rec['u_added'],
-                 len(rec['roots']) + len(rec['owners']), rec['time']), flush=True)
+                 len(rec['roots']), len(rec['roots']) + len(rec['owners']),
+                 rec['time']), flush=True)
         out[key] = rec
         (HERE / 'Target.json').write_text(json.dumps(out, indent=0))
     print('wrote Target.json', flush=True)

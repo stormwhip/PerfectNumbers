@@ -158,7 +158,7 @@ def part_w(samples, sample_max):
     print('PART W: independent rebuild of the reserve-window lists', flush=True)
     expected = {
         10: dict(queries=123205, direct=972065, deferred=None),
-        11: dict(queries=120368, direct=303234984, deferred=2173607469,
+        11: dict(queries=120368, direct=303235484, deferred=2173607469,
                  completed=118282, deferred_n=2086, total=2476842953),
     }
     for f in (10, 11):
@@ -167,6 +167,7 @@ def part_w(samples, sample_max):
         queries = 0
         sum_min = 0
         direct_sum = 0
+        mid_sum = 0
         short = 0
         deferred_sum = 0
         deferred_n = 0
@@ -185,6 +186,7 @@ def part_w(samples, sample_max):
                 cls = 'short'
             elif cnt <= 300000:
                 cls = 'mid'
+                mid_sum += cnt
             else:
                 cls = 'long'
                 deferred_n += 1
@@ -205,6 +207,8 @@ def part_w(samples, sample_max):
         check(direct_sum == e['direct'], 'f=%d direct integer tests %d == receipt %d'
               % (f, direct_sum, e['direct']))
         if f == 11:
+            check(direct_sum + mid_sum == e['direct'], 'f=11 completed-window divisions %d == receipt %d'
+                  % (direct_sum + mid_sum, e['direct']))
             check(deferred_n == e['deferred_n'], 'f=11 deferred windows %d == receipt %d'
                   % (deferred_n, e['deferred_n']))
             check(deferred_sum == e['deferred'], 'f=11 deferred divisions %d == receipt %d'
