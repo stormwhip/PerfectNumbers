@@ -1,0 +1,19 @@
+SINGLE 2 413 58 58 355
+SINGLE 6 73 7 29 44
+SINGLE 10 349 163 209 140
+NET COVER 296 REMAIN 539 within positive cube; separately j=2 also has absent 3
+SINGLE 2 413 58 58 355
+SINGLE 6 73 7 29 44
+SINGLE 10 349 163 209 140
+NET COVER 296 REMAIN 539 within positive cube; separately j=2 also has absent 3
+     ecpp ok 74b in 5s depth 2
+SINGLE 2 413 58 58 355
+SINGLE 6 73 7 29 44
+SINGLE 10 349 163 209 140
+NET COVER 296 REMAIN 539 within positive cube; separately j=2 also has absent 3
+{"tag": "42,10,70", "h": 18, "gap0": 823, "digits": 2409, "owners": 46, "certs": 1, "win": true, "secs": 220.9, "certified": "KeyError:'42,10,70|18'"}
+     ecpp ok 94b in 24s depth 2
+     ecpp ok 87b in 28s depth 1
+     ecpp ok 67b in 15s depth 1
+     ecpp ok 67b in 5s depth 1
+     ecpp ok 122b in 19s depth 4

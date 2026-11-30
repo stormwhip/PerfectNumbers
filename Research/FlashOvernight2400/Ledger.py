@@ -92,6 +92,11 @@ if __name__ == '__main__':
         assert out['NewClosedShards'] == []
         print('REPRODUCE OK', out['ClosedShards'], '/', out['TotalShards'], 'open', out['OpenShards'],
               'keys', out['DistinctKeys'], 'singleton', out['SingletonShards'], 'links', out['Links'])
+        if '--write' in sys.argv:
+            p = HERE / 'OpenFrontier.json'
+            p.write_text(json.dumps(out, indent=1, ensure_ascii=False) + '\n', encoding='utf8')
+            assert json.loads(p.read_text(encoding='utf8')) == out
+            print('wrote', p)
     else:
         print('new full keys', sorted(keys))
         print('counts', out['ClosedShards'], '/', out['TotalShards'], 'open', out['OpenShards'],

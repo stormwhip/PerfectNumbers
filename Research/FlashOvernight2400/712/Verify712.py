@@ -125,11 +125,19 @@ def main():
         tag, h, lb = replay(cert)
         assert (tag, h) not in seen, ('duplicate certificate', tag, h)
         seen.add((tag, h))
+        results.append((tag, h, lb))
         print('PASS %-10s %-5s bound digits %d' % (tag, h, cert['bound_digits']), flush=True)
     out = residuals(results)
     total = sum(1 for tag, h, _ in results)
+    old = json.loads(RESIDUAL.read_bytes())['remaining']
+    stats = {}
+    for tag, v in out['closed'].items():
+        dom = old[tag]
+        dom_n = 1 if dom is None else len(dom['exponents'])
+        stats[tag] = '%d/%d' % (len(v), dom_n)
     print('certificates', len(results), 'exact cells', total,
           'parents remaining', out['parent_remaining'], 'status', out['status'], flush=True)
+    print('closed cells per parent (closed/total):', stats, flush=True)
     if '--write' in sys.argv:
         OUT.write_text(json.dumps(out, indent=1) + '\n')
         print('wrote', OUT, flush=True)

@@ -65,6 +65,7 @@ def certify(name, use_abs=False):
 
 if __name__ == '__main__':
     assert __debug__
+    use_abs = False
     for name in sys.argv[1:]:
         if name == '--abs':
             use_abs = True

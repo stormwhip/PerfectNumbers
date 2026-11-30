@@ -162,7 +162,8 @@ def part_w(samples, sample_max):
                  completed=118282, deferred_n=2086, total=2476842953),
     }
     for f in (10, 11):
-        # pass 1: exact counts and sum of shorter sides
+        # single pass: exact counts, sums of shorter sides, and a deterministic
+        # spread reservoir of windows for direct enumeration
         queries = 0
         sum_min = 0
         direct_sum = 0
@@ -171,6 +172,9 @@ def part_w(samples, sample_max):
         deferred_n = 0
         analytic_n = 0
         buckets = {'short': 0, 'mid': 0, 'long': 0}
+        res = {'short': [], 'mid': [], 'long': []}
+        nseen = {'short': 0, 'mid': 0, 'long': 0}
+        stride = {'short': 1, 'mid': 1, 'long': 1}
         for (l, c, M, v, lo, hi) in build_windows(f):
             Z, n, nk, ka, kb, r0, side, cnt = window_geometry(l, c, M, v, lo, hi)
             queries += 1
@@ -178,15 +182,23 @@ def part_w(samples, sample_max):
             if cnt <= 200:
                 short += 1
                 direct_sum += cnt
-                buckets['short'] += 1
+                cls = 'short'
             elif cnt <= 300000:
-                buckets['mid'] += 1
+                cls = 'mid'
             else:
-                buckets['long'] += 1
+                cls = 'long'
                 deferred_n += 1
                 deferred_sum += cnt
-            if f == 10:
-                analytic_n += cnt > 200
+            buckets[cls] += 1
+            if f == 10 and cnt > 200:
+                analytic_n += 1
+            # spread reservoir: every stride-th window, halving the list when full
+            if nseen[cls] % stride[cls] == 0:
+                res[cls].append((l, c, M, v, lo, hi, cnt))
+                if len(res[cls]) > 4 * samples:
+                    res[cls] = res[cls][::2]
+                    stride[cls] *= 2
+            nseen[cls] += 1
         e = expected[f]
         check(queries == e['queries'], 'f=%d window count %d == receipt %d'
               % (f, queries, e['queries']))
@@ -206,43 +218,39 @@ def part_w(samples, sample_max):
                                               buckets['mid'], buckets['long'], sum_min, deferred_sum),
               flush=True)
 
-        # pass 2: deterministic sample exclusion by direct enumeration
-        # class A: short windows; class B: windows with 200 < cnt <= sample_max
-        counts = {'short': buckets['short'], 'mid': 0}
-        for (l, c, M, v, lo, hi) in build_windows(f):
-            Z, n, nk, ka, kb, r0, side, cnt = window_geometry(l, c, M, v, lo, hi)
-            if cnt > 200:
-                counts['mid'] += 1
-        want_short = min(samples, counts['short'])
-        want_mid = min(samples, counts['mid'])
-        seen = {'short': 0, 'mid': 0}
-        test_short = 0
-        test_mid = 0
-        div_short = 0
-        div_mid = 0
-        step_short = max(1, counts['short'] // (want_short + 1)) if want_short else 1
-        step_mid = max(1, counts['mid'] // (want_mid + 1)) if want_mid else 1
-        for (l, c, M, v, lo, hi) in build_windows(f):
-            Z, n, nk, ka, kb, r0, side, cnt = window_geometry(l, c, M, v, lo, hi)
-            if cnt <= 200:
-                if seen['short'] % step_short == 0 and test_short < want_short:
-                    ok = enumerate_window(l, c, M, v, lo, hi)
-                    check(ok, 'f=%d short window (l=%d,c=%d) has no solution' % (f, l, c))
-                    test_short += 1
-                    div_short += cnt
-                seen['short'] += 1
-            elif cnt <= sample_max:
-                if seen['mid'] % step_mid == 0 and test_mid < want_mid:
-                    ok = enumerate_window(l, c, M, v, lo, hi)
-                    check(ok, 'f=%d long window (l=%d,c=%d,cnt=%d) has no solution'
-                          % (f, l, c, cnt))
-                    test_mid += 1
-                    div_mid += cnt
-                seen['mid'] += 1
-        print('  f=%d sampled short windows %d (%d divisions), long windows %d (%d divisions)'
-              % (f, test_short, div_short, test_mid, div_mid), flush=True)
-        check(test_short >= min(30, counts['short']) and test_mid >= min(30, counts['mid']),
-              'f=%d sampled at least 30 windows in each enumerable class' % f)
+        # direct enumeration of a faithful, spread sample from each class:
+        #   short: shorter side <= 200 (all enumerable)
+        #   mid:   200 < shorter side <= 300000 (author-enumerated for f=11;
+        #          author-analytic for f=10 -- here enumerated directly)
+        #   long:  shorter side > 300000 (author-deferred for f=11,
+        #          author-analytic for f=10) -- only those <= sample_max are sampled
+        test_n = {'short': 0, 'mid': 0, 'long': 0}
+        div_n = {'short': 0, 'mid': 0, 'long': 0}
+        for cls in ('short', 'mid', 'long'):
+            cand = res[cls]
+            if cls != 'short':
+                cand = [w for w in cand if w[6] <= sample_max]
+            if not cand:
+                continue
+            cand = sorted(cand, key=lambda w: w[6])
+            want = min(samples, len(cand))
+            sel = []
+            for k in range(want):
+                idx = k * (len(cand) - 1) // max(1, want - 1) if want > 1 else 0
+                sel.append(cand[idx])
+            sel = sorted(set(sel), key=lambda w: w[6])
+            for (l, c, M, v, lo, hi, cnt) in sel:
+                ok = enumerate_window(l, c, M, v, lo, hi)
+                check(ok, 'f=%d %s window (l=%d,c=%d,cnt=%d) has no genuine solution'
+                      % (f, cls, l, c, cnt))
+                test_n[cls] += 1
+                div_n[cls] += cnt
+        print('  f=%d sampled: short %d (%d div), mid %d (%d div), long %d (%d div)'
+              % (f, test_n['short'], div_n['short'], test_n['mid'], div_n['mid'],
+                 test_n['long'], div_n['long']), flush=True)
+        check(test_n['short'] >= 30, 'f=%d sampled at least 30 short windows' % f)
+        check(test_n['mid'] >= 30 or buckets['mid'] < 30,
+              'f=%d sampled at least 30 mid windows (have %d)' % (f, test_n['mid']))
     return 0
 
 

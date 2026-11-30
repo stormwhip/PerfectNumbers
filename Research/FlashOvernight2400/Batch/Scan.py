@@ -46,7 +46,9 @@ R = {
     (19, 20): (None, 'supports', 'Research/UnitBalance2400/Inventory.md', 'L: forced 3 and 701/70841'),
     (19, 30): (210, 'live cells', 'Research/DualKeyBreakthrough2400/E/Report.md', '4 of 214 exact cells closed by square completion; 210 open (each has 3000-3900-bit anonymous U)'),
     (19, 32): (None, 'supports', 'Research/UnitBalance2400/Inventory.md', 'L: forced 3,67,127,2113,104281'),
-    (19, 46): (57, 'open unconditional pairs', 'Research/DualKeyBreakthrough2400/F/Report.md', 'q^6: 57/238 open; q^10: 1935/3834 open live cells; q^12: 222 linear levels; layers not additive'),
+    (19, 46): (45, 'open q^6 cells', 'Research/FlashOvernight2400/Batch/certs/cert46_q6_closed.json',
+               'q^6: 12/57 open cells closed by Batch (45 remain); q^10 alpha>=5: 560/1534 remain '
+               '(974 newly excluded, cond.); q^12: 222 linear levels; layers not additive'),
     (19, 48): (None, 'supports', 'Research/UnitBalance2400/Inventory.md', 'L: forced 701,70841 plus Phi_49(19)'),
     (7, 4): (225, 'direct second-level live', 'Research/UnifiedEvening2400/B/Report.md', 'direct domain 231, 6 excluded; A=2801 prime'),
     (7, 6): (228, 'direct second-level live', 'Research/UnifiedEvening2400/B/Report.md', 'direct domain 235, 7 excluded; A=29*4733'),
@@ -81,7 +83,8 @@ R = {
 # documented best lower bound of the residual state: (decimal floor digits, source, note)
 DOC_FLOOR = {
     (19, 30): (2370, 'Research/DualKeyBreakthrough2400/E/Closure.json', 'placeholder'),
-    (19, 46): (2393, 'Research/DualKeyBreakthrough2400/F/Forest238.json', 'cells (10,2),(16,16) floor 2393; 57 open'),
+    (19, 46): (2366, 'Research/FlashOvernight2400/Batch/certs/cert46_q6_closed.json',
+               'best remaining q^6 cell (28,2) floor 2366 (was 2358); 12 cells closed at 2401-2678'),
     (7, 16): (None, None, None),
     (11, 48): (2022, 'Research/DualKeyBreakthrough2400/B/Heads1148.json', 'first value 16 floor 2022 (first value 12: 1828)'),
     (31, 2): (2334, 'Research/AstraFinalAfternoon2400/Overnight31Two/ResidualTable.json', 'h=172 forest floor 2334; h=280 2128'),

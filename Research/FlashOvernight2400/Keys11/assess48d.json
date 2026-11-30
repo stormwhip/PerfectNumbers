@@ -1,0 +1,282 @@
+{
+ "12:10": {
+  "closed": false,
+  "edges": 5102,
+  "err": null,
+  "floor": 2283,
+  "pool": "merge",
+  "roots": 5
+ },
+ "12:12": {
+  "closed": false,
+  "edges": 5084,
+  "err": null,
+  "floor": 2239,
+  "pool": "merge",
+  "roots": 6
+ },
+ "12:14": {
+  "closed": false,
+  "edges": 5081,
+  "err": null,
+  "floor": 2311,
+  "pool": "merge",
+  "roots": 10
+ },
+ "12:16": {
+  "closed": false,
+  "edges": 5086,
+  "err": null,
+  "floor": 2298,
+  "pool": "merge",
+  "roots": 4
+ },
+ "12:18": {
+  "closed": false,
+  "edges": 5086,
+  "err": null,
+  "floor": 2337,
+  "pool": "merge",
+  "roots": 4
+ },
+ "12:2": {
+  "closed": false,
+  "edges": 5085,
+  "err": null,
+  "floor": 2024,
+  "pool": "merge",
+  "roots": 6
+ },
+ "12:20": {
+  "closed": true,
+  "edges": 5083,
+  "err": null,
+  "floor": 2466,
+  "pool": "merge",
+  "roots": 8
+ },
+ "12:22": {
+  "closed": true,
+  "edges": 5086,
+  "err": null,
+  "floor": 2416,
+  "pool": "merge",
+  "roots": 4
+ },
+ "12:24": {
+  "closed": true,
+  "edges": 5083,
+  "err": null,
+  "floor": 2477,
+  "pool": "merge",
+  "roots": 7
+ },
+ "12:26": {
+  "closed": true,
+  "edges": 5084,
+  "err": null,
+  "floor": 2498,
+  "pool": "merge",
+  "roots": 7
+ },
+ "12:28": {
+  "closed": true,
+  "edges": 5084,
+  "err": null,
+  "floor": 2642,
+  "pool": "merge",
+  "roots": 6
+ },
+ "12:30": {
+  "closed": true,
+  "edges": 5086,
+  "err": null,
+  "floor": 2574,
+  "pool": "merge",
+  "roots": 4
+ },
+ "12:4": {
+  "closed": false,
+  "edges": 5083,
+  "err": null,
+  "floor": 2084,
+  "pool": "merge",
+  "roots": 7
+ },
+ "12:6": {
+  "closed": false,
+  "edges": 5085,
+  "err": null,
+  "floor": 2101,
+  "pool": "merge",
+  "roots": 5
+ },
+ "12:8": {
+  "closed": false,
+  "edges": 5084,
+  "err": null,
+  "floor": 2144,
+  "pool": "merge",
+  "roots": 7
+ },
+ "16:10": {
+  "closed": false,
+  "edges": 5084,
+  "err": null,
+  "floor": 2393,
+  "pool": "merge",
+  "roots": 6
+ },
+ "16:12": {
+  "closed": false,
+  "edges": 5083,
+  "err": null,
+  "floor": 2349,
+  "pool": "merge",
+  "roots": 7
+ },
+ "16:14": {
+  "closed": false,
+  "edges": 5083,
+  "err": null,
+  "floor": 2323,
+  "pool": "merge",
+  "roots": 7
+ },
+ "16:16": {
+  "closed": false,
+  "edges": 5086,
+  "err": null,
+  "floor": 2335,
+  "pool": "merge",
+  "roots": 5
+ },
+ "16:18": {
+  "closed": false,
+  "edges": 5086,
+  "err": null,
+  "floor": 2352,
+  "pool": "merge",
+  "roots": 4
+ },
+ "16:2": {
+  "closed": false,
+  "edges": 5086,
+  "err": null,
+  "floor": 2213,
+  "pool": "merge",
+  "roots": 4
+ },
+ "16:20": {
+  "closed": true,
+  "edges": 5084,
+  "err": null,
+  "floor": 2624,
+  "pool": "merge",
+  "roots": 6
+ },
+ "16:22": {
+  "closed": false,
+  "edges": 5085,
+  "err": null,
+  "floor": 2388,
+  "pool": "merge",
+  "roots": 5
+ },
+ "16:24": {
+  "closed": true,
+  "edges": 5084,
+  "err": null,
+  "floor": 2407,
+  "pool": "merge",
+  "roots": 6
+ },
+ "16:28": {
+  "closed": true,
+  "edges": 5084,
+  "err": null,
+  "floor": 2482,
+  "pool": "merge",
+  "roots": 6
+ },
+ "16:30": {
+  "closed": true,
+  "edges": 5085,
+  "err": null,
+  "floor": 2554,
+  "pool": "merge",
+  "roots": 5
+ },
+ "16:32": {
+  "closed": true,
+  "edges": 5084,
+  "err": null,
+  "floor": 2583,
+  "pool": "merge",
+  "roots": 6
+ },
+ "16:34": {
+  "closed": true,
+  "edges": 5081,
+  "err": null,
+  "floor": 2757,
+  "pool": "merge",
+  "roots": 9
+ },
+ "16:36": {
+  "closed": true,
+  "edges": 5085,
+  "err": null,
+  "floor": 2593,
+  "pool": "merge",
+  "roots": 5
+ },
+ "16:38": {
+  "closed": true,
+  "edges": 5082,
+  "err": null,
+  "floor": 2593,
+  "pool": "merge",
+  "roots": 8
+ },
+ "16:4": {
+  "closed": false,
+  "edges": 5084,
+  "err": null,
+  "floor": 2234,
+  "pool": "merge",
+  "roots": 6
+ },
+ "16:40": {
+  "closed": true,
+  "edges": 5086,
+  "err": null,
+  "floor": 2541,
+  "pool": "merge",
+  "roots": 4
+ },
+ "16:42": {
+  "closed": true,
+  "edges": 5085,
+  "err": null,
+  "floor": 2565,
+  "pool": "merge",
+  "roots": 5
+ },
+ "16:46": {
+  "closed": true,
+  "edges": 5085,
+  "err": null,
+  "floor": 2719,
+  "pool": "merge",
+  "roots": 5
+ },
+ "16:6": {
+  "closed": true,
+  "edges": 5084,
+  "err": null,
+  "floor": 2503,
+  "pool": "merge",
+  "roots": 6
+ }
+}

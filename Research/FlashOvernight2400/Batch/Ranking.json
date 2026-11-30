@@ -42,41 +42,6 @@
    "rank": 1
   },
   {
-   "key": "19,46",
-   "p": 19,
-   "e": 46,
-   "class_": "P/J",
-   "shards": [
-    "P19_I00013"
-   ],
-   "singleton": true,
-   "shardGainIfClosed": 1,
-   "coKeys": [
-    "19,46"
-   ],
-   "residualCount": 57,
-   "residualDisplay": 57,
-   "residualUnit": "open unconditional pairs",
-   "residualSource": "Research/DualKeyBreakthrough2400/F/Report.md",
-   "residualNote": "q^6: 57/238 open; q^10: 1935/3834 open live cells; q^12: 222 linear levels; layers not additive",
-   "documentedFloorDigits": 2393,
-   "gapFromDocumented": 7,
-   "gapBitsDocumented": 23.3,
-   "gapBitsBarePrefix": 7582,
-   "barePrefixBits": 391,
-   "gapSource": "Research/DualKeyBreakthrough2400/F/Forest238.json",
-   "reuseRecords": 2,
-   "reuseAssets": [
-    "Research/DualKeyBreakthrough2400/F/Verify.py",
-    "Research/DualKeyBreakthrough2400/F/Forest238.json",
-    "Research/Conserved2400/C/Phase2/Other46.py",
-    "Research/AstraFinalAfternoon2400/Overnight31Two/EcppGen.py"
-   ],
-   "score": 0.6917,
-   "status": "OPEN",
-   "rank": 2
-  },
-  {
    "key": "19,30",
    "p": 19,
    "e": 30,
@@ -107,6 +72,41 @@
     "Research/Night2400/Fibers19x30.json.gz"
    ],
    "score": 0.6893,
+   "status": "OPEN",
+   "rank": 2
+  },
+  {
+   "key": "19,46",
+   "p": 19,
+   "e": 46,
+   "class_": "P/J",
+   "shards": [
+    "P19_I00013"
+   ],
+   "singleton": true,
+   "shardGainIfClosed": 1,
+   "coKeys": [
+    "19,46"
+   ],
+   "residualCount": 45,
+   "residualDisplay": 45,
+   "residualUnit": "open q^6 cells",
+   "residualSource": "Research/FlashOvernight2400/Batch/certs/cert46_q6_closed.json",
+   "residualNote": "q^6: 12/57 open cells closed by Batch (45 remain); q^10 alpha>=5: 560/1534 remain (974 newly excluded, cond.); q^12: 222 linear levels; layers not additive",
+   "documentedFloorDigits": 2366,
+   "gapFromDocumented": 34,
+   "gapBitsDocumented": 112.9,
+   "gapBitsBarePrefix": 7582,
+   "barePrefixBits": 391,
+   "gapSource": "Research/FlashOvernight2400/Batch/certs/cert46_q6_closed.json",
+   "reuseRecords": 2,
+   "reuseAssets": [
+    "Research/DualKeyBreakthrough2400/F/Verify.py",
+    "Research/DualKeyBreakthrough2400/F/Forest238.json",
+    "Research/Conserved2400/C/Phase2/Other46.py",
+    "Research/AstraFinalAfternoon2400/Overnight31Two/EcppGen.py"
+   ],
+   "score": 0.6445,
    "status": "OPEN",
    "rank": 3
   },

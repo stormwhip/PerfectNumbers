@@ -1,0 +1,12 @@
+SINGLE 2 413 58 58 355
+SINGLE 6 73 7 29 44
+SINGLE 10 349 163 209 140
+NET COVER 296 REMAIN 539 within positive cube; separately j=2 also has absent 3
+SINGLE 2 413 58 58 355
+SINGLE 6 73 7 29 44
+SINGLE 10 349 163 209 140
+NET COVER 296 REMAIN 539 within positive cube; separately j=2 also has absent 3
+     ecpp ok 77b in 3s depth 1
+     ecpp ok 68b in 9s depth 1
+     ecpp ok 99b in 19s depth 2
+     ecpp ok 112b in 20s depth 3

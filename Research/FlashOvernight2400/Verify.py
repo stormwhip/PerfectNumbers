@@ -53,12 +53,12 @@ def main():
         # recompute the ledger from the frozen input plus declared new keys
         keys = [f"{p},{e}" for p, e in res['NewFullKeys']]
         out = run('ledger delta recomputation', PY + [str(HERE / 'Ledger.py'), *keys])
-        assert f"counts {c['Closed']} / 3072" in out, out
+        assert f"REPRODUCE OK {c['Closed']} / 3072" in out, out
         assert f"open {c['Open']} keys" in out or f'open {c["Open"]}' in out, out
         print('PASS results/ledger agree: %d new key(s), %d/%d closed, %d open keys, %d open shards'
               % (len(res['NewFullKeys']), c['Closed'], 3072, c['DistinctKeys'], c['Open']), flush=True)
-        if full:
-            for v in res.get('Verifiers', []):
+        for v in res.get('Verifiers', []):
+            if full or v.get('fast'):
                 run('declared: ' + v['name'], PY + [str(ROOT / v['script']), *v.get('args', [])])
     if full:
         # 3. The frozen baseline itself must still replay (fast chain only).

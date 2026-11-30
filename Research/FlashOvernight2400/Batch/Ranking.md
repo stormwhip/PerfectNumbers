@@ -7,8 +7,8 @@
 |#|键|类|单键片/可清片|最新精确残域|文档 floor(10 进位)|缺口(bit)|缺口来源|复用记录|分|
 |---:|---|---|---|---:|---:|---:|---|---:|---:|
 |1|(31,2)|P|1|12 first-pivot live|2334|219.2|AstraFinalAfternoon2400/Overnight31Two|131|0.737|
-|2|(19,46)|P/J|1|57 open unconditional pairs|2393|23.3|DualKey/F/Forest238.json|2|0.692|
-|3|(19,30)|P/J|1|210 live cells|—|1|DualKey/E/Closure.json|0|0.689|
+|2|(19,30)|P/J|1|210 live cells|—|1|DualKey/E/Closure.json|0|0.689|
+|3|(19,46)|P/J|1|45 open q^6 cells|2366|112.9|FlashOvernight2400/Batch/certs/cert46_|2|0.644|
 |4|(3,856)|A|1|1 surviving (m,s) cell|—|5258|bare-prefix*|3|0.644|
 |5|(3,12)|P/A|1|3 branches A/B/C|1809|1963.3|DualKey/G/Full.md|4|0.614|
 |6|(11,16)|P|1|18 first-pivot live|—|7862|bare-prefix*|31|0.599|
@@ -54,8 +54,8 @@
 ## Top 5（动态排序）
 
 1. **(31,2)** 分 0.737；残域 12 first-pivot live；缺口 219.2 bit；可清片 1；来源 `Research/AstraFinalAfternoon2400/Overnight31Two/REPORT.md`；复用 `Research/AstraFinalAfternoon2400/Overnight31Two/FastForest.py`
-1. **(19,46)** 分 0.692；残域 57 open unconditional pairs；缺口 23.3 bit；可清片 1；来源 `Research/DualKeyBreakthrough2400/F/Report.md`；复用 `Research/DualKeyBreakthrough2400/F/Verify.py`
 1. **(19,30)** 分 0.689；残域 210 live cells；缺口 1.0 bit；可清片 1；来源 `Research/DualKeyBreakthrough2400/E/Report.md`；复用 `Research/DualKeyBreakthrough2400/E/Verify.py`
+1. **(19,46)** 分 0.644；残域 45 open q^6 cells；缺口 112.9 bit；可清片 1；来源 `Research/FlashOvernight2400/Batch/certs/cert46_q6_closed.json`；复用 `Research/DualKeyBreakthrough2400/F/Verify.py`
 1. **(3,856)** 分 0.644；残域 1 surviving (m,s) cell；缺口 5258 bit；可清片 1；来源 `Research/UnitBalance2400/Inventory.md`；复用 `Research/AstraFinalAfternoon2400/Audit/Root3Native698Receipt.md`
 1. **(3,12)** 分 0.614；残域 3 branches A/B/C；缺口 1963.3 bit；可清片 1；来源 `Research/DualKeyBreakthrough2400/G/Full.md`；复用 `Research/DualKeyBreakthrough2400/G/Verify.py`
 

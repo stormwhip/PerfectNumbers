@@ -181,11 +181,60 @@
   "floor": 2366,
   "roots": 5
  },
+ "16:32": {
+  "closed": true,
+  "edges": 4751,
+  "err": null,
+  "floor": 2440,
+  "roots": 6
+ },
+ "16:34": {
+  "closed": true,
+  "edges": 4749,
+  "err": null,
+  "floor": 2566,
+  "roots": 8
+ },
+ "16:36": {
+  "closed": true,
+  "edges": 4752,
+  "err": null,
+  "floor": 2402,
+  "roots": 5
+ },
+ "16:38": {
+  "closed": true,
+  "edges": 4750,
+  "err": null,
+  "floor": 2402,
+  "roots": 7
+ },
  "16:4": {
   "closed": false,
   "edges": 4752,
   "err": null,
   "floor": 2037,
+  "roots": 5
+ },
+ "16:40": {
+  "closed": false,
+  "edges": 4753,
+  "err": null,
+  "floor": 2350,
+  "roots": 4
+ },
+ "16:42": {
+  "closed": false,
+  "edges": 4752,
+  "err": null,
+  "floor": 2374,
+  "roots": 5
+ },
+ "16:46": {
+  "closed": true,
+  "edges": 4752,
+  "err": null,
+  "floor": 2528,
   "roots": 5
  },
  "16:6": {

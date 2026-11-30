@@ -252,7 +252,7 @@ ECMPROB = []
 HARD = {}
 
 
-def factor_all(C, ecpp_limit, certs, log, time_budget=60.0):
+def factor_all(C, ecpp_limit, certs, log, time_budget=20.0):
     """Recursively split C into usable primes. Returns (list_of_usable_primes, leftover_list)."""
     import time
     import sympy
@@ -333,13 +333,85 @@ def attach_from_cofactor(ff, fixed, z, C, ecpp_limit, certs, added, log, bank_ec
     return n
 
 
-def grow(tag, pk, bad=(), head=96, steps=40, ecpp_limit=180, verbose=True, save=None):
+def factor_component(n, ecpp_limit, certs, budget, log):
+    """Partially factor one sigma component; return certified prime factors found in budget."""
+    import time
+    import sympy
+    t0 = time.time()
+    found = []
+    fac, rem = trial_factor(n)
+    for q in fac:
+        if q not in found:
+            found.append(q)
+    queue = [rem] if rem > 1 else []
+    while queue and time.time() - t0 < budget:
+        u = queue.pop()
+        if u == 1:
+            continue
+        bits = u.bit_length()
+        if bits <= 64:
+            if is_probable_prime(u):
+                found.append(u)
+                continue
+        elif is_probable_prime(u):
+            if bits <= ecpp_limit:
+                from Ecpp import gen_chain
+                rows = gen_chain(u)
+                if rows:
+                    certs[str(u)] = rows
+                    found.append(u)
+                    log.append(('comp-ecpp-ok', bits))
+            continue
+        if bits <= 160:
+            got = ecm_factor(u, B1=20000, B2=200000, curves=80)
+        elif bits <= 500:
+            got = ecm_factor(u, B1=50000, B2=500000, curves=120)
+        elif bits <= 1400:
+            got = ecm_factor(u, B1=200000, B2=2000000, curves=150)
+        else:
+            got = ecm_factor(u, B1=1000000, B2=10000000, curves=60)
+        if got:
+            queue.extend((got, u // got))
+            log.append(('comp-ecm', bits, got.bit_length()))
+        else:
+            log.append(('comp-hard', bits))
+    return found
+
+
+def augment_roots(pk, s, fixed, budget, ecpp_limit, certs, log):
+    """Factor the sigma components of the exact prefix to promote new true roots of D."""
+    extra = []
+    comps = []
+    for p, e in pk:
+        comps.append((p, e, sigma_int(p, e)))
+    # smallest components first: cheaper factors, more roots per second
+    comps.sort(key=lambda t: t[2].bit_length())
+    total = sum(c[2].bit_length() for c in comps)
+    for p, e, comp in comps:
+        share = max(5.0, budget * comp.bit_length() / total)
+        got = factor_component(comp, ecpp_limit, certs, share, log)
+        for q in got:
+            if q in fixed or q in dict(s.rows) or q in s.bad:
+                continue
+            if s.D % q == 0 and q not in extra:
+                extra.append(q)
+    return extra
+
+
+def grow(tag, pk, bad=(), head=96, steps=40, ecpp_limit=180, verbose=True, save=None,
+         augment_budget=0.0):
     s = state(pk, bad)
     fixed = set(s.rows) | set(s.bad)
     roots = discover_roots(s.D, fixed)
     _P, bank_ecpp, _e = build_bank()
-    ff = FF(s, roots, {}, head, record=True)
     added, certs, log = [], {}, []
+    if augment_budget:
+        extra = augment_roots(pk, s, fixed, float(augment_budget), ecpp_limit, certs, log)
+        if verbose:
+            print(f'[{tag}] augmented roots', [(q, q.bit_length()) for q in extra[:10]],
+                  'of', len(extra), flush=True)
+        roots = sorted(set(roots) | set(extra))
+    ff = FF(s, roots, {}, head, record=True)
     leftovers = {}
     hist = []
     for step in range(steps):

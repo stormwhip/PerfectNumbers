@@ -41,13 +41,15 @@ def graft(P, srcs=tuple(PACKS), head=96):
     s = C.State(P)
     edges0, childset, parentset = pool(srcs)
     vertices = childset | parentset | set(pack('F10')['roots'])
-    roots = sorted(y for y in vertices if s.D % y == 0 and y not in s.rows)
+    roots = sorted(y for y in vertices if s.D % y == 0 and y not in s.rows and y not in s.bad)
     seen = set(roots); edges = []
-    for q, z in edges0:
-        if z in seen and q not in seen and q not in s.rows and q not in s.bad:
-            edges.append((q, z))
-            seen.add(q)
-    # one-pass closure (pool order sufficient for these packs; report if not closed)
+    while True:
+        new = [(q, z) for q, z in edges0 if z in seen and q not in seen
+               and q not in s.rows and q not in s.bad]
+        if not new:
+            break
+        edges += new
+        seen.update(q for q, z in new)
     return s, roots, edges, head
 
 

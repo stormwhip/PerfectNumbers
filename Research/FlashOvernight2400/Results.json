@@ -1,0 +1,123 @@
+{
+ "BaselineCommit": "4793cb5a3b215cb25e11f051a7e8c4a1281b7575",
+ "GlobalStatus": "INCOMPLETE_FRONTIER",
+ "GeneratedAt": "2026-11-30T22:00+08:00",
+ "NewFullKeys": [],
+ "NewClosedShards": [],
+ "Counts": {
+  "TotalShards": 3072,
+  "Closed": 3037,
+  "Open": 35,
+  "DistinctKeys": 43,
+  "Singleton": 28,
+  "Links": 46
+ },
+ "Targets": [
+  {
+   "key": "19,46",
+   "status": "NON_CLOSED",
+   "scope": "q^6 fibre, unconditional (v_A6,v_Dp) cells",
+   "before": {"unit": "open cells", "total": 238, "unconditionalClosed": 181, "open": 57},
+   "after": {"open": 45, "newlyClosed": 12},
+   "method": "new certified prime roots from Phi_d(A6)/Phi_d(Dp) residuals (incl. ECPP for 209/261/311-bit primes), single-owner Compose.Forest replay",
+   "certificate": "Batch/certs/cert46_q6_closed.json",
+   "verifier": "Batch/VerifyBatch.py",
+   "verification": "author replay PASS (A frontier, B provenance, C 12 cells; complement 57=12+45 exact)"
+  },
+  {
+   "key": "19,46",
+   "status": "NON_CLOSED",
+   "scope": "q^10 fibre, alpha>=5 price layer only",
+   "before": {"cells": 1534, "excluded": null},
+   "after": {"excluded": 974, "remaining": 560},
+   "method": "weight price V>10^2400 exact integer",
+   "certificate": "Batch/certs/price10_cells.json",
+   "verifier": "Batch/VerifyBatch.py",
+   "verification": "author replay PASS (--skip-price skipped; full run pending)",
+   "notes": "conditional on alpha>=5; not additive with q^6 layer"
+  },
+  {
+   "key": "19,30",
+   "status": "NON_CLOSED",
+   "scope": "214 exact live cells over open first values f=1,2,12,18",
+   "before": {"closed": 4, "open": 210},
+   "after": {"closed": 18, "open": 196, "closestGapsBits": [19, 25, 43, 80, 80, 96, 102, 107, 107, 117]},
+   "method": "Euler-position branched square completion + per-cell Compose.Forest witness-driven growth",
+   "certificate": "Keys1930/certs/closed.json",
+   "verifier": "Keys1930/Verify1930.py",
+   "verification": "author pending; V independent check requested"
+  },
+  {
+   "key": "7,12",
+   "status": "NON_CLOSED",
+   "scope": "514 true parent prefixes; 59 remaining after frozen 455",
+   "before": {"parents": 514, "excluded": 455, "remaining": 59},
+   "after": {"remaining": 59, "exactCellsClosed": 1, "crossed": "42,2,36|58 bound 10^2433 > 10^2400"},
+   "method": "growth of frozen Compose.Forest with newly factored roots",
+   "certificate": "712/certs/accepted_42-2-36_58.json",
+   "verifier": "712/Verify712.py",
+   "verification": "author replay PASS (1 exact cell, residual2 match)"
+  },
+  {
+   "key": "11,48",
+   "status": "IN_PROGRESS",
+   "scope": "first values 12/16; 35 cells under batch evaluation",
+   "before": {"firstValues": 17, "remainingCells": 35},
+   "after": {"cellsClosed": "partial (e.g. 16,46 floor 10^2528 > 10^2400)"},
+   "certificate": "Keys11/certs/",
+   "verifier": "Keys11/Verify11.py",
+   "verification": "pending"
+  },
+  {
+   "key": "3,856",
+   "status": "NON_CLOSED",
+   "scope": "E3 / exterior Euler / alpha=1 / m<=1001 declared windows",
+   "before": {"primeSurvivorsMle1001": 215, "special": "(17,827)"},
+   "after": {"survivorsExcluded": 215, "remainingScopes": "m>1001, interior Euler, alpha>=3"},
+   "method": "primitive-emitter theorem: feasible orders d | q-1, 3 nmid d, size bound r^f <= B/(3^856 q M_k); residue classes and compositeness witnesses",
+   "certificate": "Keys3/certs/Emitter856Orders.json",
+   "verifier": "Keys3/Verify3.py",
+   "verification": "pending"
+  },
+  {
+   "key": "31,268",
+   "status": "NON_CLOSED",
+   "scope": "high-degree double-positive grids (alpha>=5)",
+   "before": {"retention12": [25, 2, 1, 0, 0, 0]},
+   "after": {"retention10": [15, 1, 1], "retention11": [19, 2, 1], "intersection": [15, 1, 1]},
+   "method": "reserve layers 1/10 (dual analytic kernel) and 1/11 (pure exact enumeration)",
+   "certificate": "Theory/certs/Capacity10.json, Capacity11.json",
+   "verifier": "Theory/VerifyTheory.py",
+   "verification": "author replay PASS; 1/10 uses frozen CANDIDATE analytic kernels (double-kernel cross-check only); 1/11 pure exact enumeration"
+  },
+  {
+   "key": "31,268",
+   "status": "NON_CLOSED",
+   "scope": "high-degree single axis",
+   "before": {"fifth": {"i": 14, "j": 6}, "all9+": {"i": 13, "j": 5}},
+   "after": {"fifth": {"i": 11, "j": 5}, "all9+": {"newlyExcluded": ["i=12,13,14", "j=5,6"]}},
+   "certificate": "Theory/certs/AxisReserve10.json",
+   "verifier": "Theory/VerifyTheory.py",
+   "verification": "author replay PASS"
+  }
+ ],
+ "Lemmas": [
+  {
+   "name": "rough-block square-completion batch lemma (CORE-REFLUX block-level)",
+   "status": "PROVED_GENERAL_LEMMA",
+   "statement_file": "Theory/Theory.md",
+   "instances": "43 current keys scanned; 28/43 floors strictly improved (frozen 27/44), max +21 ((19,32)); 0 closures",
+   "certificate": "Theory/certs/Scan2.json",
+   "verification": "V independently recomputed all 43 keys: trials/blocks/named/base/h/floor match (28 gains, max +21, 0 closures)"
+  }
+ ],
+ "Verifiers": [
+  {"name": "(7,12) packet", "script": "Research/FlashOvernight2400/712/Verify712.py", "args": [], "fast": true},
+  {"name": "(19,46) batch packet", "script": "Research/FlashOvernight2400/Batch/VerifyBatch.py", "args": ["--skip-price"], "fast": true},
+  {"name": "theory + (31,268) layers", "script": "Research/FlashOvernight2400/Theory/VerifyTheory.py", "args": [], "fast": false}
+ ],
+ "Notes": [
+  "No complete key and no closed shard in this round so far: OpenFrontier is unchanged from the frozen baseline.",
+  "All conditional advances are scoped to their exact prefixes/cells and are not additive across layers."
+ ]
+}
