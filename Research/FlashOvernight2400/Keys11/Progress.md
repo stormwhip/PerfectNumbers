@@ -38,3 +38,24 @@ Write scope: `Research/FlashOvernight2400/Keys11/` only. No commit. Frozen files
 * `Verify11.py` — acceptance verifier (offline stdlib; frozen verifiers executed as subprocesses
   for the inherited packets).
 * `certs/`, `Residual.json`, `Summary.json`, `Proof.md`.
+
+## Final state (wrapped at user request)
+
+* `(11,48)` second-layer cells (the previously open 35): **32 closed / 3 open**.
+  * `v_t=12` fibre (43 exact `h`-values): 12 forest certificates + 28 auxiliary-bound cells;
+    **open `h = 2` (floor 10^2240), `h = 4` (10^2392), `h = 6` (10^2315)**.
+  * `v_t=16` fibre (76 exact `h`-values): 20 forest certificates + 56 auxiliary-bound cells;
+    **all 76 excluded → first value `v_t=16` is now closed**.
+  * `v_t=4` fibre: `h=4,6` frozen `Cert1148`, `h=10,12` auxiliary bound; all excluded.
+* `(11,48)` first values: **18/19 excluded**, residual `{12}` → `NON_CLOSED` (no PROVED_FULL_KEY,
+  no shard: `P11_I00002` shared with `(11,6)`).
+* Other keys unchanged: `(11,16)` 29/47 (residual 18), `(11,18)` 16/37 (residual 21),
+  `(11,4)` 42/211 (residual 169), `(11,6)` 21/98 (residual 77).
+* Certificate packet: `certs/cell48_*.json` (32), `certs/aux48_*.json` (3),
+  `certs/ecpp48.json` (shared ECPP chains), `certs/fibers48.json`, `certs/frozen_hashes.json`.
+* Verification command (offline; frozen verifiers as subprocesses):
+  `python -I -S -B -X int_max_str_digits=0 Research/FlashOvernight2400/Keys11/Verify11.py`
+* Remaining gaps and what was tried on the 3 open cells: witness growth with donor-pool
+  children and factordb/ECM factorisations (pass 1–4), deep 33,693-node donor harvest,
+  head sweep 96–256 (no change), enlarged donor pool (worse bound). Exact floors above.
+

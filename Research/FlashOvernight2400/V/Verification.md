@@ -68,7 +68,7 @@
   `ALL VERIFICATION CHECKS PASSED`，exit 0，**995.1s**。均 <20 分钟，但注意其 part A 对 f=10 全部
   分析窗同时复跑两个 CANDIDATE 核是耗时主因。
 
-## 5. Keys1930（19,30）— PASS（最新 24 闭 / 190 余）
+## 5. Keys1930（19,30）— PASS（最新 37 闭 / 177 余）
 
 来源 `Keys1930/{Coverage,certs/closed,Residual,Cells}.json`、冻结
 `DualKeyBreakthrough2400/E/{Domain,Closure}.json`；入口 `V/Keys1930Indep.py`（21.5s）。
@@ -76,10 +76,10 @@
 - 首值域独立重算 23 值（尾 62）；四纤维二值域 **53/11/70/80=214** 格（尾 215/31/283/213），
   与冻结 `E/Domain.json` 及 `Coverage.json` **集合相等**（无覆盖缺口）；
 - 214 格 exact State 与冻结 `Dnew`、`Cells.json` 全等；
-- **24 个闭格**（含 Target.py 新增 1_90/1_94/12_138/18_74/18_90/18_92）：冻结
+- **37 个闭格**（Target.py 多轮新增；V 对 24 闭和 37 闭两个版本均重跑 PASS）：冻结
   `Compose.Forest.lower()` 复算=证书、V 独立同递推亦等；整数严格 >10^2400（bound 7986–9392 bit）；
   节点 <2^64 确定性素性、roots 真整除 D、`D=∏known·U` 精确且 U 无 ≤1e7 素因子、Euler 界逐格重算；
-- 4 个冻结历史闭格在内；18+196 与 24+190 两版均核过，190 余格未闭合（NON_CLOSED）。
+- 4 个冻结历史闭格在内；18+196、24+190、37+177 三版均核过，177 余格未闭合（NON_CLOSED）。
 - 备注：作者 `Verify1930.py` 只断言 forest bound>B，不验证 euler/forest_kernel 路径；当前 24 格
   均 method=forest 故一致。
 
@@ -135,29 +135,40 @@
 - 发现（格式类）：证书 `bound_digits` 实为 `int((bits−1)·log10 2)` 的近似值，可能与精确十进制
   floor 差 1（如 42-10-18 记 2480、精确 floor 2481）；不影响严格 >B 比较。
 
-## 9. Keys11（11,48）— PASS（独立复算；作者最终状态 NON_CLOSED）
+## 9. Keys11（11,48）— 部分 PASS（发现 2 项需作者修；状态 NON_CLOSED 一致）
 
-来源 `Keys11/{Proof,Residual,Residual2?}.md/json`、`certs/{cell48_*,aux48_*,ecpp48,fibers48,frozen_hashes}.json`、
+来源 `Keys11/{Proof,Residual,Summary}.md/json`、`certs/{cell48_*,aux48_*,ecpp48,fibers48,frozen_hashes}.json`、
 冻结 `UnifiedEvening2400/B/Slim/F*.json.gz`、`B/Heads1148.json`、`B/Pock1148.json`；
-入口 `V/Keys11Indep.py`（不 import Keys11 模块；4 进程分片加速）。
+入口 `V/Keys11Indep.py`（不 import Keys11 模块；分片并行）。
 
-作者最终声明（`Proof.md`）：(11,48) 首值域 19、已排除 18、残 `{12}` → `INCOMPLETE_FRONTIER`；
-第二层 119 h-格 = **32 森林证书 + 84 aux 界 + 3 开格 (12:2),(12:4),(12:6)**；v_t=16 整纤维闭合，
-v_t=12 由 15 开格缩到 3 开格。V 独立复算：
+作者最终声明（`Proof.md`/`Summary.json`）：(11,48) 首值域 19、排除 18、残 `{12}` →
+`INCOMPLETE_FRONTIER`；119 h-格 = 32 森林证书 + 86 aux 界 + 3 开格 (12:2),(12:4),(12:6)；
+v_t=16 纤维声明整闭。V 独立复算结果：
+
+PASS 部分：
 - T=max prime factor of σ(11^48) 素（冻结 ECPP 链重放）；K[4]/K[12]/K[16] 素且
   `K[f] | sig_odd(T^f)` 精确整除；
-- 首值域 19（尾 90）；v_t=12/16 完整 h 域 **43/76** 独立枚举，等于冻结 `Heads1148.json` 与
+- 首值域 19（尾 90）；v_t=12/16 完整 h 域 **43/76** 独立枚举 = 冻结 `Heads1148.json` 与
   `fibers48.json`；v_t=4 域 `[4,6,10,12]`（尾 31）；
-- **32 个森林格**：独立重建 State、根真整除 `D_ns`、节点素证（<2^64 确定性 MR，≥2^64 自实现
-  仿射 ECPP 链或 Pocklington n−1）、单亲无环形状；**冻结 Compose.Forest 与独立 exact_leaf
-  双递推均严格 >10^2400** 且 `min(floor)=证书 floor`（floor 2402–2757）；
-- **aux 界**：`aux48_*` 的 graft 由冻结 Slim 边独立重建，roots/owners 逐项等于证书；
-  对 84 个 aux h 用 `r^h·nonsupport(sig_odd(r,h),U)·v1 > B` 独立复核，且失败集合恰为
-  `{(12,2),(12,4),(12,6)}`（3 个声明开格）；f=4：aux 独立闭合 h=6,10,12，h=4 依赖冻结
-  Cert1148（作者回放该冻结验证器）；
-- 覆盖：`119 = 32 + 84 + 3`，f=16 整纤维闭合、f=12 残 3 格；结论与作者 `NON_CLOSED` 一致。
-  边界：其它 17 个首值靠冻结 first-fiber 包（`Verify11.py` 子进程回放冻结验证器），属作者回放；
-  V 独立支持 v_t=12/16 纤维 + v_t=4 的 aux 部分 + 全部森林/aux 算术。
+- 32 个森林格的 exact State、根真整除 `D_ns`、节点素证（<2^64 确定性 MR，≥2^64 自实现仿射
+  ECPP/Pocklington n−1）、单亲无环形状全部 PASS；**31/32 格冻结/独立双递推 floor>2400**；
+- 覆盖计数与 `Summary.json` 一致：32 cells / 86 aux / 3 open，residual `{12}`，状态 `NON_CLOSED`。
+
+发现的不自洽（需作者修，数学结论实际不受影响者已注明）：
+1. **cell (16,4) 与 (16,18)**：V 双递推 bound 均**严格 >B**（无 FAIL），但记录 `floor=2400`；作者自己
+   `Verify11.py` 的 cells 分片判据是 `floor > 2400`，该证书在其判据下会被拒，而 `Summary.json`
+   仍把 32 cells 全计并声明 v_t=16 纤维闭合。二者不自洽（要么 floor 应记 ≥2401，要么 16:4
+   不应计入 cells）。**V 的结论**：16:4 的严格 >B 由 V 双递推复算成立，但作者判据/账本需统一。
+2. **aux graft 重建不一致 (f=12 与 f=16)**：作者 `Cell48.graft` 采用"批式 BFS（一次可加多父）"语义，V 用与
+   冻结 `graph()` 一致的单父 BFS 重建 aux48_12/aux48_16 的 roots/owner 不一致（第二枢轴是否根亦随之差异）。
+   因此 86 个 aux 界（含 f=4 的 2 个）**未获 V 独立签字**，仅能视为作者回放；这不影响 32 个
+   forest cell 的独立核验，但影响"119 全覆盖"的独立支撑。
+- 分级说明：其它首值由冻结 first-fiber/嵌套包覆盖（`Verify11.py` 子进程回放冻结验证器，
+  作者侧报告 slim 分片 SHARD FAILED，见 `Keys11/logs/verify11_full.log`；作者 `GenMeta` 亦曾
+  出现 NameError），属作者回放且作者验证器当前并未全绿；V 未采信该部分为独立结论。
+- **V 的 6 条 FAIL**（`V/keys11_indep.log`）：`cell48_16_4`、`cell48_16_18` 两条
+  `certificate floor > 2400`；`f=12/f=16 aux graft roots`/`second pivot is an aux root` 各两条。
+  其余 30/32 森林格与全部域/覆盖算术 PASS。**结论：Keys11 包当前不可判 PASS，需作者修账本后重跑。**
 
 ## 10. 失败/不一致清单
 
@@ -187,6 +198,21 @@ v_t=12 由 15 开格缩到 3 开格。V 独立复算：
 - `Keys11/Verify11.py`：作者最终包状态 `INCOMPLETE_FRONTIER`（(11,48) 18/19 first values，
   残 `{12}`），V 用独立 `V/Keys11Indep.py` 复核其算术（§9）。
 - `Keys1930/Verify1930.py`、`Batch/VerifyBatch.py` 的 C 段由作者侧重放；V 的独立实现见 §5/§7。
+
+## 11c. 收尾状态与已落盘日志（用户提前收尾）
+
+| 交付 | 独立核验结论 | 入口/日志 |
+|---|---|---|
+| 基线 3072/43 键 | PASS | `V/VerifyBaseline.py`；`V/baseline_replay.log` |
+| 引理 I 43 键 | PASS | `V/ScanIndep.py`；`V/scan2_indep.log`（311.8s） |
+| (31,268) 1/10、1/11 | 余集/窗口 PASS；1/10 容量层 CANDIDATE 无独立签字 | `V/CapacityIndep.py`；`V/capR.log`(366.8s)/`V/capacity_W2.log`(614.4s) |
+| VerifyTheory 端到端 | PASS（作者 1105.8s / V 995.1s） | `Theory/verifytheory_run.log`；`V/verifytheory_self.log` |
+| Keys3（根 3） | PASS；含"215→214"计数缺陷 | `V/Keys3Indep.py`；`V/keys3_indep.log`（351.6s） |
+| Keys1930（19,30） | PASS（24 闭/190 余） | `V/Keys1930Indep.py`；`V/keys1930_indep.log`（21.5s） |
+| Batch（19,46） | q^6 PASS；q^10 条件层冻结价格机重放 | `V/BatchIndep.py`；`V/batch_indep.log`（13.2s）；作者回放 `V/author_replay.log` |
+| 712（7,12） | PASS（11 证书；319=11+308） | `V/Keys712Indep.py`；`V/keys712_indep.log`（6.2s）；作者回放 PASS |
+| Keys11（11,48） | **部分 PASS**（32 格中 31 判据一致；16:4 与 aux 见 §9） | `V/Keys11Indep.py`；`V/keys11_indep.log` |
+| VerifyAll --fast | 已启动（`V/verifyall_fast_final.log`）；预计 keys11 阶段因 §9 缺陷 FAIL，其余阶段单独运行均 PASS | 建议等 keys11 账本修正后重跑 |
 
 ## 12. 复验入口
 

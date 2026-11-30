@@ -119,7 +119,7 @@ def main():
             cert = certify_cell(e, f, 128, bk, book)
             path = certdir / ('%d_%d.json' % (e, f))
             path.write_text(json.dumps(cert, separators=(',', ':')))
-            accepted.append(dict(file=str(path.relative_to(HERE)), key=[7, e], first=f,
+            accepted.append(dict(file='certs/' + path.name, key=[7, e], first=f,
                                  bound_digits=cert['bound_digits'],
                                  compose_bits=cert['compose_bits'],
                                  leaf_bits=cert['leaf_bits'],
@@ -135,7 +135,7 @@ def main():
                 continue
             outp = certdir / ('%d_%d.json' % (e, f))
             outp.write_text(json.dumps(cert, separators=(',', ':')))
-            accepted.append(dict(file=str(outp.relative_to(HERE)), key=[7, e], first=f,
+            accepted.append(dict(file='certs/' + outp.name, key=[7, e], first=f,
                                  bound_digits=cert['bound_digits'],
                                  compose_bits=cert['compose_bits'],
                                  leaf_bits=cert['leaf_bits'],
@@ -199,14 +199,14 @@ def main():
     for e in ('4', '6', '10', '16', '24'):
         k = res['keys'][e]
         rrows.append('| (7,%d) | %d | %d | %d | %d | %d |'
-                     % (e, k['direct'], len(k['inherited_closed']), len(k['new_closed']),
+                     % (int(e), k['direct'], len(k['inherited_closed']), len(k['new_closed']),
                         len(k['remaining']),
                         min((k['gap_bits'][str(f)] for f in k['remaining']), default=-1)))
     rtable = ('| 键 | 直接首域 | 继承已闭 | 本轮新闭 | 余域 | 余域最小裸 bit 缺口 |\n'
               '|---|---:|---:|---:|---:|---:|\n' + '\n'.join(rrows))
-    proof = (HERE / 'Proof.md').read_text()
+    proof = (HERE / 'Proof.md').read_text(encoding='utf-8')
     proof = proof.replace('NEWCELLS_TABLE', table).replace('RESIDUAL_TABLE', rtable)
-    (HERE / 'Proof.md').write_text(proof)
+    (HERE / 'Proof.md').write_text(proof, encoding='utf-8')
     prog = ['# Keys7low progress', '',
             '状态 `NON_CLOSED`；基线 `%s`。' % BASELINE, '',
             '- 精确首域重建：(7,4) 231、(7,6) 235、(7,10) 97、(7,16) 91、(7,24) 43。',
@@ -215,7 +215,7 @@ def main():
             '- 余域：%s' % {e: len(res['keys'][e]['remaining']) for e in ('4', '6', '10', '16', '24')},
             '- 验证器：`Verify7low.py`（stdlib + 冻结核，逐证书双递推）。',
             '- 整键均未闭合；即使 (7,24) 闭合也 +0 片（与 (7,4) 共片 P7_I00002）。']
-    (HERE / 'Progress.md').write_text('\n'.join(prog) + '\n')
+    (HERE / 'Progress.md').write_text('\n'.join(prog) + '\n', encoding='utf-8')
     print('WROTE Residual7low.json Summary.json Proof.md Progress.md certs %d in %.1fs'
           % (len(accepted), time.time() - t0), flush=True)
 

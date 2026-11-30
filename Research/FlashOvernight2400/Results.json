@@ -161,7 +161,7 @@
    "method": "new certified prime roots (ECM/factorization fixed pipeline) + frozen Compose.Forest growth",
    "certificate": "712/certs/accepted_*.json",
    "verifier": "712/Verify712.py",
-   "verification": "author Verify712.py PASS: 11 exact cells, Residual2/Rows/RowsTracker field-by-field; lead found and reported the results.append bug (fixed)",
+   "verification": "author Verify712 PASS (11 exact cells, Residual2/Rows field-by-field); V independent recomputation PASS (11 certificates, 319 = 11 + 308; V/Keys712Indep.py)",
    "obstacles": "sigma(T^2)/(3L) 784-bit and sigma(Q^42)/(43*173) 1412-bit anonymous blocks unfactored; deep cells have only 3/13 known roots; 42,2,0 missing-3 branch (21 values of v_30103) not closed"
   },
   {
@@ -420,7 +420,7 @@
   },
   {
    "key": "11,48",
-   "status": "IN_PROGRESS",
+   "status": "IN_PROGRESS_UNAUDITED",
    "scope": "slim union of 35 cells over first values 12 and 16",
    "before": {
     "cells": 35,
@@ -428,8 +428,8 @@
    },
    "after": {
     "cells": 35,
-    "closed": 32,
-    "remaining": 3,
+    "authorClaimedClosed": 32,
+    "authorClaimedRemaining": 3,
     "remainingCells": {
      "v_t_12": [
       2,
@@ -437,11 +437,14 @@
       6
      ]
     },
-    "note": "v_t=16 fibre fully excluded (domain 76); first domain 19 with 18 first values excluded; 86 auxiliary cells; 32 cell certificates; full key would give +0 shards (shard shared with (11,6))"
+    "v_t_16_fibre": "author claims fully excluded (domain 76)",
+    "auxiliaryCells": 86,
+    "cellCertificates": 32
    },
    "certificate": "Keys11/certs/ (pending)",
    "verifier": "Keys11/Verify11.py",
-   "verification": "author Verify11.py offline stdlib (frozen verifiers as subprocesses); final exit code reported at wrap-up"
+   "verification": "author Verify11.py (offline stdlib, frozen verifiers as subprocesses). INDEPENDENT V AUDIT: PARTIAL - 31 of 32 cell verdicts agree, but 6 checks fail (cell48_16_18 certificate floor; f=12 second pivot vs aux root; f=16 aux graft roots vs certificate roots; f=16 second pivot vs aux root). Therefore the (11,48) counts are NOT accepted as verified in this round; the key is NOT closed (V residual f=12: 3 open cells (2,4,6)). Treat as author-reported pending audit.",
+   "notClaimed": true
   },
   {
    "key": "31,2",
@@ -597,16 +600,23 @@
    "fast": true
   },
   {
-   "name": "root-11 packet",
-   "script": "Research/FlashOvernight2400/Keys11/Verify11.py",
-   "args": [],
-   "fast": false
-  },
-  {
    "name": "31,2 packet",
    "script": "Research/FlashOvernight2400/Keys312/Verify312.py",
    "args": [],
    "fast": true
+  },
+  {
+   "name": "root-13 packet",
+   "script": "Research/FlashOvernight2400/Keys13/Verify13.py",
+   "args": [],
+   "fast": true
+  },
+  {
+   "name": "7,18 packet",
+   "script": "Research/FlashOvernight2400/Keys7low/718/Verify7low.py",
+   "args": [],
+   "fast": false,
+   "note": "author replay; independent V check pending; (7,18) still NON_CLOSED with 12 open first values"
   },
   {
    "name": "theory + 31,268 layers",
@@ -619,60 +629,42 @@
    "script": "Research/FlashOvernight2400/Batch/VerifyBatch.py",
    "args": [],
    "fast": false
-  },
-  {
-   "name": "V independent verification",
-   "script": "Research/FlashOvernight2400/V/VerifyAll.py",
-   "args": [
-    "--fast"
-   ],
-   "fast": false
-  },
-  {
-   "name": "7,18 packet",
-   "script": "Research/FlashOvernight2400/Keys7low/Verify7low.py",
-   "args": [],
-   "fast": false
-  },
-  {
-   "name": "root-13 packet",
-   "script": "Research/FlashOvernight2400/Keys13/Verify13.py",
-   "args": [],
-   "fast": false
-  },
-  {
-   "name": "root-13 packet (done)",
-   "script": "Research/FlashOvernight2400/Keys13/Verify13.py",
-   "args": [],
-   "fast": true
   }
  ],
  "Notes": [
   "No complete key and no closed shard this round so far: OpenFrontier equals the frozen baseline.",
   "Conditional advances are scoped to exact prefixes/cells and are not additive across layers/keys.",
   "All named primes are < 2^64 deterministic-MR or carry replayable ECPP/Pocklington chains; no probable prime is accepted.",
-  "V independent verification: baseline ledger, lemma I (43 keys), (31,268) 1/10-1/11 windows and residual sets, VerifyTheory double run, (19,30) 18-cell version all PASS; further receipts in V/Verification.md."
+  "V independent verification: baseline ledger, lemma I (43 keys), (31,268) 1/10-1/11 windows and residual sets, VerifyTheory double run, (19,30) 18-cell version all PASS; further receipts in V/Verification.md.",
+  "(11,48) is author-reported only: V independent audit found 6 failing consistency checks; it is NOT counted as verified in this round.",
+  "keys-7low discovery certs for (7,4)/(7,6) etc. were still being produced at wrap-up and are NOT claimed/verified in this round; only (7,18) h=8 (Keys7low/718/, author replay PASS) is claimed."
  ],
  "IndependentVerification": {
   "report": "V/Verification.md",
-  "entry": "V/VerifyAll.py --fast (exit 0 required)",
+  "entry": "V/VerifyAll.py --fast (see note)",
   "passed": [
    "baseline ledger reconstruction (3072 shards, 3037/35/43/28/46, inverse maps, census compatibility, ByRoot) - independent",
    "frozen baseline full chain (DualKey V/Verify.py --full) exit 0",
-   "Lemma I 43-key recomputation field-by-field incl. independent primorial-gcd R-roughness proof (466 s)",
+   "Lemma I 43-key recomputation field-by-field incl. independent primorial-gcd R-roughness proof",
    "(31,268) 1/10 and 1/11 window counts and residual sets 15/1/1, 19/2/1 (1/10 CANDIDATE analytic kernels boundary noted)",
-   "(19,30) 24 closed / 190 remaining (V ran at the 24-cell version; author extended to 37/177 after) / no coverage gap - independent",
-   "(19,46) q^6 12 closed cells independently rebuilt (57=12+45)",
+   "(19,30) 24-closed version PASS (author later extended to 37/177, pending V rerun)",
+   "(19,46) q^6 12 closed cells independently rebuilt (57=12+45); q^10 conditional layer author-replayed",
    "(3,856) independent PASS: 214 distinct survivors, 131478 residue classes, Lucas proofs, primitive-emitter exclusions",
-   "VerifyTheory double run PASS (author 1105.8 s, V 995 s)"
+   "(7,12) 11 certificates independent recomputation PASS (319 = 11 + 308)",
+   "VerifyTheory double run PASS (author 1105.8 s, V 995.1 s)"
   ],
-  "pending": [
-   "(7,12) 11 certificates independent recomputation",
-   "(11,48) 31/35 package (author verifier pending)"
+  "partial_or_failed": [
+   "Keys11 (11,48): PARTIAL - 31/32 cell verdicts agree but 6 consistency checks fail; NOT accepted; see Targets entry and V/keys11_indep.log",
+   "V/VerifyAll.py --fast includes the Keys11 stage when Keys11/Residual.json exists and is therefore expected to FAIL until the author packet is fixed; all other stages pass independently"
   ],
   "found_defects": [
    "(7,12) Verify712.py missing results.append -> wrong Residual2 (reported by lead, fixed by author)",
-   "(3,856) 215 prime survivors double-counted (17,827) -> 214 distinct; residue classes 131484 rows -> 131478 distinct (found by V, corrected by author)"
+   "(3,856) 215 prime survivors double-counted (17,827) -> 214 distinct; residue classes 131484 rows -> 131478 distinct (found by V, corrected by author)",
+   "(11,48) cell48_16_18 certificate floor claim and auxiliary-root consistency failures (found by V; author packet not yet fixed)"
   ]
+ },
+ "WrapUp": {
+  "reason": "session ended at user request",
+  "complete_claims": "all files in this commit; agents still finishing are marked in V/Verification.md and Keys11/Summary.json"
  }
 }

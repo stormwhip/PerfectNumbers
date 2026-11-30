@@ -718,7 +718,7 @@ def shard(name):
             json.dumps(res, sort_keys=True) + '\n')
         print('shard PASS', name, len(res), 'cells', flush=True)
     elif name.startswith('slim:'):
-        fs = [int(x) for x in name.split(':')[1:]]
+        fs = [int(x) for x in name.split(':', 1)[1].split(',')]
         code = ('import sys;sys.path.insert(0,%r);from Eleven48 import check\n'
                 % str(SLIM.parent)) + '\n'.join('check(%d)' % f for f in fs)
         run_frozen(['-c', code], name)

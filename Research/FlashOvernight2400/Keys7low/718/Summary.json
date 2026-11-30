@@ -1,0 +1,99 @@
+{
+ "package": "Research/FlashOvernight2400/Keys7low",
+ "key": [
+  7,
+  18
+ ],
+ "shard": "P7_I00007",
+ "baseline": "4793cb5a3b215cb25e11f051a7e8c4a1281b7575",
+ "status": "NON_CLOSED",
+ "why": "every one of the 44 first values must be excluded; the frozen packet excludes 30, the frozen Gemini results entry excludes h=66, this package newly excludes 1, leaving [2, 4, 6, 12, 22, 28, 30, 36, 40, 42, 46, 58] open",
+ "domain": {
+  "first_pivot": "4534166740403",
+  "first_pivot_prime": true,
+  "pivot_relation": "sigma(7^18) = 4534166740403 * 419 (419 prime)",
+  "domain_size": 44,
+  "closed_by_frozen_packet": 30,
+  "excluded_by_frozen_gemini": [
+   66
+  ],
+  "newly_excluded_here": [
+   8
+  ],
+  "still_open": [
+   2,
+   4,
+   6,
+   12,
+   22,
+   28,
+   30,
+   36,
+   40,
+   42,
+   46,
+   58
+  ]
+ },
+ "new_results": {
+  "new_first_value_exclusions": [
+   8
+  ],
+  "new_complete_D_factorizations": [
+   12
+  ],
+  "new_ECPP_chains": "certs/ecpp718_new.json (h=8 roots)",
+  "exact_residual_obstruction": {
+   "22": {
+    "D_residual_digits": 241,
+    "composite_witness": "fermat base 2"
+   },
+   "28": {
+    "D_residual_digits": 318,
+    "composite_witness": "fermat base 2"
+   },
+   "30": {
+    "D_residual_digits": 367,
+    "composite_witness": "fermat base 2"
+   },
+   "36": {
+    "D_residual_digits": 447,
+    "composite_witness": "fermat base 2"
+   },
+   "40": {
+    "D_residual_digits": 494,
+    "composite_witness": "fermat base 2"
+   },
+   "42": {
+    "D_residual_digits": 514,
+    "composite_witness": "fermat base 2"
+   },
+   "46": {
+    "D_residual_digits": 569,
+    "composite_witness": "fermat base 2"
+   },
+   "58": {
+    "D_residual_digits": 735,
+    "composite_witness": "fermat base 2"
+   }
+  }
+ },
+ "certificates": {
+  "Residual718.json": "per-first-value D data, best forests and status",
+  "certs/Residual718.json": "same (certificate copy)",
+  "certs/Closed718_h*.json": "full forest + ECPP certificates for new exclusions",
+  "certs/ecpp718_subset.json.gz": "frozen ECPP chains for big forest nodes",
+  "certs/ecpp718_new.json": "new ECPP chains (two D(8) prime factors)",
+  "Verify7low.py": "offline stdlib verifier"
+ },
+ "verification": {
+  "entry": "python -I -S -B -X int_max_str_digits=0 Research/FlashOvernight2400/Keys7low/Verify7low.py",
+  "full": "python -I -S -B -X int_max_str_digits=0 Research/FlashOvernight2400/Keys7low/Verify7low.py --full"
+ },
+ "boundaries": [
+  "no new complete key and no new closed shard unless every one of the 44 first values is excluded",
+  "h > 66 / other tail valuations are outside the frozen 44-value domain as defined by the frozen VerifyFibers children() enumeration",
+  "incomplete D factorizations are recorded as an exact obstruction, not as an assumption",
+  "the frozen Gemini h=66 exclusion is cited from GeminiFrontier/November28/Results.json (accepted local exclusion); its ReviewVerify.py currently aborts on a pinned sha256 hash of the submitted verifier that no longer matches the working tree, so that script is not chained into Verify7low.py (the entry itself is checked)"
+ ]
+}
