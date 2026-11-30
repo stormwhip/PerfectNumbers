@@ -3,20 +3,37 @@ on:
   pull_request:
     paths:
       - 'Research/ClaudeOpus2400/**'
+      - 'Research/FlashOvernight2400/Keys11/**'
       - '.github/workflows/pr23-proof-replay.yml'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   replay:
+    name: replay ${{ matrix.suite }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [key1148, key712, key31268, theory, ledger-and-structure]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Exact offline certificate replay
-        run: python -I -S -B -X int_max_str_digits=0 Research/ClaudeOpus2400/Verify.py
-      - name: Repository structure
-        run: python Sources/Python/RepositoryStructureChecks.py
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=Research/ClaudeOpus2400
+          case "${{ matrix.suite }}" in
+            key1148) python -I -S -B -X int_max_str_digits=0 "$base/Key1148/Verify1148.py" --workers 8 ;;
+            key712) python -I -S -B -X int_max_str_digits=0 "$base/Key712/Verify712New.py" ;;
+            key31268) python -I -S -B -X int_max_str_digits=0 "$base/Key31268/Verify31268.py" --workers 16 ;;
+            theory) python -I -S -B -X int_max_str_digits=0 "$base/Theory/JointCyclotomicBound.py" ;;
+            ledger-and-structure)
+              python -I -S -B -X int_max_str_digits=0 "$base/UpdateLedger.py" --check
+              python Sources/Python/RepositoryStructureChecks.py ;;
+            *) exit 2 ;;
+          esac

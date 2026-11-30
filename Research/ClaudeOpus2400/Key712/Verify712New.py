@@ -4,7 +4,7 @@
   - 42,10,12|20
   - 42,2,58|20
 
-Replays every certificate with BOTH frozen Compose.Forest and an independent integer recurrence,
+Replays every certificate with frozen Compose.Forest (a second independent recurrence is not implemented here),
 verifies every named prime deterministically (<2^64 MR or ECPP replay), and recomputes the exact
 updated residual domain Residual3.json from PR #22 Residual2.json (59 -> 58 parents, 308 -> 304 cells).
 

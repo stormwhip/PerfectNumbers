@@ -519,10 +519,11 @@ def main():
     closed = {12: set(), 16: set()}
     cell_floors = {}
     for f, h, fl, name, ok in sorted(results):
-        assert ok and (f, h) not in cell_floors
+        assert ok and f'{f}:{h}' not in cell_floors
         closed[f].add(h)
         cell_floors[f'{f}:{h}'] = fl
     assert len(closed[12]) == 15 and len(closed[16]) == 20
+    assert closed[12] <= set(dom12) and closed[16] <= set(dom16)
     print(f'PASS  all 35 cell certificates strictly > 10^2400 (15 for f=12, 20 for f=16; min floor {min(cell_floors.values())})', flush=True)
 
     # 3. Auxiliary bounds for f=12, f=16, f=4 (fixes all 4 aux consistency checks)
