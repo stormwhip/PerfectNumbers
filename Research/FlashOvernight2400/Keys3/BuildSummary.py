@@ -120,13 +120,19 @@ def main():
                                   'tariff); for every admissible d all phi(d) canonical '
                                   'residues of exact order d mod q exceed the size bound, so no '
                                   'emitter exists'),
-                    'survivors_before': em['counts']['survivors_total'],
-                    'distinct_m_s_pairs': 214,
-                    'note': 'the required list and the optional list share the pair (17,827); '
-                            '215 survivor rows = 214 distinct (m,s) pairs',
+                    'survivors_before_records': em['counts']['survivor_records'],
+                    'survivors_before_distinct_primes': em['counts']['distinct_primes'],
+                    'duplicate_pair': (17, 827),
+                    'note': ('the required and the optional frozen certificates share the pair '
+                             '(17,827): 215 survivor records = 214 distinct primes; both copies '
+                             'are excluded, so the distinct split is 47 + 167 = 214'),
                     'survivors_after': 0,
-                    'excluded_no_admissible_order': em['counts']['excluded_no_admissible_order'],
-                    'excluded_all_orders_by_size': em['counts']['excluded_all_orders_by_size'],
+                    'excluded_records': em['counts']['excluded_records'],
+                    'excluded_distinct_primes': em['counts']['excluded_distinct_primes'],
+                    'no_admissible_order_records': em['counts']['no_admissible_order_records'],
+                    'no_admissible_order_distinct': em['counts']['no_admissible_order_distinct'],
+                    'all_orders_die_records': em['counts']['all_orders_die_records'],
+                    'all_orders_die_distinct': em['counts']['all_orders_die_distinct'],
                     'required_scope_m_1_5_17': 'fully excluded: 531 = 530 composite + '
                                                '(17,827) no emitter',
                     'optional_scope_m_le_1001': 'fully excluded: 59118 = 58904 composite + 214 '
@@ -182,7 +188,8 @@ def main():
             'the (3,856) result is conditional on the frozen primitive-emitter theorem and the '
             'frozen tariff of Research/AstraFinalAfternoon2400/Three/Proof856.md (finite check '
             'of 5915 (s,b) windows is replayed by Verify3.py)',
-            'the 215 survivors are prime by the frozen Lucas n+1 certificates (replayed)',
+            'the 215 survivor records (214 distinct primes) are prime by the frozen Lucas n+1 '
+           'certificates (replayed)',
             'no probable prime is used as an exclusion; every size comparison is strict and '
             'exact; counts of different branches/layers are never added'],
         'files': {
@@ -202,9 +209,10 @@ def main():
     (HERE / 'Summary.json').write_text(json.dumps(summary, indent=1), encoding='utf-8')
     print('wrote Summary.json')
     print('keys:', list(summary['keys']))
-    print('(3,856):', summary['keys']['3,856']['new_result']['excluded_no_admissible_order'],
-          '+', summary['keys']['3,856']['new_result']['excluded_all_orders_by_size'],
-          'excluded of', summary['keys']['3,856']['new_result']['survivors_before'])
+    nr = summary['keys']['3,856']['new_result']
+    print('(3,856):', nr['no_admissible_order_distinct'], '+', nr['all_orders_die_distinct'],
+          'distinct excluded of', nr['survivors_before_distinct_primes'],
+          '(records', nr['excluded_records'], '/', nr['survivors_before_records'], ')')
 
 
 if __name__ == '__main__':

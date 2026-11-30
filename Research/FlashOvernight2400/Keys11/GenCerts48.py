@@ -36,8 +36,8 @@ def big_pool_book():
 
 
 def closed_record(f, h):
-    for path, src in ((H / 'growth48c.json', 'growth3'), (H / 'growth48b.json', 'growth2'),
-                      (H / 'growth48.json', 'growth1')):
+    for path, src in ((H / 'growth48d.json', 'growth4'), (H / 'growth48c.json', 'growth3'),
+                      (H / 'growth48b.json', 'growth2'), (H / 'growth48.json', 'growth1')):
         if path.exists():
             d = json.loads(path.read_bytes())
             k = f'{f}:{h}'

@@ -24,6 +24,7 @@ from PivotCheck import C, exact_leaf, floor10  # noqa: E402
 import sympy  # noqa: E402
 
 ECPP_DIR = R / 'NightOrder/ECPP'
+MY_ECPP = H / 'ecpp'
 BANK_IDX = r'\\wsl$\Ubuntu\home\storm\opn\facts.idx'
 BANK_DAT = r'\\wsl$\Ubuntu\home\storm\opn\facts.dat'
 _BANK = None
@@ -136,6 +137,8 @@ def proof_kind(z):
     key = sha256(str(z).encode()).hexdigest()[:24]
     if (ECPP_DIR / (key + '.json.gz')).exists():
         return 'ecpp'
+    if (MY_ECPP / (key + '.json.gz')).exists():
+        return 'myecpp'
     return None
 
 
@@ -222,10 +225,11 @@ class Cell:
         self.Up *= q
 
     def grow(self, rounds=8, node_cap=900, trial_limit=10**6, small_bits=100):
+        frontier = list(self.roots)
         for _ in range(rounds):
-            nodes = list(self.roots) + list(self.owners)
             added = 0
-            for z in nodes:
+            newnodes = []
+            for z in frontier:
                 h = self.h[z]
                 for f, kind in self.options(z, h):
                     S = C.sig_odd(z, f)
@@ -244,6 +248,7 @@ class Cell:
                         if proof_kind(cand) is None:
                             continue
                         self._add_owner(cand, z, a)
+                        newnodes.append(cand)
                         added += 1
                         if len(self.owners) >= node_cap:
                             break
@@ -253,9 +258,26 @@ class Cell:
                     break
             low = self.bound()
             self.history.append(low.bit_length())
+            if low > self.best:
+                self.best = low
+                self.best_row = self.row()
             if added == 0:
                 break
-        return self.bound()
+            frontier = newnodes
+        return self.best
+
+    def best_with_head(self, heads):
+        best = self.best
+        best_row = self.best_row
+        for hd in heads:
+            fo = C.Forest(self.s, tuple(self.roots), dict(self.owners), hd)
+            low = fo.lower()[0]
+            if low > best:
+                best = low
+                row = dict(self.row())
+                row['head'] = hd
+                best_row = row
+        return best, best_row
 
     def options(self, z, h):
         out = []
@@ -292,26 +314,62 @@ class Cell:
                 'head': self.head}
 
     def certs(self):
+        import gzip
         book = {}
         for z in list(self.roots) + list(self.owners):
             if z < 2**64:
                 continue
             key = sha256(str(z).encode()).hexdigest()[:24]
-            path = ECPP_DIR / (key + '.json.gz')
-            if path.exists() and str(z) not in book:
-                import gzip
-                book[str(z)] = json.loads(gzip.decompress(path.read_bytes()))
+            if str(z) in book:
+                continue
+            for d in (ECPP_DIR, MY_ECPP):
+                path = d / (key + '.json.gz')
+                if path.exists():
+                    book[str(z)] = json.loads(gzip.decompress(path.read_bytes()))
+                    break
         return book
 
 
+def prime_fn(book):
+    from functools import cache
+
+    @cache
+    def ok(z):
+        if z < 2**64:
+            return prime64(z)
+        if str(z) in book:
+            t = z
+            for a in book[str(z)]:
+                if a[0] != t:
+                    return False
+                t = C.pc.level(*a)
+            return prime64(t)
+        if z in POCK:
+            return prime(z)
+        try:
+            from SupplementalPrimes import CERT
+            if z in CERT:
+                from SupplementalPrimes import prime_extra
+                return prime_extra(z)
+        except Exception:
+            pass
+        return False
+    return ok
+
+
 def check_cell(p, e, f, head=12, rounds=8, node_cap=900, root_trial=10**7,
-               trial_limit=10**6, small_bits=100, verbose=True):
+               trial_limit=10**6, small_bits=100, verbose=True,
+               heads=(12, 20, 32, 48, 75)):
     t0 = time.time()
     cell = Cell(p, e, f, head=head, root_trial=root_trial)
     nr = cell.init_roots()
     low0 = cell.bound()
-    low = cell.grow(rounds=rounds, node_cap=node_cap,
-                    trial_limit=trial_limit, small_bits=small_bits)
+    cell.best = low0
+    cell.best_row = cell.row()
+    cell.history = [low0.bit_length()]
+    cell.grow(rounds=rounds, node_cap=node_cap,
+              trial_limit=trial_limit, small_bits=small_bits)
+    low, row = cell.best_with_head(heads)
     closed = low > B
     rec = {'key': f'{p}:{e}', 'f': f, 'roots': len(cell.roots),
            'nodes': len(cell.roots) + len(cell.owners),
@@ -320,11 +378,128 @@ def check_cell(p, e, f, head=12, rounds=8, node_cap=900, root_trial=10**7,
            'gap_bits': max(0, B.bit_length() - low.bit_length()),
            'closed': closed, 'history': cell.history,
            'time': round(time.time() - t0, 2)}
-    if verbose:
-        print(json.dumps(rec), flush=True)
     if closed:
-        rec['row'] = cell.row()
+        rs = row['roots']
+        ow = [tuple(x) for x in row['owners']]
+        ex = exact_leaf([(p, e), (PIVOTS[p, e], f)], rs, ow, row['head'])
+        rec['exact_bits'] = ex.bit_length()
+        pf = prime_fn(cell.certs())
+        try:
+            C.validate_forest(cell.s, rs, ow, row['head'], pf)
+            rec['validate'] = True
+        except Exception as err:
+            rec['validate'] = repr(err)
+        rec['closed'] = bool(closed and ex > B and rec['validate'] is True)
+        rec['row'] = row
         rec['ecpp'] = cell.certs()
+    if verbose:
+        slim = {k: v for k, v in rec.items() if k not in ('row', 'ecpp')}
+        print(json.dumps(slim), flush=True)
+    return rec, cell
+
+
+class Lift(Cell):
+    """Witness-guided greedy lifting of the minimal branch of the forest."""
+
+    def lower_witness(self):
+        fo = C.Forest(self.s, tuple(self.roots), dict(self.owners),
+                      self.head, record=True)
+        low, mark = fo.lower()
+        return low, list(fo.witness(mark)), fo
+
+    def lift(self, iters=400, node_cap=700, trial_limit=10**6,
+             small_bits=100, verbose=False):
+        self.best = self.bound()
+        self.best_row = self.row()
+        last = -1
+        for it in range(iters):
+            low, wits, fo = self.lower_witness()
+            if low > self.best:
+                self.best = low
+                self.best_row = self.row()
+            if low > B:
+                break
+            if low.bit_length() == last:
+                pass
+            last = low.bit_length()
+            added = 0
+            for z, f, Cres in wits:
+                if len(self.owners) >= node_cap:
+                    break
+                S = C.sig_odd(z, f)
+                if S.bit_length() > 40000:
+                    continue
+                cands = self._lift_candidates(z, f, S, trial_limit, small_bits)
+                for cand in cands:
+                    if len(self.owners) >= node_cap:
+                        break
+                    a = C.valuation(S, cand)
+                    if a < 1:
+                        continue
+                    self._add_owner(cand, z, a)
+                    added += 1
+            if added == 0:
+                break
+            if verbose and it % 20 == 0:
+                print('lift', it, 'low', low.bit_length(), 'nodes',
+                      len(self.roots) + len(self.owners), 'wit', len(wits),
+                      flush=True)
+        return self.best
+
+    def _lift_candidates(self, z, f, S, trial_limit, small_bits):
+        U = self.U()
+        out = []
+        for cand in sigma_candidates(z, f, trial_limit, small_bits):
+            if cand in self.s.rows or cand in self.bad:
+                continue
+            if cand in self.roots or cand in self.owners:
+                continue
+            if self.s.D % cand == 0:
+                continue
+            if U % cand == 0:
+                continue
+            if proof_kind(cand) is None:
+                continue
+            out.append(cand)
+        return out
+
+
+def check_lift(p, e, f, head=24, iters=400, node_cap=700, root_trial=10**7,
+               trial_limit=10**6, small_bits=100, verbose=True,
+               heads=(24, 32, 48, 60)):
+    t0 = time.time()
+    cell = Lift(p, e, f, head=head, root_trial=root_trial)
+    cell.init_roots()
+    low0 = cell.bound()
+    cell.lift(iters=iters, node_cap=node_cap, trial_limit=trial_limit,
+              small_bits=small_bits)
+    low, row = cell.best_with_head(heads)
+    if row is None:
+        row = cell.row()
+    closed = low > B
+    rec = {'key': f'{p}:{e}', 'f': f, 'roots': len(cell.roots),
+           'nodes': len(cell.roots) + len(cell.owners),
+           'root_bits': sum(z.bit_length() for z in cell.roots),
+           'low0_bits': low0.bit_length(), 'low_bits': low.bit_length(),
+           'gap_bits': max(0, B.bit_length() - low.bit_length()),
+           'closed': closed, 'time': round(time.time() - t0, 2)}
+    if closed:
+        rs = row['roots']
+        ow = [tuple(x) for x in row['owners']]
+        ex = exact_leaf([(p, e), (PIVOTS[p, e], f)], rs, ow, row['head'])
+        rec['exact_bits'] = ex.bit_length()
+        pf = prime_fn(cell.certs())
+        try:
+            C.validate_forest(cell.s, rs, ow, row['head'], pf)
+            rec['validate'] = True
+        except Exception as err:
+            rec['validate'] = repr(err)
+        rec['closed'] = bool(closed and ex > B and rec['validate'] is True)
+        rec['row'] = row
+        rec['ecpp'] = cell.certs()
+    if verbose:
+        slim = {k: v for k, v in rec.items() if k not in ('row', 'ecpp')}
+        print(json.dumps(slim), flush=True)
     return rec, cell
 
 
@@ -332,20 +507,27 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--key', default='13:6')
     ap.add_argument('--fs', default='')
-    ap.add_argument('--head', type=int, default=12)
+    ap.add_argument('--head', type=int, default=24)
     ap.add_argument('--rounds', type=int, default=8)
-    ap.add_argument('--nodes', type=int, default=900)
+    ap.add_argument('--iters', type=int, default=400)
+    ap.add_argument('--nodes', type=int, default=700)
     ap.add_argument('--trial', type=int, default=10**6)
     ap.add_argument('--small-bits', type=int, default=100)
+    ap.add_argument('--mode', default='lift')
     ap.add_argument('--out', default='')
     a = ap.parse_args()
     p, e = map(int, a.key.split(':'))
     fs = [int(x) for x in a.fs.split(',')] if a.fs else list(domain(p, e)[0])
     out = {}
     for f in fs:
-        rec, cell = check_cell(p, e, f, head=a.head, rounds=a.rounds,
-                               node_cap=a.nodes, trial_limit=a.trial,
-                               small_bits=a.small_bits)
+        if a.mode == 'lift':
+            rec, cell = check_lift(p, e, f, head=a.head, iters=a.iters,
+                                   node_cap=a.nodes, trial_limit=a.trial,
+                                   small_bits=a.small_bits)
+        else:
+            rec, cell = check_cell(p, e, f, head=a.head, rounds=a.rounds,
+                                   node_cap=a.nodes, trial_limit=a.trial,
+                                   small_bits=a.small_bits)
         out[f] = rec
     if a.out:
         (H / a.out).write_text(json.dumps(out), encoding='utf8')

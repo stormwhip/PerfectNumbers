@@ -27,8 +27,10 @@ def resume(name, head=None, lim=180, steps=80, out=None):
     lb, ff, added, certs, hist, roots, leftovers = grow(
         f'{tag}|{h}', P, head=head, steps=steps, ecpp_limit=lim, verbose=True,
         save=save, owners0=owners0)
+    all_certs = dict(rec.get('ecpp', {}))
+    all_certs.update(certs)
     out_rec = dict(tag=tag, h=h, head=head, bad=[], added=[[int(q), int(z)] for q, z in added],
-                   ecpp=certs, digits=digits(lb), win=lb > B, hist=hist, roots=roots,
+                   ecpp=all_certs, digits=digits(lb), win=lb > B, hist=hist, roots=roots,
                    leftovers=[[int(z), int(f), int(C)] for (z, f, C) in leftovers])
     Path(save).write_text(json.dumps(out_rec, separators=(',', ':')))
     print('RESUME', tag, h, 'digits', digits(lb), 'win', lb > B, 'new', len(added),

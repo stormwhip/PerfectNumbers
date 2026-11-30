@@ -142,8 +142,8 @@ def main():
     assert len(cells) == 214
     names = sorted(set(closed_by) | set(resid_by))
     assert names == sorted(cells), (len(names), len(cells))
-    print('PASS  214 exact cells; closed+residual = 18+%d covers all of them'
-          % len(resid), flush=True)
+    print('PASS  214 exact cells; closed+residual = %d+%d covers all of them'
+          % (len(closed), len(resid)), flush=True)
 
     # ---- (4) every closed cell: State, primes, forest bound ------------
     prime = lambda q: q < 2**64 and pc.prime64(q)      # noqa: E731

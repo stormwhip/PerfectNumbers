@@ -216,12 +216,20 @@
    "new_result": {
     "statement": "In the E3 domain (external Euler prime, alpha=1, 680 <= s = v3(q+1) <= 856) every declared-window multiplier m <= 1001 (odd, gcd(m,6)=1) is excluded as an Euler prime of an odd perfect N <= 10^2400 with 3^856 || N.",
     "mechanism": "the emitter of q is a primitive ordinary component: ord_q(r) = f+1 = d, f even, 3 does not divide d, d | q-1, r^(d-1) <= B/(3^856 q M[k]), r >= 5 (M = ordinary 3-unit tariff); for every admissible d all phi(d) canonical residues of exact order d mod q exceed the size bound, so no emitter exists",
-    "survivors_before": 215,
-    "distinct_m_s_pairs": 214,
-    "note": "the required list and the optional list share the pair (17,827); 215 survivor rows = 214 distinct (m,s) pairs",
+    "survivors_before_records": 215,
+    "survivors_before_distinct_primes": 214,
+    "duplicate_pair": [
+     17,
+     827
+    ],
+    "note": "the required and the optional frozen certificates share the pair (17,827): 215 survivor records = 214 distinct primes; both copies are excluded, so the distinct split is 47 + 167 = 214",
     "survivors_after": 0,
-    "excluded_no_admissible_order": 47,
-    "excluded_all_orders_by_size": 168,
+    "excluded_records": 215,
+    "excluded_distinct_primes": 214,
+    "no_admissible_order_records": 47,
+    "no_admissible_order_distinct": 47,
+    "all_orders_die_records": 168,
+    "all_orders_die_distinct": 167,
     "required_scope_m_1_5_17": "fully excluded: 531 = 530 composite + (17,827) no emitter",
     "optional_scope_m_le_1001": "fully excluded: 59118 = 58904 composite + 214 survivors, all 214 no emitter",
     "key_survivor_17_827": {
@@ -279,7 +287,7 @@
  "boundaries": [
   "no new full key and no new closed shard; the global status is unchanged",
   "the (3,856) result is conditional on the frozen primitive-emitter theorem and the frozen tariff of Research/AstraFinalAfternoon2400/Three/Proof856.md (finite check of 5915 (s,b) windows is replayed by Verify3.py)",
-  "the 215 survivors are prime by the frozen Lucas n+1 certificates (replayed)",
+  "the 215 survivor records (214 distinct primes) are prime by the frozen Lucas n+1 certificates (replayed)",
   "no probable prime is used as an exclusion; every size comparison is strict and exact; counts of different branches/layers are never added"
  ],
  "files": {

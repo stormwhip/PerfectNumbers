@@ -647,7 +647,7 @@ def prepare_aux(f):
     r = r0
     need(r in ff.c, ('aux pivot not a root', f))
     vs = {z: ff.node(z, c, 0) for z, c in ff.c.items() if z != r}
-    v0 = ff.base * prod(vs)
+    v0 = ff.base * prod(vs.values())
     v1 = min([v0] + [v0 // v * ff.node(z, ff.c[z], 1) for z, v in vs.items()])
     return dict(r=r, v0=v0, v1=v1, U=ff.U, roots=roots, nedge=len(edges))
 

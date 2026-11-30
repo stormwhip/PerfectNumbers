@@ -357,9 +357,14 @@ def block3856():
            'window_cells': {'exterior': 322, 'interior': 358,
                             'note': 'frozen Proof856/Root856 (s,m mod 3) cells; not enumerated here'},
            'emitter_order_exclusion': {
-               'survivors_before': 215, 'survivors_after': 0,
+               'survivors_before_records': 215, 'survivors_before_distinct_primes': 214,
+               'duplicate_pair': (17, 827),
+               'survivors_after': 0,
+               'excluded_distinct_split': '47 no admissible order + 167 all order classes '
+                                          'above size bound = 214 distinct primes',
                'required_m_1_5_17': 'fully excluded (530/531 composite + (17,827) no emitter)',
-               'optional_m_le_1001': 'fully excluded (58904/59118 composite + 214 no emitter)',
+               'optional_m_le_1001': 'fully excluded (58904/59118 composite + 214 prime '
+                                     'survivors, all no emitter)',
                'certificate': 'certs/Emitter856Orders.json + certs/Emitter856Residues.json.gz',
                'key_survivor': 'certs/Emitter856Key17827.json'},
            'residual': 'm > 1001 only (E3 external alpha=1); all other domains untouched'}
@@ -380,8 +385,9 @@ def main():
     print('  high-alpha pairs:', {k: v['exact_high_alpha_pair_count'] for k, v in r36['residual'].items() if 'alpha_ge5' in k})
     print('(3,12) branches', list(r312['branches']))
     print('  floors', {k: v['V_floor10'] for k, v in r312['branches'].items()})
-    print('(3,856) survivors_before/after', r3856['emitter_order_exclusion']['survivors_before'],
-          r3856['emitter_order_exclusion']['survivors_after'])
+    eo = r3856['emitter_order_exclusion']
+    print('(3,856) survivor records/distinct/after', eo['survivors_before_records'],
+          eo['survivors_before_distinct_primes'], eo['survivors_after'])
 
 
 if __name__ == '__main__':

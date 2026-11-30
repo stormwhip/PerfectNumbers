@@ -8,7 +8,7 @@
 
 | 键 | 片 | 新结论 | 状态 |
 |---|---|---|---|
-| (3,856) | `P3_I00149` | E3/外 Euler/α=1、`m≤1001` 声明窗**全部排除**：58904 合数 + 215 素幸存者全部无发射者 | `NON_CLOSED` |
+| (3,856) | `P3_I00149` | E3/外 Euler/α=1、`m≤1001` 声明窗**全部排除**：58904 合数 + 214 个不同素幸存者（215 条记录；(17,827) 在两份证书中重复，两次均被排除）全部无发射者 | `NON_CLOSED` |
 | (3,6) | `P3_I00005` | 精确余域重建：5 首值分支；(α=1) 残余格 804/2450/1207；α≥5 仅 102/108 开 | `NON_CLOSED` |
 | (3,12) | `P3_I00007` | 精确余域重建：A/B/C 三分支；B 支已被证"尺寸/价格不可闭合"，A/C 开 | `NON_CLOSED` |
 
@@ -35,21 +35,23 @@ ord_q(r) = f+1 =: d,   f 偶 ⇒ d 奇,   3∤d,   d | q−1,   该发射行不�
 ```
 N ≥ X·q·r^f·M[k]  ⟹  r^(d−1) ≤ cap := B // (X·q·M[k]),   且 r ≥ 5.
 ```
-对冻结证书中的 **215** 个素幸存者（`Overnight3856/CertificateM1M5M17.json` 1 个 +
-`CertificateMLe1001.json` 214 个，均为 Lucas n+1 素证）逐个计算 `q`，枚举
+对冻结证书中的 **215 条**素幸存者记录（`Overnight3856/CertificateM1M5M17.json` 1 个 +
+`CertificateMLe1001.json` 214 个，均为 Lucas n+1 素证；其中 (17,827) 在两份证书中各出现一次，
+故对应 **214 个不同素数**）逐条计算 `q`，枚举
 ```
 D(q) = { d 奇 : 3∤d, d | q−1, 3 ≤ d ≤ 1+⌊log_5 cap⌋ }.
 ```
 对每个 `d∈D(q)`：取 `b` 为模 `q` 的精确 `d` 阶元，列出 `φ(d)` 个规范残类 `b^j mod q`
 （`(j,d)=1`），并逐一与 `floor(cap^{1/(d−1)})` 比较。对 `d≥7` 可证 `cap^{1/(d−1)}<q`，故真实发射者
 必是这些**唯一规范代表**之一（`r>q` 已违反尺寸界）；`d=5` 先用 `M[k]` 收紧后同样
-`cap^{1/4}<q`（对全部 215 个成立，已逐例断言）。
+`cap^{1/4}<q`（对全部 215 条记录 / 214 个不同素数成立，已逐例断言）。
 
 **结果（精确整数，`certs/Emitter856Orders.json`）**
 ```
-215 素幸存者全部排除：
-  · 47 个：D(q) = ∅（q−1 在尺寸界内无可行阶）
-  · 168 个：所有 d 的全部 φ(d) 个阶残类都 > 尺寸界（共枚举 131484 个残类）
+215 条素幸存者记录全部排除（214 个不同素数）：
+  · 47 条（47 个不同素数）：D(q) = ∅（q−1 在尺寸界内无可行阶）
+  · 168 条（167 个不同素数；其中 (17,827) 因两 scope 重复计两次）：
+    所有 d 的全部 φ(d) 个阶残类都 > 尺寸界（共枚举 131484 个残类）
 关键 (17,827)：q = 34·3^827 − 1（397 位），D(q) = {7}；六个 7 阶残类均为 396 位数，
   而 cap^{1/6} 只有 242 位数（且 cap^{1/6} < q）⇒ 无任何 r 可发射 q。
 ```
@@ -110,8 +112,8 @@ python -I -S -B -X int_max_str_digits=0 Research/FlashOvernight2400/Keys3/Verify
 python -I -S -B -X int_max_str_digits=0 Research/FlashOvernight2400/Keys3/Verify3.py --full
 ```
 `Verify3.py`（离线 stdlib，失败非零退出）三段：
-* **A** (3,856)：重建 tariff `M`、重算 5915 个 primitive-emitter 窗不等式、重载 215 幸存者、
-  逐个重算 `D(q)`/阶元/`φ(d)` 残类并断言全部超尺寸界；重算覆盖算术；校验证书摘要与 (17,827)
+* **A** (3,856)：重建 tariff `M`、重算 5915 个 primitive-emitter 窗不等式、重载 215 条幸存者记录（214 个不同素数）、
+  逐条重算 `D(q)`/阶元/`φ(d)` 残类并断言全部超尺寸界；重算覆盖算术；校验证书摘要与 (17,827)
   的六个 7 阶残类。
 * **B** (3,6)：重载冻结 `Residuals.json` 与三张 Tax/Outer 表，断言 804/1207/2450 格及坐标范围、
   13/6 高 α 对、225 上限；独立重算 5 分支的 `X`、`D` 位数、需求与文档 gap 算术。
@@ -123,7 +125,7 @@ python -I -S -B -X int_max_str_digits=0 Research/FlashOvernight2400/Keys3/Verify
 `G/Verify.py`、`G/36/Verify.py`、`Overnight3856` required 证书、optional 证书（全部 214 个
 Lucas n+1 素证）、`High156.py`（`V floor 3407`、联合 floor 2527）。
 
-**证书**：`certs/Emitter856Orders.json`（215 行逐幸存 m/s/可行阶/φ(d)/最小残类/尺寸界 bit/
+**证书**：`certs/Emitter856Orders.json`（215 行记录 / 214 个不同 (m,s) 逐幸存 m/s/可行阶/φ(d)/最小残类/尺寸界 bit/
 理由）、`certs/Emitter856Residues.json.gz`（131484 个残类全表）、
 `certs/Emitter856Key17827.json`、`Residual36.json`、`Residual312.json`、`Residual3856.json`、
 `Summary.json`。
@@ -132,5 +134,5 @@ Lucas n+1 素证）、`High156.py`（`V floor 3407`、联合 floor 2527）。
 * 不声明任何新完整键、新闭片或 `PROVED_FULL_KEY`；`INCOMPLETE_FRONTIER` 不变。
 * (3,856) 结论**只**覆盖 E3/外 Euler/α=1/`m≤1001` 声明窗；`m>1001`、内部 Euler、α≥3 未触碰。
 * 引用（非重证）冻结的 `Proof856.md` primitive-emitter 定理与普通 3-单位 tariff；其 5915 格
-  有限验证已由本包独立重算。215 个幸存者的素性来自冻结 Lucas n+1 证书（已重放）。
+  有限验证已由本包独立重算。215 条记录（214 个不同素数）的素性来自冻结 Lucas n+1 证书（已重放）。
 * 不使用 probable prime 作排除；不使用未认证合数的因子结构；不把不同分支/层/α 的计数相加。

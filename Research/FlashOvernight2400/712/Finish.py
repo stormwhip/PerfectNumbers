@@ -67,6 +67,35 @@ def summary(verify_stdout):
     return out
 
 
+def obstacle_rows(s):
+    """Per-parent obstacle geometry: remaining cells, best remaining gap, largest certified root of D."""
+    import K712
+    cells = K712.space()
+    res = K712.residual()
+    ck = K712.prime_checker()
+    from Growth import discover_roots
+    lg = B.bit_length()
+    rows = []
+    for tag, v in res.items():
+        rem = s['residual_domain'].get(tag)
+        if rem is None:
+            continue
+        exps = [h for h in (rem['exponents'] if rem else [])]
+        if not exps:
+            continue
+        P = cells[tag]
+        st = K712.state(P)
+        roots = discover_roots(st.D, set(st.rows) | set(st.bad))
+        maxroot = max((q.bit_length() for q in roots), default=0)
+        gaps = []
+        for h in exps:
+            sc = K712.state(P + [(v['pivot'], h)])
+            gaps.append(lg - sc.base.bit_length())
+        rows.append(dict(tag=tag, rem=len(exps), min_gap=min(gaps), D_bits=st.D.bit_length(),
+                         roots=len(roots), max_root_bits=maxroot))
+    return rows
+
+
 def proof(s, verify_stdout):
     old = json.loads((NB / 'Residual.json').read_bytes())
     cl = certs()
@@ -138,6 +167,17 @@ def proof(s, verify_stdout):
     A('- 深格（base 与 `10^2400` 差 >2100 bit）的已知根只有 3、13 等小素数，增长级联不足以补足尺寸差。')
     A('- `Compose.Forest.lower` 对加边并非单调（Euler 折扣的存在使部分加边降低下界）；本包只保留经过')
     A('  最终核复算仍 `>B` 的边集，不依赖单调性。')
+    A('')
+    A('逐父几何（剩余子值、最小缺口 bit、`D` 位长、`D` 的已认证根个数与最大根位长）：')
+    A('')
+    A('| 父 tag | 余子值 | 最小缺口(bit) | D bits | D 根数 | 最大根 bits |')
+    A('|---|---:|---:|---:|---:|---:|')
+    try:
+        for r in obstacle_rows(s):
+            A('| `%s` | %d | %d | %d | %d | %d |' % (r['tag'], r['rem'], r['min_gap'],
+                                                     r['D_bits'], r['roots'], r['max_root_bits']))
+    except Exception as ex:  # obstacle table is informative only
+        A('| (generation issue: %s) |' % type(ex).__name__)
     A('')
     A('## 7. 文件')
     A('')

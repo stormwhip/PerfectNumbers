@@ -14,7 +14,8 @@ three-units not supplied by q come from other ordinary components, so with the t
     r^(d-1) <= cap = B // (3**856 * q * M[k]),   r >= 5.
 
 For every admissible d (odd, 3 |/ d, d | q-1, 3 <= d <= 1+floor(log_5 cap)) we enumerate the
-phi(d) canonical residues of exact order d modulo q.  In all 215 frozen survivors every
+phi(d) canonical residues of exact order d modulo q.  In all 215 frozen survivor *records*
+(214 distinct primes: (17,827) is listed in both the required and the optional certificate) every
 residue exceeds floor(cap^(1/(d-1))), so no emitting component can exist.  The builder writes
 
   certs/Emitter856Orders.json       per-survivor summary (q, cap bounds, admissible d, per-d
@@ -220,7 +221,13 @@ def main():
     from collections import Counter
     counts = Counter(r['status'] for r in rows)
     reasons = Counter(r['reason'] for r in rows)
-    print('survivors', len(rows), 'status', dict(counts), 'reasons', dict(reasons))
+    distinct_pairs = {(r['m'], r['s']) for r in rows}
+    distinct_excluded = {(r['m'], r['s']) for r in rows if r['status'] == 'EXCLUDED'}
+    distinct_no_order = {(r['m'], r['s']) for r in rows if r['reason'] == 'no_admissible_order'}
+    distinct_all_die = {(r['m'], r['s']) for r in rows
+                        if r['reason'] == 'all_admissible_orders_die_by_size'}
+    print('survivor records', len(rows), 'distinct primes', len(distinct_pairs),
+          'status', dict(counts), 'reasons', dict(reasons))
     cert = {
         'statement': ('For every prime Euler-prime candidate q = 2*m*3**s-1 of the frozen E3 '
                       '(external Euler, alpha=1) survivor lists (m in {1,5,17} required; odd '
@@ -237,15 +244,26 @@ def main():
         'tariff': {'definition': 'Proof856.md ordinary 3-unit tariff',
                    'M_k_digits': {str(r['k']): len(str(M[r['k']])) for r in rows}},
         'B': '10**2400', 'X': '3**856',
-        'counts': {'survivors_total': len(rows),
-                   'required_survivors': sum(1 for r in rows if r['scope'] == 'required'),
-                   'optional_survivors': sum(1 for r in rows if r['scope'] == 'optional'),
-                   'excluded': sum(1 for r in rows if r['status'] == 'EXCLUDED'),
-                   'open': sum(1 for r in rows if r['status'] != 'EXCLUDED'),
-                   'excluded_no_admissible_order': sum(
-                       1 for r in rows if r['reason'] == 'no_admissible_order'),
-                   'excluded_all_orders_by_size': sum(
-                       1 for r in rows if r['reason'] == 'all_admissible_orders_die_by_size')},
+        'counts': {
+            'survivor_records': len(rows),
+            'distinct_primes': len(distinct_pairs),
+            'duplicate_records': len(rows) - len(distinct_pairs),
+            'required_survivors': sum(1 for r in rows if r['scope'] == 'required'),
+            'optional_survivors': sum(1 for r in rows if r['scope'] == 'optional'),
+            'excluded_records': sum(1 for r in rows if r['status'] == 'EXCLUDED'),
+            'excluded_distinct_primes': len(distinct_excluded),
+            'open_records': sum(1 for r in rows if r['status'] != 'EXCLUDED'),
+            'no_admissible_order_records': sum(
+                1 for r in rows if r['reason'] == 'no_admissible_order'),
+            'no_admissible_order_distinct': len(distinct_no_order),
+            'all_orders_die_records': sum(
+                1 for r in rows if r['reason'] == 'all_admissible_orders_die_by_size'),
+            'all_orders_die_distinct': len(distinct_all_die),
+            'duplicate_pair': [17, 827],
+            'duplicate_note': ('(17,827) is a survivor in both the required (m in {1,5,17}) and '
+                               'the optional (m <= 1001) frozen certificates, so it contributes '
+                               '2 records but 1 distinct prime; rows are excluded twice, counting '
+                               'distinct primes gives 47 + 167 = 214.')},
         'rows': rows}
     (HERE / 'certs').mkdir(exist_ok=True)
     (HERE / 'certs' / 'Emitter856Orders.json').write_text(

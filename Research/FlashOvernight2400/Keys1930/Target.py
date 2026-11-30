@@ -127,6 +127,10 @@ def _cf():
 
 CF = _cf()
 CF_FOUND = {}
+_sp = HERE / 'SharedEcm.json'
+if _sp.exists():
+    for _fstr, _d in json.loads(_sp.read_text()).items():
+        CF_FOUND[int(_fstr)] = {int(p): 1 for p in _d}
 
 
 class Cell:

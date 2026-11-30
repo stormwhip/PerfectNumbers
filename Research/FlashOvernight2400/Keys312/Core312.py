@@ -176,6 +176,18 @@ def coupled_ok():
 COUPLED = coupled_ok()
 
 
+@cache
+def emit_ceils(h):
+    """(A47, A2513): floor(Z^(24/47))/(2*31^2) and floor(Z^(13/25))/(2*31^2)."""
+    A, Z, rs = rough(h)
+    if Z <= 1:
+        return 1, 1
+    a47 = iroot(Z ** 24, 47) // (2 * 31 ** 2)
+    ok2513 = any((n, d) == (13, 25) for (n, d) in COUPLED.get(h, ()))
+    a2513 = (iroot(Z ** 13, 25) // (2 * 31 ** 2)) if ok2513 else 0
+    return a47, a2513
+
+
 def cell(h, e, D):
     """Exact pieces of the current third-row bound for one coordinate (h,e).
 
@@ -207,9 +219,9 @@ def cell(h, e, D):
     if h0 == 0:
         h0 = 1
     pe = p ** (e - c)
+    a47, a2513 = emit_ceils(h)
     em = max(1, isqrt(Z) // (2 * 31 ** 2 * pe))
-    emc = max([1] + [iroot(Z ** n, d) // (2 * 31 ** 2 * pe)
-                     for (n, d) in COUPLED.get(h, ())])
+    emc = max(1, a47 // pe, a2513 // pe)
     H = max(h0, em, emc)
     return {'h': h, 'e': e, 'p': p, 'c': c, 'y': y, 'a_res': a_res,
             'small': small, 'known': sorted(known), 'odds': odds, 'ks': ks,

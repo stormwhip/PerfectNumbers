@@ -7,12 +7,14 @@ Stages (all exact integer arithmetic, no probable prime is used as an exclusion)
 
   A. (3,856) NEW RESULT.  Rebuild the frozen E3 survivor lists, the ordinary 3-unit tariff
      M and the complete primitive-emitter finite check of Proof856.md, then for every one of
-     the 215 survivors q = 2*m*3^s-1 prove that no ordinary component can emit q:
+     the frozen survivor records (215 records = 214 distinct primes; (17,827) is listed
+     in both certificates) q = 2*m*3^s-1 prove that no ordinary component can emit q:
         ord_q(r) = f+1 = d odd, 3 |/ d, d | q-1,  r^(d-1) <= cap = B//(3**856*q*M[k]),  r >= 5.
      For every admissible d the phi(d) canonical residues of exact order d modulo q are
      enumerated; each is strictly larger than floor(cap^(1/(d-1))).  Coverage arithmetic:
      531 required candidates = 530 composite + 1 survivor, 59118 optional candidates =
-     58904 composite + 214 survivors, all 215 survivors excluded -> the declared window
+     58904 composite + 215 survivor records (214 distinct primes), all excluded -> the
+     declared window
      m <= 1001 of the E3 domain is fully excluded.  (m > 1001, internal Euler and alpha >= 3
      are NOT touched: the key stays NON_CLOSED.)
 
@@ -195,7 +197,10 @@ def stage_856():
           'survivor counts')
     surv = [(r['m'], r['s'], 'required') for r in req['survivors']]
     surv += [(r['m'], r['s'], 'optional') for r in opt['survivors']]
-    check(len(surv) == 215, 'survivor total')
+    check(len(surv) == 215, 'survivor record total')
+    distinct_surv = {(m, s) for m, s, _ in surv}
+    check(len(distinct_surv) == 214, 'distinct survivor primes')
+    check((17, 827) in distinct_surv, 'duplicate survivor pair')
     A = (3 ** 857 - 1) // 2
     excluded = no_order = all_die = 0
     total_residues = 0
@@ -233,10 +238,14 @@ def stage_856():
             key_detail = details
             check(adm == [7], 'key admissible order set')
             check(all(mn > rmax for d, phi, mn, rmax in details), 'key survivor not excluded')
-    check(excluded == 215, 'not all survivors excluded')
-    check((no_order, all_die) == (47, 168), 'exclusion mechanism counts')
-    print('    survivors excluded: %d/215 (no admissible order: %d; all order classes above '
-          'size bound: %d)' % (excluded, no_order, all_die), flush=True)
+    check(excluded == 215, 'not all survivor records excluded')
+    check(no_order == 47 and all_die == 168, 'exclusion mechanism record counts')
+    distinct_excluded = {(m, s) for m, s, _ in surv}
+    check(len(distinct_excluded) == 214, 'distinct survivors excluded')
+    print('    survivor records excluded: %d/215 = %d/214 distinct primes (no admissible '
+          'order: %d records = 47 distinct; all order classes above size bound: %d records = '
+          '167 distinct; (17,827) counted once in each list)' % (
+              excluded, len(distinct_excluded), no_order, all_die), flush=True)
     print('    canonical order residues enumerated: %d' % total_residues)
     for d, phi, mn, rmax in key_detail:
         print('    key (17,827): order d=%d phi(d)=%d  min residue %d digits  size bound %d '
@@ -248,12 +257,15 @@ def stage_856():
     check(ot['family_covered'] + ot['records'] + nopt == ot['indices'] == 59118,
           'optional coverage')
     print('    coverage: required 531 = 530 composite + 1 survivor; optional 59118 = 58904 '
-          'composite + 214 survivors; all survivors excluded' )
+          'composite + 214 prime survivors; all 215 records / 214 distinct primes excluded')
     # certificate files (standalone consistency + digests)
     orders_cert = load(HERE / 'certs' / 'Emitter856Orders.json')
-    check(orders_cert['counts']['survivors_total'] == 215 and
-          orders_cert['counts']['excluded'] == 215 and orders_cert['counts']['open'] == 0,
-          'Emitter856Orders counts')
+    oc = orders_cert['counts']
+    check(oc['survivor_records'] == 215 and oc['distinct_primes'] == 214 and
+          oc['excluded_records'] == 215 and oc['excluded_distinct_primes'] == 214 and
+          oc['open_records'] == 0, 'Emitter856Orders counts')
+    check(oc['no_admissible_order_distinct'] == 47 and oc['all_orders_die_distinct'] == 167,
+          'Emitter856Orders distinct mechanism counts')
     for name, dig in orders_cert['inputs'].items():
         p = CERT856 / name
         check(hashlib.sha256(p.read_bytes()).hexdigest() == dig, 'frozen input digest ' + name)
