@@ -54,7 +54,7 @@ $$r_0^{\,c}R^{a}\le Z,\qquad L\,Q\,10^{56}R^{\,3-a}r_0^{\,h-c}\le B$$
 
 证书：[PowerCofactor.py](Theory/PowerCofactor.py)、[JoinedCut.py](Theory/JoinedCut.py)、[WholeGrid.py](Theory/WholeGrid.py)；独立核验：[V/PowerCheck.py](V/PowerCheck.py)、[V/JoinCheck.py](V/JoinCheck.py)、[V/Domain31.py](V/Domain31.py)。完整推导见 [Theory/Order.md](Theory/Order.md)。
 
-**新颖性边界（务必如实标注）。** 用"$q$ 为素数"的假设枚举 $d$ 阶元、再对候选作全阶群检验，**不是**本项目首创：历史 [JointFrontier2400/Agents/C/Proof.md](../../JointFrontier2400/Agents/C/Proof.md) 已对 $(3,856)$ 的外部 CRT 候选用过同一手法。本轮真正新增的是 (i) 把"余因子是 $c$ 次幂"这一结构（有界 $y=r^c$）接进该检验，从而不必分解母块；(ii) 在 $(31,268)$ 上给出**无需任何因子分解**的新数值截断 $10^{592}$。不要把它报成"全项目首次"。
+**新颖性边界（务必如实标注）。** 用"$q$ 为素数"的假设枚举 $d$ 阶元、再对候选作全阶群检验，**不是**本项目首创：历史 [JointFrontier2400/Agents/C/Proof.md](../JointFrontier2400/Agents/C/Proof.md) 已对 $(3,856)$ 的外部 CRT 候选用过同一手法。本轮真正新增的是 (i) 把"余因子是 $c$ 次幂"这一结构（有界 $y=r^c$）接进该检验，从而不必分解母块；(ii) 在 $(31,268)$ 上给出**无需任何因子分解**的新数值截断 $10^{592}$。不要把它报成"全项目首次"。
 
 ## 三、Euler 返流—平方补齐联合余商（C）
 

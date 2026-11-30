@@ -228,7 +228,11 @@ def main() -> int:
     for rel in paths:
         if not rel.endswith(".md"):
             continue
-        content = (ROOT / rel).read_text(encoding="utf-8")
+        try:
+            content = (ROOT / rel).read_text(encoding="utf-8")
+        except UnicodeDecodeError as error:
+            failures.append(f"invalid UTF-8 Markdown: {rel}: {error}")
+            continue
         refs = [m.group(1) for m in INLINE_LINK.finditer(content)]
         refs += [m.group(1) for m in REFERENCE_LINK.finditer(content)]
         for href in refs:
