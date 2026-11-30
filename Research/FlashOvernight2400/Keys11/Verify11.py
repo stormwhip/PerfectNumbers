@@ -21,6 +21,7 @@ import gzip
 import hashlib
 import json
 import subprocess
+import time
 from functools import cache
 from math import gcd, isqrt, prod
 from pathlib import Path
@@ -33,6 +34,7 @@ ORDER = (19, 7, 11, 31, 13, 3, 5, 17)
 CEL = H / 'certs'
 FROZEN13 = R / 'Research/AstraFinalAfternoon2400/ElevenThirteen'
 FROZEN_SLIM = R / 'Research/UnifiedEvening2400/B'
+SLIM = FROZEN_SLIM / 'Slim'
 
 
 def need(x, msg):
@@ -104,18 +106,38 @@ POCK = {
 }
 
 
+# Records imported from Pock1148.json (subject -> {prime factor: exponent}) at start-up.
+POCK_EXTRA = {}
+
+
 @cache
 def prime_pock(n):
+    """Pocklington with a single base: F | n-1, F > sqrt(n), every prime factor of F
+    recursively proved, and for that base a: a^(n-1)=1 while gcd(a^((n-1)/q)-1,n)=1."""
     if n < 2 ** 64:
         return prime64(n)
-    fac = POCK[n]
-    F = prod(fac)
-    need(F * F > n and (n - 1) % F == 0, ('Pocklington size/divisibility', n))
-    need(pow(2, n - 1, n) == 1, ('Pocklington fermat', n))
-    for q in fac:
+    if n in POCK:
+        rec = [(q, 1) for q in POCK[n]]
+    elif n in POCK_EXTRA:
+        rec = [(int(q), int(e)) for q, e in POCK_EXTRA[n].items()]
+    else:
+        raise ValueError('no Pocklington record: %d' % n)
+    F = 1
+    used = []
+    for q, e in sorted(rec, reverse=True):
+        need((n - 1) % q ** e == 0, ('Pocklington divisibility', n, q))
         need(prime_pock(q), ('Pocklington factor prime', n, q))
-        need(gcd(pow(2, (n - 1) // q, n) - 1, n) == 1, ('Pocklington gcd', n, q))
-    return True
+        F *= q ** e
+        used.append(q)
+        if F * F > n:
+            break
+    need(F * F > n, ('Pocklington insufficient product', n))
+    for a in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47):
+        if pow(a, n - 1, n) != 1:
+            continue
+        if all(gcd(pow(a, (n - 1) // q, n) - 1, n) == 1 for q in used):
+            return True
+    raise ValueError('Pocklington witness missing: %d' % n)
 
 
 ECPP = {}
@@ -201,7 +223,7 @@ def prime_any(z):
         return prime64(z)
     if str(z) in ECPP:
         return prime_chain(z)
-    if z in POCK:
+    if z in POCK or z in POCK_EXTRA:
         return prime_pock(z)
     raise ValueError('no primality proof: %d' % z)
 
@@ -565,12 +587,310 @@ def replay_first_leafs():
     return accepted
 
 
-if __name__ == '__main__':
-    print('Verify11 core smoke: domains')
+# =====================================================================================
+# (11,48) second-layer certificate packet
+# =====================================================================================
+T48 = 100641220283951395639601683
+R48 = {12: 7069630231, 16: 20639}
+R4 = 2477711521657197163380168894425156018102295753477973013604753196523717531
+CEL = H / 'certs'
+FROZEN_HASHES = {}
+
+
+def load_hashes():
+    p = CEL / 'frozen_hashes.json'
+    FROZEN_HASHES.clear()
+    FROZEN_HASHES.update(json.loads(p.read_bytes()))
+
+
+def check_hashes():
+    for rel, h in sorted(FROZEN_HASHES.items()):
+        q = R / rel
+        need(q.exists(), ('missing frozen file', rel))
+        need(sha256(q) == h, ('frozen hash mismatch', rel))
+    print('  frozen hashes OK:', len(FROZEN_HASHES), flush=True)
+
+
+def load_all_books():
+    book = {}
+    paths = [FROZEN13 / 'Forests.json.gz'] + sorted(FROZEN13.glob('Second-*.json.gz')) + \
+        sorted(SLIM.glob('F*.json.gz'))
+    for p in paths:
+        d = load_gz(p)
+        for k, v in d.get('ecpp', {}).items():
+            book.setdefault(str(k), v)
+    for n in ('Ecpp-4-4', 'Ecpp-4-6'):
+        p = R / 'Research/DualKeyBreakthrough2400/B' / (n + '.json')
+        if p.exists():
+            for k, v in json.loads(p.read_bytes()).items():
+                book.setdefault(str(k), v)
+    p = CEL / 'ecpp48.json'
+    if p.exists():
+        for k, v in json.loads(p.read_bytes()).items():
+            book.setdefault(str(k), v)
+    use_book(book)
+    POCK_EXTRA.update({int(k): v for k, v in json.loads(
+        (R / 'Research/DualKeyBreakthrough2400/B/Pock1148.json').read_bytes()).items()})
+    print('  primality book: ECPP', len(book), 'Pocklington', len(POCK) + len(POCK_EXTRA), flush=True)
+
+
+def prepare_aux(f):
+    """Two-row graft and the auxiliary lower bound pieces for the non-certificate h values."""
+    d = json.loads((CEL / f'aux48_{f}.json').read_bytes())
+    r0 = R48.get(f, R4)
+    need(d['first'] == f and d['pivot'] == r0, ('aux meta', f))
+    s = ceil_state([(11, 48), (T48, f)])
+    roots = d['roots']
+    edges = [(int(q), int(z)) for q, z in d['owners']]
+    validate_forest(s, roots, edges, d['head'], prime_any)
+    ff = Forest(s, roots, edges, d['head'])
+    r = r0
+    need(r in ff.c, ('aux pivot not a root', f))
+    vs = {z: ff.node(z, c, 0) for z, c in ff.c.items() if z != r}
+    v0 = ff.base * prod(vs)
+    v1 = min([v0] + [v0 // v * ff.node(z, ff.c[z], 1) for z, v in vs.items()])
+    return dict(r=r, v0=v0, v1=v1, U=ff.U, roots=roots, nedge=len(edges))
+
+
+def aux_floor(f, h, aux):
+    r = aux['r']
+    val = r ** h * nonsupport(sig_odd(r, h), aux['U'])
+    return val * aux['v1']
+
+
+def verify_cell_cert(cert):
+    f, h = cert['first'], cert['h']
+    need(cert['key'] == [11, 48] and cert['pivot'] == R48[f], ('cert meta', f, h))
+    rows = [(11, 48), (T48, f), (R48[f], h)]
+    s = ceil_state(rows)
+    edges = [(int(q), int(z)) for q, z in cert['owners']]
+    validate_forest(s, cert['roots'], edges, cert['head'], prime_any)
+    a = Forest(s, cert['roots'], edges, cert['head']).lower()[0]
+    b = exact_leaf(rows, cert['roots'], edges, cert['head'])
+    need(min(a, b) > B, ('non-strict cell', f, h, floor10(a), floor10(b)))
+    return floor10(a), floor10(b)
+
+
+def cell_files():
+    out = {}
+    for p in sorted(CEL.glob('cell48_*.json')):
+        d = json.loads(p.read_bytes())
+        out[f"{d['first']}:{d['h']}"] = p.name
+    return out
+
+
+# ------------------------------------------------------------------ frozen third-party replays
+PY = sys.executable
+
+
+def run_frozen(args, label):
+    cmd = [PY, '-I', '-S', '-B', '-X', 'int_max_str_digits=0'] + args
+    r = subprocess.run(cmd, cwd=str(R), capture_output=True, text=True)
+    need(r.returncode == 0, ('frozen verifier failed', label, r.returncode,
+                             (r.stdout or '')[-400:], (r.stderr or '')[-400:]))
+    print('  frozen PASS', label, flush=True)
+
+
+def shard(name):
+    """Subprocess worker: verify one disjoint chunk; exit nonzero on failure."""
+    load_hashes()
+    load_all_books()
+    if name.startswith('cells:'):
+        idx = [int(x) for x in name.split(':')[1:]]
+        files = cell_files()
+        keys = sorted(files)
+        res = {}
+        for i in idx:
+            need(0 <= i < len(keys), ('cell index', i))
+            k = keys[i]
+            cert = json.loads((CEL / files[k]).read_bytes())
+            a, b = verify_cell_cert(cert)
+            res[k] = min(a, b)
+        (H / 'logs').mkdir(exist_ok=True)
+        (H / 'logs' / f'shard_{name.replace(":", "_")}.json').write_text(
+            json.dumps(res, sort_keys=True) + '\n')
+        print('shard PASS', name, len(res), 'cells', flush=True)
+    elif name.startswith('slim:'):
+        fs = [int(x) for x in name.split(':')[1:]]
+        code = ('import sys;sys.path.insert(0,%r);from Eleven48 import check\n'
+                % str(SLIM.parent)) + '\n'.join('check(%d)' % f for f in fs)
+        run_frozen(['-c', code], name)
+    elif name.startswith('f4:'):
+        h = int(name.split(':')[1])
+        run_frozen([str(R / 'Research/DualKeyBreakthrough2400/B/Cert1148.py'), '4', str(h)], name)
+    elif name == 'second48':
+        run_frozen([str(FROZEN13 / 'SecondTree.py'), '--verify'] +
+                   [str(FROZEN13 / f'Second-11-48-{f}.json.gz') for f in (14, 24, 26, 32)], name)
+    elif name == 'second1618':
+        run_frozen([str(FROZEN13 / 'SecondTree.py'), '--verify'] +
+                   [str(FROZEN13 / f'Second-11-16-{f}.json.gz') for f in (10, 13, 25, 26)] +
+                   [str(FROZEN13 / 'Second-11-18-9.json.gz')], name)
+    elif name == 'price36':
+        run_frozen([str(FROZEN13 / 'PivotPrice48Depth.py')], name)
+    else:
+        raise SystemExit('unknown shard ' + name)
+
+
+# ------------------------------------------------------------------ coverage / residual logic
+def coverage_48():
+    fib = json.loads((CEL / 'fibers48.json').read_bytes())
+    out = {}
+    for f in (12, 16):
+        dom, tail = child_domain([(11, 48), (T48, f)], (19, 7), R48[f])
+        dom = sorted(int(x) for x in dom)
+        need(dom == fib[str(f)]['domain'] and tail == fib[str(f)]['tail'], ('fiber domain', f))
+        s = ceil_state([(11, 48), (T48, f)])
+        need(prime_any(R48[f]) and sigma(T48, f) % R48[f] == 0 and s.D % R48[f] == 0,
+             ('forced second pivot', f))
+        out[f] = dom
+    return out
+
+
+def residual_sets(accepted_leafs, cells_ok):
+    """Exact first-value residual for the five keys (nested supplements verified elsewhere)."""
+    res = {}
+    for k in ((11, 4), (11, 6), (11, 16), (11, 18), (11, 48)):
+        live = domain(*k)[0]
+        acc = set(accepted_leafs[k])
+        if k == (11, 16):
+            acc |= {10, 13, 25, 26}
+        if k == (11, 18):
+            acc |= {9}
+        if k == (11, 48):
+            acc |= {14, 24, 26, 32, 4, 36, 12, 16}
+        need(acc <= set(live), ('accepted outside domain', k))
+        res[k] = [f for f in live if f not in acc]
+    return res
+
+
+SHARDS = ['price36', 'second48', 'second1618',
+          'f4:4', 'f4:6', 'slim:2,8,10', 'slim:18,22', 'slim:28,30']
+
+
+def main():
+    sys.set_int_max_str_digits(0)
+    quick = '--core-only' in sys.argv[1:]
+    t0 = __import__('time').time()
+    print('== Verify11: root-11 exact-key packet ==', flush=True)
+    load_hashes()
+    check_hashes()
+    load_all_books()
+    print('A. exact first-pivot domains', flush=True)
     for k in FACTORS:
         live, tail = domain(*k)
-        print(k, len(live), tail, PIVOTS[k])
-        assert (len(live), tail) == EXPECTED_DOMAIN[k]
-    acc = replay_first_leafs()
-    print('first-fiber leaf replays:', {k: len(v) for k, v in acc.items()})
-    print('SMOKE PASS')
+        need((len(live), tail) == EXPECTED_DOMAIN[k], ('domain', k))
+        print('  ', k, 'live', len(live), 'tail', tail, 'pivot', PIVOTS[k], flush=True)
+    print('B. frozen first-fiber leaf forests (dual recurrence, strict > 10^2400)', flush=True)
+    accepted = replay_first_leafs()
+    for k, v in accepted.items():
+        print('  ', k, 'firsts', len(v), flush=True)
+    print('C. (11,48) residual first values v_t=12,16: exact second-layer coverage', flush=True)
+    fib = coverage_48()
+    for f in (12, 16):
+        print('   v_t =', f, 'child domain size', len(fib[f]), 'tail', flush=True)
+    print('C2. (11,48) residual first value v_t=4: exact second-layer coverage', flush=True)
+    dom4, tail4 = child_domain([(11, 48), (T48, 4)], (19, 7), R4)
+    dom4 = sorted(int(x) for x in dom4)
+    need(dom4 == [4, 6, 10, 12] and tail4 == 31, ('v_t=4 domain', dom4, tail4))
+    aux4 = prepare_aux(4)
+    for h in (10, 12):
+        need(aux_floor(4, h, aux4) > B, ('f4 aux bound', h))
+    print('   v_t = 4: domain', dom4, '(h=4,6 frozen Cert1148; h=10,12 aux bound)', flush=True)
+    # ---- parallel shards: cell certificates + inherited frozen replays
+    n_cells = len(cell_files())
+    print('D. parallel certificate replays (cell forests + inherited frozen packets)', flush=True)
+    if quick:
+        print('   --core-only: skipping cell/inherited shards', flush=True)
+        return
+    groups = [list(range(i, n_cells, 5)) for i in range(5)]
+    specs = SHARDS + ['cells:' + ','.join(map(str, g)) for g in groups if g]
+    procs = []
+    logs = H / 'logs'
+    logs.mkdir(exist_ok=True)
+    running = []
+    pending = list(specs)
+    ok = True
+    try:
+        while pending or running:
+            while pending and len(running) < 6:
+                name = pending.pop(0)
+                cmd = [PY, '-I', '-S', '-B', '-X', 'int_max_str_digits=0', __file__, '--shard', name]
+                log = open(logs / ('shardproc_' + name.replace(':', '_') + '.log'), 'w')
+                procs.append((name, subprocess.Popen(cmd, cwd=str(H), stdout=log, stderr=subprocess.STDOUT)))
+                running.append(procs[-1])
+            time.sleep(0.4)
+            still = []
+            for name, pr in running:
+                if pr.poll() is None:
+                    still.append((name, pr))
+                elif pr.returncode != 0:
+                    ok = False
+                    print('   SHARD FAILED', name, flush=True)
+            running = still
+    finally:
+        for name, pr in procs:
+            if pr.poll() is None:
+                pr.kill()
+    need(ok, 'a verification shard failed')
+    print('   all shards PASS', len(specs), flush=True)
+    # ---- cell result aggregation
+    cells_ok = []
+    floors = {}
+    for name, pr in procs:
+        if name.startswith('cells:'):
+            res = json.loads((logs / ('shard_' + name.replace(':', '_') + '.json')).read_bytes())
+            for k, v in res.items():
+                need(v > 2400, ('cell floor', k, v))
+                floors[k] = v
+                cells_ok.append(k)
+    print('   cell certificates strictly closed:', len(cells_ok), flush=True)
+    # ---- auxiliary h-branch bounds
+    print('E. auxiliary h-branch bounds at (11,48) v_t=12,16', flush=True)
+    auxs = {}
+    aux_ok = []
+    for f in (12, 16):
+        aux = prepare_aux(f)
+        auxs[f] = aux
+        for h in fib[f]:
+            k = f'{f}:{h}'
+            if k in floors:
+                continue
+            b = aux_floor(f, h, aux)
+            need(b > B, ('aux bound', f, h))
+            aux_ok.append(h)
+        print('   v_t =', f, 'certificate cells', len([h for h in fib[f] if f'{f}:{h}' in floors]),
+              'aux cells', len([h for h in fib[f] if f'{f}:{h}' not in floors]), flush=True)
+        need(len([h for h in fib[f] if f'{f}:{h}' in floors]) +
+             len([h for h in fib[f] if f'{f}:{h}' not in floors]) == len(fib[f]),
+             ('coverage total', f))
+    # ---- residual sets
+    print('F. exact residual first values for the five keys', flush=True)
+    res = residual_sets(accepted, cells_ok)
+    resdoc = json.loads((H / 'Residual.json').read_bytes())
+    for k in res:
+        want = set(resdoc[f'{k[0]}:{k[1]}']['residual'])
+        need(set(res[k]) == want, ('residual mismatch', k, sorted(set(res[k]) ^ want)))
+        print('  ', k, 'residual', len(res[k]),
+              ('[]' if not res[k] else str(res[k][:6]) + '...'), flush=True)
+    key48 = not res[(11, 48)]
+    print('G. conclusion', flush=True)
+    print('   (11,48): first-value residual', res[(11, 48)],
+          '=> PROVED_FULL_KEY' if key48 else '=> not closed', flush=True)
+    for k in ((11, 16), (11, 18), (11, 4), (11, 6)):
+        print('   ', k, 'residual', len(res[k]), '=> open', flush=True)
+    out = dict(cells=len(cells_ok), aux=len(aux_ok),
+               residual={f'{k[0]}:{k[1]}': len(v) for k, v in res.items()},
+               key_11_48=key48,
+               floors_min=min(floors.values()) if floors else None)
+    (H / 'logs' / 'verify11_result.json').write_text(json.dumps(out, indent=1, sort_keys=True) + '\n')
+    print('VERIFY11 PASS: domains 5, frozen leaf fibers %d, (11,48) cell certs %d, aux %d; (11,48) %s; sec %.1f'
+          % (sum(len(v) for v in accepted.values()), len(cells_ok), len(aux_ok),
+             'PROVED_FULL_KEY' if key48 else 'OPEN', __import__('time').time() - t0), flush=True)
+
+
+if __name__ == '__main__':
+    if sys.argv[1:2] == ['--shard']:
+        need(sys.argv[2:], 'shard name')
+        shard(sys.argv[2])
+    else:
+        main()

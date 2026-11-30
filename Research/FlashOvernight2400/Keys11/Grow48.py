@@ -115,6 +115,10 @@ def grows(f, h, max_rounds=30, head=96, use_big=True, factor_res=True, use_net=T
     adj_big, ecpp_big = bigpool() if use_big else ({}, {})
     pkeys = pack_ecpp_keys()
     added = []
+    bestv = v
+    bestedges = list(edges)
+    (H / 'Work').mkdir(exist_ok=True)
+    workp = H / 'Work' / f'grow_{f}_{h}.json'
     for rnd in range(max_rounds):
         if v > B:
             print('CLOSED', f, h, 'floor', len(str(v)) - 1, 'rounds', rnd, 'added', len(added),
@@ -154,15 +158,25 @@ def grows(f, h, max_rounds=30, head=96, use_big=True, factor_res=True, use_net=T
             ff.add_owner(q, z)
         added += new
         v, mark = ff.lower()
+        if v > bestv:
+            bestv = v
+            workp.write_text(json.dumps(
+                {'f': f, 'h': h, 'floor': len(str(v)) - 1, 'roots': roots,
+                 'owners': [[q, z] for q, z in ff.owners.items()], 'head': head},
+                separators=(',', ':')) + '\n')
         print(' ROUND', rnd, 'floor', len(str(v)) - 1, 'gap', 2400 - len(str(v)) + 1,
               'wit', len(wit), 'cand', len(cand), 'added', len(new), 'tot', len(added),
               'sec', round(time.time() - t0, 1), flush=True)
+        if v > B:
+            print('CLOSED', f, h, 'floor', len(str(v)) - 1, 'rounds', rnd + 1,
+                  'added', len(added), 'sec', round(time.time() - t0, 1), flush=True)
+            return v, roots, list(ff.owners.items()), added, True
         if not new:
             print('STUCK', f, h, 'floor', len(str(v)) - 1,
                   'sec', round(time.time() - t0, 1), flush=True)
-            return v, roots, edges + added, added, False
+            return v, roots, list(ff.owners.items()), added, False
     print('END', f, h, 'floor', len(str(v)) - 1, 'closed', v > B, flush=True)
-    return v, roots, edges + added, added, v > B
+    return v, roots, list(ff.owners.items()), added, v > B
 
 
 if __name__ == '__main__':

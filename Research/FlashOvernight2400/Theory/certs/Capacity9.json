@@ -1,0 +1,26 @@
+{
+ "f": 9,
+ "windows": 125100,
+ "completed": 125100,
+ "direct_integer_tests": 658747,
+ "analytic_passes": {
+  "reciprocal_box": {
+   "affine_boxes": 48420795,
+   "empty_boxes": 865211,
+   "direct_trials_inside_boxes": 803738307
+  },
+  "crossing_line": {
+   "empty_boxes": 208332,
+   "linear_forms": 175556962
+  }
+ },
+ "deferred": [],
+ "deficit_failures": 0,
+ "workers": {
+  "box": 8,
+  "cross": 12
+ },
+ "independent_passes": 2,
+ "status": "CANDIDATE",
+ "note": "1/f reserve: c=1 reserves h/(2f), c>=2 reserves h/f of both anonymous blocks; every window excluded with zero deficit by both analytic kernels; the kernels are marked CANDIDATE in the frozen repo, so this layer has dual-algorithm cross-check but no independent V signature"
+}

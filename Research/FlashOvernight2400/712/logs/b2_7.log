@@ -25,3 +25,36 @@ grow_12-2-78_12.json 12,2,78 12 {'win': True, 'digits': 2400, 'roots': 4, 'owner
 {"tag": "12,2,78", "h": 12, "gap0": 1067, "digits": 2400, "owners": 173, "certs": 9, "win": true, "secs": 234.9, "certified": true}
      ecpp ok 75b in 3s depth 1
      ecpp ok 99b in 5s depth 2
+     ecpp ok 93b in 5s depth 2
+     ecpp ok 93b in 7s depth 1
+     ecpp ok 82b in 7s depth 3
+     ecpp ok 92b in 6s depth 2
+     ecpp ok 72b in 4s depth 1
+     ecpp ok 127b in 6s depth 2
+     ecpp ok 131b in 8s depth 2
+     ecpp ok 67b in 4s depth 1
+     ecpp ok 65b in 3s depth 1
+     ecpp ok 69b in 3s depth 1
+     ecpp ok 93b in 5s depth 1
+     ecpp ok 82b in 4s depth 1
+     ecpp ok 67b in 4s depth 1
+     ecpp ok 84b in 8s depth 1
+     ecpp ok 115b in 8s depth 2
+     ecpp ok 67b in 6s depth 1
+     ecpp ok 76b in 7s depth 2
+     ecpp ok 89b in 15s depth 2
+     ecpp ok 79b in 13s depth 1
+     ecpp ok 89b in 17s depth 2
+     ecpp ok 86b in 10s depth 1
+     ecpp ok 67b in 5s depth 1
+     ecpp ok 77b in 4s depth 1
+     ecpp ok 125b in 12s depth 3
+SINGLE 2 413 58 58 355
+SINGLE 6 73 7 29 44
+SINGLE 10 349 163 209 140
+NET COVER 296 REMAIN 539 within positive cube; separately j=2 also has absent 3
+grow_42-2-60_22.json 42,2,60 22 {'win': True, 'digits': 2400, 'roots': 5, 'owners': 339, 'head': 96, 'secs': 0.1, 'abs_digits': None}
+   CERT accepted_42-2-60_22.json
+{"tag": "42,2,60", "h": 22, "gap0": 1589, "digits": 2400, "owners": 339, "certs": 26, "win": true, "secs": 818.6, "certified": true}
+     ecpp ok 77b in 3s depth 1
+     ecpp ok 117b in 4s depth 2

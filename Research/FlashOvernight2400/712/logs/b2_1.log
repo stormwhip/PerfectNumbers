@@ -14,3 +14,20 @@ shard 1 of 8 cells 5 of filtered 41
      ecpp ok 74b in 8s depth 1
      ecpp ok 91b in 12s depth 3
      ecpp ok 67b in 6s depth 1
+     ecpp ok 89b in 11s depth 2
+     ecpp ok 81b in 6s depth 1
+SINGLE 2 413 58 58 355
+SINGLE 6 73 7 29 44
+SINGLE 10 349 163 209 140
+NET COVER 296 REMAIN 539 within positive cube; separately j=2 also has absent 3
+grow_42-10-2_30.json 42,10,2 30 {'win': True, 'digits': 2401, 'roots': 4, 'owners': 240, 'head': 96, 'secs': 0.1, 'abs_digits': None}
+   CERT accepted_42-10-2_30.json
+{"tag": "42,10,2", "h": 30, "gap0": 822, "digits": 2401, "owners": 240, "certs": 9, "win": true, "secs": 1038.5, "certified": true}
+     ecpp ok 99b in 6s depth 2
+     ecpp ok 66b in 3s depth 1
+     ecpp ok 79b in 4s depth 1
+     ecpp ok 77b in 2s depth 1
+     ecpp ok 87b in 2s depth 1
+     ecpp ok 67b in 2s depth 1
+     ecpp ok 108b in 3s depth 3
+     ecpp ok 67b in 2s depth 1

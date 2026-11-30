@@ -33,10 +33,11 @@
   {"rank": 5, "key": "3,12", "residual": "3 branches A/B/C", "gapBits": 1963.3, "shardGainIfClosed": 1}
  ],
  "negativeResults": [
-  "T6 = phi_7(q)/(A6*D*43*71), 313 digits, stays unfactored; no certified factor obtained",
-  "phi_13(A6) (841-bit residue), phi_17(A6) (1128-bit residue), phi_19(D) (903-bit residue), phi_17(D), phi_11(D) etc. not split; cells (16,16), (10,2), (8,2), (8,12), (2,8) therefore stay open",
+  "T6 = phi_7(q)/(A6*D*43*71), 314 digits: only bank prime 1609126413025321 strips; the remaining 990-bit composite resisted Pollard-Brent and ECM with B1<=5e4",
+  "phi_5(D) and phi_11(D) residues are fully covered by the frozen bank (residual bit-length 1): no new roots available there",
+  "phi_13(D) 571-bit residue, phi_13(A6) 841-bit residue, phi_17(A6) 1128-bit residue, phi_19(D) 903-bit residue not split (bounded ECM, no factor); cells (16,16), (10,2), (28,2), (8,2), (8,12), (2,8) therefore stay open",
   "for (19,30) cells f=18,h=106 (bound 7972 bit, 1 bit short) and f=1,h=104 (7966 bit) no prime factor of the unfactored cofactor U was found by Pollard-rho/ECM; handed to keys-1930",
-  "sympy factorint(limit=1e6) leftovers are composite; they must never be treated as primes"
+  "sympy factorint(limit=1e6) leftovers are composite; they must never be treated as primes (corrected during this batch)"
  ],
  "files": [
   "Ranking.md", "Ranking.json", "Scan.py",

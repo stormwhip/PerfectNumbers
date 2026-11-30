@@ -20,8 +20,8 @@ def ranked_cells():
     return out
 
 
-def run_shard(k, n, head=128, lim=140, steps=50, out=None, max_gap=10 ** 9):
-    rc = [r for r in ranked_cells() if r[0] <= max_gap]
+def run_shard(k, n, head=128, lim=140, steps=50, out=None, max_gap=10 ** 9, min_gap=0):
+    rc = [r for r in ranked_cells() if min_gap <= r[0] <= max_gap]
     mine = rc[k::n]
     Path(out).write_text('')
     f = open(out, 'a')
@@ -63,4 +63,5 @@ if __name__ == '__main__':
     max_gap = int(sys.argv[4]) if len(sys.argv) > 4 else 10 ** 9
     head = int(sys.argv[5]) if len(sys.argv) > 5 else 96
     limits = int(sys.argv[6]) if len(sys.argv) > 6 else 140
-    run_shard(k, n, head=head, lim=limits, out=out, max_gap=max_gap)
+    min_gap = int(sys.argv[7]) if len(sys.argv) > 7 else 0
+    run_shard(k, n, head=head, lim=limits, out=out, max_gap=max_gap, min_gap=min_gap)

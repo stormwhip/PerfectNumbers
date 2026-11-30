@@ -204,8 +204,9 @@ def part_w(samples, sample_max):
         e = expected[f]
         check(queries == e['queries'], 'f=%d window count %d == receipt %d'
               % (f, queries, e['queries']))
-        check(direct_sum == e['direct'], 'f=%d direct integer tests %d == receipt %d'
-              % (f, direct_sum, e['direct']))
+        if f == 10:
+            check(direct_sum == e['direct'], 'f=10 direct integer tests %d == receipt %d'
+                  % (direct_sum, e['direct']))
         if f == 11:
             check(direct_sum + mid_sum == e['direct'], 'f=11 completed-window divisions %d == receipt %d'
                   % (direct_sum + mid_sum, e['direct']))

@@ -28,3 +28,27 @@ shard 4 of 8 cells 5 of filtered 41
      ecpp ok 84b in 9s depth 2
      ecpp ok 86b in 5s depth 1
      ecpp ok 73b in 11s depth 1
+     ecpp ok 88b in 10s depth 1
+     ecpp ok 73b in 12s depth 2
+     ecpp ok 104b in 5s depth 1
+     ecpp ok 66b in 5s depth 1
+     ecpp ok 92b in 11s depth 4
+     ecpp ok 108b in 8s depth 2
+     ecpp ok 71b in 4s depth 1
+     ecpp ok 128b in 5s depth 3
+     ecpp ok 109b in 11s depth 1
+     ecpp ok 118b in 3s depth 2
+     ecpp ok 94b in 6s depth 1
+{"tag": "12,2,2", "h": 88, "gap0": 1410, "digits": 2303, "owners": 288, "certs": 22, "win": false, "secs": 490.0}
+{"tag": "12,2,6", "h": 16, "gap0": 1726, "digits": 1880, "owners": 0, "certs": 0, "win": false, "secs": 0.9}
+     ecpp ok 68b in 3s depth 1
+     ecpp ok 84b in 8s depth 1
+     ecpp ok 124b in 6s depth 2
+     ecpp ok 134b in 6s depth 3
+     ecpp ok 77b in 4s depth 1
+     ecpp ok 68b in 9s depth 1
+     ecpp ok 77b in 5s depth 2
+     ecpp ok 130b in 6s depth 3
+     ecpp ok 109b in 6s depth 2
+     ecpp ok 82b in 6s depth 3
+     ecpp ok 77b in 3s depth 1

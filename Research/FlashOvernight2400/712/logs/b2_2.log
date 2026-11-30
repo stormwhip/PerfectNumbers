@@ -30,3 +30,5 @@ grow_42-10-70_18.json 42,10,70 18 {'win': True, 'digits': 2409, 'roots': 4, 'own
      ecpp ok 87b in 13s depth 1
      ecpp ok 71b in 6s depth 1
      ecpp ok 84b in 8s depth 1
+     ecpp ok 73b in 7s depth 2
+     ecpp ok 80b in 9s depth 3

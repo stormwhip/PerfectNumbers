@@ -399,7 +399,7 @@ def augment_roots(pk, s, fixed, budget, ecpp_limit, certs, log):
 
 
 def grow(tag, pk, bad=(), head=96, steps=40, ecpp_limit=180, verbose=True, save=None,
-         augment_budget=0.0):
+         augment_budget=0.0, owners0=()):
     s = state(pk, bad)
     fixed = set(s.rows) | set(s.bad)
     roots = discover_roots(s.D, fixed)
@@ -411,7 +411,7 @@ def grow(tag, pk, bad=(), head=96, steps=40, ecpp_limit=180, verbose=True, save=
             print(f'[{tag}] augmented roots', [(q, q.bit_length()) for q in extra[:10]],
                   'of', len(extra), flush=True)
         roots = sorted(set(roots) | set(extra))
-    ff = FF(s, roots, {}, head, record=True)
+    ff = FF(s, roots, dict(owners0), head, record=True)
     leftovers = {}
     hist = []
     for step in range(steps):

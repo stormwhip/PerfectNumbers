@@ -102,7 +102,11 @@ def strip_small(n, bound):
     return f, n
 
 
-def factor_ap(a_res, e, limit, budget_k=4_000_000):
+BUDGETK = 4_000_000
+
+
+def factor_ap(a_res, e, limit, budget_k=None):
+    budget_k = budget_k or BUDGETK
     """Find new prime factors of a_res; AP mod lcm(2,e+1) up to limit, plus bounded rho."""
     found = {}
     m = e + 1
@@ -129,6 +133,10 @@ def factor_ap(a_res, e, limit, budget_k=4_000_000):
 def main():
     G = int(sys.argv[1]) if len(sys.argv) > 1 else 120
     LIMIT = int(sys.argv[2]) if len(sys.argv) > 2 else 10 ** 9
+    GMIN = int(sys.argv[3]) if len(sys.argv) > 3 else 0
+    OUT = sys.argv[4] if len(sys.argv) > 4 else 'Find2'
+    global BUDGETK
+    BUDGETK = int(sys.argv[5]) if len(sys.argv) > 5 else BUDGETK
     fz = K.frozen_remaining()
     fac = json.loads((HERE / 'Factor312.json').read_bytes())
     targets = []
@@ -139,11 +147,11 @@ def main():
             if e not in fz[h]['remaining']:
                 continue
             b = fac[str(h)][str(e)]['bound10']
-            if 2400 - b <= G:
+            if GMIN < 2400 - b <= G:
                 targets.append((2400 - b, h, e, L, D, b))
     targets.sort()
     print('targets', len(targets), flush=True)
-    lf = open(HERE / 'Find2.log', 'a', encoding='utf8')
+    lf = open(HERE / (OUT + '.log'), 'a', encoding='utf8')
     res = {}
     for gap, h, e, L, D, bound in targets:
         t0 = time.time()
@@ -169,7 +177,7 @@ def main():
             time.time() - t0))
         lf.flush()
         print(log.tell(), flush=True) if False else None
-    (HERE / 'Find2.json').write_text(json.dumps(res) + '\n', encoding='utf8')
+    (HERE / (OUT + '.json')).write_text(json.dumps(res) + '\n', encoding='utf8')
     lf.write('DONE\n')
     lf.close()
     n = sum(1 for v in res.values() if v['closes'])
@@ -181,4 +189,6 @@ def main():
 if __name__ == '__main__':
     assert __debug__
     main()
+
+
 

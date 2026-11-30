@@ -38,6 +38,25 @@ def forest_low(st, roots, owners, head):
     return low
 
 
+def valid_graph(st, roots, owners):
+    V = set(roots) | set(owners)
+    for p in V:
+        if not (p < 2**64 and pc.prime64(p)):
+            return False
+    for p in roots:
+        if st.D % p:
+            return False
+    for q in owners:
+        if st.D % q == 0:
+            return False
+    try:
+        C.validate_forest(st, roots, [[q, z] for q, z in owners.items()], 32,
+                          lambda q: q < 2**64 and pc.prime64(q))
+    except ValueError:
+        return False
+    return True
+
+
 def main():
     cells = json.loads((HERE / 'Cells.json').read_text())
     growth = json.loads((HERE / 'Growth.json').read_text())
@@ -45,6 +64,10 @@ def main():
     tp = HERE / 'Target.json'
     if tp.exists():
         target = json.loads(tp.read_text())
+    growth2 = {}
+    gp = HERE / 'Growth2.json'
+    if gp.exists():
+        growth2 = json.loads(gp.read_text())
 
     # shared fibre factors found in any Target run (C_12 / C_18 factors)
     shared = {12: set(), 18: set()}
@@ -53,6 +76,12 @@ def main():
             f = int(fstr)
             if f in shared:
                 shared[f].update(int(p) for p in ps)
+    sp = HERE / 'SharedEcm.json'
+    if sp.exists():
+        for fstr, d in json.loads(sp.read_text()).items():
+            f = int(fstr)
+            if f in shared:
+                shared[f].update(int(p) for p in d)
 
     closed = []
     resid = []
@@ -84,16 +113,17 @@ def main():
         if t:
             r2 = sorted(set(int(p) for p in t['roots']))
             owners2 = {int(q): int(z) for q, z in t['owners']}
-            V = set(r2) | set(owners2)
-            ok = True
-            for p in V:
-                if not (p < 2**64 and pc.prime64(p)):
-                    ok = False
-            for p in r2:
-                if st.D % p:
-                    ok = False
-            if ok:
-                cands.append((forest_low(st, r2, owners2, HEAD_TARGET), r2, owners2, HEAD_TARGET))
+            if valid_graph(st, r2, owners2):
+                cands.append((forest_low(st, r2, owners2, HEAD_TARGET), r2,
+                              owners2, HEAD_TARGET))
+        # (3) second growth pass with shared C_f roots
+        g2 = growth2.get(key)
+        if g2:
+            r3 = sorted(set(int(p) for p in g2['roots']))
+            owners3 = {int(q): int(z) for q, z in g2['owners']}
+            if valid_graph(st, r3, owners3):
+                cands.append((forest_low(st, r3, owners3, HEAD_GROWTH), r3,
+                              owners3, HEAD_GROWTH))
 
         low, roots, owners, head = max(cands, key=lambda t: t[0])
         edges = [[q, z] for q, z in owners.items()]

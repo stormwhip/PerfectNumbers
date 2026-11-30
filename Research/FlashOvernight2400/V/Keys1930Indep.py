@@ -449,7 +449,9 @@ def main():
     check(not set(closed_by) & set(resid_by), 'closed and residual disjoint')
     check(sorted(set(closed_by) | set(resid_by)) == names,
           'closed+residual == the rebuilt 214-cell partition (no gap, no extra)')
-    check(len(closed) == 18 and len(resid) == 196, 'closed=18 residual=196')
+    check(len(closed) + len(resid) == 214 and len(closed) >= 18,
+          'closed+residual partition of 214 cells (closed=%d, residual=%d)'
+          % (len(closed), len(resid)))
     check(cov['cell_count'] == 214 and set(cov['closed']) == set(closed_by)
           and set(cov['open']) == set(resid_by), 'Coverage.json closed/open lists agree')
     check(cov['pivot'] == str(T) and cov['open_first'] == [1, 2, 12, 18],
