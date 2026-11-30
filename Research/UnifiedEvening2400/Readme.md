@@ -1,4 +1,6 @@
-# 两个完整精确键，仍非全局证明
+# PR #17 研究归档
+
+[现行证明状态](../../Documentation/CurrentStatus2400.md)记录后续进展。
 
 对于奇完全数 \(N\)，本研究证明
 
@@ -23,4 +25,4 @@ python -I -S -B Research/UnifiedEvening2400/Verify.py ledger negative
 python -I -S -B Research/UnifiedEvening2400/Verify.py full19 full276
 ```
 
-前两条用于快速检查；只有第三条包含两个完整键的历史与新算术回放。其它研究包可按组运行。验证器使用整数比较，Euler 全域、合法指数与其尾部都不能由人工挑选。所有改变在[独立 PR](https://github.com/stormwhip/PerfectNumbers/pull/17)中，main 的历史证书、账本仍保持原样。
+前两条用于快速检查；只有第三条包含两个完整键的历史与新算术回放。其它研究包可按组运行。验证器使用整数比较，Euler 全域、合法指数与其尾部都不能由人工挑选。历史合并见 [PR #17](https://github.com/stormwhip/PerfectNumbers/pull/17)。

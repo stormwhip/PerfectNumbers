@@ -28,6 +28,7 @@
 - [EulerOneSieve](../Research/EulerOneSieve/Readme.md) 保存 Claude 批次的实际指数证书、两套回放入口和与 Gemini 审计的重叠情况。
 - [IndicatorCapacity](../Research/IndicatorCapacity/Readme.md) 保存指标容量对偶证书、候选生成器、独立复验与本轮采用的基线审计清单。
 - [SupplierBatch](../Research/SupplierBatch/PerfectNumbers2400BatchReport.md)集中存放上一批验证器、证明程序、证书、审计清单和扫描工具。
+- 根 31 的过夜实验目录保留含内容的日志。164 个空日志可从[整理前快照](https://github.com/stormwhip/PerfectNumbers/tree/3ad50fccfbde203c8b96aaf2007586482fcd8f85/Research/AstraFinalAfternoon2400/Overnight31Two/Logs)取回，原文件名见[历史路径映射](../Research/AstraFinalAfternoon2400/Overnight2400/RenameMap.md)。
 - [旧外部结果评审](../Records/ExternalReviews/GeminiProgressReviewV5.md)归档于 `Records/ExternalReviews/`。
 
 
@@ -42,7 +43,8 @@ PerfectNumbers/
 ├── Records/                            # 里程碑、历史实验、验收清单
 ├── References/                         # 原始论文及参考资料
 ├── Research/
-│   ├── UnifiedEvening2400/            # PR #17 两个完整键、当前余集及批量条件证书
+│   ├── Root19x358/                    # PR #18 完整键、现行余集及投影验证
+│   ├── UnifiedEvening2400/            # PR #17 两个完整键、冻结余集及批量条件证书
 │   ├── UnitBalance2400/               # 第一轮理论：单位守恒、回边与平方余量
 │   ├── LiteratureBreakthrough2400/     # 第三轮理论、文献、验证计划
 │   ├── JointConservation2400/         # 第二轮理论、联合势、共享来源及独立审阅
@@ -83,7 +85,7 @@ PerfectNumbers/
 └── Requirements.txt
 ```
 
-**命名规范：** 路径名和文件主名统一采用 PascalCase（大驼峰），扩展名保持 `.cpp`、`.hpp`、`.py`、`.md`、`.yml`、`.json.gz` 等惯用小写；日期以 `SessionYYYYMMDD` 表示。GitHub 固定名称 `.github`、`workflows`、`.gitignore` 保留。历史分支不强制迁移。
+**命名规范：** 路径名和文件主名统一采用 PascalCase（大驼峰），扩展名保持 `.cpp`、`.hpp`、`.py`、`.md`、`.yml`、`.json.gz` 等惯用小写；日期以 `SessionYYYYMMDD` 表示。GitHub 固定名称 `.github`、`workflows`、`.gitignore` 保留。执行证书复验所需的历史路径按[原路径清单](../Records/UnifiedEveningLegacyPaths.txt)保留，新文件使用统一命名。
 
 ## 核心文档
 
@@ -149,7 +151,7 @@ PerfectNumbers/
 ## 可重复检查
 
 - [RepositoryStructureChecks.py](../Sources/Python/RepositoryStructureChecks.py) 用 Git 已追踪文件清单核验 PascalCase 命名、旧目录消失以及 Markdown 相对文件链接。
-- [.github/workflows/RepositoryIntegrity.yml](../.github/workflows/RepositoryIntegrity.yml) 为手动触发的独立验证器、账本与 C++ 编解码/缓存轻量回归；无长时大规模计算。
+- [.github/workflows/RepositoryIntegrity.yml](../.github/workflows/RepositoryIntegrity.yml) 在相关路径推送时或手动运行独立验证器、账本与 C++ 编解码/缓存轻量回归；无长时大规模计算。
 
 在仓库根目录运行：
 

@@ -8,13 +8,13 @@
 
 **求证。** 对每个上述 $(p,e)$，在规范根 $p$ 及 $p^e\parallel N$ 的条件下推出矛盾。整除型分片对 $e+1$ 的条件是 $d+1\mid e+1$，精确型要求 $e=d$。证明可以共享，但每个分片须覆盖其整个 $A_s$。
 
-最新两个完整排除键 $(19,222),(19,276)$ 见[证明索引](../Research/UnifiedEvening2400/Proof.md)。最新条件域见[覆盖矩阵](../Research/UnifiedEvening2400/MethodCoverage.md)与[叠加账本](../Research/UnifiedEvening2400/Results.json)。
+PR #17 的完整排除键 $(19,222),(19,276)$ 见[证明索引](../Research/UnifiedEvening2400/Proof.md)。最新条件域见[覆盖矩阵](../Research/UnifiedEvening2400/MethodCoverage.md)与[叠加账本](../Research/UnifiedEvening2400/Results.json)。
 
 ## 问题 2　支持分割与拼接
 
 **历史统计。** 在当时的 244 个实际指数上，SupportSplit 筛后余 6,556 个 $(p,e,H)$。合并晚间前已排除的完整指数、389 个条件证书及命中集 $\{3,5,17,19\}$ 后，[冻结支持位图](../Research/Session20261126/OpenSupport.json)余 3,259 个组合。再应用[990 的无五引理](../Research/Session20261126/NoFive990/Readme.md)，当时余 3,257 个。这些不是现行支持数。
 
-**现行范围。** 对问题 1 的 48 个待证键研究支持分割。$(19,316)$ 与 $(7,28)$ 已由[夜间证书](../Research/Night2400/README.md)覆盖所有合法支持和分支，可用作拼接的复验实例。
+**现行范围。** 对问题 1 的 47 个待证键研究支持分割。$(19,316)$ 与 $(7,28)$ 已由[夜间证书](../Research/Night2400/README.md)覆盖所有合法支持和分支，可用作拼接的复验实例。
 
 **求证。** 对某个 $(p,e)$ 的每个剩余 $H$，在 $q\mid N$（$q\in H$）与 $q\nmid N$（$q\in S_8\setminus H$）下给出矛盾证书，其中 $S_8=\{19,7,11,31,13,3,5,17\}$。分支若取 $v_q(N)$ 的有限精确前缀，须覆盖所有相容指数及其完整尾段。
 
