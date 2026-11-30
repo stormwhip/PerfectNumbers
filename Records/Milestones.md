@@ -29,6 +29,7 @@
 | **11 月 30 日 PR #18** | **3,034** | **38** | [完整排除 $(19,358)$](../Research/Root19x358/Proof.md) · [逐片余集](../Research/Root19x358/OpenFrontier.json) |
 | 11 月 30 日 PR #19 | 3,035 | 37 | [冻结余集](../Research/JointFrontier2400/OpenFrontier.json) |
 | **11 月 30 日 PR #20** | **3,037** | **35** | [现行余集](../Research/Conserved2400/OpenFrontier.json) · [算术回执](../Research/Conserved2400/V/Audit.md) |
+| 12 月 1 日 PR #23（已合并，整键复验待完成） | 3,037 | 35 | [研究余集](../Research/ClaudeOpus2400/OpenFrontier.json)；候选 42 键 |
 
 11 月 26 日晚间前排除 134 个不同的 $(p,e)$ 并新增闭合 106 片，晚间批次分别再增 18 和 16。11 月 27 日夜间批次又排除 13 个不同的 $(p,e)$，各清空一个单指数分片。Gemini 后续增量排除 $(13,508)$，新增闭合 1 片。该冻结基线有 68 个开放分片、78 个不同的 $(p,e)$、60 个单指数片。PR #10 新增 25 个完整精确键，独立投影复算后余 43 片、53 键、35 个单指数片。剩余分片构成 $N>10^{2400}$ 的待证情形。
 

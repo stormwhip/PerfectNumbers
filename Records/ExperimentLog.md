@@ -2,6 +2,10 @@
 
 # Experiment Log
 
+## 2026-12-01 PR #23 合并
+
+合并提交 `78de878afb0e662e209ad4ee141e65278a42f50e`。PR #23 已合并；研究前沿为 3037/3072 闭合、35 开放片、42 候选剩余键、29 单键片、45 关联。$(11,48)$ 的独立全键重放尚未结束；验收前正式已核键余数为 43。$(7,12)$、$(31,268)$ 与理论试验的分套复验已通过，分片账本独立重算通过。旧 CI 的唯一结构错误为工作流文件名，已改为 PascalCase，待新检查确认。 14 个冻结文本文件恢复 CRLF 后匹配原 SHA-256；原清单未改，二进制仍严格验证。合并按用户指示先完成，待全键复验后正式验收。[Actions](https://github.com/stormwhip/PerfectNumbers/actions/runs/46538364187)。
+
 This log separates **imported historical claims**, **directly observed experiments**, and **proof-checked results**. Dates use YYYY-MM-DD.
 
 ## 2026-11-30 PR #21 合并审阅

@@ -1,5 +1,11 @@
 # PerfectNumbers
 
+## 2026-12-01 研究基线（PR #23）
+
+PR #23 已合并；研究前沿为 3037/3072 闭合、35 开放片、42 候选剩余键、29 单键片、45 关联。$(11,48)$ 的独立全键重放尚未结束；验收前正式已核键余数为 43。$(7,12)$、$(31,268)$ 与理论试验的分套复验已通过，分片账本独立重算通过。旧 CI 的唯一结构错误为工作流文件名，已改为 PascalCase，待新检查确认。
+
+[最新研究账本](Research/ClaudeOpus2400/OpenFrontier.json) · [证明](Research/ClaudeOpus2400/Proof.md) · [独立复验](https://github.com/stormwhip/PerfectNumbers/actions/runs/46538364187)。下方 2026-11-30 状态为冻结验收基线。
+
 [打开证明进度看板](https://stormwhip.github.io/PerfectNumbers/) · [看板数据与发布说明](Dashboard/Readme.md)
 
 目标定理为：对每个奇完全数 $N$，均有 $N>10^{2400}$。

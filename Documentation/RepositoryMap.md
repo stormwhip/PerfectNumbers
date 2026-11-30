@@ -1,5 +1,9 @@
 # PerfectNumbers 仓库目录与文件职责
 
+## PR #23 研究证据
+
+[ClaudeOpus2400](../Research/ClaudeOpus2400/Proof.md) · [机器结果](../Research/ClaudeOpus2400/Results.json) · [研究余集](../Research/ClaudeOpus2400/OpenFrontier.json) · [统一复验](../Research/ClaudeOpus2400/Verify.py)。PR #23 已合并；研究前沿为 3037/3072 闭合、35 开放片、42 候选剩余键、29 单键片、45 关联。$(11,48)$ 的独立全键重放尚未结束；验收前正式已核键余数为 43。$(7,12)$、$(31,268)$ 与理论试验的分套复验已通过，分片账本独立重算通过。旧 CI 的唯一结构错误为工作流文件名，已改为 PascalCase，待新检查确认。 保留所有冻结依赖与原始证书。
+
 **更新于 2026-11-30。** 当前数学状态见 [CurrentStatus2400.md](CurrentStatus2400.md)。V21 为冻结搜索基线，V2 验证器与 Frontier 搜索器为候选系统。
 
 ## 主线证据与验收
