@@ -1,0 +1,8 @@
+# Local exploration artefacts: never part of a certificate.
+**/scratch/
+**/__pycache__/
+**/Tools/
+**/pip-*/
+**/.venv/
+**/site-packages/
+*.whl

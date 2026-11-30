@@ -1,0 +1,86 @@
+[
+ {
+  "h": 4,
+  "ok": true,
+  "checks": 0,
+  "floor": 20,
+  "failed_height": null
+ },
+ {
+  "h": 6,
+  "ok": true,
+  "checks": 0,
+  "floor": 30,
+  "failed_height": null
+ },
+ {
+  "h": 130,
+  "ok": true,
+  "checks": 7,
+  "floor": 816,
+  "failed_height": null
+ },
+ {
+  "h": 150,
+  "ok": true,
+  "checks": 6,
+  "floor": 932,
+  "failed_height": null
+ },
+ {
+  "h": 172,
+  "ok": true,
+  "checks": 13,
+  "floor": 1078,
+  "failed_height": null
+ },
+ {
+  "h": 178,
+  "ok": true,
+  "checks": 9,
+  "floor": 1114,
+  "failed_height": null
+ },
+ {
+  "h": 192,
+  "ok": true,
+  "checks": 21,
+  "floor": 1213,
+  "failed_height": null
+ },
+ {
+  "h": 222,
+  "ok": true,
+  "checks": 51,
+  "floor": 1399,
+  "failed_height": null
+ },
+ {
+  "h": 240,
+  "ok": true,
+  "checks": 77,
+  "floor": 1511,
+  "failed_height": null
+ },
+ {
+  "h": 250,
+  "ok": true,
+  "checks": 86,
+  "floor": 1570,
+  "failed_height": null
+ },
+ {
+  "h": 280,
+  "ok": true,
+  "checks": 199,
+  "floor": 1756,
+  "failed_height": null
+ },
+ {
+  "h": 282,
+  "ok": true,
+  "checks": 251,
+  "floor": 1777,
+  "failed_height": null
+ }
+]

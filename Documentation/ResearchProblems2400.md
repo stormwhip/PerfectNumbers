@@ -4,9 +4,11 @@
 
 ## 问题 1　穷尽现行前沿
 
-**已知。** 八根互素类已排除。令 $A_s$ 为[逐片余集](../Research/Conserved2400/OpenFrontier.json) 的 `ShardRemainders` 中分片 $s$ 的剩余指数集合。3,072 片中已有 **3,037** 片闭合，**35** 片满足 $A_s\ne\varnothing$；去重后有 **44** 个 $(p,e)$。新近完整排除的 $(7,486),(7,906)$ 已从两个方向的索引移除；[联合割与匿名补价研究](../Research/JointFrontier2400/Proof.md)记录了仍不可取消的假设。
+**已知。** 八根互素类已排除。令 $A_s$ 为[逐片余集](../Research/DualKeyBreakthrough2400/OpenFrontier.json) 的 `ShardRemainders` 中分片 $s$ 的剩余指数集合。3,072 片中已有 **3,037** 片闭合，**35** 片满足 $A_s\ne\varnothing$；去重后有 **43** 个 $(p,e)$（本轮完整排除 $(7,34)$ 后由 44 减为 43；其两片仍与他人共享，故闭片数不变）。新近完整排除的 $(7,486),(7,906)$ 与 $(7,34)$ 已从两个方向的索引移除；[联合割与匿名补价研究](../Research/JointFrontier2400/Proof.md)记录了仍不可取消的假设。
 
 **求证。** 对每个上述 $(p,e)$，在规范根 $p$ 及 $p^e\parallel N$ 的条件下推出矛盾。整除型分片对 $e+1$ 的条件是 $d+1\mid e+1$，精确型要求 $e=d$。证明可以共享，但每个分片须覆盖其整个 $A_s$。
+
+**本轮结果（2026-11-30 晚）。** $(7,34)$：41 个真次行上的 1253 个第三真格**全部排尽**，整键已完整排除（V 逐格独立核）。$(31,268)$：$\alpha\ge5$ 高双正 78→**58**→**43**→**25**（逐 $\alpha$ 25/2/1，三层均经 V 签字）；同一网格上 $\alpha=1$ 在 $q<10^{592}$ 下排 **2722/27068**、余 **24346**（与高次层**不可相加**）；单轴高次 20、原点 $\alpha\le85$ 仍未闭；Euler 截断由 $10^{602}$ 压到 $10^{592}$。**全指数意义上的双正余域是 24346，不是 25。** 见[本轮报告](../Research/DualKeyBreakthrough2400/Report.md)。
 
 PR #17 的完整排除键 $(19,222),(19,276)$ 见[证明索引](../Research/UnifiedEvening2400/Proof.md)。最新条件域见[覆盖矩阵](../Research/UnifiedEvening2400/MethodCoverage.md)与[叠加账本](../Research/UnifiedEvening2400/Results.json)。
 
@@ -34,7 +36,7 @@ PR #17 的完整排除键 $(19,222),(19,276)$ 见[证明索引](../Research/Unif
 
 **回归对照。** 1162 的[完整覆盖](../Research/Session20261126/Joint/Additional.md)与[旧候选审计](../Research/P3I00193Review/Readme.md)说明共用因子为何必须核账；1108 有[完整独立验收](../Research/Session20261126/Joint1108/Readme.md)。晚间完成的 [970](../Research/FinalSprint/Full970.md)、[990](../Research/FinalSprint/Proof990.md)也仅覆盖各自的精确指数，不能移用到 856。
 
-**现行余域。** $(31,268)$ 高次双正格剩 78 个，低轴与一次 Euler 另计；$(3,856)$ E3 一次 Euler 内外来源共同排除至深度 775，外源另排 776–779，856 的无 5 支持已排除；$(7,34)$ 仅余首值 1、16、22。见[本轮报告](../Research/Conserved2400/Report.md)。
+**现行余域。** $(7,34)$ 已完整排除（不再列作待证）。$(31,268)$ 高次双正格剩 **25**（1/12 层；1/16 层的 43 为中间检查点），全 $\alpha$ 的 $(i,j)$ 投影余 24716（含单轴 369、原点 1）；$(3,856)$ E3 一次 Euler 内外来源共同排除至深度 775，外源另排 776–779，856 的无 5 支持已排除。见[本轮报告](../Research/DualKeyBreakthrough2400/Report.md)。
 
 ## 问题 5　最终独立验收
 

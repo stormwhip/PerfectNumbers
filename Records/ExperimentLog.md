@@ -4,6 +4,18 @@
 
 This log separates **imported historical claims**, **directly observed experiments**, and **proof-checked results**. Dates use YYYY-MM-DD.
 
+## 2026-11-30 双键攻坚轮（研究分支，PR #21）
+
+冻结基线 `32fec6a0cdc70ac96ed735ed4d9f33f792b2554b`。[PR #21](https://github.com/stormwhip/PerfectNumbers/pull/21) 从该 SHA 独立重建余集（3037 闭、35 开、44 键、27 单键片、48 关联，与冻结基线逐边相同），随后**新增完整键 1 个：$(7,34)$；新增闭片 0**；登记后 3037 闭、35 开、**43 键、28 单键片、46 关联**。
+
+* **(7,34) 完整排除（`PROVED_FULL_KEY`）**：41 个真二级行共 1253 个第三真格，逐批排尽（78 单层 + 348 森林 + 172 增强 + 79 第三森林 + 51 Graft1 + 18 Split1 + 84 Split2 + 403 Graft2 + 4 Nested1 + 8 Split3 + 8 Four1/2/3；Four2/3 的 93 个第四指数任务单列），40 行 $j=\varnothing$，$v_T=1$ 整首排尽。V 独立复算 1253/1253（0 遗漏、0 重复）。两片与他人共享，故 0 新闭片。
+* **(31,268)**：**$\alpha\ge5$ 高双正** 78 → **58**（V 已核）→ **43**（1/16，V 已签）→ **25**（1/12，V 已签）；**全 $\alpha$ 双正（含 $\alpha=1$）**在 $q<10^{592}$ 下排 **2722/27068**，余 **24346**——这与上面的高次层是**不同滤波器，不可相加**；高次单轴 30 → 27 → 20。
+* **Euler 截断**：EMIT-SQUARE 给 $q<10^{602}$（$R=10^8$）、$10^{599}$、$10^{598}$；COFACTOR-POWER 与 JOINED-CUT 再压到 $10^{595}$、$10^{593}$、$10^{592}$。六档全部由 V 以不同算法复核。
+* **通用引理**：Euler 返流—平方补齐联合余商（44 键扫描 27 键 floor 提高、0 闭键）、Euler 行移出供给账本、第三真轴完整性、单所有者森林、$R$-粗分段筛到 $10^{11}$，及迁移配方 P0–P7。
+* 失败与边界：$(3,12)$ 两首值余域精确重建但未闭，且 B 支被证"尺寸/价格路线原理上不可闭合"；$(19,30)$ 214 格只排 4，$(19,46)$ 仅一条首纤维被覆盖，$(31,2)$ 962 直接二级格联合排 380、余 582（部分森林待替代递推冷验），$(3,6)$ 五支仅清高次层；$(31,268)$ 原点 $(0,0)$ 与小原点 $q$ 在现有引理下不可判。
+
+[总报告](../Research/DualKeyBreakthrough2400/Report.md) · [证明与引理](../Research/DualKeyBreakthrough2400/Proof.md) · [独立核验](../Research/DualKeyBreakthrough2400/V/Audit.md) · [新账本](../Research/DualKeyBreakthrough2400/OpenFrontier.json) · [余域](../Research/DualKeyBreakthrough2400/Frontier.json)。`Dashboard/Build.py` 本地重建输出 3037/3072、35 开、43 键、28 单键片。
+
 ## 2026-11-30 PR #20 合并审阅
 
 冻结基线 `144dad248cf17788bc013cd6beff6b123790b1ba`；审阅 head `56f66fa7b34de9495ebad0f98ae898c42df8e94c`；合并 `9ad6c0fc9dff9b5fcd8c1c4e197216d1afd9a171`。独立重算集合差及两个方向的映射：仅清空 P7_I00092、P7_I00154，3037 闭、35 开、44 键、27 单键片、48 关联。逐根开放数 3/0/10/4/5/0/9/4（根序 3/5/7/11/13/17/19/31）。审阅两条整键证明摘要、编排入口及 V 回执；[看板 CI](https://github.com/stormwhip/PerfectNumbers/actions/runs/46395769707)通过。重型算术采用提交内的分段复验记录，本次合并审阅未重新执行全部算术。未改变冻结证书字节。[证据](../Research/Conserved2400/V/Audit.md) · [现行余集](../Research/Conserved2400/OpenFrontier.json)。

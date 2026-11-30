@@ -1,5 +1,19 @@
 # 当前证明状态
 
+## 2026-11-30 晚：$(7,34)$ 完整排除（+1 整键，0 新闭片）
+
+冻结 `32fec6a0cdc70ac96ed735ed4d9f33f792b2554b`。**新增完整键 1 个：$(7,34)$；新增闭片 0**（它的两片与 $(7,4)$、$(7,24)$、$(7,6)$ 共享）。登记后为 **3037/3072 闭合、35 开放、43 个精确键、28 个单键开放片、46 条片—键关联**。[独立重算的新账本](../Research/DualKeyBreakthrough2400/OpenFrontier.json) · [总报告](../Research/DualKeyBreakthrough2400/Report.md) · [证明与引理](../Research/DualKeyBreakthrough2400/Proof.md) · [独立核验](../Research/DualKeyBreakthrough2400/V/Audit.md)。
+
+|目标|本轮结果|状态|
+|---|---|---|
+|$(7,34)$|41 个真次行建成 1253 个第三真格，**全部排尽**；40 行 $j=\varnothing$，$v_T=1$ 整首排尽|`PROVED_FULL_KEY`（V 逐格独立核，1253/1253，0 遗漏 0 重复）|
+|$(31,268)$ 高次双正|$\alpha\ge5$：78 → 58（退款层，V 已核）→ **43**（1/16 层，V 已按 44730 窗/475922 次试除独立签字）→ **25**（1/12 层，V 已按 116142 窗/233744671 次试除独立签字）。逐 $\alpha$ 必 $\alpha\in\{5,9,13\}$|`VERIFIED_CONDITIONAL`（V 终版回执已签）|
+|$(31,268)$ 全 $\alpha$ 双正|**含 $\alpha=1$**：$q<10^{592}$ 下排 **2722/27068**（相对冻结 2251 净增 471），余 **24346**；这与上面 $\alpha\ge5$ 层是**不同滤波器，不可相加**。投影 $\alpha=1$ 双正 24346 + 单轴 369 + 原点 1 = **24716**；高次单轴 30→27→20|`VERIFIED_CONDITIONAL`|
+|$(31,268)$ 大 Euler|$q>\max(A,C)\Rightarrow q<10^{602}\to10^{599}\to10^{598}\to10^{595}\to10^{593}\to10^{592}$|`PROVED_GENERAL_LEMMA` 的实例|
+|通用|Euler 返流—平方补齐联合余商（44 键、27 键 floor 提高、0 闭键）；EMIT-SQUARE 迁移配方 P0–P7|`PROVED_GENERAL_LEMMA`|
+
+$(31,268)$ 仍为 `NON_CLOSED`：$(i,j)$ 投影余 24716、原点 $(0,0)$ 未排，小原点 $q$ 在现有引理下不可判。$(3,12)$、$(3,6)$、$(19,30)$、$(19,46)$、$(31,2)$ 的余域与障碍已精确登记，均无整键。
+
 ## 2026-11-30 下午：联合供给与剩余域
 
 [分域进展及证据](../Research/Conserved2400/Report.md)基于合并 PR #19 后的 `144dad2`。新增完整键 [(7,906)](../Research/Conserved2400/A/Full.md) 与 [(7,486)](../Research/Conserved2400/C/CompleteProof.md)，对应闭片 `P7_I00154` 与 `P7_I00092`。从[冻结基线](../Research/Conserved2400/V/Baseline.json)逐边相减得[3037/3072 闭合，35 开放，44 键，27 单键片，48 关联](../Research/Conserved2400/OpenFrontier.json)。局部有序格、真实首指数、Euler 深度在[研究结果](../Research/Conserved2400/Results.json)分栏展示，不跨域求和。

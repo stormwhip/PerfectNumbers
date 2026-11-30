@@ -1,0 +1,1317 @@
+{
+ "baselineCommit": "32fec6a0cdc70ac96ed735ed4d9f33f792b2554b",
+ "globalStatus": "INCOMPLETE_FRONTIER",
+ "newFullKeys": [
+  [
+   7,
+   34
+  ]
+ ],
+ "newClosedShards": [],
+ "shardCounts": {
+  "closed": 3037,
+  "open": 35,
+  "keys": 43,
+  "singleton": 28,
+  "links": 46
+ },
+ "registeredConditionalEntries": 0,
+ "conditionalOverlay": "Results.json",
+ "targetKeys": {
+  "7,34": {
+   "key": [
+    7,
+    34
+   ],
+   "status": "PROVED_FULL_KEY",
+   "scope": "19 absent, v_7(N)=34; T=77192844961 fixed, historical Q pivots",
+   "proof_path": "A/Full734.md",
+   "verification_path": "V/Audit.md",
+   "firstValues": [
+    1,
+    16,
+    22
+   ],
+   "firstValuesClosed": [
+    1,
+    16,
+    22
+   ],
+   "secondaryRowsTotal": 41,
+   "secondaryRowsClosed": [
+    [
+     "1",
+     "2"
+    ],
+    [
+     "1",
+     "4"
+    ],
+    [
+     "1",
+     "6"
+    ],
+    [
+     "1",
+     "8"
+    ],
+    [
+     "1",
+     "10"
+    ],
+    [
+     "1",
+     "12"
+    ],
+    [
+     "1",
+     "16"
+    ],
+    [
+     "1",
+     "20"
+    ],
+    [
+     "1",
+     "22"
+    ],
+    [
+     "1",
+     "24"
+    ],
+    [
+     "1",
+     "28"
+    ],
+    [
+     "1",
+     "36"
+    ],
+    [
+     "16",
+     "1"
+    ],
+    [
+     "16",
+     "2"
+    ],
+    [
+     "16",
+     "4"
+    ],
+    [
+     "16",
+     "6"
+    ],
+    [
+     "16",
+     "8"
+    ],
+    [
+     "16",
+     "10"
+    ],
+    [
+     "16",
+     "12"
+    ],
+    [
+     "16",
+     "16"
+    ],
+    [
+     "16",
+     "18"
+    ],
+    [
+     "16",
+     "22"
+    ],
+    [
+     "16",
+     "28"
+    ],
+    [
+     "16",
+     "30"
+    ],
+    [
+     "16",
+     "36"
+    ],
+    [
+     "16",
+     "40"
+    ],
+    [
+     "16",
+     "42"
+    ],
+    [
+     "16",
+     "46"
+    ],
+    [
+     "22",
+     "2"
+    ],
+    [
+     "22",
+     "6"
+    ],
+    [
+     "22",
+     "10"
+    ],
+    [
+     "22",
+     "12"
+    ],
+    [
+     "22",
+     "16"
+    ],
+    [
+     "22",
+     "22"
+    ],
+    [
+     "22",
+     "28"
+    ],
+    [
+     "22",
+     "30"
+    ],
+    [
+     "22",
+     "36"
+    ],
+    [
+     "22",
+     "40"
+    ],
+    [
+     "22",
+     "42"
+    ],
+    [
+     "22",
+     "46"
+    ]
+   ],
+   "secondaryRowsRemaining": 0,
+   "thirdCells": 1253,
+   "thirdCellsExcluded": 1253,
+   "thirdCellsRemaining": 0,
+   "remainingByFirst": {},
+   "remainder": {
+    "1,2": {
+     "pivot": 53140364177504419,
+     "j": []
+    },
+    "1,4": {
+     "pivot": 319978404854199661,
+     "j": []
+    },
+    "1,6": {
+     "pivot": 325316945299041760762972549169294803003694147923433083,
+     "j": []
+    },
+    "1,8": {
+     "pivot": 10073825698119453544033834761786644913103,
+     "j": []
+    },
+    "1,10": {
+     "pivot": 6518330023853497958229566087719384065192010306086804739493659276669104596085641733299,
+     "j": []
+    },
+    "1,12": {
+     "pivot": 330465203278344752641642437429829478941323928798413361466149,
+     "j": []
+    },
+    "1,16": {
+     "pivot": 10459763053635354312577274723693301974192755127658409862001801055081612072700465130223612067221798191348274956587,
+     "j": []
+    },
+    "1,20": {
+     "pivot": 325316945299041760762972549169294803003694147923433083,
+     "j": []
+    },
+    "1,22": {
+     "pivot": 2127431041,
+     "j": []
+    },
+    "1,24": {
+     "pivot": 319978404854199661,
+     "j": []
+    },
+    "1,28": {
+     "pivot": 2127431041,
+     "j": []
+    },
+    "1,36": {
+     "pivot": 2127431041,
+     "j": []
+    },
+    "16,1": {
+     "pivot": 2358571,
+     "j": []
+    },
+    "16,2": {
+     "pivot": 96295032793723,
+     "j": []
+    },
+    "16,4": {
+     "pivot": 1050185170573155086596397422091,
+     "j": []
+    },
+    "16,6": {
+     "pivot": 274454399402835128128145337593052494236501,
+     "j": []
+    },
+    "16,8": {
+     "pivot": 20823197765142679766356063354312126743889909741,
+     "j": []
+    },
+    "16,10": {
+     "pivot": 157202286769996449305534889315497178975493960311337699698041253850312364817419,
+     "j": []
+    },
+    "16,12": {
+     "pivot": 78947472520619087198617503533800034540956387092773832043732398329526335507473181217392563097,
+     "j": []
+    },
+    "16,16": {
+     "pivot": 212856423213862115399051432751274645920295326778622816156784765414151641249725798907013922924140142266457,
+     "j": []
+    },
+    "16,18": {
+     "pivot": 299045711082601009119811337873698325864251859662072753124013371187626979440156527001282292324629,
+     "j": []
+    },
+    "16,22": {
+     "pivot": 273611061750728287,
+     "j": []
+    },
+    "16,28": {
+     "pivot": 65467211,
+     "j": []
+    },
+    "16,30": {
+     "pivot": 432827667662618339,
+     "j": []
+    },
+    "16,36": {
+     "pivot": 13469,
+     "j": []
+    },
+    "16,40": {
+     "pivot": 13397,
+     "j": []
+    },
+    "16,42": {
+     "pivot": 13397,
+     "j": []
+    },
+    "16,46": {
+     "pivot": 13397,
+     "j": []
+    },
+    "22,2": {
+     "pivot": 96295032793723,
+     "j": []
+    },
+    "22,6": {
+     "pivot": 274454399402835128128145337593052494236501,
+     "j": []
+    },
+    "22,10": {
+     "pivot": 157202286769996449305534889315497178975493960311337699698041253850312364817419,
+     "j": []
+    },
+    "22,12": {
+     "pivot": 78947472520619087198617503533800034540956387092773832043732398329526335507473181217392563097,
+     "j": []
+    },
+    "22,16": {
+     "pivot": 212856423213862115399051432751274645920295326778622816156784765414151641249725798907013922924140142266457,
+     "j": []
+    },
+    "22,22": {
+     "pivot": 273611061750728287,
+     "j": []
+    },
+    "22,28": {
+     "pivot": 65467211,
+     "j": []
+    },
+    "22,30": {
+     "pivot": 432827667662618339,
+     "j": []
+    },
+    "22,36": {
+     "pivot": 13275371,
+     "j": []
+    },
+    "22,40": {
+     "pivot": 13275371,
+     "j": []
+    },
+    "22,42": {
+     "pivot": 13275371,
+     "j": []
+    },
+    "22,46": {
+     "pivot": 13275371,
+     "j": []
+    }
+   },
+   "source": "A/Residual.json",
+   "note": "the 1253 cells are complete: excluding all closes the key"
+  },
+  "31,268": {
+   "key": [
+    31,
+    268
+   ],
+   "status": "VERIFIED_CONDITIONAL",
+   "scope": "7,11,19 absent; 31^268 || N; 3229^102 || N; q>max(A,C) not needed",
+   "domain": "alpha>=5, i,j>0, historical 78-cell layer only",
+   "highDoublePositive": {
+    "frozenByAlpha": {
+     "5": 58,
+     "9": 6,
+     "13": 2,
+     "17": 0,
+     "21": 0,
+     "25": 0
+    },
+    "refundByAlpha": {
+     "5": 58,
+     "9": 6,
+     "13": 1,
+     "17": 0,
+     "21": 0,
+     "25": 0
+    },
+    "retention16ByAlpha": {
+     "5": 43,
+     "9": 4,
+     "13": 1,
+     "17": 0,
+     "21": 0,
+     "25": 0
+    },
+    "retention12ByAlpha": {
+     "5": 25,
+     "9": 2,
+     "13": 1,
+     "17": 0,
+     "21": 0,
+     "25": 0
+    },
+    "cellsByAlpha": {
+     "5": [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       7,
+       2
+      ],
+      [
+       8,
+       1
+      ],
+      [
+       8,
+       2
+      ],
+      [
+       9,
+       1
+      ],
+      [
+       10,
+       1
+      ]
+     ],
+     "9": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "13": [
+      [
+       1,
+       1
+      ]
+     ],
+     "17": [],
+     "21": [],
+     "25": []
+    },
+    "union": 25,
+    "unionFrozen": 58,
+    "alphaSet": [
+     5,
+     9,
+     13
+    ],
+    "cells": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      9,
+      1
+     ],
+     [
+      10,
+      1
+     ]
+    ],
+    "cellSets": {
+     "refund": [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       7,
+       2
+      ],
+      [
+       7,
+       3
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       8,
+       1
+      ],
+      [
+       8,
+       2
+      ],
+      [
+       8,
+       3
+      ],
+      [
+       8,
+       4
+      ],
+      [
+       9,
+       1
+      ],
+      [
+       9,
+       2
+      ],
+      [
+       9,
+       3
+      ],
+      [
+       9,
+       4
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       10,
+       2
+      ],
+      [
+       10,
+       3
+      ],
+      [
+       11,
+       1
+      ],
+      [
+       11,
+       2
+      ],
+      [
+       11,
+       3
+      ],
+      [
+       12,
+       1
+      ],
+      [
+       12,
+       2
+      ],
+      [
+       13,
+       1
+      ],
+      [
+       14,
+       1
+      ],
+      [
+       15,
+       1
+      ]
+     ],
+     "retention16": [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       7,
+       2
+      ],
+      [
+       7,
+       3
+      ],
+      [
+       8,
+       1
+      ],
+      [
+       8,
+       2
+      ],
+      [
+       8,
+       3
+      ],
+      [
+       9,
+       1
+      ],
+      [
+       9,
+       2
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       10,
+       2
+      ],
+      [
+       11,
+       1
+      ],
+      [
+       12,
+       1
+      ],
+      [
+       12,
+       2
+      ],
+      [
+       13,
+       1
+      ],
+      [
+       14,
+       1
+      ]
+     ],
+     "retention12": [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       7,
+       2
+      ],
+      [
+       8,
+       1
+      ],
+      [
+       8,
+       2
+      ],
+      [
+       9,
+       1
+      ],
+      [
+       10,
+       1
+      ]
+     ]
+    },
+    "rebatePath": "B/Rebate.py",
+    "retentionPath": "Theory/ReserveGrid12.json",
+    "verification": "V signed three layers: the 78->58 refund (58/6/1/0/0/0) and the 1/16 retention 58->43 (43/4/1) by independent reverse CRT (44730 windows, 475922 divisions, zero deficit), and the 1/12 retention 43->25 (25/2/1) by a 116142-window / 233744671-division reverse-CRT run. 25 is the current residual of the alpha>=5 layer; the alpha=1 layer is a different case on the same (i,j) grid (24346 left)."
+   },
+   "eulerCutoff": {
+    "R_1e8": 602,
+    "R_1e10": 599,
+    "R_1e11": 598,
+    "meaning": "q>max(A,C) implies q<10^602 (frozen), 10^598 with 1e11 roughness"
+   },
+   "alphaOneDomain": "PR #19 register; 2251 double-positive coordinates are OLD exclusions, not a residual",
+   "singleAxis": "alpha>=5: i>=22 or j>=10 cleared by 63 new cells earlier; 1/12 retention now leaves i<=14 or j<=6 (20 cells, V signed), and alpha>=9 leaves i<=13 or j<=5",
+   "alphaOneScreening": {
+    "total": 27068,
+    "excluded": 2722,
+    "frozenExcluded": 2251,
+    "netNew": 471,
+    "remaining": 24346,
+    "sizeLayer": 2599,
+    "windowLayerNet": 123,
+    "meaning": "ALPHA=1 ONLY. At q<10^592: 2599 double-positive cells have 2m-1>=10^592 (lead-recomputed), plus 93 pre-sieved-empty windows and 30 order-windows (56 Fermat survivors, 0 after the order test); 33 cells overlap the size class, so the union is 2722. It contains the frozen 2251 and the earlier 2412/2533/2566/2691 layers. It is NOT an all-alpha count.",
+    "paths": [
+     "Theory/OrderSlit.py",
+     "Theory/OrderSlit.json",
+     "Theory/PowerCofactor.py",
+     "Theory/JoinedCut.py",
+     "Theory/WholeGrid.py",
+     "Theory/WholeGrid.json",
+     "V/OrderCheck.py",
+     "V/SizeGrid.py",
+     "V/PowerCheck.py",
+     "V/JoinCheck.py",
+     "V/Window592.json"
+    ]
+   },
+   "domainMap": {
+    "doublePositiveGrid": {
+     "total": 27068,
+     "meaning": "the same (i,j) grid carries both cases: for alpha>=5 only 25 cells survive (V signed 1/12), for alpha=1 24346 survive; the alpha=1 set contains the 25, so the surviving (i,j) count is 24346, never 25+24346"
+    },
+    "alphaGe5DoublePositive": {
+     "remaining": 25,
+     "byAlpha": {
+      "5": 25,
+      "9": 2,
+      "13": 1
+     },
+     "note": "contained in the alpha=1 residual; not added"
+    },
+    "alphaOneDoublePositive": {
+     "excluded": 2722,
+     "remaining": 24346
+    },
+    "singleAxis": {
+     "remaining": 369,
+     "highVerified": {
+      "alpha5": 20,
+      "alpha9Envelope": 18,
+      "meaning": "alpha=5 leaves i<=14 or j<=6 (20 cells); alpha>=9 leaves i<=13 or j<=5 (18, envelope). V signed both by reverse CRT plus direct power comparison, so the all-high single-axis projection is 20, not 27"
+     },
+     "meaning": "(268,101) axes; 369 is the alpha=1 envelope, not a per-alpha feasible count"
+    },
+    "origin": {
+     "remaining": 1,
+     "alphaBound": 85,
+     "meaning": "q=5 gives alpha<=85, q=17 gives <=21, other small q <=77 from the 1/12 table, and q>1000 is excluded from alpha=57 on; so the origin needs alpha<=85, but the point stays open"
+    },
+    "distinctProjection": {
+     "remaining": 24716,
+     "meaning": "(i,j) projection 24346+369+1; the alpha>=5 layer is contained in the alpha=1 projection and is not added"
+    },
+    "frozenLayer": {
+     "excluded": 2251,
+     "remaining": 24817
+    }
+   },
+   "origin": "(0,0) unresolved",
+   "note": "the alpha>=5 residual (25) is one layer of the key, and it is contained in the alpha=1 residual (24346)"
+  }
+ },
+ "perKeyRegisters": {
+  "3,6": {
+   "status": "NON_CLOSED",
+   "unit": "branch cells",
+   "note": "five historical branches; B256/B156 free high Euler cleared (floors 2459/2527); B2-150 804 exterior-only cells j>=39, B156 2450 exterior-only 20<=j<=45, B102/108 heights 273/265; first value 2 open",
+   "paths": [
+    "B/36/Report.md"
+   ]
+  },
+  "19,30": {
+   "status": "NON_CLOSED",
+   "unit": "live cells",
+   "total": 214,
+   "excluded": 4,
+   "remaining": 210,
+   "note": "4 open first values {1,2,12,18}; square-completion lemma closes (1,106),(12,140),(18,104),(18,105); 210 cells registered cell by cell",
+   "paths": [
+    "E/Report.md",
+    "E/Domain.json",
+    "E/Closure.json"
+   ]
+  },
+  "19,46": {
+   "status": "NON_CLOSED",
+   "unit": "layers",
+   "note": "q6: 181/238 unconditional, 57 left; q10: 1899/3834, 1935 left; q12: 222 linear layers; price layers only for alpha>=5",
+   "paths": [
+    "F/Report.md"
+   ]
+  },
+  "31,2": {
+   "status": "NON_CLOSED",
+   "unit": "second-level cells",
+   "total": 962,
+   "excluded": 380,
+   "remaining": 582,
+   "note": "per-first floors 1220-2041 plus h=172 (2404) and h=280 (2401); V rebuilt the base domain and the 380/962 cardinality with an independent implementation and cold-ran 159 local trees, but did not re-derive all 380 leaves, so no key or shard is claimed",
+   "paths": [
+    "Literature/Root31x2.md",
+    "Literature/Root31Frozen.json"
+   ]
+  },
+  "3,12": {
+   "status": "NON_CLOSED",
+   "unit": "branches A/B/C",
+   "note": "branch B provably not closable by the size/price route (b free); C branch price excludes only alpha>=5",
+   "paths": [
+    "G/Full.md",
+    "G/36/Full.md"
+   ]
+  },
+  "7,12": {
+   "status": "NON_CLOSED",
+   "unit": "true prefixes",
+   "total": 514,
+   "excluded": 455,
+   "remaining": 59,
+   "note": "7/29/3/20 including the 3 does not divide N branch whose v_30103 axis shrinks 56->21; the 706 named child wins (deduplicated fourth indices from open parents) are never added; singleton shard P7_I00005 stays open",
+   "paths": [
+    "A/Next712/Report.md",
+    "A/Next712/Residual.json"
+   ]
+  },
+  "11,48": {
+   "status": "NON_CLOSED",
+   "unit": "first values",
+   "note": "first value v_t=4 closed (19->17); v_t=12,16 remain; shares P11_I00002 with (11,6)",
+   "paths": [
+    "B/Partial1148.md"
+   ]
+  }
+ },
+ "statusLegend": {
+  "PROVED_FULL_KEY": "whole canonical key proved",
+  "VERIFIED_CONDITIONAL": "exact sub-domain, independently checked",
+  "PROVED_GENERAL_LEMMA": "statement with hypotheses and proof",
+  "CANDIDATE": "not independently checked",
+  "NON_CLOSED": "still open"
+ }
+}
