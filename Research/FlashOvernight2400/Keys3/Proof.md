@@ -51,7 +51,7 @@ D(q) = { d 奇 : 3∤d, d | q−1, 3 ≤ d ≤ 1+⌊log_5 cap⌋ }.
 215 条素幸存者记录全部排除（214 个不同素数）：
   · 47 条（47 个不同素数）：D(q) = ∅（q−1 在尺寸界内无可行阶）
   · 168 条（167 个不同素数；其中 (17,827) 因两 scope 重复计两次）：
-    所有 d 的全部 φ(d) 个阶残类都 > 尺寸界（共枚举 131484 个残类）
+    所有 d 的全部 φ(d) 个阶残类都 > 尺寸界（214 个不同素数共枚举 **131478** 个残类；215 条记录按条求和为 131484，因为 (17,827) 的 6 个 7-阶残类被两份证书各计一次）
 关键 (17,827)：q = 34·3^827 − 1（397 位），D(q) = {7}；六个 7 阶残类均为 396 位数，
   而 cap^{1/6} 只有 242 位数（且 cap^{1/6} < q）⇒ 无任何 r 可发射 q。
 ```
@@ -126,7 +126,7 @@ python -I -S -B -X int_max_str_digits=0 Research/FlashOvernight2400/Keys3/Verify
 Lucas n+1 素证）、`High156.py`（`V floor 3407`、联合 floor 2527）。
 
 **证书**：`certs/Emitter856Orders.json`（215 行记录 / 214 个不同 (m,s) 逐幸存 m/s/可行阶/φ(d)/最小残类/尺寸界 bit/
-理由）、`certs/Emitter856Residues.json.gz`（131484 个残类全表）、
+理由）、`certs/Emitter856Residues.json.gz`（131478 个不同素数残类全表；按 215 条记录求和为 131484）、
 `certs/Emitter856Key17827.json`、`Residual36.json`、`Residual312.json`、`Residual3856.json`、
 `Summary.json`。
 

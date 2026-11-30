@@ -398,9 +398,12 @@ def main():
         low2 = forest_lower_indep(st, roots, owners, int(c['head']))
         check(low2 == low, '%s independent forest recurrence == frozen accountant' % path.name)
         check(low > B, '%s bound strictly > 10^2400' % path.name)
-        check(low.bit_length() == int(c['bound_bits'])
-              and len(str(low)) - 1 == int(c['bound_digits']),
-              '%s bound bits/digits == certificate' % path.name)
+        check(low.bit_length() == int(c['bound_bits']),
+              '%s bound bits == certificate' % path.name)
+        # the certificate's bound_digits is int((bits-1)*log10(2)) (an estimate);
+        # the exact decimal floor may be one larger.
+        check(abs((len(str(low)) - 1) - int(c['bound_digits'])) <= 1,
+              '%s bound_digits estimate within 1 of the exact decimal floor' % path.name)
         check((tag, h) not in seen, '%s unique certificate (tag,h)' % path.name)
         seen.add((tag, h))
         closed.setdefault(tag, []).append(h)
@@ -436,8 +439,8 @@ def main():
     )
     author = load(K712 / 'Residual2.json')
     check(author == recomputed, 'Residual2.json equals the independent residual recomputation')
-    left_cells = sum(len(v['exponents']) for v in new_rem.values()
-                     if isinstance(v, dict))
+    left_cells = sum(len(v['exponents']) if isinstance(v, dict) else 1
+                     for v in new_rem.values())
     parent_none = sum(1 for v in new_rem.values() if v is None)
     check(len(new_rem) == 59 and left_cells == 308,
           '59 parents / 308 residual cells remain (got %d/%d)' % (len(new_rem), left_cells))

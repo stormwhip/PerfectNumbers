@@ -7264,7 +7264,10 @@
      "419",
      "8263",
      "49129057",
-     "4721697244987"
+     "10648974961",
+     "4721697244987",
+     "4540293851866981912800361",
+     "98867374588631237202876642762313"
     ],
     "owners": [
      [
@@ -12029,10 +12032,10 @@
      ]
     ],
     "head": 128,
-    "bound_compose_bits": 6475,
-    "bound_exact_leaf_bits": 6475,
-    "bound_floor10": 1949,
-    "gap_bits": 1498,
+    "bound_compose_bits": 7243,
+    "bound_exact_leaf_bits": 7243,
+    "bound_floor10": 2180,
+    "gap_bits": 730,
     "above_B": false
    }
   },
@@ -12083,10 +12086,6 @@
      [
       "5",
       "58334228144221877639715717493129"
-     ],
-     [
-      "13",
-      "419"
      ],
      [
       "17",
@@ -12398,10 +12397,10 @@
      ]
     ],
     "head": 128,
-    "bound_compose_bits": 4963,
-    "bound_exact_leaf_bits": 4963,
-    "bound_floor10": 1493,
-    "gap_bits": 3010,
+    "bound_compose_bits": 4934,
+    "bound_exact_leaf_bits": 4934,
+    "bound_floor10": 1485,
+    "gap_bits": 3039,
     "above_B": false
    }
   },
@@ -13283,7 +13282,9 @@
    "residual_composite_witness": "fermat base 2",
    "best_forest": {
     "roots": [
-     "419"
+     "149",
+     "419",
+     "5041103"
     ],
     "owners": [
      [
@@ -13588,10 +13589,10 @@
      ]
     ],
     "head": 128,
-    "bound_compose_bits": 3283,
-    "bound_exact_leaf_bits": 3283,
-    "bound_floor10": 988,
-    "gap_bits": 4690,
+    "bound_compose_bits": 3361,
+    "bound_exact_leaf_bits": 3361,
+    "bound_floor10": 1011,
+    "gap_bits": 4612,
     "above_B": false
    }
   },
@@ -13620,7 +13621,9 @@
    "residual_composite_witness": "fermat base 2",
    "best_forest": {
     "roots": [
-     "419"
+     "83",
+     "419",
+     "210745284901"
     ],
     "owners": [
      [
@@ -13925,10 +13928,10 @@
      ]
     ],
     "head": 128,
-    "bound_compose_bits": 3620,
-    "bound_exact_leaf_bits": 3620,
-    "bound_floor10": 1089,
-    "gap_bits": 4353,
+    "bound_compose_bits": 3769,
+    "bound_exact_leaf_bits": 3769,
+    "bound_floor10": 1134,
+    "gap_bits": 4204,
     "above_B": false
    }
   },
@@ -13953,7 +13956,8 @@
    "residual_composite_witness": "fermat base 2",
    "best_forest": {
     "roots": [
-     "419"
+     "419",
+     "864044859804315043"
     ],
     "owners": [
      [
@@ -14258,10 +14262,10 @@
      ]
     ],
     "head": 128,
-    "bound_compose_bits": 3788,
-    "bound_exact_leaf_bits": 3788,
-    "bound_floor10": 1140,
-    "gap_bits": 4185,
+    "bound_compose_bits": 3967,
+    "bound_exact_leaf_bits": 3967,
+    "bound_floor10": 1193,
+    "gap_bits": 4006,
     "above_B": false
    }
   },
@@ -14286,7 +14290,8 @@
    "residual_composite_witness": "fermat base 2",
    "best_forest": {
     "roots": [
-     "419"
+     "419",
+     "48658061674967"
     ],
     "owners": [
      [
@@ -14591,10 +14596,10 @@
      ]
     ],
     "head": 128,
-    "bound_compose_bits": 4124,
-    "bound_exact_leaf_bits": 4124,
-    "bound_floor10": 1241,
-    "gap_bits": 3849,
+    "bound_compose_bits": 4261,
+    "bound_exact_leaf_bits": 4261,
+    "bound_floor10": 1282,
+    "gap_bits": 3712,
     "above_B": false
    }
   },
@@ -14928,6 +14933,6 @@
    }
   }
  },
- "ecpp_subset_keys": 39,
+ "ecpp_subset_keys": 316,
  "ecpp_missing": []
 }

@@ -1,8 +1,9 @@
 {
  "key": "(31,2)",
- "status": "PARTIAL",
- "new_closures": 2,
- "open_coordinates": 582,
+ "status": "NON_CLOSED",
+ "new_closures": 3,
+ "open_coordinates_before": 582,
+ "open_coordinates_after": 579,
  "direct_coordinates": 962,
  "floor_frozen": {
   "4": 1560,
@@ -31,19 +32,52 @@
  "closed": [
   {
    "h": 192,
+   "e": 1482,
+   "r": 7967233609,
+   "bound10": 2414,
+   "branch": "a=2"
+  },
+  {
+   "h": 192,
    "e": 1488,
-   "r": [
-    30036109
-   ],
-   "mode": "euler"
+   "r": 30036109,
+   "bound10": 2408,
+   "branch": "a=1(Euler)"
   },
   {
    "h": 192,
    "e": 1492,
-   "r": [
-    3708613
-   ],
-   "mode": "plain"
+   "r": 3708613,
+   "bound10": 2419,
+   "branch": "a=2"
   }
- ]
+ ],
+ "shard": "P31_I00000 unchanged (single open key)",
+ "blocks_456_466": {
+  "457": {
+   "key": "(31,457)",
+   "block": "Phi_457(31)",
+   "digits": 680,
+   "non_square": true,
+   "composite_fermat_witness": 2,
+   "composite": true,
+   "ap_mod": 914,
+   "ap_candidates_le_1e8": 12538,
+   "factors_found_le_1e8": [],
+   "exceptional_l_divides": false
+  },
+  "467": {
+   "key": "(31,467)",
+   "block": "Phi_467(31)",
+   "digits": 694,
+   "non_square": true,
+   "composite_fermat_witness": 2,
+   "composite": true,
+   "ap_mod": 934,
+   "ap_candidates_le_1e8": 12446,
+   "factors_found_le_1e8": [],
+   "exceptional_l_divides": false
+  }
+ },
+ "verify": "python -I -S -B -X int_max_str_digits=0 Research/FlashOvernight2400/Keys312/Verify312.py"
 }

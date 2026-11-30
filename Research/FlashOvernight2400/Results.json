@@ -2,7 +2,7 @@
  "BaselineCommit": "4793cb5a3b215cb25e11f051a7e8c4a1281b7575",
  "Branch": "research/flash-overnight-2400",
  "GlobalStatus": "INCOMPLETE_FRONTIER",
- "GeneratedAt": "2026-11-30T22:35+08:00",
+ "GeneratedAt": "2026-11-30T23:10+08:00",
  "NewFullKeys": [],
  "NewClosedShards": [],
  "Counts": {
@@ -14,7 +14,10 @@
   "Links": 46
  },
  "BaselineVerification": {
-  "fast_chain": {"log": "baseline_verify_fast.log", "exit": 0},
+  "fast_chain": {
+   "log": "baseline_verify_fast.log",
+   "exit": 0
+  },
   "full_independent_chain": {
    "log": "baseline_verify_Vfull.log",
    "exit": 0,
@@ -28,38 +31,202 @@
   }
  },
  "Deliverables": [
-  {"dir": "712", "key": "7,12", "summary": "712/Summary.json", "proof": "712/Proof.md", "verifier": "712/Verify712.py", "certs": "712/certs/"},
-  {"dir": "Batch", "key": "19,46", "summary": "Batch/Summary.json", "proof": "Batch/Proof46.md", "verifier": "Batch/VerifyBatch.py", "certs": "Batch/certs/"},
-  {"dir": "Theory", "key": "general lemma + 31,268", "summary": "Theory/Summary.json", "proof": "Theory/Theory.md", "verifier": "Theory/VerifyTheory.py", "certs": "Theory/certs/"},
-  {"dir": "Keys1930", "key": "19,30", "summary": "Keys1930/Summary.json", "proof": "Keys1930/Proof.md", "verifier": "Keys1930/Verify1930.py", "certs": "Keys1930/certs/"},
-  {"dir": "Keys3", "key": "3,6 / 3,12 / 3,856", "summary": "Keys3/Summary.json", "proof": "Keys3/Proof.md", "verifier": "Keys3/Verify3.py", "certs": "Keys3/certs/"},
-  {"dir": "Keys11", "key": "11,48 (in progress)", "verifier": "Keys11/Verify11.py"},
-  {"dir": "Keys312", "key": "31,2 (in progress)", "verifier": "Keys312/Verify312.py"},
-  {"dir": "Keys13", "key": "root 13 (in progress)"},
-  {"dir": "Keys7low", "key": "root 7 remaining lows (in progress)"},
-  {"dir": "V", "key": "independent verification", "summary": "V/Verification.md", "verifier": "V/VerifyAll.py"}
+  {
+   "dir": "712",
+   "key": "7,12",
+   "summary": "712/Summary.json",
+   "proof": "712/Proof.md",
+   "verifier": "712/Verify712.py",
+   "certs": "712/certs/"
+  },
+  {
+   "dir": "Batch",
+   "key": "19,46",
+   "summary": "Batch/Summary.json",
+   "proof": "Batch/Proof46.md",
+   "verifier": "Batch/VerifyBatch.py",
+   "certs": "Batch/certs/"
+  },
+  {
+   "dir": "Theory",
+   "key": "general lemma + 31,268",
+   "summary": "Theory/Summary.json",
+   "proof": "Theory/Theory.md",
+   "verifier": "Theory/VerifyTheory.py",
+   "certs": "Theory/certs/"
+  },
+  {
+   "dir": "Keys1930",
+   "key": "19,30",
+   "summary": "Keys1930/Summary.json",
+   "proof": "Keys1930/Proof.md",
+   "verifier": "Keys1930/Verify1930.py",
+   "certs": "Keys1930/certs/"
+  },
+  {
+   "dir": "Keys3",
+   "key": "3,6 / 3,12 / 3,856",
+   "summary": "Keys3/Summary.json",
+   "proof": "Keys3/Proof.md",
+   "verifier": "Keys3/Verify3.py",
+   "certs": "Keys3/certs/"
+  },
+  {
+   "dir": "Keys11",
+   "key": "11,48 (in progress)",
+   "verifier": "Keys11/Verify11.py"
+  },
+  {
+   "dir": "Keys312",
+   "key": "31,2 (in progress)",
+   "verifier": "Keys312/Verify312.py"
+  },
+  {
+   "dir": "Keys13",
+   "key": "root 13 (in progress)"
+  },
+  {
+   "dir": "Keys7low",
+   "key": "root 7 remaining lows (in progress)"
+  },
+  {
+   "dir": "V",
+   "key": "independent verification",
+   "summary": "V/Verification.md",
+   "verifier": "V/VerifyAll.py"
+  }
  ],
  "Targets": [
   {
    "key": "7,12",
    "status": "NON_CLOSED",
    "scope": "514 true parent prefixes; frozen 455 excluded, 59 remaining (7/29/3/20)",
-   "before": {"parents": 514, "excluded": 455, "remaining": 59},
-   "after": {"remaining": 59, "newlyClosedExactCells": 11, "cellResidual": 308},
-   "closedCells": [["12,2,66", 12], ["12,2,78", 12], ["42,10,2", 30], ["42,10,10", 20], ["42,10,18", 20], ["42,10,22", 20], ["42,10,70", 18], ["42,2,36", 48], ["42,2,36", 58], ["42,2,60", 22], ["42,2,70", 18]],
+   "before": {
+    "parents": 514,
+    "excluded": 455,
+    "remaining": 59
+   },
+   "after": {
+    "remaining": 59,
+    "newlyClosedExactCells": 11,
+    "cellResidual": 308,
+    "note": "phase 2 targeting whole-parent closures 12,2,66|2 and 12,2,78|4,10"
+   },
+   "closedCells": [
+    [
+     "12,2,66",
+     12
+    ],
+    [
+     "12,2,78",
+     12
+    ],
+    [
+     "42,10,2",
+     30
+    ],
+    [
+     "42,10,10",
+     20
+    ],
+    [
+     "42,10,18",
+     20
+    ],
+    [
+     "42,10,22",
+     20
+    ],
+    [
+     "42,10,70",
+     18
+    ],
+    [
+     "42,2,36",
+     48
+    ],
+    [
+     "42,2,36",
+     58
+    ],
+    [
+     "42,2,60",
+     22
+    ],
+    [
+     "42,2,70",
+     18
+    ]
+   ],
    "method": "new certified prime roots (ECM/factorization fixed pipeline) + frozen Compose.Forest growth",
    "certificate": "712/certs/accepted_*.json",
    "verifier": "712/Verify712.py",
-   "verification": "author replay PASS: 11 exact cells, Residual2/Rows field-by-field; lead found and reported the missing results.append bug (fixed)",
+   "verification": "author Verify712.py PASS: 11 exact cells, Residual2/Rows/RowsTracker field-by-field; lead found and reported the results.append bug (fixed)",
    "obstacles": "sigma(T^2)/(3L) 784-bit and sigma(Q^42)/(43*173) 1412-bit anonymous blocks unfactored; deep cells have only 3/13 known roots; 42,2,0 missing-3 branch (21 values of v_30103) not closed"
   },
   {
    "key": "19,46",
    "status": "NON_CLOSED",
    "scope": "q^6 fibre, unconditional (v_A6,v_D) cells",
-   "before": {"openCells": 57, "total": 238, "frozenUnconditionalClosed": 181},
-   "after": {"openCells": 45, "newlyClosed": 12},
-   "closedCells": [[2,14],[2,26],[4,8],[6,8],[8,4],[8,6],[8,8],[8,10],[8,16],[8,18],[16,8],[18,8]],
+   "before": {
+    "openCells": 57,
+    "total": 238,
+    "frozenUnconditionalClosed": 181
+   },
+   "after": {
+    "openCells": 45,
+    "newlyClosed": 12
+   },
+   "closedCells": [
+    [
+     2,
+     14
+    ],
+    [
+     2,
+     26
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     8,
+     16
+    ],
+    [
+     8,
+     18
+    ],
+    [
+     16,
+     8
+    ],
+    [
+     18,
+     8
+    ]
+   ],
    "method": "new prime roots from cyclotomic blocks phi_d(A6)/phi_d(D) (3 ECPP chains 209/261/311-bit), single-owner Compose.Forest replay; each v_D=1 root =3 mod 4 gives >= r^3 multiplier",
    "certificate": "Batch/certs/cert46_q6_closed.json",
    "verifier": "Batch/VerifyBatch.py",
@@ -69,8 +236,14 @@
    "key": "19,46",
    "status": "NON_CLOSED",
    "scope": "q^10 fibre, alpha>=5 price layer only (conditional, not additive with q^6)",
-   "before": {"cells": 1534, "excluded": null},
-   "after": {"excluded": 974, "remaining": 560},
+   "before": {
+    "cells": 1534,
+    "excluded": null
+   },
+   "after": {
+    "excluded": 974,
+    "remaining": 560
+   },
    "certificate": "Batch/certs/price10_cells.json",
    "verifier": "Batch/VerifyBatch.py",
    "verification": "author replay PASS (section D)"
@@ -79,21 +252,78 @@
    "key": "19,30",
    "status": "NON_CLOSED",
    "scope": "214 exact live cells over open first values f in {1,2,12,18}",
-   "before": {"closed": 4, "open": 210},
-   "after": {"closed": 24, "open": 190},
-   "closedCellsV1": ["1,92","1,98","1,100","1,102","1,104","12,128","12,132","12,134","18,89","18,94","18,97","18,98","18,101","18,106"],
+   "before": {
+    "closed": 4,
+    "open": 210
+   },
+   "after": {
+    "closed": 37,
+    "open": 177,
+    "byFirstValue": {
+     "f1": 44,
+     "f2": 11,
+     "f12": 55,
+     "f18": 67
+    }
+   },
+   "closedCellsV1": [
+    "1,92",
+    "1,98",
+    "1,100",
+    "1,102",
+    "1,104",
+    "12,128",
+    "12,132",
+    "12,134",
+    "18,89",
+    "18,94",
+    "18,97",
+    "18,98",
+    "18,101",
+    "18,106"
+   ],
    "method": "Euler-position branched square completion + per-cell witness-driven Compose.Forest growth (all nodes < 2^64 deterministic primes)",
    "certificate": "Keys1930/certs/closed.json",
    "verifier": "Keys1930/Verify1930.py",
-   "verification": "author Verify1930 exit 0 (0.8 s); V independent PASS at the 18-closed version (214 cells, 18 closed >10^2400, 196 remaining, no coverage gap); extended 24-closed version rerun in progress",
-   "notes": "closest gaps before extension: 18_90 1 bit, 12_138/18_92 19 bit; 214 cells cover all four open first values"
+   "verification": "author Verify1930 exit 0 (0.5 s): 214-cell rebuild, 37 closed cells each with Forest integer bound >10^2400, 177-cell remainder",
+   "notes": "closest remaining gaps: 18_102 79 bit, 12_110 90, 1_96 106, 18_86 152; obstacles: shared C_18 (2276 bit) no ECM factor in 300 s; small-h f=2/f=1 cells have tiny base"
   },
   {
    "key": "31,268",
    "status": "NON_CLOSED",
    "scope": "high-degree double-positive (alpha>=5)",
-   "before": {"retention12": [25, 2, 1, 0, 0, 0]},
-   "after": {"retention10": [15, 1, 1], "retention11": [19, 2, 1], "intersection": [15, 1, 1], "exploratoryRetention9_CANDIDATE": [7, 1, 1]},
+   "before": {
+    "retention12": [
+     25,
+     2,
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "after": {
+    "retention10": [
+     15,
+     1,
+     1
+    ],
+    "retention11": [
+     19,
+     2,
+     1
+    ],
+    "intersection": [
+     15,
+     1,
+     1
+    ],
+    "exploratoryRetention9_CANDIDATE": [
+     7,
+     1,
+     1
+    ]
+   },
    "method": "reserve layers 1/10 (dual analytic kernels) and 1/11 (pure exact enumeration)",
    "certificate": "Theory/certs/Capacity10.json, Capacity11.json",
    "verifier": "Theory/VerifyTheory.py",
@@ -103,8 +333,28 @@
    "key": "31,268",
    "status": "NON_CLOSED",
    "scope": "high-degree single axis",
-   "before": {"fifth": {"i": 14, "j": 6}, "all9plus": {"i": 13, "j": 5}},
-   "after": {"fifth": {"i": 11, "j": 5}, "all9plus": {"newlyExcluded": ["i=12,13,14", "j=5,6"]}},
+   "before": {
+    "fifth": {
+     "i": 14,
+     "j": 6
+    },
+    "all9plus": {
+     "i": 13,
+     "j": 5
+    }
+   },
+   "after": {
+    "fifth": {
+     "i": 11,
+     "j": 5
+    },
+    "all9plus": {
+     "newlyExcluded": [
+      "i=12,13,14",
+      "j=5,6"
+     ]
+    }
+   },
    "certificate": "Theory/certs/AxisReserve10.json",
    "verifier": "Theory/VerifyTheory.py",
    "verification": "author replay PASS"
@@ -113,19 +363,37 @@
    "key": "3,856",
    "status": "NON_CLOSED",
    "scope": "E3 / exterior Euler / alpha=1 / 680<=s<=856, declared multiplier windows m<=1001",
-   "before": {"primeSurvivors": 215, "distinctPrimes": 214, "special": "(17,827) counted in both required and optional certificates"},
-   "after": {"survivorsExcluded": "214 distinct primes (215 certificate rows, (17,827) duplicated)", "remainingScopes": "m>1001, interior Euler, alpha>=3"},
+   "before": {
+    "primeSurvivors": 215,
+    "distinctPrimes": 214,
+    "special": "(17,827) counted in both required and optional certificates"
+   },
+   "after": {
+    "survivorsExcluded": "214 distinct primes (215 certificate rows; (17,827) duplicated)",
+    "residueClasses": "131478 distinct (131484 rows; difference = 6 seven-order classes of (17,827))",
+    "classes": "47 no-admissible-order + 167 all-orders-die",
+    "remainingScopes": "m>1001, interior Euler, alpha>=3"
+   },
    "method": "primitive-emitter theorem: feasible orders d | q-1, d odd, 3 nmid d; size cap r^(d-1) <= B/(3^856 q M[k]); exact d-th order residue classes mod q; compositeness witnesses / Lucas certificates",
    "certificate": "Keys3/certs/Emitter856Orders.json (+ Emitter856Residues.json.gz, Emitter856Key17827.json)",
    "verifier": "Keys3/Verify3.py",
-   "verification": "author replay PASS (22 s; --full PASS 5m34s); V independent check in progress; V found the duplicate-counting defect (215 -> 214 distinct), correction applied to reports",
+   "verification": "author Verify3.py PASS (22 s; --full PASS 5m34s); V independent PASS (351 s): coverage 531/59118 replayed, 214 distinct survivors, all Lucas/primitive-emitter residue-class exclusions, tariff; both counting defects (215->214, 131484->131478) found by V and corrected",
    "obstacles": "interior Euler (q | sigma(3^856)), alpha>=3, and m>1001 (bounded only by size ~10^1583) are untouched"
   },
   {
    "key": "3,6",
    "status": "NON_CLOSED",
    "scope": "five disjoint branches",
-   "after": {"alpha1CellResidual": [1224, 1296, 804, 2450, 1207], "alpha5Open": "B2-102/108 only (56 values + 13/6 exact pairs; bounds 265/253)"},
+   "after": {
+    "alpha1CellResidual": [
+     1224,
+     1296,
+     804,
+     2450,
+     1207
+    ],
+    "alpha5Open": "B2-102/108 only (56 values + 13/6 exact pairs; bounds 265/253)"
+   },
    "certificate": "Keys3/Residual36.json",
    "verifier": "Keys3/Verify3.py",
    "verification": "author replay PASS (B/36 default replay 804/1207/2450)"
@@ -134,7 +402,18 @@
    "key": "3,12",
    "status": "NON_CLOSED",
    "scope": "branches A/B/C",
-   "after": {"V_floor": [1709, 1809, 1693], "bFreeGap": ["10^689", "10^591", "10^707"]},
+   "after": {
+    "V_floor": [
+     1709,
+     1809,
+     1693
+    ],
+    "bFreeGap": [
+     "10^689",
+     "10^591",
+     "10^707"
+    ]
+   },
    "certificate": "Keys3/Residual312.json",
    "verifier": "Keys3/Verify3.py",
    "verification": "author replay PASS (G and G/36 replay)"
@@ -143,19 +422,118 @@
    "key": "11,48",
    "status": "IN_PROGRESS",
    "scope": "slim union of 35 cells over first values 12 and 16",
-   "before": {"cells": 35, "closed": 0},
-   "after": {"cells": 35, "closed": 18, "remaining": 17},
+   "before": {
+    "cells": 35,
+    "closed": 0
+   },
+   "after": {
+    "cells": 35,
+    "closed": 31,
+    "remaining": 4,
+    "remainingCells": {
+     "12,2": 2173,
+     "12,4": 2325,
+     "12,6": 2248,
+     "16,2": 2361
+    },
+    "note": "growth still adding ~10-20 digits/round; 119 h-domains total = forest cells + auxiliary bounds"
+   },
    "certificate": "Keys11/certs/ (pending)",
    "verifier": "Keys11/Verify11.py",
-   "verification": "pending; if 35/35 this becomes PROVED_FULL_KEY (shares shard with (11,6): +0 closed shards)"
+   "verification": "Verify11.py being run; author certs certs/cell48_*.json + aux48_*.json; V independent check queued"
   },
   {
    "key": "31,2",
-   "status": "IN_PROGRESS",
+   "status": "NON_CLOSED",
    "scope": "12 first-value fibres / 962 direct second-level cells",
-   "after": {"reconstructedCells": 582, "alreadyClosedFirsts": [172, 280], "openFirsts": 10, "closestGapsDecimalDigits": "22-74"},
+   "after": {
+    "reconstructedCells": 962,
+    "frozenClosed": 380,
+    "remaining": 579,
+    "newlyClosedCells": [
+     "h=192: v3=1482,1488,1492"
+    ],
+    "closestGapsDecimalDigits": "6-1180 (closest residual h=192,e=1460 at 2398)"
+   },
    "verifier": "Keys312/Verify312.py",
-   "verification": "pending"
+   "verification": "author Verify312.py exit 0 and Blocks.py exit 0 (962 cells match frozen closed+open; per-cell D/L/Euler/unfactored-block/Z/gap recorded)",
+   "certificate": "Keys312/certs/NewRoots312.json",
+   "method": "new odd-multiplicity prime roots r|sigma(3^e), v_r(D)=1; branch a=v_r(N) (a=1 forces Euler at r, a>=2 forces r^a sigma_odd(r^a)); exact lcm merge without duplicate Euler discount",
+   "obstacles": "residual floors 1220-2041, gaps 6-1180 digits; cross-h forest transplant measured to DECREASE bounds (h=282: 1524<2059), rejected; (31,456)/(31,466): Phi457/Phi467(31) nonsquare composite, no prime factor in r=1 mod 2l progression <= 1e8, alpha=1 and j<140/136 open"
+  },
+  {
+   "key": "13,6",
+   "status": "NON_CLOSED",
+   "scope": "root 13 low keys (13,2),(13,4),(13,6),(13,8); anonymous (13,612),(13,618) untouched",
+   "after": {
+    "13,6": {
+     "domain": 50,
+     "frozenClosed": 15,
+     "newlyClosed": [
+      106,
+      138,
+      156,
+      162,
+      166
+     ],
+     "remaining": 30,
+     "closestRemainingGapBit": 976
+    },
+    "13,8": {
+     "domain": 89,
+     "frozenClosed": 13,
+     "newlyClosed": [
+      13,
+      76,
+      84,
+      90,
+      94,
+      97,
+      105,
+      114,
+      118,
+      120,
+      121,
+      141,
+      144,
+      145,
+      154,
+      156,
+      162,
+      168,
+      178,
+      180
+     ],
+     "remaining": 56,
+     "closestRemainingGapBit": 351
+    },
+    "13,4": {
+     "remaining": 94,
+     "closestRemainingGapBit": 797
+    },
+    "13,2": {
+     "remaining": 246,
+     "closestRemainingGapBit": 159
+    },
+    "13,612/618": "referenced frozen s<=535 / s<=532 only, not advanced"
+   },
+   "method": "witness-guided forest minimal-branch lift: Compose.Forest(record).lower()+witness locates the minimal exact branch, new sigma-residual prime roots are attached as single-owner children (ECPP generated on the fly >2^64); head in {24,32,48,60}",
+   "verification": "author Verify13 PASS exit 0 (1.2 s): rebuild 4 domains 297/122/50/89, replay frozen nested fibres, 25 certificates validate_forest + Forest.lower and exact_leaf both >10^2400, ECPP fully consumed, residual counts consistent, asserts fullKeysClosed=[] and closedShards=[]",
+   "certificate": "Keys13/certs/cell_13_*_<f>.json (25 certificates, embedded ECPP, SHA-256)",
+   "verifier": "Keys13/Verify13.py"
+  },
+  {
+   "key": "7,18",
+   "status": "NON_CLOSED",
+   "scope": "44 live first values of first pivot 4534166740403 (frozen 30 closed; Gemini h=66)",
+   "after": {
+    "newlyClosedFirstValue": 8,
+    "remaining": 12,
+    "note": "h=8 certificate: roots 12, owners 1241 (51 new donor edges certified), head 128; Compose.Forest.lower and exact_leaf both 8103 bit (floor 2438 > 2400); D(h) fully factored for h=2,4,6,8,12; 8 h's still have unfactored large cofactors"
+   },
+   "certificate": "Keys7low/certs/Closed718_h8.json",
+   "verifier": "Keys7low/Verify7low.py",
+   "verification": "author Verify7low.py PASS (includes Gemini h=66 reference, 30 frozen forests, new h=8, exact 12 remainders)"
   }
  ],
  "Lemmas": [
@@ -191,19 +569,109 @@
   }
  ],
  "Verifiers": [
-  {"name": "7,12 packet", "script": "Research/FlashOvernight2400/712/Verify712.py", "args": [], "fast": true},
-  {"name": "19,46 batch packet fast", "script": "Research/FlashOvernight2400/Batch/VerifyBatch.py", "args": ["--skip-price"], "fast": true},
-  {"name": "19,30 packet", "script": "Research/FlashOvernight2400/Keys1930/Verify1930.py", "args": [], "fast": true},
-  {"name": "root-3 packet", "script": "Research/FlashOvernight2400/Keys3/Verify3.py", "args": [], "fast": true},
-  {"name": "root-11 packet", "script": "Research/FlashOvernight2400/Keys11/Verify11.py", "args": [], "fast": true},
-  {"name": "theory + 31,268 layers", "script": "Research/FlashOvernight2400/Theory/VerifyTheory.py", "args": [], "fast": false},
-  {"name": "19,46 batch packet full (price layer)", "script": "Research/FlashOvernight2400/Batch/VerifyBatch.py", "args": [], "fast": false},
-  {"name": "V independent verification", "script": "Research/FlashOvernight2400/V/VerifyAll.py", "args": ["--fast"], "fast": false}
+  {
+   "name": "7,12 packet",
+   "script": "Research/FlashOvernight2400/712/Verify712.py",
+   "args": [],
+   "fast": true
+  },
+  {
+   "name": "19,46 batch fast",
+   "script": "Research/FlashOvernight2400/Batch/VerifyBatch.py",
+   "args": [
+    "--skip-price"
+   ],
+   "fast": true
+  },
+  {
+   "name": "19,30 packet",
+   "script": "Research/FlashOvernight2400/Keys1930/Verify1930.py",
+   "args": [],
+   "fast": true
+  },
+  {
+   "name": "root-3 packet",
+   "script": "Research/FlashOvernight2400/Keys3/Verify3.py",
+   "args": [],
+   "fast": true
+  },
+  {
+   "name": "root-11 packet",
+   "script": "Research/FlashOvernight2400/Keys11/Verify11.py",
+   "args": [],
+   "fast": false
+  },
+  {
+   "name": "31,2 packet",
+   "script": "Research/FlashOvernight2400/Keys312/Verify312.py",
+   "args": [],
+   "fast": true
+  },
+  {
+   "name": "theory + 31,268 layers",
+   "script": "Research/FlashOvernight2400/Theory/VerifyTheory.py",
+   "args": [],
+   "fast": false
+  },
+  {
+   "name": "19,46 batch full (price)",
+   "script": "Research/FlashOvernight2400/Batch/VerifyBatch.py",
+   "args": [],
+   "fast": false
+  },
+  {
+   "name": "V independent verification",
+   "script": "Research/FlashOvernight2400/V/VerifyAll.py",
+   "args": [
+    "--fast"
+   ],
+   "fast": false
+  },
+  {
+   "name": "7,18 packet",
+   "script": "Research/FlashOvernight2400/Keys7low/Verify7low.py",
+   "args": [],
+   "fast": false
+  },
+  {
+   "name": "root-13 packet",
+   "script": "Research/FlashOvernight2400/Keys13/Verify13.py",
+   "args": [],
+   "fast": false
+  },
+  {
+   "name": "root-13 packet (done)",
+   "script": "Research/FlashOvernight2400/Keys13/Verify13.py",
+   "args": [],
+   "fast": true
+  }
  ],
  "Notes": [
   "No complete key and no closed shard this round so far: OpenFrontier equals the frozen baseline.",
   "Conditional advances are scoped to exact prefixes/cells and are not additive across layers/keys.",
   "All named primes are < 2^64 deterministic-MR or carry replayable ECPP/Pocklington chains; no probable prime is accepted.",
   "V independent verification: baseline ledger, lemma I (43 keys), (31,268) 1/10-1/11 windows and residual sets, VerifyTheory double run, (19,30) 18-cell version all PASS; further receipts in V/Verification.md."
- ]
+ ],
+ "IndependentVerification": {
+  "report": "V/Verification.md",
+  "entry": "V/VerifyAll.py --fast (exit 0 required)",
+  "passed": [
+   "baseline ledger reconstruction (3072 shards, 3037/35/43/28/46, inverse maps, census compatibility, ByRoot) - independent",
+   "frozen baseline full chain (DualKey V/Verify.py --full) exit 0",
+   "Lemma I 43-key recomputation field-by-field incl. independent primorial-gcd R-roughness proof (466 s)",
+   "(31,268) 1/10 and 1/11 window counts and residual sets 15/1/1, 19/2/1 (1/10 CANDIDATE analytic kernels boundary noted)",
+   "(19,30) 24 closed / 190 remaining (V ran at the 24-cell version; author extended to 37/177 after) / no coverage gap - independent",
+   "(19,46) q^6 12 closed cells independently rebuilt (57=12+45)",
+   "(3,856) independent PASS: 214 distinct survivors, 131478 residue classes, Lucas proofs, primitive-emitter exclusions",
+   "VerifyTheory double run PASS (author 1105.8 s, V 995 s)"
+  ],
+  "pending": [
+   "(7,12) 11 certificates independent recomputation",
+   "(11,48) 31/35 package (author verifier pending)"
+  ],
+  "found_defects": [
+   "(7,12) Verify712.py missing results.append -> wrong Residual2 (reported by lead, fixed by author)",
+   "(3,856) 215 prime survivors double-counted (17,827) -> 214 distinct; residue classes 131484 rows -> 131478 distinct (found by V, corrected by author)"
+  ]
+ }
 }

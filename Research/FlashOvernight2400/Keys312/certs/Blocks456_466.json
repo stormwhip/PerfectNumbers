@@ -1,0 +1,26 @@
+{
+ "457": {
+  "key": "(31,457)",
+  "block": "Phi_457(31)",
+  "digits": 680,
+  "non_square": true,
+  "composite_fermat_witness": 2,
+  "composite": true,
+  "ap_mod": 914,
+  "ap_candidates_le_1e8": 12538,
+  "factors_found_le_1e8": [],
+  "exceptional_l_divides": false
+ },
+ "467": {
+  "key": "(31,467)",
+  "block": "Phi_467(31)",
+  "digits": 694,
+  "non_square": true,
+  "composite_fermat_witness": 2,
+  "composite": true,
+  "ap_mod": 934,
+  "ap_candidates_le_1e8": 12446,
+  "factors_found_le_1e8": [],
+  "exceptional_l_divides": false
+ }
+}

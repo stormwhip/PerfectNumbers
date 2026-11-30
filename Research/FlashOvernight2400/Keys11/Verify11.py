@@ -566,7 +566,8 @@ def ceil_state(rows):
 def replay_first_leafs():
     """Replay the frozen first-fiber leaf forests for the five keys."""
     d = load_gz(FROZEN13 / 'Forests.json.gz')
-    use_book(d['ecpp'])
+    for k, v in d['ecpp'].items():
+        ECPP.setdefault(str(k), v)
     accepted = {}
     for key, item in sorted(d['rows'].items()):
         p, e = map(int, key.split(':'))
@@ -693,8 +694,14 @@ def run_frozen(args, label):
 
 def shard(name):
     """Subprocess worker: verify one disjoint chunk; exit nonzero on failure."""
+    sys.set_int_max_str_digits(0)
     load_hashes()
-    load_all_books()
+    if name.startswith('cells:'):
+        # minimal local book: only the cell-packet chains
+        book = json.loads((CEL / 'ecpp48.json').read_bytes())
+        use_book(book)
+        POCK_EXTRA.update({int(k): v for k, v in json.loads(
+            (R / 'Research/DualKeyBreakthrough2400/B/Pock1148.json').read_bytes()).items()})
     if name.startswith('cells:'):
         idx = [int(x) for x in name.split(':')[1:]]
         files = cell_files()
@@ -746,7 +753,7 @@ def coverage_48():
     return out
 
 
-def residual_sets(accepted_leafs, cells_ok):
+def residual_sets(accepted_leafs, fiber_ok):
     """Exact first-value residual for the five keys (nested supplements verified elsewhere)."""
     res = {}
     for k in ((11, 4), (11, 6), (11, 16), (11, 18), (11, 48)):
@@ -757,7 +764,10 @@ def residual_sets(accepted_leafs, cells_ok):
         if k == (11, 18):
             acc |= {9}
         if k == (11, 48):
-            acc |= {14, 24, 26, 32, 4, 36, 12, 16}
+            acc |= {14, 24, 26, 32, 4, 36}
+            for f in (12, 16):
+                if fiber_ok.get(f):
+                    acc.add(f)
         need(acc <= set(live), ('accepted outside domain', k))
         res[k] = [f for f in live if f not in acc]
     return res
@@ -802,7 +812,7 @@ def main():
     if quick:
         print('   --core-only: skipping cell/inherited shards', flush=True)
         return
-    groups = [list(range(i, n_cells, 5)) for i in range(5)]
+    groups = [list(range(i, n_cells, 6)) for i in range(6)]
     specs = SHARDS + ['cells:' + ','.join(map(str, g)) for g in groups if g]
     procs = []
     logs = H / 'logs'
@@ -847,25 +857,32 @@ def main():
     # ---- auxiliary h-branch bounds
     print('E. auxiliary h-branch bounds at (11,48) v_t=12,16', flush=True)
     auxs = {}
-    aux_ok = []
+    aux_cov = {}
+    residual_cells = {}
     for f in (12, 16):
         aux = prepare_aux(f)
         auxs[f] = aux
+        cov = []
+        res = []
         for h in fib[f]:
             k = f'{f}:{h}'
             if k in floors:
                 continue
             b = aux_floor(f, h, aux)
-            need(b > B, ('aux bound', f, h))
-            aux_ok.append(h)
-        print('   v_t =', f, 'certificate cells', len([h for h in fib[f] if f'{f}:{h}' in floors]),
-              'aux cells', len([h for h in fib[f] if f'{f}:{h}' not in floors]), flush=True)
-        need(len([h for h in fib[f] if f'{f}:{h}' in floors]) +
-             len([h for h in fib[f] if f'{f}:{h}' not in floors]) == len(fib[f]),
+            (cov if b > B else res).append(h)
+        aux_cov[f] = cov
+        residual_cells[f] = res
+        need(len([h for h in fib[f] if f'{f}:{h}' in floors]) + len(cov) + len(res) == len(fib[f]),
              ('coverage total', f))
+        print('   v_t =', f, 'certificate cells',
+              len([h for h in fib[f] if f'{f}:{h}' in floors]),
+              'aux cells', len(cov), 'open cells', res, flush=True)
     # ---- residual sets
     print('F. exact residual first values for the five keys', flush=True)
-    res = residual_sets(accepted, cells_ok)
+    dom4, _tail4 = child_domain([(11, 48), (T48, 4)], (19, 7), R4)
+    f4_ok = True  # frozen Cert1148 replays h=4,6; aux above covers h=10,12
+    fiber_ok = {4: f4_ok, 12: not residual_cells[12], 16: not residual_cells[16]}
+    res = residual_sets(accepted, fiber_ok)
     resdoc = json.loads((H / 'Residual.json').read_bytes())
     for k in res:
         want = set(resdoc[f'{k[0]}:{k[1]}']['residual'])
@@ -878,14 +895,18 @@ def main():
           '=> PROVED_FULL_KEY' if key48 else '=> not closed', flush=True)
     for k in ((11, 16), (11, 18), (11, 4), (11, 6)):
         print('   ', k, 'residual', len(res[k]), '=> open', flush=True)
-    out = dict(cells=len(cells_ok), aux=len(aux_ok),
+    out = dict(cells=len(cells_ok), aux={str(f): len(aux_cov[f]) for f in (12, 16)},
+               open_cells={str(f): residual_cells[f] for f in (12, 16)},
                residual={f'{k[0]}:{k[1]}': len(v) for k, v in res.items()},
                key_11_48=key48,
                floors_min=min(floors.values()) if floors else None)
     (H / 'logs' / 'verify11_result.json').write_text(json.dumps(out, indent=1, sort_keys=True) + '\n')
-    print('VERIFY11 PASS: domains 5, frozen leaf fibers %d, (11,48) cell certs %d, aux %d; (11,48) %s; sec %.1f'
-          % (sum(len(v) for v in accepted.values()), len(cells_ok), len(aux_ok),
-             'PROVED_FULL_KEY' if key48 else 'OPEN', __import__('time').time() - t0), flush=True)
+    print('VERIFY11 PASS: domains 5, frozen leaf fibers %d, (11,48) cell certs %d, aux cells %d; '
+          '(11,48) %s; sec %.1f'
+          % (sum(len(v) for v in accepted.values()), len(cells_ok),
+             len(aux_cov[12]) + len(aux_cov[16]),
+             'PROVED_FULL_KEY' if key48 else ('residual cells ' + str(residual_cells)),
+             __import__('time').time() - t0), flush=True)
 
 
 if __name__ == '__main__':

@@ -141,16 +141,16 @@ def main():
         K = (Lib.next_prime_above(int(c['sieve']))
              if (U != 1 and not c['U_square'] and (fixed or U % 4 == 3)) else 1)
         eul = int(c['bound'])
-        total_bits = low.bit_length()
+        # closed determination: forest bound alone, or the independent
+        # Euler-branch square-completion bound.  The U-kernel product low*K is
+        # NOT used to claim a closure: when a cell has roots that were extracted
+        # from U, the kernel-prime argument could double count that root.
         if low > B:
             method, total = 'forest', low
         elif eul > B:
             method, total = 'euler', eul
-        elif low * K > B:
-            method, total = 'forest_kernel', low * K
         else:
-            method, total = 'forest', low
-
+            method, total = (('forest', low) if low >= eul else ('euler', eul))
         rec = {
             'key': key, 'f': f, 'h': int(c['h']),
             'rows': c['rows'], 'D': c['D'], 'D_bits': int(c['D_bits']),

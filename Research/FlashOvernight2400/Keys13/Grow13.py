@@ -5,6 +5,7 @@ Compose).  sympy and the read-only WSL factor bank are discovery aids; nothing
 here is acceptance evidence.  Writes only under Keys13/.
 """
 import argparse
+import gzip
 import json
 import sys
 import time
@@ -446,6 +447,29 @@ class Lift(Cell):
                       flush=True)
         return self.best
 
+    def blocked_candidates(self, trial_limit, small_bits):
+        """Candidates on the current witness tree that pass all filters except
+        primality-certification."""
+        low, wits, fo = self.lower_witness()
+        U = self.U()
+        blocked = set()
+        total = set()
+        for z, f, Cres in wits:
+            S = C.sig_odd(z, f)
+            if S.bit_length() > 40000:
+                continue
+            for cand in sigma_candidates(z, f, trial_limit, small_bits):
+                if cand in self.s.rows or cand in self.bad:
+                    continue
+                if cand in self.roots or cand in self.owners:
+                    continue
+                if self.s.D % cand == 0 or U % cand == 0:
+                    continue
+                total.add(cand)
+                if proof_kind(cand) is None:
+                    blocked.add(cand)
+        return blocked, total
+
     def _lift_candidates(self, z, f, S, trial_limit, small_bits):
         U = self.U()
         out = []
@@ -464,15 +488,58 @@ class Lift(Cell):
         return out
 
 
-def check_lift(p, e, f, head=24, iters=400, node_cap=700, root_trial=10**7,
+def certify_candidates(cands, max_bits=320, budget=240.0, verbose=True):
+    """Generate ECPP chains for discovery candidates lacking one."""
+    if not cands:
+        return 0
+    for d in (str(R / 'AstraFinalAfternoon2400/Overnight31Two'),):
+        if d not in sys.path:
+            sys.path.insert(0, d)
+    from EcppGen import make_chain
+    MY_ECPP.mkdir(exist_ok=True)
+    ok = 0
+    t0 = time.time()
+    for z in sorted(cands, key=lambda z: z.bit_length()):
+        if time.time() - t0 > budget:
+            break
+        if z.bit_length() > max_bits:
+            continue
+        rows = make_chain(z, maxdepth=40, limit=10**6)
+        if rows is None:
+            continue
+        key = sha256(str(z).encode()).hexdigest()[:24]
+        (MY_ECPP / (key + '.json.gz')).write_bytes(
+            gzip.compress(json.dumps(rows, separators=(',', ':')).encode(),
+                          mtime=0))
+        ok += 1
+        if verbose:
+            print('  cert', z.bit_length(), 'bits depth', len(rows),
+                  round(time.time() - t0, 2), flush=True)
+    return ok
+
+
+def check_lift(p, e, f, head=24, iters=500, node_cap=900, root_trial=10**7,
                trial_limit=10**6, small_bits=100, verbose=True,
-               heads=(24, 32, 48, 60)):
+               heads=(24, 32, 48, 60), cert_rounds=3, cert_budget=180.0):
     t0 = time.time()
     cell = Lift(p, e, f, head=head, root_trial=root_trial)
     cell.init_roots()
     low0 = cell.bound()
-    cell.lift(iters=iters, node_cap=node_cap, trial_limit=trial_limit,
-              small_bits=small_bits)
+    for cr in range(cert_rounds):
+        cell.lift(iters=iters, node_cap=node_cap, trial_limit=trial_limit,
+                  small_bits=small_bits)
+        low = cell.best if cell.best > cell.bound() else cell.bound()
+        if low > B:
+            break
+        blocked, _ = cell.blocked_candidates(trial_limit, small_bits)
+        if not blocked:
+            break
+        made = certify_candidates(blocked, budget=cert_budget, verbose=verbose)
+        if made == 0:
+            break
+        if verbose:
+            print('  cert round', cr, 'made', made, 'blocked', len(blocked),
+                  flush=True)
     low, row = cell.best_with_head(heads)
     if row is None:
         row = cell.row()
@@ -514,16 +581,25 @@ if __name__ == '__main__':
     ap.add_argument('--trial', type=int, default=10**6)
     ap.add_argument('--small-bits', type=int, default=100)
     ap.add_argument('--mode', default='lift')
+    ap.add_argument('--open-only', action='store_true')
+    ap.add_argument('--cert-rounds', type=int, default=3)
+    ap.add_argument('--cert-budget', type=float, default=120.0)
     ap.add_argument('--out', default='')
     a = ap.parse_args()
     p, e = map(int, a.key.split(':'))
     fs = [int(x) for x in a.fs.split(',')] if a.fs else list(domain(p, e)[0])
+    if a.open_only and not a.fs:
+        res = json.loads((H / 'Residual13.json').read_bytes())['keys'][a.key]
+        keep = set(res['open']) - ({124, 150} if a.key == '13:6' else set())
+        fs = [f for f in fs if f in keep]
     out = {}
     for f in fs:
         if a.mode == 'lift':
             rec, cell = check_lift(p, e, f, head=a.head, iters=a.iters,
                                    node_cap=a.nodes, trial_limit=a.trial,
-                                   small_bits=a.small_bits)
+                                   small_bits=a.small_bits,
+                                   cert_rounds=a.cert_rounds,
+                                   cert_budget=a.cert_budget)
         else:
             rec, cell = check_cell(p, e, f, head=a.head, rounds=a.rounds,
                                    node_cap=a.nodes, trial_limit=a.trial,

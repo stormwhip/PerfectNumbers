@@ -1,0 +1,50 @@
+{
+ "branch": "research/flash-overnight-2400 (frozen base 4793cb5a)",
+ "certificates": "Research/FlashOvernight2400/Keys11/certs/",
+ "keys": {
+  "11:16": {
+   "residual_count": 18,
+   "status": "INCOMPLETE_FRONTIER"
+  },
+  "11:18": {
+   "residual_count": 21,
+   "status": "INCOMPLETE_FRONTIER"
+  },
+  "11:4": {
+   "residual_count": 169,
+   "status": "INCOMPLETE_FRONTIER"
+  },
+  "11:48": {
+   "auxiliary_cells": 86,
+   "cell_certificates": 32,
+   "first_domain": 19,
+   "first_values_excluded": 18,
+   "note": "shard P11_I00002 is shared with (11,6), so a full key gives no closed shard.",
+   "residual_first_values": [
+    12
+   ],
+   "second_layer": {
+    "v_t_12": {
+     "domain": 43,
+     "fiber_excluded": false,
+     "residual_cells": [
+      2,
+      4,
+      6
+     ]
+    },
+    "v_t_16": {
+     "domain": 76,
+     "fiber_excluded": true,
+     "residual_cells": []
+    }
+   },
+   "status": "INCOMPLETE_FRONTIER"
+  },
+  "11:6": {
+   "residual_count": 77,
+   "status": "INCOMPLETE_FRONTIER"
+  }
+ },
+ "verifier": "Research/FlashOvernight2400/Keys11/Verify11.py (offline stdlib; frozen verifiers as subprocesses)"
+}

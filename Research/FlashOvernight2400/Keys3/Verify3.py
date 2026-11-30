@@ -204,6 +204,7 @@ def stage_856():
     A = (3 ** 857 - 1) // 2
     excluded = no_order = all_die = 0
     total_residues = 0
+    residue_by_pair = {}
     key_detail = None
     for m, s, scope in sorted(surv):
         q = 2 * m * 3 ** s - 1
@@ -222,15 +223,19 @@ def stage_856():
             continue
         ok = True
         details = []
+        row_res = 0
         for d in adm:
             rmax = iroot(cap, d - 1)
             check(rmax < q, 'size range extends beyond q (unexpected)')
             res = residues(q, d)
             total_residues += len(res)
+            row_res += len(res)
             mn = min(res)
             details.append((d, len(res), mn, rmax))
             if mn <= rmax:
                 ok = False
+        if (m, s) not in residue_by_pair:
+            residue_by_pair[(m, s)] = row_res
         if ok:
             all_die += 1
             excluded += 1
@@ -246,7 +251,11 @@ def stage_856():
           'order: %d records = 47 distinct; all order classes above size bound: %d records = '
           '167 distinct; (17,827) counted once in each list)' % (
               excluded, len(distinct_excluded), no_order, all_die), flush=True)
-    print('    canonical order residues enumerated: %d' % total_residues)
+    distinct_residues = sum(residue_by_pair.values())
+    check(distinct_residues == 131478, 'distinct canonical residue total')
+    check(total_residues == 131484, 'record canonical residue total')
+    print('    canonical order residues enumerated: %d records / %d distinct primes '
+          '(duplicate (17,827) contributes 6 twice)' % (total_residues, distinct_residues))
     for d, phi, mn, rmax in key_detail:
         print('    key (17,827): order d=%d phi(d)=%d  min residue %d digits  size bound %d '
               'digits  excluded=True' % (d, phi, digits(mn), digits(rmax)), flush=True)
@@ -261,6 +270,8 @@ def stage_856():
     # certificate files (standalone consistency + digests)
     orders_cert = load(HERE / 'certs' / 'Emitter856Orders.json')
     oc = orders_cert['counts']
+    check(oc['residue_count_distinct'] == 131478 and oc['residue_count_records'] == 131484,
+          'Emitter856Orders residue counts')
     check(oc['survivor_records'] == 215 and oc['distinct_primes'] == 214 and
           oc['excluded_records'] == 215 and oc['excluded_distinct_primes'] == 214 and
           oc['open_records'] == 0, 'Emitter856Orders counts')

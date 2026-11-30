@@ -47,6 +47,7 @@ def check_book(book, q):
 
 
 def transplant(s, bk, book, head, max_nodes=4000):
+    from GrowthLow import trial_factor
     rows = set(s.rows)
     bad = set(s.bad)
     D = s.D
@@ -54,6 +55,8 @@ def transplant(s, bk, book, head, max_nodes=4000):
     adj = bk['adj']
     roots = sorted(p for p in P if p not in rows and p not in bad and D % p == 0)
     roots = [q for q in roots if check_book(book, q)]
+    fac, _rem = trial_factor(D)          # true small prime divisors of the exact residual
+    roots.extend(sorted(p for p in fac if p not in rows and p not in bad and p not in roots))
     seen = set(roots)
     edge = []
     stack = list(roots)

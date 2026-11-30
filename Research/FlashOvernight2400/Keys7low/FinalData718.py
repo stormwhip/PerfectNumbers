@@ -174,12 +174,15 @@ def best_forest(h, prime_factors):
             no = dict(owners)
             ok = True
             for c, z in owners2.items():
+                if c in nr:
+                    continue
                 if c in no and no[c] != z:
                     ok = False
                     break
                 no[c] = z
             if not ok:
                 continue
+            no = {c: z for c, z in no.items() if c not in nr}
             V = set(nr) | set(no)
             if not all(z in V for z in no.values()):
                 continue
@@ -191,6 +194,9 @@ def best_forest(h, prime_factors):
             if v > cur:
                 cur, roots, owners = v, nr, no
                 improved = True
+    owners = {c: z for c, z in owners.items() if c not in set(roots)}
+    V = set(roots) | set(owners)
+    owners = {c: z for c, z in owners.items() if z in V and c in V}
     return s, roots, owners, head, cur
 
 
@@ -237,7 +243,8 @@ def main():
                                'bound_floor10': floor10(min(v1, v2)),
                                'gap_bits': B.bit_length() - min(v1, v2).bit_length(),
                                'above_B': min(v1, v2) > B}
-                for q in list(roots) + [z for _, z in owners.items()]:
+                V = set(roots) | set(owners) | {z for _, z in owners.items()}
+                for q in V:
                     if q >= 2 ** 64:
                         needed_big.add(int(q))
             except Exception as ex:

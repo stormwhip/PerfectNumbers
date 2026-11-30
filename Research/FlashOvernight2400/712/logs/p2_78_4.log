@@ -127,3 +127,49 @@ NET COVER 296 REMAIN 539 within positive cube; separately j=2 also has absent 3
 [12,2,78|4] step 54 digits=2028 owners=264 certs=14
    attached=6 log_tail=[('ecm-split', 97), ('ecpp-ok', 72), ('bank-prime', 100)]
 [12,2,78|4] step 55 digits=2030 owners=270 certs=14
+     ecpp ok 90b in 4s depth 2
+   attached=3 log_tail=[('bank-prime', 100), ('ecm-split', 134), ('ecpp-ok', 90)]
+[12,2,78|4] step 56 digits=2032 owners=273 certs=15
+   attached=6 log_tail=[('bank-prime', 100), ('ecm-split', 134), ('ecpp-ok', 90)]
+[12,2,78|4] step 57 digits=2033 owners=279 certs=15
+   attached=6 log_tail=[('ecm-split', 160), ('ecm-split', 121), ('ecm-split', 76)]
+[12,2,78|4] step 58 digits=2034 owners=285 certs=15
+   attached=4 log_tail=[('ecm-split', 160), ('ecm-split', 121), ('ecm-split', 76)]
+[12,2,78|4] step 59 digits=2038 owners=289 certs=15
+   attached=3 log_tail=[('ecm-split', 121), ('ecm-split', 76), ('ecm-split', 93)]
+[12,2,78|4] step 60 digits=2039 owners=292 certs=15
+   attached=3 log_tail=[('ecm-split', 121), ('ecm-split', 76), ('ecm-split', 93)]
+[12,2,78|4] step 61 digits=2039 owners=295 certs=15
+     ecpp ok 66b in 3s depth 1
+   attached=5 log_tail=[('ecm-split', 76), ('ecm-split', 93), ('ecpp-ok', 66)]
+[12,2,78|4] step 62 digits=2039 owners=300 certs=16
+     ecpp ok 102b in 4s depth 3
+   attached=5 log_tail=[('ecm-split', 166), ('ecm-split', 122), ('ecpp-ok', 102)]
+[12,2,78|4] step 63 digits=2041 owners=305 certs=17
+     ecpp ok 110b in 4s depth 2
+   attached=3 log_tail=[('ecpp-ok', 102), ('ecm-split', 163), ('ecpp-ok', 110)]
+[12,2,78|4] step 64 digits=2042 owners=308 certs=18
+   attached=5 log_tail=[('ecpp-ok', 102), ('ecm-split', 163), ('ecpp-ok', 110)]
+[12,2,78|4] step 65 digits=2043 owners=313 certs=18
+   attached=5 log_tail=[('ecpp-ok', 110), ('ecm-split', 126), ('ecm-split', 72)]
+[12,2,78|4] step 66 digits=2044 owners=318 certs=18
+     ecpp ok 91b in 2s depth 1
+   attached=3 log_tail=[('ecm-split', 126), ('ecm-split', 72), ('ecpp-ok', 91)]
+[12,2,78|4] step 67 digits=2045 owners=321 certs=19
+   attached=1 log_tail=[('ecm-split', 72), ('ecpp-ok', 91), ('ecm-split', 192)]
+[12,2,78|4] step 68 digits=2046 owners=322 certs=19
+   attached=5 log_tail=[('ecpp-ok', 91), ('ecm-split', 192), ('ecm-split', 70)]
+[12,2,78|4] step 69 digits=2048 owners=327 certs=19
+   attached=6 log_tail=[('ecpp-ok', 91), ('ecm-split', 192), ('ecm-split', 70)]
+[12,2,78|4] step 70 digits=2048 owners=333 certs=19
+     ecpp ok 65b in 2s depth 1
+   attached=4 log_tail=[('ecm-split', 192), ('ecm-split', 70), ('ecpp-ok', 65)]
+[12,2,78|4] step 71 digits=2050 owners=337 certs=20
+     ecpp ok 98b in 3s depth 1
+   attached=3 log_tail=[('ecpp-ok', 65), ('ecm-split', 137), ('ecpp-ok', 98)]
+[12,2,78|4] step 72 digits=2050 owners=340 certs=21
+   attached=1 log_tail=[('ecm-split', 137), ('ecpp-ok', 98), ('ecpp-fail', 169)]
+[12,2,78|4] step 73 digits=2049 owners=341 certs=21
+   attached=0 log_tail=[('ecpp-ok', 98), ('ecpp-fail', 169), ('big-prime-left', 188)]
+   stall; fresh leftovers [(5233, 16, 188)]
+RESULT 12,2,78 4 digits 2049 win False new 341 certs 21

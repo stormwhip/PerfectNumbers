@@ -211,10 +211,16 @@ def main():
     survivors, digests = load_survivors()
     rows = []
     all_detail = {}
+    residue_records = 0
+    residue_distinct = 0
     for m, s, scope in sorted(survivors):
         rec, detail = analyse(m, s, A, M)
         rec['scope'] = scope
         rows.append(rec)
+        rec_res = sum(len(res) for res in detail.values())
+        residue_records += rec_res
+        if '%d,%d' % (m, s) not in all_detail:
+            residue_distinct += rec_res
         all_detail['%d,%d' % (m, s)] = {str(d): [str(v) for v in res] for d, res in detail.items()}
         if rec['status'] != 'EXCLUDED':
             print('NOT EXCLUDED (m,s)=%s reason=%s' % ((m, s), rec['reason']), flush=True)
@@ -259,6 +265,11 @@ def main():
             'all_orders_die_records': sum(
                 1 for r in rows if r['reason'] == 'all_admissible_orders_die_by_size'),
             'all_orders_die_distinct': len(distinct_all_die),
+            'residue_count_records': residue_records,
+            'residue_count_distinct': residue_distinct,
+            'residue_count_note': ('sum of phi(d) over the 215 survivor records is 131484; the '
+                                   'duplicate pair (17,827) contributes 6 order-7 residues twice, '
+                                   'so the 214 distinct primes carry 131478 canonical residues'),
             'duplicate_pair': [17, 827],
             'duplicate_note': ('(17,827) is a survivor in both the required (m in {1,5,17}) and '
                                'the optional (m <= 1001) frozen certificates, so it contributes '

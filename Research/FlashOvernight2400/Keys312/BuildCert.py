@@ -152,12 +152,18 @@ def main():
                                                      encoding='utf8')
     (HERE / 'Residual.json').write_text(json.dumps(residual, indent=1, sort_keys=True) + '\n',
                                         encoding='utf8')
-    summary = {'key': '(31,2)', 'status': 'PARTIAL', 'new_closures': len(closures),
-               'open_coordinates': sum(len(firsts[str(h)]['open']) for h in V.HS),
+    blocks = HERE / 'certs' / 'Blocks456_466.json'
+    summary = {'key': '(31,2)', 'status': 'NON_CLOSED',
+               'new_closures': len(closures),
+               'open_coordinates_before': sum(len(firsts[str(h)]['open']) for h in V.HS),
+               'open_coordinates_after': sum(len(firsts[str(h)]['open']) for h in V.HS) - len(closures),
                'direct_coordinates': sum(firsts[str(h)]['direct'] for h in V.HS),
                'floor_frozen': {str(h): firsts[str(h)]['floor_frozen'] for h in V.HS},
                'floor_arith': {str(h): firsts[str(h)]['floor_arith'] for h in V.HS},
-               'closed': [{k: v for k, v in c.items()} for c in closures]}
+               'closed': [{k: v for k, v in c.items()} for c in closures],
+               'shard': 'P31_I00000 unchanged (single open key)',
+               'blocks_456_466': json.loads(blocks.read_bytes()) if blocks.exists() else None,
+               'verify': 'python -I -S -B -X int_max_str_digits=0 Research/FlashOvernight2400/Keys312/Verify312.py'}
     (HERE / 'Summary.json').write_text(json.dumps(summary, indent=1) + '\n', encoding='utf8')
     print('closures', len(closures), flush=True)
     for c in closures:

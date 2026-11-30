@@ -36,6 +36,10 @@ def big_pool_book():
 
 
 def closed_record(f, h):
+    wp = H / 'Work' / f'bigpool_{f}_{h}.json'
+    if wp.exists():
+        d = json.loads(wp.read_bytes())
+        return d['roots'], [(int(q), int(z)) for q, z in d['owners']], int(d.get('head', 96)), 'bigpool'
     for path, src in ((H / 'growth48d.json', 'growth4'), (H / 'growth48c.json', 'growth3'),
                       (H / 'growth48b.json', 'growth2'), (H / 'growth48.json', 'growth1')):
         if path.exists():

@@ -180,7 +180,7 @@ class Cell:
             if piece == 1:
                 continue
             bits = piece.bit_length()
-            b = 3.0 if bits < 250 else (6.0 if bits < 450 else 10.0)
+            b = 8.0 if bits < 250 else (20.0 if bits < 500 else 45.0)
             found = find_factors(piece, budget=b)
             self.add_roots(found, added)
         return added[0]
