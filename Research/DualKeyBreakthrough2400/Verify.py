@@ -57,7 +57,10 @@ def main():
     assert (seven['status'] == 'PROVED_FULL_KEY') == (seven['thirdCellsRemaining'] == 0)
     assert one['highDoublePositive']['union'] == results['targets'][1]['remaining']
     assert one['highDoublePositive']['union'] == len(one['highDoublePositive']['cells'])
-    assert one['allAlphaScreening']['excluded'] + one['allAlphaScreening']['remaining'] == 27068
+    assert one['alphaOneScreening']['excluded'] + one['alphaOneScreening']['remaining'] == 27068
+    assert one['highDoublePositive']['union'] == 25, one['highDoublePositive']['union']
+    assert set(map(tuple, one['highDoublePositive']['cells'])) <= \
+           set(map(tuple, one['highDoublePositive']['cellSets']['retention16']))
     # The registered ledger must be exactly the frozen relation minus the new keys.
     led = json.loads((HERE/'OpenFrontier.json').read_text(encoding='utf8'))
     for field in ('ClosedShards', 'OpenShards', 'DistinctKeys', 'SingletonShards'):
@@ -65,11 +68,10 @@ def main():
                                                      'DistinctKeys': 'keys', 'SingletonShards': 'singleton'}[field]]
     assert [list(k) for k in led['NewFullKeys']] == frontier['newFullKeys']
     print('PASS frontier/results/ledger agree: %d new key(s), %d/%d closed, %d open keys, '
-          '7:34 %d/%d, 31:268 high %d cells, all-alpha %d/%d'
+          '7:34 %d/%d, 31:268 alpha>=5 %d cells (alpha=1 residual %d)'
           % (len(frontier['newFullKeys']), frontier['shardCounts']['closed'], 3072,
              frontier['shardCounts']['keys'], seven['thirdCellsRemaining'], seven['thirdCells'],
-             one['highDoublePositive']['union'], one['allAlphaScreening']['excluded'],
-             one['allAlphaScreening']['total']))
+             one['highDoublePositive']['union'], one['alphaOneScreening']['remaining']))
     return 0
 
 if __name__ == '__main__':

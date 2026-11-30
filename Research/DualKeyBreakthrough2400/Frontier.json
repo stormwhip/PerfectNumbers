@@ -411,7 +411,6 @@
      "21": 0,
      "25": 0
     },
-    "retention12Note": "V independently checked the 1/12 price-output side (25/2/1); the all-internal-source cost core is still running, so 25 is not yet a formal upper bound",
     "cellsByAlpha": {
      "5": [
       [
@@ -431,14 +430,6 @@
        4
       ],
       [
-       1,
-       5
-      ],
-      [
-       1,
-       6
-      ],
-      [
        2,
        1
       ],
@@ -455,10 +446,6 @@
        4
       ],
       [
-       2,
-       5
-      ],
-      [
        3,
        1
       ],
@@ -473,10 +460,6 @@
       [
        3,
        4
-      ],
-      [
-       3,
-       5
       ],
       [
        4,
@@ -491,10 +474,6 @@
        3
       ],
       [
-       4,
-       4
-      ],
-      [
        5,
        1
       ],
@@ -503,28 +482,12 @@
        2
       ],
       [
-       5,
-       3
-      ],
-      [
-       5,
-       4
-      ],
-      [
        6,
        1
       ],
       [
        6,
        2
-      ],
-      [
-       6,
-       3
-      ],
-      [
-       6,
-       4
       ],
       [
        7,
@@ -535,55 +498,19 @@
        2
       ],
       [
-       7,
-       3
-      ],
-      [
        8,
        1
       ],
       [
        8,
        2
-      ],
-      [
-       8,
-       3
       ],
       [
        9,
        1
       ],
       [
-       9,
-       2
-      ],
-      [
        10,
-       1
-      ],
-      [
-       10,
-       2
-      ],
-      [
-       11,
-       1
-      ],
-      [
-       12,
-       1
-      ],
-      [
-       12,
-       2
-      ],
-      [
-       13,
-       1
-      ],
-      [
-       14,
        1
       ]
      ],
@@ -593,15 +520,7 @@
        1
       ],
       [
-       1,
-       2
-      ],
-      [
        2,
-       1
-      ],
-      [
-       3,
        1
       ]
      ],
@@ -615,7 +534,7 @@
      "21": [],
      "25": []
     },
-    "union": 43,
+    "union": 25,
     "unionFrozen": 58,
     "alphaSet": [
      5,
@@ -640,14 +559,6 @@
       4
      ],
      [
-      1,
-      5
-     ],
-     [
-      1,
-      6
-     ],
-     [
       2,
       1
      ],
@@ -664,10 +575,6 @@
       4
      ],
      [
-      2,
-      5
-     ],
-     [
       3,
       1
      ],
@@ -682,10 +589,6 @@
      [
       3,
       4
-     ],
-     [
-      3,
-      5
      ],
      [
       4,
@@ -700,10 +603,6 @@
       3
      ],
      [
-      4,
-      4
-     ],
-     [
       5,
       1
      ],
@@ -712,28 +611,12 @@
       2
      ],
      [
-      5,
-      3
-     ],
-     [
-      5,
-      4
-     ],
-     [
       6,
       1
      ],
      [
       6,
       2
-     ],
-     [
-      6,
-      3
-     ],
-     [
-      6,
-      4
      ],
      [
       7,
@@ -744,55 +627,19 @@
       2
      ],
      [
-      7,
-      3
-     ],
-     [
       8,
       1
      ],
      [
       8,
       2
-     ],
-     [
-      8,
-      3
      ],
      [
       9,
       1
      ],
      [
-      9,
-      2
-     ],
-     [
       10,
-      1
-     ],
-     [
-      10,
-      2
-     ],
-     [
-      11,
-      1
-     ],
-     [
-      12,
-      1
-     ],
-     [
-      12,
-      2
-     ],
-     [
-      13,
-      1
-     ],
-     [
-      14,
       1
      ]
     ],
@@ -1204,11 +1051,113 @@
        14,
        1
       ]
+     ],
+     "retention12": [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       7,
+       2
+      ],
+      [
+       8,
+       1
+      ],
+      [
+       8,
+       2
+      ],
+      [
+       9,
+       1
+      ],
+      [
+       10,
+       1
+      ]
      ]
     },
     "rebatePath": "B/Rebate.py",
-    "retentionPath": "Theory/ReserveGrid16.json",
-    "verification": "V verified the 78->58 refund layer (per alpha 58/6/1/0/0/0); the 1/16 retention layer 58->43 (43/4/1/0/0/0) has the author double receipt (44730 windows, 475922 divisions, 0 open) and is marked CANDIDATE until V signs it"
+    "retentionPath": "Theory/ReserveGrid12.json",
+    "verification": "V signed three layers: the 78->58 refund (58/6/1/0/0/0) and the 1/16 retention 58->43 (43/4/1) by independent reverse CRT (44730 windows, 475922 divisions, zero deficit), and the 1/12 retention 43->25 (25/2/1) by a 116142-window / 233744671-division reverse-CRT run. 25 is the current residual of the alpha>=5 layer; the alpha=1 layer is a different case on the same (i,j) grid (24346 left)."
    },
    "eulerCutoff": {
     "R_1e8": 602,
@@ -1218,7 +1167,7 @@
    },
    "alphaOneDomain": "PR #19 register; 2251 double-positive coordinates are OLD exclusions, not a residual",
    "singleAxis": "thresholds i>=22 or j>=10 for alpha>=5 after 63 new cells",
-   "allAlphaScreening": {
+   "alphaOneScreening": {
     "total": 27068,
     "excluded": 2722,
     "frozenExcluded": 2251,
@@ -1226,7 +1175,7 @@
     "remaining": 24346,
     "sizeLayer": 2599,
     "windowLayerNet": 123,
-    "meaning": "at q<10^592: 2599 double-positive cells have 2m-1>=10^592 (lead-recomputed), plus 93 pre-sieved-empty windows and 30 order-windows (56 Fermat survivors, 0 survivors after the order test); 33 cells overlap the size class, so the union is 2722. It contains the frozen 2251 and the earlier 2412/2533/2566/2691 layers. Different filter from the alpha>=5 layer; still not added to it.",
+    "meaning": "ALPHA=1 ONLY. At q<10^592: 2599 double-positive cells have 2m-1>=10^592 (lead-recomputed), plus 93 pre-sieved-empty windows and 30 order-windows (56 Fermat survivors, 0 after the order test); 33 cells overlap the size class, so the union is 2722. It contains the frozen 2251 and the earlier 2412/2533/2566/2691 layers. It is NOT an all-alpha count.",
     "paths": [
      "Theory/OrderSlit.py",
      "Theory/OrderSlit.json",
@@ -1242,23 +1191,34 @@
     ]
    },
    "domainMap": {
-    "allAlphaDoublePositive": {
-     "excluded": 2722,
-     "remaining": 24346
+    "doublePositiveGrid": {
+     "total": 27068,
+     "meaning": "the same (i,j) grid carries both cases: for alpha>=5 only 25 cells survive (V signed 1/12), for alpha=1 24346 survive; the alpha=1 set contains the 25, so the surviving (i,j) count is 24346, never 25+24346"
+    },
+    "alphaGe5DoublePositive": {
+     "remaining": 25,
+     "byAlpha": {
+      "5": 25,
+      "9": 2,
+      "13": 1
+     },
+     "note": "contained in the alpha=1 residual; not added"
     },
     "alphaOneDoublePositive": {
+     "excluded": 2722,
      "remaining": 24346
     },
     "singleAxis": {
      "remaining": 369,
+     "highQuote": 20,
      "meaning": "(268,101) axes, envelope not per-alpha feasible count"
     },
     "origin": {
      "remaining": 1
     },
-    "allAlphaDistinctProjection": {
+    "distinctProjection": {
      "remaining": 24716,
-     "meaning": "(i,j) projection 24346+369+1; the alpha>=5 layer 58 is contained in the alpha=1 projection and must not be added again"
+     "meaning": "(i,j) projection 24346+369+1; the alpha>=5 layer is contained in the alpha=1 projection and is not added"
     },
     "frozenLayer": {
      "excluded": 2251,
@@ -1266,7 +1226,7 @@
     }
    },
    "origin": "(0,0) unresolved",
-   "note": "the 58 cells are one layer, not the whole key"
+   "note": "the alpha>=5 residual (25) is one layer of the key, and it is contained in the alpha=1 residual (24346)"
   }
  },
  "statusLegend": {

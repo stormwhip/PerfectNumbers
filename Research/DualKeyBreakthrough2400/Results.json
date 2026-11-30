@@ -223,10 +223,10 @@
       "excluded": 78,
       "total": 27068,
       "base": 26990,
-      "remaining": 43,
+      "remaining": 25,
       "remainingByAlpha": {
-        "5": 43,
-        "9": 4,
+        "5": 25,
+        "9": 2,
         "13": 1,
         "17": 0,
         "21": 0,
@@ -257,11 +257,39 @@
         "note": "contains the frozen 2251 and the earlier 2412/2533 layers; the 121/95 windows are not added again"
       },
       "domainMap": {
-        "alphaOneDoublePositive": 24377,
-        "singleAxis": 369,
-        "origin": 1,
-        "allAlphaDistinctProjection": 24747,
-        "meaning": "the alpha>=5 layer 58 is contained in the alpha=1 (i,j) projection; lines must not be added"
+        "doublePositiveGrid": {
+          "total": 27068,
+          "meaning": "the same (i,j) grid carries both cases: for alpha>=5 only 25 cells survive (V signed 1/12), for alpha=1 24346 survive; the alpha=1 set contains the 25, so the surviving (i,j) count is 24346, never 25+24346"
+        },
+        "alphaGe5DoublePositive": {
+          "remaining": 25,
+          "byAlpha": {
+            "5": 25,
+            "9": 2,
+            "13": 1
+          },
+          "note": "contained in the alpha=1 residual; not added"
+        },
+        "alphaOneDoublePositive": {
+          "excluded": 2722,
+          "remaining": 24346
+        },
+        "singleAxis": {
+          "remaining": 369,
+          "highQuote": 20,
+          "meaning": "(268,101) axes, envelope not per-alpha feasible count"
+        },
+        "origin": {
+          "remaining": 1
+        },
+        "distinctProjection": {
+          "remaining": 24716,
+          "meaning": "(i,j) projection 24346+369+1; the alpha>=5 layer is contained in the alpha=1 projection and is not added"
+        },
+        "frozenLayer": {
+          "excluded": 2251,
+          "remaining": 24817
+        }
       },
       "eulerCutoff": {
         "R_1e8": 602,

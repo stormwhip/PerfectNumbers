@@ -6,7 +6,7 @@ from itertools import product
 from math import lcm
 @cache
 def price(q,cap,H):
-    P=398581;w1=2;w2=2 if (q-1)%3==0 else 4;X=3**6*1093**2*P**H;fix={3,1093,P,q};c1=H-1;c2=cap;budget=B//X;total=floor10(F(budget));groups=[];hm=budget.bit_length();smax=0
+    P=398581;w1=2;w2=2;X=3**6*1093**2*P**H;fix={3,1093,P,q};c1=H-1;c2=cap;budget=B//X;total=floor10(F(budget));groups=[];hm=budget.bit_length();smax=0
     while q**(smax+1)<=hm+1:smax+=1
     # Both targets are small relative to exponent caps except q may have length shift. q may divide some o_P (e.g. 73), in which case multiplying lcm by q overcounts a budget; remove such q from the length shift charge, allowing its full share as a loss for each participating P row. Instead use the fully general frozen price() routine (its genuine rows and actual lengths handle all overlaps).
     # For using a fictitious max exponent for q not actually fixed, validate interval by adding q only as TARGET in the bank, not using its exact sigma row to limit flow or search. Implement its threshold search below directly.
@@ -59,11 +59,13 @@ def price(q,cap,H):
 def run(h):
     z=json.loads((H/f'HighTwo-{h}.json').read_bytes());l={int(a):qs for a,qs in z['above_small_survivors'].items()};P=398581;X=3**6*1093**2*P**h;qs=sorted({q for v in l.values() for q in v});Q={};
     for q in qs:
+        if q>100 or q==5:Q[q]=(0,F(1));continue
         cap=max(a for a,v in l.items() if q in v);w,U=price(q,cap,h);Q[q]=(w,U);print('q',q,'w',w,'Ufloor',floor10(U),flush=True)
     left={}
     for a,ls in l.items():
         for q in ls:
             w,U=Q[q];g=vp(sig(q,a),P);assert vp(sig(P,h),q)==0
+            if w==0:left.setdefault(a,[]).append(q);continue
             if X*q**(a*(w+1))*P**(2*(h-1-g))<=B*U:left.setdefault(a,[]).append(q)
     print('h',h,'ceiling',max([225,*left]),'remain',left,flush=True);return left
 if __name__=='__main__':assert __debug__;sys.set_int_max_str_digits(0);h=int(sys.argv[1]);r=json.loads(json.dumps(run(h)));path=H/f'HighJoint-{h}.json';

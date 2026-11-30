@@ -82,47 +82,53 @@ def thirty_one():
                     refundByAlpha=sizes,
                     retention16ByAlpha={k: len(v) for k, v in stacked16.items()},
                     retention12ByAlpha={k: len(v) for k, v in stacked12.items()},
-                    retention12Note='V independently checked the 1/12 price-output side (25/2/1); '
-                                    'the all-internal-source cost core is still running, so 25 is not '
-                                    'yet a formal upper bound',
-                    cellsByAlpha={k: [list(t) for t in v] for k, v in stacked16.items()},
-                    union=43, unionFrozen=58, alphaSet=[5, 9, 13], cells=[list(t) for t in union16],
+                    cellsByAlpha={k: [list(t) for t in v] for k, v in stacked12.items()},
+                    union=25, unionFrozen=58, alphaSet=[5, 9, 13], cells=[list(t) for t in union12],
                     cellSets={'refund': [list(t) for t in union],
-                              'retention16': [list(t) for t in union16]},
+                              'retention16': [list(t) for t in union16],
+                              'retention12': [list(t) for t in union12]},
                     rebatePath='B/Rebate.py',
-                    retentionPath='Theory/ReserveGrid16.json',
-                    verification='V verified the 78->58 refund layer (58/6/1/0/0/0) and the 1/16 '
-                                 'retention layer 58->43 (43/4/1/0/0/0) with an independent reverse-CRT '
-                                 'run: 44730 effective windows, 475922 actual divisions, zero deficit. '
-                                 'The 1/12 layer 25/2/1 has only its coordinate side verified; its '
-                                 'internal-source cost core is still running, so 25 stays CANDIDATE.',
+                    retentionPath='Theory/ReserveGrid12.json',
+                    verification='V signed three layers: the 78->58 refund (58/6/1/0/0/0) and the '
+                                 '1/16 retention 58->43 (43/4/1) by independent reverse CRT (44730 '
+                                 'windows, 475922 divisions, zero deficit), and the 1/12 retention '
+                                 '43->25 (25/2/1) by a 116142-window / 233744671-division reverse-CRT '
+                                 'run. 25 is the current residual of the alpha>=5 layer; the alpha=1 '
+                                 'layer is a different case on the same (i,j) grid (24346 left).'),
                 eulerCutoff={'R_1e8': 602, 'R_1e10': 599, 'R_1e11': 598,
                              'meaning': 'q>max(A,C) implies q<10^602 (frozen), 10^598 with 1e11 roughness'},
                 alphaOneDomain='PR #19 register; 2251 double-positive coordinates are OLD exclusions, not a residual',
                 singleAxis='thresholds i>=22 or j>=10 for alpha>=5 after 63 new cells',
-                allAlphaScreening=dict(
+                alphaOneScreening=dict(
                     total=27068, excluded=2722, frozenExcluded=2251, netNew=471,
                     remaining=24346, sizeLayer=2599, windowLayerNet=123,
-                    meaning='at q<10^592: 2599 double-positive cells have 2m-1>=10^592 (lead-recomputed), '
-                            'plus 93 pre-sieved-empty windows and 30 order-windows (56 Fermat survivors, '
-                            '0 survivors after the order test); 33 cells overlap the size class, so the '
-                            'union is 2722. It contains the frozen 2251 and the earlier 2412/2533/2566/2691 '
-                            'layers. Different filter from the alpha>=5 layer; still not added to it.',
+                    meaning='ALPHA=1 ONLY. At q<10^592: 2599 double-positive cells have 2m-1>=10^592 '
+                            '(lead-recomputed), plus 93 pre-sieved-empty windows and 30 order-windows '
+                            '(56 Fermat survivors, 0 after the order test); 33 cells overlap the size '
+                            'class, so the union is 2722. It contains the frozen 2251 and the earlier '
+                            '2412/2533/2566/2691 layers. It is NOT an all-alpha count.',
                     paths=['Theory/OrderSlit.py', 'Theory/OrderSlit.json', 'Theory/PowerCofactor.py',
                            'Theory/JoinedCut.py', 'Theory/WholeGrid.py', 'Theory/WholeGrid.json',
                            'V/OrderCheck.py', 'V/SizeGrid.py', 'V/PowerCheck.py', 'V/JoinCheck.py',
                            'V/Window592.json']),
                 domainMap=dict(
-                    allAlphaDoublePositive=dict(excluded=2722, remaining=24346),
-                    alphaOneDoublePositive=dict(remaining=24346),
-                    singleAxis=dict(remaining=369, meaning='(268,101) axes, envelope not per-alpha feasible count'),
+                    doublePositiveGrid=dict(total=27068,
+                                            meaning='the same (i,j) grid carries both cases: for alpha>=5 '
+                                                    'only 25 cells survive (V signed 1/12), for alpha=1 '
+                                                    '24346 survive; the alpha=1 set contains the 25, so the '
+                                                    'surviving (i,j) count is 24346, never 25+24346'),
+                    alphaGe5DoublePositive=dict(remaining=25, byAlpha={'5': 25, '9': 2, '13': 1},
+                                                note='contained in the alpha=1 residual; not added'),
+                    alphaOneDoublePositive=dict(excluded=2722, remaining=24346),
+                    singleAxis=dict(remaining=369, highQuote=20,
+                                    meaning='(268,101) axes, envelope not per-alpha feasible count'),
                     origin=dict(remaining=1),
-                    allAlphaDistinctProjection=dict(remaining=24716,
-                                                    meaning='(i,j) projection 24346+369+1; the alpha>=5 '
-                                                            'layer 58 is contained in the alpha=1 projection '
-                                                            'and must not be added again'),
+                    distinctProjection=dict(remaining=24716,
+                                            meaning='(i,j) projection 24346+369+1; the alpha>=5 layer is '
+                                                    'contained in the alpha=1 projection and is not added'),
                     frozenLayer=dict(excluded=2251, remaining=24817)),
-                origin='(0,0) unresolved', note='the 58 cells are one layer, not the whole key')
+                origin='(0,0) unresolved', note='the alpha>=5 residual (25) is one layer of the key, and '
+                                                'it is contained in the alpha=1 residual (24346)')
 
 def main():
     target = seven()
@@ -151,12 +157,12 @@ def main():
         path.write_text(text, encoding='utf8')
     plain = json.loads(json.dumps(obj))       # tuples become lists
     assert json.loads(path.read_text(encoding='utf8')) == plain, 'Frontier.json is stale'
-    print('Frontier: %d new keys, %d/%d closed; 7:34 residual %d/%d; 31:268 high %d, all-alpha %d/%d'
+    print('Frontier: %d new keys, %d/%d closed; 7:34 residual %d/%d; 31:268 alpha>=5 %d, alpha=1 %d/%d'
           % (len(full), obj['shardCounts']['closed'], 3072,
              obj['targetKeys']['7,34']['thirdCellsRemaining'], obj['targetKeys']['7,34']['thirdCells'],
              obj['targetKeys']['31,268']['highDoublePositive']['union'],
-             obj['targetKeys']['31,268']['allAlphaScreening']['excluded'],
-             obj['targetKeys']['31,268']['allAlphaScreening']['total']))
+             obj['targetKeys']['31,268']['alphaOneScreening']['excluded'],
+             obj['targetKeys']['31,268']['alphaOneScreening']['total']))
 
 if __name__ == '__main__':
     assert __debug__
