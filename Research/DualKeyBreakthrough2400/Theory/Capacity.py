@@ -60,4 +60,7 @@ def audit(f,cap=300000,box_mode=False,cross_mode=False,section=(0,1)):
  return result
 if __name__=='__main__':
  assert __debug__;f=int(sys.argv[1]);z=audit(f,box_mode='--boxes' in sys.argv,cross_mode='--cross' in sys.argv);print({k:(len(v) if k=='deferred' else v) for k,v in z.items()},flush=True);print('max misses',[(a[0],a[1],a[2],len(a[3]),min(a[-2:])) for a in sorted(z['deferred'],key=lambda a:-min(a[-2:]))[:5]])
- if '--record' in sys.argv:assert not z['deferred'];(H/f'Capacity{f}.json').write_text(json.dumps(z,indent=1)+'\n',encoding='utf8')
+ path=H/f'Capacity{f}.json'
+ if '--record' in sys.argv:assert not z['deferred'];path.write_text(json.dumps(z,indent=1)+'\n',encoding='utf8')
+ elif path.exists():assert json.loads(path.read_bytes())==z or ('--cross' in sys.argv and json.loads(path.read_bytes())['completed']==z['completed'] and not z['deferred'])
+ else:assert not z['deferred'], 'research only: unresolved windows cannot establish a reserve'
