@@ -48,6 +48,7 @@ LEDGER_CREDITS = {
     'Research/UnifiedEvening2400/OpenFrontier.json': ('GPT 6.2 Astra', 2, 'Proof.md'),
     'Research/Root19x358/OpenFrontier.json': ('Codex', 1, 'Proof.md'),
     'Research/JointFrontier2400/OpenFrontier.json': ('GPT 6.2 Astra', 1, 'Proof.md'),
+    'Research/Conserved2400/OpenFrontier.json': ('GPT 6.2 Astra', 1, 'Report.md'),
 }
 
 

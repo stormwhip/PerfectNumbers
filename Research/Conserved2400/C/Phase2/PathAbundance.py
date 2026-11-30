@@ -8,7 +8,7 @@ from EmitGraph import emitgraph
 def ancestry(n,mode,mask=None,extra=(),head=30):
  rows,T=state_rows()[n];rows=rows+list(extra);pres=[] if mask is None else [z for j,z in enumerate(SM) if mask>>j&1];absent=[] if mask is None else [z for z in SM if z not in pres];st=C.State(rows,present=pres,absent=absent)
  if st.conflict:return 'conflict',None
- vs,edges,ck=emitgraph(mode);rs,ed0=graph(st,vs,edges,T);rs=sorted((set(rs)|set(pres))-set(st.rows));bad=set(st.rows)|set(st.bad);adj=defaultdict(list);kids=defaultdict(list)
+ vs,edges,ck=emitgraph(mode) if type(mode)==int else emitgraph(int(mode[4:]),'brace' if mode.startswith('brac') else 'special' if mode.startswith('spec') else True);rs,ed0=graph(st,vs,edges,T);rs=sorted((set(rs)|set(pres))-set(st.rows));bad=set(st.rows)|set(st.bad);adj=defaultdict(list);kids=defaultdict(list)
  for a,b in edges:
   if a not in bad and b not in bad:adj[b].append(a)
  seen=set(rs);queue=rs[:];ed=[]

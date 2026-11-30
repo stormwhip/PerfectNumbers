@@ -6,14 +6,14 @@ from math import prod,gcd
 sys.path.insert(0,str(Path(__file__).resolve().parent));from EmitGraph import *
 from EulerResidue import minq
 
-def trace(n,level=True,plain=False):
+def trace(n,level=True,plain=False,head=24):
  st=C.State(state_rows()[n][0]);T=state_rows()[n][1];vs,edges,ck=emitgraph(level);rs,ed=graph(st,vs,edges,T);kids=defaultdict(list);pool=prod(st.rows)*prod(set(rs)|{a for a,b in ed});
  for a,b in ed:kids[b].append(a)
  h0={z:V(st.D,z) for z in rs};c=486-V(st.S,p);d=st.rows[t]-V(st.S,t);Q=B**8 if plain else 2*T-1;fs={}
  @cache
  def node(z,h):
   f=h+h%2;best=B+1;choice=[]
-  for _ in range(24):
+  for _ in range(head):
    if z**f>=best:break
    y=sig(z,f);a,b,ok=vm(z,f)
    if ok and a<=c and b<=d:

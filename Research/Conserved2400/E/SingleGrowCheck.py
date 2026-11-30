@@ -18,6 +18,6 @@ def check(h):
    if p in free and p not in used:ed.append((p,z));used.add(p);fr.append(p)
  hd=d['head'];ed+=d['extra'];ck=A.cache(A.Recheck(A.old['ecpp']|don['ecpp']|json.loads((H/'NextChains.json').read_bytes())|d['ecpp'],A.old['pocklington']).prime);A.C.validate_forest(s,rt,ed,hd,ck);a=A.C.Forest(s,rt,ed,hd).lower()[0];b=A.exact_absence_bound(P,rt,ed,hd,s.bad,A.B);assert min(a,b)>A.B;print('PASS j6 v3',h,len(str(a))-1,len(str(b))-1,flush=True)
 if __name__=='__main__':
- assert __debug__;configure('NextBank.json','NextChains.json');hs=sorted(int(p.stem.split('-')[-1]) for p in H.glob('Growth-712-*.json'));orig=baseline()[6];assert set(hs)<=set(orig)
+ assert __debug__;configure('NextBank.json','NextChains.json');hs=list(map(int,sys.argv[1:])) if len(sys.argv)>1 else sorted(int(p.stem.split('-')[-1]) for p in H.glob('Growth-712-*.json'));orig=baseline()[6];assert set(hs)<=set(orig)
  for h in hs:check(h)
  print('RESIDUAL j6',sorted(set(orig)-set(hs)),flush=True)

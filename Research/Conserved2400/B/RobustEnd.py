@@ -25,11 +25,13 @@ class Model:
   if path not in Z.NameToInfo:path=f'next970/nforests/{cell}-0.json'
   if path in Z.NameToInfo:ow=dict(json.loads(Z.read(path))['ow'])
   else:ow={t:int(p) for p,ls in ((c['forest'] or {}).get('edges') or {}).items() for t in ls}
-  if mode in ('merge','new'):
+  if mode in ('merge','new','bank'):
    for name in sorted(n for n in Z.namelist() if n.startswith('next970/nforests/') and n.endswith('.json')):
     for t,p in json.loads(Z.read(name))['ow']:ow.setdefault(t,p)
-  if mode=='new':
+  if mode in ('new','bank'):
    for t,p in json.loads((HERE/('Extra11.json' if cell==11 else 'Extra4.json')).read_bytes()):ow.setdefault(t,p)
+  if mode=='bank':
+   for t,ps in json.loads((HERE/'Bank.json').read_bytes()):ow.setdefault(t,ps[0])
   self.opt={p for p in sp if 3<p<=top and forbid%p and p not in roots};self.roots=roots+sorted(self.opt);todo=list(self.roots);live=set(todo);assert len(live)==len(todo) and all(prime(p) and A%p and p<Q and nosource(p) for p in todo)
   kids=defaultdict(list);self.edges=defaultdict(list)
   for t,p in ow.items():

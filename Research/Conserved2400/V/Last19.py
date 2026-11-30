@@ -1,5 +1,5 @@
 """Separate rerooting and support-cube checker for the last 19 cells of f24, from E's documented prior scope."""
-import json
+import json,sys
 from pathlib import Path
 from fractions import Fraction as F
 from itertools import product
@@ -24,7 +24,12 @@ def run(rows,split=False):
 
 def main():
     first=[(7,34),(T,24)];ds,tail=domain(first,Q);assert len(ds)==20 and tail==63
-    for e in (4,6):run(first+[(Q,e)])
-    for k in (4,12,16,18,22,28,30):run(first+[(Q,1),(R,k)],split=k in (4,18,22))
+    if '--all' in sys.argv:
+        for e in sorted(ds-{1}):run(first+[(Q,e)])
+        children,tailR=domain(first+[(Q,1)],R);assert len(children)==48 and tailR==195
+        for k in sorted(children):run(first+[(Q,1),(R,k)],split=True)
+    else:
+        for e in (4,6):run(first+[(Q,e)])
+        for k in (4,12,16,18,22,28,30):run(first+[(Q,1),(R,k)],split=k in (4,18,22))
 if __name__=='__main__':
-    assert __debug__;main()
+    assert __debug__;sys.set_int_max_str_digits(0);main()

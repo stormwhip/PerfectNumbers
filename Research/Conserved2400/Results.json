@@ -2,12 +2,13 @@
   "baselineCommit": "144dad248cf17788bc013cd6beff6b123790b1ba",
   "status": "INCOMPLETE_FRONTIER",
   "baselineLedger": "../JointFrontier2400/OpenFrontier.json",
-  "newFullKeys": [],
-  "newClosedShards": [],
-  "counts": {"closed":3035,"open":37,"keys":46,"singleton":29,"links":50},
+  "newFullKeys": [[7,906]],
+  "newClosedShards": ["P7_I00154"],
+  "counts": {"closed":3036,"open":36,"keys":45,"singleton":28,"links":49},
+  "wholeKeyEvidence": [{"agent":"A+F+lead","target":[7,906],"scope":"19 absent; all canonical completions, all Euler positions, 3 present or absent","status":"proved","lemma_ids":["COLOR7","RECIP","FOREST"],"newly_excluded":[[7,906]],"remaining":[],"proof_path":"A/Full.md","certificate_path":"A/Full.py","verification_path":"V/Key906.py","reusable":true}],
   "scopedMetrics": [
-    {"label":"7:486 · PR19 后的有序格","removed":136,"total":538,"unit":"格","scope":"经两种实现完整复验的阶段一下界；不计入闭片"},
+    {"label":"7:486 · PR19 后的有序格","removed":536,"total":538,"unit":"格","scope":"余 (2,2)、(2,30)；不计入闭片"},
     {"label":"3:856 · PR19 后的深度","removed":17,"total":98,"unit":"层","scope":"759–856 中，759–775 两个发射位置、全部乘子已排；更深子域另列"},
-    {"label":"7:34 · PR19 后的首值","removed":1,"total":6,"unit":"首","scope":"完整排 v(77192844961)=24；不是完整精确键"}
+    {"label":"7:34 · PR19 后的首值","removed":3,"total":6,"unit":"首","scope":"完整排 v(77192844961)=4、6、24；不是完整精确键"}
   ]
 }

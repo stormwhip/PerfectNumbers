@@ -41,4 +41,5 @@ def calc(k,w,detail=False,pattern='Ordnet160'):
  print('k/w',k,w,'external coloured premium >10^',f,'min root',roots[L.index(U)],flush=True);return U
 if __name__=='__main__':
  if not __debug__:raise SystemExit('requires assertions')
- run(160);calc(8,7)
+ run(160);budget=int(sys.argv[1]) if len(sys.argv)>1 else 360
+ assert calc(8,7,pattern=f'Color{budget}')>10**budget

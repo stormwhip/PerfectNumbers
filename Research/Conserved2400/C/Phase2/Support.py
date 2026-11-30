@@ -8,12 +8,12 @@ SM=(3,5,11,13);HEAD=24
 @cache
 def cheap(z,f,bad):return all(sig(z,f)%q for q in bad)
 
-def supported(n,pres,absent,mode='plus',head=HEAD,weights=(),extra=(),refine=False,tariffs=(),exactloss=False,owner=False,anon=False,plain=False):
+def supported(n,pres,absent,mode='plus',head=HEAD,weights=(),extra=(),refine=False,tariffs=(),exactloss=False,owner=False,anon=False,plain=False,floors=None,checkcaps=False):
  rows,T=state_rows()[n];rows=rows+list(extra);st=C.State(rows,present=pres,absent=absent)
  if st.conflict:return 'conflict',None,None
- if mode.startswith('mask'):
+ if mode.startswith(('mask','spec')):
   from EmitGraph import emitgraph
-  vs,edges,ck=emitgraph(int(mode[4:]),True)
+  vs,edges,ck=emitgraph(int(mode[4:]),'special' if mode.startswith('spec') else True)
  elif mode in ('emit','emitplus','trace') or mode.startswith('loop'):
   from EmitGraph import emitgraph
   vs,edges,ck=emitgraph(int(mode[4:]) if mode.startswith('loop') else 'trace' if mode=='trace' else mode=='emitplus')
@@ -36,18 +36,19 @@ def supported(n,pres,absent,mode='plus',head=HEAD,weights=(),extra=(),refine=Fal
  if owner:
   from GreedyGraph import assign
   ed=assign(rs,edges,ban);labels=set(rs)|{a for a,b in ed}
- C.validate_forest(st,rs,ed,head,ck);assert all(z%4!=1 or (z+1)%T for z in labels);h0={z:max(1,V(st.D,z)) for z in rs};amin={z:h+h%2 for z,h in h0.items()}
+ C.validate_forest(st,rs,ed,head,ck);assert all(z%4!=1 or (z+1)%T for z in labels);floors=floors or {};assert set(floors)<=set(rs);h0={z:max(1,V(st.D,z),floors.get(z,0)) for z in rs};amin={z:h+h%2 for z,h in h0.items()}
  # mandatory odd target abundance also for all activated children, checked in local alternatives below
  aa=st.S*prod(sig(z,f) for z,f in amin.items());bb=st.X*prod(z**f for z,f in amin.items());
  if aa>2*bb:return 'abund',None,None
  kids=defaultdict(list)
  for a,b in ed:kids[b].append(a)
  cp=486-V(st.S,p);ct=st.rows[t]-V(st.S,t);M=p**cp*t**ct;assert V(st.S,s)==1
- pool=prod(st.rows)*prod(labels);bad=tuple(st.bad)+(s,);U=E.basic()
+ pool=prod(st.rows)*prod(labels);bad=tuple(st.bad)+(s,);U=E.basic();caps=[r**(h+1-V(st.S,r)) for r,h in extra] if checkcaps and extra else []
  @cache
  def opts(z,f):
   y=sig(z,f);a,b,ok=vm(z,f)
   if not ok or not cheap(z,f,bad) or a>cp or b>ct:return None
+  if any(y%mod==0 for mod in caps):return None
   hs=[(j,V(y,j)) for j in kids[z] if y%j==0];num,den=aa,bb
   if z in amin:num*=z**amin[z];den*=sig(z,amin[z])
   num*=y;den*=z**f

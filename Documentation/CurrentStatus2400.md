@@ -2,7 +2,7 @@
 
 ## 2026-11-30 下午：联合供给与剩余域
 
-[分域进展及证据](../Research/Conserved2400/Report.md)基于合并 PR #19 后的 `144dad2`。整键与整片继续以[双向核对的基线](../Research/Conserved2400/V/Baseline.json)为准。局部有序格、真实首指数、Euler 深度在[研究结果](../Research/Conserved2400/Results.json)分栏展示，不跨域求和。
+[分域进展及证据](../Research/Conserved2400/Report.md)基于合并 PR #19 后的 `144dad2`。新增完整键 [(7,906)](../Research/Conserved2400/A/Full.md)，唯一新增闭片 `P7_I00154`。从[冻结基线](../Research/Conserved2400/V/Baseline.json)逐边相减得[3036/3072 闭合，36 开放，45 键，28 单键片，49 关联](../Research/Conserved2400/OpenFrontier.json)。局部有序格、真实首指数、Euler 深度在[研究结果](../Research/Conserved2400/Results.json)分栏展示，不跨域求和。
 
 ## 2026-11-30：联合前沿，完整排除 $(19,432)$
 

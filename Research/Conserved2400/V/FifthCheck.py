@@ -12,11 +12,13 @@ H=Path(__file__).resolve().parent.parent/'A';A=(7**907-1)//6
 @cache
 def certs():return json.loads((H/'prime.json').read_bytes())
 @cache
+def eccerts():return json.loads((H/'ec.json').read_bytes())
+@cache
 def prime(n):
     if n==2:return True
     if n>=2**64 and str(n) not in certs():
         old=Path(__file__).resolve().parents[2]/'RootFiveNext';sys.path.insert(0,str(old));from PrimeCheck import level
-        ec=json.loads((H/'ec.json').read_bytes());k=n
+        ec=eccerts();k=n
         for st in ec[str(n)]:assert st[0]==k;k=level(*st)
         return k<n and prime(k)
     if n>=2**64:

@@ -41,6 +41,7 @@ def costq(q,cap):
 
 def run(e):
     Z0=(31**(e+1)-1)//30;L=31**e*Z0;aold={456:357,466:345}[e];res={};ps=[q for q in range(5,1500,4) if all(q%k for k in range(2,isqrt(q)+1))]
+    assert gcd(e+1,Z0)==1 and all(Z0%k for k in range(1+2*(e+1),10**8+1,2*(e+1))) and all(Z0%q for q in ps)
     r=list(range(1,31));m=31
     for cap in range(1,20):
         r=[x+m*(-((pow(x,30,31*m)-1)//m)*pow(30*pow(x,29,31),-1,31)%31) for x in r];m*=31
@@ -74,5 +75,5 @@ def run(e):
                 if 31**e*q**((1+wgt)*a)>B*loss:continue
             ok.append(q)
         res[a]=ok
-    print(e,[(a,p) for a,p in res.items() if p][-15:], 'first strictly excluded tail',1+max([a for a in range(201,aold+1,4) if res.get(a,[1])]+[197]),'rows',len(res))
+    last=max([a for a in range(201,aold+1,4) if res.get(a,[1])]+[197]);print(e,[(a,p) for a,p in res.items() if p][-15:], 'largest retained',last,'rows',len(res));return last
 if __name__=='__main__':assert __debug__;run(456);run(466)

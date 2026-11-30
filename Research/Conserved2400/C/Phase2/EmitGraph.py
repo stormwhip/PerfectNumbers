@@ -14,6 +14,10 @@ def emitgraph(extended=False,maskbank=False):
    pk=json.loads((HERE/f'LoopEC{i}.json').read_bytes());ec.update(pk['ec']);extra+=list(map(tuple,pk['edges']))
  if maskbank:
   pk=json.loads((HERE/'MaskEC.json').read_bytes());ec.update(pk['ec']);extra+=list(map(tuple,pk['edges']))
+ if maskbank in ('special','brace'):
+  pk=json.loads((HERE/'M230EC.json').read_bytes());ec.update(pk['ec']);extra+=list(map(tuple,pk['edges']))
+ if maskbank=='brace':
+  pk=json.loads((HERE/'BraceEC.json').read_bytes());ec.update(pk['ec']);extra+=list(map(tuple,pk['edges']))
  @cache
  def ck(n):
   if str(n) not in ec:return old(n)

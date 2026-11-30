@@ -4,7 +4,7 @@ import sys,json
 sys.path.insert(0,str(Path(__file__).resolve().parent));from Support import *
 from EmitGraph import emitgraph
 
-def graphmode(mode):return emitgraph('trace' if mode=='trace' else int(mode[4:]),mode.startswith('mask'))
+def graphmode(mode):return emitgraph('trace' if mode=='trace' else int(mode[4:]),'special' if mode.startswith('spec') else mode.startswith('mask'))
 def sample(n,z,mode,extra=(),pres=(),absent=()):
  rows,T=state_rows()[n];rr=rows+list(extra);st=C.State(rr,present=pres,absent=absent);vs,ee,ck=graphmode(mode);assert z in vs and ck(z) and z not in st.rows and (st.D%z==0 or z in pres) and (z%4!=1 or (z+1)%T);v=V(st.D,z);h=max(v,1);f=h+h%2;leaf={};
  while st.base*z**(f-v)<=B:

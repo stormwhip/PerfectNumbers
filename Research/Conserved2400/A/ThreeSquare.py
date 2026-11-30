@@ -23,7 +23,8 @@ def bs(A,l,h,z,P,a,c,W):
  return nsmall((high-b)//(step*z)+1,P,delta,offs,W)>0
 
 def scan(s,c):
- # c=0 external or c=1,2 exact multiplicity. No other c possible at s>=123.
+ # c=0 external or c=1,2 exact multiplicity; h=2 forces this globally for s>=116.
+ assert 116<=s<=679 and c in (0,1,2)
  Y=7**s;Q=2*Y-1;out=[];cnt=0
  for j in range(130,min(906-s,254 if c else 906)+1):
   z=7**j;M=min(Y,z);kk=10**111*49**s
@@ -44,9 +45,12 @@ def scan(s,c):
   if W<=0:continue
   for a in roots(j):
    # An interior r has ord_r(7)=907 odd. By reciprocity and (r/7)=+1, r=1 mod4; thus 1 mod3628.
-   step=3628 if c else 2;r=a+z*(((1-a)*pow(z,-1,step))%step);lo=max(r, isqrt((2*Q*z-1)//3)+1, C*z+1 if c else 7**(j-2));
+   step=3628 if c else 2;r=a+z*(((1-a)*pow(z,-1,step))%step);lo=max(r, isqrt((2*Q*z-1)//3)+1, C*z+1 if c else max(1,z//762));
    if lo>H:continue
    u=(r*r+r+1)//z;b=(-u)%M;d=(-step*(2*r+1))%M;hit=False
+   first=max(0,(lo-r+step*z-1)//(step*z));last=(H-r)//(step*z)
+   # Safe fast rejection before dyadic subdivision; same window and a superset of all its bands.
+   if first>last or not nsmall(last-first+1,M,d,(b+d*first)%M,W):continue
    while lo<=H:
     hi=min(lo*2-1,H);m0=max(0,(lo-r+step*z-1)//(step*z));m1=(hi-r)//(step*z);w0=min(W,(hi*hi+hi+1)//(Q*z));cnt+=1
     if w0 and m1>=m0 and nsmall(m1-m0+1,M,d,(b+d*m0)%M,w0) and (not c or bs(A,lo,hi,z,M,a,c,w0)):
@@ -58,3 +62,6 @@ if __name__=='__main__':
  if not __debug__:raise SystemExit('requires asserts')
  for c in (map(int,sys.argv[3:]) if len(sys.argv)>3 else range(3)):
   rows={s:scan(s,c)[1] for s in range(int(sys.argv[1]),int(sys.argv[2])+1)};live=[s for s in rows if rows[s]];print('h2 mult',c,'srange', (min(live),max(live)) if live else None,'pairs',sum(map(len,rows.values())),flush=True)
+  if live:
+   print('nonempty necessary cells',[(s,rows[s]) for s in live],flush=True)
+   raise ValueError('Nonempty cells require another argument')

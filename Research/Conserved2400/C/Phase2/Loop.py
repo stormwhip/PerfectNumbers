@@ -12,7 +12,7 @@ def query():
  cells=prior();old={k for f in [*(HERE.glob('LoopDB*.json')),*(HERE/k for k in ('PublicHints.json','EmitHints.json','NextHints.json','TraceDB.json'))] if f.name!=f'LoopDB{rnd}.json' for k in json.loads(f.read_bytes())};cnt=Counter()
  for n in cells:
   for plain in (False,True):
-   for z,j,h in trace(n,level,plain):
+   for z,j,h in trace(n,level,plain,96 if rnd>=19 else 24):
     if h>=2 and z.bit_length()*j<4800 and f'{z}:{j}' not in old:cnt[z,j]+=min(350,h)
  fn=HERE/f'LoopDB{rnd}.json';db=json.loads(fn.read_bytes()) if fn.exists() else {};ses=requests.Session();print('round',rnd,'unfiltered targets',len(cnt),flush=True)
  for z,d in sorted(cnt,key=lambda k:(-cnt[k],k))[:450]:
