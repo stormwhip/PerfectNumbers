@@ -1,0 +1,6 @@
+{"scope":"19:432","result":"12/12 independently closed on inherited first frontier; complete canonical key with the cited historical reductions","evidence":["Entry.py","VerifyFixed.py","Audit432.py","Report.md"]}
+{"scope":"7:906","result":"Euler exponent <=5 on historical <=21 and interior <=9 baseline; not a key closure","evidence":["Entry.py","Audit7.py","Audit9.py","Report.md"]}
+{"scope":"31:268,3229^102","result":"27 additional high-Euler axis cells versus cited baseline","evidence":["VerifyAxis.py","Report.md"]}
+{"scope":"3:856 E3","result":"724..758 excluded on both emitter placements; assumes historical primitive and roughness bounds","evidence":["AuditE3.py","Report.md","Formal.md"]}
+{"scope":"7:486","result":"independent programs confirm (6,50), (44,24); weighted cut lemma checked independently","evidence":["Audit650.py","Report.md","Formal.md"]}
+{"scope":"Zhu-Li V14 label pools","result":"conditional exponent<=55 caps independently established, floors 209 and 576; does not verify global syntax coverage","evidence":["FinitePool.py","Formal.md"]}
