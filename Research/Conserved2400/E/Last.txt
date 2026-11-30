@@ -1,0 +1,8 @@
+﻿CASE 24 18 () 2457 closed True
+CASE 24 18 (3,) abundance
+CASE 24 18 (11,) 2631 closed True
+CASE 24 18 (13,) 2540 closed True
+CASE 24 18 (3, 11) abundance
+CASE 24 18 (3, 13) abundance
+CASE 24 18 (11, 13) 2735 closed True
+CASE 24 18 (3, 11, 13) abundance

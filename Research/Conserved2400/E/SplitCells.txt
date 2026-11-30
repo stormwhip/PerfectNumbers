@@ -1,0 +1,119 @@
+﻿CASE 24 30 () 2441 closed True
+CASE 24 30 (3,) abundance
+CASE 24 30 (11,) 2615 closed True
+CASE 24 30 (13,) 2524 closed True
+CASE 24 30 (17,) 2444 closed True
+CASE 24 30 (3, 11) abundance
+CASE 24 30 (3, 13) abundance
+CASE 24 30 (3, 17) abundance
+CASE 24 30 (11, 13) 2720 closed True
+CASE 24 30 (11, 17) 2618 closed True
+CASE 24 30 (13, 17) 2526 closed True
+CASE 24 30 (3, 11, 13) abundance
+CASE 24 30 (3, 11, 17) abundance
+CASE 24 30 (3, 13, 17) abundance
+CASE 24 30 (11, 13, 17) 2722 closed True
+CASE 24 30 (3, 11, 13, 17) abundance
+SPLIT 6 30 True
+CASE 24 28 () 2407 closed True
+CASE 24 28 (3,) abundance
+CASE 24 28 (11,) 2580 closed True
+CASE 24 28 (13,) 2489 closed True
+CASE 24 28 (17,) 2409 closed True
+CASE 24 28 (3, 11) abundance
+CASE 24 28 (3, 13) abundance
+CASE 24 28 (3, 17) abundance
+CASE 24 28 (11, 13) 2685 closed True
+CASE 24 28 (11, 17) 2583 closed True
+CASE 24 28 (13, 17) 2491 closed True
+CASE 24 28 (3, 11, 13) abundance
+CASE 24 28 (3, 11, 17) abundance
+CASE 24 28 (3, 13, 17) abundance
+CASE 24 28 (11, 13, 17) 2687 closed True
+CASE 24 28 (3, 11, 13, 17) abundance
+SPLIT 6 28 True
+CASE 24 22 () 2320 closed False
+CASE 24 22 (3,) abundance
+CASE 24 22 (11,) 2494 closed True
+CASE 24 22 (13,) 2401 closed True
+CASE 24 22 (17,) 2323 closed False
+CASE 24 22 (3, 11) abundance
+CASE 24 22 (3, 13) abundance
+CASE 24 22 (3, 17) abundance
+CASE 24 22 (11, 13) 2596 closed True
+CASE 24 22 (11, 17) 2496 closed True
+CASE 24 22 (13, 17) 2403 closed True
+CASE 24 22 (3, 11, 13) abundance
+CASE 24 22 (3, 11, 17) abundance
+CASE 24 22 (3, 13, 17) abundance
+CASE 24 22 (11, 13, 17) 2599 closed True
+CASE 24 22 (3, 11, 13, 17) abundance
+SPLIT 6 22 False
+CASE 24 18 () 2218 closed False
+CASE 24 18 (3,) abundance
+CASE 24 18 (11,) 2391 closed False
+CASE 24 18 (13,) 2300 closed False
+CASE 24 18 (17,) 2220 closed False
+CASE 24 18 (3, 11) abundance
+CASE 24 18 (3, 13) abundance
+CASE 24 18 (3, 17) abundance
+CASE 24 18 (11, 13) 2496 closed True
+CASE 24 18 (11, 17) 2394 closed False
+CASE 24 18 (13, 17) 2303 closed False
+CASE 24 18 (3, 11, 13) abundance
+CASE 24 18 (3, 11, 17) abundance
+CASE 24 18 (3, 13, 17) abundance
+CASE 24 18 (11, 13, 17) 2498 closed True
+CASE 24 18 (3, 11, 13, 17) abundance
+SPLIT 6 18 False
+CASE 24 16 () 2564 closed True
+CASE 24 16 (3,) abundance
+CASE 24 16 (11,) 2635 closed True
+CASE 24 16 (13,) 2647 closed True
+CASE 24 16 (17,) 2567 closed True
+CASE 24 16 (3, 11) abundance
+CASE 24 16 (3, 13) abundance
+CASE 24 16 (3, 17) abundance
+CASE 24 16 (11, 13) 2739 closed True
+CASE 24 16 (11, 17) 2637 closed True
+CASE 24 16 (13, 17) 2649 closed True
+CASE 24 16 (3, 11, 13) abundance
+CASE 24 16 (3, 11, 17) abundance
+CASE 24 16 (3, 13, 17) abundance
+CASE 24 16 (11, 13, 17) 2741 closed True
+CASE 24 16 (3, 11, 13, 17) abundance
+SPLIT 6 16 True
+CASE 24 12 () 2423 closed True
+CASE 24 12 (3,) abundance
+CASE 24 12 (11,) 2591 closed True
+CASE 24 12 (13,) 2504 closed True
+CASE 24 12 (17,) 2426 closed True
+CASE 24 12 (3, 11) abundance
+CASE 24 12 (3, 13) abundance
+CASE 24 12 (3, 17) abundance
+CASE 24 12 (11, 13) 2696 closed True
+CASE 24 12 (11, 17) 2594 closed True
+CASE 24 12 (13, 17) 2506 closed True
+CASE 24 12 (3, 11, 13) abundance
+CASE 24 12 (3, 11, 17) abundance
+CASE 24 12 (3, 13, 17) abundance
+CASE 24 12 (11, 13, 17) 2698 closed True
+CASE 24 12 (3, 11, 13, 17) abundance
+SPLIT 6 12 True
+CASE 24 4 () 2320 closed False
+CASE 24 4 (3,) abundance
+CASE 24 4 (11,) 2486 closed True
+CASE 24 4 (13,) 2400 closed True
+CASE 24 4 (17,) 2323 closed False
+CASE 24 4 (3, 11) abundance
+CASE 24 4 (3, 13) abundance
+CASE 24 4 (3, 17) abundance
+CASE 24 4 (11, 13) 2590 closed True
+CASE 24 4 (11, 17) 2488 closed True
+CASE 24 4 (13, 17) 2402 closed True
+CASE 24 4 (3, 11, 13) abundance
+CASE 24 4 (3, 11, 17) abundance
+CASE 24 4 (3, 13, 17) abundance
+CASE 24 4 (11, 13, 17) 2592 closed True
+CASE 24 4 (3, 11, 13, 17) abundance
+SPLIT 6 4 False

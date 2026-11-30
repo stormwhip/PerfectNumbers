@@ -37,6 +37,8 @@
 在仓库根运行（Python 3.11、不加 `-O`）：
 
 ```text
+python -I -S -B -X int_max_str_digits=0 Research/Conserved2400/E/Whole24.py --all
+python -I -S -B -X int_max_str_digits=0 Research/Conserved2400/E/Whole46.py
 python -I -S -B -X int_max_str_digits=0 Research/Conserved2400/E/Shortlist.py
 python -I -S -B -X int_max_str_digits=0 Research/Conserved2400/E/Union.py --full
 python -I -S -B -X int_max_str_digits=0 Research/Conserved2400/E/SingleVerify.py --full
