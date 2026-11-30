@@ -19,12 +19,6 @@ def run(f):
   for x in items[:tab['alpha_le']]:cur*=x;low.append(cur)
   rs=[]
   for a in tab['small_q_live'][str(q)]:
-   # Let d be 5- or 17-flow from mother-block suppliers; all of these have r>=R and are ordinary.
-   # For an internal supplier with k>=1, h>=q^k-1, c<=min(h,floor(log_r Z)).
-   # permit spending its original D layers for all k at once. For external units use exact low[] table.
-   # Internal q-supply can be cheap (!) when enough prepaid multiplicity. Require target power only if no internal units: compare both via split.
-   # General safe strategy: remove D entirely on internal supplier input lower; intersect independent external-tax bound.
-   # In fact a unit from any r>=R costs at least R^(q-1), exceeding every replacement upper placeholder.
    # Internal units can be bought with precharged r^c, but the aggregate of D is just D.
    # If d units lie inside D, their total raw mass >=R^((q-1)*d).
    # Thus their excess above the prepaid D is >=max(1,R^((q-1)*d)/D).

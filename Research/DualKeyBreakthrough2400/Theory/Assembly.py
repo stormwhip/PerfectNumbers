@@ -4,7 +4,7 @@ import json,sys
 H=Path(__file__).resolve().parent
 
 def stats(f):
- rows=json.loads((H/f'ReserveGrid{f}.json').read_bytes())['remaining_by_alpha']; rem=set(tuple(x) for vs in rows.values() for x in vs); full=json.loads((H/'WholeGrid.json').read_bytes())['regions'];outside={tuple(x) for name in ('mass','fermat','order') for x in full['positive'][name]};assert not rem&outside
+ rows=json.loads((H/f'ReserveGrid{f}.json').read_bytes())['remaining_by_alpha']; rem=set(tuple(x) for vs in rows.values() for x in vs); full=json.loads((H.parent/'V/Window592.json').read_bytes());outside={tuple(x) for name in ('mass','fermat','order') for x in full[name]};assert not rem&outside
  base=json.loads((H/'RealAxis.json').read_bytes()); more_path=H/f'AxisReserve{f}.json';more=json.loads(more_path.read_bytes())['rows'] if more_path.exists() else {}
  out={}
  for t,z in base.items():
