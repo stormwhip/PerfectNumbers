@@ -4,3 +4,10 @@ PASS forced primes: 43,71 | sigma(q^6); 23 | sigma(q^10); no prime <= 10^6 divid
 PASS reviewed parent domains: v_A6 in 2..38 (overflow 78), v_D in 41 values (overflow 110)
 PASS 13 published second-child exclusions re-derived (strict price V > B, alpha>=5 layer)
 PASS value6: the 81 alpha>=5 price exclusions re-derived (V > 10^2400); they are NOT claimed as unconditional
+PASS value6: unconditional Compose.Forest replay of all 238 pairs: 143 forest-closed, 38 direct-impossible, 57 open; unconditional closed = 181
+PASS parent domains re-derived: v_A10 in 2..36 (overflow 76), v_23 in 2..426 (overflow 856)
+PASS value10: unconditional joint (v_A10, v_23) domain re-derived on all 3834 parent cells: 1899 direct-impossible, 1935 residual; alpha>=5 price layer not screened in this packet
+PASS value12 (linear Euler): 564 raw levels -> 289 price / 53 source failers -> 222 necessary (a,j) levels (81 outside-possible, 141 inside-required) re-derived
+total seconds 377
+PASS VERDICT: no canonical key or shard is closed. The q^6 fibre and the (v_A10,v_23) joint domain are registered with exact unconditional closures and explicit alpha>=5 / alpha=1 strata; the q^12 linear-Euler residual is the 222-level set.
+EXIT 0

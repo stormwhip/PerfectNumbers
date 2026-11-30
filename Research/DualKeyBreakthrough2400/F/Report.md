@@ -132,7 +132,7 @@ ECPP 素性、$10^6$ 完整试除（43,71/23/无）、四个 reviewed 母域、1
 （`--quick` 跳过 $q^{10}$ 价格层的重放；本轮证书本就不含该层结果。）
 
 `Certificate.json` SHA-256：`7ee6783cf8b99f19c54099286c967b640efae05463810702e9dd1eed2811fe2d`；
-本次验收运行日志见 [VerifyOut.txt](VerifyOut.txt)（完整运行，退出 0）。
+本次验收运行日志见 [VerifyOut.txt](VerifyOut.txt)：**完整运行退出 0，377 s，全部 PASS**。
 
 ## 7. 边界
 

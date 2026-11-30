@@ -91,10 +91,11 @@ def thirty_one():
                               'retention16': [list(t) for t in union16]},
                     rebatePath='B/Rebate.py',
                     retentionPath='Theory/ReserveGrid16.json',
-                    verification='V verified the 78->58 refund layer (per alpha 58/6/1/0/0/0); '
-                                 'the 1/16 retention layer 58->43 (43/4/1/0/0/0) has the author '
-                                 'double receipt (44730 windows, 475922 divisions, 0 open) and is '
-                                 'marked CANDIDATE until V signs it'),
+                    verification='V verified the 78->58 refund layer (58/6/1/0/0/0) and the 1/16 '
+                                 'retention layer 58->43 (43/4/1/0/0/0) with an independent reverse-CRT '
+                                 'run: 44730 effective windows, 475922 actual divisions, zero deficit. '
+                                 'The 1/12 layer 25/2/1 has only its coordinate side verified; its '
+                                 'internal-source cost core is still running, so 25 stays CANDIDATE.',
                 eulerCutoff={'R_1e8': 602, 'R_1e10': 599, 'R_1e11': 598,
                              'meaning': 'q>max(A,C) implies q<10^602 (frozen), 10^598 with 1e11 roughness'},
                 alphaOneDomain='PR #19 register; 2251 double-positive coordinates are OLD exclusions, not a residual',

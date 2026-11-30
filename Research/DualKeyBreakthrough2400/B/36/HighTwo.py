@@ -24,6 +24,7 @@ def run(h):
     P=398581;rr=((3,6),(1093,2),(P,h));fx,_,X,S,D,_=get_context(rr);V,E=price2(rr,P);cap=h-1;kt=K(P,cap,X);limit=10**5;ps=[q for q in range(5,limit,4) if q not in fx and q not in BAN and gcd((q+1)//2,prod(BAN))==1 and prime(q)];assert all(D%q for q in ps); assert X*D*5**2001>B and X*limit**2001>B
     upper=[];ms=[];qb={}
     for a in range(5,2001,4):
+        if a<=225:ms.append(a);continue
         if V*limit**(a-2)<=B*kt**2:ms.append(a);continue
         ls=[]
         for q in ps:
