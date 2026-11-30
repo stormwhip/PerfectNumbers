@@ -18,7 +18,7 @@
 
 ## 项目文档与证据
 
-研究轮次、证书路径与复验入口统一由[仓库目录与证据索引](Documentation/RepositoryMap.md)管理；[2026-11-30 完整性审计](Records/IntegrityAudit20261130.md)固定最新账本及关键证据的 Git blob 标识，记录独立投影检查范围。
+研究轮次、证书路径与复验入口统一由[仓库目录与证据索引](Documentation/RepositoryMap.md)管理；[2026-11-30 完整性审计](Records/IntegrityAudit20261130.md)固定历史账本及关键证据的 Git blob 标识，记录独立投影检查范围。
 
 | 文档 | 内容 |
 |---|---|
@@ -36,6 +36,8 @@
 
 ```sh
 python Sources/Python/RepositoryStructureChecks.py
+python -I -S -B Research/Conserved2400/Projection.py
+python -I -S -B Research/Conserved2400/Verify.py
 python -I -S -B Research/Root19x358/CheckProjection.py
 python -I -S -B Research/UnifiedEvening2400/Verify.py ledger negative
 python -I -S -B Sources/Python/FinalSprintLedgerChecks.py
@@ -47,7 +49,7 @@ python -I -S -B -X int_max_str_digits=0 Research/AstraFinalAfternoon2400/Verify.
 python -I -S -B Research/AstraFinalAfternoon2400/Audit/ProjectionAudit.py --accepted-full 7,438 --accepted-full 31,6 --accepted-full 7,48
 ```
 
-夜间命令重放历史 13 个完整指数；仅核对其投影可附加 `--projection-only`。Gemini 默认入口重放 Gemini 已验收的算术、历史 45/46 枢轴证书、C10 条件证书及现行投影。FinalNight2400/Verify.py 重放本轮依赖，Project.py 仅复算投影。Astra 入口按清单复验本轮证书，独立投影入口只认证逐片集合差；完整算术冷重放与全局验收的区别见[验证说明](Research/FinalNight2400/Validation.md)。两项旧候选条件证明未登记。11 月 28 日 Gemini 补充包经数学审阅与联合阶补证，接受 143 个局部子域排除，未新增完整键或闭片：[审阅](Research/GeminiFrontier/November28/Review.md) · [条件账本](Research/GeminiFrontier/November28/Results.json)。局部复验：`python -I -S -B -X int_max_str_digits=0 Research/GeminiFrontier/November28/ReviewVerify.py`。[晚间 18 个指数的复验](Research/FinalSprint/Proof.md)及[历史复验顺序](Documentation/Proof2400.md#历史复验命令)另列。V21 长时实验使用 [Linux/WSL2 脚本](Scripts/Run72hWSL.sh)。
+Conserved2400 默认入口只核对投影与末两格；完整新算术用 `--full`，历史母域用 `--cold`，V 算法用 `--independent`。本次合并核验见[实验日志](Records/ExperimentLog.md)。夜间命令重放历史 13 个完整指数；仅核对其投影可附加 `--projection-only`。Gemini 默认入口重放 Gemini 已验收的算术、历史 45/46 枢轴证书、C10 条件证书及现行投影。FinalNight2400/Verify.py 重放本轮依赖，Project.py 仅复算投影。Astra 入口按清单复验本轮证书，独立投影入口只认证逐片集合差；完整算术冷重放与全局验收的区别见[验证说明](Research/FinalNight2400/Validation.md)。两项旧候选条件证明未登记。11 月 28 日 Gemini 补充包经数学审阅与联合阶补证，接受 143 个局部子域排除，未新增完整键或闭片：[审阅](Research/GeminiFrontier/November28/Review.md) · [条件账本](Research/GeminiFrontier/November28/Results.json)。局部复验：`python -I -S -B -X int_max_str_digits=0 Research/GeminiFrontier/November28/ReviewVerify.py`。[晚间 18 个指数的复验](Research/FinalSprint/Proof.md)及[历史复验顺序](Documentation/Proof2400.md#历史复验命令)另列。V21 长时实验使用 [Linux/WSL2 脚本](Scripts/Run72hWSL.sh)。
 
 $(19,358)$ 的完整算术入口为 `python -I -S -B Research/Root19x358/Check.py`。
 
