@@ -27,7 +27,8 @@
 | 11 月 29 日凌晨过夜增量（最终账本 870 = 867+3；活动条件 848→867，+19） | 3,031 | 41 | [过夜报告](../Research/AstraFinalAfternoon2400/Overnight2400/REPORT.md)；零新增整键/闭片；`(7,34)` v2 部分封包 11/21（SHA `aaed0fcd…`） |
 | **11 月 29 日晚间 PR #17** | **3,033** | **39** | [冻结余集](../Research/UnifiedEvening2400/OpenFrontier.json) · [合并审阅](../Research/UnifiedEvening2400/MergeReview.md) |
 | **11 月 30 日 PR #18** | **3,034** | **38** | [完整排除 $(19,358)$](../Research/Root19x358/Proof.md) · [逐片余集](../Research/Root19x358/OpenFrontier.json) |
-
+| 11 月 30 日 PR #19 | 3,035 | 37 | [冻结余集](../Research/JointFrontier2400/OpenFrontier.json) |
+| **11 月 30 日 PR #20** | **3,037** | **35** | [现行余集](../Research/Conserved2400/OpenFrontier.json) · [算术回执](../Research/Conserved2400/V/Audit.md) |
 
 11 月 26 日晚间前排除 134 个不同的 $(p,e)$ 并新增闭合 106 片，晚间批次分别再增 18 和 16。11 月 27 日夜间批次又排除 13 个不同的 $(p,e)$，各清空一个单指数分片。Gemini 后续增量排除 $(13,508)$，新增闭合 1 片。该冻结基线有 68 个开放分片、78 个不同的 $(p,e)$、60 个单指数片。PR #10 新增 25 个完整精确键，独立投影复算后余 43 片、53 键、35 个单指数片。剩余分片构成 $N>10^{2400}$ 的待证情形。
 
