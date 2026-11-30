@@ -9,4 +9,9 @@ if __name__=='__main__':
   print('V replay:',rel,*args,flush=True);run([sys.executable,'-I','-S','-B','-X','int_max_str_digits=0',str(v/rel),*args],check=True)
  if '--full' in sys.argv:
   run([sys.executable,'-I','-S','-B','-X','int_max_str_digits=0',str(v/'ParallelSeven.py'),'Graft1.json','Graft2.json','Split1.json','Split2.json','Split3.json','Nested1.json','Four1.json','Four2.json','Four3.json','--jobs','6'],check=True)
- print('Accepted (7,34) on the inherited historical first-fiber foundation. No shard emptied. The other key remains open.')
+  for rel,args in [('ReserveCapacity.py',['16','6']),('Reserve31.py',['16']),('ReserveCapacity.py',['12','7']),('Reserve31.py',['12']),('Axis31.py',['12'])]:
+   print('V replay:',rel,*args,flush=True);run([sys.executable,'-I','-S','-B','-X','int_max_str_digits=0',str(v/rel),*args],check=True)
+  print('Full named-batch and reserve replay passed on the inherited historical foundation.')
+ else:
+  print('Partial replay passed; use --full for named-batch and reserve arithmetic.')
+ print('No shard emptied. The other key remains open.')
