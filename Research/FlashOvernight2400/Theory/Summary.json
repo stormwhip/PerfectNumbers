@@ -1,0 +1,124 @@
+{
+  "subdir": "Research/FlashOvernight2400/Theory",
+  "agent": "theory-31",
+  "baseline": "4793cb5a",
+  "branch": "research/flash-overnight-2400",
+  "claim_classes": ["PROVED_GENERAL_LEMMA", "VERIFIED_CONDITIONAL"],
+  "lemma": {
+    "name": "rough-block reflux / square-completion batch lemma (block-level CORE-REFLUX)",
+    "one_line": "For an exact root prefix X=p^e, blocks of sigma(X) are split into R-rough nonsquare residuals; a residual < R^3 is square-free and enters the square-free kernel exactly, the unique Euler position is constrained by the reflux quotient lcm, giving N >= p^e*sigma(p^e)*h for a computable h.",
+    "keys_scanned": 43,
+    "keys_floor_strictly_improved_over_frozen_scan": 28,
+    "frozen_scan_comparison": "27/44 keys improved",
+    "max_gain_digits": 21,
+    "gains": {
+      "(19,32)": {"old_floor": 94, "new_floor": 115, "source": "R=1e8 AP trial division finds odd-multiplicity primes 34451077, 62060021 (exact)"},
+      "(19,20)": {"old_floor": 61, "new_floor": 75, "source": "R=1e8 AP trial division finds 70841, 30640261, 68443621"},
+      "(19,16)": {"old_floor": 44, "new_floor": 55, "source": "found 3044803; d=17 residual x<10^24 falls in the R^3 exact square-free branch (3 mod 4 guarantee)"},
+      "(31,268)": {"old_floor": 803, "new_floor": 806}
+    },
+    "closed_keys": 0,
+    "max_floor_all": {"key": "(31,466)", "floor": 1396},
+    "parameters": {"R": 100000000, "euler_cap_M": 10000000, "small_strip": 100000}
+  },
+  "conditional_31_268": {
+    "premises": "frozen (31,268) framework: X=31^268*3229^102, A=Phi_269(31)/3229, C=Phi_103(3229), q<10^592 Euler bound, 1/20 base + two rebates; only the reserve denominator changed; same premises for every layer",
+    "layer_1_10": {
+      "status": "VERIFIED_CONDITIONAL",
+      "boundary": "dual-algorithm cross-check of two frozen analytic kernels marked CANDIDATE (ReciprocalBox.box and Crossing.cross); NOT an independent V signature",
+      "windows": 123205,
+      "direct_integer_tests": 972065,
+      "analytic": {"affine_boxes": 3976234, "empty_boxes_by_affine": 125893, "linear_forms": 14870989, "empty_boxes_by_crossing": 105444},
+      "deferred": 0,
+      "deficit_failures": 0,
+      "remaining_by_alpha": {"5": 15, "9": 1, "13": 1, "17": 0, "21": 0, "25": 0},
+      "remaining_by_alpha_cells": {
+        "5": [[1,1],[1,2],[1,3],[2,1],[2,2],[2,3],[3,1],[3,2],[3,3],[4,1],[4,2],[5,1],[5,2],[6,1],[7,1]],
+        "9": [[1,1]],
+        "13": [[1,1]]
+      }
+    },
+    "layer_1_11": {
+      "status": "VERIFIED_CONDITIONAL",
+      "boundary": "pure exact integer enumeration (author replay reproducible; no analytic tool)",
+      "windows": 120368,
+      "direct_integer_tests": 2476842953,
+      "deferred": 0,
+      "deficit_failures": 0,
+      "remaining_by_alpha": {"5": 19, "9": 2, "13": 1, "17": 0, "21": 0, "25": 0}
+    },
+    "frozen_layer_1_12_v_signed": {"remaining_by_alpha": {"5": 25, "9": 2, "13": 1}},
+    "layers_simultaneous": "all layers share the same assumptions and premises, so all apply to the same N and the remaining set is the intersection; cellwise nesting R_(1/9) subset R_(1/10) subset R_(1/11) subset R_(1/12) verified programmatically, so the intersection of the two VERIFIED_CONDITIONAL layers is 15/1/1 (and with the exploratory 1/9 layer it would be 7/1/1); layers are never added: 15/1/1 + 19/2/1 is not meaningful",
+    "axis_1_10": {
+      "five_filter_remaining": {"root_31_i": "1..11 (was 1..14 at 1/12)", "root_3229_j": "1..5 (was 1..6 at 1/12)"},
+      "nine_filter_newly_killed": {"root_31_i": [12, 13, 14], "root_3229_j": [5, 6]},
+      "certificate": "certs/AxisReserve10.json",
+      "independent_check": "AxisCheck.py 10 rederives removed rows, 286 fifth-power subthreshold heads",
+      "note": "two columns (five vs all alpha>=9) not additive; neither is a key closure"
+    },
+    "exploratory_f_9": {
+      "status": "CANDIDATE_UNVERIFIED",
+      "warning": "depends on the same frozen analytic kernels marked CANDIDATE; dual-algorithm cross-check only, NO independent V signature; must not be used as a verified layer",
+      "windows": 125100,
+      "direct_integer_tests": 658747,
+      "analytic": {"affine_boxes": 48420795, "empty_boxes_by_affine": 865211, "linear_forms": 175556962, "empty_boxes_by_crossing": 208332},
+      "deferred": 0,
+      "deficit_failures": 0,
+      "remaining_by_alpha": {"5": 7, "9": 1, "13": 1, "17": 0, "21": 0, "25": 0},
+      "remaining_by_alpha_cells": {"5": [[1,1],[1,2],[2,1],[2,2],[3,1],[4,1],[5,1]], "9": [[1,1]], "13": [[1,1]]},
+      "nesting": "R_(1/9) subset R_(1/10) subset R_(1/11) subset R_(1/12) cellwise, verified programmatically",
+      "cell_level_check": "VerifyReserve.py 9 independently confirms all 56 newly removed cells by exact integer price comparison (residual 7/1/1); this does not sign the analytic windows layer",
+      "exact_enumeration_feasibility": "deferred windows 6330, residual exact divisions 1,691,520,034,975 (infeasible); pure-exact 1/9 is out of reach"
+    }
+  },
+  "not_done": [
+    "no full key closed; no branch of the global frontier closed",
+    "results are conditional/root-prefix bounds only, not comparable to all historical per-key bounds",
+    "no probable prime used; no floating point decision",
+    "frozen files untouched; no commit/push"
+  ],
+  "certificates": [
+    "certs/Scan2.json",
+    "certs/Capacity10.json",
+    "certs/Plan10.json",
+    "certs/Plan10box.json",
+    "certs/Plan10cross.json",
+    "certs/Capacity11.json",
+    "certs/Plan11.json",
+    "certs/ReserveGrid10.json",
+    "certs/ReserveGrid11.json",
+    "certs/AxisReserve10.json",
+    "certs/Capacity9.json",
+    "certs/Plan9.json",
+    "certs/Plan9box.json",
+    "certs/Plan9cross.json",
+    "certs/ReserveGrid9.json"
+  ],
+  "verification": {
+    "command": "cd Research/FlashOvernight2400/Theory && python -I -S -B -X int_max_str_digits=0 VerifyTheory.py",
+    "log": "Research/FlashOvernight2400/Theory/verifytheory_run.log",
+    "exit_code": 0,
+    "elapsed_seconds": 1105.8,
+    "key_counts": {
+      "part_A_f10": {"windows": 123205, "direct": 972065, "affine_boxes": 3976234, "affine_trials": 65582191, "affine_empty": 125893, "cross_empty": 105444, "cross_linear_forms": 14870989},
+      "part_A_f11": {"windows": 120368, "direct": 273695, "affine_boxes": 584763, "affine_empty": 62810, "cross_empty": 84393},
+      "part_B": {"keys": 43, "gains": 28, "max_gain": 21, "closures": 0},
+      "part_C": {"reserve_10": "48/48 cells", "reserve_11": "43/43 cells", "axis_10_fifth_power_heads": 286}
+    },
+    "single_piece_commands": {
+      "scan2_rebuild": "python -I -S -B -X int_max_str_digits=0 Scan2.py",
+      "analytic_passes": ["CapBox.py 10 16 300000", "CapCross.py 10 8 300000"],
+      "exact_resolution": "CapResolve.py 11 16 200000 --record",
+      "reserve_grid": ["ReserveRun.py 10 --record", "ReserveRun.py 11 --record"],
+      "reserve_cell_check": ["VerifyReserve.py 10", "VerifyReserve.py 11", "VerifyReserve.py 9"],
+      "axis": ["AxisRun.py 10 --record", "python AxisCheck.py 10"],
+      "exploratory_f9": ["CapBox.py 9 8 300000", "CapCross.py 9 12 300000", "MergeCap.py 9", "ReserveRun.py 9 --record"]
+    }
+  },
+  "next_steps": [
+    "hand 1/10 and 1/11 layers to verify-v: 1/11 is pure exact replay; 1/10 needs an independent signature of the two CANDIDATE analytic kernels if it is to be promoted",
+    "1/9 exploratory layer would reduce the per-alpha residual to 7/1/1; it is blocked only by the CANDIDATE status of the two analytic kernels (its cell removals are already exactly confirmed)",
+    "apply lemma I block-level to the unresolved blocks of (19,46) / (19,30) together with batch-keys/keys-1930",
+    "small-block keys with residual < 10^24 can gain further from real factorisations (Pollard/ECPP)"
+  ]
+}

@@ -1,0 +1,488 @@
+{
+ "key": [
+  7,
+  18
+ ],
+ "shard": "P7_I00007",
+ "domain": 44,
+ "closed_by_packet": 30,
+ "excluded_66": 1,
+ "newly_excluded": [
+  8
+ ],
+ "open": [
+  2,
+  4,
+  6,
+  12,
+  22,
+  28,
+  30,
+  36,
+  40,
+  42,
+  46,
+  58
+ ],
+ "rows": {
+  "2": {
+   "h": 2,
+   "D_digits": 28,
+   "D_bits": 93,
+   "base_bits": 228,
+   "D_factorization_complete": true,
+   "D_prime_factors": [
+    [
+     "31",
+     1
+    ],
+    [
+     "199",
+     1
+    ],
+    [
+     "229",
+     1
+    ],
+    [
+     "373",
+     1
+    ],
+    [
+     "419",
+     1
+    ],
+    [
+     "8263",
+     1
+    ],
+    [
+     "4721697244987",
+     1
+    ]
+   ],
+   "D_residual_digits": 0,
+   "D_residual_composite_witness": null,
+   "status": "OPEN",
+   "best_forest_bits": 5419,
+   "best_forest_floor10": 1631,
+   "gap_bits": 2554,
+   "forest_roots": 7,
+   "forest_owners": 1135,
+   "obstruction": "no Euler-exponent-1/5 split closing the fiber; the frozen forest bound is still below 10^2400"
+  },
+  "4": {
+   "h": 4,
+   "D_digits": 54,
+   "D_bits": 177,
+   "base_bits": 396,
+   "D_factorization_complete": true,
+   "D_prime_factors": [
+    [
+     "11",
+     2
+    ],
+    [
+     "131",
+     1
+    ],
+    [
+     "419",
+     1
+    ],
+    [
+     "4071031",
+     1
+    ],
+    [
+     "19199332631",
+     1
+    ],
+    [
+     "388940209901",
+     1
+    ],
+    [
+     "877121779867765511",
+     1
+    ]
+   ],
+   "D_residual_digits": 0,
+   "D_residual_composite_witness": null,
+   "status": "OPEN",
+   "best_forest_bits": 4756,
+   "best_forest_floor10": 1431,
+   "gap_bits": 3217,
+   "forest_roots": 7,
+   "forest_owners": 388,
+   "obstruction": "no Euler-exponent-1/5 split closing the fiber; the frozen forest bound is still below 10^2400"
+  },
+  "6": {
+   "h": 6,
+   "D_digits": 79,
+   "D_bits": 261,
+   "base_bits": 564,
+   "D_factorization_complete": true,
+   "D_prime_factors": [
+    [
+     "419",
+     1
+    ],
+    [
+     "63029",
+     1
+    ],
+    [
+     "26183627",
+     1
+    ],
+    [
+     "111777812807723328113",
+     1
+    ],
+    [
+     "47104141373523161143798381165060954748808467",
+     1
+    ]
+   ],
+   "D_residual_digits": 0,
+   "D_residual_composite_witness": null,
+   "status": "OPEN",
+   "best_forest_bits": 5326,
+   "best_forest_floor10": 1603,
+   "gap_bits": 2647,
+   "forest_roots": 5,
+   "forest_owners": 228,
+   "obstruction": "no Euler-exponent-1/5 split closing the fiber; the frozen forest bound is still below 10^2400"
+  },
+  "8": {
+   "h": 8,
+   "D_digits": 104,
+   "D_bits": 346,
+   "base_bits": 732,
+   "D_factorization_complete": true,
+   "D_prime_factors": [
+    [
+     "31",
+     1
+    ],
+    [
+     "37",
+     1
+    ],
+    [
+     "199",
+     1
+    ],
+    [
+     "229",
+     1
+    ],
+    [
+     "373",
+     1
+    ],
+    [
+     "419",
+     1
+    ],
+    [
+     "8263",
+     1
+    ],
+    [
+     "49129057",
+     1
+    ],
+    [
+     "10648974961",
+     1
+    ],
+    [
+     "4721697244987",
+     1
+    ],
+    [
+     "4540293851866981912800361",
+     1
+    ],
+    [
+     "98867374588631237202876642762313",
+     1
+    ]
+   ],
+   "D_residual_digits": 0,
+   "D_residual_composite_witness": null,
+   "status": "EXCLUDED",
+   "certificate": "certs/Closed718_h8.json",
+   "bound_bits": 8103,
+   "bound_floor10": 2438,
+   "bound_above_B": true,
+   "forest_roots": 12,
+   "forest_owners": 1241,
+   "ecpp_chains": 215
+  },
+  "12": {
+   "h": 12,
+   "D_digits": 155,
+   "D_bits": 514,
+   "base_bits": 1069,
+   "D_factorization_complete": true,
+   "D_prime_factors": [
+    [
+     "13",
+     1
+    ],
+    [
+     "419",
+     1
+    ],
+    [
+     "58334228144221877639715717493129",
+     1
+    ],
+    [
+     "21895278790704874300882567104376223",
+     1
+    ],
+    [
+     "4547288990943010092092511037353049087678258499428742962230027555814624251134502467291",
+     1
+    ]
+   ],
+   "D_residual_digits": 0,
+   "D_residual_composite_witness": null,
+   "status": "OPEN",
+   "best_forest_bits": 4934,
+   "best_forest_floor10": 1485,
+   "gap_bits": 3039,
+   "forest_roots": 5,
+   "forest_owners": 79,
+   "obstruction": "no Euler-exponent-1/5 split closing the fiber; the frozen forest bound is still below 10^2400"
+  },
+  "22": {
+   "h": 22,
+   "D_digits": 282,
+   "D_bits": 934,
+   "base_bits": 1910,
+   "D_factorization_complete": false,
+   "D_prime_factors": [
+    [
+     "47",
+     1
+    ],
+    [
+     "419",
+     1
+    ],
+    [
+     "15227",
+     1
+    ],
+    [
+     "134310838217021549640231207000497",
+     1
+    ]
+   ],
+   "D_residual_digits": 241,
+   "D_residual_composite_witness": "fermat base 2",
+   "status": "OPEN",
+   "best_forest_bits": 2907,
+   "best_forest_floor10": 875,
+   "gap_bits": 5066,
+   "forest_roots": 4,
+   "forest_owners": 28,
+   "obstruction": "no Euler-exponent-1/5 split closing the fiber; the frozen forest bound is still below 10^2400"
+  },
+  "28": {
+   "h": 28,
+   "D_digits": 358,
+   "D_bits": 1186,
+   "base_bits": 2414,
+   "D_factorization_complete": false,
+   "D_prime_factors": [
+    [
+     "419",
+     1
+    ],
+    [
+     "97596700440839207",
+     1
+    ],
+    [
+     "166483694296179295853",
+     1
+    ]
+   ],
+   "D_residual_digits": 318,
+   "D_residual_composite_witness": "fermat base 2",
+   "status": "OPEN",
+   "best_forest_bits": 3207,
+   "best_forest_floor10": 965,
+   "gap_bits": 4766,
+   "forest_roots": 3,
+   "forest_owners": 81,
+   "obstruction": "no Euler-exponent-1/5 split closing the fiber; the frozen forest bound is still below 10^2400"
+  },
+  "30": {
+   "h": 30,
+   "D_digits": 383,
+   "D_bits": 1271,
+   "base_bits": 2582,
+   "D_factorization_complete": false,
+   "D_prime_factors": [
+    [
+     "419",
+     1
+    ],
+    [
+     "17878280079193",
+     1
+    ]
+   ],
+   "D_residual_digits": 367,
+   "D_residual_composite_witness": "fermat base 2",
+   "status": "OPEN",
+   "best_forest_bits": 2908,
+   "best_forest_floor10": 875,
+   "gap_bits": 5065,
+   "forest_roots": 2,
+   "forest_owners": 75,
+   "obstruction": "no Euler-exponent-1/5 split closing the fiber; the frozen forest bound is still below 10^2400"
+  },
+  "36": {
+   "h": 36,
+   "D_digits": 459,
+   "D_bits": 1523,
+   "base_bits": 3087,
+   "D_factorization_complete": false,
+   "D_prime_factors": [
+    [
+     "149",
+     1
+    ],
+    [
+     "419",
+     1
+    ],
+    [
+     "5041103",
+     1
+    ]
+   ],
+   "D_residual_digits": 447,
+   "D_residual_composite_witness": "fermat base 2",
+   "status": "OPEN",
+   "best_forest_bits": 3361,
+   "best_forest_floor10": 1011,
+   "gap_bits": 4612,
+   "forest_roots": 3,
+   "forest_owners": 75,
+   "obstruction": "no Euler-exponent-1/5 split closing the fiber; the frozen forest bound is still below 10^2400"
+  },
+  "40": {
+   "h": 40,
+   "D_digits": 509,
+   "D_bits": 1691,
+   "base_bits": 3423,
+   "D_factorization_complete": false,
+   "D_prime_factors": [
+    [
+     "83",
+     1
+    ],
+    [
+     "419",
+     1
+    ],
+    [
+     "210745284901",
+     1
+    ]
+   ],
+   "D_residual_digits": 494,
+   "D_residual_composite_witness": "fermat base 2",
+   "status": "OPEN",
+   "best_forest_bits": 3769,
+   "best_forest_floor10": 1134,
+   "gap_bits": 4204,
+   "forest_roots": 3,
+   "forest_owners": 75,
+   "obstruction": "no Euler-exponent-1/5 split closing the fiber; the frozen forest bound is still below 10^2400"
+  },
+  "42": {
+   "h": 42,
+   "D_digits": 535,
+   "D_bits": 1775,
+   "base_bits": 3591,
+   "D_factorization_complete": false,
+   "D_prime_factors": [
+    [
+     "419",
+     1
+    ],
+    [
+     "864044859804315043",
+     1
+    ]
+   ],
+   "D_residual_digits": 514,
+   "D_residual_composite_witness": "fermat base 2",
+   "status": "OPEN",
+   "best_forest_bits": 3967,
+   "best_forest_floor10": 1193,
+   "gap_bits": 4006,
+   "forest_roots": 2,
+   "forest_owners": 75,
+   "obstruction": "no Euler-exponent-1/5 split closing the fiber; the frozen forest bound is still below 10^2400"
+  },
+  "46": {
+   "h": 46,
+   "D_digits": 585,
+   "D_bits": 1943,
+   "base_bits": 3928,
+   "D_factorization_complete": false,
+   "D_prime_factors": [
+    [
+     "419",
+     1
+    ],
+    [
+     "48658061674967",
+     1
+    ]
+   ],
+   "D_residual_digits": 569,
+   "D_residual_composite_witness": "fermat base 2",
+   "status": "OPEN",
+   "best_forest_bits": 4261,
+   "best_forest_floor10": 1282,
+   "gap_bits": 3712,
+   "forest_roots": 2,
+   "forest_owners": 75,
+   "obstruction": "no Euler-exponent-1/5 split closing the fiber; the frozen forest bound is still below 10^2400"
+  },
+  "58": {
+   "h": 58,
+   "D_digits": 737,
+   "D_bits": 2448,
+   "base_bits": 4937,
+   "D_factorization_complete": false,
+   "D_prime_factors": [
+    [
+     "419",
+     1
+    ]
+   ],
+   "D_residual_digits": 735,
+   "D_residual_composite_witness": "fermat base 2",
+   "status": "OPEN",
+   "best_forest_bits": 5133,
+   "best_forest_floor10": 1545,
+   "gap_bits": 2840,
+   "forest_roots": 1,
+   "forest_owners": 75,
+   "obstruction": "no Euler-exponent-1/5 split closing the fiber; the frozen forest bound is still below 10^2400"
+  }
+ }
+}

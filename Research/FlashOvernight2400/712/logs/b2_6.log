@@ -1,0 +1,47 @@
+SINGLE 2 413 58 58 355
+SINGLE 6 73 7 29 44
+SINGLE 10 349 163 209 140
+NET COVER 296 REMAIN 539 within positive cube; separately j=2 also has absent 3
+SINGLE 2 413 58 58 355
+SINGLE 6 73 7 29 44
+SINGLE 10 349 163 209 140
+NET COVER 296 REMAIN 539 within positive cube; separately j=2 also has absent 3
+shard 6 of 8 cells 5 of filtered 41
+     ecpp ok 77b in 6s depth 1
+     ecpp ok 99b in 6s depth 2
+     ecpp ok 112b in 6s depth 3
+     ecpp ok 68b in 8s depth 1
+SINGLE 2 413 58 58 355
+SINGLE 6 73 7 29 44
+SINGLE 10 349 163 209 140
+NET COVER 296 REMAIN 539 within positive cube; separately j=2 also has absent 3
+grow_42-2-36_58.json 42,2,36 58 {'win': True, 'digits': 2433, 'roots': 3, 'owners': 74, 'head': 96, 'secs': 0.0, 'abs_digits': None}
+   CERT accepted_42-2-36_58.json
+{"tag": "42,2,36", "h": 58, "gap0": 1043, "digits": 2433, "owners": 74, "certs": 4, "win": true, "secs": 398.2, "certified": true}
+     ecpp ok 74b in 11s depth 2
+     ecpp ok 111b in 8s depth 2
+     ecpp ok 84b in 13s depth 2
+     ecpp ok 87b in 8s depth 1
+     ecpp ok 67b in 6s depth 1
+     ecpp ok 67b in 6s depth 1
+     ecpp ok 89b in 17s depth 2
+     ecpp ok 89b in 11s depth 2
+     ecpp ok 79b in 7s depth 1
+     ecpp ok 105b in 6s depth 2
+     ecpp ok 67b in 3s depth 1
+     ecpp ok 125b in 11s depth 3
+     ecpp ok 75b in 4s depth 1
+     ecpp ok 72b in 3s depth 1
+{"tag": "42,10,102", "h": 10, "gap0": 1542, "digits": 2304, "owners": 236, "certs": 14, "win": false, "secs": 673.1}
+     ecpp ok 77b in 3s depth 1
+     ecpp ok 66b in 3s depth 1
+     ecpp ok 106b in 5s depth 3
+     ecpp ok 83b in 3s depth 1
+     ecpp ok 70b in 3s depth 1
+     ecpp ok 84b in 3s depth 1
+     ecpp ok 95b in 5s depth 1
+     ecpp ok 116b in 12s depth 3
+     ecpp ok 75b in 6s depth 3
+     ecpp ok 67b in 3s depth 1
+     ecpp ok 66b in 5s depth 2
+     ecpp ok 67b in 4s depth 1

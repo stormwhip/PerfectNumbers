@@ -1,0 +1,32 @@
+{
+ "cited_file_sha256": {
+  "Endpoint534.md": "4b4efcda084afdabf1a55f4a996b204fdf863b446c803c033e9ffdd0a086e132",
+  "FinalReceipt.md": "4055015b54d58be781cd4523c9dd43bbf6a2658ac06835f2c36ccdd0eae0b889",
+  "HighLinear.md": "c2421a6475b1422b17d5ccbf15d2ef9b4c5913e1238f5fed7e871e1c2011b5b4",
+  "NativeLarge.md": "a116fbf037f01e33a7e9da9ac57b5cf42995c9dc5b1e5ec9628780240bc51f8a",
+  "Root13GeneralWindowReceipt.md": "1d853bedc1de7741f71bb0976d2607b36d221f0bc0ac0eaa18041f0e64e63fa1",
+  "Thin618.md": "ab586148ae5a9b5fb2e37fc7c5c3a6038469fbf3a82e1f47db1d0c760c4d8ca5",
+  "ThinGeneral.md": "1f83c84da2156797f4b5f58a52ad401a281c69857bee59d02797cf608e227a21"
+ },
+ "cited_frozen_bounds": {
+  "(13,612)": {
+   "linear_euler_supply_s_max": 535,
+   "receipt": "Audit/Root13GeneralWindowReceipt.md",
+   "source": "ThinGeneral.md; NativeLarge.md (pending integration)",
+   "stronger_reported_pending": 534
+  },
+  "(13,618)": {
+   "linear_euler_supply_s_max": 532,
+   "receipt": "Audit/Root13GeneralWindowReceipt.md",
+   "source": "HighLinear.md; Thin618.md; ThinGeneral.md"
+  }
+ },
+ "name": "Keys13 anonymous single-block keys (13,612),(13,618)",
+ "new_this_session": {
+  "(13,612)": [],
+  "(13,618)": []
+ },
+ "notes": "This packet did NOT advance the anonymous keys: no new s window, emitter cross-check or EMIT-SQUARE increment is claimed. The numbers above are citations to frozen accepted receipts; they are not re-proved here and are not full-key or shard closures.",
+ "scope": "Anonymous cyclotomic block A=Phi_613(13)/Phi_619(13); only the high Euler 13-supply windows v_13(q+1) are bounded. Necessary conditions only; no factorization or squarefreeness of A is assumed in the cited proofs.",
+ "status": "NON_CLOSED"
+}

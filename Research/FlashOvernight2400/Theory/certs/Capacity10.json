@@ -1,0 +1,22 @@
+{
+ "f": 10,
+ "windows": 123205,
+ "completed": 123205,
+ "direct_integer_tests": 972065,
+ "analytic_passes": {
+  "reciprocal_box": {
+   "affine_boxes": 3976234,
+   "empty_boxes": 125893,
+   "direct_trials_inside_boxes": 65582191
+  },
+  "crossing_line": {
+   "empty_boxes": 105444,
+   "linear_forms": 14870989
+  }
+ },
+ "deferred": [],
+ "deficit_failures": 0,
+ "workers": 16,
+ "independent_passes": 2,
+ "note": "1/10 reserve: c=1 reserves h/(2f), c>=2 reserves h/f of both anonymous blocks; every window excluded with zero deficit by both analytic kernels"
+}

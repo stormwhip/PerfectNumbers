@@ -1,0 +1,155 @@
+{
+ "key": [
+  3,
+  12
+ ],
+ "shard": "P3_I00007",
+ "baseline": "4793cb5a",
+ "branches": {
+  "A": {
+   "rows": [
+    [
+     3,
+     12
+    ],
+    [
+     797161,
+     1
+    ],
+    [
+     398581,
+     102
+    ]
+   ],
+   "target": 398581,
+   "X_digits": 583,
+   "D_digits": 572,
+   "X_digits_doc": 583,
+   "D_digits_doc": 572,
+   "demand_target": 101,
+   "demand_3": 12,
+   "V_floor10": 1709,
+   "K0": 150000000001,
+   "XD_digits": 1155,
+   "XDK0_digits": 1166,
+   "X_digits_match": true,
+   "D_digits_match": true
+  },
+  "B": {
+   "rows": [
+    [
+     3,
+     12
+    ],
+    [
+     797161,
+     1
+    ],
+    [
+     398581,
+     108
+    ]
+   ],
+   "target": 398581,
+   "X_digits": 617,
+   "D_digits": 605,
+   "X_digits_doc": 617,
+   "D_digits_doc": 605,
+   "demand_target": 107,
+   "demand_3": 12,
+   "V_floor10": 1809,
+   "K0": 120000000001,
+   "XD_digits": 1222,
+   "XDK0_digits": 1233,
+   "X_digits_match": true,
+   "D_digits_match": true
+  },
+  "C": {
+   "rows": [
+    [
+     3,
+     12
+    ],
+    [
+     797161,
+     96
+    ]
+   ],
+   "target": 797161,
+   "X_digits": 573,
+   "D_digits": 567,
+   "X_digits_doc": 573,
+   "D_digits_doc": 567,
+   "demand_target": 95,
+   "demand_3": 12,
+   "V_floor10": 1693,
+   "K0": 90000000001,
+   "XD_digits": 1139,
+   "XDK0_digits": 1150,
+   "X_digits_match": true,
+   "D_digits_match": true
+  }
+ },
+ "gaps": {
+  "A": {
+   "VDK0_floor10": 2291,
+   "VDK0_digits": 2292,
+   "b_max_with_VDK0_gt_B_p2b": -1,
+   "b_forced_min": 0,
+   "b_free_bound_floor10": 1709,
+   "b_free_gap_digits": 691,
+   "bound_at_forced_b_floor10": 2291,
+   "gap_at_forced_b_digits": 109,
+   "closure_blocked_by": "b free (0 <= b <= demand)",
+   "note": "A: fixed Euler 797161 (alpha=1); b free (0..101); V*D*K0 only usable at b=0, gap 10^109 there, b-free gap 10^691; no factorization of D closes it"
+  },
+  "B": {
+   "VDK0_floor10": 2425,
+   "VDK0_digits": 2426,
+   "b_max_with_VDK0_gt_B_p2b": 2,
+   "b_forced_min": 3,
+   "b_free_bound_floor10": 1809,
+   "b_free_gap_digits": 591,
+   "bound_at_forced_b_floor10": 2392,
+   "gap_at_forced_b_digits": 8,
+   "closure_blocked_by": "b free (0 <= b <= demand)",
+   "note": "B: fixed Euler 797161 (alpha=1); VDK0 forces b>=3 but b<=107 free; gap at b=3 is 10^9, and the b-free bound is 10^1809 (gap 10^591) -- even a squarefree D does not close it"
+  },
+  "C": {
+   "X_square": true,
+   "XD_digits": 1139,
+   "XDK0_digits": 1150,
+   "unconditional_e_upper_floor10": 1191,
+   "unconditional_e_upper_squared_ineq_holds": true,
+   "conditional_V_floor10": 1693,
+   "conditional_V_gap_digits": 707,
+   "case_e_divides_D_bound_e_floor10": 566,
+   "case_emitter_outside_D_e_floor10": 625,
+   "closure_blocked_by": "unfixed alpha=1 Euler row can supply up to 95 units of 797161; price machine excludes alpha=1 unfixed Euler emissions, so V_C is only conditional; unconditional mass X*D = 10^1139",
+   "note": "C: Euler prime unknown; B-free domain; B branch (exponents 108) is NOT closable by size/price (G/Full.md sec.4); A and C remain open"
+  }
+ },
+ "open_domain": {
+  "A": {
+   "euler": "q = 797161 fixed, alpha = 1",
+   "shape": "N = X*D*H, X = 3^12*797161*398581^102, D = Phi_103(398581) = s^2 K, H = K w^2 (so N/X is a square)",
+   "free_parameter": "b = number of the 101 units of 398581 supplied by D-support rows, 0 <= b <= 101 (free)",
+   "known": "K > 1.5e11; V floor 1709; V D K0 digits 2292 (usable only at b=0); b-free gap 10^691",
+   "status": "NON_CLOSED"
+  },
+  "B": {
+   "euler": "q = 797161 fixed, alpha = 1",
+   "shape": "N = X*D*H, X = 3^12*797161*398581^108, D = Phi_109(398581) = s^2 K, H = K w^2",
+   "free_parameter": "b in [0,107]; V D K0 > B p^{2b} for b<=2, hence b>=3 forced",
+   "known": "K > 1.2e11; V floor 1809; b-free gap 10^591; even squarefree D only forces b>=56 (G/Full.md sec.4)",
+   "status": "NON_CLOSED; size/price route PROVED insufficient (b free)"
+  },
+  "C": {
+   "euler": "unknown Euler prime e, alpha odd",
+   "shape": "N = X*D*H, X = 3^12*797161^96 (a square), D = Phi_97(797161) = s^2 K, H = e^alpha K w^2",
+   "known": "K > 9e10; unconditional mass X*D = 10^1139 (10^1150 if e does not divide D); e < 10^1192 (squared inequality); e < 10^1251 via EMIT-SQUARE, e < 10^626 if the emitter base is outside D, e <= D if e | D; conditional V floor 1693 (price machine omits alpha=1 unfixed Euler emission)",
+   "status": "NON_CLOSED"
+  }
+ },
+ "honest_status": "NON_CLOSED for A, B, C; no shard is closed. The three branches are not added; B is proved not closable by size/price, A and C remain open."
+}

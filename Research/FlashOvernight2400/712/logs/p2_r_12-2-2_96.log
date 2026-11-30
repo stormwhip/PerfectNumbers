@@ -1,0 +1,12 @@
+SINGLE 2 413 58 58 355
+SINGLE 6 73 7 29 44
+SINGLE 10 349 163 209 140
+NET COVER 296 REMAIN 539 within positive cube; separately j=2 also has absent 3
+SINGLE 2 413 58 58 355
+SINGLE 6 73 7 29 44
+SINGLE 10 349 163 209 140
+NET COVER 296 REMAIN 539 within positive cube; separately j=2 also has absent 3
+[12,2,2|96] step 0 digits=2381 owners=143 certs=0
+   attached=0 log_tail=[('ecm-split', 192), ('composite-left', 297)]
+   stall; fresh leftovers [(63439, 12, 192), (91711, 18, 297)]
+RESUME 12,2,2 96 digits 2381 win False new 0 certs 0 secs 150.9

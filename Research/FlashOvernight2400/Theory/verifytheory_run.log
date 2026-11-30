@@ -1,0 +1,12 @@
+part A: f=10 windows=123205 direct=972065 boxes=[3976234, 65582191, 125893] forms=[105444, 14870989] OK
+part A: f=11 windows=120368 direct=273695 boxes=[584763, 8916704, 62810] forms=[84393, 2046585] OK
+part B: 43 keys independently checked; gains 28 max gain 21 closures 0
+reserve denominator 10 newly removed cells independently confirmed 48 residual [15, 1, 1, 0, 0, 0]
+reserve denominator 11 newly removed cells independently confirmed 43 residual [19, 2, 1, 0, 0, 0]
+axis 31 12 checked fifth-power subthreshold heads 238
+axis 31 13 checked fifth-power subthreshold heads 35
+axis 31 14 checked fifth-power subthreshold heads 5
+axis 3229 6 checked fifth-power subthreshold heads 8
+axis denominator 10 removed rows independently rederived, fifth-power heads 286
+ALL VERIFICATION CHECKS PASSED
+EXIT=0 ELAPSED_SECONDS=1105.8

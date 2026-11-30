@@ -1,0 +1,35 @@
+SINGLE 2 413 58 58 355
+SINGLE 6 73 7 29 44
+SINGLE 10 349 163 209 140
+NET COVER 296 REMAIN 539 within positive cube; separately j=2 also has absent 3
+SINGLE 2 413 58 58 355
+SINGLE 6 73 7 29 44
+SINGLE 10 349 163 209 140
+NET COVER 296 REMAIN 539 within positive cube; separately j=2 also has absent 3
+shard 0 of 4 cells 22 of filtered 85
+     ecpp ok 87b in 5s depth 1
+     ecpp ok 67b in 5s depth 1
+     ecpp ok 68b in 8s depth 1
+     ecpp ok 89b in 12s depth 2
+     ecpp ok 79b in 13s depth 1
+     ecpp ok 67b in 10s depth 1
+{"tag": "42,2,0", "h": 100, "gap0": 2107, "digits": 1857, "owners": 159, "certs": 6, "win": false, "secs": 84.2}
+     ecpp ok 132b in 9s depth 2
+     ecpp ok 111b in 10s depth 2
+SINGLE 2 413 58 58 355
+SINGLE 6 73 7 29 44
+SINGLE 10 349 163 209 140
+NET COVER 296 REMAIN 539 within positive cube; separately j=2 also has absent 3
+grow_42-10-18_20.json 42,10,18 20 {'win': True, 'digits': 2480, 'roots': 13, 'owners': 27, 'head': 96, 'secs': 0.0, 'abs_digits': None}
+   CERT accepted_42-10-18_20.json
+{"tag": "42,10,18", "h": 20, "gap0": 2174, "digits": 2480, "owners": 27, "certs": 2, "win": true, "secs": 102.4, "certified": true}
+     ecpp ok 132b in 5s depth 2
+     ecpp ok 111b in 6s depth 2
+SINGLE 2 413 58 58 355
+SINGLE 6 73 7 29 44
+SINGLE 10 349 163 209 140
+NET COVER 296 REMAIN 539 within positive cube; separately j=2 also has absent 3
+grow_42-10-10_20.json 42,10,10 20 {'win': True, 'digits': 2438, 'roots': 12, 'owners': 24, 'head': 96, 'secs': 0.0, 'abs_digits': None}
+   CERT accepted_42-10-10_20.json
+{"tag": "42,10,10", "h": 20, "gap0": 2199, "digits": 2438, "owners": 24, "certs": 2, "win": true, "secs": 14.7, "certified": true}
+     ecpp ok 99b in 5s depth 2

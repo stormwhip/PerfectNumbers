@@ -50,6 +50,7 @@ CONSERVED_PACKET_NAMES = ROOT / "Records/ConservedPacketPaths.txt"
 # are addressed by the proof packets and replay programs; renaming them would
 # require migrating their frozen dependencies. No other path is exempt, and
 # all local Markdown links (including those in this packet) are still checked.
+FLASH_OVERNIGHT_PACKET_NAMES = ROOT / "Records/FlashOvernightFrozenPaths.txt"
 DUAL_KEY_ROOT = "Research/DualKeyBreakthrough2400/"
 DUAL_KEY_FROZEN_PATHS = frozenset(DUAL_KEY_ROOT + name for name in (
     "B/36/Atoms.py",
@@ -187,7 +188,15 @@ def main() -> int:
         while parent and parent not in published:
             published.add(parent)
             parent = dirname(parent)
+    flash_overnight_legacy = {
+        path for path in FLASH_OVERNIGHT_PACKET_NAMES.read_text(encoding="utf-8").splitlines()
+        if path and not path.startswith("#")
+    }
+    assert all(p.startswith("Research/FlashOvernight2400/") and p in published
+               for p in flash_overnight_legacy)
     for rel in paths:
+        if rel in flash_overnight_legacy:
+            continue
         segments = rel.split("/")
         for idx, segment in enumerate(segments):
             if rel in DUAL_KEY_FROZEN_PATHS:

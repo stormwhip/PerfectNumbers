@@ -4,6 +4,8 @@
 
 ## 主线证据与验收
 
+- [FlashOvernight2400](../Research/FlashOvernight2400/MergeReview.md) 收录 PR #22 条件域。[研究报告](../Research/FlashOvernight2400/Report.md) · [复验入口](../Research/FlashOvernight2400/Verify.py) · [独立审计](../Research/FlashOvernight2400/V/Verification.md)。
+
 - [Conserved2400](../Research/Conserved2400/Report.md)：PR #20 两个规范整键，当前 [双向余集](../Research/Conserved2400/OpenFrontier.json)、[统一入口](../Research/Conserved2400/Verify.py)、[独立算术回执](../Research/Conserved2400/V/Audit.md)。A/C 为整键证据，B/D/E/F 与 Lead 含条件证明和共享引理，V 为核验。冻结证书路径保留。
 
 - [JointFrontier2400](../Research/JointFrontier2400/Report.md)：完整键 $(19,432)$、割势与匿名输出、Zhu–Li 文献和软件边界、根七 Euler 指数 $\le5$。[证明](../Research/JointFrontier2400/Proof.md) · [PR #19 冻结余集](../Research/JointFrontier2400/OpenFrontier.json) · [验证入口](../Research/JointFrontier2400/Verify.py)。

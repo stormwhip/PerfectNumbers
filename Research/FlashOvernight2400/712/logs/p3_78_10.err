@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "E:\PerfectNumbers\Research\FlashOvernight2400\712\Resume.py", line 48, in <module>
+    resume(name, lim=lim, steps=steps)
+  File "E:\PerfectNumbers\Research\FlashOvernight2400\712\Resume.py", line 27, in resume
+    lb, ff, added, certs, hist, roots, leftovers = grow(
+                                                   ^^^^^
+  File "E:\PerfectNumbers\Research\FlashOvernight2400\712\Growth.py", line 414, in grow
+    ff = FF(s, roots, dict(owners0), head, record=True)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\PerfectNumbers\Research\FlashOvernight2400\712\Growth.py", line 55, in __init__
+    self.kids[z].append(q)
+    ~~~~~~~~~^^^
+KeyError: 46601

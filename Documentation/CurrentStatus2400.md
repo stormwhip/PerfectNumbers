@@ -1,5 +1,9 @@
 # 当前证明状态
 
+## 2026-11-30 晚　PR #22 条件域推进
+
+本轮新增整键 **0**、新增闭片 **0**。[现行余集](../Research/FlashOvernight2400/OpenFrontier.json)仍为 **3037/3072 闭合、35 开放片、43 个精确键、28 个单键片、46 条片—键关联**。$(19,30)$ 余 177 格，$(19,46)$ 的 $q^6$ 分支余 45 格，$(7,12)$ 新增 11 个精确子格证书。$(31,268)$ 高次双正 1/11 精确层余 $19/2/1$，1/10 层 $15/1/1$ 待解析核独立确认。$(11,48)$ 的 6 项一致性检查待修。[研究报告](../Research/FlashOvernight2400/Report.md) · [合并审阅](../Research/FlashOvernight2400/MergeReview.md)。
+
 ## 2026-11-30 晚：$(7,34)$ 完整排除（+1 整键，0 新闭片）
 
 冻结 `32fec6a0cdc70ac96ed735ed4d9f33f792b2554b`。**新增完整键 1 个：$(7,34)$；新增闭片 0**（它的两片与 $(7,4)$、$(7,24)$、$(7,6)$ 共享）。登记后为 **3037/3072 闭合、35 开放、43 个精确键、28 个单键开放片、46 条片—键关联**。[独立重算的新账本](../Research/DualKeyBreakthrough2400/OpenFrontier.json) · [总报告](../Research/DualKeyBreakthrough2400/Report.md) · [证明与引理](../Research/DualKeyBreakthrough2400/Proof.md) · [独立核验](../Research/DualKeyBreakthrough2400/V/Audit.md)。

@@ -1,0 +1,154 @@
+SINGLE 2 413 58 58 355
+SINGLE 6 73 7 29 44
+SINGLE 10 349 163 209 140
+NET COVER 296 REMAIN 539 within positive cube; separately j=2 also has absent 3
+SINGLE 2 413 58 58 355
+SINGLE 6 73 7 29 44
+SINGLE 10 349 163 209 140
+NET COVER 296 REMAIN 539 within positive cube; separately j=2 also has absent 3
+[42,2,42|30] step 0 digits=2209 owners=250 certs=0
+     ecpp ok 75b in 2s depth 1
+   attached=5 log_tail=[('ecpp-ok', 75), ('ecm-split', 113), ('ecm-split', 179)]
+[42,2,42|30] step 1 digits=2211 owners=255 certs=1
+   attached=6 log_tail=[('ecpp-ok', 75), ('ecm-split', 113), ('ecm-split', 179)]
+[42,2,42|30] step 2 digits=2214 owners=261 certs=1
+   attached=6 log_tail=[('ecpp-ok', 75), ('ecm-split', 113), ('ecm-split', 179)]
+[42,2,42|30] step 3 digits=2215 owners=267 certs=1
+   attached=10 log_tail=[('ecpp-ok', 75), ('ecm-split', 113), ('ecm-split', 179)]
+[42,2,42|30] step 4 digits=2216 owners=277 certs=1
+     ecpp ok 96b in 2s depth 2
+   attached=6 log_tail=[('ecm-split', 76), ('ecm-split', 132), ('ecpp-ok', 96)]
+[42,2,42|30] step 5 digits=2219 owners=283 certs=2
+     ecpp ok 79b in 3s depth 1
+   attached=7 log_tail=[('ecpp-ok', 96), ('ecm-split', 130), ('ecpp-ok', 79)]
+[42,2,42|30] step 6 digits=2219 owners=290 certs=3
+   attached=5 log_tail=[('ecm-split', 130), ('ecpp-ok', 79), ('bank-prime', 158)]
+[42,2,42|30] step 7 digits=2221 owners=295 certs=3
+     ecpp ok 89b in 3s depth 2
+   attached=7 log_tail=[('bank-prime', 158), ('ecm-split', 131), ('ecpp-ok', 89)]
+[42,2,42|30] step 8 digits=2224 owners=302 certs=4
+     ecpp ok 67b in 1s depth 1
+   attached=3 log_tail=[('ecpp-ok', 67), ('ecm-split', 96), ('ecpp-fail', 73)]
+[42,2,42|30] step 9 digits=2225 owners=305 certs=5
+     ecpp ok 67b in 2s depth 1
+   attached=7 log_tail=[('ecpp-fail', 73), ('bank-prime', 73), ('ecpp-ok', 67)]
+[42,2,42|30] step 10 digits=2226 owners=312 certs=6
+     ecpp ok 79b in 2s depth 1
+   attached=5 log_tail=[('ecpp-ok', 67), ('ecm-split', 133), ('ecpp-ok', 79)]
+[42,2,42|30] step 11 digits=2228 owners=317 certs=7
+   attached=3 log_tail=[('ecm-split', 133), ('ecpp-ok', 79), ('ecm-split', 136)]
+[42,2,42|30] step 12 digits=2229 owners=320 certs=7
+     ecpp ok 125b in 6s depth 3
+   attached=6 log_tail=[('ecm-split', 136), ('ecm-split', 151), ('ecpp-ok', 125)]
+[42,2,42|30] step 13 digits=2230 owners=326 certs=8
+     ecpp ok 65b in 2s depth 1
+   attached=8 log_tail=[('ecm-split', 125), ('ecm-split', 93), ('ecpp-ok', 65)]
+[42,2,42|30] step 14 digits=2233 owners=334 certs=9
+   attached=10 log_tail=[('ecm-split', 125), ('ecm-split', 93), ('ecpp-ok', 65)]
+[42,2,42|30] step 15 digits=2234 owners=344 certs=9
+   attached=6 log_tail=[('ecm-split', 125), ('ecm-split', 93), ('ecpp-ok', 65)]
+[42,2,42|30] step 16 digits=2236 owners=350 certs=9
+     ecpp ok 159b in 4s depth 3
+   attached=6 log_tail=[('ecm-split', 93), ('ecpp-ok', 65), ('ecpp-ok', 159)]
+[42,2,42|30] step 17 digits=2237 owners=356 certs=10
+   attached=8 log_tail=[('ecpp-ok', 159), ('ecm-split', 77), ('ecm-split', 70)]
+[42,2,42|30] step 18 digits=2238 owners=364 certs=10
+     ecpp ok 68b in 2s depth 1
+   attached=8 log_tail=[('ecm-split', 77), ('ecm-split', 70), ('ecpp-ok', 68)]
+[42,2,42|30] step 19 digits=2245 owners=372 certs=11
+     ecpp ok 81b in 2s depth 1
+   attached=4 log_tail=[('ecpp-ok', 68), ('ecpp-fail', 90), ('ecpp-ok', 81)]
+[42,2,42|30] step 20 digits=2248 owners=376 certs=12
+   attached=4 log_tail=[('ecpp-ok', 81), ('ecm-split', 71), ('bank-prime', 163)]
+[42,2,42|30] step 21 digits=2250 owners=380 certs=12
+     ecpp ok 119b in 3s depth 1
+   attached=7 log_tail=[('ecm-split', 71), ('bank-prime', 163), ('ecpp-ok', 119)]
+[42,2,42|30] step 22 digits=2251 owners=387 certs=13
+   attached=8 log_tail=[('ecpp-ok', 119), ('ecm-split', 66), ('ecm-split', 78)]
+[42,2,42|30] step 23 digits=2252 owners=395 certs=13
+   attached=8 log_tail=[('ecm-split', 66), ('ecm-split', 78), ('ecpp-fail', 127)]
+[42,2,42|30] step 24 digits=2253 owners=403 certs=13
+     ecpp ok 97b in 2s depth 1
+   attached=3 log_tail=[('ecm-split', 162), ('ecm-split', 123), ('ecpp-ok', 97)]
+[42,2,42|30] step 25 digits=2254 owners=406 certs=14
+   attached=7 log_tail=[('ecm-split', 123), ('ecpp-ok', 97), ('ecm-split', 83)]
+[42,2,42|30] step 26 digits=2257 owners=413 certs=14
+     ecpp ok 153b in 9s depth 8
+   attached=5 log_tail=[('ecm-split', 83), ('ecm-split', 174), ('ecpp-ok', 153)]
+[42,2,42|30] step 27 digits=2258 owners=418 certs=15
+     ecpp ok 80b in 2s depth 1
+   attached=6 log_tail=[('ecpp-ok', 153), ('ecm-split', 118), ('ecpp-ok', 80)]
+[42,2,42|30] step 28 digits=2260 owners=424 certs=16
+     ecpp ok 99b in 3s depth 2
+   attached=4 log_tail=[('ecpp-ok', 80), ('ecpp-ok', 99), ('ecm-split', 136)]
+[42,2,42|30] step 29 digits=2263 owners=428 certs=17
+   attached=6 log_tail=[('ecpp-ok', 99), ('ecm-split', 136), ('ecpp-fail', 129)]
+[42,2,42|30] step 30 digits=2263 owners=434 certs=17
+   attached=11 log_tail=[('ecpp-ok', 99), ('ecm-split', 136), ('ecpp-fail', 129)]
+[42,2,42|30] step 31 digits=2267 owners=445 certs=17
+   attached=6 log_tail=[('ecpp-fail', 129), ('bank-prime', 90), ('ecm-split', 68)]
+[42,2,42|30] step 32 digits=2268 owners=451 certs=17
+     ecpp ok 127b in 4s depth 2
+   attached=4 log_tail=[('ecm-split', 148), ('ecpp-ok', 127), ('bank-prime', 78)]
+[42,2,42|30] step 33 digits=2271 owners=455 certs=18
+   attached=8 log_tail=[('ecpp-ok', 127), ('bank-prime', 78), ('ecm-split', 84)]
+[42,2,42|30] step 34 digits=2271 owners=463 certs=18
+   attached=9 log_tail=[('bank-prime', 78), ('ecm-split', 84), ('ecm-split', 83)]
+[42,2,42|30] step 35 digits=2274 owners=472 certs=18
+     ecpp ok 140b in 3s depth 3
+     ecpp ok 124b in 5s depth 4
+   attached=5 log_tail=[('ecm-split', 194), ('ecpp-ok', 140), ('ecpp-ok', 124)]
+[42,2,42|30] step 36 digits=2274 owners=477 certs=20
+     ecpp ok 88b in 5s depth 2
+   attached=6 log_tail=[('ecpp-ok', 124), ('ecm-split', 120), ('ecpp-ok', 88)]
+[42,2,42|30] step 37 digits=2275 owners=483 certs=21
+   attached=6 log_tail=[('ecm-split', 120), ('ecpp-ok', 88), ('ecm-split', 81)]
+[42,2,42|30] step 38 digits=2276 owners=489 certs=21
+     ecpp ok 103b in 3s depth 2
+   attached=6 log_tail=[('ecm-split', 96), ('ecm-split', 162), ('ecpp-ok', 103)]
+[42,2,42|30] step 39 digits=2278 owners=495 certs=22
+     ecpp ok 73b in 3s depth 1
+   attached=8 log_tail=[('ecpp-ok', 103), ('ecm-split', 102), ('ecpp-ok', 73)]
+[42,2,42|30] step 40 digits=2279 owners=503 certs=23
+   attached=2 log_tail=[('ecpp-ok', 73), ('ecm-split', 204), ('ecpp-fail', 73)]
+[42,2,42|30] step 41 digits=2280 owners=505 certs=23
+   attached=12 log_tail=[('ecm-split', 204), ('ecpp-fail', 73), ('ecm-split', 74)]
+[42,2,42|30] step 42 digits=2281 owners=517 certs=23
+     ecpp ok 109b in 6s depth 3
+     ecpp ok 156b in 17s depth 2
+   attached=5 log_tail=[('ecpp-ok', 109), ('ecm-split', 194), ('ecpp-ok', 156)]
+[42,2,42|30] step 43 digits=2283 owners=522 certs=25
+     ecpp ok 72b in 2s depth 1
+   attached=7 log_tail=[('bank-prime', 94), ('ecm-split', 95), ('ecpp-ok', 72)]
+[42,2,42|30] step 44 digits=2284 owners=529 certs=26
+     ecpp ok 66b in 2s depth 1
+     ecpp ok 102b in 3s depth 1
+   attached=7 log_tail=[('ecpp-ok', 72), ('ecpp-ok', 66), ('ecpp-ok', 102)]
+[42,2,42|30] step 45 digits=2285 owners=536 certs=28
+   attached=8 log_tail=[('ecpp-ok', 66), ('ecpp-ok', 102), ('ecm-split', 84)]
+[42,2,42|30] step 46 digits=2285 owners=544 certs=28
+   attached=7 log_tail=[('ecm-split', 117), ('ecm-split', 84), ('ecpp-fail', 129)]
+[42,2,42|30] step 47 digits=2286 owners=551 certs=28
+     ecpp ok 75b in 2s depth 1
+     ecpp ok 69b in 2s depth 1
+   attached=7 log_tail=[('ecpp-ok', 75), ('ecm-split', 123), ('ecpp-ok', 69)]
+[42,2,42|30] step 48 digits=2287 owners=558 certs=30
+     ecpp ok 92b in 10s depth 2
+   attached=3 log_tail=[('ecpp-ok', 69), ('big-prime-left', 204), ('ecpp-ok', 92)]
+[42,2,42|30] step 49 digits=2290 owners=561 certs=31
+   attached=7 log_tail=[('ecpp-ok', 69), ('big-prime-left', 204), ('ecpp-ok', 92)]
+[42,2,42|30] step 50 digits=2291 owners=568 certs=31
+   attached=4 log_tail=[('big-prime-left', 204), ('ecpp-ok', 92), ('ecm-split', 214)]
+[42,2,42|30] step 51 digits=2292 owners=572 certs=31
+     ecpp ok 75b in 2s depth 1
+   attached=13 log_tail=[('ecpp-ok', 92), ('ecm-split', 214), ('ecpp-ok', 75)]
+[42,2,42|30] step 52 digits=2297 owners=585 certs=32
+     ecpp ok 68b in 2s depth 2
+   attached=8 log_tail=[('ecpp-ok', 75), ('ecm-split', 119), ('ecpp-ok', 68)]
+[42,2,42|30] step 53 digits=2298 owners=593 certs=33
+   attached=8 log_tail=[('ecpp-ok', 75), ('ecm-split', 119), ('ecpp-ok', 68)]
+[42,2,42|30] step 54 digits=2301 owners=601 certs=33
+     ecpp ok 66b in 2s depth 1
+     ecpp ok 91b in 2s depth 1
+   attached=10 log_tail=[('ecpp-ok', 66), ('ecm-split', 115), ('ecpp-ok', 91)]
+[42,2,42|30] step 55 digits=2301 owners=611 certs=35

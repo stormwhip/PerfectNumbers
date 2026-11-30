@@ -1,0 +1,58 @@
+SINGLE 2 413 58 58 355
+SINGLE 6 73 7 29 44
+SINGLE 10 349 163 209 140
+NET COVER 296 REMAIN 539 within positive cube; separately j=2 also has absent 3
+SINGLE 2 413 58 58 355
+SINGLE 6 73 7 29 44
+SINGLE 10 349 163 209 140
+NET COVER 296 REMAIN 539 within positive cube; separately j=2 also has absent 3
+[12,2,2|100] step 0 digits=2171 owners=0 certs=0
+[12,2,2|100] step 1 digits=2180 owners=1 certs=0
+[12,2,2|100] step 2 digits=2193 owners=3 certs=0
+[12,2,2|100] step 3 digits=2193 owners=5 certs=0
+[12,2,2|100] step 4 digits=2205 owners=10 certs=0
+   attached=1 log_tail=[('composite-64', 47)]
+[12,2,2|100] step 5 digits=2207 owners=11 certs=0
+   attached=1 log_tail=[('composite-64', 47), ('composite-64', 47)]
+[12,2,2|100] step 6 digits=2211 owners=12 certs=0
+   attached=1 log_tail=[('composite-64', 47), ('composite-64', 47), ('composite-64', 47)]
+[12,2,2|100] step 7 digits=2211 owners=13 certs=0
+   attached=1 log_tail=[('composite-64', 47), ('composite-64', 47), ('composite-64', 47)]
+[12,2,2|100] step 8 digits=2213 owners=14 certs=0
+   attached=2 log_tail=[('composite-64', 47), ('composite-64', 47), ('bank-prime', 94)]
+[12,2,2|100] step 9 digits=2214 owners=16 certs=0
+   attached=2 log_tail=[('composite-64', 47), ('bank-prime', 94), ('composite-64', 47)]
+[12,2,2|100] step 10 digits=2218 owners=18 certs=0
+   attached=2 log_tail=[('bank-prime', 94), ('composite-64', 47), ('composite-64', 47)]
+[12,2,2|100] step 11 digits=2220 owners=20 certs=0
+   attached=4 log_tail=[('composite-64', 47), ('composite-64', 47), ('composite-64', 47)]
+[12,2,2|100] step 12 digits=2220 owners=24 certs=0
+   attached=3 log_tail=[('composite-64', 47), ('composite-64', 47), ('composite-64', 47)]
+[12,2,2|100] step 13 digits=2221 owners=27 certs=0
+   attached=1 log_tail=[('composite-64', 47), ('composite-64', 47), ('composite-left', 77)]
+[12,2,2|100] step 14 digits=2221 owners=28 certs=0
+   attached=1 log_tail=[('composite-64', 47), ('composite-left', 77), ('composite-64', 47)]
+[12,2,2|100] step 15 digits=2221 owners=29 certs=0
+   attached=1 log_tail=[('composite-left', 77), ('composite-64', 47), ('composite-64', 47)]
+[12,2,2|100] step 16 digits=2224 owners=30 certs=0
+   attached=3 log_tail=[('composite-64', 47), ('composite-64', 47), ('composite-64', 47)]
+[12,2,2|100] step 17 digits=2226 owners=33 certs=0
+   attached=2 log_tail=[('composite-64', 47), ('composite-64', 47), ('composite-64', 47)]
+[12,2,2|100] step 18 digits=2229 owners=35 certs=0
+   attached=2 log_tail=[('composite-64', 47), ('composite-64', 47), ('composite-64', 47)]
+[12,2,2|100] step 19 digits=2230 owners=37 certs=0
+   attached=2 log_tail=[('composite-64', 47), ('composite-64', 47), ('composite-64', 47)]
+[12,2,2|100] step 20 digits=2232 owners=39 certs=0
+   attached=5 log_tail=[('composite-64', 47), ('composite-64', 47), ('composite-64', 47)]
+[12,2,2|100] step 21 digits=2233 owners=44 certs=0
+   attached=2 log_tail=[('composite-64', 47), ('composite-64', 47), ('composite-64', 47)]
+[12,2,2|100] step 22 digits=2233 owners=46 certs=0
+   attached=2 log_tail=[('composite-64', 47), ('composite-64', 47), ('composite-left', 77)]
+[12,2,2|100] step 23 digits=2233 owners=48 certs=0
+   attached=3 log_tail=[('composite-64', 47), ('composite-left', 77), ('composite-64', 47)]
+[12,2,2|100] step 24 digits=2234 owners=51 certs=0
+   attached=1 log_tail=[('composite-left', 77), ('composite-64', 47), ('composite-64', 47)]
+[12,2,2|100] step 25 digits=2236 owners=52 certs=0
+   attached=0 log_tail=[('composite-64', 47), ('composite-64', 54), ('composite-64', 47)]
+   stall; fresh leftovers []
+RESULT 12,2,2 100 digits 2236 win False new 52 certs 0

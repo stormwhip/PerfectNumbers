@@ -1,0 +1,12 @@
+{
+ "f": 11,
+ "workers": 16,
+ "chunk": 200000,
+ "queries": 120368,
+ "completed": 118282,
+ "tested": 2476842953,
+ "deferred": [],
+ "resolved_windows": 2086,
+ "resolved_divisions": 2173607469,
+ "resolution_failures": []
+}

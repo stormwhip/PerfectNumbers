@@ -1,0 +1,62 @@
+{
+ "batch": "Research/FlashOvernight2400/Batch",
+ "baseline": "4793cb5a3b215cb25e11f051a7e8c4a1281b7575",
+ "date": "2026-11-30",
+ "globalStatus": "INCOMPLETE_FRONTIER (unchanged: 3037/3072 shards closed, 35 open, 43 keys, 28 singleton shards, 46 links)",
+ "newFullKeys": [],
+ "newClosedShards": 0,
+ "headline": {
+  "ranking": "42 open exact keys ranked in Ranking.json/Ranking.md (all open keys except (7,12), which is owned by seven-twelve); top5 = (31,2), (19,30), (19,46), (3,856), (3,12)",
+  "q6_19_46": {
+   "scope": "unconditional: v_19(N)=46, v_q(N)=6, cells (v_A6(N), v_D(N)); A6=2247860239402417332211, D=1252106774386973",
+   "openCellsBefore": 57,
+   "closedByThisBatch": 12,
+   "openCellsAfter": 45,
+   "closedCells": [[2,14],[2,26],[4,8],[6,8],[8,4],[8,6],[8,8],[8,10],[8,16],[8,18],[16,8],[18,8]],
+   "certificate": "certs/cert46_q6_closed.json (self-contained: 3 ECPP chains, per-cell exact rows, new roots with v_D, floor before/after, 45-cell remainder list)",
+   "method": "new prime divisors of the cyclotomic blocks phi_d(A6)/phi_d(D) become extra single-owner forest roots; each gives a rigorous multiplier >= r^3 on Compose.Forest.lower(); ECPP for r>2^64, deterministic MR for r<2^64"
+  },
+  "q10_alpha_ge_5": {
+   "scope": "conditional layer only: q^10 fibre, Euler exponent alpha>=5, local parent f<=20, weight (1,2,1,1) (reviewed TenNext/Proof46 scope)",
+   "cellsTested": 1534,
+   "excluded": 974,
+   "remaining": 560,
+   "certificate": "certs/price10_cells.json (974 excluded (f,h,V) plus V for every excluded cell)",
+   "notAdditiveWith": "q^6 layer; alpha=1 linear stratum; q^12 222 linear layers"
+  }
+ },
+ "top5Ranking": [
+  {"rank": 1, "key": "31,2", "residual": "12 first-pivot fibres", "gapBits": 219.2, "shardGainIfClosed": 1},
+  {"rank": 2, "key": "19,30", "residual": "210 live cells", "gapBits": 1.0, "shardGainIfClosed": 1},
+  {"rank": 3, "key": "19,46", "residual": "45 open q^6 cells (after this batch)", "gapBits": 112.9, "shardGainIfClosed": 1},
+  {"rank": 4, "key": "3,856", "residual": "1 surviving (m,s) cell at the registered scope", "gapBits": "bare-prefix only", "shardGainIfClosed": 1},
+  {"rank": 5, "key": "3,12", "residual": "3 branches A/B/C", "gapBits": 1963.3, "shardGainIfClosed": 1}
+ ],
+ "negativeResults": [
+  "T6 = phi_7(q)/(A6*D*43*71), 314 digits: only bank prime 1609126413025321 strips; the remaining 990-bit composite resisted Pollard-Brent and ECM with B1<=5e4",
+  "phi_5(D) and phi_11(D) residues are fully covered by the frozen bank (residual bit-length 1): no new roots available there",
+  "phi_13(D) 571-bit residue, phi_13(A6) 841-bit residue, phi_17(A6) 1128-bit residue, phi_19(D) 903-bit residue not split (bounded ECM, no factor); cells (16,16), (10,2), (28,2), (8,2), (8,12), (2,8) therefore stay open",
+  "for (19,30) cells f=18,h=106 (bound 7972 bit, 1 bit short) and f=1,h=104 (7966 bit) no prime factor of the unfactored cofactor U was found by Pollard-rho/ECM; handed to keys-1930",
+  "sympy factorint(limit=1e6) leftovers are composite; they must never be treated as primes (corrected during this batch)"
+ ],
+ "files": [
+  "Ranking.md", "Ranking.json", "Scan.py",
+  "Proof46.md", "Summary.json", "Progress.md", "VerifyBatch.py",
+  "certs/cert46_q6_closed.json", "certs/price10_cells.json",
+  "certs/ecpp_phi9a6.json", "certs/ecpp_phi9dp_209b.json", "certs/ecpp_phi15dp_261.json",
+  "FactBlocks2.py", "BlockFactor3.py", "Cert46Final.py", "RunPrice10.py"
+ ],
+ "verify": {
+  "fast": "python -I -S -B -X int_max_str_digits=0 Research/FlashOvernight2400/Batch/VerifyBatch.py --skip-price",
+  "full": "python -I -S -B -X int_max_str_digits=0 Research/FlashOvernight2400/Batch/VerifyBatch.py",
+  "fastCovers": "A frontier accounting, B Ranking provenance counts, C the 12 newly closed (19,46) q^6 cells replayed end-to-end",
+  "fullAdds": "D re-prices all 974 excluded q^10 alpha>=5 cells with the frozen Price46 machine in 6 subprocess chunks (a few minutes); every V must equal the certificate and exceed 10^2400",
+  "exitCode": "0 iff all assertions pass"
+ },
+ "notClaimed": [
+  "(19,46) whole key is NOT closed; q^6 45 cells remain, q^10 alpha=1 / 560 alpha>=5 cells and q^12 222 linear layers are open",
+  "no new closed shard and no new full key (none of the touched keys is the last key of its shard)",
+  "counts of different strata (12, 974, 560, 45) are not additive",
+  "no frozen file modified; no git commit"
+ ]
+}
