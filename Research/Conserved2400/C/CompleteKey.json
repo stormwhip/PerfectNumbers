@@ -1,0 +1,10 @@
+{
+  "canonical": {"p": 7, "exact_exponent": 486, "absent": [19], "upper_bound": "10^2400"},
+  "targets": [349667, 1229048719],
+  "status": "CLOSED",
+  "historical_cuts": [{"in":1517,"removed":905,"out":612},{"in":612,"removed":68,"out":544},{"in":544,"removed":6,"out":538}],
+  "new_cuts": [{"in":538,"removed":136,"out":402,"receipt":"Result.json","sha256":"527e9d1fb2fcb86cb5e3b0140e699ffa664120da92d622c6405027f530fff2a7"},{"in":402,"removed":400,"out":2,"receipt":"Phase2/Delta7.json","sha256":"92b6f272b339b9aca0eaab6981a255b3c9a2707614330c65be9794fe3dfa2adb"},{"in":2,"removed":2,"out":0,"cells":[[2,2],[2,30]],"receipt":"Phase2/LastCell.py"}],
+  "remaining": [],
+  "verifier": "CompleteKey.py",
+  "historical_cold_verifier": "History486.py"
+}

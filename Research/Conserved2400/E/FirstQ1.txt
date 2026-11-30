@@ -1,0 +1,35 @@
+﻿PREFIX 48 195
+RESULT 4 direct None
+CASE 24 4 () 2444 closed True
+CASE 24 4 (3,) abundance
+CASE 24 4 (11,) 2610 closed True
+CASE 24 4 (13,) 2509 closed True
+CASE 24 4 (3, 11) abundance
+CASE 24 4 (3, 13) abundance
+CASE 24 4 (11, 13) 2632 closed True
+CASE 24 4 (3, 11, 13) abundance
+RESULT 4 support True
+RESULT 12 direct 2716
+RESULT 16 direct 2802
+RESULT 18 direct None
+CASE 24 18 () 2453 closed True
+CASE 24 18 (3,) abundance
+CASE 24 18 (11,) 2592 closed True
+CASE 24 18 (13,) 2521 closed True
+CASE 24 18 (3, 11) abundance
+CASE 24 18 (3, 13) abundance
+CASE 24 18 (11, 13) 2618 closed True
+CASE 24 18 (3, 11, 13) abundance
+RESULT 18 support True
+RESULT 22 direct None
+CASE 24 22 () 2444 closed True
+CASE 24 22 (3,) abundance
+CASE 24 22 (11,) 2618 closed True
+CASE 24 22 (13,) 2510 closed True
+CASE 24 22 (3, 11) abundance
+CASE 24 22 (3, 13) abundance
+CASE 24 22 (11, 13) 2642 closed True
+CASE 24 22 (3, 11, 13) abundance
+RESULT 22 support True
+RESULT 28 direct 2444
+RESULT 30 direct 2541

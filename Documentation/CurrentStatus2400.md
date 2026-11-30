@@ -1,5 +1,9 @@
 # 当前证明状态
 
+## 2026-11-30 下午：联合供给与剩余域
+
+[分域进展及证据](../Research/Conserved2400/Report.md)基于合并 PR #19 后的 `144dad2`。新增完整键 [(7,906)](../Research/Conserved2400/A/Full.md) 与 [(7,486)](../Research/Conserved2400/C/CompleteProof.md)，对应闭片 `P7_I00154` 与 `P7_I00092`。从[冻结基线](../Research/Conserved2400/V/Baseline.json)逐边相减得[3037/3072 闭合，35 开放，44 键，27 单键片，48 关联](../Research/Conserved2400/OpenFrontier.json)。局部有序格、真实首指数、Euler 深度在[研究结果](../Research/Conserved2400/Results.json)分栏展示，不跨域求和。
+
 ## 2026-11-30：联合前沿，完整排除 $(19,432)$
 
 [已验证整键](../Research/JointFrontier2400/Agents/A/Proof.md)清空 `P19_I00082`。现有 **3035/3072 片闭合、37 片开放、46 个不同精确键、29 个单键开放片、50 个片—键关联**。根 19 为 278/287 闭合、9 片开放、14 键；其余根未变。[逐片正反映射](../Research/JointFrontier2400/OpenFrontier.json) · [本轮条件域与复验边界](../Research/JointFrontier2400/Report.md)。目标仍未证明。

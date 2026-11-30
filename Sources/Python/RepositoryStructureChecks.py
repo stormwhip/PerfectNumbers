@@ -42,6 +42,9 @@ LEGACY_PACKET_PATHS = frozenset({
 # Exact historical paths from PR #17. New files in the packet still follow
 # the standard naming rules, and every Markdown link is still checked.
 UNIFIED_EVENING_LEGACY = ROOT / "Records/UnifiedEveningLegacyPaths.txt"
+# Exact serialized numerical case identifiers addressed by the frozen proof packets.
+# No exemption for directories, Python programs, new unregistered files, or links.
+CONSERVED_PACKET_NAMES = ROOT / "Records/ConservedPacketPaths.txt"
 
 
 def tracked_files() -> list[str]:
@@ -78,6 +81,8 @@ def main() -> int:
         path for path in UNIFIED_EVENING_LEGACY.read_text(encoding="utf-8").splitlines()
         if path and not path.startswith("#")
     }
+    conserved = set(CONSERVED_PACKET_NAMES.read_text(encoding='utf-8').splitlines())
+    assert all(p.startswith('Research/Conserved2400/') and p.endswith(('.json','.json.gz')) and p in paths for p in conserved)
     # Git stores exact path spelling even on case-insensitive worktrees. Only
     # accept published targets, not untracked files or case-folded aliases.
     published = set(paths) | {"."}
@@ -104,7 +109,7 @@ def main() -> int:
                     failures.append(f"invalid file suffix: {rel}")
                     break
                 if (not FILE_NAME.fullmatch(base) and not ECPP_CERTIFICATE.fullmatch(rel)
-                        and rel not in LEGACY_PACKET_PATHS):
+                        and rel not in LEGACY_PACKET_PATHS and rel not in conserved):
                     failures.append(f"non-PascalCase file: {rel}")
                     break
             elif not FILE_NAME.fullmatch(segment):

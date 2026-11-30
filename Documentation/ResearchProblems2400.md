@@ -4,7 +4,7 @@
 
 ## 问题 1　穷尽现行前沿
 
-**已知。** 八根互素类已排除。令 $A_s$ 为[逐片余集](../Research/JointFrontier2400/OpenFrontier.json) 的 `ShardRemainders` 中分片 $s$ 的剩余指数集合。3,072 片中已有 **3,035** 片闭合，**37** 片满足 $A_s\ne\varnothing$；去重后有 **46** 个 $(p,e)$。最新整键 $(19,432)$ 已移除；[联合割与匿名补价研究](../Research/JointFrontier2400/Proof.md)记录了仍不可取消的假设。
+**已知。** 八根互素类已排除。令 $A_s$ 为[逐片余集](../Research/Conserved2400/OpenFrontier.json) 的 `ShardRemainders` 中分片 $s$ 的剩余指数集合。3,072 片中已有 **3,037** 片闭合，**35** 片满足 $A_s\ne\varnothing$；去重后有 **44** 个 $(p,e)$。新近完整排除的 $(7,486),(7,906)$ 已从两个方向的索引移除；[联合割与匿名补价研究](../Research/JointFrontier2400/Proof.md)记录了仍不可取消的假设。
 
 **求证。** 对每个上述 $(p,e)$，在规范根 $p$ 及 $p^e\parallel N$ 的条件下推出矛盾。整除型分片对 $e+1$ 的条件是 $d+1\mid e+1$，精确型要求 $e=d$。证明可以共享，但每个分片须覆盖其整个 $A_s$。
 

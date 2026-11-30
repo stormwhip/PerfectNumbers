@@ -95,6 +95,14 @@ function renderBreakdowns() {
     return item;
   }));
 
+  const scoped = data.scoped ?? [];
+  byId("conditional-panel").hidden = !scoped.length;
+  renderBars("conditional-bars", scoped.map(row => ({
+    label: row.label, segments: [[row.removed / row.total, ""]],
+    value: `${row.removed} / ${row.total} ${row.unit}`
+  })), 1);
+  byId("conditional-scope").replaceChildren(...scoped.map(row => el("li", `${row.label}：${row.scope}`)));
+
   const histogram = new Map();
   for (const {exponents} of data.shards) {
     if (exponents.length) histogram.set(exponents.length, (histogram.get(exponents.length) ?? 0) + 1);

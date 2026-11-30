@@ -53,6 +53,7 @@
           <details><summary>查看归属证据</summary><ul id="credit-evidence"></ul></details>
         </article>
         <article class="card"><h2>待证键按根分布</h2><p>同一 (p, e) 跨分片只计一次</p><div class="bar-list" id="keys"></div></article>
+        <article class="card wide" id="conditional-panel" hidden><h2>开放键内部的进展</h2><p>以本轮冻结基线为起点。每条只在自己的条件域内计数；不同单位不能相加，也不计为闭合分片。</p><div class="bar-list" id="conditional-bars"></div><ul id="conditional-scope"></ul></article>
         <article class="card wide"><h2>开放分片的剩余指数数</h2><p>按每片仍需排除的指数个数分组</p><div class="distribution" id="distribution"></div></article>
       </section>
       <section class="card shard-card" id="shards">

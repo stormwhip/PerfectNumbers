@@ -1,0 +1,57 @@
+﻿R 2 abundance
+R 4 None
+CASE 24 4 () 2444 closed True
+CASE 24 4 (3,) abundance
+CASE 24 4 (11,) 2610 closed True
+CASE 24 4 (13,) 2509 closed True
+CASE 24 4 (3, 11) abundance
+CASE 24 4 (3, 13) abundance
+CASE 24 4 (11, 13) 2632 closed True
+CASE 24 4 (3, 11, 13) abundance
+R 6 2553
+R 8 abundance
+R 10 2677
+R 12 2716
+R 14 abundance
+R 16 2802
+R 18 2814
+R 20 abundance
+R 22 2467
+R 24 2877
+R 26 abundance
+R 28 2444
+R 30 2621
+R 32 abundance
+R 34 3504
+R 36 2594
+R 38 abundance
+R 40 2656
+R 42 2721
+R 44 abundance
+R 46 2780
+R 48 3335
+R 50 abundance
+R 52 3082
+R 54 3853
+R 56 abundance
+R 58 3031
+R 60 3029
+R 62 abundance
+R 64 4041
+R 66 3153
+R 68 abundance
+R 70 3216
+R 72 3253
+R 74 abundance
+R 76 4447
+R 78 3365
+R 80 abundance
+R 82 3439
+R 84 4436
+R 86 abundance
+R 88 3570
+R 90 4742
+R 92 abundance
+R 94 4620
+R 96 3701
+PASS rederived 48 R children including tail 195
