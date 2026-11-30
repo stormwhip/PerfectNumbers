@@ -30,5 +30,13 @@ def nonlast():
   elif m!=9:
    r=unres(m);assert r[0]!='open';out[str(m)]=r
  return out
+def complete230():
+ out=nonlast();old=PA.SM
+ try:
+  PA.SM=(*SM,31);a=PA.ancestry('2,30','spec23',9|16,head=128)
+  PA.SM=(*SM,31,127);b=PA.ancestry('2,30','spec23',9,head=128);c=PA.ancestry('2,30','spec23',9|32,head=128)
+  assert all(r[0]=='cut' for r in (a,b,c));out['9']=['31-or-not-else-127',a,b,c]
+ finally:PA.SM=old
+ assert {int(k) for k in out}==set(range(16));return out
 if __name__=='__main__':
- assert __debug__;r=nonlast();print('verified masks',len(r),r);(HERE/'Last15.json').write_text(json.dumps(r))
+ assert __debug__;r=complete230();print('verified masks',len(r),r);(HERE/'LastAll.json').write_text(json.dumps(r))

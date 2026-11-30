@@ -2,17 +2,22 @@
   "BaselineCommit": "144dad248cf17788bc013cd6beff6b123790b1ba",
   "GlobalStatus": "INCOMPLETE_FRONTIER",
   "TotalShards": 3072,
-  "ClosedShards": 3036,
-  "OpenShards": 36,
-  "DistinctKeys": 45,
-  "SingletonShards": 28,
+  "ClosedShards": 3037,
+  "OpenShards": 35,
+  "DistinctKeys": 44,
+  "SingletonShards": 27,
   "NewFullKeys": [
+    [
+      7,
+      486
+    ],
     [
       7,
       906
     ]
   ],
   "NewClosedShards": [
+    "P7_I00092",
     "P7_I00154"
   ],
   "RegisteredConditionalEntries": 867,
@@ -33,8 +38,8 @@
       "Keys": []
     },
     "7": {
-      "Closed": 401,
-      "Open": 11,
+      "Closed": 402,
+      "Open": 10,
       "Keys": [
         4,
         6,
@@ -45,7 +50,6 @@
         24,
         34,
         456,
-        486,
         600,
         738,
         808
@@ -183,9 +187,6 @@
     ],
     "7,456": [
       "P7_I00087"
-    ],
-    "7,486": [
-      "P7_I00092"
     ],
     "7,600": [
       "P7_I00109"
@@ -390,12 +391,6 @@
       [
         7,
         456
-      ]
-    ],
-    "P7_I00092": [
-      [
-        7,
-        486
       ]
     ],
     "P7_I00109": [

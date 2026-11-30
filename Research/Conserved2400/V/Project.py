@@ -18,7 +18,7 @@ def compare_current(keys):
     d=project(keys);l=json.loads((Path(__file__).resolve().parent.parent/'OpenFrontier.json').read_bytes());assert l['BaselineCommit']==PIN and set(map(tuple,l['NewFullKeys']))==set(keys) and sorted(l['NewClosedShards'])==d['new_closed_shards']
     assert sorted((s,tuple(sorted(map(tuple,ks)))) for s,ks in l['ShardRemainders'].items())==sorted((s,tuple(ks)) for s,ks in d['shard_to_keys'].items())
     assert {k:sorted(ss) for k,ss in l['KeyToShards'].items()}==dict(d['key_to_shards']);assert [l[k] for k in ('ClosedShards','OpenShards','DistinctKeys','SingletonShards')]==d['closed_open_keys_singletons_links'][:4]
-    old=baseline()['by_root']
+    old=baseline()['by_root'];assert set(old)==set(l['ByRoot']) and l['TotalShards']==3072 and len(l['NewFullKeys'])==len(keys)
     for p,v in l['ByRoot'].items():
         current={s:ks for s,ks in d['shard_to_keys'].items() if all(q==int(p) for q,e in ks)};assert v==dict(Keys=sorted({e for ks in current.values() for q,e in ks}),Open=len(current),Closed=old[p]['Closed']+old[p]['Open']-len(current))
     print('PASS current two-way plus per-root ledger',d['new_closed_shards'],d['closed_open_keys_singletons_links']);return d

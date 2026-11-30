@@ -1,12 +1,12 @@
 # 下一步计划
 
-**3036/3072 闭合，36 片开放，45 个精确键，28 个单键开放片。** 状态为 `INCOMPLETE_FRONTIER`。[现行余集](../Research/Conserved2400/OpenFrontier.json)应与[冻结前沿矩阵](../Research/JointFrontier2400/Shared/Frontier.json)及[本轮增量](../Research/JointFrontier2400/Report.md)交叉使用。
+**3037/3072 闭合，35 片开放，44 个精确键，27 个单键开放片。** 状态为 `INCOMPLETE_FRONTIER`。[现行余集](../Research/Conserved2400/OpenFrontier.json)应与[冻结前沿矩阵](../Research/JointFrontier2400/Shared/Frontier.json)及[本轮增量](../Research/JointFrontier2400/Report.md)交叉使用。
 
 ## 当前优先级
 
 |优先级|对象|下一项证明义务|
 |---:|---|---|
-|1| (7,486) | (7,906) 已完整排除。对本键最难的低坐标，按[已验集合](../Research/Conserved2400/Report.md)的严格差集重建精确指数树；联合列权与含真实强迫素数的丰度限制，不能把经验价格当成整数证书。 |
+|1| (7,34) | 两个高指数键 (7,906)、(7,486) 均已完整排除。低指数键仅余首值 1、16、22；沿[余域与依赖](../Research/Conserved2400/E/Report.md)做有序子分割与跨根森林复用。 |
 |2| (31,268) | 承接至少五个普通高底、无 3 至少 17 个的条件结果；继续完整分类匿名来源及共享返流。 |
 |3| (3,856) | 整键已归约到 E3 外部一次 Euler；任意乘子、两种发射位置均已排到 775。对余下深度再按实际来源位置和 5 的有无分支，不把单一终端上的全乘子证明外推为整键。 |
 |4| (7,34)、(7,12)、(31,2) 与低指数族 | 从当前覆盖矩阵重建余域；复用多枢轴价格、严格所有权森林、容量 DP 及高底计数。 |

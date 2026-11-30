@@ -9,6 +9,9 @@ from Indiv import strip_block,sig,V,B
 
 def calc(mask=9,w=None,extra=(),head=80,mode='spec23',rounds=0,verbose=True,small=()):
  D.SM=(*D.SM[:4],*small)
+ if mode.startswith('brac'):
+  from EmitGraph import emitgraph
+  D.graphmode=lambda n:emitgraph(int(n[4:]),'brace')
  m=D.Model('2,30',mode,mask,extra,head=head);st=m.st;k=8
  if not m.valid:return B**8+1,{}
  if w is None:w={}
