@@ -9,6 +9,7 @@ on:
       - 'Readme.md'
       - 'Research/UnifiedEvening2400/**'
       - 'Research/Root19x358/**'
+      - 'Research/JointFrontier2400/**'
       - 'Research/FinalSprint/**'
       - 'Research/AstraFinalAfternoon2400/**'
       - 'Research/Night2400/**'
@@ -40,6 +41,7 @@ jobs:
           python3 -I -S -B Research/UnifiedEvening2400/CheckPublishedFrontier.py
           python3 -I -S -B Research/Root19x358/CheckProjection.py
           python3 -I -S -B Research/Root19x358/Check.py --tips-only
+          python3 -I -S -B Research/JointFrontier2400/Verify.py
   integrity:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

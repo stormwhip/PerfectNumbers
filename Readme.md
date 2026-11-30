@@ -12,7 +12,7 @@
 |---:|---:|---:|---:|---:|
 | 3072 | 3035 | 37 | 46 | 29 |
 
-现行[逐片余集](Research/JointFrontier2400/OpenFrontier.json)及[本轮结果](Research/JointFrontier2400/Results.json)完整排除 $(19,432)$，闭合 `P19_I00082`。[联合研究报告](Research/JointFrontier2400/Report.md)列出按作用域分开的条件结果及独立审阅。历史上，[新证明](Research/Root19x358/Proof.md)完整排除 $(19,358)$，闭合 `P19_I00070`。PR #17 完整排除 $(19,222),(19,276)$，各清空一片；历史 867 条条件记录与 3 条完整键记录保留于[冻结账本](Research/AstraFinalAfternoon2400/Results.json)，新条件按独立作用域登记。
+[本轮证明](Research/JointFrontier2400/Agents/A/Proof.md)完整排除 $(19,432)$，闭合 `P19_I00082`；统计见[现行逐片余集](Research/JointFrontier2400/OpenFrontier.json)。[联合研究报告](Research/JointFrontier2400/Report.md)列出条件结果及独立审阅。此前[根十九 358 证明](Research/Root19x358/Proof.md)完整排除 $(19,358)$，闭合 `P19_I00070`。PR #17 完整排除 $(19,222),(19,276)$，各清空一片；历史 867 条条件记录与 3 条完整键记录保留于[冻结账本](Research/AstraFinalAfternoon2400/Results.json)，新条件按独立作用域登记。
 
 ## 项目文档与证据
 
