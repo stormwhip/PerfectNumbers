@@ -25,6 +25,6 @@
 1. 从完整 Git checkout 运行主线投影检查及新统一入口的 `ledger negative`、`full19 full276` 组；保留历史提交原始字节。
 2. 完成剩余 48 个精确键，确认全部 39 个开放分片余集为空。
 3. 从冻结输入独立复验八根互素类、全部历史基线与新增算术证明；测量固定机器上的 72 小时端到端基准。
-4. 解决命名检查冲突前逐项核查证书、哈希及引用；不批量破坏已验收封包。
+4. 依据[完整性审计](../Records/IntegrityAudit20261130.md)处理命名冲突，逐项核查证书、哈希及引用；保留已验收封包的原始字节。
 
 [形式化研究问题](ResearchProblems2400.md) · [合并审阅](../Research/UnifiedEvening2400/MergeReview.md) · [历史计划（PR #16 冻结）](https://github.com/stormwhip/PerfectNumbers/blob/e9e164c2790cb203181592acf4382df5c959a789/Documentation/NextPlan2400.md)。

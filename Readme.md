@@ -14,19 +14,9 @@
 
 现行[逐片余集](Research/UnifiedEvening2400/OpenFrontier.json)与[新增完整键及条件账本](Research/UnifiedEvening2400/Results.json)为统计依据。PR #17 完整排除 $(19,222),(19,276)$，各清空一片；历史 867 条条件记录与 3 条完整键记录保留于[冻结账本](Research/AstraFinalAfternoon2400/Results.json)，新条件按独立作用域登记。
 
-## 研究成果与证据索引
+## 项目文档与证据
 
-| 研究 | 内容与验收范围 |
-|---|---|
-| [PR #17 完整键、批量条件证书](Research/UnifiedEvening2400/Proof.md) | 排除 $(19,222),(19,276)$；双枢轴、匿名余因子、多坐标定价及高底结构 |
-| [完整键证明](Research/AstraFinalAfternoon2400/Proof.md) | PR #12 完整排除三键，清空两个分片 |
-| [第一轮理论](Research/UnitBalance2400/Readme.md) · [第二轮理论](Research/JointConservation2400/ResearchReport.md) | 单位守恒、联合赋值与共享来源 |
-| [第三轮理论（PR #15）](Research/LiteratureBreakthrough2400/ResearchReport.md) · [纸面审计](Research/LiteratureBreakthrough2400/FinalAudit.md) | 小高底见证集、三高归约、内部返流；部分算术仍待冷重放 |
-| [过夜研究（PR #16）](Research/AstraFinalAfternoon2400/Overnight2400/REPORT.md) | (7,34) 排除 11/21 首纤维；(31,268)、(3,856)、(19,222)、(11,16)、(19,46) 局部结果 |
-| [证据审计](Research/AstraFinalAfternoon2400/OvernightEvidenceAudit/Report.md) · [因子库](Research/AstraFinalAfternoon2400/OvernightEvidenceAudit/Bank/READMEBank.md) | 历史缺失引用、因子库与复现障碍；Check31Masks.py 已补入 |
-| [撤回记录](Research/KimiFrontier/November28/Retraction.md) · [(11,16) 撤回](Research/AstraFinalAfternoon2400/Overnight1116/RETRACTION.md) | 保存失效论证及修正范围 |
-
-本次独立从冻结余集减去两个精确键，复算正反映射与逐根统计；算术验收依据已提交冷重放回执，未再次执行全部算术。[主线合并审阅](Research/UnifiedEvening2400/MergeReview.md) · [剩余任务](Research/UnifiedEvening2400/NextPlan.md)。
+研究轮次、证书路径与复验入口统一由[仓库目录与证据索引](Documentation/RepositoryMap.md)管理；[2026-11-30 完整性审计](Records/IntegrityAudit20261130.md)固定最新账本及关键证据的 Git blob 标识，记录独立投影检查范围。
 
 | 文档 | 内容 |
 |---|---|

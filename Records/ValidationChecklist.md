@@ -1,5 +1,16 @@
 # \(10^{2400}\) 证明发布验收清单
 
+## 2026-11-30 当前主线验收
+
+- [x] 读取完整 Git 文件树，独立重算 PR #17 的两项完整键与新增两个闭片；正反映射及 3033/39/48/31/52 统计一致。
+- [x] 核查核心文档行内相对文件链接、最新统一复验器声明的 46 个脚本路径及关键证据的 Git blob 标识。[审计记录](IntegrityAudit20261130.md)。
+- [ ] 在完整 checkout 实际重跑 `CheckPublishedFrontier.py`、`Verify.py ledger negative` 与 `Verify.py full19 full276`，保存实际执行回执。
+- [ ] 解决结构检查器报告的历史命名冲突，保留证书字节并复验依赖；全仓引用及动态依赖检查。
+- [ ] 排尽 39 个开放分片、48 个精确键。
+- [ ] 全历史冷重放及 72 小时端到端验收。
+
+以下为历史验收记录，数字均对应各自检查点。
+
 ## 2026-11-28 研究分支收束
 
 - [x] 原研究批次记录 25 个新增规范精确键的完整依赖冷重放：见[研究报告](../Research/FinalNight2400/Report.md)、[逐键复验计时](../Research/FinalNight2400/Proof.md)和[25 键独立集合重算](../Research/FinalNight2400/AuditNext/Projection25.md)。
