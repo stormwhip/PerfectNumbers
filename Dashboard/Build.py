@@ -141,7 +141,9 @@ def build(ref):
                             date=evidence['timestamp'], title=evidence['title'],
                             url=f"{GITHUB}/blob/{evidence['sha']}/{path}"))
     scoped = []
-    tracker = 'Research/Conserved2400/Results.json'
+    tracker = 'Research/DualKeyBreakthrough2400/Results.json'
+    if not git('ls-tree', '--name-only', ref, '--', tracker).strip():
+        tracker = 'Research/Conserved2400/Results.json'
     if git('ls-tree', '--name-only', ref, '--', tracker).strip():
         scoped = json.loads(git('show', f'{ref}:{tracker}'))['scopedMetrics']
         for row in scoped:
