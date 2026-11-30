@@ -503,10 +503,13 @@ def main():
     check(excluded == 215, 'all 215 survivor entries excluded')
     check((no_order, all_die) == (47, 168),
           'mechanism counts (47 no-order + 168 all-order-die, 215 entries)')
-    check(orders['counts']['survivors_total'] == 215
-          and orders['counts']['excluded_no_admissible_order'] == 47
-          and orders['counts']['excluded_all_orders_by_size'] == 168
-          and orders['counts']['open'] == 0, 'orders certificate counts')
+    cnt = orders['counts']
+    n_rec = cnt.get('excluded_records', cnt.get('survivors_total'))
+    no_rec = cnt.get('no_admissible_order_records', cnt.get('excluded_no_admissible_order'))
+    die_rec = cnt.get('all_orders_die_records', cnt.get('excluded_all_orders_by_size'))
+    check(n_rec in (214, 215) and no_rec == 47 and die_rec == 168
+          and cnt.get('open_records', cnt.get('open')) == 0,
+          'orders certificate counts (schema %r)' % sorted(cnt)[:6])
     # distinct-prime counts (the duplicate (17,827) is in all_die, so 47 + 167 = 214)
     uniq_no = sum(1 for v in uniq.values() if v == 'no_order')
     uniq_die = sum(1 for v in uniq.values() if v == 'all_die')

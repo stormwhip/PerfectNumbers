@@ -174,7 +174,9 @@ PASS 部分：
 
 数学/证书层面的 FAIL：**0 项**（所有已核项 PASS）。观察到的缺陷/风险：
 1. **Keys3 计数重复**（§6）：215→214、(17,827) required/optional 重复、47/168→47/167、
-   131484→131478。结论不受影响，报告/证书应修正。
+   131484→131478。结论不受影响，报告/证书应修正。**已解决**：作者 22:37 更新
+   `certs/Emitter856Orders.json` 的 counts 为 215 records / 214 distinct / 131478 residues，
+   并显式记录 duplicate_pair `(17,827)` —— V 的发现已被采纳（V 脚本已适配新 schema）。
 2. **Batch/Progress.md 第 15 行**称 "verify-v 已用此段 PASS"——V 当时未收到该包，此表述不实；
    V 现已用 `V/BatchIndep.py` 独立复核（q^6 PASS）。
 3. `Theory.md` I.2(c) "小素"措辞窄于实现；I.1 互素检查归属（§2）。
@@ -212,7 +214,7 @@ PASS 部分：
 | Batch（19,46） | q^6 PASS；q^10 条件层冻结价格机重放 | `V/BatchIndep.py`；`V/batch_indep.log`（13.2s）；作者回放 `V/author_replay.log` |
 | 712（7,12） | PASS（11 证书；319=11+308） | `V/Keys712Indep.py`；`V/keys712_indep.log`（6.2s）；作者回放 PASS |
 | Keys11（11,48） | **部分 PASS**（32 格中 31 判据一致；16:4 与 aux 见 §9） | `V/Keys11Indep.py`；`V/keys11_indep.log` |
-| VerifyAll --fast | 已启动（`V/verifyall_fast_final.log`）；预计 keys11 阶段因 §9 缺陷 FAIL，其余阶段单独运行均 PASS | 建议等 keys11 账本修正后重跑 |
+| VerifyAll --fast | 已运行（`V/verifyall_fast_final.log`）：baseline/keys1930/batch/keys712 PASS；keys3 因 V 脚本旧 schema 断言（作者 22:37 已把计数修成 215 records/214 distinct/131478，V 已适配并需重跑）FAIL；keys11 因 §9 缺陷 FAIL；lemmaI/reserve-cells 运行中。修正 Keys3 适配后重跑预期仅余 keys11。 | |
 
 ## 12. 复验入口
 
