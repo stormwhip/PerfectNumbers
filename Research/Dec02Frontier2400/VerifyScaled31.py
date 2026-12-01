@@ -34,25 +34,41 @@ def cutoff_cases(q):
     return analytic,synthetic
 
 
+from functools import cache
+
+
+@cache
+def hensel_base(p,d):
+    roots={};inverses=[]
+    for r in range(p):
+        w=1;s=0
+        for _ in range(d-1):
+            s=(s*r+w)%p;w=(w*r+1)%p
+        roots.setdefault(-w%p,[]).append(r)
+        inverses.append(pow(s,-1,p) if s else 0)
+    return roots,inverses
+
+
 def lift_general(p,count,d,k):
     def eval_mod(r,mod):
         w=1
         for _ in range(d-1):w=(w*r+1)%mod
         return (w+k)%mod
-    m=p
-    rs=[r for r in range(p) if eval_mod(r,p)==0]
+    roots,inverses=hensel_base(p,d);m=p
+    rs=roots.get(k%p,[])
+    if not rs:return p**count,[]
     for _ in range(1,count):
-        dest=[]
+        dest=[];n=m*p
         for r in rs:
-            slope=sum(i*pow(r,i-1,p) for i in range(1,d))%p
-            b=eval_mod(r,m*p)//m
-            if slope:
-                dest.append(r+m*(-b*pow(slope,-1,p)%p))
-            elif b==0:
-                dest.extend(r+m*t for t in range(p))
+            inv=inverses[r%p];y=eval_mod(r,n)
+            assert y%m==0
+            b=y//m
+            if inv:dest.append(r+m*(-b*inv%p))
+            elif b==0:dest.extend(r+m*t for t in range(p))
         if len(dest)>10000:raise ValueError('singular Hensel branch overflow')
-        m*=p;rs=dest
-        assert all(eval_mod(r,m)==0 for r in rs)
+        m=n;rs=dest
+        if not rs:return p**count,[]
+    assert all(eval_mod(r,m)==0 for r in rs)
     return m,rs
 
 
@@ -239,7 +255,10 @@ def task(key,U,q,scanner,fast_scanner):
         if U>=5736263125339484734802954:
             groups=[[538,229,419,647,1559],[191,571,1483,1787]]
             extra=[457,761,1103,1217,1597,1901,2053,2129,2243,2281]
-        result=fast(Z,ell,power,c,R,U,P,fast_scanner,groups,extra,timeout=(2400 if q<=2*10**581 else 900))
+        if U>=15049336597751888818092494:
+            groups=[[538,191,571,647,2243],[229,1103,1217,1597]]
+            extra=[419,457,761,1483,1559,1787,1901,2053,2129,2281]
+        result=fast(Z,ell,power,c,R,U,P,fast_scanner,groups,extra,timeout=(3000 if q<=2*10**581 else 900))
     elif key==(269,2,1):result=synthetic(q,scanner)
     elif key==(269,31,2):result=join(Z,ell,c,power,v.ceil_iroot((Z+U**power-1)//U**power,c),root(Z//R**power,c),P)
     else:
@@ -264,12 +283,12 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('threshold',type=int);p.add_argument('scanner',type=Path);p.add_argument('out',type=Path)
     p.add_argument('--workers',type=int,default=3);p.add_argument('--special-only',action='store_true')
-    p.add_argument('--fast-join',type=Path);p.add_argument('--exponent',type=int,choices=(581,582),default=582);p.add_argument('--summarize',action='store_true');a=p.parse_args()
-    if a.threshold not in ((2,3,5,8) if a.exponent==581 else (1,2,3,4,5,8)) or a.special_only: raise SystemExit('Use a supported complete cutoff')
-    if (a.threshold<8 or a.exponent==581) and not a.fast_join: p.error('--fast-join is required below 8*10^582')
+    p.add_argument('--fast-join',type=Path);p.add_argument('--exponent',type=int,choices=(580,581,582),default=582);p.add_argument('--summarize',action='store_true');a=p.parse_args()
+    if a.threshold not in ((13,) if a.exponent==580 else (2,3,5,8) if a.exponent==581 else (1,2,3,4,5,8)) or a.special_only: raise SystemExit('Use a supported complete cutoff')
+    if (a.threshold<8 or a.exponent<=581) and not a.fast_join: p.error('--fast-join is required below 8*10^582')
     q=a.threshold*10**a.exponent
     bins=v.census_squarefree_upgraded(q)
-    assert len(bins)==({2:27,3:27,5:27,8:26}[a.threshold] if a.exponent==581 else {1:26,2:25,3:24,4:24,5:24,8:23}[a.threshold]) and {(269,11,1),(269,2,1)}<=bins.keys()
+    assert len(bins)==(27 if a.exponent==580 else {2:27,3:27,5:27,8:26}[a.threshold] if a.exponent==581 else {1:26,2:25,3:24,4:24,5:24,8:23}[a.threshold]) and {(269,11,1),(269,2,1)}<=bins.keys()
     rows=[]
     with ProcessPoolExecutor(max_workers=a.workers) as ex:
         futures=[ex.submit(task,k,U,q,str(a.scanner.resolve(strict=True)),str(a.fast_join.resolve(strict=True)) if a.fast_join else None) for k,U in sorted(bins.items())]
