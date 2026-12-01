@@ -62,7 +62,7 @@ def analytic(q):
     h,d,lo,hi=cases[0]
     from PowerCofactor import X,R
     multiplier_cap=((hi+1)**(d-1)-1)//q
-    if not (lo<=hi and multiplier_cap<6000 and (R+1)**18<2*R**18 and q**5>v.B):
+    if not (lo<=hi and multiplier_cap<110000 and (R+1)**18<2*R**18 and q**5>v.B):
         return dict(excluded=False,cases=cases,reason='analytic bounds')
     # q=Phi_d(r)/k. All prime divisors of k are 1 mod 2d (d
     # itself is forbidden); particular k may impose additional r residues.
@@ -102,17 +102,28 @@ def analytic_c13(q):
     if len(cases)!=1 or cases[0][:2]!=(22,23):return dict(excluded=False,cases=cases,reason='c13 scope')
     _,d,lo,hi=cases[0]
     max_k=((hi+1)**22-1)//q
-    # Φ23(r) has possible exceptional factor 23. Here 23 may be present,
-    # but 23 > max_k, and all other factors are 1 mod 46.
-    if not (lo<=hi and max_k<23 and q**5>v.B and (R+1)**22<2*R**22):
+    if not (lo<=hi and max_k<1000 and q**5>v.B and (R+1)**22<2*R**22):
         return dict(excluded=False,cases=cases,reason='c13 multiplier')
-    caps=[]
-    for p,count in [(31,30),(3229,14)]:
-        m,roots=lift_general(p,count,d,1)
-        if any(r+m*ceil_div(lo-r,m)<=hi for r in roots):return dict(excluded=False,cases=cases,reason='c13 Hensel')
-        caps.append(0 if not lift_general(p,1,d,1)[1] else count-1)
-    n=X*q**3//(4*31**caps[0]*3229**caps[1])
-    return dict(excluded=n>v.B,cases=cases,multiplier_cap=max_k,caps=caps,floor=len(str(n))-1)
+    allowed=[1]
+    for k in range(2,max_k+1):
+        p=next((p for p in range(2,v.isqrt(k)+1) if k%p==0),k)
+        if (p%46==1 or (p==23 and k%529!=0)) and k//p in allowed:allowed.append(k)
+    payload=[]
+    for k in allowed:
+        sublo=max(lo,v.iroot(k*q-1,22))
+        if sublo>hi:continue
+        caps=[]
+        for p,count in [(31,30),(3229,14)]:
+            if not lift_general(p,1,d,k)[1]:caps.append(0);continue
+            while count<=120:
+                m,roots=lift_general(p,count,d,k)
+                if all(r+m*ceil_div(sublo-r,m)>hi for r in roots):break
+                count+=1
+            else:return dict(excluded=False,cases=cases,reason='c13 Hensel')
+            caps.append(count-1)
+        n=X*q**3*k//(4*31**caps[0]*3229**caps[1])
+        payload.append(dict(k=k,caps=caps,floor=len(str(n))-1,excluded=n>v.B))
+    return dict(excluded=all(x['excluded'] for x in payload),cases=cases,multiplier_cap=max_k,payload=payload)
 
 
 def synthetic(q,scanner):
@@ -173,11 +184,11 @@ def main():
     p.add_argument('threshold',type=int);p.add_argument('scanner',type=Path);p.add_argument('out',type=Path)
     p.add_argument('--workers',type=int,default=3);p.add_argument('--special-only',action='store_true')
     p.add_argument('--fast-join',type=Path);a=p.parse_args()
-    if a.threshold not in (3,4,5,8) or a.special_only: raise SystemExit('Use a supported complete cutoff')
+    if a.threshold not in (2,3,4,5,8) or a.special_only: raise SystemExit('Use a supported complete cutoff')
     if a.threshold<8 and not a.fast_join: p.error('--fast-join is required below factor 8')
     q=a.threshold*10**582
     bins=v.census_squarefree_upgraded(q)
-    assert len(bins)==(23 if a.threshold==8 else 24) and {(269,11,1),(269,2,1)}<=bins.keys()
+    assert len(bins)==({2:25,3:24,4:24,5:24,8:23}[a.threshold]) and {(269,11,1),(269,2,1)}<=bins.keys()
     rows=[]
     with ProcessPoolExecutor(max_workers=a.workers) as ex:
         futures=[ex.submit(task,k,U,q,str(a.scanner.resolve(strict=True)),str(a.fast_join.resolve(strict=True)) if a.fast_join else None) for k,U in sorted(bins.items())]
