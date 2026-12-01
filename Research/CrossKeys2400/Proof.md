@@ -1,0 +1,47 @@
+# Cross-key complete first-fiber exclusions at `10^2400`
+
+Frozen `main`: `b432094fc9f9811f2a35c4e36bad1884f19ba519`. Canonical support order is `19,7,11,31,13,3,5,17`; e.g. canonical root 11 entails `19,7 ∤ N`, and canonical root 13 entails `19,7,11,31 ∤ N`. All results are for odd perfect numbers with `N ≤ 10^2400`. No complete key or shard is claimed.
+
+## Publishable exact packets
+
+| Key | New complete first fibers | Coverage before → after | Left |
+|---|---|---:|---:|
+| `(11,16)` | [`16,46,60`](FiberPacket11x16.json.gz) | 29/47 → 32/47 | 15 |
+| `(11,18)` | [`25,33,40`](FiberPacket11x18.json.gz), [`16,17,26,28,52`](FiberSupplement11x18.json.gz) | 16/37 → 24/37 | 13 |
+| `(13,4)` | [`85,102,128,142,148,185,186,196,226,228,240`](FiberPacket13x4.json.gz) | 28/122 → 39/122 | 83 |
+
+[Shortest-key replay](ReplayShortest.json) records the first two packets. The [supplemental replay](ReplaySupplement11x18.json) checks the two disjoint packets at `(11,18)` and derives the joint remaining list. Old coverage is reconstructed from the frozen original [forest ledger](../AstraFinalAfternoon2400/ElevenThirteen/ForestCoverage.json) and separately accepted nested fibers: `(11,16)` has `{10,13,25,26}`, `(11,18)` has `{9}`. The historical `(11,16)` `f60` full-fiber claim was withdrawn; only its audited v2 partial slices are used below. New complete fibers are disjoint from the published complete sets.
+
+### Zero-edge and nested terminals
+
+For exact rows, compute `X=∏p^a`, `A=oddpart(∏σ(p^a))` and `D=strip(A,rad(X))`; `XD|N`. For each explicit prime root `z|D`, charge its least admissible cost `z^k·strip(oddpart(σ(z^k)),XD)` at `k≥v_z(D)`, backed by the monotone power-only tail. Remove each charged `z^v` from the baseline `XD`. For roots whose divisor sums share an outside prime, the outgoing valuations add in `σ(N)`, so the associated stripped integers multiply without a coprimality assumption. Allow at most one Euler root, or none when an exact row already spends that slot. The standard-library checker replays both the frozen branch-aware forest and a separate integer parity calculation; exact integer results must agree and strictly exceed `10^2400`.
+
+| Fiber | Certificate structure | Strict lower bound floor |
+|---|---|---:|
+| `(11,16):16` | 171-digit prime, exact `v=4`; next 47-digit prime has `v∈{2,4}` | 2441, 2406 |
+| `(11,16):46` | one 760-digit root, no edges | 3194 |
+| `(11,18):16` | 220-digit split prime, `v∈{1,4}`; next roots 130 and 82 digits respectively | 2406, 2502, 2527, 2520 |
+| `(11,18):25` | one 210-digit root, no edges | 2423 |
+| `(11,18):33` | one 220-digit root, no edges | 2791 |
+| `(11,18):40` | one 744-digit root, no edges | 3178 |
+| `(11,18):28` | 512-digit split prime, exact domain `{1}`, strict size tail begins at 4; abundance terminal | contradiction |
+
+For `f28`, the unique split exponent is odd and spends the Euler slot. Its exact divisor sum forces both 3 and 5. They must have even exponents. If `v_3=2`, the additional `σ(3²)=13` forces at least `13²`; otherwise `v_3≥4`. The verifier checks the strict abundance inequality in both cases with the exact fixed rows and `v_5≥2`.
+
+### `(11,16):60` — completing the corrected price split without a factor database
+
+Set `t=50544702849929377=σ(11^16)`, `f=60`, and `A=σ(t^60)`. The repaired frozen v2 price certificate excludes all `α≥5`, and `α=1` when `i=v_t(e+1)≤35`, for the external Euler prime `e`. It also gives `i≤59`. The new argument excludes **exactly the missing range** `α=1, i=36..59`:
+
+1. Since `e≡1 mod 4` and `e≡−1 mod t^i`, `e≥Q_i=2t^i−1`. Neither fixed prime 11 nor `t` is Euler in this fiber.
+2. If `e|A`, then `A/e≡−A mod t^i`, so `A/e≥r_i`, where `r_i=(-A) mod t^i=t^i−σ(t^(i−1))>0`. Hence `A≥Q_i r_i`. The verifier checks `Q_i r_i>A` for all 24 missing `i`. Therefore `gcd(e,XD)=1` (here `D=A` and `X=11^16 t^60`).
+3. It follows that `N≥X D e≥X D Q_i>10^2400`. The new range has minimum decimal floor 2622. The checker actually cold-runs the frozen v2 script when replaying this method, and reports the SHA-256 of its v2 data. This is not the withdrawn v1 argument.
+
+## Offline replay
+
+After copying the white-listed files to `Research/CrossKeys2400/`, run from the repository root:
+
+```text
+python -I -S -B Research/CrossKeys2400/Verify.py --repo . Research/CrossKeys2400/FiberPacket11x16.json.gz Research/CrossKeys2400/FiberPacket11x18.json.gz Research/CrossKeys2400/FiberSupplement11x18.json.gz Research/CrossKeys2400/FiberPacket13x4.json.gz
+```
+
+`--output` requests an optional JSON replay receipt in the verifier directory. Multiple disjoint packets for the same key may be passed; duplicate `(key,f)` claims are rejected. Every used large prime has an inline PARI-generated ECPP chain independently replayed by the frozen affine and projective implementations; 64-bit primes use deterministic bases. The verifier never queries FactorDB or runs PARI. Discovery consisted of trialing 302 exact cyclotomic blocks for four keys against public hints, checking exact divisibility, then certifying only winning roots; public labels are not evidence.

@@ -1,0 +1,163 @@
+{
+  "records": [
+    {
+      "key": [
+        11,
+        16
+      ],
+      "domain": 47,
+      "raw_tail": 143,
+      "old_complete": 29,
+      "new_complete": [
+        16,
+        46,
+        60
+      ],
+      "total_complete": 32,
+      "remaining": [
+        1,
+        2,
+        4,
+        6,
+        8,
+        12,
+        18,
+        22,
+        24,
+        28,
+        30,
+        36,
+        40,
+        42,
+        52
+      ],
+      "proofs": {
+        "16": {
+          "pivot": 113097261985161253470076920992715259172999351115531450228737923032707623947086204237999295967240182291910568538808775965316179823843499003055206625053441125584003181095291,
+          "domain": [
+            4
+          ],
+          "tail": 12,
+          "cases": {
+            "4": {
+              "pivot": 42132862728740477562260303941858662575948068801,
+              "domain": [
+                2,
+                4
+              ],
+              "tail": 16,
+              "cases": {
+                "2": {
+                  "floor": 2441,
+                  "roots": 2,
+                  "largest_root_digits": 59
+                },
+                "4": {
+                  "floor": 2406,
+                  "roots": 5,
+                  "largest_root_digits": 23
+                }
+              }
+            }
+          }
+        },
+        "46": {
+          "floor": 3194,
+          "roots": 1,
+          "largest_root_digits": 760
+        },
+        "60": {
+          "prior_price_certificate_sha256": "f392b4d02bca875bfe0b2b344a76aff0e4ea075b05bac478d5abc15cb3da585d",
+          "alpha1_added_i": [
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59
+          ],
+          "added_min_floor": 2622
+        }
+      },
+      "ecpp_subjects": 5,
+      "full_key": false,
+      "file": "FiberPacket-11x16.json.gz",
+      "sha256": "ff1faf60f68b316ea6dcb41d6054881cc64a9394a4202938d1d3dba190bd10aa"
+    },
+    {
+      "key": [
+        11,
+        18
+      ],
+      "domain": 37,
+      "raw_tail": 127,
+      "old_complete": 16,
+      "new_complete": [
+        25,
+        33,
+        40
+      ],
+      "total_complete": 19,
+      "remaining": [
+        1,
+        2,
+        4,
+        5,
+        8,
+        10,
+        12,
+        16,
+        17,
+        22,
+        24,
+        26,
+        28,
+        30,
+        36,
+        42,
+        46,
+        52
+      ],
+      "proofs": {
+        "25": {
+          "floor": 2423,
+          "roots": 1,
+          "largest_root_digits": 210
+        },
+        "33": {
+          "floor": 2791,
+          "roots": 1,
+          "largest_root_digits": 220
+        },
+        "40": {
+          "floor": 3178,
+          "roots": 1,
+          "largest_root_digits": 744
+        }
+      },
+      "ecpp_subjects": 3,
+      "full_key": false,
+      "file": "FiberPacket-11x18.json.gz",
+      "sha256": "ec8570643c0041e95aa06a50bb44f8ed1fe91bbce650ef2e9022a54d314eb464"
+    }
+  ],
+  "seconds": 163.594
+}

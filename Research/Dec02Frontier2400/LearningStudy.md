@@ -1,0 +1,13 @@
+# Learning-to-order: grouped replay, not new proof coverage
+
+Baseline: `b432094fc9f9811f2a35c4e36bad1884f19ba519`. The policies rank valid donor merges or exact pivot splits. The ranked actions, exact proof event, and total CPU budget are separate: a favorable estimated gain never certifies a cell. This was an out-of-fold **replay** of action outcomes; earlier arithmetic work touched many of these same parents. It was not an independent new-frontier test.
+
+| Study | Completed examples | Held-out design | Fixed-budget outcome |
+|---|---:|---|---|
+| Donor ordering: nearest, merge-first/growth, ExtraTrees gain/cost, Ridge gain/cost | 45 targets, 1,448 actions | 28 exact parents and separately three major prefixes | At 1 CPU second per target, nearest and merge-first found zero; merge-growth and the learned policies each re-found the same one. At 0.5 CPU seconds all found zero. |
+| Split ordering: three heuristic baselines, tree models, cost-aware Ridge | 39 targets, 117 pivots | 25 exact parents and separately three major prefixes | With 16 child DPs, large-admissible-root and Ridge both re-found 3 known cells (99.3 vs 85.9 summed CPU seconds); trees re-found 2. At 4–8 CPU seconds per target, all policies re-found one. |
+| Same split outcomes, alternate label using exact worst deficit and unresolved-child count | Same 39/117 | Same group folds; not independent evidence | At 4/8/12/16/24 CPU seconds per target, the big-root rule and Ridge both returned 1/1/2/3/3 known closures; at 16 child DPs the big-root rule returned 3 and Ridge 2. |
+
+Costs used process CPU (rather than elapsed time while other workers ran). They include target setup, scoring, search arithmetic, and verification of successful arithmetic; timing a full pivot atomically means a crossing action is censored, not counted or skipped with hindsight. The 16-call comparisons are diagnostic and count search DPs, not verification DPs. The donor bank is common across policies. A five-target censored sensitivity changed the ranking at one call-budget point but not the equal-CPU conclusion. Isolated arithmetic replay confirmed the returned certificates, not a new coverage claim.
+
+**Operational decision:** continue with merge-growth and large admissible roots. Retain Ridge as an optional tie-breaker hypothesis, not a method for proving a tuple or a default ranking. Reopen once a fresh domain has enough genuinely new positive labels, pre-register held-out groups and equal CPU caps, then compare the best learned policy against the strongest feasible rule (including explicit-large-prime and rough-block pricing). A model may choose which certificate to try; only the exact verifier determines closure.

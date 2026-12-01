@@ -13,7 +13,9 @@ def main():
     closed,_=verify(HERE/'Compact45.json.gz',domain)
     default=['ForestWave2.json.gz','ForestWave3a.json.gz','CompactAtom.json.gz',
              'ForestWave4.json.gz','ShortParents.json.gz','ShortDeep.json.gz',
-             'AdaptiveShort.json.gz','AdaptiveShort2.json.gz']
+             'AdaptiveShort.json.gz','AdaptiveShort2.json.gz',
+             'AdaptiveShort3a.json.gz','AdaptiveShort3b.json.gz','ForestWave5.json.gz',
+             'Euler72.json.gz','OrdinaryShort.json.gz']
     for name in (sys.argv[1:] or default):
         must(Path(name).name==name,'local receipt basename')
         if name.startswith('Compact'):
