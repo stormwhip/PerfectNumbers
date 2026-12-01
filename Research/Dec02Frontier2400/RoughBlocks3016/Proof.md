@@ -1,8 +1,8 @@
-# `(7,12)`: closure of `42,10,30#16` by two rough nonsquare blocks
+# `(7,12)`: exact-cell closure by rough nonsquare blocks
 
-**New:** exclude the exact cell `42,10,30#16` under the canonical `(7,12)` assumptions. **Previously proved locally:** `42,10,30#18`, whose checkpoint forest is bundled and replayed below. The frozen `Residual4.json` restricts this parent to exactly `[16,18]`, so the parent `42,10,30` is now closed. This does not close the `(7,12)` key, its containing shard, or any other parent. This result does not duplicate the public `GeminiAppRevision20261201` closures `42,10,96#4` and `42,10,48#16`.
+**New:** exclude four exact cells under the canonical `(7,12)` assumptions: `42,10,30#16` and `42,10,52#18` by rough-block arguments, and `42,2,42#16` and `42,2,36#18` by direct forests. **Previously proved locally:** `42,10,30#18`, whose checkpoint forest is bundled and replayed below. The frozen `Residual4.json` restricts this parent to exactly `[16,18]`, so the parent `42,10,30` is now closed. The second parent, `42,10,52`, remains open at `#16`. Neither result closes the `(7,12)` key, its containing shard, or any other parent. Neither duplicates the public `GeminiAppRevision20261201` closures `42,10,96#4` and `42,10,48#16`.
 
-## Exact assumptions and forest
+## `42,10,30#16`: exact assumptions and forest
 
 Let `N <= B = 10^2400` be an odd perfect number in the canonical `(7,12)` key (`19 ∤ N`). The exact rows for this cell are `(7,12), (16148168401,42), (173,10), (3,30), (1050148826719336195721,16)`, from `Domain.py` and `Residual4.json` at baseline `b432094fc9f9811f2a35c4e36bad1884f19ba519`. All five exponents are even. `[Verify.py](<Verify.py>)` proves the additional absences of `5,11,13` by exact integer abundancy comparisons before using them.
 
@@ -23,6 +23,18 @@ For a prime divisor `q` of `Φ_d(a)` with `d` an odd prime, `q` does not divide 
 - [Segmented sieve plus exact GMP reduction](<Rough.cpp>): sieve primes through `floor(sqrt(R))`; for each such prime coprime to `2d`, strike the progression of solutions to `1+2dk≡0 (mod p)` starting at `q>=p²`. Each composite in the candidate progression is struck by its smallest prime factor, and no prime is struck. Test every surviving prime by an exact division remainder of the full quotient. Results: `d=43`: `K=405755510`, `35767957` primes; `d=17`: `K=1026322762`, `93892229` primes. No factor.
 - [Independent direct scanner](<RoughIndependent.cpp>): no GMP, no sieve, no primality routine. Visit every `k` in both progressions, keeping an exact count. If `a^d != 1 (mod q)`, the candidate cannot divide the full geometric sum. Otherwise evaluate the geometric sum modulo `c*q` by Horner arithmetic (`c=7439` or `1`). Given `c|Φ_d(a)`, a zero is equivalent to `q|Φ_d(a)/c`, including composites and without a modular inverse. Both full scans completed with no divisor (`405755510`, `1026322762` candidates). Any hit, interrupted scan, or mismatched receipt rejects.
 
+## `42,10,52#18`: conditioning on where the Euler prime occurs
+
+The five exact rows are `(7,12), (16148168401,42), (173,10), (3,52), (1050148826719336195721,18)`. The same canonical and independently checked abundance exclusions apply. The [bundled forest](<Forest5218.json>) has 5 roots and 781 edges, head 64. Both integer engines agree exactly on the usual lower bound `L` (decimal floor 2359) and on the all-even forest bound `L0` (decimal floor 2444).
+
+Let `V` be the set of forest vertices. If the actual Euler prime is not in `V`, every forest vertex that occurs has even exponent; the all-even forest recurrence applies and `N>=L0>B`. This case includes any Euler prime in a residual sigma factor or in an unpriced block; neither a residual factor nor a bare exponent tail asserts that the Euler prime is in the tree. If the actual Euler prime is in `V`, then all of the following disjoint nonsquare blocks are outside the Euler support: `Φ43(16148168401)/7439`, `Φ19(1050148826719336195721)/95975126171`, and `q=3747607031112307667` (the deterministically proved 64-bit prime satisfying `Φ53(3)=2586083 q`). Their product `U` is the exact unrooted part of `D`, and is coprime to exact rows and forest vertices. Thus `L/U` bounds the complementary support just as above. The prime block contributes one extra factor `q`; the two anonymous blocks both contribute one extra prime `>80000000000`. This gives `N >= L*q*(80000000001)^2 > B` by exact integer arithmetic. No assumption of squarefreeness on either anonymous block is used.
+
+For the 80-billion screens, the GMP scanner visits 79,167,829 surviving `d=43` primes (`K=930232558`) and 184,721,104 surviving `d=19` primes (`K=2105263157`), with zero hits. [Verify5218.py](<Verify5218.py>) separately recomputes the forest, both Euler cases, and these scans. Only the exact cell `42,10,52#18` is new here; even with the already verified `#2`, the parent `42,10,52` remains open at `#16`.
+
+## Two additional direct forest certificates
+
+The [forest batch](<ForestBatch.json>) excludes `42,2,42#16` and `42,2,36#18` with the canonical absence of `19` and the individually verified abundance absence of `5`. In each exact state both frozen integer recurrences agree on the serialized bound, with decimal floors 2441 and 2451, respectively. The [extra Pocklington entries](<ForestBatchPrimeCertificates.json>) are checked before use by [VerifyForestBatch.py](<VerifyForestBatch.py>), with other primes supplied by the frozen deterministic prime bank. The remainder of `42,2,42` is `#4,#6`, and the remainder of `42,2,36` is `#6,#10,#16`, relative to the prior local coverage. Neither parent is claimed closed here. ECM aided discovery only; the verification does not require ECM or trust a factorization presented as complete.
+
 ## Replay
 
 Requires Python 3.11+ and the frozen repository's published forest/primality code and data (not the overnight cache). The two data files [new forest](<Forest16.json>) and [Pocklington](<PrimeCertificates.json>), plus the [old sibling forest](<Forest18Baseline.json>), are bundled. The new proof does not depend on local `run_overnight` files except that the helper auto-discovers that path when run in the original research workspace without `--repo`. Windows users can run the same commands inside Ubuntu WSL, using `/mnt/e/...` in place of `E:\...`. No network or Python third-party library is used for replay.
@@ -33,6 +45,9 @@ g++ -O3 -std=c++17 Rough.cpp -lgmp -o Rough
 g++ -O3 -std=c++17 -fopenmp RoughIndependent.cpp -o RoughIndependent
 python3 -I -S -B Verify.py --repo /path/to/PerfectNumbers \
   --rough ./Rough --independent-rough ./RoughIndependent --workers 5
+python3 -I -S -B Verify5218.py --repo /path/to/PerfectNumbers \
+  --rough ./Rough --independent-rough ./RoughIndependent --workers 5
+python3 -I -S -B VerifyForestBatch.py --repo /path/to/PerfectNumbers
 ```
 
 The `--independent-rough` option is an additional check and may be omitted; the segmented scan remains mandatory. The segmented scanner has a 180-second internal budget per block; the direct scanner defaults to 300 seconds per block, configurable with `--independent-seconds`. Exceeding a budget is failure, never partial credit. The bundled sibling checks `floor=2426` in both integer recurrences and is not counted as a new cell.
