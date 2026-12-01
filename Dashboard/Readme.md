@@ -1,23 +1,16 @@
-# 奇完全数证明进度看板
+# PerfectNumbers 研究看板
 
-网站随 `main` 的提交重新构建。已打开的页面每分钟请求一次同源数据，并在切回页面时立即检查更新。页面展示累计闭片及截至日期筛选、最近批次净增量、根覆盖率、模型贡献、待证键分布、开放分片剩余指数数和可搜索的逐片台账。
-
-## 发布与预览
-
-GitHub Pages 使用仓库设置 **Pages → Build and deployment → Source → GitHub Actions**，由 [ProofDashboard](../.github/workflows/ProofDashboard.yml) 上传并部署生成目录。项目地址为 [stormwhip.github.io/PerfectNumbers/](https://stormwhip.github.io/PerfectNumbers/)。
-
-在仓库根目录生成并预览页面。
+[GitHub Pages](https://stormwhip.github.io/PerfectNumbers/) 随 main 的提交构建。打开的页面每分钟检查一次同源快照，切回标签页时也会检查。
 
 ```sh
-python Dashboard/Build.py --ref main --out Build/Dashboard
+python Dashboard/Build.py --ref main --out Build/Dashboard --attribution-out Build/DashboardAttribution.json
 python -m http.server 8000 --bind 127.0.0.1 --directory Build/Dashboard
 ```
 
-## 数据依据
+GitHub Pages 的发布源为 GitHub Actions。[ProofDashboard](../.github/workflows/ProofDashboard.yml) 从完整 Git 历史生成公开静态文件，发布件包含页面、样式、浏览器脚本和公开统计。
 
-- 首批时间点来自[主线里程碑](../Records/Milestones.md)，时间使用对应的 Git 提交时间。后续节点从主线第一父链上的 `Research/*/OpenFrontier.json` 变更自动生成。一个快照批次写入一份最新的 `OpenFrontier.json`。闭片、开片、精确键和单指数片统计由逐片余集复算。
-- [规范分片清单](../Research/FermatRootValuation/Results.csv)提供全部 3,072 个编号。当前余集中出现的分片标为开放，其余标为闭合。
-- [Build.py](Build.py) 的 `CREDITS` 与 `LEDGER_CREDITS` 保留附有审阅依据的模型批次。合并后按净新增闭片量登记一条记录，重叠验证单列。缺少明确模型归属的闭片只进入主线总数。条件排除在整片闭合前不增加闭片数。
-- 发布件包括静态页面和从账本提取的统计及待证指数。页面使用公开 Pages 地址，提交及报告入口指向 GitHub。
+- **分片与历程。** [规范清单](../Research/FermatRootValuation/Results.csv) 提供全部 3,072 个编号。逐片余集定义开放状态。早期节点来自[项目里程碑](../Records/Milestones.md)，随后从主线第一父链的正式余集生成。日期使用提交时间。累积曲线的实点是原始数据，平滑区间用于引导视线，脉冲图给出净增量。
+- **独立贡献。** [Attribution.json](Attribution.json) 按有审阅记录的批次定位具体分片编号。已有独立证明归属的分片只计给一个模型。18 个指标容量分片使用改写后的分支下界，另一个 Gemini 增量依赖历史覆盖，这 19 个具有明确联合来源的分片留在全局闭合总数。未标注模型的历史闭片按负责人指定归为 GPT 6.2 Astra。模型比例的分母是全部闭合分片。构建命令可额外导出逐片归属供审计。
+- **内部进展。** [Frontier.json](Frontier.json) 将开放键、条件域和单位映射到主线已收录的研究结果。汇总前检查该键仍存在于活跃余集。记录有独立审阅入口时，使用该入口的发表时间与链接。每项只描述自己的条件域，固定且完整的有限集合才显示排除比例。添加后续记录时应保持同一序列的单位、条件域及分支定义。
 
-PR #13、#14 新增纯理论条件结果，正式闭片增量为零。看板继续由不变的逐片余集生成，不把理论引理或局部排除计作新增闭片。详见[合并审阅](../Research/JointConservation2400/MergeReview.md)。
+修改发布件前运行 `node --check Dashboard/App.js` 和上述数据生成命令。页面使用苏黎世具体艺术的几何构成，颜色、字体、间距和线宽定义在 `Style.css`。
