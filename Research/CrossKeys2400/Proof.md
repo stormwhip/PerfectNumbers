@@ -8,7 +8,7 @@ Frozen `main`: `b432094fc9f9811f2a35c4e36bad1884f19ba519`. Canonical support ord
 |---|---|---:|---:|
 | `(11,16)` | [`16,46,60`](FiberPacket11x16.json.gz), [`24`](Fiber24x11x16.json.gz), [`52`](Fiber52x11x16.json.gz) | 29/47 → 34/47 | 13 |
 
-| `(11,18)` | [`25,33,40`](FiberPacket11x18.json.gz), [`16,17,26,28,52`](FiberSupplement11x18.json.gz), [`24`](Fiber24x11x18.json.gz), [`22`](Fiber22x11x18.json.gz), [`36`](Fiber36x11x18.json.gz), [`42`](Fiber42x11x18.json.gz), [`46`](Fiber46x11x18.json.gz) | 16/37 → 29/37 | 8 |
+| `(11,18)` | [`10`](Fiber10x11x18.json.gz), [`25,33,40`](FiberPacket11x18.json.gz), [`16,17,26,28,52`](FiberSupplement11x18.json.gz), [`24`](Fiber24x11x18.json.gz), [`22`](Fiber22x11x18.json.gz), [`36`](Fiber36x11x18.json.gz), [`42`](Fiber42x11x18.json.gz), [`46`](Fiber46x11x18.json.gz) | 16/37 → 30/37 | 7 |
 | `(13,4)` | [`85,102,128,142,148,185,186,196,226,228,240`](FiberPacket13x4.json.gz) | 28/122 → 39/122 | 83 |
 | `(11,4)` | [36 zero-edge fibers](FiberPacket11x4.json.gz) | 42/211 → 78/211 | 133 |
 
@@ -41,6 +41,10 @@ The temporary suspension is lifted: [the high-Euler audit and replacement proof]
 ### Faster `(11,4)` replay alternative
 
 The [27-fiber fast subset](FiberPacket11x4Fast.json.gz) uses only roots of at most 390 decimal digits, is 193,100 bytes, and [cold-replays](Replay11x4Fast.json) in 47.093 seconds with tightest floor 2401. Use it **instead of**, never in addition to, the full 36-fiber packet. This alternative alone gives 69/211 covered, 142 remaining; the full packet gives 78/211, 133 remaining.
+
+### `(11,18):10` — recursive exact split at a 129-digit prime
+
+The first forced pivot has domain `{4,6}`. Recursive exact splits check 164 terminals, with 60 ECPP subjects and maximum nested depth seven. All strict size tails are computed before accepting the finite children; see [the cold proof receipt](ReplayFull10x11x18.json).
 
 ### `(11,18):36` — split on the Euler prime's location
 

@@ -1,5 +1,7 @@
 """Exclude the three Euler exponent-61 boundary values by disjoint net price."""
 import sys
+import json
+from hashlib import sha256
 from fractions import Fraction
 from math import gcd, prod
 from pathlib import Path
@@ -60,18 +62,33 @@ def main():
         29:((3,6),(36767,2),(3697433,2)),
         53:((3,2),(5953,2),(94619539387,2)),
     }
-    for q,atoms in cases.items():
+    earlier=(theory/'AlphaTail12.json').read_bytes().replace(b'\r\n',b'\n')
+    assert sha256(earlier).hexdigest()=='6ee4bac235bc835226b06ad5241792c232802216b384a3f25a567ce31f27e20e'
+    tab=json.loads(earlier)
+    assert tab['large_q_cut']==57 and [int(q) for q,r in tab['small_q_live'].items() if 57 in r]==[5,17,29,53,73,89]
+    # q=17 and q=29 at exponent 57 are excluded by the inherited
+    # pinned Fermat-pricing table and independent abundance proof, respectively.
+    low={
+        5:((3,2),(59,2),(35671,2),(5096867,2),(6090817323763,2),(22125996444329,2)),
+        53:((3,2),(59,2),(1451,2),(122323,2),(1312657,2),(490892861,2),(5413724873,2)),
+        73:((37,2),(59,2),(523,2),(20011,2)),
+        89:((3,2),(59,2)),
+    }
+    for (alpha,q),atoms in {**{(61,q):v for q,v in cases.items()},**{(57,q):v for q,v in low.items()}}.items():
         assert prime(q) and gcd(X*D,q)==1
-        sig=(q**62-1)//(q-1); assert gcd(sig,P*S)==1
+        sig=(q**(alpha+1)-1)//(q-1); assert gcd(sig,P*S)==1
         assert sig%prod(r for r,a in atoms)==0
         assert len(atoms)==len({r for r,a in atoms}) and all(prime(r) and gcd(r,X*D*q*7*11*19)==1 for r,a in atoms)
         nets=[net(r,a,{13} if q==29 else set()) for r,a in atoms]
         prem=prod(c for c,h in nets)
         # Raise the mass inequality to lcm(12,20)=60. Ordinary price U
         # still bounds the remaining ordinary rows after these bases are removed.
-        powered=X**60*D**5*q**(61*60)*Y**117*prem.numerator**3//(2**(3*losses)*prem.denominator**3)
-        assert powered>B**60
-        print('PASS Euler alpha=61 base',q,'minimizing branch exponents',[h for c,h in nets],flush=True)
-    print('PASS all exponent-61 boundaries; alpha<=57 at the origin only.')
+        numerator=X**60*D**5*q**(alpha*60)*Y**117*prem.numerator**3
+        denominator=2**(3*losses)*prem.denominator**3
+        assert numerator>B**60*denominator
+        z=numerator//denominator
+        print('PASS Euler alpha',alpha,'base',q,'floor',(len(str(z))-1)//60,'minimizing branch exponents',[h for c,h in nets],flush=True)
+    assert not any(53 in aa for aa in tab['small_q_live'].values())
+    print('PASS all exponents 61 and 57; alpha<=53 at the origin only (large-q boundary not exhausted).')
 
 if __name__=='__main__':main()

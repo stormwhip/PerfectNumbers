@@ -203,7 +203,7 @@ def main():
     sys.set_int_max_str_digits(0)
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--repo',type=Path,default=H.parents[1]);p.add_argument('--output',type=Path);p.add_argument('--partial',action='store_true');p.add_argument('packets',nargs='*',type=Path);a=p.parse_args();bind(a.repo.resolve())
     f=a.repo/'Research/AstraFinalAfternoon2400/ElevenThirteen/ForestCoverage.json'; raw=f.read_bytes().replace(b'\r\n',b'\n');prior=json.loads(raw)
-    defaults=('FiberPacket11x16.json.gz','Fiber24x11x16.json.gz','FiberPacket11x18.json.gz','FiberSupplement11x18.json.gz','Fiber24x11x18.json.gz','Fiber22x11x18.json.gz','FiberPacket13x4.json.gz','FiberPacket11x4.json.gz')
+    defaults=('FiberPacket11x16.json.gz','Fiber24x11x16.json.gz','FiberPacket11x18.json.gz','FiberSupplement11x18.json.gz','Fiber24x11x18.json.gz','Fiber22x11x18.json.gz','Fiber10x11x18.json.gz','FiberPacket13x4.json.gz','FiberPacket11x4.json.gz')
     paths=a.packets or [H/n for n in defaults];assert paths
     report=[]; seen={}; t=time.monotonic()
     for path in paths:
