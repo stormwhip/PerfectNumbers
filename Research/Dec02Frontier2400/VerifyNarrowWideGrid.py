@@ -38,7 +38,9 @@ def main():
     specs={'second':(350000,2500000,30,23981,10**582,'NarrowWideGrid31.json'),
            'third':(2500000,10000000,21,23951,10**582,'NarrowWideGrid31Third.json'),
            'fourth':(10000000,20000000,10,23930,5*10**581,'NarrowWideGrid31Fourth.json'),
-           'fifth':(20000000,40000000,9,23920,5*10**581,'NarrowWideGrid31Fifth.json')}
+           'fifth':(20000000,40000000,9,23920,5*10**581,'NarrowWideGrid31Fifth.json'),
+           'sixth':(40000000,100000000,15,23911,2*10**581,'NarrowWideGrid31Sixth.json'),
+           'seventh':(100000000,200000000,9,23896,2*10**581,'NarrowWideGrid31Seventh.json')}
     p.add_argument('--band',choices=specs,default='second');a=p.parse_args()
     before=10**583-1;lower,upper,count,initial,Q,name=specs[a.band]
     band=[(i,j) for i in range(1,269) for j in range(1,102) if (m:=P**i*S**j) and MIN<=2*m-1 and (4*lower+2)*m-1<=before<(4*upper+2)*m-1]
@@ -56,7 +58,7 @@ def main():
         for d in ex.map(partial(check,binary=binary,Q=Q),band):
             assert d['status']=='excluded'; rows.append(d);print(d,flush=True)
     res=dict(rows=rows,exponent=582,band_defined_at_exponent=583,retained_positive=initial-len(rows))
-    if Q!=10**582:res.update(exponent=581,factor=5)
+    if Q!=10**582:res.update(exponent=581,factor=Q//10**581)
     if a.record:
         with a.record.open('x',encoding='utf8') as f:json.dump(res,f,indent=2,sort_keys=True);f.write('\n')
     else:

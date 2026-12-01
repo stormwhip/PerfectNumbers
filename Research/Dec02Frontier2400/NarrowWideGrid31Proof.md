@@ -16,3 +16,5 @@ Without `--scanner`, the same enumeration runs with standard-library integers. T
 At the [stronger `5·10^581` cutoff](Scaled31Factor05Proof.md), the fourth band `[10000000,20000000)` contributes ten additional disjoint complete coordinates, leaving **23,920**. Replay with `--band fourth` using the same compiled scanner; see the [exact fourth-band report](NarrowWideGrid31Fourth.json).
 
 The fifth band `[20000000,40000000)` gives a further nine disjoint coordinates, for **23,911** remaining. Use `--band fifth` and the [fifth-band report](NarrowWideGrid31Fifth.json).
+
+At the proven `2·10^581` cutoff, the sixth band `[40000000,100000000)` excludes fifteen more disjoint coordinates, leaving **23,896**. Replay `--band sixth` against the [sixth-band report](NarrowWideGrid31Sixth.json).
