@@ -18,18 +18,22 @@ The verifier recomputes its divisibility of the forced divisor, checks prime cer
 
 The same strategy yields proofs with no owner edges: use the largest certified compulsory root alone, or a handful of certified roots when the single root is narrowly insufficient. An independent standard-library cold replay of all four took 135.484 s. See the [combined byte-hash-checked receipt](CombinedReplay.json) for this batch and `f=32`.
 
-| Exact fiber | Largest root digits | Roots | Owner edges | Exact floor |
-|---:|---:|---:|---:|---:|
-| [72](Fiber72.json) | 283 | 1 | 0 | 2654 |
-| [100](Fiber100.json) | 415 | 1 | 0 | 2924 |
-| [108](Fiber108.json) | 462 | 6 | 0 | 2596 |
-| [126](Fiber126.json) | 583 | 1 | 0 | 2928 |
+| Exact fiber | Largest root digits | Its least legal exponent | Roots | Owner edges | Exact floor |
+|---:|---:|---:|---:|---:|---:|
+| [72](Fiber72.json) | 283 | 4 | 1 | 0 | 2654 |
+| [100](Fiber100.json) | 415 | 4 | 1 | 0 | 2924 |
+| [108](Fiber108.json) | 462 | 2 | 6 | 0 | 2596 |
+| [126](Fiber126.json) | 583 | 2 | 1 | 0 | 2928 |
 
-The full batch gives **62/98 closed, 36 remaining** (five new fibers against the freeze). There are still zero new full keys and zero newly closed shards. For comparison, the 394-digit factor of `f=88` has the admissible Euler exponent 1; its size alone does not give the needed gain. The controlling quantity is the least admissible exponent and the surviving outgoing factor, not just the digit count of the factor.
+The [single-invocation standard-library replay](FullReplay.json) returned these four plus `f=32` in 640.671 s. The controlling quantity is the least admissible exponent and the surviving outgoing factor, not just the digit count of the factor.
+
+## `f=88` two-cell split — verified
+
+The 394-digit compulsory prime `q` divides `σ(45319^88)`. Its exact finite domain is `v_q ∈ {1,2}` after support/conflict/size tests; the raw size tail starts at 5. At `v_q=1` its odd Euler divisor sum `(q+1)/2` is a multiple of 15. This forces both 3 and 5, contradicting the verified abundance bound. At `v_q=2`, a 765-digit certified prime `r ≡ 3 mod 4` divides `σ(q²)`; a single leaf for `r` suffices (no edges, floor **3643**). The 55- and 96-level ECPP chains for `q,r` were independently checked using affine and projective replays. The [certificate](Fiber88.json) passed standard-library cold replay in 169.172 s. All six fibers now give **63/98 closed, 35 remaining**, zero complete keys, zero newly closed shards; see the [combined exact receipt](CombinedReplay.json).
 
 ## Separate `f=150` no-3 subdomain
 
-Here `3 ∤ N` is an additional hypothesis, not a universal consequence of the key. The forced pivot is `171318777253101916830673`; a FactorDB query on `σ(45319^150)` supplied a discovery hint, but the offline verifier checks its primality and exact divisibility. The complete legal finite domain is `k ∈ {1,4,9,10,12,16,18,21}` *under the no-3 hypothesis*. In a separate research candidate (not part of the core fiber packet), four explicit child forests target `k=4,9,10,12`; conditional auxiliary pricing targets `k=16,18,21`. The first-prime `k=1` Euler case remains open; the `3 | N` branch is not included. Neither may be counted toward a complete first fiber without further proof.
+Here `3 ∤ N` is an additional hypothesis, not a universal consequence of the key. The forced pivot is `171318777253101916830673`; a FactorDB query on `σ(45319^150)` supplied a discovery hint, but the offline verifier checks its primality and exact divisibility. The complete legal finite domain is `k ∈ {1,4,9,10,12,16,18,21}` *under the no-3 hypothesis*. In the separate verified research packet (not part of the five complete-fiber count), four explicit child forests exclude `k=4,9,10,12`; conditional auxiliary pricing excludes `k=16,18,21`. The compact form, replayed in 729.297 s with GMP gcd acceleration, has tightest decimal floor 2429. The first-prime `k=1` Euler case remains open; the `3 | N` branch is not included. Neither may be counted toward a complete first fiber without further proof.
 
 ## Reuse
 

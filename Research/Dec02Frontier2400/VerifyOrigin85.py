@@ -1,4 +1,4 @@
-"""Exact verifier: 5^81, 5^85 and 17^21 excluded in the fixed (31,268) prefix."""
+"""Exact verifier: 5^73, 5^81, 5^85 and 17^21 excluded in the fixed (31,268) prefix."""
 from math import gcd, isqrt, lcm, prod
 
 
@@ -105,10 +105,11 @@ def verify():
     q = 5
     prefix = unit_prefix(q, 85)
     result = {}
-    for a, support in ((81, (3, 83, 43543, 9472026608675509)),
+    for a, support in ((73, (3, 149, 9103, 29010221, 45920153384867, 13971969971, 8737481256739)),
+                       (81, (3, 83, 43543, 9472026608675509)),
                        (85, (3, 1549, 9547))):
         T = (q**(a+1)-1) // (2*(q-1))
-        require(all(prime(r) and r % q != 1 for r in support))
+        require(all(prime(r) and (r % q != 1 or q in forbidden_lengths(r)) for r in support))
         require(len(set(support)) == len(support))
         require(T % prod(support) == 0 and gcd(prod(support), X*D*q) == 1)
         mult = prod(r**min_positive_even(r) for r in support)

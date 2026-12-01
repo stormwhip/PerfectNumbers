@@ -8,11 +8,12 @@
   "new_complete_fibers": [
     32,
     72,
+    88,
     100,
     108,
     126
   ],
-  "updated_residual_count": 36,
+  "updated_residual_count": 35,
   "updated_residual": [
     2,
     4,
@@ -35,7 +36,6 @@
     70,
     78,
     82,
-    88,
     96,
     102,
     106,
@@ -53,7 +53,7 @@
   ],
   "full_key": false,
   "closed_shards": 0,
-  "seconds": 616.906,
+  "seconds": 786.078,
   "records": [
     {
       "f": 32,
@@ -75,6 +75,33 @@
       "sha256": "f32f9c4992a895a6f4b40091614057aa01a27f5c065b478792387c9db0d3fc32",
       "replay": {
         "floor": 2654
+      }
+    },
+    {
+      "f": 88,
+      "status": "VERIFIED_CONDITIONAL",
+      "present": [],
+      "absent": [],
+      "cert": "Fiber88.json",
+      "sha256": "6236324023ed1b72f9a1d725dd64a609f86da1da9d0d28e5e986cf0724811dc6",
+      "replay": {
+        "split": 4395335814914222348391984780264795318842042336181859645582498348515752933046981015552509445506689561287065049854425109373455018524130087977531783842976011083221845695918950626663391382363316805955439004238341185891753720165343823495558003017336930181765156677156512224729336670094178285945593547250377098132204788939149284645783000406157559059352944063069982005349386208049579761543607267449409,
+        "domain": [
+          1,
+          2
+        ],
+        "size_tail": 5,
+        "aux_closed": 0,
+        "aux_floor_min": null,
+        "children": {
+          "1": {
+            "abundancy_contradiction": true
+          },
+          "2": {
+            "floor": 3643
+          }
+        },
+        "open": []
       }
     },
     {
@@ -111,5 +138,5 @@
       }
     }
   ],
-  "timing_note": "Sum of the independent one-fiber and four-fiber standard-library cold runs, not a single invocation."
+  "timing_note": "Sum of the three independent standard-library cold runs (one, four, one), not a single invocation."
 }

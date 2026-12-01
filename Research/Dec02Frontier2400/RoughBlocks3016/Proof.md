@@ -1,6 +1,8 @@
 # `(7,12)`: exact-cell closure by rough nonsquare blocks
 
-**New:** exclude seven exact cells under the canonical `(7,12)` assumptions, completing two parents: `42,10,30#16`, `42,10,52#18`, `42,10,28#18`, and `42,10,16#18` by rough-block arguments; `42,2,42#16` and `42,2,36#18` by direct forests; and `42,2,96#4` by a split on a deterministically certified 115-digit prime. **Previously proved locally:** `42,10,30#18`, whose checkpoint forest is bundled and replayed below. The frozen `Residual4.json` restricts this parent to exactly `[16,18]`, so the parent `42,10,30` is now closed. The parents `42,10,52`, `42,10,28`, and `42,10,16` remain open at `#16`. The additional closed parent is `42,2,96`, whose previous `#2` proof is also bundled and replayed. These results do not close the `(7,12)` key, its containing shard, or any other parent. None duplicates the public `GeminiAppRevision20261201` closures `42,10,96#4` and `42,10,48#16`.
+**New:** exclude ten exact cells under the canonical `(7,12)` assumptions, completing five parents. The newly completed parents are `42,10,30`, `42,2,96`, `42,10,46`, `42,2,60`, and `42,10,60`. The other five new exact closures (`42,10,52#18`, `42,10,28#18`, `42,10,16#18`, `42,2,42#16`, and `42,2,36#18`) do not finish their parents. **Previously proved locally:** `42,10,30#18`, whose checkpoint forest is bundled and replayed below. The frozen `Residual4.json` restricts this parent to exactly `[16,18]`, so the parent `42,10,30` is now closed. The parents `42,10,52`, `42,10,28`, and `42,10,16` remain open at `#16`. Previously closed siblings of `42,2,96` and `42,10,46` are also bundled and replayed; prior proofs are not counted as new cells. These results do not close the `(7,12)` key, its containing shard, or any other parent. None duplicates the public `GeminiAppRevision20261201` closures `42,10,96#4` and `42,10,48#16`.
+
+[Machine-readable coverage manifest](<Manifest.json>). Terms such as “closed parent” are relative to the previously covered exponents of frozen `Residual4.json`; bundled old exact proofs are explicitly separate from new credit.
 
 ## `42,10,30#16`: exact assumptions and forest
 
@@ -47,6 +49,14 @@ The [forest batch](<ForestBatch.json>) excludes `42,2,42#16` and `42,2,36#18` wi
 
 The exact rows are `(7,12), (16148168401,42), (173,2), (3,96), (48845962828028421155731228333,4)`. This is distinct from the public `42,10,96#4`: the exponent of `173` here is **2**, the proved abundance exclusions are only `(5,)`, and all forests are evaluated afresh for this target. The two cells share the 115-digit prime `Q=Φ5(48845962828028421155731228333)`; its recursive Pocklington proof is included. In [Parent96.json](<Parent96.json>), the auxiliary forest omits `Q` from every vertex, and `v_Q(D)=1`. By the same support-separation argument, its exact bound `L` yields `N >= (L/Q) Q^v` when `v=v_Q(N)`. The auxiliary floor is 2146 and the verifier checks `(L/Q) Q^4 > B`. Hence `v>=4` is impossible; `v=3` is incompatible with Euler's exponent condition; and exact `v=1,2` are excluded by two dual-replayed forests at floors 2408 and 2630. No other exponent remains. The frozen parent domain is `[2,4]`; [VerifyParent96.py](<VerifyParent96.py>) additionally replays the already-proved [old `#2` certificate](<Parent96Baseline2.json>) without the overnight cache. This closes a second whole parent, `42,2,96`, with only `#4` counted as new.
 
+## `42,10,46#16`: a third whole parent using two rough blocks
+
+The state uses exact row `3^46` (and the other rows of `42,10,30#16` unchanged). The [packet](<Parent46.json>) contains a 6-root, 2613-edge forest with ordinary floor 2379 and all-even floor 2460. If Euler is outside, the all-even forest closes. Otherwise the two disjoint forced blocks `Φ43/7439` and `Φ17` (the same pair as for `42,10,30#16`) both get the non-Euler valuation lift. [VerifyParent46.py](<VerifyParent46.py>) replays both complete scans through `R=34894973940`, the two deterministic new Pocklington entries, and the exact comparison `L(R+1)^2 > B`. It also replays the previous `#18` forest at floor 2412, exhausting the frozen domain `[16,18]`.
+
+## `42,2,60#6` and `42,10,60#6`: two singleton parents with shared new prime roots
+
+Set `P=105293313660391861035901`. For each parent, `Residual4.json` leaves that pivot only at exponent 6. Three new certified primes `718901021320819`, `4410884419161208787`, and `64663566214386726581` divide `Φ7(P)`, so all three are roots in both new forests, irrespective of the remaining cofactor's factorization. [VerifyParents60.py](<VerifyParents60.py>) proves these primes and the joint exact divisibility, rechecks the individual absence scopes `(5,)` and `(5,11,13)`, and evaluates the [bundled forests](<Parents60.json>) by both engines: floor 2448 (6 roots / 3271 edges) for `42,2,60#6`, and 2530 (7 roots / 3372 edges) for `42,10,60#6`. Both whole parents are now closed. Factor discovery has no place in replay and no full factorization is assumed.
+
 ## Replay
 
 Requires Python 3.11+ and the frozen repository's published forest/primality code and data (not the overnight cache). The two data files [new forest](<Forest16.json>) and [Pocklington](<PrimeCertificates.json>), plus the [old sibling forest](<Forest18Baseline.json>), are bundled. The new proof does not depend on local `run_overnight` files except that the helper auto-discovers that path when run in the original research workspace without `--repo`. Windows users can run the same commands inside Ubuntu WSL, using `/mnt/e/...` in place of `E:\...`. No network or Python third-party library is used for replay.
@@ -63,7 +73,13 @@ python3 -I -S -B Verify5218.py --repo /path/to/PerfectNumbers \
   --rough ./Rough --independent-rough ./RoughIndependent --workers 5
 python3 -I -S -B Verify2818.py --repo /path/to/PerfectNumbers \
   --rough ./Rough --independent-rough ./RoughIndependent --workers 5
+python3 -I -S -B Verify1618.py --repo /path/to/PerfectNumbers \
+  --rough ./Rough --independent-rough ./RoughIndependent --workers 5
+python3 -I -S -B VerifyParent46.py --repo /path/to/PerfectNumbers \
+  --rough ./Rough --independent-rough ./RoughIndependent --workers 5
 python3 -I -S -B VerifyForestBatch.py --repo /path/to/PerfectNumbers
+python3 -I -S -B VerifyParent96.py --repo /path/to/PerfectNumbers
+python3 -I -S -B VerifyParents60.py --repo /path/to/PerfectNumbers
 ```
 
 The `--independent-rough` option is an additional check and may be omitted; the segmented scan remains mandatory. The segmented scanner has a 180-second internal budget per block; the direct scanner defaults to 300 seconds per block, configurable with `--independent-seconds`. Exceeding a budget is failure, never partial credit. The bundled sibling checks `floor=2426` in both integer recurrences and is not counted as a new cell.

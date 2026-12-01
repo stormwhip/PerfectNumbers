@@ -11,7 +11,9 @@ from DomainCore import HERE, must
 def main():
     domain=data(); universe={(tag,h) for tag,r in domain.items() for h in r['ordinary']+r['Euler']}
     closed,_=verify(HERE/'Compact45.json.gz',domain)
-    default=['ForestWave2.json.gz','ForestWave3a.json.gz','CompactAtom.json.gz']
+    default=['ForestWave2.json.gz','ForestWave3a.json.gz','CompactAtom.json.gz',
+             'ForestWave4.json.gz','ShortParents.json.gz','ShortDeep.json.gz',
+             'AdaptiveShort.json.gz','AdaptiveShort2.json.gz']
     for name in (sys.argv[1:] or default):
         must(Path(name).name==name,'local receipt basename')
         if name.startswith('Compact'):

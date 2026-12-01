@@ -5,7 +5,8 @@ from math import gcd, isqrt, prod
 from pathlib import Path
 import json, subprocess, sys
 
-assert __debug__, 'do not use -O'
+if not __debug__:
+    raise SystemExit('Proof verification requires assertions; do not run with -O')
 sys.set_int_max_str_digits(0)
 HERE=Path(__file__).resolve().parent
 MARK='Research/GeminiMorning2400/Key7x12/Verify7x12.py'

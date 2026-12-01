@@ -6,7 +6,7 @@ cd -- "$here"
 # Local executables are build artifacts, not certificate inputs.
 ${CXX:-g++} -O3 -std=c++17 Rough.cpp -lgmp -o Rough
 ${CXX:-g++} -O3 -std=c++17 -fopenmp RoughIndependent.cpp -o RoughIndependent
-for verifier in Verify.py Verify5218.py Verify2818.py Verify1618.py; do
+for verifier in Verify.py Verify5218.py Verify2818.py Verify1618.py VerifyParent46.py; do
     timeout 1100s "${PYTHON:-python3}" -I -S -B "$verifier" --rough ./Rough --independent-rough ./RoughIndependent "$@"
 done
 # Extra scanner flags are present only if the caller passes them, so consume
@@ -23,3 +23,4 @@ while (( $# )); do
 done
 timeout 120s "${PYTHON:-python3}" -I -S -B VerifyForestBatch.py "${repo_args[@]}"
 timeout 120s "${PYTHON:-python3}" -I -S -B VerifyParent96.py "${repo_args[@]}"
+timeout 120s "${PYTHON:-python3}" -I -S -B VerifyParents60.py "${repo_args[@]}"
