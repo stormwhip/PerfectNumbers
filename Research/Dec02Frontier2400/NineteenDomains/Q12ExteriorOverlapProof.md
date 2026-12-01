@@ -12,8 +12,9 @@ All remaining candidates are exact: deterministic small divisors, then exact Fer
 | 30 | 19,441,030 | 9,208,909 | 8,419,028 / 771,369 / 18,512 | 3 |
 | 29 | 648,622 | 307,242 | 280,702 / 25,892 / 648 | 28 |
 | 28 | 4,618,429 | 2,187,677 | 1,999,777 / 183,536 / 4,364 | 122 |
+| 27 | 32,884,914 | 15,577,065 | 14,240,990 / 1,304,585 / 31,490 | 501 |
 
-From this directory, compile the [GMP scanner](Q12EulerExteriorSieve.cpp) and run the [original bounded verifier](VerifyQ12Exterior31.py) on levels 31 and 30, and the [overlap-safe verifier](VerifyQ12ExteriorOverlap.py) on 29 and 28:
+From this directory, compile the [GMP scanner](Q12EulerExteriorSieve.cpp) and run the [original bounded verifier](VerifyQ12Exterior31.py) on levels 31 and 30, and the [overlap-safe verifier](VerifyQ12ExteriorOverlap.py) on 29, 28 and 27:
 
 ```sh
 c++ -O3 -std=c++17 Q12EulerExteriorSieve.cpp -lgmp -o /tmp/PNQ12EulerExteriorSieve
@@ -21,6 +22,7 @@ python -I -S -B VerifyQ12Exterior31.py --scanner /tmp/PNQ12EulerExteriorSieve --
 python -I -S -B VerifyQ12Exterior31.py --scanner /tmp/PNQ12EulerExteriorSieve --level 30 --workers 2
 python -I -S -B VerifyQ12ExteriorOverlap.py --scanner /tmp/PNQ12EulerExteriorSieve --level 29 --workers 2
 python -I -S -B VerifyQ12ExteriorOverlap.py --scanner /tmp/PNQ12EulerExteriorSieve --level 28 --workers 2
+python -I -S -B VerifyQ12ExteriorOverlap.py --scanner /tmp/PNQ12EulerExteriorSieve --level 27 --workers 3
 ```
 
-Relative to the earlier 72 exterior-only levels, this leaves **68**: 40 at `j=6` and `a=0,…,27` at `j=7`. The unrestricted level ledger is unaffected.
+Relative to the earlier 72 exterior-only levels, this leaves **67**: 40 at `j=6` and `a=0,…,26` at `j=7`. The unrestricted level ledger is unaffected.

@@ -24,7 +24,7 @@ python -I -S -B -X int_max_str_digits=0 Research/Dec02Frontier2400/VerifySeven.p
 
 ## 规范键 `(11,6)`：完整首赋值纤维
 
-[根十一证书](../Key11x6/Proof.md)和[第二阶段证书](../Key11x6/Stage2/Index.md)完整排除 `v_45319(N)∈{28,32,36,40,42,46,52,58,70,72,88,100,102,108,126,150}`，总完整首纤维由 57/98 增至 **73/98**。[150 的单包冷验](../Key11x6/Stage2/F150DeliveryPlan.md)覆盖整条首纤维，而非只覆盖无 3 子域。
+[根十一证书](../Key11x6/Proof.md)和[第二阶段证书](../Key11x6/Stage2/Index.md)完整排除 `v_45319(N)∈{28,32,36,40,42,46,52,58,70,72,88,100,102,108,126,150,156}`，总完整首纤维由 57/98 增至 **74/98**。[150 的单包冷验](../Key11x6/Stage2/F150DeliveryPlan.md)覆盖整条首纤维，而非只覆盖无 3 子域。
 
 ## 大根方法复用到其他规范键
 
@@ -32,7 +32,7 @@ python -I -S -B -X int_max_str_digits=0 Research/Dec02Frontier2400/VerifySeven.p
 
 ## 规范键 `(19,30)` 与 `(19,46)`：三个不混算的域
 
-[根十九封包](NineteenDomains/Proof.md)及[森林增长补包](NineteenDomains/GrowthProof.md)将 `(19,30)` 的精确余格从 177 降至 **142**，将 `(19,46)` 的 `v_q=6` 双赋值余格从 45 降至 **0**，[完整首纤维证明](NineteenDomains/Q6FinalProof.md)从冻结投影独立重放 238 格；另用[发射素幂的指数间隙](NineteenDomains/PowerProof.md)与[粗度反馈](NineteenDomains/JointProof.md)，将同键 `v_q=12` 的外置线性 Euler 层由 222 降至 207，再经[万亿级粗度复验](NineteenDomains/Q12PrimeExtensionProof.md)及[随乘数收紧的精确窗口](NineteenDomains/Q12ShiftedProof.md)降至 204，再由[互素乘数加价](NineteenDomains/Q12MassProof.md)降至 200，并以[精确分段筛扩展](NineteenDomains/Q12MassExtendedProof.md)降至 197，再由[扩大粗度及两类整根](NineteenDomains/Q12PaidRoughBeyond.md)降至 **196**；其中[外置普通发射源的子域](NineteenDomains/Q12ExteriorPaid33Proof.md)另从 77 降至 72，并由[含重叠付款的更强外源证明](NineteenDomains/Q12ExteriorOverlapProof.md)降至 **68**，不计入全层排除。另对 `v_q=10` [无条件排除 381/1,534 个精确格](NineteenDomains/Q10Proof.md)，再[独立排除 88 格](NineteenDomains/Q10EighteenProof.md)，合计 469 格、余 **1,065**，其中完整闭合三个二级赋值 `v_{A10}=14,18,20`；不把 `α≥5` 表重复计入。`v_q=10,12` 仍有余域，不更改规范键计数。
+[根十九封包](NineteenDomains/Proof.md)及[森林增长补包](NineteenDomains/GrowthProof.md)将 `(19,30)` 的精确余格从 177 降至 **142**，将 `(19,46)` 的 `v_q=6` 双赋值余格从 45 降至 **0**，[完整首纤维证明](NineteenDomains/Q6FinalProof.md)从冻结投影独立重放 238 格；另用[发射素幂的指数间隙](NineteenDomains/PowerProof.md)与[粗度反馈](NineteenDomains/JointProof.md)，将同键 `v_q=12` 的外置线性 Euler 层由 222 降至 207，再经[万亿级粗度复验](NineteenDomains/Q12PrimeExtensionProof.md)及[随乘数收紧的精确窗口](NineteenDomains/Q12ShiftedProof.md)降至 204，再由[互素乘数加价](NineteenDomains/Q12MassProof.md)降至 200，并以[精确分段筛扩展](NineteenDomains/Q12MassExtendedProof.md)降至 197，再由[扩大粗度及两类整根](NineteenDomains/Q12PaidRoughBeyond.md)降至 **196**；其中[外置普通发射源的子域](NineteenDomains/Q12ExteriorPaid33Proof.md)另从 77 降至 72，并由[含重叠付款的更强外源证明](NineteenDomains/Q12ExteriorOverlapProof.md)降至 **67**，不计入全层排除。另对 `v_q=10` [无条件排除 381/1,534 个精确格](NineteenDomains/Q10Proof.md)，再[独立排除 88 格](NineteenDomains/Q10EighteenProof.md)，合计 469 格、余 **1,065**，其中完整闭合三个二级赋值 `v_{A10}=14,18,20`；不把 `α≥5` 表重复计入。`v_q=10,12` 仍有余域，不更改规范键计数。
 
 ## 学习排序对照结论
 
