@@ -6,7 +6,7 @@ Frozen `main`: `b432094fc9f9811f2a35c4e36bad1884f19ba519`. Canonical support ord
 
 | Key | New complete first fibers | Coverage before → after | Left |
 |---|---|---:|---:|
-| `(11,16)` | [`16,46`](FiberPacket11x16Safe.json.gz) | 29/47 → 31/47 | 16 |
+| `(11,16)` | [`16,46,60`](FiberPacket11x16.json.gz), [`52`](Fiber52x11x16.json.gz) | 29/47 → 33/47 | 14 |
 
 | `(11,18)` | [`25,33,40`](FiberPacket11x18.json.gz), [`16,17,26,28,52`](FiberSupplement11x18.json.gz), [`24`](Fiber24x11x18.json.gz), [`22`](Fiber22x11x18.json.gz) | 16/37 → 26/37 | 11 |
 | `(13,4)` | [`85,102,128,142,148,185,186,196,226,228,240`](FiberPacket13x4.json.gz) | 28/122 → 39/122 | 83 |
@@ -30,9 +30,9 @@ For exact rows, compute `X=∏p^a`, `A=oddpart(∏σ(p^a))` and `D=strip(A,rad(X
 
 For `f28`, the unique split exponent is odd and spends the Euler slot. Its exact divisor sum forces both 3 and 5. They must have even exponents. If `v_3=2`, the additional `σ(3²)=13` forces at least `13²`; otherwise `v_3≥4`. The verifier checks the strict abundance inequality in both cases with the exact fixed rows and `v_5≥2`.
 
-### `(11,16):52,60` scope correction
+### `(11,16):52,60` all-order Euler repair
 
-See [the high-Euler audit](PriceAudit.md). No complete-fiber credit is assigned to these two entries pending repair.
+The temporary suspension is lifted: [the high-Euler audit and replacement proof](PriceAudit.md) independently re-price every eligible order. Full coverage requires both the new high-Euler proof and the `α=1` proof.
 
 ### Faster `(11,4)` replay alternative
 
@@ -47,7 +47,7 @@ The two forced pivots independently leave three and one values. Their joint resi
 After copying the white-listed files to `Research/CrossKeys2400/`, run from the repository root:
 
 ```text
-python -I -S -B Research/CrossKeys2400/Verify.py --repo . Research/CrossKeys2400/FiberPacket11x16Safe.json.gz Research/CrossKeys2400/FiberPacket11x18.json.gz Research/CrossKeys2400/FiberSupplement11x18.json.gz Research/CrossKeys2400/Fiber24x11x18.json.gz Research/CrossKeys2400/Fiber22x11x18.json.gz Research/CrossKeys2400/FiberPacket13x4.json.gz Research/CrossKeys2400/FiberPacket11x4.json.gz
+python -I -S -B Research/CrossKeys2400/Verify.py --repo . Research/CrossKeys2400/FiberPacket11x16.json.gz Research/CrossKeys2400/FiberPacket11x18.json.gz Research/CrossKeys2400/FiberSupplement11x18.json.gz Research/CrossKeys2400/Fiber24x11x18.json.gz Research/CrossKeys2400/Fiber22x11x18.json.gz Research/CrossKeys2400/FiberPacket13x4.json.gz Research/CrossKeys2400/FiberPacket11x4.json.gz
 ```
 
 `--output` requests an optional JSON replay receipt in the verifier directory. Multiple disjoint packets for the same key may be passed; duplicate `(key,f)` claims are rejected. Every used large prime has an inline PARI-generated ECPP chain independently replayed by the frozen affine and projective implementations; 64-bit primes use deterministic bases. The verifier never queries FactorDB or runs PARI. Discovery consisted of trialing 302 exact cyclotomic blocks for four keys against public hints, checking exact divisibility, then certifying only winning roots; public labels are not evidence.

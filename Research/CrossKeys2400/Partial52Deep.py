@@ -12,10 +12,11 @@ def main():
     if not __debug__: raise SystemExit('cannot use -O')
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--repo',required=True,type=Path);p.add_argument('--packet',type=Path,default=H/'Price52Nonsuppliers.json.gz');p.add_argument('--output',type=Path);a=p.parse_args()
     V.bind(a.repo.resolve()); C=V.C
-    folder=a.repo/'Research/AstraFinalAfternoon2400/Overnight1116'; raw=(folder/'Certificate11X16.json').read_bytes()
-    r=run([sys.executable,'-I','-S','-B','-X','int_max_str_digits=0',str(folder/'Verify11X16.py'),'--quiet'],stdout=PIPE,stderr=STDOUT,text=True,encoding='utf8',timeout=300)
-    assert r.returncode==0,r.stdout[-3000:]
-    prior=json.loads(raw)['price_ibranch']['52']; assert prior['d']==51 and prior['alpha1_closed_i']==list(range(12)) and prior['alpha1_open_i']==list(range(12,52)) and prior['alpha_ge5_closed_i']==list(range(52))
+    path=a.repo/'Research/AstraFinalAfternoon2400/Overnight1116/Certificate11X16.json'; raw=path.read_bytes()
+    # Frozen byte digest is historical provenance only. Recompute the
+    # exact ordinary supplier loss independently; reuse no v2 Euler claim.
+    es=spec_from_file_location('EulerTailIndependent52',H/'EulerTail.py'); E=module_from_spec(es);es.loader.exec_module(E)
+    prior={'alpha1_open_i':list(range(12,52))}
     t=V.PIVOTS[11,16]; rows=[(11,16),(t,52)]; assert V.PrimeCheck.prime64(t) and V.sigma(11,16)==t
     X,D,h,_,bad=V.state(rows); assert D==V.sigma(t,52) and not h and not bad
     packed=a.packet.read_bytes(); doc=json.loads(gzip.decompress(packed));assert set(doc)=={'roots','edges','ecpp'}
@@ -65,7 +66,8 @@ def main():
                 best=min(best,v)
         raise AssertionError('ordinary exponent tail was not bounded')
     M=prod(price(q,False) for q in roots); P=prod(price(q,True) for q in roots)
-    fn,fd=map(int,prior['F']);assert fn>0 and fd>0
+    F,_,_,_=E.calc(t,{2:5,3:1,11:1,17:1,61:1,7321:1,6304673:1},51,V.PrimeCheck.prime64,False)
+    fn,fd=F.numerator,F.denominator;assert fn>0 and fd>0
     low={}; high={}
     for i in prior['alpha1_open_i']:
         m=t**i; Q=2*m-1; assert Q>max(allq)
@@ -76,7 +78,7 @@ def main():
         # The tree charges only prime powers beyond their occurrence in D.
         if Q*((-D)%m)>D and X*D*Q*P>V.B: high[i]=V.floor10(X*D*Q*P)
     assert low and high
-    out=dict(status='VERIFIED_CONDITIONAL_PARTIAL',key=[11,16],f=52,alpha=1,added=sorted(set(low)|set(high)),new_complete_fibers=[],nonsupplier_primes=len(allq),multiplier=M,net_multiplier=P,low_floors=low,high_floors=high,frozen_v2_sha256=hashlib.sha256(raw.replace(bytes((13,10)),bytes((10,)))).hexdigest(),price_packet_sha256=hashlib.sha256(packed).hexdigest())
+    out=dict(status='VERIFIED_CONDITIONAL_PARTIAL',key=[11,16],f=52,alpha=1,added=sorted(set(low)|set(high)),new_complete_fibers=[],nonsupplier_primes=len(allq),multiplier=M,net_multiplier=P,low_floors=low,high_floors=high,frozen_v2_sha256=hashlib.sha256(raw.replace(b'\r\n',b'\n')).hexdigest(),price_packet_sha256=hashlib.sha256(packed).hexdigest())
     print(out)
     if a.output:
         assert a.output.resolve().parent==H

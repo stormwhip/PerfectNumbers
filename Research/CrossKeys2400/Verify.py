@@ -89,17 +89,11 @@ def check_packet(doc,prior,allow_partial=False):
         return True
 
     @cache
-    def frozen_price():
-        from subprocess import run,PIPE,STDOUT
-        base=Repo/'Research/AstraFinalAfternoon2400/Overnight1116'
-        src=base/'Verify11X16.py'; cert=base/'Certificate11X16.json'; raw=cert.read_bytes()
-        r=run([sys.executable,'-I','-S','-B','-X','int_max_str_digits=0',str(src),'--quiet'],stdout=PIPE,stderr=STDOUT,text=True,encoding='utf8',timeout=300)
-        assert r.returncode==0,r.stdout[-3000:]
-        c=json.loads(raw)['price_ibranch']
-        for f,cut in ((52,12),(60,36)):
-            z=c[str(f)]; assert z['d']==f-1 and z['alpha_ge5_closed_i']==list(range(f)) and z['alpha_ge5_open_i']==[]
-            assert z['alpha1_closed_i']==list(range(cut)) and z['alpha1_open_i']==list(range(cut,f))
-        return c,hashlib.sha256(raw).hexdigest()
+    def repaired_price60():
+        from importlib.util import spec_from_file_location,module_from_spec
+        sp=spec_from_file_location('RepairEulerFor60',H/'RepairEuler.py'); repair=module_from_spec(sp);sp.loader.exec_module(repair)
+        data=repair.compute(Repo,fs=(60,));assert data['records'][60]['alpha1_low_i']==list(range(36))
+        return data
 
     def walk(rows,t,ab=(),pr=()):
         assert all(prime(p) for p,a in rows)
@@ -127,12 +121,11 @@ def check_packet(doc,prior,allow_partial=False):
                 tails.append([k,l,v])
             return dict(join=trace,intersection=tails)
         if m=='price60':
-            raise ValueError('Complete f60 temporarily suspended: inherited alpha>=5 Euler supplier requires a new proof')
             assert set(t)=={'method'} and key==(11,16) and rows==[(11,16),(q,60)] and not ab and not pr and not con and not h
-            prices,chash=frozen_price(); c=prices['60']
+            prices=repaired_price60(); high=range(36,60)
             A=sigma(q,60);assert sigma(11,16)==q and D==A and gcd(X,D)==1
             lower=[]
-            for i in c['alpha1_open_i']:
+            for i in high:
                 m=q**i; Q=2*m-1; r=(-A)%m
                 assert i>0 and Q%4==1 and 0<r<m and r==m-sigma(q,i-1)
                 # If the Euler prime e divides A, then A/e == -A (mod m),
@@ -140,7 +133,7 @@ def check_packet(doc,prior,allow_partial=False):
                 # outside the entire known compulsory XD; e cannot be 11 or q.
                 assert Q*r>A and X*D*Q>B
                 lower.append(floor10(X*D*Q))
-            return {'prior_price_certificate_sha256':chash,'alpha1_added_i':c['alpha1_open_i'],'added_min_floor':min(lower)}
+            return {'all_order_repair':prices,'alpha1_added_i':list(high),'added_min_floor':min(lower)}
         if m=='split':
             assert set(t)=={'method','pivot','cases','tail'} and not ab and not pr
             z=t['pivot'];assert prime(z);ks,tail=children(rows,z)
@@ -210,7 +203,7 @@ def main():
     sys.set_int_max_str_digits(0)
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--repo',type=Path,default=H.parents[1]);p.add_argument('--output',type=Path);p.add_argument('--partial',action='store_true');p.add_argument('packets',nargs='*',type=Path);a=p.parse_args();bind(a.repo.resolve())
     f=a.repo/'Research/AstraFinalAfternoon2400/ElevenThirteen/ForestCoverage.json'; raw=f.read_bytes().replace(b'\r\n',b'\n');prior=json.loads(raw)
-    defaults=('FiberPacket11x16Safe.json.gz','FiberPacket11x18.json.gz','FiberSupplement11x18.json.gz','Fiber24x11x18.json.gz','Fiber22x11x18.json.gz','FiberPacket13x4.json.gz','FiberPacket11x4.json.gz')
+    defaults=('FiberPacket11x16.json.gz','FiberPacket11x18.json.gz','FiberSupplement11x18.json.gz','Fiber24x11x18.json.gz','Fiber22x11x18.json.gz','FiberPacket13x4.json.gz','FiberPacket11x4.json.gz')
     paths=a.packets or [H/n for n in defaults];assert paths
     report=[]; seen={}; t=time.monotonic()
     for path in paths:
