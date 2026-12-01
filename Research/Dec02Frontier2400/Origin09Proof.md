@@ -6,7 +6,7 @@ With the [1/8 reserve](Reserve8Proof.md) and the frozen [ordinary net premiums](
 
 The [verifier](VerifyOrigin09Layer.py) reconstructs **42,589** bases, checks the [factor ledger](Origin09Factors.json) against the exact Euler outputs, proves each charged prime, and checks the exact net price after allowing its ordinary supply. No ordinary premium is charged again in that final comparison. For `q∈{89,353,617}`, a forced ordinary owner is partitioned below a certified owner-only tail; each affordable exact even exponent uses distinct certified outgoing primes. The minimum floor is **2400**, but all cross-products exceed the threshold strictly.
 
-This tightens the **origin-only** cap to `α≤5`; it does not eliminate `α=5` or `α=1`, either axis, or any whole key or shard.
+This tightens the **origin-only** cap to `α≤5`; it does not eliminate the whole `α=5` layer, `α=1`, either axis, or any whole key or shard. In that next layer, the [small-base verifier](VerifyOrigin05Small.py) independently closes all eight pinned candidates `q≤1000` using [disjoint recursive trees](Origin05SmallFactors.json); the case `q>1000` is outside that verifier’s scope.
 
 ```sh
 python -I -S -B -X int_max_str_digits=0 Research/Dec02Frontier2400/VerifyOrigin09Layer.py
