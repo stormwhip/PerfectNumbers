@@ -8,7 +8,7 @@ Frozen `main`: `b432094fc9f9811f2a35c4e36bad1884f19ba519`. Canonical support ord
 |---|---|---:|---:|
 | `(11,16)` | [`16,46,60`](FiberPacket11x16.json.gz), [`52`](Fiber52x11x16.json.gz) | 29/47 → 33/47 | 14 |
 
-| `(11,18)` | [`25,33,40`](FiberPacket11x18.json.gz), [`16,17,26,28,52`](FiberSupplement11x18.json.gz), [`24`](Fiber24x11x18.json.gz), [`22`](Fiber22x11x18.json.gz), [`46`](Fiber46x11x18.json.gz) | 16/37 → 27/37 | 10 |
+| `(11,18)` | [`25,33,40`](FiberPacket11x18.json.gz), [`16,17,26,28,52`](FiberSupplement11x18.json.gz), [`24`](Fiber24x11x18.json.gz), [`22`](Fiber22x11x18.json.gz), [`42`](Fiber42x11x18.json.gz), [`46`](Fiber46x11x18.json.gz) | 16/37 → 28/37 | 9 |
 | `(13,4)` | [`85,102,128,142,148,185,186,196,226,228,240`](FiberPacket13x4.json.gz) | 28/122 → 39/122 | 83 |
 | `(11,4)` | [36 zero-edge fibers](FiberPacket11x4.json.gz) | 42/211 → 78/211 | 133 |
 
@@ -37,6 +37,14 @@ The temporary suspension is lifted: [the high-Euler audit and replacement proof]
 ### Faster `(11,4)` replay alternative
 
 The [27-fiber fast subset](FiberPacket11x4Fast.json.gz) uses only roots of at most 390 decimal digits, is 193,100 bytes, and [cold-replays](Replay11x4Fast.json) in 47.093 seconds with tightest floor 2401. Use it **instead of**, never in addition to, the full 36-fiber packet. This alternative alone gives 69/211 covered, 142 remaining; the full packet gives 78/211, 133 remaining.
+
+### `(11,18):42` — guaranteed ordinary subforest
+
+[The reusable verifier](GenericPrice.py) clips a forest at any node that could be the Euler prime, preserving only guaranteed ordinary nodes and their proven consequences. The `α≥5` branch then combines this disjoint mass with all-order pricing (floor 2463). With `α=1`, cap the Euler contribution at `d=f−1`; `i=d` represents the entire tail. This permits a stronger subforest consisting of nodes that are ordinary by parity or below the Euler-prime lower bound. The ordinary-price side covers `i=0,…,21`, and independent net-mass plus quotient exclusion covers `i=21,…,41`; minimum combined floor 2406. [Cold receipt](ReplayFull42x11x18.json).
+
+```text
+python -I -S -B Research/CrossKeys2400/GenericPrice.py --repo . --key 11:18 --fiber 42 --packet Research/CrossKeys2400/Fiber42x11x18.json.gz
+```
 
 ### `(11,18):46` — all Euler orders plus non-supplier mass
 
