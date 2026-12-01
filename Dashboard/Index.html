@@ -3,74 +3,104 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102521">
-  <title>PerfectNumbers · 证明进度</title>
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="奇完全数下界研究的主线进度、开放键和规范分片图谱。">
+  <title>PerfectNumbers · 奇完全数研究档案</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="app.js"></script>
 </head>
 <body>
-  <header class="top">
-    <div class="wrap top-inner">
-      <a class="brand" href="./"><span aria-hidden="true">Σ</span> PerfectNumbers</a>
-      <nav aria-label="页面导航">
-        <a href="#progress">进度</a><a href="#models">模型</a><a href="#shards">分片</a>
-        <a class="repo" href="https://github.com/stormwhip/PerfectNumbers">GitHub</a>
-      </nav>
-    </div>
+  <a class="skip" href="#overview">跳至研究总览</a>
+  <header class="mast wrap">
+    <a class="wordmark" href="./"><span aria-hidden="true">Σ</span> PerfectNumbers</a>
+    <nav aria-label="研究章节">
+      <a href="#trajectory">历程</a><a href="#frontier">前沿</a>
+      <a href="#contributors">贡献</a><a href="#atlas">图谱</a>
+    </nav>
+    <a class="external" href="https://github.com/stormwhip/PerfectNumbers">GitHub</a>
   </header>
   <main class="wrap">
-    <div class="hero">
-      <div>
-        <h1>奇完全数证明进度</h1>
-        <p>研究目标 <strong>N &gt; 10<sup>2400</sup></strong></p>
-      </div>
-      <div class="stamp">
-        <div id="project-status" class="pill" role="status">正在读取主线账本</div>
-        <div id="snapshot"></div>
-      </div>
-    </div>
-    <p id="notice" role="status" hidden></p>
-    <div id="dashboard" hidden>
-      <section class="metrics" aria-label="当前统计" id="metrics"></section>
-      <section class="charts" id="progress" aria-label="证明进度图表">
-        <article class="card trend">
-          <div class="card-head">
-            <div><h2>累计闭合分片</h2><p>按主线合并时间展示，时间统一为 UTC+8。</p></div>
-            <label class="compact">截至 <select id="cutoff" aria-label="累计闭合分片截至时间"></select></label>
-          </div>
-          <div id="trend-plot" class="plot">
-            <canvas id="trend-chart" role="img"></canvas>
-            <div class="tooltip" id="trend-tip" hidden></div>
-          </div>
-          <div id="trend-summary" class="chart-caption"></div>
-          <details><summary>查看进度明细</summary><ol id="milestones"></ol></details>
-        </article>
-        <article class="card"><h2>最近批次净增量</h2><p>相邻里程碑闭片数之差</p><div class="bar-list" id="batches"></div></article>
-        <article class="card"><h2>各规范根的覆盖率</h2><p>闭合分片数 ÷ 总分片数</p><div class="bar-list" id="roots"></div></article>
-        <article class="card" id="models">
-          <h2>模型贡献</h2><p>仅统计有明确审阅记录的批次。重复覆盖单列。</p>
-          <div class="bar-list" id="credits"></div>
-          <details><summary>查看归属证据</summary><ul id="credit-evidence"></ul></details>
-        </article>
-        <article class="card"><h2>待证键按根分布</h2><p>同一 (p, e) 跨分片只计一次</p><div class="bar-list" id="keys"></div></article>
-        <article class="card wide" id="conditional-panel" hidden><h2>开放键内部的进展</h2><p>以本轮冻结基线为起点。每条只在自己的条件域内计数；不同单位不能相加，也不计为闭合分片。</p><div class="bar-list" id="conditional-bars"></div><ul id="conditional-scope"></ul></article>
-        <article class="card wide"><h2>开放分片的剩余指数数</h2><p>按每片仍需排除的指数个数分组</p><div class="distribution" id="distribution"></div></article>
-      </section>
-      <section class="card shard-card" id="shards">
-        <div class="card-head"><div><h2>分片台账</h2><p>按分片编号、规范根或待证指数查询。</p></div><a id="ledger" class="source-link">主线账本</a></div>
-        <div class="filters">
-          <label>搜索 <input id="query" type="search" placeholder="P31_I00055 或 31:268"></label>
-          <label>规范根 <select id="root"><option value="">全部</option></select></label>
-          <label>状态 <select id="state"><option value="open">开放</option><option value="closed">闭合</option><option value="">全部</option></select></label>
+    <section class="overview" id="overview" aria-labelledby="goal">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="kicker">Research overview <span class="hero-kicker-local">奇完全数研究档案</span></p>
+          <h1 id="goal" aria-label="研究目标 N 大于 10 的 2400 次方"><i>N</i> &gt; 10<sup>2400</sup></h1>
+          <p class="hero-sub"><span id="project-status" role="status">正在读取主线账本</span><span id="snapshot"></span></p>
         </div>
-        <div class="table-wrap"><table>
-          <thead><tr><th scope="col">分片</th><th scope="col">规范根</th><th scope="col">状态</th><th scope="col">待证指数</th></tr></thead>
-          <tbody id="shard-rows"></tbody>
-        </table></div>
-        <div class="paging"><span id="table-count" aria-live="polite"></span><div><button id="prev" type="button">上一页</button><button id="next" type="button">下一页</button></div></div>
+        <div class="hero-art" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+      <p id="notice" role="status" hidden></p>
+      <div id="metrics" class="metrics" hidden></div>
+      <div class="completion" id="completion" hidden></div>
+    </section>
+    <div id="dashboard" hidden>
+      <section id="trajectory" class="section" aria-labelledby="trajectory-title">
+        <header class="section-head">
+          <div><p class="kicker">Proof trajectory</p><h2 id="trajectory-title">证明历程</h2></div>
+          <div class="segments" id="ranges" aria-label="历程时间范围">
+            <button type="button" data-days="0" aria-pressed="true">全周期</button>
+            <button type="button" data-days="7" aria-pressed="false">7 天</button>
+            <button type="button" data-days="3" aria-pressed="false">3 天</button>
+            <button type="button" data-days="1" aria-pressed="false">24 小时</button>
+          </div>
+        </header>
+        <div class="trajectory-grid">
+          <figure class="trajectory-main">
+            <figcaption><h3>累计闭合分片</h3><span id="trend-summary"></span></figcaption>
+            <div id="closed-plot" class="plot main-plot"></div>
+          </figure>
+          <figure class="trajectory-remaining">
+            <figcaption><h3>剩余开放分片</h3><span>log(1 + R) 纵轴 · 刻度为实际片数</span></figcaption>
+            <div id="open-plot" class="plot"></div>
+          </figure>
+        </div>
+        <figure class="rhythm">
+          <figcaption><h3>闭合节奏</h3><span>相邻主线里程碑的净增量 · UTC+8</span></figcaption>
+          <div id="rhythm-plot" class="plot pulse-plot"></div>
+        </figure>
+        <p class="note">实点为主线里程碑。平滑线用于连接实点，时间以入账记录为准。历程始于最早有记录的快照。</p>
+        <details><summary>里程碑与原始计数</summary><ol class="milestones" id="milestones"></ol></details>
+      </section>
+      <section id="frontier" class="section" aria-labelledby="frontier-title">
+        <header class="section-head"><div><p class="kicker">Open frontier</p><h2 id="frontier-title">开放前沿</h2></div><p id="frontier-count" class="aside"></p></header>
+        <div class="frontier-grid">
+          <div>
+            <h3>开放键矩阵</h3>
+            <p class="note">每行一个规范根，单元内为精确指数。蓝色下划线表示有内部量化记录。</p>
+            <div id="key-matrix" class="key-matrix"></div>
+          </div>
+          <div id="key-detail" class="key-detail" aria-label="开放键证明细节"></div>
+        </div>
+        <details id="scale-details"><summary>剩余路径规模</summary><div id="scope-scale" class="scope-scale"></div></details>
+      </section>
+      <section id="contributors" class="section" aria-labelledby="contributors-title">
+        <header class="section-head"><div><p class="kicker">Contributors</p><h2 id="contributors-title">独立证明贡献</h2></div></header>
+        <div id="contribution-strip" class="contribution-strip" aria-hidden="true"></div>
+        <div id="model-list" class="model-list"></div>
+      </section>
+      <section id="atlas" class="section" aria-labelledby="atlas-title">
+        <header class="section-head">
+          <div><p class="kicker">Proof atlas</p><h2 id="atlas-title">规范分片图谱</h2></div>
+          <div class="legend"><span class="closed-color">闭合</span><span class="open-color">开放</span></div>
+        </header>
+        <p class="note">一格对应一个规范分片。选择规范根查看该组台账。</p>
+        <div id="atlas-grid" class="atlas-grid"></div>
+        <details id="shard-details">
+          <summary>搜索分片台账</summary>
+          <div class="filters">
+            <label>分片或开放键 <input id="query" type="search" placeholder="P31_I00055 或 31:268"></label>
+            <label>规范根 <select id="root"><option value="">全部</option></select></label>
+            <label>状态 <select id="state"><option value="">全部</option><option value="open">开放</option><option value="closed">闭合</option></select></label>
+          </div>
+          <div class="table-wrap">
+            <table><thead><tr><th scope="col">分片</th><th scope="col">根</th><th scope="col">状态</th><th scope="col">开放指数</th></tr></thead><tbody id="shard-rows"></tbody></table>
+          </div>
+          <div class="paging"><span id="table-count" aria-live="polite"></span><div><button type="button" id="prev">上一页</button><button type="button" id="next">下一页</button></div></div>
+        </details>
       </section>
     </div>
-    <footer><span>PerfectNumbers · 研究账本</span><a id="source" href="https://github.com/stormwhip/PerfectNumbers">GitHub 项目</a></footer>
+    <noscript><p>启用 JavaScript 后可浏览研究图表和分片台账。</p></noscript>
   </main>
+  <footer class="wrap foot"><span>PerfectNumbers · 研究档案</span><div><a id="ledger" href="https://github.com/stormwhip/PerfectNumbers">主线账本</a><a id="source" href="https://github.com/stormwhip/PerfectNumbers">快照来源</a></div></footer>
 </body>
 </html>

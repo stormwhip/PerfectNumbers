@@ -31,6 +31,41 @@ jobs:
         run: |
           node --check Dashboard/App.js
           python3 Dashboard/Build.py --out _site
+      - name: Package Chinese glyphs for the public snapshot
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk python3-fonttools python3-brotli
+          cat _site/index.html _site/app.js _site/data.json > "$RUNNER_TEMP/dashboard-glyphs.txt"
+          /usr/bin/python3 -m fontTools.subset /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc \
+            --font-number=2 --text-file="$RUNNER_TEMP/dashboard-glyphs.txt" \
+            --flavor=woff2 --output-file=_site/cjk.woff2
+          cp /usr/share/doc/fonts-noto-cjk/copyright _site/FontLicense.txt
+      - name: Install Chromium for dashboard review
+        if: github.event_name == 'pull_request'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/dashboard-browser" --no-package-lock playwright@1.56.1
+          "$RUNNER_TEMP/dashboard-browser/node_modules/.bin/playwright" install chromium
+      - name: Review dashboard at five viewport sizes
+        if: github.event_name == 'pull_request'
+        env:
+          DASHBOARD_SCREENSHOTS: ${{ runner.temp }}/dashboard-screenshots
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/dashboard-browser/node_modules"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory _site &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for attempt in {1..20}; do
+            if curl -fsS http://127.0.0.1:8765/data.json -o /dev/null; then break; fi
+            sleep 0.25
+          done
+          node Dashboard/BrowserCheck.cjs
+      - name: Upload dashboard review screenshots
+        if: always() && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-screenshots
+          path: ${{ runner.temp }}/dashboard-screenshots
+          if-no-files-found: ignore
       - name: Upload GitHub Pages artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
