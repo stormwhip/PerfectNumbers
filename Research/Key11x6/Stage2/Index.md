@@ -8,5 +8,6 @@
 - [Deeper f28 axis receipt](Deep28Replay.json), for [q⁴](Deep28.json).
 - Small-end [f2 receipt](SmallF2BoundaryReplay.json) and [six-cell certificate](SmallF2Boundary.json), [f4 receipt](SmallF4MinimalReplay.json) and [three-edge certificate](SmallF4Minimal.json).
 - Independently sealed `f150`, no-3 `x¹s¹²` [certificate](Tights12.json) and [receipt](TightS12Replay.json).
+- `f102` [three-edge graft certificate](F102Graft14.json) and [cold replay](F102Graft14Replay.json): the strict `k=14` leaf reaches floor 2465. With the existing `k=16` leaf, the exact axis retains `k∈{2,4,6,10,12}`. The whole fiber remains open.
 
 For publication, copy the verifier adjacent to the public `Stage2` certificates under `Research/Key11x6/Stage2`, preserving `Research/Key11x6/Verify.py` one level above. Pass `--repo` pointing at the repository checkout. Only publish objects with completed receipts; this working directory can also contain scouting or pending-cold variants. Do not add nested scope counts to parent-level wins.
