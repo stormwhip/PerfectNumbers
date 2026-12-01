@@ -60,10 +60,11 @@ def verify(repo,key,f,raw):
         raise ValueError('unpriced ordinary exponent tail')
     M,P=[prod(local(r,net) for r in roots) for net in (False,True)];hi=max(labels)
     @cache
-    def clipped(z,threshold,net):
+    def clipped(z,threshold,net,excluded=0):
         # Retain primes guaranteed not to be Euler, either by parity or by
         # lying below Q. Cut subtrees at every possible Euler node.
-        if z%4==1 and z>=threshold:return 1
+        if z==excluded:return 1
+        if not excluded and z%4==1 and z>=threshold and gcd(z+1,133)==1:return 1
         c=V.value(A,z) if net else 0
         best=V.B+1
         for k in range(2,5100,2):
@@ -71,23 +72,71 @@ def verify(repo,key,f,raw):
             w=z**(k-c)
             if w>=best:return best
             if gcd(V.sigma(z,k),133)==1:
-                best=min(best,w*prod(clipped(q,threshold,net) for q in edges.get(z,{}).get(k,())))
+                best=min(best,w*prod(clipped(q,threshold,net,excluded) for q in edges.get(z,{}).get(k,())))
         raise ValueError('unpriced ordinary exponent tail')
     MO=prod(clipped(r,1,False) for r in roots)
     O=ordinary*euler
-    qbig=X*t**(2*d)*O.denominator*MO//O.numerator
-    bounds={};a1=[];a2=[]
-    for i in range(f):
+    euler_nodes=sorted(z for z in labels if z%4==1 and gcd(z+1,133)==1)
+    # If a compulsory root itself is Euler at alpha=1, test the exact
+    # odd divisor-sum part against fixed component valuations and abundance.
+    # Inconsistent positions can be eliminated from this finite case split.
+    legal_euler_one={z for z in euler_nodes if not (A%z==0 and (lambda s:s[4] or s[0]*s[1]>V.B)(V.state([key,(t,f),(z,1)])))}
+    @cache
+    def price_except(net,z):
+        # With a unique owner, only one path to the cut node changes;
+        # unrelated subtrees retain their already-computed ordinary price.
+        path={z}; q=z
+        while q in owner:q=owner[q];path.add(q)
+        @cache
+        def compute(q):
+            if q not in path:return local(q,net)
+            if q==z:return 1
+            best=V.B+1;c=V.value(A,q) if net else 0
+            for k in range(2,5100,2):
+                if k<c:continue
+                w=q**(k-c)
+                if w>=best:return best
+                if gcd(V.sigma(q,k),133)==1:best=min(best,w*prod(compute(r) for r in edges.get(q,{}).get(k,())))
+            raise ValueError('unpriced ordinary exponent tail')
+        return prod(compute(r) for r in roots)
+    # The Euler prime is either outside the entire forest, or equals exactly
+    # one of its finitely many eligible nodes. Excluding that node alone is
+    # tighter than simultaneously cutting all potential Euler positions.
+    # If the exact Euler base is in the tree, distinguish whether it
+    # can possibly supply t at any Euler exponent. If not, charge its
+    # entire e^alpha outside the supplier product; else charge only other atoms.
+    te,eorders=E.all_orders(fac,True);assert te==t
+    worst=M
+    for z in euler_nodes:
+        no_sup=all(pow(z,o,t)!=1 for o in eorders)
+        worst=min(worst,price_except(False,z)*(z**5 if no_sup else 1))
+    qbig=X*t**(2*d)*O.denominator*max(MO,worst)//O.numerator
+    bounds={};a1=[];a2=[]; improved=[]; failures={}
+    # At alpha=1, i=min(v_t(e+1),d); the last class includes all higher valuations.
+    for i in range(d+1):
         m=t**i;Q=max(5,2*m-1)
         safe_full=M if Q>hi else prod(clipped(z,Q,False) for z in roots)
         safe_net=P if Q>hi else prod(clipped(z,Q,True) for z in roots)
         l=X*Q*t**(2*(d-i))*ordinary.denominator*safe_full//ordinary.numerator
         r=X*A*Q*safe_net if Q*((-A)%m)>A else 0
-        if max(l,r)>V.B:bounds[i]=V.floor10(max(l,r))
+        # Finite Euler location: use exact Euler base when it is one of our
+        # nodes, even when it is in A. The anonymous complement keeps Q.
+        out_l=X*Q*t**(2*(d-i))*ordinary.denominator*M//ordinary.numerator
+        out_r=X*A*Q*P if Q*((-A)%m)>A else 0
+        case_bound=max(out_l,out_r)
+        for z in euler_nodes:
+            if z not in legal_euler_one or min(V.value(z+1,t),d)!=i:continue
+            exact_l=X*z*t**(2*(d-i))*ordinary.denominator*price_except(False,z)//ordinary.numerator
+            exact_r=X*A*(z if A%z else 1)*price_except(True,z)
+            case_bound=min(case_bound,max(exact_l,exact_r))
+        if case_bound>max(l,r) and case_bound>V.B:improved.append(i)
+        best=max(l,r,case_bound)
+        if best>V.B:bounds[i]=V.floor10(best)
+        else:failures[i]=V.floor10(best)
         if l>V.B:a1.append(i)
         if r>V.B:a2.append(i)
-    uncovered=sorted(set(range(f))-bounds.keys());closed=not uncovered and qbig>V.B
-    out=dict(status='VERIFIED_CONDITIONAL_FULL_FIBER' if closed else 'VERIFIED_CONDITIONAL_PARTIAL',key=key,f=f,closed=[f] if closed else [],alpha_ge5_excluded=qbig>V.B,alpha_ge5_floor=V.floor10(qbig),alpha1_lower_i=a1,alpha1_higher_i=a2,alpha1_open_i=uncovered,alpha1_floors=bounds,minimum_floor=min([V.floor10(qbig),*bounds.values()]),roots=roots,ordinary_only_floor=V.floor10(MO),prime_labels=len(labels),chains=len(book),ordinary_lifts=on,euler_lifts=en,ordinary_loss=str(ordinary),euler_loss=str(euler),packet_sha256=hashlib.sha256(raw).hexdigest())
+    uncovered=sorted(set(range(d+1))-bounds.keys());closed=not uncovered and qbig>V.B
+    out=dict(status='VERIFIED_CONDITIONAL_FULL_FIBER' if closed else 'VERIFIED_CONDITIONAL_PARTIAL',key=key,f=f,capped_depth=d,last_i_includes_tail=True,closed=[f] if closed else [],alpha_ge5_excluded=qbig>V.B,alpha_ge5_floor=V.floor10(qbig),alpha1_lower_i=a1,alpha1_higher_i=a2,alpha1_open_i=uncovered,alpha1_open_floor=failures,alpha1_floors=bounds,alpha1_improved_by_euler_location=improved,eligible_euler_nodes=len(euler_nodes),minimum_floor=min([V.floor10(qbig),*bounds.values()]),roots=roots,ordinary_only_floor=V.floor10(MO),prime_labels=len(labels),chains=len(book),ordinary_lifts=on,euler_lifts=en,ordinary_loss=str(ordinary),euler_loss=str(euler),packet_sha256=hashlib.sha256(raw).hexdigest())
     return out
 
 if __name__=='__main__':

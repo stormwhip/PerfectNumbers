@@ -5,11 +5,13 @@
     18
   ],
   "f": 42,
+  "capped_depth": 41,
+  "last_i_includes_tail": true,
   "closed": [
     42
   ],
   "alpha_ge5_excluded": true,
-  "alpha_ge5_floor": 2463,
+  "alpha_ge5_floor": 2789,
   "alpha1_lower_i": [
     0,
     1,
@@ -58,12 +60,13 @@
     41
   ],
   "alpha1_open_i": [],
+  "alpha1_open_floor": {},
   "alpha1_floors": {
-    "0": 2463,
-    "1": 2610,
-    "2": 2620,
-    "3": 2689,
-    "4": 2671,
+    "0": 2706,
+    "1": 2782,
+    "2": 2763,
+    "3": 2744,
+    "4": 2725,
     "5": 2707,
     "6": 2688,
     "7": 2669,
@@ -102,6 +105,14 @@
     "40": 2761,
     "41": 2780
   },
+  "alpha1_improved_by_euler_location": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "eligible_euler_nodes": 44,
   "minimum_floor": 2406,
   "roots": [
     4817,
@@ -109,7 +120,7 @@
     1374131678123,
     7092788502691
   ],
-  "ordinary_only_floor": 114,
+  "ordinary_only_floor": 235,
   "prime_labels": 105,
   "chains": 16,
   "ordinary_lifts": 718,
@@ -117,5 +128,5 @@
   "ordinary_loss": "1",
   "euler_loss": "1",
   "packet_sha256": "32257267c6e11f4c2a4438bd738b3626e47a263685adc8156725d0e781c02250",
-  "seconds": 3.156
+  "seconds": 2.796
 }
