@@ -1,0 +1,77 @@
+"""Exclude the three Euler exponent-61 boundary values by disjoint net price."""
+import sys
+from fractions import Fraction
+from math import gcd, prod
+from pathlib import Path
+H=Path(__file__).resolve().parent
+sys.path.insert(0,str(H))
+from VerifyOrigin85 import prime, forbidden_lengths
+from VerifyOrigin29 import verify as verify29
+from VerifyOriginCap import verify as verify_cap
+
+P,S=31,3229
+B=10**2400
+X=P**268*S**102
+A=(P**269-1)//(30*S)
+C=(S**103-1)//3228
+D=A*C
+Y=P**268*S**101
+
+
+def value(n,p):
+    assert n>0
+    j=0
+    while n%p==0:n//=p;j+=1
+    return j
+
+
+def net(r,minimum,bans):
+    orders=[next(o for o in range(1,p) if pow(r,o,p)==1) for p in (P,S)]
+    ints=[value(r**o-1,p) if o>1 else 0 for p,o in zip((P,S),orders)]
+    bad=forbidden_lengths(r)
+    if 13 in bans:
+        o=13 if r%13==1 else next(o for o in range(1,13) if pow(r,o,13)==1)
+        bad=(*bad,o)
+    best=None; wh=None
+    assert 3**5099>B
+    for h in range(2,5099,2):
+        w=r**h
+        if w>B:break
+        if h<minimum or any((h+1)%o==0 for o in bad):continue
+        m=prod(p**(u+value(h+1,p)) for p,o,u in zip((P,S),orders,ints) if (h+1)%o==0)
+        if m==1 and best is not None and w**20>=best:continue
+        cand=Fraction(w**20,m**39)
+        if best is None or cand<best:best,wh=cand,h
+    assert best is not None and best>=1
+    return best,wh
+
+
+def main():
+    if not __debug__:raise SystemExit('Assertions must be enabled')
+    root=H.parents[1]; theory=root/'Research/DualKeyBreakthrough2400/Theory'
+    assert verify_cap(theory)==(61,[5,29,53]); assert verify29()[1]==[1,33,37,61]
+    sys.path.insert(0,str(theory)); from RealAxis import banks,getk
+    losses=(getk(banks(39,20),268,101)+15)//16
+    assert losses==297
+    cases={
+        5:((3,2),(1303,2),(1861,2),(21207101,2),(28086211607,2),(625552508473588471,2)),
+        # For q=29, q+1 forces both 3 and 5. VerifyOrigin29 separately
+        # checks the abundance/ban argument forcing v3>=6, 13 absent.
+        29:((3,6),(36767,2),(3697433,2)),
+        53:((3,2),(5953,2),(94619539387,2)),
+    }
+    for q,atoms in cases.items():
+        assert prime(q) and gcd(X*D,q)==1
+        sig=(q**62-1)//(q-1); assert gcd(sig,P*S)==1
+        assert sig%prod(r for r,a in atoms)==0
+        assert len(atoms)==len({r for r,a in atoms}) and all(prime(r) and gcd(r,X*D*q*7*11*19)==1 for r,a in atoms)
+        nets=[net(r,a,{13} if q==29 else set()) for r,a in atoms]
+        prem=prod(c for c,h in nets)
+        # Raise the mass inequality to lcm(12,20)=60. Ordinary price U
+        # still bounds the remaining ordinary rows after these bases are removed.
+        powered=X**60*D**5*q**(61*60)*Y**117*prem.numerator**3//(2**(3*losses)*prem.denominator**3)
+        assert powered>B**60
+        print('PASS Euler alpha=61 base',q,'minimizing branch exponents',[h for c,h in nets],flush=True)
+    print('PASS all exponent-61 boundaries; alpha<=57 at the origin only.')
+
+if __name__=='__main__':main()
