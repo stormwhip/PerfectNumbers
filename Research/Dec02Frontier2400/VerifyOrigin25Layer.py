@@ -35,6 +35,7 @@ def main():
     # Since the origin bans q=-1 and q=0 at both targets, no Euler return at 25.
     fixed=X**60*D**5*Y**117;budget=B**60*2**(3*loss)
     T=34741;assert fixed*(T-1)**1500<=budget<fixed*T**1500
+    assert fixed*(10**11+1)**1375>budget  # even a possible internal Euler row exceeds B
     raw=(base/'AlphaTail12.json').read_bytes().replace(b'\r\n',b'\n');assert sha256(raw).hexdigest()=='6ee4bac235bc835226b06ad5241792c232802216b384a3f25a567ce31f27e20e'
     small=[int(q) for q,a in json.loads(raw)['small_q_live'].items() if 25 in a];assert len(small)==54
     candidates=small+[q for q in range(1001,T,4) if gcd(q*(q+1),P*S*7*11*19)==1 and gcd((q**26-1)//(q-1),7*11*19)==1 and prime(q)]
