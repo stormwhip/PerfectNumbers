@@ -1,0 +1,116 @@
+{
+  "status": "PROVED_GENERAL_LEMMA",
+  "counterexamples_and_sharpness": {
+    "p_mod4_eq_1_counterexample": {
+      "p": 13,
+      "q": 181,
+      "q_plus_1_div_p": 14,
+      "legendre": 1
+    },
+    "wieferich_overlap_counterexample": {
+      "r": 37,
+      "q": 73,
+      "Z": 99937,
+      "half_q_plus_1": 37,
+      "lcm_equals_Z": true
+    },
+    "squarefree_cofactor_sharpness": {
+      "odd_c_not_square": true,
+      "even_c_is_square": true
+    }
+  },
+  "qr_reflux_obstruction_p3mod4": [
+    {
+      "key": "(3,856)",
+      "d": 857,
+      "R_cert": 100097600001,
+      "A_mod_4": 1,
+      "s_forced_zero": true,
+      "min_reflux_m_under_qk2": 50048800858,
+      "old_scan2_floor": 824,
+      "non_euler_floor": 828,
+      "coprime_qk2_floor": 827
+    },
+    {
+      "key": "(7,456)",
+      "d": 457,
+      "R_cert": 100000000,
+      "A_mod_4": 1,
+      "s_forced_zero": true,
+      "min_reflux_m_under_qk2": 50000371,
+      "old_scan2_floor": 777,
+      "non_euler_floor": 778,
+      "coprime_qk2_floor": 778
+    },
+    {
+      "key": "(7,600)",
+      "d": 601,
+      "R_cert": 100000000,
+      "A_mod_4": 1,
+      "s_forced_zero": true,
+      "min_reflux_m_under_qk2": 50000196,
+      "old_scan2_floor": 1021,
+      "non_euler_floor": 1022,
+      "coprime_qk2_floor": 1021
+    },
+    {
+      "key": "(7,738)",
+      "d": 739,
+      "R_cert": 100000000,
+      "A_mod_4": 1,
+      "s_forced_zero": true,
+      "min_reflux_m_under_qk2": 50000002,
+      "old_scan2_floor": 1254,
+      "non_euler_floor": 1255,
+      "coprime_qk2_floor": 1255
+    },
+    {
+      "key": "(7,808)",
+      "d": 809,
+      "R_cert": 100000000,
+      "A_mod_4": 1,
+      "s_forced_zero": true,
+      "min_reflux_m_under_qk2": 50000246,
+      "old_scan2_floor": 1372,
+      "non_euler_floor": 1373,
+      "coprime_qk2_floor": 1373
+    },
+    {
+      "key": "(31,456)",
+      "d": 457,
+      "R_cert": 100000000,
+      "A_mod_4": 1,
+      "s_forced_zero": true,
+      "min_reflux_m_under_qk2": 50000371,
+      "old_scan2_floor": 1367,
+      "non_euler_floor": 1368,
+      "coprime_qk2_floor": 1367
+    },
+    {
+      "key": "(31,466)",
+      "d": 467,
+      "R_cert": 100000000,
+      "A_mod_4": 1,
+      "s_forced_zero": true,
+      "min_reflux_m_under_qk2": 50000290,
+      "old_scan2_floor": 1396,
+      "non_euler_floor": 1397,
+      "coprime_qk2_floor": 1397
+    }
+  ],
+  "key_13_618_roughness_2e9": {
+    "key": "(13,618)",
+    "A_mod_4": 3,
+    "R_prev": 200000000,
+    "R_new": 2000000000,
+    "exact_primes_tested_in_extension": 141060,
+    "hits": 0,
+    "a_new_mod4_3": 2000000143,
+    "old_scan2_floor": 1384,
+    "pr23_floor": 1385,
+    "new_unconditional_floor": 1386,
+    "gain_over_scan2": 2,
+    "seconds": 1.0
+  },
+  "seconds": 1.0
+}

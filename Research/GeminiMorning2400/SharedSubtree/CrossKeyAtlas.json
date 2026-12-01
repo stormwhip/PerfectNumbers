@@ -1,0 +1,578 @@
+{
+  "status": "PROVED_GENERAL_LEMMA",
+  "atlas": {
+    "open_keys": 42,
+    "multi_key_shards": {
+      "P13_I00001": {
+        "keys": [
+          [
+            13,
+            2
+          ],
+          [
+            13,
+            8
+          ]
+        ],
+        "shared_roots": [
+          3,
+          61
+        ]
+      },
+      "P19_I00000": {
+        "keys": [
+          [
+            19,
+            2
+          ],
+          [
+            19,
+            8
+          ],
+          [
+            19,
+            14
+          ],
+          [
+            19,
+            20
+          ],
+          [
+            19,
+            32
+          ]
+        ],
+        "shared_roots": [
+          3,
+          127
+        ]
+      },
+      "P19_I00001": {
+        "keys": [
+          [
+            19,
+            4
+          ],
+          [
+            19,
+            14
+          ]
+        ],
+        "shared_roots": [
+          151,
+          911
+        ]
+      },
+      "P19_I00002": {
+        "keys": [
+          [
+            19,
+            6
+          ],
+          [
+            19,
+            20
+          ],
+          [
+            19,
+            48
+          ]
+        ],
+        "shared_roots": [
+          701,
+          70841
+        ]
+      },
+      "P19_I00003": {
+        "keys": [
+          [
+            19,
+            10
+          ],
+          [
+            19,
+            32
+          ]
+        ],
+        "shared_roots": [
+          104281,
+          62060021
+        ]
+      },
+      "P7_I00002": {
+        "keys": [
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            24
+          ]
+        ],
+        "shared_roots": [
+          2801
+        ]
+      }
+    },
+    "top_shared_roots": {
+      "3": [
+        [
+          13,
+          2
+        ],
+        [
+          13,
+          8
+        ],
+        [
+          19,
+          2
+        ],
+        [
+          19,
+          8
+        ],
+        [
+          19,
+          14
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          19,
+          32
+        ],
+        [
+          31,
+          2
+        ]
+      ],
+      "127": [
+        [
+          19,
+          2
+        ],
+        [
+          19,
+          8
+        ],
+        [
+          19,
+          14
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          19,
+          32
+        ]
+      ],
+      "701": [
+        [
+          19,
+          6
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          19,
+          48
+        ]
+      ],
+      "70841": [
+        [
+          19,
+          6
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          19,
+          48
+        ]
+      ],
+      "61": [
+        [
+          13,
+          2
+        ],
+        [
+          13,
+          8
+        ]
+      ],
+      "151": [
+        [
+          19,
+          4
+        ],
+        [
+          19,
+          14
+        ]
+      ],
+      "911": [
+        [
+          19,
+          4
+        ],
+        [
+          19,
+          14
+        ]
+      ],
+      "2801": [
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          24
+        ]
+      ],
+      "104281": [
+        [
+          19,
+          10
+        ],
+        [
+          19,
+          32
+        ]
+      ],
+      "62060021": [
+        [
+          19,
+          10
+        ],
+        [
+          19,
+          32
+        ]
+      ]
+    },
+    "key712_remaining_shared_pivot_families": {
+      "1050148826719336195721": {
+        "parents": 15,
+        "cells": 40,
+        "sample_tags": [
+          "42,10,2",
+          "42,10,6",
+          "42,10,10",
+          "42,10,12",
+          "42,10,16"
+        ]
+      },
+      "3754733257489862401973357979128773": {
+        "parents": 2,
+        "cells": 7,
+        "sample_tags": [
+          "42,2,70",
+          "42,10,70"
+        ]
+      },
+      "6957596529882152968992225251835887181478451547013": {
+        "parents": 2,
+        "cells": 7,
+        "sample_tags": [
+          "42,2,102",
+          "42,10,102"
+        ]
+      },
+      "48845962828028421155731228333": {
+        "parents": 2,
+        "cells": 3,
+        "sample_tags": [
+          "42,2,96",
+          "42,10,96"
+        ]
+      },
+      "105293313660391861035901": {
+        "parents": 2,
+        "cells": 2,
+        "sample_tags": [
+          "42,2,60",
+          "42,10,60"
+        ]
+      }
+    }
+  },
+  "benchmark_A_712_root_promotion_ablation": {
+    "target": "(7,12) 42,10,2|12",
+    "absent": [
+      5,
+      11,
+      17,
+      29,
+      31,
+      37,
+      41
+    ],
+    "promoted_nodes": [
+      13
+    ],
+    "promote": {
+      "roots": 7,
+      "owners": 312,
+      "floor": 2503,
+      "win": true
+    },
+    "naive_delete": {
+      "roots": 6,
+      "owners": 312,
+      "floor": 2502,
+      "win": true
+    },
+    "promotion_digit_gain": 1
+  },
+  "cross_key_migrations": {
+    "benchmark_B_11x48_to_11x6_root43": {
+      "donor": "Slim/F2.json.gz (11,48)",
+      "shared_root": 43,
+      "donor_edges": 3994,
+      "targets": {
+        "bare_(11,6)": {
+          "prefix": [
+            [
+              11,
+              6
+            ]
+          ],
+          "bad": [
+            19,
+            7
+          ],
+          "base_digits": 12,
+          "transferred_floor": 205,
+          "net_gain_digits": 193,
+          "roots": 1,
+          "owners": 3994,
+          "promoted": [],
+          "deleted_count": 0
+        },
+        "(11,6)_f14": {
+          "prefix": [
+            [
+              11,
+              6
+            ],
+            [
+              45319,
+              14
+            ]
+          ],
+          "bad": [
+            19,
+            7,
+            5
+          ],
+          "base_digits": 138,
+          "transferred_floor": 332,
+          "net_gain_digits": 194,
+          "roots": 2,
+          "owners": 3993,
+          "promoted": [
+            61
+          ],
+          "deleted_count": 0
+        },
+        "(11,6)_f38": {
+          "prefix": [
+            [
+              11,
+              6
+            ],
+            [
+              45319,
+              38
+            ]
+          ],
+          "bad": [
+            19,
+            7,
+            5
+          ],
+          "base_digits": 361,
+          "transferred_floor": 575,
+          "net_gain_digits": 214,
+          "roots": 2,
+          "owners": 3993,
+          "promoted": [
+            79
+          ],
+          "deleted_count": 0
+        },
+        "(11,6)_f228": {
+          "prefix": [
+            [
+              11,
+              6
+            ],
+            [
+              45319,
+              228
+            ]
+          ],
+          "bad": [
+            19,
+            7
+          ],
+          "base_digits": 2131,
+          "transferred_floor": 2324,
+          "net_gain_digits": 193,
+          "roots": 1,
+          "owners": 3994,
+          "promoted": [],
+          "deleted_count": 0
+        }
+      }
+    },
+    "benchmark_C_11x48_to_P19_I00000_root127": {
+      "donor": "Slim/F2.json.gz (11,48) internal node 127",
+      "cyclotomic": "Phi_3(19) = 3 * 127",
+      "donor_bad": [
+        19,
+        7
+      ],
+      "target_bad": [],
+      "donor_edges": 105,
+      "targets": {
+        "(19,2)": {
+          "prefix": [
+            [
+              19,
+              2
+            ]
+          ],
+          "bad": [],
+          "base_digits": 5,
+          "transferred_floor": 24,
+          "net_gain_digits": 19,
+          "roots": 1,
+          "owners": 105,
+          "promoted": [],
+          "deleted_count": 0
+        },
+        "(19,8)": {
+          "prefix": [
+            [
+              19,
+              8
+            ]
+          ],
+          "bad": [],
+          "base_digits": 20,
+          "transferred_floor": 39,
+          "net_gain_digits": 19,
+          "roots": 1,
+          "owners": 105,
+          "promoted": [],
+          "deleted_count": 0
+        },
+        "(19,14)": {
+          "prefix": [
+            [
+              19,
+              14
+            ]
+          ],
+          "bad": [],
+          "base_digits": 35,
+          "transferred_floor": 53,
+          "net_gain_digits": 18,
+          "roots": 1,
+          "owners": 105,
+          "promoted": [],
+          "deleted_count": 0
+        },
+        "(19,20)": {
+          "prefix": [
+            [
+              19,
+              20
+            ]
+          ],
+          "bad": [],
+          "base_digits": 51,
+          "transferred_floor": 70,
+          "net_gain_digits": 19,
+          "roots": 1,
+          "owners": 105,
+          "promoted": [],
+          "deleted_count": 0
+        },
+        "(19,32)": {
+          "prefix": [
+            [
+              19,
+              32
+            ]
+          ],
+          "bad": [],
+          "base_digits": 81,
+          "transferred_floor": 101,
+          "net_gain_digits": 20,
+          "roots": 1,
+          "owners": 105,
+          "promoted": [],
+          "deleted_count": 0
+        }
+      }
+    },
+    "benchmark_D_11x48_to_P19_I00001_root151": {
+      "donor": "Slim/F2.json.gz (11,48) internal node 151",
+      "cyclotomic": "Phi_5(19) = 151 * 911",
+      "donor_bad": [
+        19,
+        7
+      ],
+      "target_bad": [],
+      "donor_edges": 84,
+      "targets": {
+        "(19,4)": {
+          "prefix": [
+            [
+              19,
+              4
+            ]
+          ],
+          "bad": [],
+          "base_digits": 10,
+          "transferred_floor": 16,
+          "net_gain_digits": 6,
+          "roots": 1,
+          "owners": 84,
+          "promoted": [],
+          "deleted_count": 0
+        },
+        "(19,14)": {
+          "prefix": [
+            [
+              19,
+              14
+            ]
+          ],
+          "bad": [],
+          "base_digits": 35,
+          "transferred_floor": 41,
+          "net_gain_digits": 6,
+          "roots": 1,
+          "owners": 84,
+          "promoted": [],
+          "deleted_count": 0
+        }
+      }
+    }
+  },
+  "seconds": 49.7
+}
