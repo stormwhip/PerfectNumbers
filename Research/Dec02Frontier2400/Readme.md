@@ -1,6 +1,6 @@
 # 2026-12-02 条件域证书
 
-冻结基线 [`b432094fc9f9811f2a35c4e36bad1884f19ba519`](https://github.com/stormwhip/PerfectNumbers/commit/b432094fc9f9811f2a35c4e36bad1884f19ba519)。本封包是研究增量，不更改正式前沿，不声称证明 $N>10^{2400}$ 或关闭规范片 `P7_I00005`。
+冻结基线 [`b432094fc9f9811f2a35c4e36bad1884f19ba519`](https://github.com/stormwhip/PerfectNumbers/commit/b432094fc9f9811f2a35c4e36bad1884f19ba519)。本封包是研究增量，不更改正式前沿，不声称证明 $N>10^{2400}$ 或关闭规范片 `P7_I00005`。新增 92 个完整首纤维；条件格、父前缀和单轴不混入此数。见[可复用证明流程与续算顺序](ReusableProofSearch.md)。
 
 ## 规范键 `(7,12)`：离线搜索封包
 
