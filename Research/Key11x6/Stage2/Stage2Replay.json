@@ -1,0 +1,474 @@
+{
+  "key": [
+    11,
+    6
+  ],
+  "prior_complete_fibers": 63,
+  "new_complete_fibers": [],
+  "updated_open_fibers": [
+    2,
+    4,
+    10,
+    12,
+    16,
+    18,
+    22,
+    24,
+    28,
+    30,
+    36,
+    40,
+    42,
+    46,
+    52,
+    58,
+    60,
+    66,
+    70,
+    78,
+    82,
+    96,
+    102,
+    106,
+    112,
+    130,
+    136,
+    148,
+    150,
+    156,
+    162,
+    166,
+    172,
+    178,
+    196
+  ],
+  "whole_key_closed": false,
+  "seconds": 180.718,
+  "results": [
+    {
+      "file": "F18Split0.json",
+      "sha256": "16fc83e8502aa4d5af899f9dfe9b67679419930e04d66957a13a57044bec719c",
+      "rows": [
+        [
+          11,
+          6
+        ],
+        [
+          45319,
+          18
+        ]
+      ],
+      "present": [],
+      "absent": [],
+      "status": "VERIFIED_EXACT_SUBDOMAIN",
+      "replay": {
+        "split": 3404253904642598840161913302701587626837449819596812423232352244427345242057474631,
+        "domain": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14
+        ],
+        "size_tail": 29,
+        "aux_closed": 0,
+        "aux_floor_min": null,
+        "children": {
+          "4": {
+            "floor": 2905
+          },
+          "6": {
+            "floor": 2551
+          },
+          "14": {
+            "floor": 2444
+          }
+        },
+        "open": [
+          2,
+          8,
+          10,
+          12
+        ]
+      }
+    },
+    {
+      "file": "F22Split0.json",
+      "sha256": "ba764b0973d74d4fc00387a70e8b0d6cde1c09a3c2476eee90f81c7f15feac0d",
+      "rows": [
+        [
+          11,
+          6
+        ],
+        [
+          45319,
+          22
+        ]
+      ],
+      "present": [],
+      "absent": [],
+      "status": "VERIFIED_EXACT_SUBDOMAIN",
+      "replay": {
+        "split": 2520692811002845030610342944354976154319106374207956622203839162756420163506448209,
+        "domain": [
+          1,
+          4,
+          6,
+          9,
+          10,
+          12,
+          13
+        ],
+        "size_tail": 28,
+        "aux_closed": 0,
+        "aux_floor_min": null,
+        "children": {
+          "1": {
+            "abundancy_contradiction": true
+          },
+          "9": {
+            "abundancy_contradiction": true
+          },
+          "13": {
+            "abundancy_contradiction": true
+          }
+        },
+        "open": [
+          4,
+          6,
+          10,
+          12
+        ]
+      }
+    },
+    {
+      "file": "F24Split0.json",
+      "sha256": "06d4698300ca5bd4678b03d769bc9081a0cb6e0250591f35859b5e6310ef1d2c",
+      "rows": [
+        [
+          11,
+          6
+        ],
+        [
+          45319,
+          24
+        ]
+      ],
+      "present": [],
+      "absent": [],
+      "status": "VERIFIED_EXACT_SUBDOMAIN",
+      "replay": {
+        "split": 1249563624711317169570468747276672763279080661651,
+        "domain": [
+          4,
+          6,
+          10,
+          12,
+          16,
+          18,
+          22
+        ],
+        "size_tail": 47,
+        "aux_closed": 1,
+        "aux_floor_min": 2492,
+        "children": {
+          "12": {
+            "floor": 3362
+          }
+        },
+        "open": [
+          4,
+          6,
+          10,
+          16,
+          18
+        ]
+      }
+    },
+    {
+      "file": "F28Split0.json",
+      "sha256": "2c39e28fa5818ce8787563217ef8269b599782fa7ce49286f57ff4f5c24f3fc2",
+      "rows": [
+        [
+          11,
+          6
+        ],
+        [
+          45319,
+          28
+        ]
+      ],
+      "present": [],
+      "absent": [],
+      "status": "VERIFIED_EXACT_SUBDOMAIN",
+      "replay": {
+        "split": 168796010773151511071821513250458746745127642434083801533677725356492057611047257007558961061442542730023,
+        "domain": [
+          4,
+          6,
+          10
+        ],
+        "size_tail": 22,
+        "aux_closed": 0,
+        "aux_floor_min": null,
+        "children": {
+          "6": {
+            "floor": 3382
+          },
+          "10": {
+            "floor": 2449
+          }
+        },
+        "open": [
+          4
+        ]
+      }
+    },
+    {
+      "file": "F36Split0.json",
+      "sha256": "d1587fa6dd5e6bb41dc756c509ee375d8b9f6307f8dcb944db8944ed1ed698ea",
+      "rows": [
+        [
+          11,
+          6
+        ],
+        [
+          45319,
+          36
+        ]
+      ],
+      "present": [],
+      "absent": [],
+      "status": "VERIFIED_EXACT_SUBDOMAIN",
+      "replay": {
+        "split": 11841293450562643244988082362136961819013822814321583749717388258338327839738234190801801822837,
+        "domain": [
+          1,
+          4,
+          6,
+          9,
+          10
+        ],
+        "size_tail": 23,
+        "aux_closed": 1,
+        "aux_floor_min": 2537,
+        "children": {
+          "9": {
+            "floor": 2400
+          }
+        },
+        "open": [
+          1,
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "file": "F42Split0.json",
+      "sha256": "a7cf817f78105183ce9201bea7b98f1e696a0adbeb8e45e464dccb507e1f8fbc",
+      "rows": [
+        [
+          11,
+          6
+        ],
+        [
+          45319,
+          42
+        ]
+      ],
+      "present": [],
+      "absent": [],
+      "status": "VERIFIED_EXACT_SUBDOMAIN",
+      "replay": {
+        "split": 26622806180997973900990739267761159516023822690291788663,
+        "domain": [
+          4,
+          6,
+          10,
+          12,
+          16,
+          18
+        ],
+        "size_tail": 38,
+        "aux_closed": 1,
+        "aux_floor_min": 2600,
+        "children": {
+          "16": {
+            "floor": 2424
+          }
+        },
+        "open": [
+          4,
+          6,
+          10,
+          12
+        ]
+      }
+    },
+    {
+      "file": "F46Split0.json",
+      "sha256": "431d4fbddf920a123e09f3de089d90c1f50fd35a7dee85bf7cb4d4b1d1e60c83",
+      "rows": [
+        [
+          11,
+          6
+        ],
+        [
+          45319,
+          46
+        ]
+      ],
+      "present": [],
+      "absent": [],
+      "status": "VERIFIED_EXACT_SUBDOMAIN",
+      "replay": {
+        "split": 1196802145352564232918548628147913720690419959355160225740388735153,
+        "domain": [
+          1,
+          4,
+          6,
+          9,
+          10,
+          12,
+          13
+        ],
+        "size_tail": 31,
+        "aux_closed": 1,
+        "aux_floor_min": 2671,
+        "children": {
+          "10": {
+            "floor": 2426
+          },
+          "12": {
+            "floor": 2690
+          }
+        },
+        "open": [
+          1,
+          4,
+          6,
+          9
+        ]
+      }
+    },
+    {
+      "file": "F52Split0.json",
+      "sha256": "7e976364df5b68a2827fe4e2ab41878d4b35ebc221bc3499805632cd61ff1eee",
+      "rows": [
+        [
+          11,
+          6
+        ],
+        [
+          45319,
+          52
+        ]
+      ],
+      "present": [],
+      "absent": [],
+      "status": "VERIFIED_EXACT_SUBDOMAIN",
+      "replay": {
+        "split": 54993603915948287280735887403189780634049058367771630247353040864694792589762399095235428274851854722745403828526901641373764217747892047894021034292597657046033561839889,
+        "domain": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "size_tail": 13,
+        "aux_closed": 1,
+        "aux_floor_min": 2870,
+        "children": {
+          "1": {
+            "abundancy_contradiction": true
+          },
+          "2": {
+            "floor": 3697
+          }
+        },
+        "open": [
+          4
+        ]
+      }
+    },
+    {
+      "file": "F58Split0.json",
+      "sha256": "2777eef68b5e55940327cce35bc87bd671a621618e7f9b07a056a82754fcf6f4",
+      "rows": [
+        [
+          11,
+          6
+        ],
+        [
+          45319,
+          58
+        ]
+      ],
+      "present": [],
+      "absent": [],
+      "status": "VERIFIED_EXACT_SUBDOMAIN",
+      "replay": {
+        "split": 19089472147403504455959831392847684946439493124521308684565076737924017,
+        "domain": [
+          1,
+          4,
+          6,
+          9,
+          10,
+          12,
+          13
+        ],
+        "size_tail": 28,
+        "aux_closed": 3,
+        "aux_floor_min": 2661,
+        "children": {
+          "10": {
+            "floor": 2424
+          }
+        },
+        "open": [
+          1,
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "file": "F70Split0.json",
+      "sha256": "4dfd48dc155b7c091589b9d04668e53a720c328f6c8d233c6cd0de45e196b889",
+      "rows": [
+        [
+          11,
+          6
+        ],
+        [
+          45319,
+          70
+        ]
+      ],
+      "present": [],
+      "absent": [],
+      "status": "VERIFIED_EXACT_SUBDOMAIN",
+      "replay": {
+        "split": 15483153242881025721363923297627525757939607174275212601261914788629434394121966999468468985650357613,
+        "domain": [
+          1,
+          4,
+          6,
+          9
+        ],
+        "size_tail": 19,
+        "aux_closed": 2,
+        "aux_floor_min": 2550,
+        "children": {},
+        "open": [
+          1,
+          4
+        ]
+      }
+    }
+  ]
+}

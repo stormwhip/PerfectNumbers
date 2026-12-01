@@ -4,9 +4,8 @@ import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from VerifyCompact import data, verify
-from VerifyBatch import replay
+from VerifyBatch import load, replay
 from DomainCore import HERE, must
-from ShortSplit import replay as replay_nested
 
 
 def main():
@@ -17,14 +16,21 @@ def main():
              'AdaptiveShort.json.gz','AdaptiveShort2.json.gz',
              'AdaptiveShort3a.json.gz','AdaptiveShort3b.json.gz','ForestWave5.json.gz',
              'Euler72.json.gz','OrdinaryShort.json.gz','ForestWave6.json.gz',
-             'Public66Ordinary.json.gz','Euler66Exact.json.gz','Public72H10.json.gz']
+             'Public66Ordinary.json.gz','Euler66Exact.json.gz','Public72H10.json.gz',
+             'Nested72Complete.json.gz','Support72H18.json.gz','Nested72H2Exact.json.gz']
     for name in (sys.argv[1:] or default):
         must(Path(name).name==name,'local receipt basename')
         if name.startswith('Compact'):
             accepted,_=verify(HERE/name,domain)
-        elif name=='Euler66Exact.json.gz':
-            accepted=replay_nested(HERE/name,domain)
-            must(accepted=={('42,2,66',1)},'incomplete new Euler cell')
+        elif name in ('Euler66Exact.json.gz','Nested72Complete.json.gz','Nested72H2Exact.json.gz'):
+            from ShortSplit import replay as check_split
+            p=HERE/name
+            accepted=check_split(p,domain)
+            must(accepted=={(r['tag'],r['h']) for r in load(p)['records']},'incomplete split as closure receipt',name)
+        elif name.startswith('Support'):
+            from SupportSplit import replay_support
+            accepted=replay_support(HERE/name,domain)
+            must(len(accepted)==1,'incomplete support as closure receipt',name)
         else:
             accepted=set(replay(HERE/name,domain))
         must(not accepted&closed,'duplicate cell across receipts',accepted&closed)

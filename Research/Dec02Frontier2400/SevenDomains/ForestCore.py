@@ -143,7 +143,7 @@ def ban_extras(rows, witnesses, candidates):
     from DomainCore import least_candidate, first_over, sig
     from fractions import Fraction as F
     s=State(rows)
-    must(all(p not in s.rows and s.D%p==0 for p in witnesses),'abundance root')
+    must(len(witnesses)==len(set(witnesses)) and all(p not in s.rows and s.D%p==0 for p in witnesses),'abundance root')
     base=F(*s.abundancy_fixed()); caps=tuple(p**(c+1) for p,c in s.capacity.items())
     even=[]; special=[]
     for p in witnesses:

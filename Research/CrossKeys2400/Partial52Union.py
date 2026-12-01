@@ -15,7 +15,7 @@ def main():
         assert r.returncode==0,r.stdout[-3000:]
         cert=literal_eval(r.stdout.strip());assert cert['status']=='VERIFIED_CONDITIONAL_PARTIAL' and cert['key']==[11,16] and cert['f']==52 and cert['alpha']==1 and not cert['new_complete_fibers']
         results[name]=dict(script_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),result=cert)
-    joined=set().union(*(x['result']['added'] for x in results.values())); assert joined==set(range(12,20))|set(range(36,52))
+    joined=set().union(*(x['result']['added'] for x in results.values())); assert joined==set(range(12,20))|set(range(31,52))
     assert len({x['result']['frozen_v2_sha256'] for x in results.values()})==1
     out=dict(status='VERIFIED_CONDITIONAL_PARTIAL',key=[11,16],f=52,alpha=1,frozen_closed=list(range(12)),new_excluded=sorted(joined),remaining=sorted(set(range(12,52))-joined),new_complete_fibers=[],results=results,seconds=round(time.monotonic()-st,3))
     print(out)

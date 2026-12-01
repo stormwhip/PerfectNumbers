@@ -71,7 +71,7 @@ def independent_leaf(rows,roots,head,absent=(),present=()):
 
 def floor10(n):return len(str(n))-1
 
-def check_packet(doc,prior):
+def check_packet(doc,prior,allow_partial=False):
     strict=set(doc)=={'key','claims','ecpp'};assert strict
     key=tuple(doc['key']);q=PIVOTS[key];book=doc['ecpp'];used=set()
     @cache
@@ -89,24 +89,46 @@ def check_packet(doc,prior):
         return True
 
     @cache
-    def frozen_price60():
+    def frozen_price():
         from subprocess import run,PIPE,STDOUT
         base=Repo/'Research/AstraFinalAfternoon2400/Overnight1116'
         src=base/'Verify11X16.py'; cert=base/'Certificate11X16.json'; raw=cert.read_bytes()
         r=run([sys.executable,'-I','-S','-B','-X','int_max_str_digits=0',str(src),'--quiet'],stdout=PIPE,stderr=STDOUT,text=True,encoding='utf8',timeout=300)
         assert r.returncode==0,r.stdout[-3000:]
-        c=json.loads(raw)['price_ibranch']['60']
-        assert c['d']==59 and c['alpha_ge5_closed_i']==list(range(60)) and c['alpha_ge5_open_i']==[]
-        assert c['alpha1_closed_i']==list(range(36)) and c['alpha1_open_i']==list(range(36,60))
+        c=json.loads(raw)['price_ibranch']
+        for f,cut in ((52,12),(60,36)):
+            z=c[str(f)]; assert z['d']==f-1 and z['alpha_ge5_closed_i']==list(range(f)) and z['alpha_ge5_open_i']==[]
+            assert z['alpha1_closed_i']==list(range(cut)) and z['alpha1_open_i']==list(range(cut,f))
         return c,hashlib.sha256(raw).hexdigest()
 
     def walk(rows,t,ab=(),pr=()):
         assert all(prime(p) for p,a in rows)
         X,D,h,bad,con=state(rows,ab,pr)
         m=t['method']
+        if m=='join':
+            assert set(t)=={'method','axes','intersection'} and not ab and not pr and not con
+            assert type(t['axes'])==list and len(t['axes'])==2
+            zs=[]; opens=[]; trace=[]
+            for a in t['axes']:
+                assert set(a)=={'method','pivot','domain','cases','tail'} and a['method']=='partial_split'
+                z=a['pivot'];assert prime(z);ks,tail=children(rows,z);covered=set(map(int,a['cases']))
+                assert tail==a['tail'] and ks==a['domain'] and covered and covered<set(ks) and len(covered)==len(a['cases'])
+                op=sorted(set(ks)-covered);zs.append(z);opens.append(op)
+                trace.append(dict(pivot=z,domain=ks,partial_closed=sorted(covered),partial_open=op,proofs={k:walk(rows+[(z,k)],a['cases'][str(k)]) for k in sorted(covered)}))
+            assert len(set(zs))==2
+            expected={(k,l) for k in opens[0] for l in opens[1]}
+            assert len(t['intersection'])==len(expected) and {(k,l) for k,l,a in t['intersection']}==expected
+            tails=[]
+            for k,l,a in t['intersection']:
+                rr=rows+[(zs[0],k),(zs[1],l)]
+                if a=={'method':'contradiction'}:
+                    X,D,_,_,dead=state(rr);assert dead or X*D>B; v={'contradiction':True}
+                else:v=walk(rr,a)
+                tails.append([k,l,v])
+            return dict(join=trace,intersection=tails)
         if m=='price60':
             assert set(t)=={'method'} and key==(11,16) and rows==[(11,16),(q,60)] and not ab and not pr and not con and not h
-            c,chash=frozen_price60()
+            prices,chash=frozen_price(); c=prices['60']
             A=sigma(q,60);assert sigma(11,16)==q and D==A and gcd(X,D)==1
             lower=[]
             for i in c['alpha1_open_i']:
@@ -159,20 +181,31 @@ def check_packet(doc,prior):
     a=set(prior['accepted']);r=set(prior['remaining']);dn,expected_tail,old=COUNTS[key];nested=set(NEST.get(key,()))
     assert a.isdisjoint(r) and a|r==set(fs) and nested<=r and (len(fs),tail,len(a)+len(nested))==(dn,expected_tail,old)
     f_new=[int(i) for i in doc['claims']]; assert len(f_new)==len(set(f_new)) and f_new and set(f_new)<=r-nested
-    proofs={f:walk([key,(q,f)],doc['claims'][str(f)]) for f in sorted(f_new)}
+    proofs={};whole=set();partial=[]
+    for f in sorted(f_new):
+        rows=[key,(q,f)]; t=doc['claims'][str(f)]
+        if t['method']=='partial_split':
+            assert allow_partial and set(t)=={'method','pivot','domain','cases','tail'}
+            z=t['pivot'];assert prime(z); ds,ta=children(rows,z); covered=set(map(int,t['cases']))
+            assert ta==t['tail'] and ds==t['domain'] and covered and covered<set(ds) and len(covered)==len(t['cases'])
+            proofs[f]={'pivot':z,'domain':ds,'tail':ta,'partial_closed':sorted(covered),'partial_open':sorted(set(ds)-covered),'cases':{k:walk(rows+[(z,k)],t['cases'][str(k)]) for k in sorted(covered)}}
+            partial.append(f)
+        else:
+            proofs[f]=walk(rows,t);whole.add(f)
     assert used==set(book)
-    return {'key':key,'domain':dn,'raw_tail':tail,'old_complete':old,'new_complete':sorted(f_new),'total_complete':old+len(f_new),'remaining':sorted(r-nested-set(f_new)),'proofs':proofs,'ecpp_subjects':len(used),'full_key':not (r-nested-set(f_new))}
+    return {'key':key,'domain':dn,'raw_tail':tail,'old_complete':old,'new_complete':sorted(whole),'partial_fibers':partial,'total_complete':old+len(whole),'remaining':sorted(r-nested-whole),'proofs':proofs,'ecpp_subjects':len(used),'full_key':not (r-nested-whole)}
 
 def main():
     if not __debug__:raise SystemExit('cannot verify with -O')
     sys.set_int_max_str_digits(0)
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--repo',type=Path,default=H.parents[1]);p.add_argument('--output',type=Path);p.add_argument('packets',nargs='*',type=Path);a=p.parse_args();bind(a.repo.resolve())
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--repo',type=Path,default=H.parents[1]);p.add_argument('--output',type=Path);p.add_argument('--partial',action='store_true');p.add_argument('packets',nargs='*',type=Path);a=p.parse_args();bind(a.repo.resolve())
     f=a.repo/'Research/AstraFinalAfternoon2400/ElevenThirteen/ForestCoverage.json'; raw=f.read_bytes().replace(b'\r\n',b'\n');prior=json.loads(raw)
-    paths=a.packets or sorted(H.glob('FiberPacket-*.json.gz'));assert paths
+    defaults=('FiberPacket11x16.json.gz','FiberPacket11x18.json.gz','FiberSupplement11x18.json.gz','Fiber24x11x18.json.gz','FiberPacket13x4.json.gz','FiberPacket11x4.json.gz')
+    paths=a.packets or [H/n for n in defaults];assert paths
     report=[]; seen={}; t=time.monotonic()
     for path in paths:
         raw=path.read_bytes();obj=json.loads(gzip.decompress(raw));key=tuple(obj['key'])
-        res=check_packet(obj,prior[':'.join(map(str,key))]); new=set(res['new_complete']); assert not new & seen.get(key,set()); seen.setdefault(key,set()).update(new)
+        res=check_packet(obj,prior[':'.join(map(str,key))],a.partial); new=set(res['new_complete']); assert not new & seen.get(key,set()); seen.setdefault(key,set()).update(new)
         res.update(file=path.name,sha256=hashlib.sha256(raw).hexdigest());report.append(res);print(res,flush=True)
     combined=[]
     for key,fs in sorted(seen.items()):

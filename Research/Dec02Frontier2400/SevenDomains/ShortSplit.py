@@ -75,7 +75,9 @@ def discover(a,domains):
                 wt=sorted(p for p in bf if p<10000 and p<2**64 and ck(p))
                 extra=ban_extras(rb,wt,CANDIDATES)
                 if extra is None:
-                    failures.append((k,0)); continue
+                    children[str(k)]={'abundance':True,'witness':wt}
+                    used.update(wt)
+                    continue
                 st2=State(rb,tuple(dict.fromkeys((*x.ban,*extra))))
                 rs=sorted(p for p in bf if p not in st2.ban and ck(p)); rr,edges=transplant(st2,rs,es,maxdepth=a.depth or None)
                 v,act=score(st2,rr,edges,a.head,trace=True); floor=floor10(v)
@@ -113,12 +115,23 @@ def replay(path,domains):
         rps=set(rec.get('primes',ps)); must(rps<=set(ps),'unproved per-target factor')
         st=State(rows,(19,5,*bans)); local=Fact(rps|set(small)); tail,lost,kids=split(st,r,local)
         must(tail==rec['tail'],'tail mismatch',t,h)
-        closed=set()
+        closed=set(); abundance=0; support=0
         for i,tree in rec['kids'].items():
             k=int(i); must(k in kids and k not in closed,'nested child outside canonical branch',t,h,k)
             closed.add(k); branch=kids[k]; rr=list(branch.rows.items())
-            wt=tree['witness']; must(all(ck(x) for x in wt),'child abundance witness')
-            ex=ban_extras(rr,wt,CANDIDATES); must(ex is not None,'nested child abundance')
+            if 'support' in tree:
+                from SupportSplit import replay_record
+                sup=tree['support']; must(sup['tag']==t and sup['h']==h and sup['child']==[r,k],'support leaf scope')
+                must(replay_record(sup,rr),'incomplete nested support partition')
+                support+=1
+                continue
+            wt=tree['witness']; must(len(wt)==len(set(wt)) and all(ck(x) for x in wt),'child abundance witness')
+            ex=ban_extras(rr,wt,CANDIDATES)
+            if tree.get('abundance'):
+                must(ex is None and set(tree)=={'abundance','witness'},'noncontradictory abundance leaf')
+                abundance+=1
+                continue
+            must(ex is not None,'nested child abundance')
             branch=State(rr,tuple(dict.fromkeys((*branch.ban,*ex))))
             rs,es,hd=tree['roots'],tree['edges'],tree['head']
             if tree.get('standalone_base'):
@@ -128,7 +141,7 @@ def replay(path,domains):
             must(lb>B and floor10(lb)==tree['floor'],'non-strict nested forest',t,h,k)
         left=set(kids)-closed
         if not left: complete.add((t,h))
-        print('PASS nested',t,h,'pivot',r,'tail',tail,'arithmetic',len(lost),'forest',len(closed),'remaining',sorted(left),flush=True)
+        print('PASS nested',t,h,'pivot',r,'tail',tail,'arithmetic',len(lost),'forest',len(closed)-abundance-support,'abundance leaves',abundance,'support leaves',support,'remaining',sorted(left),flush=True)
     return complete
 
 

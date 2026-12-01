@@ -1,0 +1,150 @@
+{
+  "key": [
+    11,
+    6
+  ],
+  "prior_complete_fibers": 63,
+  "new_complete_fibers": [],
+  "updated_open_fibers": [
+    2,
+    4,
+    10,
+    12,
+    16,
+    18,
+    22,
+    24,
+    28,
+    30,
+    36,
+    40,
+    42,
+    46,
+    52,
+    58,
+    60,
+    66,
+    70,
+    78,
+    82,
+    96,
+    102,
+    106,
+    112,
+    130,
+    136,
+    148,
+    150,
+    156,
+    162,
+    166,
+    172,
+    178,
+    196
+  ],
+  "whole_key_closed": false,
+  "seconds": 1.844,
+  "results": [
+    {
+      "file": "Deep150r4.json",
+      "sha256": "1bf11333941ad9df4309d11f085be185a1d3a46321013ba98bdeeffb834dffa2",
+      "rows": [
+        [
+          11,
+          6
+        ],
+        [
+          45319,
+          150
+        ],
+        [
+          171318777253101916830673,
+          1
+        ],
+        [
+          57414129061492769051,
+          2
+        ],
+        [
+          3296382215889748553561417932621116209653,
+          4
+        ]
+      ],
+      "present": [],
+      "absent": [
+        3
+      ],
+      "status": "VERIFIED_EXACT_SUBDOMAIN",
+      "replay": {
+        "split": 71136304962389,
+        "domain": [
+          4,
+          6,
+          10,
+          12,
+          16,
+          22
+        ],
+        "size_tail": 47,
+        "aux_closed": 1,
+        "aux_floor_min": 2531,
+        "children": {
+          "4": {
+            "floor": 2420
+          },
+          "6": {
+            "floor": 2488
+          }
+        },
+        "open": [
+          10,
+          12,
+          16
+        ]
+      }
+    },
+    {
+      "file": "Deep150s12.json",
+      "sha256": "ac4ef05fd300b038dcd232f74bcf59575e7e1626bc7fdc37e60e989c016734c8",
+      "rows": [
+        [
+          11,
+          6
+        ],
+        [
+          45319,
+          150
+        ],
+        [
+          171318777253101916830673,
+          1
+        ],
+        [
+          57414129061492769051,
+          12
+        ]
+      ],
+      "present": [],
+      "absent": [
+        3
+      ],
+      "status": "VERIFIED_EXACT_SUBDOMAIN",
+      "replay": {
+        "split": 2324348916183375199,
+        "domain": [
+          4,
+          6,
+          10,
+          12
+        ],
+        "size_tail": 30,
+        "aux_closed": 3,
+        "aux_floor_min": 2408,
+        "children": {},
+        "open": [
+          4
+        ]
+      }
+    }
+  ]
+}

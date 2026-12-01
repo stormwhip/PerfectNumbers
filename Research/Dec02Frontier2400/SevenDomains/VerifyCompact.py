@@ -62,7 +62,7 @@ def prices(st,roots,head=128):
     return base*min([w]+[w//f*s for f,s in zip(floors,special) if s is not None])
 
 
-def verify(file,d):
+def verify(file,d,target_filter=None):
     got=load(file); ps=got['primes']; ck=make_checker(got.get('ecpp',{}))
     must(all(ck(p) for p in ps),'unproved trial factors')
     must(type(got['head']) is int and 1<=got['head']<=1024,'invalid head')
@@ -70,6 +70,7 @@ def verify(file,d):
     small=tuple(p for p in sieve(got['sieve']) if prime64(p)); F=Fact(set(small)|set(ps)); seen=set(); nums=[]
     used=set()
     for t,h,ex in got['wins']:
+        if target_filter is not None and t!=target_filter: continue
         r=d[t]; key=(t,h)
         must(key not in seen and h in r['ordinary']+r['Euler'],'cell scope',key)
         seen.add(key)

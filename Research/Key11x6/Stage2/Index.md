@@ -1,0 +1,12 @@
+# Stage 2 artifacts
+
+- [Proof and scope](Proof.md), [independent verifier](VerifyStage2.py), and [negative checks](CheckNegativeStage2.py).
+- [Complete f52](F52Complete.json) and [its independent stdlib replay](F52CompleteReplay.json) (mandatory for the seventh closed fiber).
+- [Ten secondary domains receipt](Stage2Replay.json), with inputs [18](F18Split0.json), [22](F22Split0.json), [24](F24Split0.json), [28](F28Split0.json), [36](F36Split0.json), [42](F42Split0.json), [46](F46Split0.json), [52](F52Split0.json), [58](F58Split0.json), and [70](F70Split0.json).
+- [Three f150 axes receipt](Stage2F150Replay.json), with inputs [has-3 s²](F150Depth3Split0.json), [no-3 x¹](F150Depth3Split1.json), [no-3 x¹s²](F150Depth4Split0.json).
+- [Deeper f150 axes receipt](Deep150Replay.json), for [r⁴](Deep150r4.json), [s¹²](Deep150s12.json).
+- [Deeper f28 axis receipt](Deep28Replay.json), for [q⁴](Deep28.json).
+- Small-end [f2 receipt](SmallF2BoundaryReplay.json) and [six-cell certificate](SmallF2Boundary.json), [f4 receipt](SmallF4MinimalReplay.json) and [three-edge certificate](SmallF4Minimal.json).
+- Independently sealed `f150`, no-3 `x¹s¹²` [certificate](Tights12.json) and [receipt](TightS12Replay.json).
+
+For publication, copy the verifier adjacent to the public `Stage2` certificates under `Research/Key11x6/Stage2`, preserving `Research/Key11x6/Verify.py` one level above. Pass `--repo` pointing at the repository checkout. Only publish objects with completed receipts; this working directory can also contain scouting or pending-cold variants. Do not add nested scope counts to parent-level wins.

@@ -65,7 +65,7 @@ def main():
         Q=2*t**i-1; assert Q>max(roots)
         L=X*Q*t**(2*(51-i))*fd*mult; assert L>V.B*fn
         vals[i]=V.floor10(L//fn)
-    out=dict(status='VERIFIED_CONDITIONAL_PARTIAL',key=[11,16],f=52,alpha=1,added=sorted(vals),old_i=list(range(12)),remaining=sorted(set(range(12,52))-set(vals)),new_complete_fibers=[],min_floor=min(vals.values()),low_floors={i:vals[i] for i in range(12,15)},frozen_v2_sha256=hashlib.sha256(raw).hexdigest())
+    out=dict(status='VERIFIED_CONDITIONAL_PARTIAL',key=[11,16],f=52,alpha=1,added=sorted(vals),old_i=list(range(12)),remaining=sorted(set(range(12,52))-set(vals)),new_complete_fibers=[],min_floor=min(vals.values()),low_floors={i:vals[i] for i in range(12,15)},frozen_v2_sha256=hashlib.sha256(raw.replace(bytes((13,10)),bytes((10,)))).hexdigest())
     print(out)
     if a.output:
         assert a.output.resolve().parent==H

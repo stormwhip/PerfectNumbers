@@ -64,32 +64,56 @@ def branches(rows,support,P):
         yield mask,yes,neg,o
 
 
+def replay_record(x,rows,callback=None):
+    rat=tuple(sieve(100)); tag,h,axis=x['tag'],x['h'],x['axis']
+    ck0=make_checker(x['ecpp']); seen=set(); used=set(); win=0; live=[]
+    def ck(p):
+        if p>=2**64: used.add(str(p))
+        return ck0(p)
+    must(len(axis)==len(set(axis))<=8 and all(prime64(p) and p in rat and p not in (5,19) for p in axis),'scope')
+    for i,yes,ban,o in branches(rows,axis,rat):
+        if o is None:
+            must(str(i) not in x['forests'],'forest on proved impossible support'); win+=1; continue
+        if str(i) not in x['forests']:
+            if callback and callback(i,rows,yes,ban): win+=1
+            else: live.append((i,yes,ban))
+            continue
+        c=x['forests'][str(i)]; st=PresentState(rows,ban,yes); rs,es,head=c['roots'],c['edges'],c['head']
+        validate(st,rs,es,head,ck); v=score(st,rs,es,head)
+        must(v>B and floor10(v)==c['floor'],'support forest',i,yes)
+        seen.add(str(i)); win+=1
+    must(seen==set(x['forests']) and used==set(x['ecpp']),'outside support or unused witnesses')
+    print('PASS verified supports',tag,h,win,'of',2**len(axis),'remaining',live,flush=True)
+    return not live
+
+
+def replay_support(path,ds):
+    x=load(path); tag,h=x['tag'],x['h']; r=ds[tag]
+    must('child' not in x and h in r['ordinary']+r['Euler'],'top-level support scope')
+    return {(tag,h)} if replay_record(x,parent_rows(tag)+[(r['pivot'],h)]) else set()
+
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__); ap.add_argument('--tag',default='42,2,66'); ap.add_argument('--exp',type=int,default=1)
     ap.add_argument('--axis',type=int,nargs='*',default=(11,13,17)); ap.add_argument('--seconds',type=int,default=4500)
+    ap.add_argument('--child-pivot',type=int,default=0); ap.add_argument('--child-exponent',type=int,default=0)
+    ap.add_argument('--extra-bank',nargs='*',default=())
     ap.add_argument('--name',default='Support66Euler.json.gz'); ap.add_argument('--head',type=int,default=128); ap.add_argument('--depth',type=int,default=9)
-    ap.add_argument('--verify',action='store_true'); ap.add_argument('--patch',action='store_true'); a=ap.parse_args(); ds=data(); rat=tuple(sieve(100));
+    ap.add_argument('--verify',action='store_true'); a=ap.parse_args(); ds=data(); rat=tuple(sieve(100));
     if a.verify:
-        x=load(scoped(a.name)); a.tag,a.exp,a.axis=x['tag'],x['h'],x['axis']
-        r=ds[a.tag]; rows=parent_rows(a.tag)+[(r['pivot'],a.exp)]; ck=make_checker(x['ecpp']); seen=set(); win=0; live=[]
-        must(a.exp in r['ordinary']+r['Euler'] and len(a.axis)==len(set(a.axis))<=8 and all(prime64(p) and p in rat and p not in (5,19) for p in a.axis),'scope')
-        for i,yes,ban,o in branches(rows,a.axis,rat):
-            if o is None:
-                must(str(i) not in x['forests'],'forest on proved impossible support'); win+=1; continue
-            if str(i) not in x['forests']: live.append((i,yes,ban)); continue
-            c=x['forests'][str(i)]; st=PresentState(rows,ban,yes); rs,es,head=c['roots'],c['edges'],c['head']
-            validate(st,rs,es,head,ck); v=score(st,rs,es,head)
-            must(v>B and floor10(v)==c['floor'],'support forest',i,yes)
-            seen.add(str(i)); win+=1
-        must(seen==set(x['forests']),'outside support'); print('PASS verified supports',win,'remaining',live,flush=True); return
+        replay_support(scoped(a.name),ds)
+        return
     deadline=min(datetime.now(timezone.utc)+timedelta(seconds=a.seconds),datetime.fromisoformat('2026-12-02T07:00:00+08:00'))
-    es,_,bank,ec,old=donor_sets(); rt,cs,z=sources(('Final66EulerRaw.json.gz.primes.gz','Nested16LeafGrowth.json.gz.primes.gz','CloseEulerRaw.json.gz.primes.gz','DeepGrowSecond.json.gz.primes.gz','Close66Raw.json.gz.primes.gz','CloseOrdinaryRaw.json.gz.primes.gz','AtomPrimeBank.json.gz','ShortPrimeBank.json.gz'))
+    es,_,bank,ec,old=donor_sets(); rt,cs,z=sources(('Final66EulerRaw.json.gz.primes.gz','Nested16LeafGrowth.json.gz.primes.gz','CloseEulerRaw.json.gz.primes.gz','DeepGrowSecond.json.gz.primes.gz','Close66Raw.json.gz.primes.gz','CloseOrdinaryRaw.json.gz.primes.gz','AtomPrimeBank.json.gz','ShortPrimeBank.json.gz',*a.extra_bank))
     ec.update(cs); bank.update(rt); pool=Fact(set(sieve(50_000))|bank); hints=z+es; ck0=make_checker(ec)
     @cache
     def ck(n):
         try: return ck0(n)
         except (ValueError,TypeError,IndexError,KeyError): return False
     r=ds[a.tag]; rows=parent_rows(a.tag)+[(r['pivot'],a.exp)]; out={'tag':a.tag,'h':a.exp,'axis':a.axis,'forests':{},'ecpp':{}}
+    if a.child_pivot:
+        must(a.child_exponent>0,'exact child exponent'); rows.append((a.child_pivot,a.child_exponent))
+        out['child']=[a.child_pivot,a.child_exponent]
     for i,yes,ban,o in branches(rows,a.axis,rat):
         if datetime.now(timezone.utc)>=deadline: break
         if o is None:

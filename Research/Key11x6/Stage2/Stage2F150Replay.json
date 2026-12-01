@@ -1,0 +1,201 @@
+{
+  "key": [
+    11,
+    6
+  ],
+  "prior_complete_fibers": 63,
+  "new_complete_fibers": [],
+  "updated_open_fibers": [
+    2,
+    4,
+    10,
+    12,
+    16,
+    18,
+    22,
+    24,
+    28,
+    30,
+    36,
+    40,
+    42,
+    46,
+    52,
+    58,
+    60,
+    66,
+    70,
+    78,
+    82,
+    96,
+    102,
+    106,
+    112,
+    130,
+    136,
+    148,
+    150,
+    156,
+    162,
+    166,
+    172,
+    178,
+    196
+  ],
+  "whole_key_closed": false,
+  "seconds": 6.203,
+  "results": [
+    {
+      "file": "F150Depth3Split0.json",
+      "sha256": "bc4f53de805bed93f50ddb36a26cf6d0e7a7f8567ec8dd57054fa87034c9c3e7",
+      "rows": [
+        [
+          11,
+          6
+        ],
+        [
+          45319,
+          150
+        ],
+        [
+          57414129061492769051,
+          2
+        ]
+      ],
+      "present": [
+        3
+      ],
+      "absent": [
+        5
+      ],
+      "status": "VERIFIED_EXACT_SUBDOMAIN",
+      "replay": {
+        "split": 3296382215889748553561417932621116209653,
+        "domain": [
+          4,
+          6,
+          10,
+          12
+        ],
+        "size_tail": 25,
+        "aux_closed": 1,
+        "aux_floor_min": 2412,
+        "children": {
+          "6": {
+            "floor": 3532
+          }
+        },
+        "open": [
+          4,
+          10
+        ]
+      }
+    },
+    {
+      "file": "F150Depth3Split1.json",
+      "sha256": "c8b219b02e18f33f9e010c34a5163288dbb1a33fa06f110e08a86148b6c30620",
+      "rows": [
+        [
+          11,
+          6
+        ],
+        [
+          45319,
+          150
+        ],
+        [
+          171318777253101916830673,
+          1
+        ]
+      ],
+      "present": [],
+      "absent": [
+        3
+      ],
+      "status": "VERIFIED_EXACT_SUBDOMAIN",
+      "replay": {
+        "split": 57414129061492769051,
+        "domain": [
+          2,
+          4,
+          6,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24
+        ],
+        "size_tail": 51,
+        "aux_closed": 2,
+        "aux_floor_min": 2441,
+        "children": {
+          "6": {
+            "floor": 2532
+          },
+          "10": {
+            "floor": 2655
+          }
+        },
+        "open": [
+          2,
+          4,
+          12,
+          14,
+          16,
+          18,
+          20
+        ]
+      }
+    },
+    {
+      "file": "F150Depth4Split0.json",
+      "sha256": "b9fbcb5a5ac0f7689d99424a1b902ce55d28baf0eeebe6951c03a9120fdc0bc2",
+      "rows": [
+        [
+          11,
+          6
+        ],
+        [
+          45319,
+          150
+        ],
+        [
+          171318777253101916830673,
+          1
+        ],
+        [
+          57414129061492769051,
+          2
+        ]
+      ],
+      "present": [],
+      "absent": [
+        3
+      ],
+      "status": "VERIFIED_EXACT_SUBDOMAIN",
+      "replay": {
+        "split": 3296382215889748553561417932621116209653,
+        "domain": [
+          4,
+          6,
+          10,
+          12
+        ],
+        "size_tail": 25,
+        "aux_closed": 2,
+        "aux_floor_min": 2402,
+        "children": {
+          "6": {
+            "floor": 3730
+          }
+        },
+        "open": [
+          4
+        ]
+      }
+    }
+  ]
+}
