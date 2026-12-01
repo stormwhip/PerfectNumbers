@@ -1,10 +1,16 @@
 # PerfectNumbers
 
-## 2026-12-01 研究基线（PR #23）
+## 2026-12-01 研究基线（PR #24）
 
-PR #23 已合并；研究前沿为 3037/3072 闭合、35 开放片、42 候选剩余键、29 单键片、45 关联。$(11,48)$ 的独立全键重放尚未结束；验收前正式已核键余数为 43。$(7,12)$、$(31,268)$ 与理论试验的分套复验已通过，分片账本独立重算通过。旧 CI 的唯一结构错误为工作流文件名，已改为 PascalCase，待新检查确认。
+PR #24 已合并，新增整键与闭片均为 0。$(11,6)$ 的精确纤维余 41/98；$(7,12)$ 余 55 个父前缀、176 个子格。$(31,268)$ 的 1/9 层及 $Q<10^{586}$ 的条件推进见研究包。全量复验按研究包入口执行，数学审计仍需继续。
 
-[最新研究账本](Research/ClaudeOpus2400/OpenFrontier.json) · [证明](Research/ClaudeOpus2400/Proof.md) · [独立复验](https://github.com/stormwhip/PerfectNumbers/actions/runs/46538364187)。下方 2026-11-30 状态为冻结验收基线。
+[研究报告](Research/GeminiMorning2400/Proof.md) · [前沿](Research/GeminiMorning2400/OpenFrontier.json) · [复验入口](Research/GeminiMorning2400/Verify.py)
+
+## PR #23 历史检查点
+
+PR #23 的五项 CI 重放已通过，包括 $(11,48)$、账本与结构检查；研究前沿为 3037/3072 闭合、35 个开放分片、42 个剩余精确键、29 个单键片及 45 条关联。
+
+[最新研究账本](Research/ClaudeOpus2400/OpenFrontier.json) · [证明](Research/ClaudeOpus2400/Proof.md) · [独立复验](https://github.com/stormwhip/PerfectNumbers/actions/runs/46538364187)。下方 2026-11-30 状态为历史基线。
 
 [打开证明进度看板](https://stormwhip.github.io/PerfectNumbers/) · [看板数据与发布说明](Dashboard/Readme.md)
 
@@ -12,13 +18,13 @@ PR #23 已合并；研究前沿为 3037/3072 闭合、35 开放片、42 候选�
 
 ## 当前状态
 
-**`INCOMPLETE_FRONTIER`**（2026-11-30）。目标下界尚未证明。
+**`INCOMPLETE_FRONTIER`**（2026-12-01）。目标下界尚未证明。
 
 | 规范分片 | 已闭合 | 开放 | 开放精确键 | 单键开放分片 |
 |---:|---:|---:|---:|---:|
-| 3072 | 3037 | 35 | 43 | 28 |
+| 3072 | 3037 | 35 | 42 | 29 |
 
-PR #21 完整排除 $(7,34)$；该键涉及的两片仍有其他待证键。[现行逐片余集](Research/FlashOvernight2400/OpenFrontier.json)保留 35 个开放分片。PR #22 推进条件域，整键与闭片增量均为零。详见[合并审阅](Research/FlashOvernight2400/MergeReview.md)。
+PR #21 完整排除 $(7,34)$；该键涉及的两片仍有其他待证键。[PR #22 历史逐片余集](Research/FlashOvernight2400/OpenFrontier.json)保留 35 个开放分片。PR #22 推进条件域，整键与闭片增量均为零。详见[合并审阅](Research/FlashOvernight2400/MergeReview.md)。
 
 规范 [(7,906)](Research/Conserved2400/A/Full.md) 和 [(7,486)](Research/Conserved2400/C/CompleteProof.md) 的完整证明分别清空 `P7_I00154` 和 `P7_I00092`；见[PR #20 冻结余集](Research/Conserved2400/OpenFrontier.json)。本轮的[联合供给研究](Research/Conserved2400/Report.md)、[分域统计](Research/Conserved2400/Results.json)与[独立验收](Research/Conserved2400/V/Audit.md)单列条件域进展，不据局部排除改写分片数。
 
