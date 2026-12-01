@@ -64,12 +64,18 @@ def branches(rows,support,P):
         yield mask,yes,neg,o
 
 
-def replay_record(x,rows,callback=None):
+def replay_record(x,rows,callback=None,verified=None):
     rat=tuple(sieve(100)); tag,h,axis=x['tag'],x['h'],x['axis']
     ck0=make_checker(x['ecpp']); seen=set(); used=set(); win=0; live=[]
+    if verified is None: verified={}
     def ck(p):
-        if p>=2**64: used.add(str(p))
-        return ck0(p)
+        if p<2**64: return ck0(p)
+        key=str(p); used.add(key); chain=x['ecpp'].get(key)
+        if not chain: return False
+        if verified.get(key)!=chain:
+            if not ck0(p): return False
+            verified[key]=chain
+        return True
     must(len(axis)==len(set(axis))<=8 and all(prime64(p) and p in rat and p not in (5,19) for p in axis),'scope')
     for i,yes,ban,o in branches(rows,axis,rat):
         if o is None:
@@ -88,9 +94,15 @@ def replay_record(x,rows,callback=None):
 
 
 def replay_support(path,ds):
-    x=load(path); tag,h=x['tag'],x['h']; r=ds[tag]
-    must('child' not in x and h in r['ordinary']+r['Euler'],'top-level support scope')
-    return {(tag,h)} if replay_record(x,parent_rows(tag)+[(r['pivot'],h)]) else set()
+    x=load(path); many='records' in x
+    seen=set(); complete=set(); verified={}
+    for rec in x['records'] if many else [x]:
+        tag,h=rec['tag'],rec['h']; r=ds[tag]; key=(tag,h)
+        must(key not in seen and 'child' not in rec and h in r['ordinary']+r['Euler'],'top-level support scope')
+        seen.add(key)
+        if replay_record(rec,parent_rows(tag)+[(r['pivot'],h)],verified=verified): complete.add(key)
+    must(not many or seen==complete and bool(seen),'incomplete support family')
+    return complete
 
 
 def main():
