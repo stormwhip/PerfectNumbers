@@ -3,7 +3,7 @@ from math import gcd,prod
 from subprocess import run,PIPE
 
 
-def fast(Z,ell,a,c,lower,upper,primes,binary,groups,extra):
+def fast(Z,ell,a,c,lower,upper,primes,binary,groups,extra,timeout=900):
     if lower>upper:return dict(excluded=True,candidates=0,tested=0)
     assert groups[0][0]==2*ell and len(groups)==2 and groups[1]
     all_t=[t for g in groups for t in g]+extra
@@ -25,7 +25,7 @@ def fast(Z,ell,a,c,lower,upper,primes,binary,groups,extra):
     for t in extra:
         r=residues(t);parts.extend(map(str,(t,len(r),*r)))
     parts.extend(str(y*w2%m) for y in ys);parts.extend(str(x*w1%m) for x in xs)
-    rc=run([str(binary)],input=' '.join(parts),encoding='ascii',stdout=PIPE,check=True,timeout=900)
+    rc=run([str(binary)],input=' '.join(parts),encoding='ascii',stdout=PIPE,check=True,timeout=timeout)
     *hits,last=rc.stdout.splitlines();tag,count,tested=last.split();assert tag=='COMPLETE' and int(tested)==len(hits)
     for s in hits:
         y=int(s);assert lower<=y<=upper and y%(2*ell)==1

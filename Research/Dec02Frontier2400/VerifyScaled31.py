@@ -60,19 +60,32 @@ def allowed_multipliers(cap,d,exception):
     # Every eligible prime is 1 mod 2d. Its complete product is in that
     # residue, or in d times that residue with the single exceptional d.
     # Exact least-prime sieve avoids repeated trial factoring of each k.
-    pool=bytearray(b'\1')*(cap+1)
-    for p in range(2,v.isqrt(cap)+1):
-        if not pool[p]:continue
-        pool[p*p:cap+1:p]=b'\0'*((cap-p*p)//p+1)
-    allowed={1}
-    for k in range(1,cap+1,2*d):
-        if k>1 and (pool[k] or any(k%r==0 and k//r in allowed for r in prime_factors_in_progression(k,d,pool))):allowed.add(k)
+    # Sieve only integers k=1 (mod 2d). For each prime not dividing
+    # the step there is exactly one index residue to mark.
+    step=2*d;n=(cap-1)//step+1
+    small=bytearray(b'\1')*(v.isqrt(cap)+1)
+    for p in range(2,v.isqrt(len(small)-1)+1):
+        if small[p]:small[p*p::p]=b'\0'*((len(small)-1-p*p)//p+1)
+    pool=bytearray(b'\1')*n;pool[0]=0
+    from math import gcd
+    for p in range(2,len(small)):
+        if not small[p] or gcd(p,step)!=1:continue
+        j=(-pow(step,-1,p))%p;L=ceil_div(p*p-1,step)
+        j+=p*max(0,ceil_div(L-j,p))
+        if j<n:pool[j::p]=b'\0'*((n-1-j)//p+1)
+    ps=[1+step*j for j in range(1,n) if pool[j]]
+    def composites(k,start):
+        for i in range(start,len(ps)):
+            p=ps[i]
+            if k*p>cap:break
+            yield k*p
+            if k*p*p<=cap:yield from composites(k*p,i)
+    allowed={1,*ps}
+    for i,p in enumerate(ps):
+        if p*p>cap:break
+        allowed.update(composites(p,i))
     if exception:allowed|={k*d for k in allowed if k*d<=cap}
     return sorted(allowed)
-
-
-def prime_factors_in_progression(k,d,pool):
-    return (r for r in range(2*d+1,v.isqrt(k)+1,2*d) if pool[r])
 
 
 def analytic(q):
@@ -81,7 +94,7 @@ def analytic(q):
     h,d,lo,hi=cases[0]
     from PowerCofactor import X,R
     multiplier_cap=((hi+1)**(d-1)-1)//q
-    if not (lo<=hi and multiplier_cap<25000000 and (R+1)**18<2*R**18 and q**5>v.B):
+    if not (lo<=hi and multiplier_cap<400000000 and (R+1)**18<2*R**18 and q**5>v.B):
         return dict(excluded=False,cases=cases,reason='analytic bounds')
     # q=Phi_d(r)/k. All prime divisors of k are 1 mod 2d (d
     # itself is forbidden); particular k may impose additional r residues.
@@ -119,7 +132,7 @@ def analytic_c13(q):
     if len(cases)!=1 or cases[0][:2]!=(22,23):return dict(excluded=False,cases=cases,reason='c13 scope')
     _,d,lo,hi=cases[0]
     max_k=((hi+1)**22-1)//q
-    if not (lo<=hi and max_k<200000 and q**5>v.B and (R+1)**22<2*R**22):
+    if not (lo<=hi and max_k<1000000 and q**5>v.B and (R+1)**22<2*R**22):
         return dict(excluded=False,cases=cases,reason='c13 multiplier')
     allowed=allowed_multipliers(max_k,d,True)
     payload=[]
@@ -155,15 +168,22 @@ def analytic_c17(q):
             cases.append((h,d,lo,hi))
     assert len(cases)==1 and cases[0][:2]==(28,29)
     _,d,lo,hi=cases[0]
-    k=((hi+1)**28-1)//q
-    assert lo<=hi and 1<=k<29 and q**5>v.B and (R+1)**28<2*R**28
-    caps=[]
-    for p,n in [(31,27),(3229,12)]:
-        m,roots=lift_general(p,n+1,d,1)
-        assert all(r+m*ceil_div(lo-r,m)>hi for r in roots)
-        caps.append(n)
-    bill=X*q**3//(4*31**caps[0]*3229**caps[1])
-    return dict(excluded=bill>v.B,cases=cases,multiplier_cap=k,caps=caps,floor=len(str(bill))-1)
+    cap=((hi+1)**28-1)//q
+    assert lo<=hi and 1<=cap<1000 and q**5>v.B and (R+1)**28<2*R**28
+    payload=[]
+    for k in allowed_multipliers(cap,d,True):
+        sublo=max(lo,v.iroot(k*q-1,28));caps=[]
+        if sublo>hi:continue
+        for p,n in [(31,27),(3229,12)]:
+            while n<=120:
+                m,roots=lift_general(p,n+1,d,k)
+                if all(r+m*ceil_div(sublo-r,m)>hi for r in roots):break
+                n+=1
+            else:raise ValueError('incomplete Hensel c17')
+            caps.append(n)
+        bill=X*q**3*k//(4*31**caps[0]*3229**caps[1])
+        payload.append(dict(k=k,caps=caps,excluded=bill>v.B,floor=len(str(bill))-1))
+    return dict(excluded=all(r['excluded'] for r in payload),cases=cases,multiplier_cap=cap,payload=payload)
 
 
 def synthetic(q,scanner):
@@ -216,12 +236,27 @@ def task(key,U,q,scanner,fast_scanner):
         if U>=1878657216076753689873286:
             groups=[[538,191,457,571,1217],[229,647,761,1559]]
             extra=[419,1103,1483,1597,1787,1901,2053,2129,2243,2281]
-        result=fast(Z,ell,power,c,R,U,P,fast_scanner,groups,extra)
+        if U>=5736263125339484734802954:
+            groups=[[538,229,419,647,1559],[191,571,1483,1787]]
+            extra=[457,761,1103,1217,1597,1901,2053,2129,2243,2281]
+        result=fast(Z,ell,power,c,R,U,P,fast_scanner,groups,extra,timeout=(2400 if q<=2*10**581 else 900))
     elif key==(269,2,1):result=synthetic(q,scanner)
     elif key==(269,31,2):result=join(Z,ell,c,power,v.ceil_iroot((Z+U**power-1)//U**power,c),root(Z//R**power,c),P)
     else:
-        result=join(Z,ell,power,c,R,U,P,list_cap=16_000_000,cost_cap=300_000_000)
+        result=join(Z,ell,power,c,R,U,P,list_cap=16_000_000,cost_cap=(800_000_000 if q<=2*10**581 else 300_000_000))
     return dict(key=key,U=str(U),result=result,seconds=round(time.perf_counter()-a,2))
+
+
+def summarize(d):
+    import hashlib
+    rows=[]
+    for r in d['bins']:
+        x=dict(r['result'])
+        if 'payload' in x and x['payload'] and all(isinstance(y,dict) and 'floor' in y for y in x['payload']):
+            raw=x.pop('payload')
+            x['multiplier_proof']=dict(count=len(raw),min_floor=min(y['floor'] for y in raw),sha256=hashlib.sha256(json.dumps(raw,sort_keys=True,separators=(',',':')).encode('ascii')).hexdigest())
+        rows.append(dict(key=r['key'],U=r['U'],result=x))
+    return dict(d,bins=rows,format='analytic-payload-digest-v1')
 
 
 def main():
@@ -229,12 +264,12 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('threshold',type=int);p.add_argument('scanner',type=Path);p.add_argument('out',type=Path)
     p.add_argument('--workers',type=int,default=3);p.add_argument('--special-only',action='store_true')
-    p.add_argument('--fast-join',type=Path);p.add_argument('--exponent',type=int,choices=(581,582),default=582);a=p.parse_args()
-    if a.threshold not in ((3,5,8) if a.exponent==581 else (1,2,3,4,5,8)) or a.special_only: raise SystemExit('Use a supported complete cutoff')
+    p.add_argument('--fast-join',type=Path);p.add_argument('--exponent',type=int,choices=(581,582),default=582);p.add_argument('--summarize',action='store_true');a=p.parse_args()
+    if a.threshold not in ((2,3,5,8) if a.exponent==581 else (1,2,3,4,5,8)) or a.special_only: raise SystemExit('Use a supported complete cutoff')
     if (a.threshold<8 or a.exponent==581) and not a.fast_join: p.error('--fast-join is required below 8*10^582')
     q=a.threshold*10**a.exponent
     bins=v.census_squarefree_upgraded(q)
-    assert len(bins)==({3:27,5:27,8:26}[a.threshold] if a.exponent==581 else {1:26,2:25,3:24,4:24,5:24,8:23}[a.threshold]) and {(269,11,1),(269,2,1)}<=bins.keys()
+    assert len(bins)==({2:27,3:27,5:27,8:26}[a.threshold] if a.exponent==581 else {1:26,2:25,3:24,4:24,5:24,8:23}[a.threshold]) and {(269,11,1),(269,2,1)}<=bins.keys()
     rows=[]
     with ProcessPoolExecutor(max_workers=a.workers) as ex:
         futures=[ex.submit(task,k,U,q,str(a.scanner.resolve(strict=True)),str(a.fast_join.resolve(strict=True)) if a.fast_join else None) for k,U in sorted(bins.items())]
@@ -244,7 +279,7 @@ def main():
             rows.append(row)
     rows.sort(key=lambda r:r['key'])
     with a.out.open('x',encoding='utf-8') as f:
-        json.dump(dict(factor=a.threshold,exponent=a.exponent,bins=rows),f,indent=2,sort_keys=True); f.write('\n')
+        result=dict(factor=a.threshold,exponent=a.exponent,bins=rows);json.dump(summarize(result) if a.summarize else result,f,indent=2,sort_keys=True); f.write('\n')
     print('PASS all',len(rows),f'exact windows for q < {a.threshold}*10^{a.exponent}',flush=True)
 
 
