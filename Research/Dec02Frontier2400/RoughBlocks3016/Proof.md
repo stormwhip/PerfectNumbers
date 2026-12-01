@@ -1,6 +1,6 @@
 # `(7,12)`: exact-cell closure by rough nonsquare blocks
 
-**New:** exclude four exact cells under the canonical `(7,12)` assumptions: `42,10,30#16` and `42,10,52#18` by rough-block arguments, and `42,2,42#16` and `42,2,36#18` by direct forests. **Previously proved locally:** `42,10,30#18`, whose checkpoint forest is bundled and replayed below. The frozen `Residual4.json` restricts this parent to exactly `[16,18]`, so the parent `42,10,30` is now closed. The second parent, `42,10,52`, remains open at `#16`. Neither result closes the `(7,12)` key, its containing shard, or any other parent. Neither duplicates the public `GeminiAppRevision20261201` closures `42,10,96#4` and `42,10,48#16`.
+**New:** exclude five exact cells under the canonical `(7,12)` assumptions: `42,10,30#16`, `42,10,52#18`, and `42,10,28#18` by rough-block arguments, and `42,2,42#16` and `42,2,36#18` by direct forests. **Previously proved locally:** `42,10,30#18`, whose checkpoint forest is bundled and replayed below. The frozen `Residual4.json` restricts this parent to exactly `[16,18]`, so the parent `42,10,30` is now closed. The parents `42,10,52` and `42,10,28` remain open at `#16`. These results do not close the `(7,12)` key, its containing shard, or any other parent. None duplicates the public `GeminiAppRevision20261201` closures `42,10,96#4` and `42,10,48#16`.
 
 ## `42,10,30#16`: exact assumptions and forest
 
@@ -31,6 +31,10 @@ Let `V` be the set of forest vertices. If the actual Euler prime is not in `V`, 
 
 For the 80-billion screens, the GMP scanner visits 79,167,829 surviving `d=43` primes (`K=930232558`) and 184,721,104 surviving `d=19` primes (`K=2105263157`), with zero hits. [Verify5218.py](<Verify5218.py>) separately recomputes the forest, both Euler cases, and these scans. Only the exact cell `42,10,52#18` is new here; even with the already verified `#2`, the parent `42,10,52` remains open at `#16`.
 
+## `42,10,28#18`: reusing the certified `Φ43` and `Φ19` blocks
+
+The same argument applies with exact row `3^28` in place of `3^52`. The [6-root, 740-edge forest](<Forest2818.json>) has all-even lower bound with floor 2454, so it excludes the Euler-outside-forest case. The usual bound `L` has floor 2387. In this exact state the unrooted `D` is the product of precisely the same coprime nonsquare `Φ43` and `Φ19` quotient blocks as above. For Euler inside the forest, their extra prime multipliers are greater than `34894973940` and `80000000000`, respectively. [Verify2818.py](<Verify2818.py>) checks the full-support disjointness, both recurrence equalities, both quotient roughness scans, and `L*34894973941*80000000001 > B`. The parent is still open at `#16` relative to previous coverage.
+
 ## Two additional direct forest certificates
 
 The [forest batch](<ForestBatch.json>) excludes `42,2,42#16` and `42,2,36#18` with the canonical absence of `19` and the individually verified abundance absence of `5`. In each exact state both frozen integer recurrences agree on the serialized bound, with decimal floors 2441 and 2451, respectively. The [extra Pocklington entries](<ForestBatchPrimeCertificates.json>) are checked before use by [VerifyForestBatch.py](<VerifyForestBatch.py>), with other primes supplied by the frozen deterministic prime bank. The remainder of `42,2,42` is `#4,#6`, and the remainder of `42,2,36` is `#6,#10,#16`, relative to the prior local coverage. Neither parent is claimed closed here. ECM aided discovery only; the verification does not require ECM or trust a factorization presented as complete.
@@ -39,6 +43,8 @@ The [forest batch](<ForestBatch.json>) excludes `42,2,42#16` and `42,2,36#18` wi
 
 Requires Python 3.11+ and the frozen repository's published forest/primality code and data (not the overnight cache). The two data files [new forest](<Forest16.json>) and [Pocklington](<PrimeCertificates.json>), plus the [old sibling forest](<Forest18Baseline.json>), are bundled. The new proof does not depend on local `run_overnight` files except that the helper auto-discovers that path when run in the original research workspace without `--repo`. Windows users can run the same commands inside Ubuntu WSL, using `/mnt/e/...` in place of `E:\...`. No network or Python third-party library is used for replay.
 
+Run `bash RunAll.sh --repo /path/to/PerfectNumbers --workers 5` for all certificates and both independent scanners. [RunAll.sh](<RunAll.sh>) compiles the two scanner binaries locally; do not commit the generated executables. Equivalent individual commands:
+
 ```sh
 # In this packet's directory, Linux or WSL:
 g++ -O3 -std=c++17 Rough.cpp -lgmp -o Rough
@@ -46,6 +52,8 @@ g++ -O3 -std=c++17 -fopenmp RoughIndependent.cpp -o RoughIndependent
 python3 -I -S -B Verify.py --repo /path/to/PerfectNumbers \
   --rough ./Rough --independent-rough ./RoughIndependent --workers 5
 python3 -I -S -B Verify5218.py --repo /path/to/PerfectNumbers \
+  --rough ./Rough --independent-rough ./RoughIndependent --workers 5
+python3 -I -S -B Verify2818.py --repo /path/to/PerfectNumbers \
   --rough ./Rough --independent-rough ./RoughIndependent --workers 5
 python3 -I -S -B VerifyForestBatch.py --repo /path/to/PerfectNumbers
 ```
