@@ -213,6 +213,9 @@ def task(key,U,q,scanner,fast_scanner):
         extra=[1217,1483,1559,1597,1787,1901,2053,2129,2243,2281]
         if U>=1397275056866257127397326:
             groups[1][-1]=1483;extra=[1217,1103,*[p for p in extra if p not in (1217,1483)]]
+        if U>=1878657216076753689873286:
+            groups=[[538,191,457,571,1217],[229,647,761,1559]]
+            extra=[419,1103,1483,1597,1787,1901,2053,2129,2243,2281]
         result=fast(Z,ell,power,c,R,U,P,fast_scanner,groups,extra)
     elif key==(269,2,1):result=synthetic(q,scanner)
     elif key==(269,31,2):result=join(Z,ell,c,power,v.ceil_iroot((Z+U**power-1)//U**power,c),root(Z//R**power,c),P)
@@ -227,11 +230,11 @@ def main():
     p.add_argument('threshold',type=int);p.add_argument('scanner',type=Path);p.add_argument('out',type=Path)
     p.add_argument('--workers',type=int,default=3);p.add_argument('--special-only',action='store_true')
     p.add_argument('--fast-join',type=Path);p.add_argument('--exponent',type=int,choices=(581,582),default=582);a=p.parse_args()
-    if a.threshold not in ((5,8) if a.exponent==581 else (1,2,3,4,5,8)) or a.special_only: raise SystemExit('Use a supported complete cutoff')
+    if a.threshold not in ((3,5,8) if a.exponent==581 else (1,2,3,4,5,8)) or a.special_only: raise SystemExit('Use a supported complete cutoff')
     if (a.threshold<8 or a.exponent==581) and not a.fast_join: p.error('--fast-join is required below 8*10^582')
     q=a.threshold*10**a.exponent
     bins=v.census_squarefree_upgraded(q)
-    assert len(bins)==({5:27,8:26}[a.threshold] if a.exponent==581 else {1:26,2:25,3:24,4:24,5:24,8:23}[a.threshold]) and {(269,11,1),(269,2,1)}<=bins.keys()
+    assert len(bins)==({3:27,5:27,8:26}[a.threshold] if a.exponent==581 else {1:26,2:25,3:24,4:24,5:24,8:23}[a.threshold]) and {(269,11,1),(269,2,1)}<=bins.keys()
     rows=[]
     with ProcessPoolExecutor(max_workers=a.workers) as ex:
         futures=[ex.submit(task,k,U,q,str(a.scanner.resolve(strict=True)),str(a.fast_join.resolve(strict=True)) if a.fast_join else None) for k,U in sorted(bins.items())]
