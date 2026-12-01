@@ -57,14 +57,16 @@ function overview() {
   $("ledger").href = data.ledgerUrl;
   $("source").href = data.source.url;
   const metrics = [
-    ["闭合规范分片", fmt(data.closed) + " / " + fmt(data.total)],
+    ["闭合规范分片", fmt(data.closed)],
     ["开放规范分片", fmt(data.open), "open-value"],
     ["不同开放键", fmt(data.keys), "open-value"],
     ["分片闭合率", percent(data.closed, data.total)]
   ];
-  $("metrics").replaceChildren(...metrics.map(([label, value, cls]) => {
+  $("metrics").replaceChildren(...metrics.map(([label, value, cls], index) => {
     const node = el("dl", "", "metric");
-    node.append(el("dt", label), el("dd", value, cls));
+    const metric = el("dd", value, cls);
+    if (index === 0) metric.append(el("span", " / " + fmt(data.total), "denominator"));
+    node.append(el("dt", label), metric);
     return node;
   }));
   $("completion").replaceChildren(segment(data.closed, data.total), segment(data.open, data.total));

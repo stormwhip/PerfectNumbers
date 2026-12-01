@@ -36,6 +36,7 @@ MILESTONES = [
 
 EARLY_REMAINDER = 'Research/GeminiFrontier/ShardToKeys.json'
 DEFAULT_MODEL = 'GPT 6.2 Astra'
+HISTORICAL_ATTRIBUTION_TIP = '78de878a'
 
 
 def git(*args):
@@ -103,8 +104,11 @@ def attribution(closed_ids, early_closed, first_closures):
             else:
                 require(first_closures.get(shard) == sha, f'{shard} did not close in {sha}')
             entries[shard] = dict(model=event['model'], evidence=permalink(sha, path), reason=event['reason'])
+    historical = set(git('rev-list', '--first-parent', HISTORICAL_ATTRIBUTION_TIP).splitlines())
     return {
-        shard: entries.get(shard, dict(model=DEFAULT_MODEL, reason='owner-historical-attribution'))
+        shard: entries.get(shard, dict(model=DEFAULT_MODEL, reason='owner-historical-attribution')
+                           if shard in early_closed or first_closures.get(shard) in historical
+                           else dict(model=None, reason='awaiting-attribution'))
         for shard in sorted(closed_ids)
     }
 

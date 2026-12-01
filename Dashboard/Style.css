@@ -1,3 +1,10 @@
+@font-face {
+  font-family: "Dashboard CJK";
+  src: url("cjk.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FF00-FFEF;
+}
 :root {
   color-scheme: light;
   --paper: #f5f4ef;
@@ -9,9 +16,9 @@
   --wash: #e8ebf5;
   --closed: var(--blue);
   --open: var(--red);
-  --sans: "Inter", "IBM Plex Sans", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+  --sans: "Inter", "IBM Plex Sans", "Dashboard CJK", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
   --math: "Latin Modern Math", "STIX Two Text", "Cambria Math", Georgia, serif;
-  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --mono: "IBM Plex Mono", "Dashboard CJK", ui-monospace, Consolas, monospace;
   --gutter: clamp(18px, 4vw, 68px);
   --section-space: clamp(52px, 7vw, 105px);
   --gap: clamp(16px, 3vw, 44px);
@@ -39,7 +46,7 @@ p, h1, h2, h3, figure, dl, dd { margin: 0; }
 nav { display: flex; gap: clamp(16px, 3vw, 45px); }
 .external { justify-self: end; }
 .kicker { color: var(--blue); font: 600 .78rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 34%); min-height: clamp(252px, 27vw, 382px); border-bottom: var(--stroke) solid var(--ink); }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 34%); min-height: clamp(252px, 24vw, 340px); border-bottom: var(--stroke) solid var(--ink); }
 .hero-copy { align-self: center; padding: 34px 0; }
 h1 { margin: .18em 0 .14em; font: 400 clamp(58px, 8.2vw, 128px)/1.02 var(--math); letter-spacing: -.045em; white-space: nowrap; }
 h1 sup { font-size: .47em; vertical-align: super; line-height: 0; margin-left: .07em; letter-spacing: -.035em; }
@@ -59,6 +66,7 @@ h1 sup { font-size: .47em; vertical-align: super; line-height: 0; margin-left: .
 .metric:last-child { border-right: 0; }
 .metric dt { color: var(--muted); font-size: .82rem; }
 .metric dd { font-size: clamp(26px, 3.8vw, 57px); line-height: 1.2; letter-spacing: -.055em; }
+.metric dd .denominator { font-size: .57em; color: var(--muted); letter-spacing: -.02em; white-space: nowrap; }
 .metric .open-value { color: var(--open); }
 .completion, .contribution-strip, .scope-bar { display: flex; background: var(--rule); height: 5px; }
 .completion > span:first-child, .scope-bar > span:first-child { background: var(--closed); }

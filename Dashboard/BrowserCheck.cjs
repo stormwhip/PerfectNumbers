@@ -17,6 +17,12 @@ async function review(browser, width, height) {
   const snapshot = await (await response).json();
   const dashboard = page.locator("#dashboard");
   await dashboard.waitFor({state: "visible"});
+  const cjk = await page.evaluate(async () => {
+    const faces = await document.fonts.load('16px "Dashboard CJK"', '规范分片');
+    await document.fonts.ready;
+    return faces.some(face => face.status === "loaded");
+  });
+  assert.ok(cjk, "The bundled Chinese font should load");
   await page.locator("#closed-plot .chart-line").waitFor();
   const size = await page.evaluate(() => [innerWidth, innerHeight, document.documentElement.scrollWidth]);
   assert.deepEqual(size, [width, height, width], "Viewport should have no horizontal overflow");
@@ -36,6 +42,15 @@ async function review(browser, width, height) {
   if (process.env.DASHBOARD_REVIEW_PREVIEW === "1" && (width === 1440 || width === 390)) {
     const image = await page.screenshot({type: "jpeg", quality: 34});
     console.log("DASHBOARD_PREVIEW_" + width + " " + image.toString("base64"));
+    if (width === 1440) {
+      await page.locator("#trajectory").scrollIntoViewIfNeeded();
+      const charts = await page.screenshot({type: "jpeg", quality: 34});
+      console.log("DASHBOARD_PREVIEW_CHARTS " + charts.toString("base64"));
+      await page.locator("#frontier-title").scrollIntoViewIfNeeded();
+      const frontier = await page.screenshot({type: "jpeg", quality: 34});
+      console.log("DASHBOARD_PREVIEW_FRONTIER " + frontier.toString("base64"));
+      await page.evaluate(() => scrollTo(0, 0));
+    }
   }
 
   const initialPath = await page.locator("#closed-plot .chart-line").getAttribute("d");
