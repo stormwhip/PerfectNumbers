@@ -13,7 +13,7 @@ PREV={15:R25,14:LIMITS[15]}
 
 
 def main():
-    if not __debug__:raise SystemExit("Assertions must be enabled")
+    assert __debug__
     import argparse
     p=argparse.ArgumentParser();p.add_argument('--level',type=int,default=15);p.add_argument('--scanner',required=True);p.add_argument('--workers',type=int,default=1);p.add_argument('--part',type=int,nargs=2,metavar=('FIRST','LAST'));p.add_argument('--run-bound',action='store_true');a=p.parse_args();assert a.level in LIMITS and 1<=a.workers<=4
     assert Z==C.sigma(q,12) and Z%2 and Z%13 and gcd(Z,q-1)==1 and isqrt(Z)**2!=Z
