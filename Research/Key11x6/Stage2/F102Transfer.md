@@ -1,0 +1,5 @@
+# f102 complete fiber by root-preserving grafts
+
+On the exact fiber `v_45319=102`, the proved 46-digit forced prime `1658573459428402793226019315820862080965941499` has finite exponent domain `{2,4,6,10,12,14,16}`. The auxiliary split already excludes 16 (floor 2524). At 14, the collection of certified roots with no owner edges gave floor 2383. Three certified factors at the same 21-digit parent `210273038133059749439` give exact full-recurrence floor 2465; nothing was claimed from the factor-discovery query alone. The striped support is recomputed after installing the group, and both independent recurrences must give the same exact integer.
+
+The [complete packet](F102Transfer6.json) and its [2.000-second isolated replay](F102CompleteReplay.json) exclude all seven legal exponents. Exponents 2/4/6/10/12/14 have exact floor 2401/2417/2424/2436/2441/2465, respectively; exponent 16 is excluded by auxiliary floor 2524. The grafts use 62/63/63/27/10/3 edges respectively. In particular, stopping at 20 rounds would have missed each of the three low values. The solved fiber is a new, disjoint ledger entry for canonical `(11,6)`.

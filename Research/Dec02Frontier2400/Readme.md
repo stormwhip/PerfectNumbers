@@ -24,7 +24,7 @@ python -I -S -B -X int_max_str_digits=0 Research/Dec02Frontier2400/VerifySeven.p
 
 ## 规范键 `(11,6)`：完整首赋值纤维
 
-[根十一证书](../Key11x6/Proof.md)和[第二阶段证书](../Key11x6/Stage2/Index.md)完整排除 `v_45319(N)∈{32,52,72,88,100,108,126,150}`，总完整首纤维由 57/98 增至 **65/98**。[150 的单包冷验](../Key11x6/Stage2/F150DeliveryPlan.md)覆盖整条首纤维，而非只覆盖无 3 子域。
+[根十一证书](../Key11x6/Proof.md)和[第二阶段证书](../Key11x6/Stage2/Index.md)完整排除 `v_45319(N)∈{32,52,72,88,100,102,108,126,150}`，总完整首纤维由 57/98 增至 **66/98**。[150 的单包冷验](../Key11x6/Stage2/F150DeliveryPlan.md)覆盖整条首纤维，而非只覆盖无 3 子域。
 
 ## 大根方法复用到其他规范键
 
