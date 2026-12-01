@@ -6,7 +6,8 @@ HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 from VerifyThirtyOne import v
 from ReverseJoin31 import join
-from Analytic31 import lift_roots,ceil_div
+from Analytic31 import ceil_div
+from FastJoin31 import fast
 
 
 def cutoff_cases(q):
@@ -33,22 +34,85 @@ def cutoff_cases(q):
     return analytic,synthetic
 
 
+def lift_general(p,count,d,k):
+    def eval_mod(r,mod):
+        w=1
+        for _ in range(d-1):w=(w*r+1)%mod
+        return (w+k)%mod
+    m=p
+    rs=[r for r in range(p) if eval_mod(r,p)==0]
+    for _ in range(1,count):
+        dest=[]
+        for r in rs:
+            slope=sum(i*pow(r,i-1,p) for i in range(1,d))%p
+            b=eval_mod(r,m*p)//m
+            if slope:
+                dest.append(r+m*(-b*pow(slope,-1,p)%p))
+            elif b==0:
+                dest.extend(r+m*t for t in range(p))
+        if len(dest)>10000:raise ValueError('singular Hensel branch overflow')
+        m*=p;rs=dest
+        assert all(eval_mod(r,m)==0 for r in rs)
+    return m,rs
+
+
 def analytic(q):
     cases,_=cutoff_cases(q)
     if len(cases)!=1 or cases[0][:2]!=(18,19):return dict(excluded=False,cases=cases,reason='analytic scope')
     h,d,lo,hi=cases[0]
     from PowerCofactor import X,R
-    if not (lo<=hi and (hi+1)**18<191*q and all(any(n%d==0 for d in range(2,v.isqrt(n)+1)) for n in range(39,191,38)) and (R+1)**18<2*R**18 and q**5>v.B):
+    multiplier_cap=((hi+1)**(d-1)-1)//q
+    if not (lo<=hi and multiplier_cap<6000 and (R+1)**18<2*R**18 and q**5>v.B):
         return dict(excluded=False,cases=cases,reason='analytic bounds')
+    # q=Phi_d(r)/k. All prime divisors of k are 1 mod 2d (d
+    # itself is forbidden); particular k may impose additional r residues.
+    multipliers=[1]
+    for k in range(2,multiplier_cap+1):
+        least=next((p for p in range(2,v.isqrt(k)+1) if k%p==0),k)
+        if least%(2*d)==1 and k//least in multipliers:multipliers.append(k)
+    payload=[]
+    for k in multipliers:
+        caps=[]
+        sublo=max(lo,v.iroot(k*q-1,d-1)); subhi=hi
+        if sublo>subhi:continue
+        for p,count in [(31,30),(3229,14)]:
+            while count<=120:
+                m,res=lift_general(p,count,d,k)
+                if all(r+m*ceil_div(sublo-r,m)>subhi for r in res):break
+                count+=1
+            else:return dict(excluded=False,cases=cases,reason='Hensel')
+            caps.append(count-1)
+        exact=X*q**3*k//(4*31**caps[0]*3229**caps[1]); payload.append(dict(k=k,caps=caps,floor=len(str(exact))-1,excluded=exact>v.B))
+    return dict(excluded=all(r['excluded'] for r in payload),cases=cases,multiplier_cap=multiplier_cap,payload=payload)
+
+
+def analytic_c13(q):
+    v.census_squarefree_upgraded(q)
+    from PowerCofactor import A,L,R,K,X,phi
+    cases=[]; c=13
+    for h in range(2,6000,2):
+        if R**h*q*X>v.B:break
+        if h<c:continue
+        for d in range(3,h+2,2):
+            if (h+1)%d:continue
+            lo=max(R,v.iroot(q-1,phi(d)))
+            if lo**c*R**2>A or L*q*K*R*lo**(h-c)>v.B:continue
+            hi=min(v.iroot(v.B//(L*q*K*R),h-c),v.iroot(A//R**2,c))
+            cases.append((h,d,lo,hi))
+    if len(cases)!=1 or cases[0][:2]!=(22,23):return dict(excluded=False,cases=cases,reason='c13 scope')
+    _,d,lo,hi=cases[0]
+    max_k=((hi+1)**22-1)//q
+    # Φ23(r) has possible exceptional factor 23. Here 23 may be present,
+    # but 23 > max_k, and all other factors are 1 mod 46.
+    if not (lo<=hi and max_k<23 and q**5>v.B and (R+1)**22<2*R**22):
+        return dict(excluded=False,cases=cases,reason='c13 multiplier')
     caps=[]
     for p,count in [(31,30),(3229,14)]:
-        while count<=120:
-            m,res=lift_roots(p,count,d)
-            if all(r+m*ceil_div(lo-r,m)>hi for r in res):break
-            count+=1
-        else:return dict(excluded=False,cases=cases,reason='Hensel')
-        caps.append(count-1)
-    exact=X*q**3//(4*31**caps[0]*3229**caps[1]); return dict(excluded=exact>v.B, cases=cases, caps=caps, floor=len(str(exact))-1)
+        m,roots=lift_general(p,count,d,1)
+        if any(r+m*ceil_div(lo-r,m)<=hi for r in roots):return dict(excluded=False,cases=cases,reason='c13 Hensel')
+        caps.append(0 if not lift_general(p,1,d,1)[1] else count-1)
+    n=X*q**3//(4*31**caps[0]*3229**caps[1])
+    return dict(excluded=n>v.B,cases=cases,multiplier_cap=max_k,caps=caps,floor=len(str(n))-1)
 
 
 def synthetic(q,scanner):
@@ -84,13 +148,18 @@ def synthetic(q,scanner):
     return dict(excluded=all(p[-1]['excluded'] for p in payload),cases=cases,rough=threshold,payload=payload)
 
 
-def task(key,U,q,scanner):
+def task(key,U,q,scanner,fast_scanner):
     a=time.perf_counter()
     v.census_squarefree_upgraded(q)
     from PowerCofactor import A,C,P,R,root
     ell,c,power=key
     Z=A if ell==269 else C
     if key==(269,11,1):result=analytic(q)
+    elif key==(269,13,2):result=analytic_c13(q)
+    elif key==(269,19,1) and fast_scanner is not None:
+        groups=[[538,191,419,571,761],[229,457,647,1103]]
+        extra=[1217,1483,1559,1597,1787,1901,2053,2129,2243,2281]
+        result=fast(Z,ell,power,c,R,U,P,fast_scanner,groups,extra)
     elif key==(269,2,1):result=synthetic(q,scanner)
     elif key==(269,31,2):result=join(Z,ell,c,power,v.ceil_iroot((Z+U**power-1)//U**power,c),root(Z//R**power,c),P)
     else:
@@ -102,22 +171,24 @@ def main():
     if not __debug__:raise SystemExit('do not use -O')
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('threshold',type=int);p.add_argument('scanner',type=Path);p.add_argument('out',type=Path)
-    p.add_argument('--workers',type=int,default=3);p.add_argument('--special-only',action='store_true');a=p.parse_args()
-    if a.threshold!=8 or a.special_only: raise SystemExit('This verifier is scoped to the complete 8*10^582 bound')
-    q=8*10**582
+    p.add_argument('--workers',type=int,default=3);p.add_argument('--special-only',action='store_true')
+    p.add_argument('--fast-join',type=Path);a=p.parse_args()
+    if a.threshold not in (3,4,5,8) or a.special_only: raise SystemExit('Use a supported complete cutoff')
+    if a.threshold<8 and not a.fast_join: p.error('--fast-join is required below factor 8')
+    q=a.threshold*10**582
     bins=v.census_squarefree_upgraded(q)
-    assert len(bins)==23 and {(269,11,1),(269,2,1)}<=bins.keys()
+    assert len(bins)==(23 if a.threshold==8 else 24) and {(269,11,1),(269,2,1)}<=bins.keys()
     rows=[]
     with ProcessPoolExecutor(max_workers=a.workers) as ex:
-        futures=[ex.submit(task,k,U,q,str(a.scanner.resolve(strict=True))) for k,U in sorted(bins.items())]
+        futures=[ex.submit(task,k,U,q,str(a.scanner.resolve(strict=True)),str(a.fast_join.resolve(strict=True)) if a.fast_join else None) for k,U in sorted(bins.items())]
         for fu in as_completed(futures):
             row=fu.result(); print(row['key'],row['result']['excluded'],row['result'].get('reason',''),row.pop('seconds'),flush=True)
             if not row['result']['excluded']: raise ValueError('unresolved scaled cutoff window',row)
             rows.append(row)
     rows.sort(key=lambda r:r['key'])
     with a.out.open('x',encoding='utf-8') as f:
-        json.dump(dict(factor=8,exponent=582,bins=rows),f,indent=2,sort_keys=True); f.write('\n')
-    print('PASS all',len(rows),'exact windows for q < 8*10^582',flush=True)
+        json.dump(dict(factor=a.threshold,exponent=582,bins=rows),f,indent=2,sort_keys=True); f.write('\n')
+    print('PASS all',len(rows),f'exact windows for q < {a.threshold}*10^582',flush=True)
 
 
 if __name__=='__main__':main()

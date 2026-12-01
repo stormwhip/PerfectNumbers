@@ -20,7 +20,7 @@ python -I -S -B -X int_max_str_digits=0 Research/Dec02Frontier2400/VerifySeven.p
 
 ## 规范键 `(31,268)`：条件 Euler 截断
 
-[双向 CRT 证明](ThirtyOneProof.md)利用同一个分解等式在两侧择较便宜的变量枚举，将冻结上界从 `10^586` 压至 `10^584`；再以[解析返流和逐来源平方核](ThirtyOne583Proof.md)推进至 `10^583`，最后由[更宽的圆分小因子排除](Scaled31Proof.md)严格推进至 `8·10^582`。在冻结 `10^583` 网格设置下，双正开放格从 24,147 降至 24,047。`584` 级有[独立复验](VerifyThirtyOne.py)及[回执](ThirtyOneCoverage.json)，`583` 级有[独立复验](VerifyThirtyOne583.py)及[回执](ThirtyOne583Coverage.json)。[互斥加宽窗口](WideGridProof.md)另排 66 个双正格，联合剩 **23,981** 个双正开放格。单轴与原点未关闭。原点另用[强制供给价格](OriginProof.md)与 [`q=29` 丰度禁素](Origin29Proof.md)，经[复验组合](OriginCapProof.md)把统一指数上限从 85 降至 **61**；边界尚有 `q={5,29,53}`。
+[双向 CRT 证明](ThirtyOneProof.md)利用同一个分解等式在两侧择较便宜的变量枚举，将冻结上界从 `10^586` 压至 `10^584`；再以[解析返流和逐来源平方核](ThirtyOne583Proof.md)推进至 `10^583`，随后由[圆分小因子排除](Scaled31Proof.md)推进至 `8·10^582`，再由[逐商 Hensel 与异构 CRT 合并](Scaled31Factor4Proof.md)严格推进至 `4·10^582`。在冻结 `10^583` 网格设置下，双正开放格从 24,147 降至 24,047。`584` 级有[独立复验](VerifyThirtyOne.py)及[回执](ThirtyOneCoverage.json)，`583` 级有[独立复验](VerifyThirtyOne583.py)及[回执](ThirtyOne583Coverage.json)。[互斥加宽窗口](WideGridProof.md)另排 66 个双正格，联合剩 **23,981** 个双正开放格。单轴与原点未关闭。原点另用[强制供给价格](OriginProof.md)与 [`q=29` 丰度禁素](Origin29Proof.md)，经[复验组合](OriginCapProof.md)把统一指数上限从 85 降至 **61**；边界尚有 `q={5,29,53}`。
 
 ## 规范键 `(11,6)`：完整首赋值纤维
 
