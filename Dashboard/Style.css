@@ -75,6 +75,9 @@ h3 { font-size: 1rem; line-height: 1.4; font-weight: 700; }
 .trajectory-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--gap); }
 .trajectory-remaining { border-left: var(--stroke) solid var(--rule); padding-left: var(--gap); }
 figcaption { display: flex; gap: 4px 12px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
+@media (min-width: 851px) {
+  .trajectory-grid figcaption { min-height: 48px; align-content: start; }
+}
 .plot { position: relative; height: clamp(184px, 21vw, 300px); margin-top: 6px; }
 .plot svg { display: block; overflow: visible; }
 .gridline { stroke: var(--rule); stroke-width: 1; }
@@ -160,6 +163,8 @@ td:first-child { font-family: var(--mono); }
   .metric:nth-child(3) { padding-left: 0; }
   .metric:nth-child(n+3) { border-top: var(--stroke) solid var(--rule); }
   .frontier-grid { grid-template-columns: 1fr; gap: 20px; }
+  .key-cells button { min-width: 44px; min-height: 44px; }
+  .key-row > span { line-height: 44px; }
   .key-detail { border-left: 0; border-top: var(--stroke) solid var(--ink); padding: 12px 0 0; }
   .section-head { margin-bottom: 15px; }
 }

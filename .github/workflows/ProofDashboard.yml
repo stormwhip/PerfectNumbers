@@ -40,6 +40,7 @@ jobs:
         if: github.event_name == 'pull_request'
         env:
           DASHBOARD_SCREENSHOTS: ${{ runner.temp }}/dashboard-screenshots
+          DASHBOARD_REVIEW_PREVIEW: '1'
         run: |
           export NODE_PATH="$RUNNER_TEMP/dashboard-browser/node_modules"
           python3 -m http.server 8765 --bind 127.0.0.1 --directory _site &

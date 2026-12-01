@@ -20,12 +20,23 @@ async function review(browser, width, height) {
   await page.locator("#closed-plot .chart-line").waitFor();
   const size = await page.evaluate(() => [innerWidth, innerHeight, document.documentElement.scrollWidth]);
   assert.deepEqual(size, [width, height, width], "Viewport should have no horizontal overflow");
+  if (width > 850) {
+    const [left, right] = await Promise.all([
+      page.locator("#closed-plot").boundingBox(), page.locator("#open-plot").boundingBox()
+    ]);
+    assert.equal(left.y, right.y, "Trajectory plot tops should align");
+    assert.equal(left.height, right.height, "Trajectory plot baselines should align");
+  }
   assert.equal(await page.locator(".atlas-root svg rect").count(), snapshot.total);
   assert.equal(await page.locator(".tile-open").count(), snapshot.open);
   assert.equal(await page.locator(".key-cells button").count(), snapshot.keys);
   assert.equal(await page.locator(".model-row").count(), snapshot.contributors.length);
   assert.match(await page.locator("#metrics").innerText(), new RegExp(snapshot.closed.toLocaleString("zh-CN")));
   await page.screenshot({path: path.join(output, width + "x" + height + ".png"), fullPage: true});
+  if (process.env.DASHBOARD_REVIEW_PREVIEW === "1" && (width === 1440 || width === 390)) {
+    const image = await page.screenshot({type: "jpeg", quality: 34});
+    console.log("DASHBOARD_PREVIEW_" + width + " " + image.toString("base64"));
+  }
 
   const initialPath = await page.locator("#closed-plot .chart-line").getAttribute("d");
   const recent = page.getByRole("button", {name: "24 小时"});
