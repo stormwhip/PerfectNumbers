@@ -6,7 +6,7 @@
 - [Complete f28](F28Complete.json) and [isolated replay](F28CompleteReplay.json): a compulsory nested axis is complete, with exact minima at the five formerly open leaves all at least 2408.
 - [Complete f36](F36Complete.json) and [isolated replay](F36CompleteReplay.json): three further retained-root grafts give floors 2415, 2423 and 2473. The Stage 2 union leaves 28 first fibers.
 - [Complete f30](F30Complete.json) and [isolated replay](F30CompleteReplay.json): eight exact values eliminated, including a strict floor-2400 branch.
-- [Complete f82](F82Complete.json) ([isolated replay](F82CompleteReplay.json)) and [complete f112](F112Complete.json) ([isolated replay](F112CompleteReplay.json)): 12 and 9 exact branches, respectively. The cumulative ledger has 19 open fibers.
+- [Complete f82](F82Complete.json) ([isolated replay](F82CompleteReplay.json)) and [complete f112](F112Complete.json) ([isolated replay](F112CompleteReplay.json)): 12 and 9 exact branches, respectively. The cumulative ledger has 19 open fibers; see the [residual and restart notes](EndgameNotes.md).
 - [Complete f136](F136Complete.json) and [isolated replay](F136CompleteReplay.json): the tight exponent-4 branch reuses a compact cross-state donor with 14,064 disjoint edges and floor 2429. The full union leaves 22 first fibers.
 - [Complete f162](F162Complete.json) and [isolated replay](F162CompleteReplay.json): eight local grafts exhaust the exact axis. The tight exponent-1 case uses 176 edges and has floor 2401. The cumulative ledger retains 23 first fibers.
 - [Complete f156](F156Complete.json) and [isolated replay](F156CompleteReplay.json): eight exact graft prices plus one abundance contradiction exhaust the nine-value pivot; 24 first fibers remain.
