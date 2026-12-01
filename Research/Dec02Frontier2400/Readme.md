@@ -4,7 +4,7 @@
 
 ## 规范键 `(7,12)`：离线搜索封包
 
-另见 [粗块与新森林封包](RoughBlocks3016/Proof.md)：它在离线封包外严格排除十格，完整封掉 `42,10,30`、`42,10,46`、`42,10,60`、`42,2,60`、`42,2,96` 五个父前缀。与离线封包合计将原已展开余格由 116 再减至 106。[分裂域封包](SevenDomains/Proof.md)为此前 22 个未展开父前缀重建完整精确域，生成 1,069 个待证义务；其中由[十五批精确森林](SevenDomains/MoreForests.md)及[完整 `42,2,66` 父证书](SevenDomains/Parent66Proof.md)以及[完整 `42,2,72` 父证书](SevenDomains/Parent72Proof.md)及[完整 `42,2,24` 父证书](SevenDomains/Parent24Proof.md)、[完整 `42,2,40` 父证书](SevenDomains/Parent40Proof.md)严格排除 317 格，尚余 752 格（683 普通、69 Euler）。加上旧展开区，相对公开记录共新增十个整父，不是完整规范键。
+另见 [粗块与新森林封包](RoughBlocks3016/Proof.md)：它在离线封包外严格排除十格，完整封掉 `42,10,30`、`42,10,46`、`42,10,60`、`42,2,60`、`42,2,96` 五个父前缀。与离线封包合计将原已展开余格由 116 再减至 106；[两个旧展开完整父证书](SevenDomains/Old42Proof.md)与[合并冷验](SevenDomains/Old58Proof.md)再排 `42,2,42`、`42,2,58` 的四个活格，余 **102**。[分裂域封包](SevenDomains/Proof.md)为此前 22 个未展开父前缀重建完整精确域，生成 1,069 个待证义务；其中由[十五批精确森林](SevenDomains/MoreForests.md)及[完整 `42,2,66` 父证书](SevenDomains/Parent66Proof.md)以及[完整 `42,2,72` 父证书](SevenDomains/Parent72Proof.md)及[完整 `42,2,24` 父证书](SevenDomains/Parent24Proof.md)、[完整 `42,2,40` 父证书](SevenDomains/Parent40Proof.md)严格排除 317 格，尚余 752 格（683 普通、69 Euler）。加上旧展开区，相对公开记录共新增十个整父，不是完整规范键。
 
 [冻结余集](../GeminiMorning2400/Key7x12/Residual4.json) 有 154 个展开格与 22 个未展开父前缀。公开 [Gemini 修订回放](../GeminiAppRevision20261201/IndependentReview.md)排除其中两格。离线搜索有 31 份直接森林证书，其中一格和公开修订重复；结构分裂和迁移又给出 6 格（5 份分裂、1 份直接森林）。去重后本封包提交 **36 个相对已公开证书新增的条件格**，其中 `42,10,66` 是相对公开记录新完成的父前缀。与公开证书合取后，余 **116 个展开格（30 个父前缀）和 22 个未展开父前缀**。
 
@@ -28,11 +28,11 @@ python -I -S -B -X int_max_str_digits=0 Research/Dec02Frontier2400/VerifySeven.p
 
 ## 大根方法复用到其他规范键
 
-[跨键首纤维证书](../CrossKeys2400/Proof.md)将 `(11,16)` 的已排首纤维从 29/47 增至 34/47（`f=52,60` 已改用[独立全阶 Euler 证明](../CrossKeys2400/PriceAudit.md)），`(11,18)` 从 16/37 增至 29/37，`(13,4)` 从 28/122 增至 39/122，`(11,4)` 从 42/211 增至 78/211。这些是各键首赋值纤维，而非规范键本身；`(11,16)` 的 `f=60` 补齐已修正 v2 路线未覆盖的 `α=1, i≥36`，不复用撤回的 v1。
+[跨键首纤维证书](../CrossKeys2400/Proof.md)将 `(11,16)` 的已排首纤维从 29/47 增至 34/47（`f=52,60` 已改用[独立全阶 Euler 证明](../CrossKeys2400/PriceAudit.md)），`(11,18)` 从 16/37 增至 30/37，`(13,4)` 从 28/122 增至 39/122，`(11,4)` 从 42/211 增至 78/211。这些是各键首赋值纤维，而非规范键本身；`(11,16)` 的 `f=60` 补齐已修正 v2 路线未覆盖的 `α=1, i≥36`，不复用撤回的 v1。
 
 ## 规范键 `(19,30)` 与 `(19,46)`：三个不混算的域
 
-[根十九封包](NineteenDomains/Proof.md)及[森林增长补包](NineteenDomains/GrowthProof.md)将 `(19,30)` 的精确余格从 177 降至 **142**，将 `(19,46)` 的 `v_q=6` 双赋值余格从 45 降至 **0**，[完整首纤维证明](NineteenDomains/Q6FinalProof.md)从冻结投影独立重放 238 格；另用[发射素幂的指数间隙](NineteenDomains/PowerProof.md)与[粗度反馈](NineteenDomains/JointProof.md)，将同键 `v_q=12` 的外置线性 Euler 层由 222 降至 207，再经[万亿级粗度复验](NineteenDomains/Q12PrimeExtensionProof.md)及[随乘数收紧的精确窗口](NineteenDomains/Q12ShiftedProof.md)降至 **204**。另对 `v_q=10` [无条件排除 381/1,534 个精确格](NineteenDomains/Q10Proof.md)，再[独立排除 88 格](NineteenDomains/Q10EighteenProof.md)，合计 469 格、余 **1,065**，其中完整闭合三个二级赋值 `v_{A10}=14,18,20`；不把 `α≥5` 表重复计入。`v_q=10,12` 仍有余域，不更改规范键计数。
+[根十九封包](NineteenDomains/Proof.md)及[森林增长补包](NineteenDomains/GrowthProof.md)将 `(19,30)` 的精确余格从 177 降至 **142**，将 `(19,46)` 的 `v_q=6` 双赋值余格从 45 降至 **0**，[完整首纤维证明](NineteenDomains/Q6FinalProof.md)从冻结投影独立重放 238 格；另用[发射素幂的指数间隙](NineteenDomains/PowerProof.md)与[粗度反馈](NineteenDomains/JointProof.md)，将同键 `v_q=12` 的外置线性 Euler 层由 222 降至 207，再经[万亿级粗度复验](NineteenDomains/Q12PrimeExtensionProof.md)及[随乘数收紧的精确窗口](NineteenDomains/Q12ShiftedProof.md)降至 204，再由[互素乘数加价](NineteenDomains/Q12MassProof.md)降至 **200**。另对 `v_q=10` [无条件排除 381/1,534 个精确格](NineteenDomains/Q10Proof.md)，再[独立排除 88 格](NineteenDomains/Q10EighteenProof.md)，合计 469 格、余 **1,065**，其中完整闭合三个二级赋值 `v_{A10}=14,18,20`；不把 `α≥5` 表重复计入。`v_q=10,12` 仍有余域，不更改规范键计数。
 
 ## 学习排序对照结论
 
