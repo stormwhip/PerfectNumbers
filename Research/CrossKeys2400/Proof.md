@@ -6,7 +6,7 @@ Frozen `main`: `b432094fc9f9811f2a35c4e36bad1884f19ba519`. Canonical support ord
 
 | Key | New complete first fibers | Coverage before → after | Left |
 |---|---|---:|---:|
-| `(11,16)` | [`16,46,60`](FiberPacket11x16.json.gz), [`52`](Fiber52x11x16.json.gz) | 29/47 → 33/47 | 14 |
+| `(11,16)` | [`16,46,60`](FiberPacket11x16.json.gz), [`24`](Fiber24x11x16.json.gz), [`52`](Fiber52x11x16.json.gz) | 29/47 → 34/47 | 13 |
 
 | `(11,18)` | [`25,33,40`](FiberPacket11x18.json.gz), [`16,17,26,28,52`](FiberSupplement11x18.json.gz), [`24`](Fiber24x11x18.json.gz), [`22`](Fiber22x11x18.json.gz), [`36`](Fiber36x11x18.json.gz), [`42`](Fiber42x11x18.json.gz), [`46`](Fiber46x11x18.json.gz) | 16/37 → 29/37 | 8 |
 | `(13,4)` | [`85,102,128,142,148,185,186,196,226,228,240`](FiberPacket13x4.json.gz) | 28/122 → 39/122 | 83 |
@@ -29,6 +29,10 @@ For exact rows, compute `X=∏p^a`, `A=oddpart(∏σ(p^a))` and `D=strip(A,rad(X
 | `(11,18):28` | 512-digit split prime, exact domain `{1}`, strict size tail begins at 4; abundance terminal | contradiction |
 
 For `f28`, the unique split exponent is odd and spends the Euler slot. Its exact divisor sum forces both 3 and 5. They must have even exponents. If `v_3=2`, the additional `σ(3²)=13` forces at least `13²`; otherwise `v_3≥4`. The verifier checks the strict abundance inequality in both cases with the exact fixed rows and `v_5≥2`.
+
+### `(11,16):24` — recursive exact pivot domains
+
+The certified 43-digit initial forced prime has exact admissible exponents `{2,4,8,10,12,14,16,18}` before its strict tail. Recursing on further certified forced primes verifies 70 terminal leaves and every exact exponent tail. The [cold receipt](ReplayFull24x11x16.json) binds 46 ECPP subjects to the packet; the tightest integer lower bound is strictly above `10^2400`.
 
 ### `(11,16):52,60` all-order Euler repair
 
