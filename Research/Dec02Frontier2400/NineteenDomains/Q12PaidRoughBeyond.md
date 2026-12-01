@@ -11,4 +11,6 @@ python -I -S -B -X int_max_str_digits=0 VerifyQ12RoughPlus.py --scanner ./q12_pr
 python -I -S -B -X int_max_str_digits=0 VerifyQ12MassPlus.py --scanner ./q12_euler_sieve --workers 4 --level 15
 ```
 
-A subsequent level 14 requires roughness through `19,730,355,144,495`, about 638 billion additional progression terms. Its two paid caps would be 184 and 203,919,761. It is not included without independent full cold replay of both level-14 stages. `--run-bound` enforces Beijing 07:20 for the overnight run; omit it for future independent replay.
+## Additional complete layer `(14,10)`
+
+Both independent cold checks now pass. The [roughness receipt](Q12Rough14Coverage.json) covers 638,372,712,548 additional progression positions, with 46,177,879,266 prime tests, giving roughness through `19,730,355,144,495`. The exact raw and paid caps for Φ5 are 5,980 and 184, leaving 18 eligible multipliers (15 small divisors and 3 Fermat failures). For Φ7 the caps are 19,730,355,144,494 and 203,919,761; the 13,799,081 eligible multipliers partition into 12,417,838 exact small divisors, 1,357,340 Fermat failures, and 23,903 exact root checks. Thus the unrestricted level ledger is **27/222 excluded, 195 open**, exhausting all `j=10,a=14,…,40`. Replay both commands above with `--level 14`, after the independent level-15 roughness replay. `--run-bound` enforces Beijing 07:20 for the overnight run; omit it for future independent replay.
