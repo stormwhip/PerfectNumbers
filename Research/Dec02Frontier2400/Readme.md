@@ -32,7 +32,7 @@ python -I -S -B -X int_max_str_digits=0 Research/Dec02Frontier2400/VerifySeven.p
 
 ## 规范键 `(19,30)` 与 `(19,46)`：三个不混算的域
 
-[根十九封包](NineteenDomains/Proof.md)及[森林增长补包](NineteenDomains/GrowthProof.md)将 `(19,30)` 的精确余格从 177 降至 **142**，将 `(19,46)` 的 `v_q=6` 双赋值余格从 45 降至 17，再经[小素数支持真值分裂](NineteenDomains/CubeProof.md)降至 **12**；另用[发射素幂的指数间隙](NineteenDomains/PowerProof.md)与[粗度反馈](NineteenDomains/JointProof.md)，将同键 `v_q=12` 的外置线性 Euler 层由 222 降至 **207**。三个域均未封尽，不更改规范键计数。
+[根十九封包](NineteenDomains/Proof.md)及[森林增长补包](NineteenDomains/GrowthProof.md)将 `(19,30)` 的精确余格从 177 降至 **142**，将 `(19,46)` 的 `v_q=6` 双赋值余格从 45 降至 **0**，[完整首纤维证明](NineteenDomains/Q6FinalProof.md)从冻结投影独立重放 238 格；另用[发射素幂的指数间隙](NineteenDomains/PowerProof.md)与[粗度反馈](NineteenDomains/JointProof.md)，将同键 `v_q=12` 的外置线性 Euler 层由 222 降至 **207**。`v_q=10,12` 仍有余域，不更改规范键计数。
 
 ## 学习排序对照结论
 

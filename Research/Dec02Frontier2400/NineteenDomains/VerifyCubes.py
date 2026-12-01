@@ -61,6 +61,11 @@ def verify_one(tag, rec, bp):
         s=C.State(rows,present=pres,absent=ban);kind=p['method'];cnt[kind]+=1
         if kind=='conflict':assert s.conflict;continue
         assert not s.conflict
+        if kind=='split':
+            from SplitReplay import verify_split
+            cert, open_part = verify_split(rows,ps,k,p['record'],bp,independent)
+            assert cert and not open_part
+            continue
         rr=p['roots'];assert len(set(rr))==len(rr) and set(pres)<=set(rr)
         @cache
         def prime(n):
@@ -82,6 +87,21 @@ def verify_one(tag, rec, bp):
             n=C.Forest(s,rr,ee,h).lower()[0];m=independent(s,rr,ee,h)
             assert n==m==int(p['lower']) and n>B,(tag,k,len(str(n)),len(str(m)))
             minimum=n if minimum is None else min(minimum,n)
+        elif kind=='strong':
+            from CubeStrength import strengthened
+            ee=p['owners'];h=p['head'];C.validate_forest(s,rr,ee,h,prime)
+            n,r,_=strengthened(s,rr,ee,h,p['trial'])
+            m=independent(s,rr,ee,h);assert m<=r or r==0
+            assert n==int(p['lower']) and n>B,(tag,k,len(str(n)))
+            minimum=n if minimum is None else min(minimum,n)
+        elif kind=='rough':
+            from CubeRough import supplement
+            ee=p['owners'];h=p['head'];C.validate_forest(s,rr,ee,h,prime)
+            scanner=sys.argv[sys.argv.index('--scanner')+1] if '--scanner' in sys.argv else None
+            n,r,_=supplement(s,rr,ee,h,p['rough'],scanner)
+            assert r>=independent(s,rr,ee,h)
+            assert n==int(p['lower']) and n>B,(tag,k,len(str(n)))
+            minimum=n if minimum is None else min(minimum,n)
         else:raise AssertionError((tag,k,kind))
     assert marks==set(range(1<<len(ps)))
     return cnt,len(str(minimum))-1 if minimum else None
@@ -89,8 +109,10 @@ def verify_one(tag, rec, bp):
 
 def main():
     assert __debug__
-    fname=sys.argv[1] if len(sys.argv)>1 else 'CubeCerts.json'
-    f=load(HERE/fname);prev=load(HERE/'GrowthCertsV2.json')['46']
+    fname=sys.argv[1] if len(sys.argv)>1 and not sys.argv[1].startswith('--') else 'CubeCerts.json'
+    src=HERE/fname
+    f=json.loads(gzip.decompress(src.read_bytes())) if src.suffix=='.gz' else load(src)
+    prev=load(HERE/'GrowthCertsV2.json')['46']
     _v['base46_primes']();raw=_v['raw46']()
     assert set(prev['remaining'])<=raw
     _,_,bp=bank();seen=set()
