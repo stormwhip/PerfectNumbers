@@ -4,7 +4,7 @@
 
 ## 规范键 `(7,12)`：离线搜索封包
 
-另见 [粗块与新森林封包](RoughBlocks3016/Proof.md)：它在离线封包外严格排除十格，完整封掉 `42,10,30`、`42,10,46`、`42,10,60`、`42,2,60`、`42,2,96` 五个父前缀。与离线封包合计将原已展开余格由 116 再减至 106；[两个旧展开完整父证书](SevenDomains/Old42Proof.md)与[合并冷验](SevenDomains/Old58Proof.md)再排 `42,2,42`、`42,2,58` 的四个活格，余 **102**。[分裂域封包](SevenDomains/Proof.md)为此前 22 个未展开父前缀重建完整精确域，生成 1,069 个待证义务；其中由[十五批精确森林](SevenDomains/MoreForests.md)及[完整 `42,2,66` 父证书](SevenDomains/Parent66Proof.md)以及[完整 `42,2,72` 父证书](SevenDomains/Parent72Proof.md)及[完整 `42,2,24` 父证书](SevenDomains/Parent24Proof.md)、[完整 `42,2,40` 父证书](SevenDomains/Parent40Proof.md)严格排除 317 格，尚余 752 格（683 普通、69 Euler）。加上旧展开区，相对公开记录共新增十个整父，不是完整规范键。
+另见 [粗块与新森林封包](RoughBlocks3016/Proof.md)：它在离线封包外严格排除十格，完整封掉 `42,10,30`、`42,10,46`、`42,10,60`、`42,2,60`、`42,2,96` 五个父前缀。与离线封包合计将原已展开余格由 116 再减至 106；[两个旧展开完整父证书](SevenDomains/Old42Proof.md)与[合并冷验](SevenDomains/Old58Proof.md)再排 `42,2,42`、`42,2,58` 的四个活格，余 102；[三项新整父](SevenDomains/OldMoreProof.md)与[整父 `42,2,52`](SevenDomains/Old52Proof.md)再将旧开放格减至 **91**。[分裂域封包](SevenDomains/Proof.md)为此前 22 个未展开父前缀重建完整精确域，生成 1,069 个待证义务；其中由[十五批精确森林](SevenDomains/MoreForests.md)及[完整 `42,2,66` 父证书](SevenDomains/Parent66Proof.md)以及[完整 `42,2,72` 父证书](SevenDomains/Parent72Proof.md)及[完整 `42,2,24` 父证书](SevenDomains/Parent24Proof.md)、[完整 `42,2,40` 父证书](SevenDomains/Parent40Proof.md)严格排除 317 格，尚余 752 格（683 普通、69 Euler）。加上旧展开区，相对公开记录共新增 **16 个整父**，不是完整规范键。
 
 [冻结余集](../GeminiMorning2400/Key7x12/Residual4.json) 有 154 个展开格与 22 个未展开父前缀。公开 [Gemini 修订回放](../GeminiAppRevision20261201/IndependentReview.md)排除其中两格。离线搜索有 31 份直接森林证书，其中一格和公开修订重复；结构分裂和迁移又给出 6 格（5 份分裂、1 份直接森林）。去重后本封包提交 **36 个相对已公开证书新增的条件格**，其中 `42,10,66` 是相对公开记录新完成的父前缀。与公开证书合取后，余 **116 个展开格（30 个父前缀）和 22 个未展开父前缀**。
 
@@ -20,7 +20,7 @@ python -I -S -B -X int_max_str_digits=0 Research/Dec02Frontier2400/VerifySeven.p
 
 ## 规范键 `(31,268)`：条件 Euler 截断
 
-[双向 CRT 证明](ThirtyOneProof.md)利用同一个分解等式在两侧择较便宜的变量枚举，将冻结上界从 `10^586` 压至 `10^584`；再以[解析返流和逐来源平方核](ThirtyOne583Proof.md)推进至 `10^583`，随后由[圆分小因子排除](Scaled31Proof.md)推进至 `8·10^582`，再由[逐商 Hensel 与异构 CRT 合并](Scaled31Factor4Proof.md)推进至 `4·10^582`，再以[完全复验的 25 窗](Scaled31Factor2Proof.md)推进至 `2·10^582`，最后以[26 个完整窗口](Scaled31Factor1Proof.md)严格推进至 `10^582`。在冻结 `10^583` 网格设置下，双正开放格从 24,147 降至 24,047。`584` 级有[独立复验](VerifyThirtyOne.py)及[回执](ThirtyOneCoverage.json)，`583` 级有[独立复验](VerifyThirtyOne583.py)及[回执](ThirtyOne583Coverage.json)。[互斥加宽窗口](WideGridProof.md)另排 66 个双正格，联合剩 **23,981** 个双正开放格。单轴与原点未关闭。原点另用[强制供给价格](OriginProof.md)与 [`q=29` 丰度禁素](Origin29Proof.md)，经[复验组合](OriginCapProof.md)把统一指数上限从 85 降至 61，再用[真发射素数的净费及大底截断](Origin61Proof.md)排除整层 61、57、53、49、45、41，降至 **37**；这一层仍有候选。
+[双向 CRT 证明](ThirtyOneProof.md)利用同一个分解等式在两侧择较便宜的变量枚举，将冻结上界从 `10^586` 压至 `10^584`；再以[解析返流和逐来源平方核](ThirtyOne583Proof.md)推进至 `10^583`，随后由[圆分小因子排除](Scaled31Proof.md)推进至 `8·10^582`，再由[逐商 Hensel 与异构 CRT 合并](Scaled31Factor4Proof.md)推进至 `4·10^582`，再以[完全复验的 25 窗](Scaled31Factor2Proof.md)推进至 `2·10^582`，最后以[26 个完整窗口](Scaled31Factor1Proof.md)严格推进至 `10^582`。在冻结 `10^583` 网格设置下，双正开放格从 24,147 降至 24,047。`584` 级有[独立复验](VerifyThirtyOne.py)及[回执](ThirtyOneCoverage.json)，`583` 级有[独立复验](VerifyThirtyOne583.py)及[回执](ThirtyOne583Coverage.json)。[互斥加宽窗口](WideGridProof.md)另排 66 个双正格，联合余 23,981，再由[新阈值的三十个窗口](NarrowWideGrid31Proof.md)降至 **23,951**。另有[精确 1/8 费用](Reserve8Proof.md)，双正的高 Euler 指数余格由 9 降至 4，不混入线性网格。单轴与原点未关闭。原点另用[强制供给价格](OriginProof.md)与 [`q=29` 丰度禁素](Origin29Proof.md)，经[复验组合](OriginCapProof.md)把统一指数上限从 85 降至 61，再用[真发射素数的净费及大底截断](Origin61Proof.md)排除整层 61、57、53、49、45、41，降至 **37**；这一层仍有候选。
 
 ## 规范键 `(11,6)`：完整首赋值纤维
 

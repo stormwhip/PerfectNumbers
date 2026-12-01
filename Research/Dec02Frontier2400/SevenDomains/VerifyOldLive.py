@@ -5,6 +5,7 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from VerifyBatch import load
 from OldNested import replay
+from OldExact import replay as replay_support
 from DomainCore import must
 
 HERE=Path(__file__).resolve().parent
@@ -27,7 +28,9 @@ def main():
     left=previous(); seen=set()
     for fn in sys.argv[1:]:
         path=HERE/fn; must(path.parent==HERE and path.suffix=='.gz','out-of-scope certificate path')
-        matches=replay(path);must(matches and matches<=left and not seen&matches,'duplicate or previously covered',matches)
+        cert=load(path); offered={(r['tag'],r['h']) for r in cert['records']}
+        matches=replay_support(path)[0] if 'pivot_ecpp' in cert else replay(path)
+        must(matches and offered==matches and matches<=left and not seen&matches,'incomplete, duplicate or previously covered',matches)
         seen.update(matches)
     must(seen,'need exact certificate list')
     open_=left-seen; closed={t for t,_ in seen if not any(x==t for x,_ in open_)}

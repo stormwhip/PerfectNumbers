@@ -12,7 +12,8 @@ from ShortSplit import split,sources
 
 
 def replay(path):
-    f=frozen(); pack=load(path); allc=pack['ecpp']; ck=make_checker(allc); used=set(); done=set(); considered=set(); small=set(sieve(pack['sieve'])); must(pack['sieve']<=100000,'sieve')
+    f=frozen(); pack=load(path); allc=pack['ecpp']; ck=make_checker(allc); used=set(); done=set(); considered=set()
+    must(0<pack['sieve']<=100000,'sieve'); small=set(sieve(pack['sieve']))
     def p(q):
         if q>=2**64: used.add(str(q))
         return ck(q)

@@ -27,3 +27,18 @@ def rows(t,p,h,ck):
     must(sig(7,12)*sig(3,2)*6>2*7**12*3**2*5,'5 exclusion')
     must(ck(p) and p not in dict(q) and State(q).D%p==0,'compulsory old pivot')
     return q+[(p,h)]
+
+
+def replay(path):
+    f=frozen(); d=load(path); ck=make_checker(d['pivot_ecpp']); seen=set(); pc=set(); cache0={}
+    for r in d['records']:
+        t,h=r['tag'],r['h']; key=(t,h); p=f[t]['pivot']
+        must(h in f[t]['exponents'] and key not in seen,'non-frozen or duplicate cell')
+        rr=rows(t,p,h,ck)
+        pc.update(str(q) for q,_ in rr if q>=2**64)
+        must(replay_record(r,rr,cache0),'incomplete optional-support cell',t,h)
+        seen.add(key)
+    must(seen and pc==set(d['pivot_ecpp']),'empty or unused pivot witness')
+    groups={t for t,_ in seen if all((t,k) in seen for k in f[t]['exponents'])}
+    print('PASS frozen explicit cells',sorted(seen),'whole explicit parents',sorted(groups),flush=True)
+    return seen,groups
