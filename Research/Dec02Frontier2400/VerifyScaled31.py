@@ -56,20 +56,37 @@ def lift_general(p,count,d,k):
     return m,rs
 
 
+def allowed_multipliers(cap,d,exception):
+    # Every eligible prime is 1 mod 2d. Its complete product is in that
+    # residue, or in d times that residue with the single exceptional d.
+    # Exact least-prime sieve avoids repeated trial factoring of each k.
+    pool=bytearray(b'\1')*(cap+1)
+    for p in range(2,v.isqrt(cap)+1):
+        if not pool[p]:continue
+        pool[p*p:cap+1:p]=b'\0'*((cap-p*p)//p+1)
+    allowed={1}
+    for k in range(1,cap+1,2*d):
+        if k>1 and (pool[k] or any(k%r==0 and k//r in allowed for r in prime_factors_in_progression(k,d,pool))):allowed.add(k)
+    if exception:allowed|={k*d for k in allowed if k*d<=cap}
+    return sorted(allowed)
+
+
+def prime_factors_in_progression(k,d,pool):
+    return (r for r in range(2*d+1,v.isqrt(k)+1,2*d) if pool[r])
+
+
 def analytic(q):
     cases,_=cutoff_cases(q)
     if len(cases)!=1 or cases[0][:2]!=(18,19):return dict(excluded=False,cases=cases,reason='analytic scope')
     h,d,lo,hi=cases[0]
     from PowerCofactor import X,R
     multiplier_cap=((hi+1)**(d-1)-1)//q
-    if not (lo<=hi and multiplier_cap<110000 and (R+1)**18<2*R**18 and q**5>v.B):
+    if not (lo<=hi and multiplier_cap<25000000 and (R+1)**18<2*R**18 and q**5>v.B):
         return dict(excluded=False,cases=cases,reason='analytic bounds')
     # q=Phi_d(r)/k. All prime divisors of k are 1 mod 2d (d
     # itself is forbidden); particular k may impose additional r residues.
     multipliers=[1]
-    for k in range(2,multiplier_cap+1):
-        least=next((p for p in range(2,v.isqrt(k)+1) if k%p==0),k)
-        if least%(2*d)==1 and k//least in multipliers:multipliers.append(k)
+    multipliers=list(allowed_multipliers(multiplier_cap,d,False))
     payload=[]
     for k in multipliers:
         caps=[]
@@ -102,12 +119,9 @@ def analytic_c13(q):
     if len(cases)!=1 or cases[0][:2]!=(22,23):return dict(excluded=False,cases=cases,reason='c13 scope')
     _,d,lo,hi=cases[0]
     max_k=((hi+1)**22-1)//q
-    if not (lo<=hi and max_k<1000 and q**5>v.B and (R+1)**22<2*R**22):
+    if not (lo<=hi and max_k<200000 and q**5>v.B and (R+1)**22<2*R**22):
         return dict(excluded=False,cases=cases,reason='c13 multiplier')
-    allowed=[1]
-    for k in range(2,max_k+1):
-        p=next((p for p in range(2,v.isqrt(k)+1) if k%p==0),k)
-        if (p%46==1 or (p==23 and k%529!=0)) and k//p in allowed:allowed.append(k)
+    allowed=allowed_multipliers(max_k,d,True)
     payload=[]
     for k in allowed:
         sublo=max(lo,v.iroot(k*q-1,22))
@@ -183,12 +197,12 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('threshold',type=int);p.add_argument('scanner',type=Path);p.add_argument('out',type=Path)
     p.add_argument('--workers',type=int,default=3);p.add_argument('--special-only',action='store_true')
-    p.add_argument('--fast-join',type=Path);a=p.parse_args()
-    if a.threshold not in (1,2,3,4,5,8) or a.special_only: raise SystemExit('Use a supported complete cutoff')
-    if a.threshold<8 and not a.fast_join: p.error('--fast-join is required below factor 8')
-    q=a.threshold*10**582
+    p.add_argument('--fast-join',type=Path);p.add_argument('--exponent',type=int,choices=(581,582),default=582);a=p.parse_args()
+    if a.threshold not in ((8,) if a.exponent==581 else (1,2,3,4,5,8)) or a.special_only: raise SystemExit('Use a supported complete cutoff')
+    if (a.threshold<8 or a.exponent==581) and not a.fast_join: p.error('--fast-join is required below 8*10^582')
+    q=a.threshold*10**a.exponent
     bins=v.census_squarefree_upgraded(q)
-    assert len(bins)==({1:26,2:25,3:24,4:24,5:24,8:23}[a.threshold]) and {(269,11,1),(269,2,1)}<=bins.keys()
+    assert len(bins)==(26 if a.exponent==581 else {1:26,2:25,3:24,4:24,5:24,8:23}[a.threshold]) and {(269,11,1),(269,2,1)}<=bins.keys()
     rows=[]
     with ProcessPoolExecutor(max_workers=a.workers) as ex:
         futures=[ex.submit(task,k,U,q,str(a.scanner.resolve(strict=True)),str(a.fast_join.resolve(strict=True)) if a.fast_join else None) for k,U in sorted(bins.items())]
@@ -198,8 +212,8 @@ def main():
             rows.append(row)
     rows.sort(key=lambda r:r['key'])
     with a.out.open('x',encoding='utf-8') as f:
-        json.dump(dict(factor=a.threshold,exponent=582,bins=rows),f,indent=2,sort_keys=True); f.write('\n')
-    print('PASS all',len(rows),f'exact windows for q < {a.threshold}*10^582',flush=True)
+        json.dump(dict(factor=a.threshold,exponent=a.exponent,bins=rows),f,indent=2,sort_keys=True); f.write('\n')
+    print('PASS all',len(rows),f'exact windows for q < {a.threshold}*10^{a.exponent}',flush=True)
 
 
 if __name__=='__main__':main()

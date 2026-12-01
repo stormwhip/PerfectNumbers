@@ -19,12 +19,13 @@ def main():
              'Public66Ordinary.json.gz','Euler66Exact.json.gz','Public72H10.json.gz',
              'Nested72Complete.json.gz','Support72H18.json.gz','Nested72H2Exact.json.gz',
              'SupportFamily24Exact.json.gz','Nested24H2Exact.json.gz',
-             'SupportFamily40Exact.json.gz','Nested40Exact.json.gz']
+             'SupportFamily40Exact.json.gz','Nested40Exact.json.gz',
+             'SupportFollowingNulls.json.gz','Nested22IsolatedExact.json.gz']
     for name in (sys.argv[1:] or default):
         must(Path(name).name==name,'local receipt basename')
         if name.startswith('Compact'):
             accepted,_=verify(HERE/name,domain)
-        elif name in ('Euler66Exact.json.gz','Nested72Complete.json.gz','Nested72H2Exact.json.gz','Nested24H2Exact.json.gz','Nested40Exact.json.gz'):
+        elif name in ('Euler66Exact.json.gz','Nested72Complete.json.gz','Nested72H2Exact.json.gz','Nested24H2Exact.json.gz','Nested40Exact.json.gz','Nested22IsolatedExact.json.gz'):
             from ShortSplit import replay as check_split
             p=HERE/name
             accepted=check_split(p,domain)
