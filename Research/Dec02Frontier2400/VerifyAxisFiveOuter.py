@@ -8,6 +8,8 @@ from VerifyAxisHigh import F,G,root,sg,BAN
 from VerifyOrigin17Layer import lifts
 from VerifyOrigin25Layer import pocklington,N
 from VerifyOrigin61 import X,Y,D,P,S,B,prime,value
+# Rebate.improved() already counts these two ordinary parents and children.
+REBATED={138902479,104638903,14716545665249,325315045204823183}
 
 
 def census():
@@ -60,7 +62,7 @@ def main():
     T=B**40;least_n=least_d=None;left=[]
     for q,i,j,k in Q:
         R=L[str(q)];assert gcd(q,X*D)==1 and len(R)==len(set(R)) and sg(q,5)%prod(R)==0
-        assert all(p(r) and gcd(r,q*X*D*BAN)==1 for r in R)
+        assert q not in REBATED and all(r not in REBATED and p(r) and gcd(r,q*X*D*BAN)==1 for r in R)
         w=prod(N(r) for r in R);n=f(i,j)*q**200*w.numerator**2;den=2**(2*k)*w.denominator**2
         if n<=T*den:left.append(q);continue
         if least_n is None or n*least_d<least_n*den:least_n,least_d=n,den

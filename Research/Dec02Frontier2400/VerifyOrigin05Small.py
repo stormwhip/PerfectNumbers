@@ -17,6 +17,16 @@ def main():
     u=(getk(banks(39,20),268,101)+15)//16;assert u==297
     raw=(t/'AlphaTail12.json').read_bytes().replace(b'\r\n',b'\n');assert sha256(raw).hexdigest()=='6ee4bac235bc835226b06ad5241792c232802216b384a3f25a567ce31f27e20e'
     small=[int(q) for q,v in json.loads(raw)['small_q_live'].items() if 5 in v];assert small==[29,281,337,421,617,701,757,953]
+    # The stronger ordinary bank can be used without an explicit root charge
+    # to exclude the zero-return high tail. Its rebated ordinary rows are not
+    # charged by this separate bound.
+    sys.path.insert(0,str(t));from ReserveGrid import improved
+    rebated=(138902479,104638903,14716545665249,325315045204823183)
+    assert all(q%4!=1 or gcd(sig(q,5),P*S)>1 for q in rebated)
+    loss=(getk(improved(),268,101)+15)//16;assert loss==237
+    fixed=X**40*D**5*Y**78;z=B**40*2**(2*loss)
+    assert fixed*10**1680*(10**11+1)**175>z
+    assert fixed*10**1680*(10**8+1)**200>z
     mode='near' if sys.argv[1:]==['--near'] else 'small';assert not sys.argv[1:] or mode=='near'
     if mode=='near':
         assert [r for r in range(1,7) if sig(r,5)%7]==[1]

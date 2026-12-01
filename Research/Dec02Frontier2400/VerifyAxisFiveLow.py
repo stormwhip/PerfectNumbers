@@ -8,6 +8,8 @@ from VerifyAxisHigh import F,G,root,sg,BAN
 from VerifyOrigin17Layer import lifts
 from VerifyOrigin25Layer import pocklington,N
 from VerifyOrigin61 import X,Y,D,P,S,B,prime,value
+# Rebate.improved() already counts these two ordinary parents and children.
+REBATED={138902479,104638903,14716545665249,325315045204823183}
 
 
 def census():
@@ -58,7 +60,7 @@ def main():
     @cache
     def f(i,j):return F//(P**i*S**j)**78
     def walk(q,node,seen):
-        r,tail,branches=node;assert r not in seen and p(r) and gcd(r,X*D*q*BAN)==1
+        r,tail,branches=node;assert r not in seen|REBATED and p(r) and gcd(r,X*D*q*BAN)==1
         seen.add(r);assert tail>=2 and tail%2==0
         live={e for e in range(2,tail,2) if gcd(sg(r,e),BAN)==1};assert live=={e for e,rs in branches} and len(live)==len(branches)
         prices=[N(r,tail)]
@@ -69,7 +71,7 @@ def main():
     T=B**40;least_n=least_d=None;left=[];trees=d['trees'];assert trees.keys()<=L.keys()
     for q,i,j,k in Q:
         R=L[str(q)];assert gcd(q,X*D)==1 and len(R)==len(set(R)) and sg(q,5)%prod(R)==0
-        assert all(p(r) and gcd(r,q*X*D*BAN)==1 for r in R)
+        assert q not in REBATED and all(r not in REBATED and p(r) and gcd(r,q*X*D*BAN)==1 for r in R)
         tree=trees.get(str(q));seen=set()
         if tree is None:w=prod(N(r) for r in R)
         else:
