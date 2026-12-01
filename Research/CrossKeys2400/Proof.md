@@ -76,7 +76,13 @@ The two forced pivots independently leave three and one values. Their joint resi
 
 ## Offline replay
 
-After copying the white-listed files to `Research/CrossKeys2400/`, run from the repository root:
+The [aggregate driver](ScopeDigest.py) recomputes the complete disjoint union against the frozen first-fiber tables. Its [cold receipt](ReplayExactUnion.json) contains **66 added first fibers across four keys**, with no whole key or shard closed. From the repository root run:
+
+```text
+python -I -S -B Research/CrossKeys2400/ScopeDigest.py --repo .
+```
+
+For only the original direct/nested packet family, run:
 
 ```text
 python -I -S -B Research/CrossKeys2400/Verify.py --repo . Research/CrossKeys2400/FiberPacket11x16.json.gz Research/CrossKeys2400/FiberPacket11x18.json.gz Research/CrossKeys2400/FiberSupplement11x18.json.gz Research/CrossKeys2400/Fiber24x11x18.json.gz Research/CrossKeys2400/Fiber22x11x18.json.gz Research/CrossKeys2400/FiberPacket13x4.json.gz Research/CrossKeys2400/FiberPacket11x4.json.gz
