@@ -140,6 +140,32 @@ def analytic_c13(q):
     return dict(excluded=all(x['excluded'] for x in payload),cases=cases,multiplier_cap=max_k,payload=payload)
 
 
+def analytic_c17(q):
+    v.census_squarefree_upgraded(q)
+    from PowerCofactor import A,L,R,K,X,phi
+    cases=[];c=17
+    for h in range(2,6000,2):
+        if R**h*q*X>v.B:break
+        if h<c:continue
+        for d in range(3,h+2,2):
+            if (h+1)%d:continue
+            lo=max(R,v.iroot(q-1,phi(d)))
+            if lo**c*R>A or L*q*K*R**2*lo**(h-c)>v.B:continue
+            hi=min(v.iroot(v.B//(L*q*K*R**2),h-c),v.iroot(A//R,c))
+            cases.append((h,d,lo,hi))
+    assert len(cases)==1 and cases[0][:2]==(28,29)
+    _,d,lo,hi=cases[0]
+    k=((hi+1)**28-1)//q
+    assert lo<=hi and 1<=k<29 and q**5>v.B and (R+1)**28<2*R**28
+    caps=[]
+    for p,n in [(31,27),(3229,12)]:
+        m,roots=lift_general(p,n+1,d,1)
+        assert all(r+m*ceil_div(lo-r,m)>hi for r in roots)
+        caps.append(n)
+    bill=X*q**3//(4*31**caps[0]*3229**caps[1])
+    return dict(excluded=bill>v.B,cases=cases,multiplier_cap=k,caps=caps,floor=len(str(bill))-1)
+
+
 def synthetic(q,scanner):
     _,cases=cutoff_cases(q)
     from PowerCofactor import A,R,P,L,K,X,phi
@@ -181,9 +207,12 @@ def task(key,U,q,scanner,fast_scanner):
     Z=A if ell==269 else C
     if key==(269,11,1):result=analytic(q)
     elif key==(269,13,2):result=analytic_c13(q)
+    elif key==(269,17,1):result=analytic_c17(q)
     elif key==(269,19,1) and fast_scanner is not None:
         groups=[[538,191,419,571,761],[229,457,647,1103]]
         extra=[1217,1483,1559,1597,1787,1901,2053,2129,2243,2281]
+        if U>=1397275056866257127397326:
+            groups[1][-1]=1483;extra=[1217,1103,*[p for p in extra if p not in (1217,1483)]]
         result=fast(Z,ell,power,c,R,U,P,fast_scanner,groups,extra)
     elif key==(269,2,1):result=synthetic(q,scanner)
     elif key==(269,31,2):result=join(Z,ell,c,power,v.ceil_iroot((Z+U**power-1)//U**power,c),root(Z//R**power,c),P)
@@ -198,11 +227,11 @@ def main():
     p.add_argument('threshold',type=int);p.add_argument('scanner',type=Path);p.add_argument('out',type=Path)
     p.add_argument('--workers',type=int,default=3);p.add_argument('--special-only',action='store_true')
     p.add_argument('--fast-join',type=Path);p.add_argument('--exponent',type=int,choices=(581,582),default=582);a=p.parse_args()
-    if a.threshold not in ((8,) if a.exponent==581 else (1,2,3,4,5,8)) or a.special_only: raise SystemExit('Use a supported complete cutoff')
+    if a.threshold not in ((5,8) if a.exponent==581 else (1,2,3,4,5,8)) or a.special_only: raise SystemExit('Use a supported complete cutoff')
     if (a.threshold<8 or a.exponent==581) and not a.fast_join: p.error('--fast-join is required below 8*10^582')
     q=a.threshold*10**a.exponent
     bins=v.census_squarefree_upgraded(q)
-    assert len(bins)==(26 if a.exponent==581 else {1:26,2:25,3:24,4:24,5:24,8:23}[a.threshold]) and {(269,11,1),(269,2,1)}<=bins.keys()
+    assert len(bins)==({5:27,8:26}[a.threshold] if a.exponent==581 else {1:26,2:25,3:24,4:24,5:24,8:23}[a.threshold]) and {(269,11,1),(269,2,1)}<=bins.keys()
     rows=[]
     with ProcessPoolExecutor(max_workers=a.workers) as ex:
         futures=[ex.submit(task,k,U,q,str(a.scanner.resolve(strict=True)),str(a.fast_join.resolve(strict=True)) if a.fast_join else None) for k,U in sorted(bins.items())]
