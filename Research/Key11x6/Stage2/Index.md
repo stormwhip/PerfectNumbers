@@ -3,6 +3,7 @@
 - [Proof and scope](Proof.md), [independent verifier](VerifyStage2.py), and [negative checks](CheckNegativeStage2.py).
 - [Complete f52](F52Complete.json) and [its independent stdlib replay](F52CompleteReplay.json) (mandatory for the seventh closed fiber).
 - [Ten secondary domains receipt](Stage2Replay.json), with inputs [18](F18Split0.json), [22](F22Split0.json), [24](F24Split0.json), [28](F28Split0.json), [36](F36Split0.json), [42](F42Split0.json), [46](F46Split0.json), [52](F52Split0.json), [58](F58Split0.json), and [70](F70Split0.json).
+- [Complete f150 delivery](F150DeliveryPlan.md), [compressed certificate](F150Complete.json.gz), and [one-shot stdlib receipt](F150CompleteReplay.json). Both strict branches close; the union with f52 leaves 33 first fibers.
 - [Three f150 axes receipt](Stage2F150Replay.json), with inputs [has-3 s²](F150Depth3Split0.json), [no-3 x¹](F150Depth3Split1.json), [no-3 x¹s²](F150Depth4Split0.json).
 - [Deeper f150 axes receipt](Deep150Replay.json), for [r⁴](Deep150r4.json), [s¹²](Deep150s12.json).
 - [Deeper f28 axis receipt](Deep28Replay.json), for [q⁴](Deep28.json).
