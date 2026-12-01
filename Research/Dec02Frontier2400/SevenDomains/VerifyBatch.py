@@ -93,7 +93,7 @@ def donor_sets():
     return e, donors, known, BANK, usable
 
 
-def replay(file, domain):
+def replay(file, domain, target_filter=None):
     d=load(file); ck=make_checker(d['ecpp']); used=set(); closed={}
     def proven(p):
         if p>=2**64: used.add(str(p))
@@ -102,6 +102,7 @@ def replay(file, domain):
         witness=s['witness']; roots=s['roots']; edges=s['edges']; head=s['head']
         must(len({tuple(t) for t in s['targets']})==len(s['targets']),'duplicate target under template')
         for tag,h,expected in s['targets']:
+            if target_filter is not None and tag!=target_filter: continue
             key=(tag,h); must(key not in closed,'duplicate closed cell',key)
             rec=domain[tag]
             must(h in rec['ordinary'] or h in rec['Euler'],'outside admissible domain',key)
@@ -116,7 +117,8 @@ def replay(file, domain):
             v=score(st,r,e,head)
             must(v>B and floor10(v)==expected,'non-strict or mismatched bound',key, floor10(v))
             closed[key]=expected
-    must(used==set(d['ecpp']),'unused ECPP chain',used^set(d['ecpp']))
+    if target_filter is None:
+        must(used==set(d['ecpp']),'unused ECPP chain',used^set(d['ecpp']))
     print('PASS',file.name,'templates',len(d['shared']),'new cells',len(closed),'parents covered',len({t for t,_ in closed}),'strict range',sorted(set(closed.values())),flush=True)
     return closed
 

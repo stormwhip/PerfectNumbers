@@ -6,6 +6,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from VerifyCompact import data, verify
 from VerifyBatch import replay
 from DomainCore import HERE, must
+from ShortSplit import replay as replay_nested
 
 
 def main():
@@ -15,11 +16,15 @@ def main():
              'ForestWave4.json.gz','ShortParents.json.gz','ShortDeep.json.gz',
              'AdaptiveShort.json.gz','AdaptiveShort2.json.gz',
              'AdaptiveShort3a.json.gz','AdaptiveShort3b.json.gz','ForestWave5.json.gz',
-             'Euler72.json.gz','OrdinaryShort.json.gz']
+             'Euler72.json.gz','OrdinaryShort.json.gz','ForestWave6.json.gz',
+             'Public66Ordinary.json.gz','Euler66Exact.json.gz','Public72H10.json.gz']
     for name in (sys.argv[1:] or default):
         must(Path(name).name==name,'local receipt basename')
         if name.startswith('Compact'):
             accepted,_=verify(HERE/name,domain)
+        elif name=='Euler66Exact.json.gz':
+            accepted=replay_nested(HERE/name,domain)
+            must(accepted=={('42,2,66',1)},'incomplete new Euler cell')
         else:
             accepted=set(replay(HERE/name,domain))
         must(not accepted&closed,'duplicate cell across receipts',accepted&closed)

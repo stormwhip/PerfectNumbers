@@ -1,5 +1,7 @@
 # Additional witness-grown exact-cell closures
 
+The updated [v2 growth packet](GrowthCertsV2.json) adds two more `v_q=6` exclusions: `(4,12)` at floor 2448 and `(12,10)` at floor 2401, leaving 17 of the 41 post-initial cells (and 17 of the original 45). This is a replacement, not additive to the 22 listed below. Run `python -I -S -B -X int_max_str_digits=0 Research/Dec02Frontier2400/NineteenDomains/VerifyGrow.py GrowthCertsV2.json` from the repository root to replay v2.
+
 This supplement is disjoint from the closed set in [Certificates.json](<Certificates.json>) and uses its exact residual sets. New data: [GrowthCerts.json](<GrowthCerts.json>); cold replay: [VerifyGrow.py](<VerifyGrow.py>). Frozen baseline and proof rules are identical to [Proof.md](<Proof.md>).
 
 | Scope | Initial frozen remainder | Initial packet | Growth supplement | Remaining |

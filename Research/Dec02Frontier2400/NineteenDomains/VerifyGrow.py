@@ -11,8 +11,11 @@ for _n in ('load','HERE','prior30','raw46','base46_primes','verify_cases'):
 
 
 def main():
-    assert __debug__
-    q=load(HERE/'GrowthCerts.json');old=load(HERE/'Certificates.json')
+    if not __debug__: raise SystemExit('Assertions required')
+    # FrozenCore consumes optional --repo before this parser.
+    name=sys.argv[1] if len(sys.argv)>1 else 'GrowthCerts.json'
+    if Path(name).name!=name or len(sys.argv)>2: raise SystemExit('Use one co-located certificate filename')
+    q=load(HERE/name);old=load(HERE/'Certificates.json')
     a=prior30();b=raw46();base46_primes()
     assert q['baseline']==old['baseline']
     for k,d in [(30,a),(46,b)]:

@@ -1,0 +1,186 @@
+{
+  "status": "VERIFIED_CONDITIONAL_PARTIAL",
+  "key": [
+    11,
+    16
+  ],
+  "f": 52,
+  "alpha": 1,
+  "frozen_closed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "new_excluded": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "remaining": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+  ],
+  "new_complete_fibers": [],
+  "results": {
+    "Partial52.py": {
+      "script_sha256": "de5a21e68d24637358baa6921f12c38e666613c57e18c4e1b8ceaea2dd3f6fe4",
+      "result": {
+        "status": "VERIFIED_CONDITIONAL_PARTIAL",
+        "key": [
+          11,
+          16
+        ],
+        "f": 52,
+        "alpha": 1,
+        "added": [
+          12,
+          13,
+          14,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51
+        ],
+        "old_i": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "remaining": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "new_complete_fibers": [],
+        "min_floor": 2405,
+        "low_floors": {
+          "12": 2440,
+          "13": 2423,
+          "14": 2406
+        },
+        "frozen_v2_sha256": "f392b4d02bca875bfe0b2b344a76aff0e4ea075b05bac478d5abc15cb3da585d"
+      }
+    },
+    "Partial52Deep.py": {
+      "script_sha256": "1cbc484acfadd1b5f3daa6c7c005606c2cd9f1415585d7621d6e79ebf7d32b98",
+      "result": {
+        "status": "VERIFIED_CONDITIONAL_PARTIAL",
+        "key": [
+          11,
+          16
+        ],
+        "f": 52,
+        "alpha": 1,
+        "added": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "new_complete_fibers": [],
+        "nonsupplier_primes": 22,
+        "multiplier": 51859668328981017239326372804480905616273245165114711451477938309773149644113204050839105344624177009387377353203816966698426909225506546879289,
+        "floors": {
+          "12": 2531,
+          "13": 2514,
+          "14": 2498,
+          "15": 2481,
+          "16": 2464,
+          "17": 2447,
+          "18": 2431,
+          "19": 2414
+        },
+        "frozen_v2_sha256": "f392b4d02bca875bfe0b2b344a76aff0e4ea075b05bac478d5abc15cb3da585d",
+        "price_packet_sha256": "458e2b685a3097e9788f1acfabe4df461ad63ff2c177d7d8fc1a8fc9ba23a6ac"
+      }
+    }
+  },
+  "seconds": 33.187
+}

@@ -14,11 +14,12 @@ The [first four waves](NextWaves.md) prove 97 strict exact cell exclusions from 
 | [ForestWave5](ForestWave5.json.gz) | 40 | 20 | 2462–4206 | `e3199e7eba511a08b60e6154d4e8dd5c40281cab15f0270a531d0c66ae3e6ed3` |
 | [Euler72](Euler72.json.gz) | 1 | 1 (`42,2,72`, h=1) | 2453 | `f5908cd17bbdd01cba6ae901ce75e0922d77fdadbf7ad701f3d2b18197c95517` |
 | [OrdinaryShort](OrdinaryShort.json.gz) | 3 | 2 | 2450–2496 | `fb5f00ad5e162d6e1f37e06be397cb712038505bca17cdec7730f85e34990849` |
+| [ForestWave6](ForestWave6.json.gz) | 48 | 15 | 2498–4026 | `0f169d0cb14023ea671f1566deccd642347ad600992f285ffa3a895610123fd6` |
 
 As explained for [the earlier forest wave](ForestProof.md), forest edges are hints unless activated by actual divisibility. Cold replay authenticates every vertex, its ownership, the finite head and tail, exact row capacities, abundance-proved absences and all possible Euler placements.
 
 ```powershell
-python -I -S -B -X int_max_str_digits=0 Research/Dec02Frontier2400/SevenDomains/ReplayAll.py ForestWave2.json.gz ForestWave3a.json.gz CompactAtom.json.gz ForestWave4.json.gz ShortParents.json.gz ShortDeep.json.gz AdaptiveShort.json.gz AdaptiveShort2.json.gz AdaptiveShort3a.json.gz AdaptiveShort3b.json.gz ForestWave5.json.gz Euler72.json.gz OrdinaryShort.json.gz
+python -I -S -B -X int_max_str_digits=0 Research/Dec02Frontier2400/SevenDomains/ReplayAll.py ForestWave2.json.gz ForestWave3a.json.gz CompactAtom.json.gz ForestWave4.json.gz ShortParents.json.gz ShortDeep.json.gz AdaptiveShort.json.gz AdaptiveShort2.json.gz AdaptiveShort3a.json.gz AdaptiveShort3b.json.gz ForestWave5.json.gz Euler72.json.gz OrdinaryShort.json.gz ForestWave6.json.gz
 ```
 
-Through `OrdinaryShort`, the disjoint packets give **211** excluded and **858** retained (782 ordinary, 76 Euler), with zero full parents excluded. The targeted parents have only `{1,12,16}` (`42,2,66`) and `{2,6,10,18}` (`42,2,72`) left, from their initial 23 and 25 respectively. Newly expanded children are not part of the baseline's 154 already explicit obligations.
+Through `ForestWave6`, the disjoint packets give **259** excluded and **810** retained (740 ordinary, 70 Euler), with zero full parents excluded. The targeted parents have only `{1,12,16}` (`42,2,66`) and `{2,6,10,18}` (`42,2,72`) left, from their initial 23 and 25 respectively. Newly expanded children are not part of the baseline's 154 already explicit obligations.

@@ -9,8 +9,9 @@ Frozen `main`: `b432094fc9f9811f2a35c4e36bad1884f19ba519`. Canonical support ord
 | `(11,16)` | [`16,46,60`](FiberPacket11x16.json.gz) | 29/47 → 32/47 | 15 |
 | `(11,18)` | [`25,33,40`](FiberPacket11x18.json.gz), [`16,17,26,28,52`](FiberSupplement11x18.json.gz) | 16/37 → 24/37 | 13 |
 | `(13,4)` | [`85,102,128,142,148,185,186,196,226,228,240`](FiberPacket13x4.json.gz) | 28/122 → 39/122 | 83 |
+| `(11,4)` | [36 zero-edge fibers](FiberPacket11x4.json.gz) | 42/211 → 78/211 | 133 |
 
-[Shortest-key replay](ReplayShortest.json) records the first two packets. The [supplemental replay](ReplaySupplement11x18.json) checks the two disjoint packets at `(11,18)` and derives the joint remaining list. Old coverage is reconstructed from the frozen original [forest ledger](../AstraFinalAfternoon2400/ElevenThirteen/ForestCoverage.json) and separately accepted nested fibers: `(11,16)` has `{10,13,25,26}`, `(11,18)` has `{9}`. The historical `(11,16)` `f60` full-fiber claim was withdrawn; only its audited v2 partial slices are used below. New complete fibers are disjoint from the published complete sets.
+[Shortest-key replay](ReplayShortest.json) records the first two packets. The [supplemental replay](ReplaySupplement11x18.json) checks the two disjoint packets at `(11,18)` and derives the joint remaining list. The [larger-key receipt](ReplayLarge.json) records the `(13,4)` and `(11,4)` joint cold run (1218.235 s), with tightest floors 2420 and 2401 respectively. Old coverage is reconstructed from the frozen original [forest ledger](../AstraFinalAfternoon2400/ElevenThirteen/ForestCoverage.json) and separately accepted nested fibers: `(11,16)` has `{10,13,25,26}`, `(11,18)` has `{9}`. The historical `(11,16)` `f60` full-fiber claim was withdrawn; only its audited v2 partial slices are used below. New complete fibers are disjoint from the published complete sets.
 
 ### Zero-edge and nested terminals
 
@@ -36,12 +37,20 @@ Set `t=50544702849929377=σ(11^16)`, `f=60`, and `A=σ(t^60)`. The repaired froz
 2. If `e|A`, then `A/e≡−A mod t^i`, so `A/e≥r_i`, where `r_i=(-A) mod t^i=t^i−σ(t^(i−1))>0`. Hence `A≥Q_i r_i`. The verifier checks `Q_i r_i>A` for all 24 missing `i`. Therefore `gcd(e,XD)=1` (here `D=A` and `X=11^16 t^60`).
 3. It follows that `N≥X D e≥X D Q_i>10^2400`. The new range has minimum decimal floor 2622. The checker actually cold-runs the frozen v2 script when replaying this method, and reports the SHA-256 of its v2 data. This is not the withdrawn v1 argument.
 
+### Faster `(11,4)` replay alternative
+
+The [27-fiber fast subset](FiberPacket11x4Fast.json.gz) uses only roots of at most 390 decimal digits, is 193,100 bytes, and [cold-replays](Replay11x4Fast.json) in 47.093 seconds with tightest floor 2401. Use it **instead of**, never in addition to, the full 36-fiber packet. This alternative alone gives 69/211 covered, 142 remaining; the full packet gives 78/211, 133 remaining.
+
+### Separate partial `(11,16):52` supplement
+
+The same quotient residue excludes overlap of the external Euler prime with `XD` in the high valuation range for `f52`. Using two small forced ordinary roots, `38903` and `987391`, adds enough guaranteed mass to exclude `α=1, i=36..51` at minimum floor 2405. For every explicitly charged outgoing sum its full value lies below the Euler-prime lower bound; the power-only tail uses no sigma charge. Thus the Euler prime is not charged twice. A second calculation multiplies the frozen supply-price bound by a disjoint minimum mass from the same two roots; a deeper 22-prime forest extends the low interval to `i=12..19`. The [combined partial receipt](ReplayPartial52Union.json) records 24 new exclusions, with `α=1, i=20..35` still open. The two proofs overlap on `i=12,13,14`, which are counted once. This is not a complete fiber. Run `python -I -S -B Research/CrossKeys2400/Partial52Union.py --repo .` to replay it.
+
 ## Offline replay
 
 After copying the white-listed files to `Research/CrossKeys2400/`, run from the repository root:
 
 ```text
-python -I -S -B Research/CrossKeys2400/Verify.py --repo . Research/CrossKeys2400/FiberPacket11x16.json.gz Research/CrossKeys2400/FiberPacket11x18.json.gz Research/CrossKeys2400/FiberSupplement11x18.json.gz Research/CrossKeys2400/FiberPacket13x4.json.gz
+python -I -S -B Research/CrossKeys2400/Verify.py --repo . Research/CrossKeys2400/FiberPacket11x16.json.gz Research/CrossKeys2400/FiberPacket11x18.json.gz Research/CrossKeys2400/FiberSupplement11x18.json.gz Research/CrossKeys2400/FiberPacket13x4.json.gz Research/CrossKeys2400/FiberPacket11x4.json.gz
 ```
 
 `--output` requests an optional JSON replay receipt in the verifier directory. Multiple disjoint packets for the same key may be passed; duplicate `(key,f)` claims are rejected. Every used large prime has an inline PARI-generated ECPP chain independently replayed by the frozen affine and projective implementations; 64-bit primes use deterministic bases. The verifier never queries FactorDB or runs PARI. Discovery consisted of trialing 302 exact cyclotomic blocks for four keys against public hints, checking exact divisibility, then certifying only winning roots; public labels are not evidence.
