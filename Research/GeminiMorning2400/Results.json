@@ -1,0 +1,149 @@
+{
+  "baseline_sha": "2a10c059d60077117179e37ff3af6bb1f29d7b68",
+  "pr23_merge_sha": "78de878afb0e662e209ad4ee141e65278a42f50e",
+  "pr23_ci_replay_run": "46538774233",
+  "branch": "research/gemini-morning-2400-20261201",
+  "global_ledger": {
+    "status": "INCOMPLETE_FRONTIER",
+    "formal_main_note": "Main formal ledger records 43 keys prior to final PR #23 audit sign-off; PR #23 merged and passed 5/5 independent CI replay (42 keys, (11,48) replayed).",
+    "total_shards": 3072,
+    "closed_shards": 3037,
+    "open_shards": 35,
+    "distinct_keys": 42,
+    "singleton_shards": 29,
+    "shard_key_edges": 45,
+    "delta_full_keys": 0,
+    "delta_closed_shards": 0,
+    "new_full_keys": [],
+    "new_closed_shards": []
+  },
+  "results": [
+    {
+      "key": "(11,6)",
+      "status": "VERIFIED_CONDITIONAL",
+      "shard": "P11_I00002",
+      "pivot": 45319,
+      "domain_size": 98,
+      "tail": 514,
+      "closed_before": 21,
+      "new_closed_fibers": 36,
+      "new_single_fibers": 30,
+      "new_split_fibers": [120, 138, 180, 190, 192, 198],
+      "closed_after": 57,
+      "remaining_before": 77,
+      "remaining_after": 41,
+      "prime_bank": {
+        "ecpp": 28,
+        "pocklington": 3,
+        "file": "Research/GeminiMorning2400/Key11x6/Certs/PrimeBank11x6.json"
+      },
+      "summary_file": "Research/GeminiMorning2400/Key11x6/Summary11x6.json",
+      "verifier": "Research/GeminiMorning2400/Key11x6/Verify11x6.py"
+    },
+    {
+      "name": "Generalized Shared Subtree Certificate Batch Transfer Engine & 42-Key Cyclotomic Atlas",
+      "status": "PROVED_GENERAL_LEMMA",
+      "multi_key_open_shards_mapped": 6,
+      "open_keys_scanned": 42,
+      "verified_benchmarks": {
+        "benchmark_A_root_promotion_ablation": "(7,12) 42,10,2|12: promote floor 2503 (prom=[13]) vs naive-delete 2502 (+1d), and +104d over bare 2399 with exact abundancy ban",
+        "benchmark_B_cross_key_11x48_to_11x6": "Slim/F2 root-43 (3994 edges) -> bare (11,6) +193d, f14 +194d (prom=[61]), f38 +214d (prom=[79]), f228 +193d",
+        "benchmark_C_cross_root_11_to_19_P19_I00000": "Slim/F2 internal node 127 (105 edges, Phi_3(19)=3*127) -> all 5 keys (19,{2,8,14,20,32}), gains +18..+20d",
+        "benchmark_D_cross_root_11_to_19_P19_I00001": "Slim/F2 internal node 151 (84 edges, Phi_5(19)=151*911) -> both keys (19,{4,14}), gains +6d"
+      },
+      "atlas_file": "Research/GeminiMorning2400/SharedSubtree/CrossKeyAtlas.json",
+      "verifier": "Research/GeminiMorning2400/SharedSubtree/SharedSubtreeEngine.py"
+    },
+    {
+      "key": "(7,12)",
+      "status": "VERIFIED_CONDITIONAL",
+      "shard": "P7_I00005",
+      "origin_parents": 514,
+      "parents_before": 58,
+      "parents_after": 55,
+      "newly_closed_parents": ["12,2,78", "42,10,88", "42,2,88"],
+      "cells_before": 304,
+      "cells_after": 176,
+      "net_new_exact_cells": 128,
+      "dual_engine_verified": true,
+      "certificates": {
+        "Shared42x10h22.json": {"cells_closed": 7, "floors": "2425..2459"},
+        "Shared42x10h12.json": {"cells_closed": 15, "floors": "2404..2503", "promoted": 3},
+        "Shared42x10h6.json": {"cells_closed": 14, "floors": "2405..2482", "promoted": 3},
+        "Shared42x10h8.json": {"cells_closed": 14, "floors": "2406..2461", "promoted": 4, "absent": [5, 11, 13]},
+        "Accepted42x10x2x8.json": {"cells_closed": 1, "floor": 2400, "absent": [5, 11, 17, 29, 31, 37, 41]},
+        "Accepted12x2x78x4.json": {"cells_closed": 1, "floor": 2412},
+        "Split12x2x78x10.json": {"cells_closed": 1, "closes_parent": "12,2,78", "split_pivot": 7889257, "pocklington_83d_prime_s12": true, "absent": [5, 11, 17]},
+        "BatchSweep7x12.json": {"cells_closed": 75, "closes_parents": ["42,10,88", "42,2,88"], "method": "automatic exact integer abundancy bans + compact witnesses"}
+      },
+      "prime_bank": {
+        "ecpp": 101,
+        "pocklington": 9,
+        "file": "Research/GeminiMorning2400/Key7x12/Certs/PrimeBank7x12.json"
+      },
+      "residual_file": "Research/GeminiMorning2400/Key7x12/Residual4.json",
+      "verifier": "Research/GeminiMorning2400/Key7x12/Verify7x12.py"
+    },
+    {
+      "key": "(31,268)",
+      "status": "VERIFIED_CONDITIONAL",
+      "shard": "P31_I00055",
+      "layer_1_9": {
+        "status": "VERIFIED_CONDITIONAL",
+        "promoted_from": "CANDIDATE",
+        "windows": 125100,
+        "direct_tests": 658747,
+        "exact_box_windows": 19435,
+        "affine_boxes": 48420795,
+        "affine_trials": 803738307,
+        "affine_empty": 865211,
+        "unresolved": 0,
+        "high_dual_pos_before_1_10": {"5": 15, "9": 1, "13": 1},
+        "high_dual_pos_after_1_9": {"5": 7, "9": 1, "13": 1},
+        "axis_31_open": {"5": [1, 2, 3, 4, 5, 6, 7, 8, 9], "9+": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]},
+        "axis_3229_open": {"5": [1, 2, 3, 4], "9+": [1, 2, 3]},
+        "origin_large_q_cut": 49,
+        "origin_alpha_le_pre_origin5": 121
+      },
+      "squarefree_cofactor_completion_lemma": {
+        "status": "PROVED_GENERAL_LEMMA",
+        "q_cutoff_before": "10^592",
+        "q_cutoff_after": "10^586",
+        "bins": 17,
+        "total_candidates": 17177794,
+        "total_tested": 1676,
+        "hits": 0,
+        "alpha1_positive_before": 24346,
+        "alpha1_positive_after": 24147,
+        "alpha1_positive_eliminated": 199
+      },
+      "summary_file": "Research/GeminiMorning2400/Key31x268/Summary31x268.json",
+      "verifier": "Research/GeminiMorning2400/Key31x268/Verify31x268.py"
+    },
+    {
+      "name": "Quadratic-Nonresidue Reflux Obstruction Theorem & (13,618) Deterministic Roughness R=2*10^9",
+      "status": "PROVED_GENERAL_LEMMA",
+      "qr_reflux_obstruction": {
+        "hypothesis": "p == 3 (mod 4) prime, e even, d > 1 odd, Z = Phi_d(p), Z = q*k^2",
+        "conclusion": "s = v_p(q + 1) = 0 identically => m = (q + 1)/2 >= (a_Z + 1)/2 with zero enumeration",
+        "open_keys_audited": 7,
+        "key_3_856_min_m": 50048800858,
+        "key_3_856_coprime_floor": 827,
+        "sharpness_counterexamples": ["p=13, q=181 (p == 1 mod 4)", "r=37, q=73, Z=73*37^2=99937 (Wieferich square overlap)"]
+      },
+      "key_13_618_roughness": {
+        "status": "VERIFIED_CONDITIONAL",
+        "R_before": 200000000,
+        "R_after": 2000000000,
+        "exact_primes_tested": 141060,
+        "hits": 0,
+        "unconditional_floor_before": 1385,
+        "unconditional_floor_after": 1386
+      },
+      "results_file": "Research/GeminiMorning2400/Theory/TheoryResults.json",
+      "verifier": "Research/GeminiMorning2400/Theory/GeneralBounds.py"
+    }
+  ],
+  "unified_verifier": "Research/GeminiMorning2400/Verify.py",
+  "open_frontier": "Research/GeminiMorning2400/OpenFrontier.json"
+}
