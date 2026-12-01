@@ -9,3 +9,11 @@ python -I -S -B -X int_max_str_digits=0 Research/Dec02Frontier2400/VerifyReserve
 ```
 
 On the overnight machine, the capacity pass took about 4 hours 18 minutes with five workers. `--consequences-only` verifies the axis, origin estimate and high-exponent grid conditional on that completed capacity lemma; it deliberately does not replay the capacity work.
+
+## Exact residual exponent 9
+
+The [residual verifier](VerifyReserve8Nine.py) rederives the only surviving coordinate `(1,1)`. The inherited net tax excludes all `q>10^8`; exhaustive odd multiplier, ban and deterministic prime checks then leave only `q=21821581`. It lies below both rough blocks. Four ordinary output primes, chosen outside the already charged rows, give a strict floor of **2415** without charging the tax a second time. Thus no doubly positive Euler exponent `α≥9` remains; the three exponent-5 coordinates are not affected.
+
+```sh
+python -I -S -B -X int_max_str_digits=0 Research/Dec02Frontier2400/VerifyReserve8Nine.py
+```

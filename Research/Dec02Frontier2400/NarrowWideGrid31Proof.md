@@ -12,3 +12,5 @@ python -I -S -B VerifyNarrowWideGrid.py --band third --scanner /tmp/PNGridPrefil
 ```
 
 Without `--scanner`, the same enumeration runs with standard-library integers. The compiled sieve implements the same exact necessary conditions with a separately built segmented progression bitmap and GMP modular exponentiation; the Python verifier rechecks every surviving progression point with the same frozen order condition in either mode.
+
+At the [stronger `5·10^581` cutoff](Scaled31Factor05Proof.md), the fourth band `[10000000,20000000)` contributes ten additional disjoint complete coordinates, leaving **23,920**. Replay with `--band fourth` using the same compiled scanner; see the [exact fourth-band report](NarrowWideGrid31Fourth.json).
