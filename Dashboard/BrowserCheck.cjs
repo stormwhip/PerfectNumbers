@@ -39,19 +39,6 @@ async function review(browser, width, height) {
   assert.equal(await page.locator(".model-row").count(), snapshot.contributors.length);
   assert.match(await page.locator("#metrics").innerText(), new RegExp(snapshot.closed.toLocaleString("zh-CN")));
   await page.screenshot({path: path.join(output, width + "x" + height + ".png"), fullPage: true});
-  if (process.env.DASHBOARD_REVIEW_PREVIEW === "1" && (width === 1440 || width === 390)) {
-    const image = await page.screenshot({type: "jpeg", quality: 34});
-    console.log("DASHBOARD_PREVIEW_" + width + " " + image.toString("base64"));
-    if (width === 1440) {
-      await page.locator("#trajectory").scrollIntoViewIfNeeded();
-      const charts = await page.screenshot({type: "jpeg", quality: 34});
-      console.log("DASHBOARD_PREVIEW_CHARTS " + charts.toString("base64"));
-      await page.locator("#frontier-title").scrollIntoViewIfNeeded();
-      const frontier = await page.screenshot({type: "jpeg", quality: 34});
-      console.log("DASHBOARD_PREVIEW_FRONTIER " + frontier.toString("base64"));
-      await page.evaluate(() => scrollTo(0, 0));
-    }
-  }
 
   const initialPath = await page.locator("#closed-plot .chart-line").getAttribute("d");
   const recent = page.getByRole("button", {name: "24 小时"});
