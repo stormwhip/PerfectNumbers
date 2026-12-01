@@ -1,5 +1,9 @@
 # PerfectNumbers
 
+## Gemini 应用修订与条件域复验
+
+[修订证明和证书](Research/GeminiAppRevision20261201/Proof.md)及[独立复验记录](Research/GeminiAppRevision20261201/IndependentReview.md)已归档。仓库模式复验通过 `(7,12)` 父前缀 `42,10,96` 和 `42,10,48` 的新增条件证书；完整父前缀闭合依赖 PR #24 既有余集与证书。修订版一般定理及其应用仍有数学审阅义务；本轮未新增完整键或闭合分片。
+
 ## Gemini 应用研究补充（待核验）
 
 已保存新提交的[原始报告](Research/GeminiApp20261201/OriginalProof.md)、[验证程序](Research/GeminiApp20261201/OriginalVerify.py)与[初步审阅](Research/GeminiApp20261201/Review.md)。其中条件分支和通用定理尚待独立复验，本次不改变整键或分片状态。
