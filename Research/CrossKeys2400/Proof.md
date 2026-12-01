@@ -76,7 +76,7 @@ The two forced pivots independently leave three and one values. Their joint resi
 
 ## Offline replay
 
-The [aggregate driver](ScopeDigest.py) recomputes the complete disjoint union against the frozen first-fiber tables. The [66-fiber cold receipt](ReplayExactUnion.json) plus the disjoint [f12](ReplayFull12x11x18.json), [f4](ReplayFull04x11x18.json) and [f5](ReplayFull05x11x18.json) receipts cover **69 added first fibers across four keys**, with no whole key or shard closed. The current driver includes these additional fibers; the 66-fiber receipt records the earlier run. From the repository root run:
+The [aggregate driver](ScopeDigest.py) recomputes the complete disjoint union against the frozen first-fiber tables. The [66-fiber cold receipt](ReplayExactUnion.json) plus the disjoint [f12](ReplayFull12x11x18.json), [f4](ReplayFull04x11x18.json) and [f5](ReplayFull05x11x18.json) receipts cover **69 added first fibers across four keys**, with no whole key or shard closed. The current driver includes these additional fibers; the 66-fiber receipt records the earlier run. Separately, [the partial replay](ReplayPartial08And30x11x18.json) verifies 21/23 cases at [`f=8`](Fiber08Partial11x18.json.gz), leaving `{1,4}`, and 26/32 at [`f=30`](Fiber30Partial11x18.json.gz), leaving `{4,6,22,24,46,60}`. Neither adds a complete fiber; `(11,18)` still has first values `{1,2,8,30}` open. From the repository root run:
 
 ```text
 python -I -S -B Research/CrossKeys2400/ScopeDigest.py --repo .
