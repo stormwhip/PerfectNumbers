@@ -1,0 +1,120 @@
+{
+  "key": [
+    11,
+    6
+  ],
+  "prior_complete_fibers": 63,
+  "new_complete_fibers": [
+    82
+  ],
+  "updated_open_fibers": [
+    2,
+    4,
+    10,
+    12,
+    16,
+    18,
+    22,
+    24,
+    28,
+    30,
+    36,
+    40,
+    42,
+    46,
+    52,
+    58,
+    60,
+    66,
+    70,
+    78,
+    96,
+    102,
+    106,
+    112,
+    130,
+    136,
+    148,
+    150,
+    156,
+    162,
+    166,
+    172,
+    178,
+    196
+  ],
+  "whole_key_closed": false,
+  "seconds": 5.25,
+  "results": [
+    {
+      "file": "F82Complete.json",
+      "sha256": "31fc111720e713c0ec96f6458e061a9c2a8cbc4d99d52addf8d09f0df1b80c19",
+      "rows": [
+        [
+          11,
+          6
+        ],
+        [
+          45319,
+          82
+        ]
+      ],
+      "present": [],
+      "absent": [],
+      "status": "VERIFIED_COMPLETE_FIBER",
+      "replay": {
+        "split": 45198789162302813761644928078943703329,
+        "domain": [
+          1,
+          2,
+          4,
+          5,
+          9,
+          10,
+          12,
+          14,
+          16,
+          18,
+          21,
+          22
+        ],
+        "size_tail": 45,
+        "aux_closed": 2,
+        "aux_floor_min": 2446,
+        "children": {
+          "1": {
+            "abundancy_contradiction": true
+          },
+          "2": {
+            "floor": 2403
+          },
+          "4": {
+            "floor": 2440
+          },
+          "5": {
+            "abundancy_contradiction": true
+          },
+          "9": {
+            "abundancy_contradiction": true
+          },
+          "10": {
+            "floor": 2406
+          },
+          "12": {
+            "floor": 2410
+          },
+          "14": {
+            "floor": 2411
+          },
+          "16": {
+            "floor": 2455
+          },
+          "18": {
+            "floor": 2455
+          }
+        },
+        "open": []
+      }
+    }
+  ]
+}
