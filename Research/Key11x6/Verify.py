@@ -16,7 +16,10 @@ def bind(repo):
         sys.path.insert(0,str(p))
     import Compose as C
     import Verify11x6 as V
-    import PrimeCheck
+    from importlib.util import spec_from_file_location,module_from_spec
+    spec=spec_from_file_location('FrozenProjectivePrimeCheck',R/'NightSevenForest/Release/PrimeCheck.py')
+    PrimeCheck=module_from_spec(spec)
+    spec.loader.exec_module(PrimeCheck)
 
 sys.set_int_max_str_digits(0)
 DEAD=float('inf')
@@ -129,7 +132,8 @@ class Verify:
         C.validate_forest(st,rr,edges,hd,checked)
         assert V.validate_shape(v,rr,edges,hd)
         d={}; ff=C.Forest(st,rr,edges,hd)
-        val=ff.lower()[0]; val2=V.forest_lower_indep(v,rr,dict(edges),hd,record=d)
+        val=ff.lower()[0]; tick()
+        val2=V.forest_lower_indep(v,rr,dict(edges),hd,record=d); tick()
         assert val==val2 and floor(val)==cert['floor']
         if pivot is None: return val
         assert pivot in rr and (D%pivot==0 or pivot in pr)
@@ -188,7 +192,7 @@ class Verify:
 def main():
     global DEAD
     if not __debug__:
-        raise SystemExit('Proof verification requires assertions; do not run with -O')
+        raise SystemExit('verification requires assertions; remove -O and -OO')
     a=argparse.ArgumentParser(description=__doc__)
     a.add_argument('cert',nargs='*',type=Path)
     a.add_argument('--repo',type=Path,default=H.parents[1])
@@ -196,6 +200,7 @@ def main():
     a.add_argument('--deadline',type=datetime.fromisoformat)
     a.add_argument('--partial',action='store_true')
     a.add_argument('--gmp',action='store_true')
+    a.add_argument('--ablate32',action='store_true')
     a.add_argument('--output',type=Path)
     a=a.parse_args()
     DEAD=time.time()+a.seconds
@@ -204,7 +209,7 @@ def main():
         DEAD=min(DEAD,a.deadline.timestamp())
     bind(a.repo)
     if a.gmp: enable_gmp()
-    if not a.cert: a.cert=sorted(H.glob('Fiber*.json'))
+    if not a.cert: a.cert=sorted(p for p in H.glob('Fiber*.json') if p.stem[5:].isdigit())
     assert a.cert,'missing certificate(s)'
     results=[]
     t=time.monotonic()
@@ -216,8 +221,9 @@ def main():
     cert_dir=R/'GeminiMorning2400/Key11x6/Certs'
     newer={int(f) for fn in ('SingleFibers11x6','SplitFibers11x6') for f in json.loads((cert_dir/(fn+'.json')).read_bytes())}
     remaining=set(fs[0])-set(f0['accepted'])-newer
+    assert len(f0['accepted'])==21 and len(newer)==36 and not set(f0['accepted'])&newer
     assert len(remaining)==41 and remaining==set(s['remaining_fibers'])
-    # These directories contain no complete f-fiber for this key; f=196 has a narrower existing condition.
+    # The application revision adds narrower f=196 conditions, not complete fibers.
     for p in a.cert:
         assert p.resolve().parent==H
         raw=p.read_bytes(); d=json.loads(raw)
@@ -231,11 +237,20 @@ def main():
         proof=v.verify(rows,pr,ab,d['proof'],allow_partial=a.partial)
         result={'f':rows[1][1],'status':'PARTIAL_DOMAIN' if proof.get('open') else ('HYPOTHESIS_BRANCH' if pr or ab else 'VERIFIED_CONDITIONAL'),
                 'present':pr,'absent':ab,'cert':p.name,'sha256':hashlib.sha256(raw).hexdigest(),'replay':proof}
+        if a.ablate32 and rows[1][1]==32 and not pr and not ab:
+            full_cert=d['proof']; assert full_cert['method']=='forest'
+            r=max(full_cert['roots']); assert r in {int(x) for x in d['ecpp']}
+            assert all(z!=r for _,z in full_cert['owners'])  # the root is a leaf
+            bare=dict(full_cert,roots=[z for z in full_cert['roots'] if z!=r],floor=2206)
+            assert state(rows,(),())[2]%r==0
+            assert v.forest(rows,(),(),bare)<=B
+            result['ablation']={'removed_root':r,'same_owner_edges':len(bare['owners']),'floor_without':2206,'floor_with':proof['floor']}
         print(p.name,result['status'],proof.get('open',[]),flush=True)
         results.append(result)
     full=sorted({r['f'] for r in results if r['status']=='VERIFIED_CONDITIONAL'})
     if a.output:
         assert a.output.resolve().parent==H
+        assert a.output.resolve() not in {p.resolve() for p in a.cert}
         a.output.write_text(json.dumps({'key':[11,6],'first_domain':98,'frozen_fibers_closed':57,'new_complete_fibers':full,'updated_residual_count':41-len(full),'updated_residual':sorted(remaining-set(full)),'full_key':False,'closed_shards':0,'seconds':round(time.monotonic()-t,3),'records':results},indent=2)+'\n',encoding='utf8')
 
 if __name__=='__main__':main()

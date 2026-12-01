@@ -1,0 +1,115 @@
+{
+  "key": [
+    11,
+    6
+  ],
+  "first_domain": 98,
+  "frozen_fibers_closed": 57,
+  "new_complete_fibers": [
+    32,
+    72,
+    100,
+    108,
+    126
+  ],
+  "updated_residual_count": 36,
+  "updated_residual": [
+    2,
+    4,
+    10,
+    12,
+    16,
+    18,
+    22,
+    24,
+    28,
+    30,
+    36,
+    40,
+    42,
+    46,
+    52,
+    58,
+    60,
+    66,
+    70,
+    78,
+    82,
+    88,
+    96,
+    102,
+    106,
+    112,
+    130,
+    136,
+    148,
+    150,
+    156,
+    162,
+    166,
+    172,
+    178,
+    196
+  ],
+  "full_key": false,
+  "closed_shards": 0,
+  "seconds": 616.906,
+  "records": [
+    {
+      "f": 32,
+      "status": "VERIFIED_CONDITIONAL",
+      "present": [],
+      "absent": [],
+      "cert": "Fiber32.json",
+      "sha256": "2f24f54f62249f4b0df54ea1bbaa12357366e5d3c12d813ff31756e86b56dfbb",
+      "replay": {
+        "floor": 2439
+      }
+    },
+    {
+      "f": 72,
+      "status": "VERIFIED_CONDITIONAL",
+      "present": [],
+      "absent": [],
+      "cert": "Fiber72.json",
+      "sha256": "f32f9c4992a895a6f4b40091614057aa01a27f5c065b478792387c9db0d3fc32",
+      "replay": {
+        "floor": 2654
+      }
+    },
+    {
+      "f": 100,
+      "status": "VERIFIED_CONDITIONAL",
+      "present": [],
+      "absent": [],
+      "cert": "Fiber100.json",
+      "sha256": "1e77018099a01c34e3e31d3a3d9f3be7d8fb8188a456f7b85251bf96ee0dfaed",
+      "replay": {
+        "floor": 2924
+      }
+    },
+    {
+      "f": 108,
+      "status": "VERIFIED_CONDITIONAL",
+      "present": [],
+      "absent": [],
+      "cert": "Fiber108.json",
+      "sha256": "be0891e07708986bdbc6b689d4ded7f0d6957aa52c9da9e8f7a3edc966ac54c5",
+      "replay": {
+        "floor": 2596
+      }
+    },
+    {
+      "f": 126,
+      "status": "VERIFIED_CONDITIONAL",
+      "present": [],
+      "absent": [],
+      "cert": "Fiber126.json",
+      "sha256": "0e1cdce5c5c56d60679a642681e67ed2be8f42effcc02061a184e85934da60af",
+      "replay": {
+        "floor": 2928
+      }
+    }
+  ],
+  "timing_note": "Sum of the independent one-fiber and four-fiber standard-library cold runs, not a single invocation."
+}

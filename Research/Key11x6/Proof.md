@@ -12,12 +12,29 @@ The forest directly prices the exact rows `(11,6),(45319,32)` without extra divi
 10747654374769561327573950571240250329648334218731909062543061072893440555818271
 ```
 
-The verifier recomputes its divisibility of the forced divisor, checks prime certificates offline, and evaluates the forest independently with the frozen Compose implementation and the GeminiMorning integer recurrence. The two implementations share the certificate data and frozen primality banks; the recurrence results must agree as exact integers, not just their digit counts. PARI was used to discover primality certificates, but is not required or loaded by the verifier.
+The verifier recomputes its divisibility of the forced divisor, checks prime certificates offline, and evaluates the forest independently with the frozen Compose implementation and the GeminiMorning integer recurrence. The two implementations share the certificate data and frozen primality banks; the recurrence results must agree as exact integers, not just their digit counts. The new 11-level ECPP chain was also checked using the frozen projective verifier; its terminal prime is `2031808546519`. PARI was used to discover the chain but is not required or loaded by the verifier.
+
+## Four zero-edge fibers — verified
+
+The same strategy yields proofs with no owner edges: use the largest certified compulsory root alone, or a handful of certified roots when the single root is narrowly insufficient. An independent standard-library cold replay of all four took 135.484 s. See the [combined byte-hash-checked receipt](CombinedReplay.json) for this batch and `f=32`.
+
+| Exact fiber | Largest root digits | Roots | Owner edges | Exact floor |
+|---:|---:|---:|---:|---:|
+| [72](Fiber72.json) | 283 | 1 | 0 | 2654 |
+| [100](Fiber100.json) | 415 | 1 | 0 | 2924 |
+| [108](Fiber108.json) | 462 | 6 | 0 | 2596 |
+| [126](Fiber126.json) | 583 | 1 | 0 | 2928 |
+
+The full batch gives **62/98 closed, 36 remaining** (five new fibers against the freeze). There are still zero new full keys and zero newly closed shards. For comparison, the 394-digit factor of `f=88` has the admissible Euler exponent 1; its size alone does not give the needed gain. The controlling quantity is the least admissible exponent and the surviving outgoing factor, not just the digit count of the factor.
+
+## Separate `f=150` no-3 subdomain
+
+Here `3 ∤ N` is an additional hypothesis, not a universal consequence of the key. The forced pivot is `171318777253101916830673`; a FactorDB query on `σ(45319^150)` supplied a discovery hint, but the offline verifier checks its primality and exact divisibility. The complete legal finite domain is `k ∈ {1,4,9,10,12,16,18,21}` *under the no-3 hypothesis*. In a separate research candidate (not part of the core fiber packet), four explicit child forests target `k=4,9,10,12`; conditional auxiliary pricing targets `k=16,18,21`. The first-prime `k=1` Euler case remains open; the `3 | N` branch is not included. Neither may be counted toward a complete first fiber without further proof.
 
 ## Reuse
 
 1. Split `σ(T^f)` into its known prime factors and unresolved quotient. Keep the whole quotient in the forced divisor, even if its factors are unknown. A probable prime or database label is not a proof.
-2. Use a certified large root explicitly: its legal exponent minimum and its outgoing divisors can materially strengthen the floor. Recompute the target's bans, support and one Euler slot, after adding/promoting a root.
+2. Use a certified large root explicitly: its legal exponent minimum and its outgoing divisors can materially strengthen the floor. In the controlled `f=32` ablation, the same 16,187 owner edges and ten other roots remain unchanged; only the 80-digit root becomes an anonymous divisor of `D` again. The floor drops from 2439 to 2206. This root is `3 mod 4`, so exponent 1 is impossible. At its least legal exponent 2, the leaf charges `r²·strip(r²+r+1,U)` rather than just the existing single factor `r`; exponent 4 or higher is already more expensive from `r^v` alone. Thus the gain does not require factoring the 159-digit outgoing sum. Recompute the target's bans, support and one Euler slot after adding or promoting a root. The verifier's optional `--ablate32` checks this comparison with both integer engines (433.094 s with optional GMP acceleration).
 3. Compact by discarding subtrees never visited by the dynamic program and cold-reprice; do not presume any monotonicity after changing the support product. Reject or repair historical bank entries that do not satisfy the declared ECPP verifier.
 4. For a forced split pivot, take it out of the root-price product and multiply by its fixed power and stripped odd divisor sum; an odd pivot exponent spends the Euler slot, so the other roots use the no-Euler bound. Independently reconstruct the exact finite domain and the size tail. Report remaining cells on that same axis; counts from intersecting axes must not be added.
 
