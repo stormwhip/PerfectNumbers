@@ -88,7 +88,36 @@ def main():
         assert numerator>B**60*denominator
         z=numerator//denominator
         print('PASS Euler alpha',alpha,'base',q,'floor',(len(str(z))-1)//60,'minimizing branch exponents',[h for c,h in nets],flush=True)
-    assert not any(53 in aa for aa in tab['small_q_live'].values())
-    print('PASS all exponents 61 and 57; alpha<=53 at the origin only (large-q boundary not exhausted).')
+    # Same inherited large-q supply lemma as AlphaTail.py. Check a
+    # fixed strict threshold at each exponent; then use its monotone tail.
+    def all_large(alpha,threshold):
+        assert X*10**(1000*alpha)>B and 55*alpha>234
+        assert X**60*D**5*Y**117*threshold**(55*alpha-234) > (B**60 << (3*losses))*(P*P*S*S*(alpha+1))**117
+        return [q for q in range(1001,threshold,4) if prime(q) and gcd((q+1)*q,P*S*7*11*19)==1 and gcd((q**(alpha+1)-1)//(q-1),7*11*19)==1]
+    def ordinary_need(q,a,atoms=()):
+        sig=(q**(a+1)-1)//(q-1); g=P**value(sig,P)*S**value(sig,S)
+        assert Y%g==0 and gcd(q,X*D)==1
+        assert sig%prod(atoms)==0 and all(prime(r) and gcd(r,X*D*q*7*11*19)==1 for r in atoms)
+        prem=prod(net(r,2,set())[0] for r in atoms)
+        num=X**60*D**5*q**(60*a)*(Y//g)**117*prem.numerator**3
+        den=(2**(3*losses))*prem.denominator**3
+        return num>B**60*den, (len(str(num//den))-1)//60
+    def remaining(alpha,threshold):
+        small=[int(q) for q,aa in tab['small_q_live'].items() if alpha in aa]
+        return [q for q in small+all_large(alpha,threshold) if not ordinary_need(q,alpha)[0]]
+    assert not remaining(53,1129)
+    assert remaining(49,2109)==[89]
+    assert ordinary_need(89,49,(3,131,601,691,701,8101,400291,43151))==(True,2456)
+    print('PASS origin exponents 53 and 49; alpha<=45 (origin only).',flush=True)
+    raw=remaining(45,4450)
+    cert={int(q):tuple(r for r in rr if r!=5) for q,rr in json.loads((H/'Origin45Factors.json').read_bytes()).items()}
+    assert set(raw)=={17,29}|set(cert) and len(raw)==20 and set(cert).isdisjoint((17,29))
+    # Independent pinned q=17 and q=29 refinements exclude this exponent.
+    for q,rr in sorted(cert.items()):
+        assert len(rr)==len(set(rr))
+        ok,floor=ordinary_need(q,45,rr);assert ok,(q,floor)
+        print('PASS origin alpha45 base',q,'floor',floor,flush=True)
+    assert not remaining(41,11046)
+    print('PASS origin exponents 45 and 41; alpha<=37 (origin only).',flush=True)
 
 if __name__=='__main__':main()
