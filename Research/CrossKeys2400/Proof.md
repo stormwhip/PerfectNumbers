@@ -8,7 +8,7 @@ Frozen `main`: `b432094fc9f9811f2a35c4e36bad1884f19ba519`. Canonical support ord
 |---|---|---:|---:|
 | `(11,16)` | [`16,46,60`](FiberPacket11x16.json.gz), [`24`](Fiber24x11x16.json.gz), [`52`](Fiber52x11x16.json.gz) | 29/47 → 34/47 | 13 |
 
-| `(11,18)` | [`10`](Fiber10x11x18.json.gz), [`25,33,40`](FiberPacket11x18.json.gz), [`16,17,26,28,52`](FiberSupplement11x18.json.gz), [`24`](Fiber24x11x18.json.gz), [`22`](Fiber22x11x18.json.gz), [`36`](Fiber36x11x18.json.gz), [`42`](Fiber42x11x18.json.gz), [`46`](Fiber46x11x18.json.gz) | 16/37 → 30/37 | 7 |
+| `(11,18)` | [`10`](Fiber10x11x18.json.gz), [`12`](Fiber12x11x18.json.gz), [`25,33,40`](FiberPacket11x18.json.gz), [`16,17,26,28,52`](FiberSupplement11x18.json.gz), [`24`](Fiber24x11x18.json.gz), [`22`](Fiber22x11x18.json.gz), [`36`](Fiber36x11x18.json.gz), [`42`](Fiber42x11x18.json.gz), [`46`](Fiber46x11x18.json.gz) | 16/37 → 31/37 | 6 |
 | `(13,4)` | [`85,102,128,142,148,185,186,196,226,228,240`](FiberPacket13x4.json.gz) | 28/122 → 39/122 | 83 |
 | `(11,4)` | [36 zero-edge fibers](FiberPacket11x4.json.gz) | 42/211 → 78/211 | 133 |
 
@@ -76,7 +76,7 @@ The two forced pivots independently leave three and one values. Their joint resi
 
 ## Offline replay
 
-The [aggregate driver](ScopeDigest.py) recomputes the complete disjoint union against the frozen first-fiber tables. Its [cold receipt](ReplayExactUnion.json) contains **66 added first fibers across four keys**, with no whole key or shard closed. From the repository root run:
+The [aggregate driver](ScopeDigest.py) recomputes the complete disjoint union against the frozen first-fiber tables. The [66-fiber cold receipt](ReplayExactUnion.json) plus the [disjoint f12 receipt](ReplayFull12x11x18.json) cover **67 added first fibers across four keys**, with no whole key or shard closed. The current driver includes both; the 66-fiber receipt records the earlier run. From the repository root run:
 
 ```text
 python -I -S -B Research/CrossKeys2400/ScopeDigest.py --repo .
