@@ -8,11 +8,11 @@ Frozen `main`: `b432094fc9f9811f2a35c4e36bad1884f19ba519`. Canonical support ord
 |---|---|---:|---:|
 | `(11,16)` | [`16,46,60`](FiberPacket11x16.json.gz), [`52`](Fiber52x11x16.json.gz) | 29/47 → 33/47 | 14 |
 
-| `(11,18)` | [`25,33,40`](FiberPacket11x18.json.gz), [`16,17,26,28,52`](FiberSupplement11x18.json.gz), [`24`](Fiber24x11x18.json.gz), [`22`](Fiber22x11x18.json.gz) | 16/37 → 26/37 | 11 |
+| `(11,18)` | [`25,33,40`](FiberPacket11x18.json.gz), [`16,17,26,28,52`](FiberSupplement11x18.json.gz), [`24`](Fiber24x11x18.json.gz), [`22`](Fiber22x11x18.json.gz), [`46`](Fiber46x11x18.json.gz) | 16/37 → 27/37 | 10 |
 | `(13,4)` | [`85,102,128,142,148,185,186,196,226,228,240`](FiberPacket13x4.json.gz) | 28/122 → 39/122 | 83 |
 | `(11,4)` | [36 zero-edge fibers](FiberPacket11x4.json.gz) | 42/211 → 78/211 | 133 |
 
-[Shortest-key replay](ReplayShortest.json) records the first two packets. The [supplemental replay](ReplaySupplement11x18.json) checks the two disjoint packets at `(11,18)` and derives the joint remaining list. The [larger-key receipt](ReplayLarge.json) records the `(13,4)` and `(11,4)` joint cold run (1218.235 s), with tightest floors 2420 and 2401 respectively. Old coverage is reconstructed from the frozen original [forest ledger](../AstraFinalAfternoon2400/ElevenThirteen/ForestCoverage.json) and separately accepted nested fibers: `(11,16)` has `{10,13,25,26}`, `(11,18)` has `{9}`. The historical `(11,16)` `f60` full-fiber claim was withdrawn; only its audited v2 partial slices are used below. New complete fibers are disjoint from the published complete sets.
+[Shortest-key replay](ReplayShortest.json) records the first two packets. The [supplemental replay](ReplaySupplement11x18.json) checks the two disjoint packets at `(11,18)` and derives the joint remaining list. The [larger-key receipt](ReplayLarge.json) records the `(13,4)` and `(11,4)` joint cold run (1218.235 s), with tightest floors 2420 and 2401 respectively. Old coverage is reconstructed from the frozen original [forest ledger](../AstraFinalAfternoon2400/ElevenThirteen/ForestCoverage.json) and separately accepted nested fibers: `(11,16)` has `{10,13,25,26}`, `(11,18)` has `{9}`. The historical `α≥5` argument for `(11,16):52,60` is not used; see the [replacement all-order proof](PriceAudit.md). New complete fibers are disjoint from the published complete sets.
 
 ### Zero-edge and nested terminals
 
@@ -37,6 +37,14 @@ The temporary suspension is lifted: [the high-Euler audit and replacement proof]
 ### Faster `(11,4)` replay alternative
 
 The [27-fiber fast subset](FiberPacket11x4Fast.json.gz) uses only roots of at most 390 decimal digits, is 193,100 bytes, and [cold-replays](Replay11x4Fast.json) in 47.093 seconds with tightest floor 2401. Use it **instead of**, never in addition to, the full 36-fiber packet. This alternative alone gives 69/211 covered, 142 remaining; the full packet gives 78/211, 133 remaining.
+
+### `(11,18):46` — all Euler orders plus non-supplier mass
+
+[The independent full-fiber verifier](Full46.py) certifies a floor of 2573 for `α≥5`, allowing every eligible multiplicative order. For `α=1`, it checks every exact supply `i=0,…,45`; the minimum decimal floor is 2411. The disjoint non-supplier forest grows from `2351`, with 545 certified nodes (195 ECPP subjects), without factoring the 861-digit remainder. Its second use refunds valuations already paid by `σ(t^46)` and proves the Euler prime falls outside the known product. See [the cold receipt](ReplayFull46x11x18.json).
+
+```text
+python -I -S -B Research/CrossKeys2400/Full46.py --repo . --packet Research/CrossKeys2400/Fiber46x11x18.json.gz
+```
 
 ### `(11,18):24` — intersection of two exact valuation domains
 
