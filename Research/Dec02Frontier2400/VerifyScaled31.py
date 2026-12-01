@@ -184,11 +184,11 @@ def main():
     p.add_argument('threshold',type=int);p.add_argument('scanner',type=Path);p.add_argument('out',type=Path)
     p.add_argument('--workers',type=int,default=3);p.add_argument('--special-only',action='store_true')
     p.add_argument('--fast-join',type=Path);a=p.parse_args()
-    if a.threshold not in (2,3,4,5,8) or a.special_only: raise SystemExit('Use a supported complete cutoff')
+    if a.threshold not in (1,2,3,4,5,8) or a.special_only: raise SystemExit('Use a supported complete cutoff')
     if a.threshold<8 and not a.fast_join: p.error('--fast-join is required below factor 8')
     q=a.threshold*10**582
     bins=v.census_squarefree_upgraded(q)
-    assert len(bins)==({2:25,3:24,4:24,5:24,8:23}[a.threshold]) and {(269,11,1),(269,2,1)}<=bins.keys()
+    assert len(bins)==({1:26,2:25,3:24,4:24,5:24,8:23}[a.threshold]) and {(269,11,1),(269,2,1)}<=bins.keys()
     rows=[]
     with ProcessPoolExecutor(max_workers=a.workers) as ex:
         futures=[ex.submit(task,k,U,q,str(a.scanner.resolve(strict=True)),str(a.fast_join.resolve(strict=True)) if a.fast_join else None) for k,U in sorted(bins.items())]

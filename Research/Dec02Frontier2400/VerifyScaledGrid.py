@@ -24,7 +24,7 @@ def replay(pair,Q):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('source',type=Path);p.add_argument('out',type=Path);p.add_argument('--workers',type=int,default=3);p.add_argument('--factor',type=int,choices=(2,3,4,5,8),default=8);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('source',type=Path);p.add_argument('out',type=Path);p.add_argument('--workers',type=int,default=3);p.add_argument('--factor',type=int,choices=(1,2,3,4,5,8),default=8);a=p.parse_args()
     if not __debug__: raise SystemExit('Assertions required')
     inherited=json.loads(a.source.read_bytes()); older=10**583-1; Q=a.factor*10**582-1; base=4001
     assert inherited['exponent']==583 and inherited['old_limit']==4001 and inherited['k_half_limit']==350000

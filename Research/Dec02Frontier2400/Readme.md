@@ -20,7 +20,7 @@ python -I -S -B -X int_max_str_digits=0 Research/Dec02Frontier2400/VerifySeven.p
 
 ## 规范键 `(31,268)`：条件 Euler 截断
 
-[双向 CRT 证明](ThirtyOneProof.md)利用同一个分解等式在两侧择较便宜的变量枚举，将冻结上界从 `10^586` 压至 `10^584`；再以[解析返流和逐来源平方核](ThirtyOne583Proof.md)推进至 `10^583`，随后由[圆分小因子排除](Scaled31Proof.md)推进至 `8·10^582`，再由[逐商 Hensel 与异构 CRT 合并](Scaled31Factor4Proof.md)推进至 `4·10^582`，最后以[完全复验的 25 窗](Scaled31Factor2Proof.md)严格推进至 `2·10^582`。在冻结 `10^583` 网格设置下，双正开放格从 24,147 降至 24,047。`584` 级有[独立复验](VerifyThirtyOne.py)及[回执](ThirtyOneCoverage.json)，`583` 级有[独立复验](VerifyThirtyOne583.py)及[回执](ThirtyOne583Coverage.json)。[互斥加宽窗口](WideGridProof.md)另排 66 个双正格，联合剩 **23,981** 个双正开放格。单轴与原点未关闭。原点另用[强制供给价格](OriginProof.md)与 [`q=29` 丰度禁素](Origin29Proof.md)，经[复验组合](OriginCapProof.md)把统一指数上限从 85 降至 61，再用[真发射素数的净费](Origin61Proof.md)排除整层 61 与 57，降至 **53**。边界没有千以内的候选，但千以上尚未排尽。
+[双向 CRT 证明](ThirtyOneProof.md)利用同一个分解等式在两侧择较便宜的变量枚举，将冻结上界从 `10^586` 压至 `10^584`；再以[解析返流和逐来源平方核](ThirtyOne583Proof.md)推进至 `10^583`，随后由[圆分小因子排除](Scaled31Proof.md)推进至 `8·10^582`，再由[逐商 Hensel 与异构 CRT 合并](Scaled31Factor4Proof.md)推进至 `4·10^582`，再以[完全复验的 25 窗](Scaled31Factor2Proof.md)推进至 `2·10^582`，最后以[26 个完整窗口](Scaled31Factor1Proof.md)严格推进至 `10^582`。在冻结 `10^583` 网格设置下，双正开放格从 24,147 降至 24,047。`584` 级有[独立复验](VerifyThirtyOne.py)及[回执](ThirtyOneCoverage.json)，`583` 级有[独立复验](VerifyThirtyOne583.py)及[回执](ThirtyOne583Coverage.json)。[互斥加宽窗口](WideGridProof.md)另排 66 个双正格，联合剩 **23,981** 个双正开放格。单轴与原点未关闭。原点另用[强制供给价格](OriginProof.md)与 [`q=29` 丰度禁素](Origin29Proof.md)，经[复验组合](OriginCapProof.md)把统一指数上限从 85 降至 61，再用[真发射素数的净费及大底截断](Origin61Proof.md)排除整层 61、57、53、49，降至 **45**；这一层仍有候选。
 
 ## 规范键 `(11,6)`：完整首赋值纤维
 
@@ -32,7 +32,7 @@ python -I -S -B -X int_max_str_digits=0 Research/Dec02Frontier2400/VerifySeven.p
 
 ## 规范键 `(19,30)` 与 `(19,46)`：三个不混算的域
 
-[根十九封包](NineteenDomains/Proof.md)及[森林增长补包](NineteenDomains/GrowthProof.md)将 `(19,30)` 的精确余格从 177 降至 **142**，将 `(19,46)` 的 `v_q=6` 双赋值余格从 45 降至 **0**，[完整首纤维证明](NineteenDomains/Q6FinalProof.md)从冻结投影独立重放 238 格；另用[发射素幂的指数间隙](NineteenDomains/PowerProof.md)与[粗度反馈](NineteenDomains/JointProof.md)，将同键 `v_q=12` 的外置线性 Euler 层由 222 降至 **207**。另对 `v_q=10` [无条件排除 381/1,534 个精确格](NineteenDomains/Q10Proof.md)，再[独立排除 88 格](NineteenDomains/Q10EighteenProof.md)，合计 469 格、余 **1,065**，其中完整闭合三个二级赋值 `v_{A10}=14,18,20`；不把 `α≥5` 表重复计入。`v_q=10,12` 仍有余域，不更改规范键计数。
+[根十九封包](NineteenDomains/Proof.md)及[森林增长补包](NineteenDomains/GrowthProof.md)将 `(19,30)` 的精确余格从 177 降至 **142**，将 `(19,46)` 的 `v_q=6` 双赋值余格从 45 降至 **0**，[完整首纤维证明](NineteenDomains/Q6FinalProof.md)从冻结投影独立重放 238 格；另用[发射素幂的指数间隙](NineteenDomains/PowerProof.md)与[粗度反馈](NineteenDomains/JointProof.md)，将同键 `v_q=12` 的外置线性 Euler 层由 222 降至 207，再经[万亿级粗度复验](NineteenDomains/Q12PrimeExtensionProof.md)及[随乘数收紧的精确窗口](NineteenDomains/Q12ShiftedProof.md)降至 **204**。另对 `v_q=10` [无条件排除 381/1,534 个精确格](NineteenDomains/Q10Proof.md)，再[独立排除 88 格](NineteenDomains/Q10EighteenProof.md)，合计 469 格、余 **1,065**，其中完整闭合三个二级赋值 `v_{A10}=14,18,20`；不把 `α≥5` 表重复计入。`v_q=10,12` 仍有余域，不更改规范键计数。
 
 ## 学习排序对照结论
 
