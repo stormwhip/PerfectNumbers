@@ -127,6 +127,7 @@ def check_packet(doc,prior,allow_partial=False):
                 tails.append([k,l,v])
             return dict(join=trace,intersection=tails)
         if m=='price60':
+            raise ValueError('Complete f60 temporarily suspended: inherited alpha>=5 Euler supplier requires a new proof')
             assert set(t)=={'method'} and key==(11,16) and rows==[(11,16),(q,60)] and not ab and not pr and not con and not h
             prices,chash=frozen_price(); c=prices['60']
             A=sigma(q,60);assert sigma(11,16)==q and D==A and gcd(X,D)==1
@@ -168,6 +169,15 @@ def check_packet(doc,prior,allow_partial=False):
             assert set(t)=={'method','pivot','absent','present'}
             z=t['pivot'];assert prime(z) and z not in set(bad)|set(pr)|set(dict(rows)) and D%z
             return {'support':z,'absent':walk(rows,t['absent'],ab+(z,),pr),'present':walk(rows,t['present'],ab,pr+(z,))}
+        if m=='forest':
+            assert set(t)=={'method','roots','owners','head','floor'} and not con and not ab and not pr
+            from PivotCheck import exact_leaf
+            rs,es,head=t['roots'],t['owners'],t['head']
+            st=C.State(rows);assert not st.conflict and st.X==X and st.D==D
+            C.validate_forest(st,rs,es,head,prime)
+            w=C.Forest(st,rs,es,head).lower()[0];v=exact_leaf(rows,rs,es,head)
+            assert w==v and w>B and floor10(w)==t['floor'],(floor10(w),floor10(v))
+            return {'floor':floor10(w),'roots':len(rs),'owner_edges':len(es),'largest_root_digits':max(len(str(z)) for z in rs)}
         assert m=='leaf' and set(t)=={'method','roots','head','floor'} and not con
         rs,head=t['roots'],t['head'];assert all(prime(z) for z in ab+pr)
         st=C.State(rows,absent=ab,present=pr);assert not st.conflict and st.X==X and st.D==D
@@ -200,7 +210,7 @@ def main():
     sys.set_int_max_str_digits(0)
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--repo',type=Path,default=H.parents[1]);p.add_argument('--output',type=Path);p.add_argument('--partial',action='store_true');p.add_argument('packets',nargs='*',type=Path);a=p.parse_args();bind(a.repo.resolve())
     f=a.repo/'Research/AstraFinalAfternoon2400/ElevenThirteen/ForestCoverage.json'; raw=f.read_bytes().replace(b'\r\n',b'\n');prior=json.loads(raw)
-    defaults=('FiberPacket11x16.json.gz','FiberPacket11x18.json.gz','FiberSupplement11x18.json.gz','Fiber24x11x18.json.gz','FiberPacket13x4.json.gz','FiberPacket11x4.json.gz')
+    defaults=('FiberPacket11x16Safe.json.gz','FiberPacket11x18.json.gz','FiberSupplement11x18.json.gz','Fiber24x11x18.json.gz','Fiber22x11x18.json.gz','FiberPacket13x4.json.gz','FiberPacket11x4.json.gz')
     paths=a.packets or [H/n for n in defaults];assert paths
     report=[]; seen={}; t=time.monotonic()
     for path in paths:

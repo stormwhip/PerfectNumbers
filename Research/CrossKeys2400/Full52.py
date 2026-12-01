@@ -6,6 +6,7 @@ from subprocess import run,PIPE,STDOUT
 H=Path(__file__).resolve().parent
 
 def main():
+    raise SystemExit('Complete f52 temporarily suspended: inherited alpha>=5 Euler supplier requires a new proof')
     if not __debug__: raise SystemExit('cannot use -O')
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--repo',required=True,type=Path);p.add_argument('--packet',required=True,type=Path);p.add_argument('--output',type=Path);a=p.parse_args()
     t0=time.monotonic();kernel=H/'Partial52Deep.py'
