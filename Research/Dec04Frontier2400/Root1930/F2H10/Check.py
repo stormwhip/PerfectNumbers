@@ -11,6 +11,7 @@ PARENT=runpy.run_path(str(HERE.parent/'Replay.py'))
 kids,T,SECOND,load_registry,cases=(PARENT[k] for k in ('kids','T','SECOND','load_registry','cases'))
 
 P=467187333647
+SEED=PARENT['seed']; STOCK=PARENT['Verify']
 ROOTS=(89,199,397,87517,2397555791695021)
 
 
@@ -28,8 +29,15 @@ def verify():
     v=C.Forest(s,ROOTS,[],56).lower()[0]
     w=exact_absence_bound(rows,ROOTS,[],56,(),B)
     assert v==w and v>B and len(str(v))-1==2404
+    checked={}
+    for e in (24,28,30):
+        r=STOCK.verify_summary(SEED(2,10)+f'exact {P} {e}\n',(HERE/f'H{e}.v22').read_text(encoding='ascii'),registry=reg,collect_open=False)
+        assert r.proved and not r.open_leaves
+        checked[e]=r.closed_leaves
+    closed=checked.keys()|{32}
+    assert closed<=set(dom) and checked[28]==293 and checked[30]==783
     return {'status':'OPEN','key':[19,30],'first':2,'second':10,'pivot':P,
-            'bare_tail':tail,'closed':[32],'remaining':[i for i in dom if i!=32],
+            'bare_tail':tail,'closed':sorted(closed),'native_closed_leaves':checked,'remaining':sorted(set(dom)-closed),
             'strict_floor':len(str(v))-1,'bound_sha256':sha256(str(v).encode('ascii')).hexdigest()}
 
 

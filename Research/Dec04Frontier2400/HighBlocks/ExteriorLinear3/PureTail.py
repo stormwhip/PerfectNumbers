@@ -89,7 +89,7 @@ def run(data, lower=Q, upper=None, expected=(255,5), mixed=False, high_height=Fa
         from Euler31 import L as euler31_lower
         assert not (mixed or high_height or height_four) and (lower,upper)==(euler31_lower,None)
     elif height_four:
-        assert not mixed and not high_height and (lower,upper) in ((18*10**24,2*10**25),(16*10**24,18*10**24),(14*10**24,16*10**24),(12*10**24,14*10**24))
+        assert not mixed and not high_height and (lower,upper) in ((18*10**24,2*10**25),(16*10**24,18*10**24),(14*10**24,16*10**24),(12*10**24,14*10**24),(10**25,12*10**24))
     elif high_height:
         assert not mixed and (lower,upper)==(10**23,2*10**25)
     elif mixed or 2*lower**2<=W:
@@ -106,7 +106,9 @@ def run(data, lower=Q, upper=None, expected=(255,5), mixed=False, high_height=Fa
         from Euler31 import direct_rows
         source=direct_rows(lower)
     elif height_four:
-        if lower==12*10**24:
+        if lower==10**25:
+            from Band10 import direct_rows
+        elif lower==12*10**24:
             from Band12 import direct_rows
         elif lower==14*10**24:
             from Band14 import direct_rows
