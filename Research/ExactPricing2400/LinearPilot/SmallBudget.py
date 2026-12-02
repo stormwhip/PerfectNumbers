@@ -1,0 +1,182 @@
+"""Cold small-owner mass lower bound for a large linear Euler row.
+
+Input is the established fixed (31,268),3229^102 prefix and canonical bans.
+No hidden factor bank: all selected cheap-source divisibilities are rechecked.
+"""
+import argparse
+import json
+from fractions import Fraction
+from functools import lru_cache
+from math import isqrt
+from pathlib import Path
+import sys
+from time import perf_counter
+
+H=Path(__file__).resolve().parent
+R=H.parents[1]
+sys.path.insert(0,str(R/'Dec02Frontier2400'))
+from VerifyOrigin61 import X,D,B,P,S,Y,prime
+
+T=10**8
+MIN_EULER=10**580
+BAN=(7,11,19)
+FIX=(P,S)
+CAPS={P:268,S:101}
+FIXED_I=Fraction(D*S,X)
+ROUGH=10**11+1
+MAX_BLOCK_SUPPORT=0
+while ROUGH**(MAX_BLOCK_SUPPORT+1)<=D:MAX_BLOCK_SUPPORT+=1
+
+
+def need(ok,msg):
+    if not ok:raise ValueError(msg)
+
+
+def sig(r,a):return (r**(a+1)-1)//(r-1)
+
+
+@lru_cache(None)
+def sieve(top):
+    b=bytearray(b'\1')*(top+1)
+    b[:2]=bytes(2)
+    for p in range(2,isqrt(top)+1):
+        if b[p]:b[p*p::p]=bytes((top-p*p)//p+1)
+    return tuple(p for p in range(3,top+1,2) if b[p])
+
+
+def small_divisors(z,trial):
+    """Return known complete valuations, without asserting full factorization."""
+    out={}
+    for r in trial:
+        if r*r>z:
+            if 2<z<=T:out[z]=out.get(z,0)+1
+            return out
+        if (z%r)==0:
+            a=0
+            while z%r==0:z//=r;a+=1
+            out[r]=a
+        if z==1:return out
+    if 2<z<=T and prime(z):out[z]=out.get(z,0)+1
+    return out
+
+
+@lru_cache(100000)
+def factors(r,a,trial_limit):
+    z=sig(r,a)
+    return small_divisors(z,sieve(trial_limit))
+
+
+def top_count(cap,r):
+    """Max number of eventual small ordinary owners r or larger."""
+    k=0;s=r*r
+    while s<=cap:k+=1;s*=r*r
+    return k
+
+
+def tail_factor(k,euler=MIN_EULER):
+    # For actual large ordinary factors (and one Euler), at most k
+    # distinct ordinary bases >T => ∏(1−1/r)≥1−k/T.
+    return Fraction(T,T-k)*Fraction(euler,euler-1)
+
+
+def largest_tail(n):
+    k=0
+    while (T+1)**(2*(k+1))<=n:k+=1
+    return k
+
+
+def merge(need0,known,items):
+    NN=need0.copy()
+    for t,a in items.items():
+        if t in BAN:
+            return None
+        NN[t]=NN.get(t,0)+a
+        if t in CAPS and NN[t]>CAPS[t] or t in known and NN[t]>known[t]:
+            return None
+    return NN
+
+
+def verify(K,free=300000,trial=150000,extras=None,eu_min=MIN_EULER):
+    """If all branches terminate, product of ordinary powers at r<=T is >K."""
+    # D itself is larger than q, but each distinct compulsory block is below it.
+    A=sig(P,268)//S; C=sig(S,102)
+    need(A*C==D and eu_min>max(A,C,T) and eu_min**5>B,'large linear Euler scope')
+    need(free>=100000 and 10000<=trial<=T,'prime scan parameters')
+    primes=sieve(free)
+    nodes=0; prune={}; max_free=0; max_used=0
+    extra=extras or {}
+    def stop(tag):prune[tag]=prune.get(tag,0)+1
+    initial_tail=tail_factor(largest_tail(B//(eu_min*X)),eu_min)
+    block_factor=Fraction(ROUGH,ROUGH-MAX_BLOCK_SUPPORT)
+
+    def dfs(known,demand,mass,I,lower):
+        nonlocal nodes,max_free,max_used
+        nodes+=1; max_used=max(max_used,len(known)); need(mass<=K,'search invariant')
+        if I>=2:
+            stop('abundance-over');return
+        if any(demand[t]>a for t,a in known.items() if t in demand):
+            stop('known-output');return
+        pending={t:a for t,a in demand.items() if t not in known and t not in FIX}
+        if any(t<lower for t in pending):
+            stop('excluded-small');return
+        remain=K//mass
+        # X, D, Euler q and the selected small ordinary powers are
+        # disjoint in support by the rough-block premise. Every other
+        # large ordinary base then spends at least (T+1)^2 separately.
+        exterior_budget=B//(X*D*eu_min*mass)
+        if not exterior_budget:
+            stop('fixed-size');return
+        large_tail=min(initial_tail,block_factor*tail_factor(largest_tail(exterior_budget),eu_min))
+        minimum=1
+        for t,a in pending.items():
+            minimum*=t**(a+a%2)
+            if minimum>remain:
+                stop('forced-mass');return
+        if pending:
+            r=max(pending,key=lambda t:t**(pending[t]+pending[t]%2)); forced=True
+            options=(r,)
+        else:
+            # When under the small-owner mass threshold and no additional
+            # small owners are forced, check whether all remaining large
+            # owners could bridge the gap. The bound ignores overlap with D
+            # and gives already paid sizes no extra credit.
+            if I*large_tail>=2:
+                raise ArithmeticError(('open-tail',known,lower,nodes))
+            forced=False; options=(*[p for p in primes if p>=lower],free+1)
+        for r in options:
+            if not forced:
+                if r in BAN or r in FIX or r in known:continue
+                k=top_count(remain,r)
+                if I*large_tail*Fraction(r,r-1)**k<2:
+                    stop('free-tail');break
+                if r==free+1:raise ArithmeticError(('free-scan',known,lower,nodes))
+                max_free=max(max_free,r)
+            a=pending.get(r,1);a+=a%2
+            power=r**a
+            while power<=remain:
+                z=(r*power-1)//(r-1)
+                out=dict(factors(r,a,trial))
+                for s in extra.get((r,a),()):
+                    need(type(s)==int and 3<=s<=T and prime(s) and z%s==0,'bad suggested prime')
+                    zz=z;e=0
+                    while zz%s==0:zz//=s;e+=1
+                    out[s]=e
+                nn=merge(demand,known,out)
+                if nn is not None and nn.get(r,0)<=a:
+                    dfs({**known,r:a},nn,mass*power,I*Fraction(z,power),lower if forced else r+1)
+                else:stop('new-output-conflict')
+                a+=2;power*=r*r
+    dfs({}, {},1,FIXED_I,3)
+    return {'bound':str(K),'nodes':nodes,'max_free':max_free,'max_owners':max_used,'prune':prune}
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('exponent',type=int,nargs='?',default=60)
+    p.add_argument('--factor',type=int,default=1)
+    p.add_argument('--free',type=int,default=300000)
+    p.add_argument('--trial',type=int,default=150000)
+    p.add_argument('--extras',type=Path)
+    a=p.parse_args(); t=perf_counter()
+    extra={} if a.extras is None else {(r,h):ps for r,h,ps in json.loads(a.extras.read_bytes())}
+    print('PASS',verify(a.factor*10**a.exponent,a.free,a.trial,extra),'time',perf_counter()-t)

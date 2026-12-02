@@ -64,6 +64,7 @@ EXTENDED = [
     ('Research/ExactPricing2400/OuterBand/CompareHistory.py',),
     ('Research/ExactPricing2400/OuterPositive/Test.py',),
     ('Research/ExactPricing2400/OuterPositive/Verify.py','--dual-tail'),
+    ('Research/ExactPricing2400/LinearPilot/Cofactor.py','--compare','Research/ExactPricing2400/LinearPilot/Budget72Q580.json'),
     ('Research/ExactPricing2400/TestCore.py',),
     ('Research/ExactPricing2400/Verify.py',),
 ]
