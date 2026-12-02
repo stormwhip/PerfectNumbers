@@ -1,0 +1,84 @@
+{
+  "scope": [
+    66,
+    2,
+    4
+  ],
+  "prior_continuation_sha256": "9fb28a4ff7fd4a61a5819d3d9be3a539f787710936013d70bad0c82437456cf1",
+  "packet_sha256": "9599faff215a9ece45b2df0a2069725c4e632d1c5adb5db0fa8dc5ab1aa22f01",
+  "pivot": 632591,
+  "domain": [
+    2,
+    4,
+    6,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    28,
+    30,
+    32
+  ],
+  "bare_tail": 66,
+  "remaining": [
+    2,
+    4,
+    12,
+    16,
+    18
+  ],
+  "leaves": {
+    "6": {
+      "floor": 2404,
+      "roots": 5,
+      "owners": 46
+    },
+    "10": {
+      "floor": 2404,
+      "roots": 4,
+      "owners": 8
+    },
+    "14": {
+      "floor": 2407,
+      "roots": 14,
+      "owners": 12
+    },
+    "20": {
+      "floor": 2444,
+      "roots": 10,
+      "owners": 9
+    },
+    "22": {
+      "floor": 2406,
+      "roots": 5,
+      "owners": 18
+    },
+    "24": {
+      "floor": 2441,
+      "roots": 9,
+      "owners": 9
+    },
+    "28": {
+      "floor": 2404,
+      "roots": 3,
+      "owners": 6
+    },
+    "30": {
+      "floor": 2402,
+      "roots": 3,
+      "owners": 6
+    },
+    "32": {
+      "floor": 2623,
+      "roots": 8,
+      "owners": 0
+    }
+  },
+  "complete_e4": false,
+  "new_complete": [],
+  "shards_claimed": 0
+}

@@ -1,4 +1,4 @@
-"""Replay eleven exact child exclusions of the open (13,4):150 first fiber."""
+"""Replay twelve exact child exclusions of the open (13,4):150 first fiber."""
 import json
 from pathlib import Path
 import runpy
@@ -8,7 +8,7 @@ HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent))
 BASE=runpy.run_path(str(HERE.parent/'Replay.py'))
 PIVOT=498301
-ACCEPTED={58,60,64,66,70,72,78,82,84,88,90}
+ACCEPTED={40,58,60,64,66,70,72,78,82,84,88,90}
 C,B,live,Verify=(BASE[k] for k in ('C','B','live','Verify'))
 
 
@@ -32,7 +32,8 @@ def main():
     for path in sorted(HERE.glob('A*.v22')):
         e=int(path.stem[1:]); assert path.stem==f'A{e}' and e in allowed and e not in found
         seed=BASE['seed'](30941,150)+f'exact {PIVOT} {e}\n'
-        result=Verify.verify_summary(seed,path.read_text(encoding='ascii'),collect_open=False)
+        registry=BASE['load_registry'](HERE/'Registry.json') if e==40 else None
+        result=Verify.verify_summary(seed,path.read_text(encoding='ascii'),registry=registry,collect_open=False)
         assert result.proved and result.open_leaves==0
         found[e]=result.closed_leaves
     assert set(found)==ACCEPTED
