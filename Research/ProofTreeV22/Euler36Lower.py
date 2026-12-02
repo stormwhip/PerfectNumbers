@@ -25,8 +25,8 @@ NEXT_LIMITS = (6581,1851,5452,1575,3831,1165,2049,682,1778,604)
 PACKETS = (
     ('Euler36Lower.json', '0cbd77b630ea42ab351eb784ebc9006a301d2ce4eb75d770e611e4ae2527eb66',
      SLICES, LIMITS, '3x6.lower-euler', 47),
-    ('Euler36Next.json', '0362dc0aa5b1a22249cd637b5e2f388dc70f237df8113ca8fa958cf5cffe0276',
-     NEXT_SLICES, NEXT_LIMITS, '3x6.next-euler', 111),
+    ('Euler36Next.json', '7cf2c9ece8023ac54774e4fa28ed142d7f5cd33b23c72f4ba91755b104310afb',
+     NEXT_SLICES, NEXT_LIMITS, '3x6.next-euler', 112),
 )
 CAPS = {102: 193, 108: 165}
 
