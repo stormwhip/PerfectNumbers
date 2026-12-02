@@ -20,6 +20,7 @@ CORE = [
     ('Research/CHGN2400/EulerPilot/AuditNovelty.py',),
     ('Research/CHGN2400/EulerPilot/TestEuler.py',),
     (PREFIX+'Tests.py',),
+    (PREFIX+'Root1908/Run.py',),
     (PREFIX+'Root1910/Run.py',),
     (PREFIX+'Root1912/Run.py',),
     (PREFIX+'Root710/VerifyFibers.py',),
