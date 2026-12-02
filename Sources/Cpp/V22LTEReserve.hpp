@@ -12,7 +12,13 @@
 namespace v22ltereserve {
 inline constexpr unsigned max_cap_bits = 8192, max_scale = 32;
 inline constexpr unsigned max_price_bits = 300000;
-enum class Mode { basic, full, affine };
+enum class Mode { basic, full, affine, returned, parity };
+
+inline bool uses_return(Mode mode) { return mode == Mode::returned || mode == Mode::parity; }
+
+struct ExteriorReturn {
+    mpz_class unit = 0, parity = 1;
+};
 
 namespace detail {
 using v22ltesupply::detail::divisors;
@@ -344,9 +350,15 @@ template<class Excluded, class Stop>
 bool excludes_linear(const mpz_class& p, unsigned g, const mpz_class& H, const mpz_class& D,
                      const std::vector<mpz_class>& blocks, Excluded excluded, unsigned f,
                      const mpz_class& qweight, mpz_class budget, Stop stop,
-                     v22affinedivisor::Work* affine_work = nullptr) {
-    mpz_class m = power(p, g);
-    unsigned work = 0;
+                     v22affinedivisor::Work* affine_work = nullptr,
+                     const ExteriorReturn* exterior = nullptr) {
+    mpz_class m = power(p, g), parity_cap = H, quad = H;
+    if (exterior) {
+        parity_cap = H / exterior->parity;
+        quad = (floor_root(1 + 8 * H * exterior->unit, 2) - 1) / 2;
+    }
+    unsigned work = 0, exterior_checks = 0;
+    std::uint64_t fermat_work = 0;
     for (unsigned remaining = g + 1; remaining && budget > 0; --remaining) {
         if (stop()) return false;
         const mpz_class modulus = 4 * m, residue = 2 * m - 1;
@@ -354,7 +366,40 @@ bool excludes_linear(const mpz_class& p, unsigned g, const mpz_class& H, const m
         const mpz_class lo = std::max(mpz_class(5), residue);
         mpz_class first = progression(lo, lo + modulus, residue, modulus).first;
         if (first % deep_mod == deep_res) first += modulus;
-        if (first <= H && affordable(first, f, budget)) return false;
+        if (first <= parity_cap && affordable(first, f, budget)) {
+            if (!exterior) return false;
+            // The returned cofactor can pay the same top-ups as the parity
+            // completion. Bound them separately; their costs cannot be multiplied.
+            mpz_class common;
+            mpz_gcd(common.get_mpz_t(), m.get_mpz_t(), exterior->unit.get_mpz_t());
+            const mpz_class linear_cap = H / (m / common);
+            const mpz_class upper = std::min({parity_cap, linear_cap, quad, floor_root(budget, f)});
+            const auto r = progression(lo, upper, residue, modulus);
+            if (r.count > 10000 || r.count > 40000 - exterior_checks) return false;
+            exterior_checks += r.count.get_ui();
+            mpz_class q = r.first;
+            for (unsigned long i = r.count.get_ui(); i; --i, q += modulus) {
+                if (stop()) return false;
+                if (excluded(q) || q % deep_mod == deep_res || D % q == 0 ||
+                        v22cyclosupply::small_composite(q)) continue;
+                const mpz_class t = (q + 1) / 2;
+                mpz_gcd(common.get_mpz_t(), t.get_mpz_t(), exterior->unit.get_mpz_t());
+                if (q * (t / common) > H) continue;
+                const auto b = bits(q);
+                if (b > 2048) return false;
+                const mpz_class exponent = q - 1;
+                bool composite = false;
+                for (const unsigned a : {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31}) {
+                    if (a >= q) continue;
+                    fermat_work += b * b;
+                    if (fermat_work > 160000000 || stop()) return false;
+                    mpz_class value, base = a;
+                    mpz_powm(value.get_mpz_t(), base.get_mpz_t(), exponent.get_mpz_t(), q.get_mpz_t());
+                    if (value != 1) { composite = true; break; }
+                }
+                if (!composite) return false;
+            }
+        }
         if (affordable(lo, f - 1, budget)) {
             const mpz_class hi = std::min(D, floor_root(budget, f - 1));
             // (2m-1)^2 = 1 mod 4m.
@@ -404,9 +449,11 @@ template<class Excluded, class Stop>
 bool rejects_reserve(std::uint64_t target, unsigned g, const mpz_class& C, const mpz_class& H,
                      const mpz_class& D, const std::vector<mpz_class>& blocks,
                      Excluded excluded, std::size_t excluded_count, unsigned w, unsigned f,
-                     bool fixed, Mode mode, Stop stop) {
+                     bool fixed, Mode mode, Stop stop, const ExteriorReturn& exterior = {}) {
     using namespace detail;
     const mpz_class p = integer(target);
+    const bool returned = uses_return(mode);
+    if (returned && !fixed && (exterior.unit < 1 || exterior.parity < 1)) return false;
     if (target < 3 || target % 2 == 0 || target > v22cyclosupply::max_joint_target ||
         g == 0 || g > v22ltesupply::max_gap || w == 0 || w > v22cyclosupply::max_weight ||
         f < 2 || f > max_scale || H < 1 || H > C || D <= 1 || D > C || bits(C) > max_cap_bits ||
@@ -433,6 +480,7 @@ bool rejects_reserve(std::uint64_t target, unsigned g, const mpz_class& C, const
                                   numerator, denominator, qweight, lifts, stop);
     v22affinedivisor::Work affine_work;
     return nonlinear && excludes_linear(p, g, H, D, blocks, excluded, f, qweight, budget, stop,
-                                       mode == Mode::affine ? &affine_work : nullptr);
+                                       (mode == Mode::affine || returned) ? &affine_work : nullptr,
+                                       returned ? &exterior : nullptr);
 }
 } // namespace v22ltereserve

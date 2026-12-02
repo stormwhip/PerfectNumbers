@@ -96,6 +96,14 @@ def config_flags(args):
         result += ["--lte-reserve-affine"]
     if args.lte_reserve_affine_witness:
         result += ["--lte-reserve-affine-witness", *(str(v) for v in args.lte_reserve_affine_witness)]
+    if args.lte_reserve_return:
+        result += ["--lte-reserve-return"]
+    if args.lte_reserve_return_witness:
+        result += ["--lte-reserve-return-witness", *(str(v) for v in args.lte_reserve_return_witness)]
+    if args.lte_reserve_parity:
+        result += ["--lte-reserve-parity"]
+    if args.lte_reserve_parity_witness:
+        result += ["--lte-reserve-parity-witness", *(str(v) for v in args.lte_reserve_parity_witness)]
     if args.joint_lte:
         result += ["--joint-lte"]
     if args.joint_lte_witness:
@@ -168,13 +176,18 @@ def run_case(name, seed, args, registry, flags, *, depth=None, folder=None):
         raise ValueError(f"seed mismatch in existing output folder: {folder}")
     atomic(seed_path, seed)
     signature = search_configuration(args, flags, args.depth if depth is None else depth)
-    if cert_path.exists():
-        receipt = json.loads((folder / "Receipt.json").read_text(encoding="ascii"))
+    receipt_path = folder / "Receipt.json"
+    if cert_path.exists() and receipt_path.exists():
+        receipt = json.loads(receipt_path.read_text(encoding="ascii"))
         if receipt.get("configuration") != signature:
             raise ValueError(f"existing tree has a different search configuration: {folder}; use a fresh output folder or --resume-leaves")
         cert = cert_path.read_text(encoding="ascii")
-        summary = verify_summary(seed, cert, registry=registry, collect_open=False)
-        return {**receipt, "id": name, "reused": True, "certificate_bytes": len(cert), **metrics(summary)}
+        digest = sha256(cert.encode("ascii")).hexdigest()
+        if receipt.get("tree_sha256") == digest:
+            summary = verify_summary(seed, cert, registry=registry, collect_open=False)
+            return {**receipt, "id": name, "reused": True, "certificate_bytes": len(cert), **metrics(summary)}
+        # Receipts written by older versions or the tree/receipt crash
+        # boundary must not supply timings for a different proof.
     run = measured([str(args.engine), str(seed_path), str(candidate), *flags, "--depth",
                     str(args.depth if depth is None else depth)], folder / "Timing.txt",
                    args.seconds + 15 if args.seconds else 0, limit_cpu=bool(args.seconds))
@@ -196,11 +209,12 @@ def run_case(name, seed, args, registry, flags, *, depth=None, folder=None):
     run["verify_wall_s"] = perf_counter() - start
     if args.workers == 1:
         run["verify_cpu_s"] = process_time() - cpu
-    run.update(id=name, configuration=signature, certificate_bytes=len(cert.encode("ascii")), **metrics(summary))
+    run.update(id=name, configuration=signature, certificate_bytes=len(cert.encode("ascii")),
+               tree_sha256=sha256(cert.encode("ascii")).hexdigest(), **metrics(summary))
     if not run.get("forced_open_after_timeout") and (run["rc"] == 0) != summary.proved:
         raise ValueError(f"{name}: C++/checker status mismatch")
     atomic(cert_path, cert)
-    atomic(folder / "Receipt.json", json.dumps(run, indent=2, sort_keys=True) + "\n")
+    atomic(receipt_path, json.dumps(run, indent=2, sort_keys=True) + "\n")
     return run
 
 
@@ -301,6 +315,10 @@ def main():
     parser.add_argument("--lte-reserve-full-witness", type=int, nargs=3, metavar=("P", "W", "F"))
     parser.add_argument("--lte-reserve-affine", action="store_true", help="include exact affine sieve for long linear-return windows")
     parser.add_argument("--lte-reserve-affine-witness", type=int, nargs=3, metavar=("P", "W", "F"))
+    parser.add_argument("--lte-reserve-return", action="store_true", help="include the exact exterior Euler returned cofactor")
+    parser.add_argument("--lte-reserve-return-witness", type=int, nargs=3, metavar=("P", "W", "F"))
+    parser.add_argument("--lte-reserve-parity", action="store_true", help="also bound exterior Euler by square completion")
+    parser.add_argument("--lte-reserve-parity-witness", type=int, nargs=3, metavar=("P", "W", "F"))
     parser.add_argument("--joint-lte", action="store_true", help="ramified two-target valuation and Euler-return price")
     parser.add_argument("--joint-lte-witness", type=int, nargs=4, metavar=("P", "Q", "WP", "WQ"))
     parser.add_argument("--rough-blocks", type=int, metavar="R", help="also try cyclotomic block completion with 200000 < R <= 100000000")

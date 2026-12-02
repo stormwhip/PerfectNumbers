@@ -1385,9 +1385,63 @@
       "nodes": 1,
       "leaves": 1,
       "source_residual_cells_before": 905
+    },
+    {
+      "query": "19x46.q10.f10.h266",
+      "seed": "Q46F10H266Seed.txt",
+      "proof": "Q46F10H266.txt",
+      "proof_sha256": "cc15e839a8a5aa3f025ab477ed2c738af31af8d9496226791efd707d01e1350e",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 905
+    },
+    {
+      "query": "19x46.q10.f12.h240",
+      "seed": "Q46F12H240Seed.txt",
+      "proof": "Q46F12H240.txt",
+      "proof_sha256": "cc15e839a8a5aa3f025ab477ed2c738af31af8d9496226791efd707d01e1350e",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 905
+    },
+    {
+      "query": "19x46.q10.f12.h238",
+      "seed": "Q46F12H238Seed.txt",
+      "proof": "Q46F12H238.txt",
+      "proof_sha256": "cc15e839a8a5aa3f025ab477ed2c738af31af8d9496226791efd707d01e1350e",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 905
+    },
+    {
+      "query": "19x46.q10.f12.h236",
+      "seed": "Q46F12H236Seed.txt",
+      "proof": "Q46F12H236.txt",
+      "proof_sha256": "cc15e839a8a5aa3f025ab477ed2c738af31af8d9496226791efd707d01e1350e",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 905
+    },
+    {
+      "query": "19x46.q10.f10.h258",
+      "seed": "Q46F10H258Seed.txt",
+      "proof": "Q46F10H258.txt",
+      "proof_sha256": "cc15e839a8a5aa3f025ab477ed2c738af31af8d9496226791efd707d01e1350e",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 905
+    },
+    {
+      "query": "19x46.q10.f10.h256",
+      "seed": "Q46F10H256Seed.txt",
+      "proof": "Q46F10H256.txt",
+      "proof_sha256": "cc15e839a8a5aa3f025ab477ed2c738af31af8d9496226791efd707d01e1350e",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 905
     }
   ],
-  "q46_residual_cells_after": 840,
+  "q46_residual_cells_after": 834,
   "proved_high_euler_pairs": [
     {
       "query": "3x6.B2-102.q193.a237",
