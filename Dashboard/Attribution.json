@@ -9,7 +9,7 @@
     {
       "commit": "652c1f27", "record": "Research/TeichmullerValuation/GeminiBatchAudit2400.json",
       "before": ["64e830c9", "Research/TeichmullerValuation/Audit2400.json", "open_manifest"],
-      "field": "additions", "epoch": "early", "count": 12, "model": "Gemini",
+      "field": "additions", "epoch": "early", "count": 12, "model": "Gemini 4 Neon",
       "reason": "First independently verified Gemini shard closures"
     },
     {

@@ -10,7 +10,7 @@ const dayDate = new Intl.DateTimeFormat("zh-CN", {timeZone, month: "2-digit", da
 const timeDate = new Intl.DateTimeFormat("zh-CN", {
   timeZone, hour: "2-digit", minute: "2-digit", hourCycle: "h23"
 }).format;
-const modelColors = {"GPT 6.2 Astra": "#2947a9", Gemini: "#396954", Claude: "#a85236"};
+const modelColors = {"GPT 6.2 Astra": "#2947a9", "Gemini 4 Neon": "#396954", Claude: "#a85236"};
 const day = 86_400_000;
 const pageSize = 15;
 let data, selectedKey, days = 0, page = 0;
