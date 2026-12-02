@@ -52,6 +52,8 @@ EXTENDED = [
     ('Research/ExactPricing2400/NearPilot/Replay.py',),
     ('Research/ExactPricing2400/NearPilot/Independent.py',),
     ('Research/ExactPricing2400/NearPilot/Test.py',),
+    ('Research/ExactPricing2400/OuterBand/Test.py',),
+    ('Research/ExactPricing2400/OuterBand/CompareHistory.py',),
     ('Research/ExactPricing2400/TestCore.py',),
     ('Research/ExactPricing2400/Verify.py',),
 ]
@@ -60,9 +62,12 @@ EXTENDED = [
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--extended',action='store_true')
+    ap.add_argument('--outer-band',action='store_true',help='also replay all 18 complete exterior origin bands (long)')
     ap.add_argument('--verbose',action='store_true',help='include full JSON receipts in the output')
     args = ap.parse_args()
     programs = CORE + (EXTENDED if args.extended else [])
+    if args.outer_band:
+        programs += [('Research/ExactPricing2400/OuterBand/VerifyBand.py','--complete')]
     clock = monotonic()
     for program in programs:
         start = monotonic()
