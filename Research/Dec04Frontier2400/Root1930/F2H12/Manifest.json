@@ -1,0 +1,18 @@
+{
+  "kind": "EXACT_SECOND",
+  "key": [19, 30],
+  "bound": 2400,
+  "f": 2,
+  "h": 12,
+  "status": "PROVED",
+  "verify": "CheckComplete.py:verify",
+  "registries": ["../Registry.json", "SatelliteRegistry.json", "OwnerRegistry.json", "FollowRegistry.json", "LinearRegistry.json", "FourRegistry.json"],
+  "stages": [
+    {"tree": "Partial.tree.gz", "closed": 604, "open": 4, "sha256_uncompressed": "0e0057aa506cdecb025ef0576a0963f9ceb8b2d66b271b80b75b84729ac3e158"},
+    {"tree": "Narrow.tree.gz", "closed": 1155, "open": 2, "sha256_uncompressed": "21d7793f834d948644bc588d4baa66cfe9f1c8f58dc189dff9ee60265d2ee6ad"},
+    {"tree": "Pair.tree.gz", "closed": 2970, "open": 3, "sha256_uncompressed": "1cee2036cef58095f93eb404f2e6bfe45c8c1d26bf91995b451819744971fca1"},
+    {"tree": "Latest.tree.gz", "closed": 3037, "open": 2, "sha256_uncompressed": "9f89cd5c3c615a289bc7adc7d1a6a91bac616c7cfa2f39cf2aac5d76e6d0d7f2"},
+    {"tree": "OnlyFour.tree.gz", "closed": 3195, "open": 1, "sha256_uncompressed": "fd052c1f7613e4bbe6e93d1854016829e92ff1a7f01bfd56cb32f02f45b07f43"},
+    {"tree": "Complete.tree.gz", "closed": 3439, "open": 0, "sha256_uncompressed": "1d53393cf81a3a356338ea309a5bfc4bcc35f5f468a241649846b0dadad80cbf"}
+  ]
+}

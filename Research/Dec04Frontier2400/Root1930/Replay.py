@@ -5,6 +5,7 @@ import gzip
 from hashlib import sha256
 import json
 import runpy
+import subprocess
 from math import gcd
 from pathlib import Path
 import sys
@@ -127,14 +128,18 @@ def main():
         print(json.dumps({'f':f,'h':h,'closed_leaves':r.closed_leaves,'operators':r.operators}),flush=True)
     assert not whole and len(new)==22
     assert Counter(f for f,h in new)=={1:5,2:1,12:7,18:9}
-    s=runpy.run_path(str(HERE/'F2H8'/'Satellite'/'CheckComplete.py'))['verify']()
-    cell=(s['f'],s['h'])
-    assert s['status']=='PROVED' and s['key']==[P,E] and cell==(2,8) and cell in rem-new
-    new.add(cell)
-    print(json.dumps(s),flush=True)
+    eight=runpy.run_path(str(HERE/'F2H8'/'Satellite'/'CheckComplete.py'))['verify']()
+    twelve=json.loads(subprocess.check_output([sys.executable,'-I','-S','-B','-X','int_max_str_digits=0',
+                                    str(HERE/'F2H12'/'CheckComplete.py')], text=True))
+    assert twelve['kind']=='EXACT_SECOND'
+    for h,s in ((8,eight),(12,twelve)):
+        cell=(s['f'],s['h'])
+        assert s['status']=='PROVED' and s['open']==0 and s['key']==[P,E] and cell==(2,h) and cell in rem-new
+        new.add(cell)
+        print(json.dumps(s),flush=True)
     left=rem-new
-    assert len(new)==23 and len(left)==119 and Counter(f for f,h in left)=={1:33,2:6,12:39,18:41}
-    assert {h for f,h in left if f==2}=={1,2,4,6,10,12}
+    assert len(new)==24 and len(left)==118 and Counter(f for f,h in left)=={1:33,2:5,12:39,18:41}
+    assert {h for f,h in left if f==2}=={1,2,4,6,10}
     print(json.dumps({'key':[P,E],'first_domain':first,'first_tail':tail,
                       'historical_first_open':list(SECOND),'new_whole_firsts':sorted(set(SECOND)-{f for f,h in left}),
                       'historical_second_count':len(rem),'new_direct_cells':sorted(new),
