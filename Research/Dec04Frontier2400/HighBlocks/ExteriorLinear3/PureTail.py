@@ -63,7 +63,7 @@ def pure_rows(lower,upper):
             yield 1,r,h,q
 
 
-def run(data, lower=Q, upper=None, expected=(255,5), mixed=False, high_height=False, height_four=False):
+def run(data, lower=Q, upper=None, expected=(255,5), mixed=False, high_height=False, height_four=False, euler31=False):
     assert data.keys()=={'rows','cert','residual'}
     for row in data['rows']:
         ints(row[:3],3)
@@ -85,7 +85,10 @@ def run(data, lower=Q, upper=None, expected=(255,5), mixed=False, high_height=Fa
                    and gcd(pow(a,(n-1)//t,n)-1,n)==1 for t,e,a in cert)
         return True
     records=unique([((r,h,q),t) for r,h,q,t in data['rows']])
-    if height_four:
+    if euler31:
+        from Euler31 import L as euler31_lower
+        assert not (mixed or high_height or height_four) and (lower,upper)==(euler31_lower,None)
+    elif height_four:
         assert not mixed and not high_height and (lower,upper) in ((18*10**24,2*10**25),(16*10**24,18*10**24),(14*10**24,16*10**24),(12*10**24,14*10**24))
     elif high_height:
         assert not mixed and (lower,upper)==(10**23,2*10**25)
@@ -99,7 +102,10 @@ def run(data, lower=Q, upper=None, expected=(255,5), mixed=False, high_height=Fa
             assert lower>nonpure
     small=unique([((r,h,q),v) for r,h,q,v in data['residual']])
     full=set(); trial=0; decided=0; checked_small=set()
-    if height_four:
+    if euler31:
+        from Euler31 import direct_rows
+        source=direct_rows(lower)
+    elif height_four:
         if lower==12*10**24:
             from Band12 import direct_rows
         elif lower==14*10**24:
@@ -131,22 +137,25 @@ def run(data, lower=Q, upper=None, expected=(255,5), mixed=False, high_height=Fa
             continue
         a[1]+=1
         key=(r,h,q);t=records[key];full.add(key)
+        z=(q+1)//(62 if euler31 else 2)
+        left=F*(q*r**h)**40
+        right=H*31**78 if euler31 else H
         if t==0:
             a[2]+=1
             atoms=small[key]; checked_small.add(key)
             assert len({u for u,e in atoms})==len(atoms)
             assert all(prime(u) and u<=10**8 and u not in (r,q) and gcd(u,D*X*BAN)==1 and e>0 for u,e in atoms)
-            assert prod(u**e for u,e in atoms)==(q+1)//2
+            assert prod(u**e for u,e in atoms)==z
             # These children are small: drop the entire leave-one-out premium,
             # rather than counting their costs as a second price. Do not buy
             # the cofactor's separate 5, even if present, as another owner.
             c=prod((satellite_net(u,e) for u,e in atoms),start=Fraction(1))
-            assert F*(q*r**h)**40*c.numerator**2>H*c.denominator**2*10**1200
+            assert left*c.numerator**2>right*c.denominator**2*10**1200
             continue
         assert t>10**8 and t not in (q,r) and gcd(t,D*X*BAN)==1 and prime(t)
-        assert ((q+1)//2)%t==0
+        assert z%t==0
         c,ah=net(t)
-        assert F*(q*r**h)**40*c.numerator**2>H*c.denominator**2
+        assert left*c.numerator**2>right*c.denominator**2
     if high_height:assert counts=={6:[283,140,6],10:[3,1,0],36:[1,0,0]}
     if mixed:
         summary={2:{1:[5472,584],5:[1914,229],29:[1,0]},

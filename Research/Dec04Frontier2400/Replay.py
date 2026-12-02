@@ -139,6 +139,7 @@ EXTENDED = [
     (PREFIX+'HighBlocks/ExteriorLinear3/Band14.py',),
     (PREFIX+'HighBlocks/ExteriorLinear3/Band12.py',),
     (PREFIX+'HighBlocks/ExteriorLinear3/Mixed31.py',),
+    (PREFIX+'HighBlocks/ExteriorLinear3/Euler31.py',),
     ('Research/ProofDag2400/TestExportExact.py',),
     (PREFIX+'HighBlocks/ExteriorLinear3/CofactorPrice4.py','--prefix','997','--large'),
     (PREFIX+'LinearWide/Test.py',),
