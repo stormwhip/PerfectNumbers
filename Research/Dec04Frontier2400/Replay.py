@@ -59,6 +59,7 @@ EXTENDED = [
     (PREFIX+'HighBlocks/InternalFifth/Verify.py',),
     (PREFIX+'HighBlocks/InternalLinear/Verify.py',),
     (PREFIX+'HighBlocks/ExteriorLinear/Verify.py',),
+    (PREFIX+'HighBlocks/ExteriorLinear2/Verify.py',),
     (PREFIX+'LinearWide/Test.py',),
     (PREFIX+'LinearWide/Union.py',),
     (PREFIX+'NearOrigin31.py',PREFIX+'NearOrigin31.json.gz'),
