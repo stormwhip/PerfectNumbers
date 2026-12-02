@@ -1,0 +1,13 @@
+{
+  "key": [19, 30], "f": 2, "h": 8,
+  "stages": [
+    {"artifact":"../Partial.tree.gz","sha256":"eaf4bca1686a987464febb61e6f16eab2d50be408a82396ecd507fd281ed2d23","closed":32200,"open":108,"check":"../Check.py"},
+    {"artifact":"Refined.tree.gz","sha256":"4959ea17d6f1f1000301c82a8c092c1674bb64b37c2558a0a93a4f196749e73c","closed":35674,"open":21,"check":"CheckRefined.py"},
+    {"artifact":"Focused.tree.gz","sha256":"28a9a8d8e6c0741b630c255b79a17bb8a3ec7b927878ef71f9deff07dc3dd9e6","closed":37874,"open":14,"check":"CheckFocused.py"},
+    {"artifact":"Further.tree.gz","sha256":"e4770c19d7a4e03b3b272b7bc1dfd4928cb8a117f6b92f222e69da3c561f3dfe","closed":38407,"open":5,"check":"CheckFurther.py"},
+    {"artifact":"Last.tree.gz","sha256":"0d897f37cbfd044e106b022b36665503fac161be663d73cc7679ad15df66d426","closed":38411,"open":3,"check":"CheckLast.py"},
+    {"artifact":"Two.tree.gz","sha256":"ca31304bccb105ea84b106fb1450dd6a854d158b9cab62cf68e8a7385d530792","closed":38840,"open":2,"check":null},
+    {"artifact":"Complete.tree.gz","sha256":"2bf00ca49638b522c4d3e64246543c5e1ee900d9d2a1bec28cb42fb3970cbf0f","closed":38889,"open":0,"check":"CheckComplete.py"}
+  ],
+  "f2_current_second_survivors": [1, 2, 4, 6, 10, 12]
+}
