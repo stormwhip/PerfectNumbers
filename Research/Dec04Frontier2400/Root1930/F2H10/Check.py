@@ -1,4 +1,4 @@
-"""Partial f2.h10 proof: six exact children of the certified factor 467187333647."""
+"""Partial f2.h10 proof: seven exact children of the certified factor 467187333647."""
 from hashlib import sha256
 import gzip,json,runpy,sys
 from pathlib import Path
@@ -47,8 +47,15 @@ def verify():
     r=STOCK.verify_summary(SEED(2,10)+f'exact {P} 20\n',raw.decode('ascii'),registry=combined,collect_open=False)
     assert r.proved and not r.open_leaves
     checked[20]=r.closed_leaves
+    extra=load_registry(HERE/'H18Registry.json')
+    raw=gzip.decompress((HERE/'H18.tree.gz').read_bytes())
+    assert sha256(raw).hexdigest()=='58abd54216055bd7467adbccd0fa5b2ecd5de712759a3ecf68c06ceaf5f88409'
+    r=STOCK.verify_summary(SEED(2,10)+f'exact {P} 18\n',raw.decode('ascii'),
+                           registry=lambda p:combined(p) or extra(p),collect_open=False)
+    assert r.proved and not r.open_leaves
+    checked[18]=r.closed_leaves
     closed=checked.keys()|{32}
-    assert closed<=set(dom) and checked=={20:20647,24:385,26:15513,28:293,30:783}
+    assert closed<=set(dom) and checked=={18:25033,20:20647,24:385,26:15513,28:293,30:783}
     return {'status':'OPEN','key':[19,30],'first':2,'second':10,'pivot':P,
             'bare_tail':tail,'closed':sorted(closed),'native_closed_leaves':checked,'remaining':sorted(set(dom)-closed),
             'strict_floor':len(str(v))-1,'bound_sha256':sha256(str(v).encode('ascii')).hexdigest()}
