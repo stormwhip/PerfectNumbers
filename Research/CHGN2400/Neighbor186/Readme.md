@@ -1,6 +1,6 @@
-# Exact `(19,46).q10.f16.h186` proof and h184 diagnostic
+# Exact `(19,46).q10.f16.h186` and `.h184` proofs
 
-The bound is `N ≤ 10^2400` and the fixed components are `19^46`, `Q46^10`, `4098026841288271^16`, and `23^h` for `Q46=(19^47−1)/18`. No Euler location or exponent is assumed. **Only h186 is proved in this revision.** The h184 nonlinear and exterior lanes pass exact checks, but its fresh internal gaps still need a sealed archive. No parent or lower height is claimed from a diagnostic run.
+The bound is `N ≤ 10^2400` and the fixed components are `19^46`, `Q46^10`, `4098026841288271^16`, and `23^h` for `Q46=(19^47−1)/18`. No Euler location or exponent is assumed. **Both exact heights are proved.** The results reduce the named [h190 inventory](../Neighbor190/Readme.md) from 89 remaining heights to 87; no parent or lower height is claimed.
 
 ## Exterior improvement: price complete parity blocks
 
@@ -26,10 +26,10 @@ The fresh gap arithmetic uses authenticated h212/h210, h208, h204, h198, h196, h
 | 186 | 1,156 | 83 | 389,121 | 28 | 433 |
 | 184 | 1,155 | 84 | 389,121 | 24 | 442 |
 
-The [h186 archive](H186.json.gz) is 1,462,993 bytes, with 160 centered tiles and maximum attempted dimension 16 (largest scaled entry 16,561 bits). Its SHA-256 is `8d798e35d398d12481664e790b89fae2ffd699c3411484c4df9be8ec7db949a2`. The cold replay took about 7.9 seconds.
+The [h186 archive](H186.json.gz) is 1,462,993 bytes, with 160 centered tiles and maximum attempted dimension 16 (largest scaled entry 16,561 bits). Its SHA-256 is `8d798e35d398d12481664e790b89fae2ffd699c3411484c4df9be8ec7db949a2`. The cold replay took about 6.4 seconds. The [h184 archive](H184.json.gz) is 11,338,181 bytes compressed and 24,079,717 bytes expanded, with 874 centered tiles and maximum attempted dimension 16 (largest scaled entry 16,701 bits). Its SHA-256 is `cffc84dfa412c367f53a53d6c3fcbff87f6914c9972749625455218fb66c3393`. The h184 cold replay took about 23.2 seconds.
 
 ```text
 python -I -S -B Research/CHGN2400/Neighbor186/Replay.py 186
-python -I -S -B Research/CHGN2400/Neighbor186/Test.py 186
-python -I -S -B Research/CHGN2400/Neighbor186/Replay.py 184 --gaps GAP_OUTPUT
+python -I -S -B Research/CHGN2400/Neighbor186/Replay.py 184
+python -I -S -B Research/CHGN2400/Neighbor186/Test.py
 ```

@@ -1,5 +1,7 @@
 """Replay h186 with explicitly certified cyclotomic order restrictions."""
+import gzip
 from hashlib import sha256
+import json
 from importlib.util import module_from_spec,spec_from_file_location
 from math import gcd,isqrt,prod
 from pathlib import Path
@@ -14,13 +16,33 @@ PINS={186:(1156,83,651,174,6,18,17,28,14,26,22,0,28,389121,0),
       184:(1155,84,639,174,6,18,17,28,14,26,22,28,24,389121,0)}
 DIGESTS={186:('ee815ab29f33075c00de47ad1ce11cee1c715f8c20b97e768e8af5eb5667b5e1',
               '8d798e35d398d12481664e790b89fae2ffd699c3411484c4df9be8ec7db949a2'),
-         184:('4dda462b99b3fd0f1f7ac726026d85b46b4303bf5cfb601c85c8cc9ded1de914',None)}
+         184:('4dda462b99b3fd0f1f7ac726026d85b46b4303bf5cfb601c85c8cc9ded1de914',
+              'cffc84dfa412c367f53a53d6c3fcbff87f6914c9972749625455218fb66c3393')}
 BASELINE_TERMS={186:5_987_081_099_796,184:2_260_709_881_995_544}
+
+
+def parse_new(path):
+    need(path.stat().st_size<=12_000_000,'receipt compressed cap')
+    with gzip.open(path,'rb') as f:raw=f.read(25_000_001)
+    need(len(raw)<=25_000_000,'receipt expansion cap')
+    cert=json.loads(raw)
+    need(cert.get('version')==1 and isinstance(cert.get('gaps'),list) and len(cert['gaps'])<=60,
+         'bad receipt format')
+    rows={}
+    for key,proof in cert['gaps']:
+        need(isinstance(key,list) and len(key)==5 and all(type(n) is int for n in key),'bad gap key')
+        z,m,r,a,b=key
+        need(z==Z11 and 0<r<m and 0<=a<=b and gcd(m,r)==gcd(m,z)==1,'bad gap coordinates')
+        key=tuple(key)
+        need(key not in rows,'duplicate gap witness')
+        rows[key]=proof
+    return rows
 
 
 class Neighbors(S.Neighbors):
     def __init__(self,cert=None,collect=False,*,reuse_186=False):
-        super().__init__(cert=cert,collect=collect)
+        super().__init__(cert=None,collect=collect)
+        if cert is not None:self.new=parse_new(cert)
         sources=[(190,S.HERE,S.DIGESTS[190][1])]
         if reuse_186:sources.append((186,HERE,DIGESTS[186][1]))
         for h,root,digest in sources:
