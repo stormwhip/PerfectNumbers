@@ -106,6 +106,7 @@ EXTENDED = [
     (PREFIX+'HighBlocks/ExteriorLinear3/Band30.py',),
     (PREFIX+'HighBlocks/ExteriorLinear3/Band30Count.py',),
     (PREFIX+'HighBlocks/ExteriorLinear3/Band20.py',),
+    (PREFIX+'HighBlocks/ExteriorLinear3/ResidueAbundance.py','--count'),
     (PREFIX+'LinearWide/Test.py',),
     (PREFIX+'LinearWide/Union.py',),
     (PREFIX+'NearOrigin31.py',PREFIX+'NearOrigin31.json.gz'),
