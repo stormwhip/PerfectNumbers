@@ -60,10 +60,17 @@ def evaluate(path):
 
 
 if __name__=='__main__':
-    inputs=[Path(p) for p in sys.argv[1:]] or sorted(HERE.glob('Band*.json.gz'))
+    args=sys.argv[1:]
+    complete='--complete' in args
+    inputs=[Path(p) for p in args if p!='--complete'] or sorted(HERE.glob('Band*.json.gz'))
     need(bool(inputs),'no certificate bands')
-    prev=None
+    prev=LOW if complete else None
+    total=0
     for p in inputs:
         result=evaluate(p)
         need(prev is None or prev==result['lo'],'gapped or overlapping bands')
         prev=result['hi']
+        total+=result['excluded']
+    if complete:
+        need(prev==HIGH and len(inputs)==18 and total==266634,'complete exterior band not reproduced')
+        print(f'PASS complete exterior band ({LOW},{HIGH}], {total} exact pairs',flush=True)
