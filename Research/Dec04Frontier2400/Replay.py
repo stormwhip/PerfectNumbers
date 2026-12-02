@@ -48,6 +48,7 @@ CORE = [
     (PREFIX+'Euler36201/Replay.py',),
     (PREFIX+'Euler36201/Hard457.py',),
     (PREFIX+'Euler36201/GuardedJoint457.py',),
+    (PREFIX+'Euler36201/TestGuarded.py',),
     (PREFIX+'Root1902/Run.py',),
     (PREFIX+'Root1904/Replay.py',),
     (PREFIX+'Root1906/Run.py',),
