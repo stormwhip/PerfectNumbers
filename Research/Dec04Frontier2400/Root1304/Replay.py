@@ -107,7 +107,13 @@ def main():
     complete=set(f166['new_complete'])
     assert complete=={166} and complete<=rem and not complete&new
     new|=complete
-    assert len(covered|new)==68 and len(rem-new)==54
+    f162_path=HERE/'F162'/'Trailing10'
+    f162=runpy.run_path(str(f162_path/'Check.py'))['verify'](f162_path/'Packet.json')
+    assert f162==json.loads((f162_path/'Receipt.json').read_bytes())
+    complete=set(f162['new_complete'])
+    assert complete=={162} and complete<=rem and not complete&new
+    new|=complete
+    assert len(covered|new)==69 and len(rem-new)==53
     summary={'key':[P,E],'pivot':AXIS,'bans':BANS,'domain':vals,'tail':tail,'historical_closed':sorted(covered),
              'pinned_residual':sorted(rem),'new_closed':sorted(new),'open':sorted(rem-new)}
     assert json.loads(json.dumps(summary))==json.loads((HERE/'Receipt.jsonl').read_bytes().splitlines()[-1])

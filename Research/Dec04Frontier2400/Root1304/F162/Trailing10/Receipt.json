@@ -1,0 +1,26 @@
+{
+  "key": [
+    13,
+    4
+  ],
+  "first": 162,
+  "last_parent_exponent": 10,
+  "inherited_sha256": "5fe779a9a8042a3d176e828e77dd6fc2f8e59e9c9b1d6e4955b8e8936c6a6246",
+  "packet_sha256": "717653c2eae02c6d7404e3990809b1b424ea5895724bfe01386ea03670e22489",
+  "certified_output_factors": {
+    "3917": 1,
+    "5646949116185553661": 1
+  },
+  "untreated_quotient_digits": 208,
+  "result": {
+    "floor": 2402,
+    "roots": 4,
+    "owners": 67,
+    "closed": true
+  },
+  "new_complete": [
+    162
+  ],
+  "key_closed": false,
+  "shards_claimed": 0
+}
