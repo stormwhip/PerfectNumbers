@@ -6,6 +6,8 @@
 
 [独立计数器](CheckBaseline.py)验证[主线研究余集](../../StudyDec02/Key11x16/OpenFrontier.json)的 SHA-256、正反映射和逐根/逐片集合：3,039/3,072 片闭合、33 片开放、40 个键、27 个单键片、43 条边。研究前沿的历史验收边界不变；此统计不是全历史证明重放。
 
+统一入口：`python -I -S -B Research/Dec04Frontier2400/Replay.py`。加 `--extended` 复验大范围粗度、匿名块比较及五次 Euler 三批证书；不重跑引用的历史 $1/8$ 保留量容量证明。逐包命令如下。
+
 结果分别标为 `PROVED`（标明适用域）、`VERIFIED_EXPERIMENT`（有复验但非通用结论）、`DERIVED_UNTESTED`、`PROMISING` 或 `NO_GO`。首纤维、格证书参数窗口、具体反证叶以及覆盖整键是不同单位，禁止相加或互相投影。
 
 ## 三阶回流：格证书与双目标联合约束

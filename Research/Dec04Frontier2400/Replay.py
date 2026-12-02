@@ -1,0 +1,64 @@
+"""Run the scoped cold suites for this research increment (stdlib only).
+
+Longer exact arithmetic is opt-in with --extended. This does not replay all
+historical shard proofs or rerun the inherited 1/8 capacity computation.
+"""
+import argparse
+from pathlib import Path
+import subprocess
+import sys
+from time import monotonic
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+PREFIX = 'Research/Dec04Frontier2400/'
+CORE = [
+    (PREFIX+'CheckBaseline.py',),
+    ('Research/CHGN2400/Verify.py',),
+    ('Research/CHGN2400/TestVerify.py',),
+    ('Research/CHGN2400/EulerPilot/VerifyEuler.py',),
+    ('Research/CHGN2400/EulerPilot/AuditNovelty.py',),
+    ('Research/CHGN2400/EulerPilot/TestEuler.py',),
+    (PREFIX+'Tests.py',),
+    (PREFIX+'Root1910/Run.py',),
+    (PREFIX+'Root1912/Run.py',),
+    (PREFIX+'Root710/VerifyFibers.py',),
+    (PREFIX+'Root724/Replay.py',),
+    (PREFIX+'Root724/Tests.py',),
+    (PREFIX+'LowKeys/Replay.py',),
+    ('Research/SharedLemmas2400/Tests.py',),
+    ('Research/ProofDag2400/TestExactDag.py',),
+]
+EXTENDED = [
+    (PREFIX+'Rough13x618.py',),
+    (PREFIX+'HighBlocks/VerifyJoint.py',),
+    (PREFIX+'HighBlocks/CompareReserve.py',),
+    (PREFIX+'NearOrigin31.py',PREFIX+'NearOrigin31.json.gz'),
+    (PREFIX+'NearOriginForest.py',),
+    (PREFIX+'NearOriginMultiplicity.py',),
+]
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--extended',action='store_true')
+    ap.add_argument('--verbose',action='store_true',help='include full JSON receipts in the output')
+    args = ap.parse_args()
+    programs = CORE + (EXTENDED if args.extended else [])
+    clock = monotonic()
+    for program in programs:
+        start = monotonic()
+        print('START', program[0], flush=True)
+        p = subprocess.run([sys.executable,'-I','-S','-B','-X','int_max_str_digits=0',*program],
+                           cwd=ROOT, text=True, stdout=None if args.verbose else subprocess.PIPE,
+                           check=False)
+        if p.returncode:
+            if p.stdout:
+                print(p.stdout, file=sys.stderr)
+            raise SystemExit(f'FAIL {program[0]} (exit {p.returncode})')
+        print(f'PASS {program[0]} {monotonic()-start:.3f}s', flush=True)
+    print(f'PASS {len(programs)} cold suites in {monotonic()-clock:.3f}s')
+
+
+if __name__ == '__main__':
+    main()
