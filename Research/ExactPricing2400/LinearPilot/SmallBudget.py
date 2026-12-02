@@ -44,26 +44,26 @@ def sieve(top):
     return tuple(p for p in range(3,top+1,2) if b[p])
 
 
-def small_divisors(z,trial):
+def small_divisors(z,trial,owner_cap=T):
     """Return known complete valuations, without asserting full factorization."""
     out={}
     for r in trial:
         if r*r>z:
-            if 2<z<=T:out[z]=out.get(z,0)+1
+            if 2<z<=owner_cap:out[z]=out.get(z,0)+1
             return out
         if (z%r)==0:
             a=0
             while z%r==0:z//=r;a+=1
             out[r]=a
         if z==1:return out
-    if 2<z<=T and prime(z):out[z]=out.get(z,0)+1
+    if 2<z<=owner_cap and prime(z):out[z]=out.get(z,0)+1
     return out
 
 
 @lru_cache(100000)
-def factors(r,a,trial_limit):
+def factors(r,a,trial_limit,owner_cap=T):
     z=sig(r,a)
-    return small_divisors(z,sieve(trial_limit))
+    return small_divisors(z,sieve(trial_limit),owner_cap)
 
 
 def top_count(cap,r):
@@ -73,15 +73,15 @@ def top_count(cap,r):
     return k
 
 
-def tail_factor(k,euler=MIN_EULER):
+def tail_factor(k,euler=MIN_EULER,owner_cap=T):
     # For actual large ordinary factors (and one Euler), at most k
     # distinct ordinary bases >T => ∏(1−1/r)≥1−k/T.
-    return Fraction(T,T-k)*Fraction(euler,euler-1)
+    return Fraction(owner_cap,owner_cap-k)*Fraction(euler,euler-1)
 
 
-def largest_tail(n):
+def largest_tail(n,owner_cap=T):
     k=0
-    while (T+1)**(2*(k+1))<=n:k+=1
+    while (owner_cap+1)**(2*(k+1))<=n:k+=1
     return k
 
 
@@ -96,18 +96,20 @@ def merge(need0,known,items):
     return NN
 
 
-def verify(K,free=300000,trial=150000,extras=None,eu_min=MIN_EULER):
+def verify(K,free=300000,trial=150000,extras=None,eu_min=MIN_EULER,owner_cap=T,block_roughness=ROUGH):
     """If all branches terminate, product of ordinary powers at r<=T is >K."""
     # D itself is larger than q, but each distinct compulsory block is below it.
     A=sig(P,268)//S; C=sig(S,102)
-    need(A*C==D and eu_min>max(A,C,T) and eu_min**5>B,'large linear Euler scope')
-    need(free>=100000 and 10000<=trial<=T,'prime scan parameters')
+    need(A*C==D and eu_min>max(A,C,owner_cap) and eu_min**5>B,'large linear Euler scope')
+    need(ROUGH<=block_roughness and T<=owner_cap<block_roughness and 100000<=free<owner_cap and 10000<=trial<=owner_cap,'prime scan parameters')
     primes=sieve(free)
     nodes=0; prune={}; max_free=0; max_used=0
     extra=extras or {}
     def stop(tag):prune[tag]=prune.get(tag,0)+1
-    initial_tail=tail_factor(largest_tail(B//(eu_min*X)),eu_min)
-    block_factor=Fraction(ROUGH,ROUGH-MAX_BLOCK_SUPPORT)
+    initial_tail=tail_factor(largest_tail(B//(eu_min*X),owner_cap),eu_min,owner_cap)
+    block_support=0
+    while block_roughness**(block_support+1)<=D:block_support+=1
+    block_factor=Fraction(block_roughness,block_roughness-block_support)
 
     def dfs(known,demand,mass,I,lower):
         nonlocal nodes,max_free,max_used
@@ -126,7 +128,7 @@ def verify(K,free=300000,trial=150000,extras=None,eu_min=MIN_EULER):
         exterior_budget=B//(X*D*eu_min*mass)
         if not exterior_budget:
             stop('fixed-size');return
-        large_tail=min(initial_tail,block_factor*tail_factor(largest_tail(exterior_budget),eu_min))
+        large_tail=min(initial_tail,block_factor*tail_factor(largest_tail(exterior_budget,owner_cap),eu_min,owner_cap))
         minimum=1
         for t,a in pending.items():
             minimum*=t**(a+a%2)
@@ -155,9 +157,9 @@ def verify(K,free=300000,trial=150000,extras=None,eu_min=MIN_EULER):
             power=r**a
             while power<=remain:
                 z=(r*power-1)//(r-1)
-                out=dict(factors(r,a,trial))
+                out=dict(factors(r,a,trial,owner_cap))
                 for s in extra.get((r,a),()):
-                    need(type(s)==int and 3<=s<=T and prime(s) and z%s==0,'bad suggested prime')
+                    need(type(s)==int and 3<=s<=owner_cap and prime(s) and z%s==0,'bad suggested prime')
                     zz=z;e=0
                     while zz%s==0:zz//=s;e+=1
                     out[s]=e

@@ -1,4 +1,5 @@
 """Compare replayed linear grid windows with the pinned historical frontier."""
+import argparse
 import json
 from pathlib import Path
 import sys
@@ -11,13 +12,21 @@ from Replay import BANDS, EXPONENTS, FACTORS, P, S, prior, census
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--short',type=int,choices=(569,571,572),default=572)
+    args=parser.parse_args()
     old,pins=prior()
-    data=json.loads((ROOT/'Research/ExactPricing2400/LinearPilot/GridQ572.json').read_bytes())
-    if data['new']!='1*10^572' or data['old']!='13*10^580' or data['matched_limit']!=4001:
-        raise ValueError('wrong matched-grid comparison')
-    short={tuple(t) for t in data['closed']}
-    if len(short)!=data['delta'] or data['open']!=23881-len(short) or data['pins']!=pins or old&short:
-        raise ValueError('inconsistent historical or matched-grid receipt')
+    short=set()
+    short_counts={}
+    for threshold in sorted({572,args.short},reverse=True):
+        data=json.loads((ROOT/f'Research/ExactPricing2400/LinearPilot/GridQ{threshold}.json').read_bytes())
+        if data['new']!=f'1*10^{threshold}' or data['old']!='13*10^580' or data['matched_limit']!=4001:
+            raise ValueError('wrong matched-grid comparison')
+        candidates={tuple(t) for t in data['closed']}
+        if len(candidates)!=data['delta'] or data['open']!=23881-len(candidates) or data['pins']!=pins or old&candidates:
+            raise ValueError('inconsistent historical or matched-grid receipt')
+        short_counts[threshold]=len(candidates)
+        short.update(candidates)
     wide=set(); lines=[]
     for k,((lo,hi,n),e,f) in enumerate(zip(BANDS,EXPONENTS,FACTORS,strict=True),1):
         Q=f*10**e
@@ -37,7 +46,7 @@ def main():
                       'fermatSurvivors':sum(row['fermat_survivors'] for row in d['rows'])})
     union=short|wide
     print(json.dumps(dict(short=len(short),wide=len(wide),overlap=len(short&wide),closedNew=len(union),
-                          open=23881-len(union),bands=lines),sort_keys=True))
+                          open=23881-len(union),shortByThreshold=short_counts,bands=lines),sort_keys=True))
 
 
 if __name__=='__main__':main()
