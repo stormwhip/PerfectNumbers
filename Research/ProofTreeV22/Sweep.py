@@ -20,7 +20,9 @@ from Verify import _arithmetic, _seed
 
 
 def queue(prefixes=(), registry=None, include_proved=False):
-    completed = {item["query"] for item in json.loads((HERE / "Results.json").read_bytes())["proved_cells"]}
+    delivered = json.loads((HERE / "Results.json").read_bytes())
+    completed = {item["query"] for scope in ("proved_cells", "proved_first_fibers")
+                 for item in delivered.get(scope, [])}
     for name, q in open_queries().items():
         if prefixes and not any(name.startswith(p) for p in prefixes):
             continue

@@ -13,6 +13,7 @@ from collections import Counter
 from dataclasses import dataclass
 from functools import lru_cache
 from fractions import Fraction
+from importlib.util import module_from_spec, spec_from_file_location
 from math import gcd, isqrt, prod
 from pathlib import Path
 import re
@@ -37,6 +38,17 @@ MAX_OPEN_STATE_MEMBERS = 2_000_000
 MR64 = (2, 325, 9375, 28178, 450775, 9780504, 1795265022)
 SMALL = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)
 DECIMAL = re.compile(r"0|[1-9][0-9]*", re.ASCII)
+
+
+@lru_cache(maxsize=1)
+def _cyclo_checker():
+    path = Path(__file__).resolve().with_name("CycloSupply.py")
+    spec = spec_from_file_location("_v22_local_cyclo_supply", path)
+    if spec is None or spec.loader is None:
+        raise ValueError("could not load local cyclotomic checker")
+    module = module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 @dataclass(frozen=True)
@@ -1027,6 +1039,23 @@ def verify_summary(
             r = _number(row[1], 2, MAX_CUT)
             t = _number(row[2], 5, MAX_CUT)
             _euler_terminal(state, ar, r, t, bound)
+        elif op in ("cyclo-return", "cyclo-rebate", "cyclo-quota") and len(row) == 4:
+            if operators[op] > 16:
+                raise ValueError("too many cyclotomic-return leaves")
+            p = _number(row[1], 3, 20_000_000_000)
+            num = _number(row[2], 1, 64)
+            den = _number(row[3], 1, num)
+            exact = dict(state.exact)
+            if p not in exact:
+                raise ValueError("cyclo-return: target must be exact")
+            deficit = exact[p] - _vp(ar.sigma, p)[0]
+            pieces = [] if state.euler else _block_partition(state, ar)
+            checker = _cyclo_checker()
+            evaluate = checker.rejects_single_return if op == "cyclo-return" else checker.rejects_finite
+            kwargs = {} if op == "cyclo-return" else {"quota": op == "cyclo-quota"}
+            if not evaluate(p, deficit, bound // ar.x, state.ban | exact.keys(),
+                            bound // (ar.x * ar.d), pieces, num, den, fixed=state.euler, **kwargs):
+                raise ValueError(f"{op}: insufficient returned valuation bound")
         elif op == "joint-cyclo" and len(row) == 5:
             if operators[op] > 16:
                 raise ValueError("too many joint-cyclo leaves")
@@ -1040,13 +1069,7 @@ def verify_summary(
             g, h = (exact[z] - _vp(ar.sigma, z)[0] for z in (p, q))
             euler_cap = (1 if state.euler else
                          max(bound // (ar.x * ar.d), *_block_partition(state, ar), 1))
-            original_path = sys.path[:]
-            try:
-                sys.path.insert(0, str(Path(__file__).resolve().parent))
-                from CycloSupply import rejects_joint
-            finally:
-                sys.path[:] = original_path
-            if not rejects_joint(p, g, q, h, bound // ar.x, state.ban | exact.keys(),
+            if not _cyclo_checker().rejects_joint(p, g, q, h, bound // ar.x, state.ban | exact.keys(),
                                  euler_cap, num, den, fixed=state.euler):
                 raise ValueError("joint-cyclo: insufficient joint full-mass bound")
         elif op == "cyclo-supply" and len(row) == 4:
@@ -1057,16 +1080,8 @@ def verify_summary(
             if not state.euler or p not in exact:
                 raise ValueError("cyclo-supply: target must be exact and Euler fixed")
             deficit = exact[p] - _vp(ar.sigma, p)[0]
-            if __package__:
-                from .CycloSupply import rejects_fixed
-            else:
-                original_path = sys.path[:]
-                try:
-                    sys.path.insert(0, str(Path(__file__).resolve().parent))
-                    from CycloSupply import rejects_fixed
-                finally:
-                    sys.path[:] = original_path
-            if not rejects_fixed(p, deficit, bound // ar.x, state.ban | exact.keys(), num, den):
+            if not _cyclo_checker().rejects_fixed(p, deficit, bound // ar.x,
+                                                  state.ban | exact.keys(), num, den):
                 raise ValueError("cyclo-supply: insufficient exact per-row mass bound")
         elif op in ("blocks", "rough-blocks") and len(row) == 2:
             if op == "rough-blocks":

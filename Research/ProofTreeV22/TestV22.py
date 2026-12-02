@@ -163,6 +163,15 @@ class VerifierTests(unittest.TestCase):
         self.invalid(s, "joint-cyclo 16148168401 30103 17 10")
         self.invalid(s, "joint-cyclo 30103 16148168401 1 1")
         self.invalid(s, "joint-cyclo 30103 16148168401 17 18")
+        q = Frontier.open_queries()
+        for key, atom in (("11x4.f310", "cyclo-return 3221 2 1"),
+                          ("13x4.f238", "cyclo-return 30941 2 1"),
+                          ("11x4.f252", "cyclo-rebate 3221 4 1"),
+                          ("11x4.f241", "cyclo-rebate 3221 4 1")):
+            self.assertTrue(Verify.verify(q[key].seed(), cert(atom)))
+        self.invalid(q["11x4.f252"].seed(), "cyclo-rebate 3221 5 1")
+        self.invalid(q["11x4.f252"].seed(), "cyclo-rebate 3221 2 1")
+        self.invalid(q["13x4.f238"].seed(), "cyclo-return 3221 2 1")
 
     def test_historical_fiber_scope(self):
         fiber = seed("exact 11 4", "exact 3221 105", "ban 7", "ban 19", digits=2400)

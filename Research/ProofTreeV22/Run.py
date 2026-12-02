@@ -66,6 +66,16 @@ def config_flags(args):
         result += ["--cyclo-supply"]
     if args.joint_cyclo:
         result += ["--joint-cyclo"]
+    if args.joint_cyclo_witness:
+        result += ["--joint-cyclo-witness", *(str(v) for v in args.joint_cyclo_witness)]
+    if args.cyclo_return:
+        result += ["--cyclo-return"]
+    if args.cyclo_return_witness:
+        result += ["--cyclo-return-witness", *(str(v) for v in args.cyclo_return_witness)]
+    if args.cyclo_rebate:
+        result += ["--cyclo-rebate"]
+    if args.cyclo_rebate_witness:
+        result += ["--cyclo-rebate-witness", *(str(v) for v in args.cyclo_rebate_witness)]
     if args.rough_blocks is not None:
         result += ["--rough-blocks", str(args.rough_blocks)]
     if args.euler is not None:
@@ -219,6 +229,11 @@ def main():
     parser.add_argument("--blocks", action="store_true")
     parser.add_argument("--cyclo-supply", action="store_true", help="single-target cyclotomic pricing when Euler is fixed")
     parser.add_argument("--joint-cyclo", action="store_true", help="bounded two-target cyclotomic pricing including vacant Euler")
+    parser.add_argument("--joint-cyclo-witness", type=int, nargs=4, metavar=("P", "Q", "NUM", "DEN"))
+    parser.add_argument("--cyclo-return", action="store_true", help="single-target pricing including bounded Euler return")
+    parser.add_argument("--cyclo-return-witness", type=int, nargs=3, metavar=("P", "NUM", "DEN"))
+    parser.add_argument("--cyclo-rebate", action="store_true", help="finite distinct-base correction to cyclotomic pricing")
+    parser.add_argument("--cyclo-rebate-witness", type=int, nargs=3, metavar=("P", "NUM", "DEN"))
     parser.add_argument("--rough-blocks", type=int, metavar="R", help="also try cyclotomic block completion with 200000 < R <= 100000000")
     parser.add_argument("--euler", type=int, metavar="T", help="finite Euler-return census through candidate cap T")
     parser.add_argument("--joint", type=int, metavar="T", help="bounded joint-dual witness search through prime horizon T")

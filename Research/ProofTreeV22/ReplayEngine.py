@@ -1,0 +1,56 @@
+"""Reproduce delivered certificates with the compiled CPU search; cold-check each."""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import subprocess
+import sys
+from time import perf_counter
+from tempfile import TemporaryDirectory
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from Frontier import open_queries
+from Verify import verify_summary
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--engine", type=Path, required=True)
+    p.add_argument("--prefix", default="")
+    p.add_argument("--limit", type=int, default=1000)
+    p.add_argument("--auto", action="store_true", help="discover weights instead of passing stored weights")
+    a = p.parse_args()
+    if a.limit < 1:
+        p.error("--limit must be positive")
+    ledger = json.loads((HERE / "Results.json").read_bytes())
+    queries = open_queries()
+    rows = [v for k in ("proved_cells", "proved_first_fibers") for v in ledger.get(k, [])
+            if v["nodes"] == 1 and v["query"].startswith(a.prefix)][:a.limit]
+    engine = a.engine.resolve(strict=True)
+    temp = HERE.parents[1] / ".v22-local"
+    temp.mkdir(exist_ok=True)
+    with TemporaryDirectory(prefix="v22-engine-", dir=temp) as folder:
+        seedpath, out = Path(folder) / "Seed.txt", Path(folder) / "Proof.txt"
+        for row in rows:
+            name = row["query"]
+            seed = queries[name].seed()
+            _, op = (HERE / "Certificates" / row["proof"]).read_text(encoding="ascii").splitlines()
+            verb, *args = op.split()
+            flags = ["--" + verb] if a.auto else ["--" + verb + "-witness", *args]
+            seedpath.write_text(seed, encoding="ascii", newline="\n")
+            t = perf_counter()
+            run = subprocess.run([str(engine), str(seedpath), str(out), "--nodes", "1",
+                                  "--seconds", "30", *flags], capture_output=True, check=False,
+                                 text=True, timeout=45)
+            if run.returncode not in (0, 3):
+                raise SystemExit(f"{name}: {run.returncode} {run.stderr}")
+            s = verify_summary(seed, out.read_text(encoding="ascii"), collect_open=False)
+            if s.proved != (run.returncode == 0) or (not a.auto and not s.proved):
+                raise SystemExit(f"{name}: unexpected engine result")
+            print(f"{name} {'PROVED' if s.proved else 'OPEN'} {perf_counter()-t:.4f}s", flush=True)
+
+
+if __name__ == "__main__":
+    main()

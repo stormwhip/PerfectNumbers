@@ -66,11 +66,691 @@
       "nodes": 1,
       "leaves": 1,
       "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-8.h136",
+      "seed": "Seven4228H136Seed.txt",
+      "proof": "Cyclo30103n9d5.txt",
+      "proof_sha256": "0efe465580af15557f11bbb282954f2f76dbbf02f33ec885064436e0fc96a36b",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-8.h138",
+      "seed": "Seven4228H138Seed.txt",
+      "proof": "Cyclo30103n7d4.txt",
+      "proof_sha256": "fdd64f346d35b29f739a79bf85c50f989f90c00ee14383973b8eab70b50b07f6",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-8.h148",
+      "seed": "Seven4228H148Seed.txt",
+      "proof": "Cyclo30103n17d10.txt",
+      "proof_sha256": "cffbd99c3dacf314effc75f637c009b6ccad5e7da3fb0b9eb63f437fe0e367fd",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-8.h150",
+      "seed": "Seven4228H150Seed.txt",
+      "proof": "Cyclo30103n17d10.txt",
+      "proof_sha256": "cffbd99c3dacf314effc75f637c009b6ccad5e7da3fb0b9eb63f437fe0e367fd",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-6.h136",
+      "seed": "Seven4226H136Seed.txt",
+      "proof": "Cyclo30103n9d5.txt",
+      "proof_sha256": "0efe465580af15557f11bbb282954f2f76dbbf02f33ec885064436e0fc96a36b",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-6.h138",
+      "seed": "Seven4226H138Seed.txt",
+      "proof": "Cyclo30103n7d4.txt",
+      "proof_sha256": "fdd64f346d35b29f739a79bf85c50f989f90c00ee14383973b8eab70b50b07f6",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-6.h148",
+      "seed": "Seven4226H148Seed.txt",
+      "proof": "Cyclo30103n17d10.txt",
+      "proof_sha256": "cffbd99c3dacf314effc75f637c009b6ccad5e7da3fb0b9eb63f437fe0e367fd",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-6.h150",
+      "seed": "Seven4226H150Seed.txt",
+      "proof": "Cyclo30103n17d10.txt",
+      "proof_sha256": "cffbd99c3dacf314effc75f637c009b6ccad5e7da3fb0b9eb63f437fe0e367fd",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-2.h136",
+      "seed": "Seven4222H136Seed.txt",
+      "proof": "Cyclo30103n9d5.txt",
+      "proof_sha256": "0efe465580af15557f11bbb282954f2f76dbbf02f33ec885064436e0fc96a36b",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-2.h138",
+      "seed": "Seven4222H138Seed.txt",
+      "proof": "Cyclo30103n7d4.txt",
+      "proof_sha256": "fdd64f346d35b29f739a79bf85c50f989f90c00ee14383973b8eab70b50b07f6",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-2.h148",
+      "seed": "Seven4222H148Seed.txt",
+      "proof": "Cyclo30103n17d10.txt",
+      "proof_sha256": "cffbd99c3dacf314effc75f637c009b6ccad5e7da3fb0b9eb63f437fe0e367fd",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-2.h150",
+      "seed": "Seven4222H150Seed.txt",
+      "proof": "Cyclo30103n17d10.txt",
+      "proof_sha256": "cffbd99c3dacf314effc75f637c009b6ccad5e7da3fb0b9eb63f437fe0e367fd",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-16.h130",
+      "seed": "Seven42216H130Seed.txt",
+      "proof": "Cyclo34511n19d10.txt",
+      "proof_sha256": "3c708b87221e560a6642ef65a2cdda394126f022592d7d90a263a244f14e16c9",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-16.h136",
+      "seed": "Seven42216H136Seed.txt",
+      "proof": "Cyclo34511n7d4.txt",
+      "proof_sha256": "f4310cfe4537874e51f2d8f058b7492b9b5995b7c2094a7877f7bd8d971205df",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-16.h138",
+      "seed": "Seven42216H138Seed.txt",
+      "proof": "Cyclo34511n17d10.txt",
+      "proof_sha256": "40795ac6b514b04ca887650616ae77da75aafa6060ff9cd06c0cb3dc45ea9dba",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-10.h136",
+      "seed": "Seven42210H136Seed.txt",
+      "proof": "Cyclo30103n9d5.txt",
+      "proof_sha256": "0efe465580af15557f11bbb282954f2f76dbbf02f33ec885064436e0fc96a36b",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-10.h124",
+      "seed": "Seven42210H124Seed.txt",
+      "proof": "Cyclo30103n22d12.txt",
+      "proof_sha256": "88e5dd12eab3b77850357ca678442522e321aa8e8fb5106fbaa84bf738cd80f6",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-10.h130",
+      "seed": "Seven42210H130Seed.txt",
+      "proof": "Cyclo30103n21d11.txt",
+      "proof_sha256": "2ef9a457b2d638d11c7682ef9d6e709d9b98e50fb0dccbd5cc50602f87153024",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-12.h73",
+      "seed": "Seven42212H73Seed.txt",
+      "proof": "Cyclo797161n20d11.txt",
+      "proof_sha256": "9c21f728c90d168a313a232a38362215e7cb537e457414263be1d9e0b7df0ad6",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-12.h81",
+      "seed": "Seven42212H81Seed.txt",
+      "proof": "Cyclo797161n10d6.txt",
+      "proof_sha256": "c5bd03b48da922a186a8d1b5a78e487af5d141225e9b50a18e64504e62325585",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-12.h85",
+      "seed": "Seven42212H85Seed.txt",
+      "proof": "Cyclo797161n16d10.txt",
+      "proof_sha256": "c64f45a2999e3e32f07861d0044ef99b8551b00b54b8d10d909e86e54221d989",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-12.h93",
+      "seed": "Seven42212H93Seed.txt",
+      "proof": "Cyclo797161n19d13.txt",
+      "proof_sha256": "d54c24bbd8df365368344ad69d7f52909a2678ff4bb6d815fbc07fda4a6d8c7f",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-12.h100",
+      "seed": "Seven42212H100Seed.txt",
+      "proof": "Cyclo797161n15d8.txt",
+      "proof_sha256": "461142e402f69264c6c93cd928850f1ff66a73ba14be1501e2dc86b77617387f",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-12.h102",
+      "seed": "Seven42212H102Seed.txt",
+      "proof": "Cyclo797161n20d11.txt",
+      "proof_sha256": "9c21f728c90d168a313a232a38362215e7cb537e457414263be1d9e0b7df0ad6",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-12.h106",
+      "seed": "Seven42212H106Seed.txt",
+      "proof": "Cyclo797161n17d10.txt",
+      "proof_sha256": "a15661bbf7f4984ced620b4782b289236cc3b06361dc55fd88f952facaa449b7",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-16.h118",
+      "seed": "Seven42216H118Seed.txt",
+      "proof": "Cyclo34511n25d13.txt",
+      "proof_sha256": "ab1f4549bc3e577a480ee394dc75d10cb234ab4e06dbf5b3de676be555f32a7b",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-18.h98",
+      "seed": "Seven42218H98Seed.txt",
+      "proof": "Cyclo363889n24d13.txt",
+      "proof_sha256": "21d78a88ee8c8dec201849de1f36d8b67282b3da0ca81d2c0d3898e3448f0ec7",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-18.h106",
+      "seed": "Seven42218H106Seed.txt",
+      "proof": "Cyclo363889n15d8.txt",
+      "proof_sha256": "0341f34d46be6ef9b078b6e0a555dba3c228e31ce12321a938f51242aebaccc0",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-18.h108",
+      "seed": "Seven42218H108Seed.txt",
+      "proof": "Cyclo363889n20d11.txt",
+      "proof_sha256": "4d4eddd0369c82d320feb070bba89bacec324bad09c0d662d4a4e137d313e52e",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-2.h124",
+      "seed": "Seven4222H124Seed.txt",
+      "proof": "Cyclo30103n22d12.txt",
+      "proof_sha256": "88e5dd12eab3b77850357ca678442522e321aa8e8fb5106fbaa84bf738cd80f6",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-2.h130",
+      "seed": "Seven4222H130Seed.txt",
+      "proof": "Cyclo30103n23d12.txt",
+      "proof_sha256": "58e38056658d8d44fc66d0d5f47962d85323bc405afd58d58cfc0d9a1923c049",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-26.h130",
+      "seed": "Seven42226H130Seed.txt",
+      "proof": "Cyclo30103n17d9.txt",
+      "proof_sha256": "01928c10098188c791b029f1d00b393d93e2756a5d6e598a9e5502544cc64b40",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-28.h74",
+      "seed": "Seven42228H74Seed.txt",
+      "proof": "Cyclo20381027n26d14.txt",
+      "proof_sha256": "a92fd55ff868290da016a31263ebe5a87e3b55ac3a957e1419ec92589c27bb2b",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-46.h68",
+      "seed": "Seven42246H68Seed.txt",
+      "proof": "Cyclo96656723n22d12.txt",
+      "proof_sha256": "ee17e17ea11c6254de6c6195f523a24d607a199fd2537bfa6a9f2536cd72c0d2",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-48.h85",
+      "seed": "Seven42248H85Seed.txt",
+      "proof": "Cyclo131713n23d13.txt",
+      "proof_sha256": "f742326ff70e39b117222cb0a782b26011065c31d35e8b1130b88c379de364e8",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-48.h93",
+      "seed": "Seven42248H93Seed.txt",
+      "proof": "Cyclo131713n23d14.txt",
+      "proof_sha256": "7c40e045e894fa77a32e63ca4189aff62d15f45755ca66e1456f9715ea211f98",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-6.h124",
+      "seed": "Seven4226H124Seed.txt",
+      "proof": "Cyclo30103n22d12.txt",
+      "proof_sha256": "88e5dd12eab3b77850357ca678442522e321aa8e8fb5106fbaa84bf738cd80f6",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-6.h130",
+      "seed": "Seven4226H130Seed.txt",
+      "proof": "Cyclo30103n21d11.txt",
+      "proof_sha256": "2ef9a457b2d638d11c7682ef9d6e709d9b98e50fb0dccbd5cc50602f87153024",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-8.h130",
+      "seed": "Seven4228H130Seed.txt",
+      "proof": "Cyclo30103n21d11.txt",
+      "proof_sha256": "2ef9a457b2d638d11c7682ef9d6e709d9b98e50fb0dccbd5cc50602f87153024",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-6-12.h73",
+      "seed": "Seven42612H73Seed.txt",
+      "proof": "Cyclo8576317n11d7.txt",
+      "proof_sha256": "2d6c4b71930141f250c3d9e62c4712f9d7eeabb2758b1277c8ae2e915fa01746",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-6-16.h73",
+      "seed": "Seven42616H73Seed.txt",
+      "proof": "Cyclo8576317n11d7.txt",
+      "proof_sha256": "2d6c4b71930141f250c3d9e62c4712f9d7eeabb2758b1277c8ae2e915fa01746",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-6-18.h73",
+      "seed": "Seven42618H73Seed.txt",
+      "proof": "Cyclo8576317n11d7.txt",
+      "proof_sha256": "2d6c4b71930141f250c3d9e62c4712f9d7eeabb2758b1277c8ae2e915fa01746",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
     }
   ],
-  "source_residual_cells_after": 704,
+  "source_residual_cells_after": 662,
   "new_full_parents": 0,
-  "new_full_first_fibers": 0,
+  "proved_first_fibers_against_pinned_frontier": 37,
   "new_full_keys": 0,
-  "new_closed_shards": 0
+  "new_closed_shards": 0,
+  "proved_first_fibers": [
+    {
+      "query": "11x4.f261",
+      "seed": "Fiber11x4F261Seed.txt",
+      "proof": "Return3221n13d8.txt",
+      "proof_sha256": "344e26acf6ba2e7e14690282cb46f78baf6022e196072b4a08b872a6af5050b7",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "11x4.f262",
+      "seed": "Fiber11x4F262Seed.txt",
+      "proof": "Return3221n23d9.txt",
+      "proof_sha256": "f8509b7cf5db1597857a9626cf57dba204b5c6ad3283f959a6ff76589cc108b4",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "11x4.f266",
+      "seed": "Fiber11x4F266Seed.txt",
+      "proof": "Return3221n28d12.txt",
+      "proof_sha256": "106032937814897a59d72804d70b6a7c8b439f7c723ff88f7d9f48d36d163ac4",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "11x4.f268",
+      "seed": "Fiber11x4F268Seed.txt",
+      "proof": "Return3221n29d13.txt",
+      "proof_sha256": "7c2b3fdcfe028d51f5f0b1f9ecae1f12b4fc019f39e49166063444d1ad6532ef",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "11x4.f270",
+      "seed": "Fiber11x4F270Seed.txt",
+      "proof": "Return3221n15d7.txt",
+      "proof_sha256": "475a0e64eaf19baf8fbae3269e3e3b52b053cdd4caf4eede10969febddac80b0",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "11x4.f273",
+      "seed": "Fiber11x4F273Seed.txt",
+      "proof": "Return3221n23d15.txt",
+      "proof_sha256": "86239a5721b25d206b4f79b04bcb503eafc7dd24c4f365079c98ce664c128b8c",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "11x4.f276",
+      "seed": "Fiber11x4F276Seed.txt",
+      "proof": "Return3221n4d2.txt",
+      "proof_sha256": "56ded73b8e79c978c9a7848c9ce479b95a0ea0dcd9380b90e5bda17afc0554e1",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "11x4.f280",
+      "seed": "Fiber11x4F280Seed.txt",
+      "proof": "Return3221n17d9.txt",
+      "proof_sha256": "5e987305fc018f00c7b79f95126f4ee88354a4efe795f6088b58bf0ca4dc1356",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "11x4.f282",
+      "seed": "Fiber11x4F282Seed.txt",
+      "proof": "Return3221n26d14.txt",
+      "proof_sha256": "73efe00040cb0b4dfcdaaa055ae41199601969200061649ed68775f519a98ce4",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "11x4.f292",
+      "seed": "Fiber11x4F292Seed.txt",
+      "proof": "Return3221n27d16.txt",
+      "proof_sha256": "36409a7b39ec75c712da2267a6639ea69093e3a55c42d126f6e5f11aba5a2f5b",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "11x4.f306",
+      "seed": "Fiber11x4F306Seed.txt",
+      "proof": "Return3221n6d4.txt",
+      "proof_sha256": "37b25e4eda7fb99894e8bfb43fe1235148f0815fe985c061b2f20237d2257ca2",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "11x4.f310",
+      "seed": "Fiber11x4F310Seed.txt",
+      "proof": "Return3221n17d12.txt",
+      "proof_sha256": "1697434d218167adaf12badfb997252c7d4a2ff58fb400b5a5f66f3f1d3a9eaf",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "13x4.f137",
+      "seed": "Fiber13x4F137Seed.txt",
+      "proof": "Return30941n35d12.txt",
+      "proof_sha256": "541e82e9a295dde4e555fc218ebcc16e383b2ddda49fe161f77961cb9c925bec",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "13x4.f141",
+      "seed": "Fiber13x4F141Seed.txt",
+      "proof": "Return30941n45d16.txt",
+      "proof_sha256": "29eab7affe6e55d944b466b445b13a3802149e1be9afc318b7b4037950fc0f3d",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "13x4.f145",
+      "seed": "Fiber13x4F145Seed.txt",
+      "proof": "Return30941n27d10.txt",
+      "proof_sha256": "4f7080f3380b2732f929c108d5b7fdcd99389d4e49767d5f3ad3a625dd9a129b",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "13x4.f165",
+      "seed": "Fiber13x4F165Seed.txt",
+      "proof": "Return30941n36d16.txt",
+      "proof_sha256": "ccbc53dc763a0492cb0f17b7bade01b2668165d4c01f5e6ad47a3c08f30880c6",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "13x4.f177",
+      "seed": "Fiber13x4F177Seed.txt",
+      "proof": "Return30941n33d16.txt",
+      "proof_sha256": "e6fe2e55cbc1218da4f5ebd91d32c7e44301774181895226ea71fdef36f21556",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "13x4.f210",
+      "seed": "Fiber13x4F210Seed.txt",
+      "proof": "Return30941n11d5.txt",
+      "proof_sha256": "f69aa170688e3e3a18fd56885b2ba96f1f91ed4d24a19a3baedc6324f7d7447a",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "13x4.f212",
+      "seed": "Fiber13x4F212Seed.txt",
+      "proof": "Return30941n25d12.txt",
+      "proof_sha256": "42f19cccab54609b277d148bf47283e75c817caeb536975e3db61e84eab32600",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "13x4.f218",
+      "seed": "Fiber13x4F218Seed.txt",
+      "proof": "Return30941n22d12.txt",
+      "proof_sha256": "2ee7b3d5e48e370e01c0b91de6722cf578a19630aae21bda49f199b3b2088a23",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "13x4.f222",
+      "seed": "Fiber13x4F222Seed.txt",
+      "proof": "Return30941n20d11.txt",
+      "proof_sha256": "286df0bbf5ff8d693fc95c17a3c194879e1b4e3bf5f1e221112b17f41a748736",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "13x4.f238",
+      "seed": "Fiber13x4F238Seed.txt",
+      "proof": "Return30941n6d4.txt",
+      "proof_sha256": "6b4ac1011fcce332869508b5eaa6342c223052bca6345472208b216bdffbae6c",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "11x4.f165",
+      "seed": "Fiber11x4F165Seed.txt",
+      "proof": "CycloRebate3221n4d1.txt",
+      "proof_sha256": "d69b5fe751b0ffd5cfa51f3f2889746ee02e461ff6210fc1926cbc62d5ac3b72",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "11x4.f169",
+      "seed": "Fiber11x4F169Seed.txt",
+      "proof": "CycloRebate3221n4d1.txt",
+      "proof_sha256": "d69b5fe751b0ffd5cfa51f3f2889746ee02e461ff6210fc1926cbc62d5ac3b72",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "11x4.f177",
+      "seed": "Fiber11x4F177Seed.txt",
+      "proof": "CycloRebate3221n4d1.txt",
+      "proof_sha256": "d69b5fe751b0ffd5cfa51f3f2889746ee02e461ff6210fc1926cbc62d5ac3b72",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "11x4.f201",
+      "seed": "Fiber11x4F201Seed.txt",
+      "proof": "CycloRebate3221n4d1.txt",
+      "proof_sha256": "d69b5fe751b0ffd5cfa51f3f2889746ee02e461ff6210fc1926cbc62d5ac3b72",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "11x4.f213",
+      "seed": "Fiber11x4F213Seed.txt",
+      "proof": "CycloRebate3221n4d1.txt",
+      "proof_sha256": "d69b5fe751b0ffd5cfa51f3f2889746ee02e461ff6210fc1926cbc62d5ac3b72",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "11x4.f225",
+      "seed": "Fiber11x4F225Seed.txt",
+      "proof": "CycloRebate3221n4d1.txt",
+      "proof_sha256": "d69b5fe751b0ffd5cfa51f3f2889746ee02e461ff6210fc1926cbc62d5ac3b72",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "11x4.f241",
+      "seed": "Fiber11x4F241Seed.txt",
+      "proof": "CycloRebate3221n4d1.txt",
+      "proof_sha256": "d69b5fe751b0ffd5cfa51f3f2889746ee02e461ff6210fc1926cbc62d5ac3b72",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "11x4.f252",
+      "seed": "Fiber11x4F252Seed.txt",
+      "proof": "CycloRebate3221n4d1.txt",
+      "proof_sha256": "d69b5fe751b0ffd5cfa51f3f2889746ee02e461ff6210fc1926cbc62d5ac3b72",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "11x4.f256",
+      "seed": "Fiber11x4F256Seed.txt",
+      "proof": "CycloRebate3221n4d1.txt",
+      "proof_sha256": "d69b5fe751b0ffd5cfa51f3f2889746ee02e461ff6210fc1926cbc62d5ac3b72",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "13x4.f117",
+      "seed": "Fiber13x4F117Seed.txt",
+      "proof": "CycloRebate30941n4d1.txt",
+      "proof_sha256": "f7863a26c45333e91dd6aae5d85607fbde35b99d14b78e0f3011dc5ede4d201b",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "13x4.f121",
+      "seed": "Fiber13x4F121Seed.txt",
+      "proof": "CycloRebate30941n4d1.txt",
+      "proof_sha256": "f7863a26c45333e91dd6aae5d85607fbde35b99d14b78e0f3011dc5ede4d201b",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "13x4.f133",
+      "seed": "Fiber13x4F133Seed.txt",
+      "proof": "CycloRebate30941n4d1.txt",
+      "proof_sha256": "f7863a26c45333e91dd6aae5d85607fbde35b99d14b78e0f3011dc5ede4d201b",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "13x4.f198",
+      "seed": "Fiber13x4F198Seed.txt",
+      "proof": "CycloRebate30941n4d1.txt",
+      "proof_sha256": "f7863a26c45333e91dd6aae5d85607fbde35b99d14b78e0f3011dc5ede4d201b",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "11x4.f141",
+      "seed": "Fiber11x4F141Seed.txt",
+      "proof": "CycloQuota3221n4d1.txt",
+      "proof_sha256": "ec5e6858411188551dcd482de4754a91c773cc6b3fde9fcf3272799decdf0888",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "11x4.f250",
+      "seed": "Fiber11x4F250Seed.txt",
+      "proof": "CycloQuota3221n4d1.txt",
+      "proof_sha256": "ec5e6858411188551dcd482de4754a91c773cc6b3fde9fcf3272799decdf0888",
+      "nodes": 1,
+      "leaves": 1
+    }
+  ],
+  "first_fibers_remaining": {
+    "11x4": 110,
+    "13x4": 69
+  }
 }

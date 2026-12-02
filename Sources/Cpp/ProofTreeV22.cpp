@@ -1,6 +1,7 @@
 // V22 exact-exponent search. The emitted tree is not a proof until replayed
 // by the independent checker against the original seed.
 #include "V22Blocks.hpp"
+#include "V22CycloSupply.hpp"
 #include "V22Euler.hpp"
 #include "V22Forest.hpp"
 #include "V22Joint.hpp"
@@ -19,6 +20,7 @@
 #include <iostream>
 #include <limits>
 #include <map>
+#include <numeric>
 #include <set>
 #include <sstream>
 #include <stdexcept>
@@ -247,11 +249,41 @@ struct JointWitness {
     bool exact_valuation = false;
 };
 
+struct JointCycloWitness {
+    U64 p = 0, q = 0;
+    unsigned num = 0, den = 0;
+};
+
+enum class CycloRule { Return, Rebate, Quota };
+
+struct CycloReturnWitness {
+    U64 p = 0;
+    unsigned num = 0, den = 0;
+};
+
+const auto& cyclo_weights() {
+    static const auto weights = [] {
+        std::vector<std::pair<unsigned, unsigned>> ratios{{1, 1}, {2, 1}, {3, 1}};
+        for (unsigned den = 2; den <= 16; ++den)
+            for (unsigned num = den + 1; num < 3 * den; ++num)
+                if (std::gcd(num, den) == 1) ratios.emplace_back(num, den);
+        std::sort(ratios.begin(), ratios.end(), [](const auto& a, const auto& b) {
+            return a.first * b.second < b.first * a.second;
+        });
+        return ratios;
+    }();
+    return weights;
+}
+
 struct Config {
     U64 nodes = 10000;
     unsigned depth = 32, trial = 1000, road = 10000, seconds = 0, knapsack = 0, forest = 0, joint = 0, euler = 0;
+    unsigned rough_blocks = 0;
     JointWitness joint_witness;
+    JointCycloWitness joint_cyclo_witness;
+    CycloReturnWitness cyclo_return_witness, cyclo_rebate_witness, cyclo_quota_witness;
     bool baseline = false, price = false, supply = false, adaptive = false, propagate = false, blocks = false;
+    bool cyclo_supply = false, joint_cyclo = false, cyclo_return = false, cyclo_rebate = false, cyclo_quota = false;
     std::string hints, candidates;
 };
 
@@ -384,7 +416,10 @@ struct Stats {
     U64 hint_checks = 0, forest = 0, forest_trials = 0, forest_edges = 0;
     U64 adaptive_checks = 0, adaptive_roads = 0;
     U64 minover = 0, ban_abund = 0, propagation_checks = 0;
-    U64 blocks_trials = 0, blocks = 0;
+    U64 cyclo_supply_trials = 0, cyclo_supply = 0, joint_cyclo_trials = 0, joint_cyclo = 0;
+    U64 cyclo_return_trials = 0, cyclo_return = 0, cyclo_rebate_trials = 0, cyclo_rebate = 0;
+    U64 cyclo_quota_trials = 0, cyclo_quota = 0;
+    U64 blocks_trials = 0, blocks = 0, rough_blocks_trials = 0, rough_blocks = 0;
     U64 joint_trials = 0, joint = 0, joint_exact_trials = 0, joint_exact = 0;
     U64 euler_trials = 0, euler = 0;
     unsigned max_b = 0;
@@ -412,6 +447,23 @@ public:
         if (a.conflict) { ++stats.conflict; out_ << "conflict\n"; return; }
         if (a.base > bound_) { ++stats.size; out_ << "size\n"; return; }
         if (st.sx > 2 * st.x) { ++stats.over; out_ << "over\n"; return; }
+        const bool explicit_cyclo = cfg_.joint_cyclo_witness.p != 0;
+        if (!cfg_.baseline && stats.joint_cyclo_trials == 0 && !expired() &&
+            ((explicit_cyclo && depth == 0) || (!explicit_cyclo && cfg_.joint_cyclo)) &&
+            joint_cyclo(st, a)) return;
+        const bool explicit_return = cfg_.cyclo_return_witness.p != 0;
+        if (!cfg_.baseline && stats.cyclo_return_trials == 0 && !expired() &&
+            ((explicit_return && depth == 0) || (!explicit_return && cfg_.cyclo_return)) &&
+            cyclo_return(st, a, CycloRule::Return)) return;
+        const bool explicit_rebate = cfg_.cyclo_rebate_witness.p != 0;
+        if (!cfg_.baseline && stats.cyclo_rebate_trials == 0 && !expired() &&
+            ((explicit_rebate && depth == 0) || (!explicit_rebate && cfg_.cyclo_rebate)) &&
+            cyclo_return(st, a, CycloRule::Rebate)) return;
+        const bool explicit_quota = cfg_.cyclo_quota_witness.p != 0;
+        if (!cfg_.baseline && stats.cyclo_quota_trials == 0 && !expired() &&
+            ((explicit_quota && depth == 0) || (!explicit_quota && cfg_.cyclo_quota)) &&
+            cyclo_return(st, a, CycloRule::Quota)) return;
+        if (cfg_.cyclo_supply && !cfg_.baseline && st.euler && !expired() && cyclo_supply(st)) return;
 
         auto forced = a.known;
         mpz_class residual = a.residual;
@@ -462,12 +514,22 @@ public:
         }
         if (cfg_.propagate && !cfg_.baseline && !expired() &&
             propagate(st, a, forced, depth, reserved, available)) return;
-        if (cfg_.blocks && !cfg_.baseline && a.d > 1 && !expired()) {
+        const bool high_blocks = cfg_.rough_blocks && stats.rough_blocks_trials == 0;
+        if ((cfg_.blocks || high_blocks) && !cfg_.baseline && a.d > 1 && !expired()) {
             ++stats.blocks_trials;
             if (v22blocks::exceeds(bound_, st.x, a.d, st.euler, st.exact, cfg_.trial)) {
                 ++stats.blocks;
                 out_ << "blocks " << cfg_.trial << '\n';
                 return;
+            }
+            if (high_blocks && !expired()) {
+                ++stats.rough_blocks_trials;
+                if (v22blocks::rough_exceeds(bound_, st.x, a.d, st.euler, st.exact, cfg_.trial,
+                                             cfg_.rough_blocks, rough_completion_, [this] { return expired(); })) {
+                    ++stats.rough_blocks;
+                    out_ << "rough-blocks " << cfg_.rough_blocks << '\n';
+                    return;
+                }
             }
         }
         if (!cfg_.baseline && (cfg_.price || cfg_.forest != 0) && !expired()) {
@@ -584,6 +646,142 @@ public:
     }
 
 private:
+    bool joint_cyclo(const State& st, const Analysis& a) {
+        using v22cyclosupply::detail::integer;
+        std::vector<std::pair<U64, unsigned>> targets;
+        const auto& witness = cfg_.joint_cyclo_witness;
+        const auto deficit = [&](const mpz_class& prime, Count e) -> unsigned {
+            mpz_class unused = st.sx;
+            const Count used = remove_all(unused, prime);
+            return used < e && e - used <= v22cyclosupply::max_deficit ? static_cast<unsigned>(e - used) : 0;
+        };
+        if (witness.p) {
+            for (U64 prime : {witness.p, witness.q}) {
+                const mpz_class key = integer(prime);
+                const auto it = st.exact.find(key);
+                if (it == st.exact.end()) return false;
+                const unsigned gap = deficit(it->first, it->second);
+                if (gap == 0) return false;
+                targets.emplace_back(prime, gap);
+            }
+        } else {
+            for (const auto& [p, e] : st.exact) {
+                if (p < 100 || e < 16) continue;
+                U64 small;
+                if (!fits_u64(p, small) || small > v22cyclosupply::max_joint_target) break;
+                const unsigned gap = deficit(p, e);
+                if (gap >= 16) targets.emplace_back(small, gap);
+            }
+            if (targets.size() < 2) return false;
+        }
+        mpz_class euler_cap = 1;
+        if (!st.euler) {
+            std::vector<mpz_class> pieces;
+            if (!v22blocks::partition(st.x, a.d, st.exact, pieces, [this] { return expired(); })) return false;
+            euler_cap = bound_ / a.base;
+            for (const auto& block : pieces) if (block > euler_cap) euler_cap = block;
+        }
+        const auto excluded = [&](const mpz_class& q) { return st.exact.count(q) || st.ban.count(q); };
+        const auto [p, g] = targets[targets.size() - 2];
+        const auto [q, h] = targets.back();
+        const mpz_class cap = bound_ / st.x;
+        const mpz_class target = power(integer(p), g) * power(integer(q), h);
+        const std::vector<std::pair<unsigned, unsigned>> explicit_weight{{witness.num, witness.den}};
+        const auto& weights = witness.p ? explicit_weight : cyclo_weights();
+        for (const auto& [num, den] : weights) {
+            if (expired()) break;
+            if (power(target, num) <= power(cap, den) * power(euler_cap, num - den)) continue;
+            // The per-row inequalities only become stricter as the ratio
+            // grows; do not repeat the CRT census at higher weights.
+            ++stats.joint_cyclo_trials;
+            if (!cyclo_cache_.rejects_joint(p, g, q, h, cap, excluded, euler_cap, num, den,
+                                            st.euler, [this] { return expired(); })) return false;
+            ++stats.joint_cyclo;
+            out_ << "joint-cyclo " << p << ' ' << q << ' ' << num << ' ' << den << '\n';
+            return true;
+        }
+        return false;
+    }
+
+    bool cyclo_return(const State& st, const Analysis& a, CycloRule rule) {
+        using v22cyclosupply::detail::integer;
+        const bool quota = rule == CycloRule::Quota, finite = rule != CycloRule::Return;
+        const auto& witness = quota ? cfg_.cyclo_quota_witness :
+                              finite ? cfg_.cyclo_rebate_witness : cfg_.cyclo_return_witness;
+        std::vector<std::pair<U64, unsigned>> targets;
+        for (auto it = st.exact.rbegin(); it != st.exact.rend(); ++it) {
+            const auto& [p, e] = *it;
+            U64 small;
+            if (!fits_u64(p, small) || small > v22cyclosupply::max_joint_target ||
+                (witness.p ? small != witness.p : (small < 100 || e < 16))) continue;
+            mpz_class unused = st.sx;
+            const Count used = remove_all(unused, p);
+            if (used < e && e - used <= v22cyclosupply::max_return_gap && (witness.p || e - used >= 16))
+                targets.emplace_back(small, static_cast<unsigned>(e - used));
+        }
+        if (targets.empty()) return false;
+        std::vector<mpz_class> blocks;
+        if (!st.euler && !v22blocks::partition(st.x, a.d, st.exact, blocks, [this] { return expired(); }))
+            return false;
+        const mpz_class exterior = bound_ / a.base, cap = bound_ / st.x;
+        const auto excluded = [&](const mpz_class& q) { return st.exact.count(q) || st.ban.count(q); };
+        const std::vector<std::pair<unsigned, unsigned>> explicit_weight{{witness.num, witness.den}};
+        static const std::vector<std::pair<unsigned, unsigned>> rebate_weights{{4, 1}, {3, 1}};
+        const auto& weights = witness.p ? explicit_weight : (finite ? rebate_weights : cyclo_weights());
+        for (const auto& [p, gap] : targets) {
+            if (expired()) break;
+            const mpz_class prime = integer(p);
+            const unsigned credit = st.euler ? 0 : v22cyclosupply::linear_euler_supply(prime, gap, exterior, blocks);
+            for (const auto& [num, den] : weights) {
+                if (expired()) return false;
+                if (power(prime, num * gap - (num - den) * credit) <= power(cap, den)) continue;
+                const auto stop = [this] { return expired(); };
+                if (finite) {
+                    ++(quota ? stats.cyclo_quota_trials : stats.cyclo_rebate_trials);
+                    if (!cyclo_cache_.rejects_finite(p, gap, cap, excluded, credit, num, den, st.euler, stop, quota))
+                        return false;
+                    ++(quota ? stats.cyclo_quota : stats.cyclo_rebate);
+                } else {
+                    ++stats.cyclo_return_trials;
+                    if (!cyclo_cache_.rejects_single_return(p, gap, cap, excluded, credit, num, den, st.euler, stop))
+                        return false;
+                    ++stats.cyclo_return;
+                }
+                out_ << (quota ? "cyclo-quota " : finite ? "cyclo-rebate " : "cyclo-return ")
+                     << p << ' ' << num << ' ' << den << '\n';
+                return true;
+            }
+        }
+        return false;
+    }
+
+    bool cyclo_supply(const State& st) {
+        const auto excluded = [&](const mpz_class& q) { return st.exact.count(q) || st.ban.count(q); };
+        const mpz_class cap = bound_ / st.x;
+        unsigned probes = 0;
+        for (auto it = st.exact.rbegin(); it != st.exact.rend(); ++it) {
+            const auto& [p, e] = *it;
+            if (p < 100 || probes == 2 || expired()) break;
+            if (p > v22cyclosupply::max_target || e < 16) continue;
+            mpz_class unused = st.sx;
+            const Count used = remove_all(unused, p);
+            if (used >= e || e - used < 16 || e - used > v22cyclosupply::max_deficit) continue;
+            constexpr std::array<std::pair<unsigned, unsigned>, 2> weights{{{39, 20}, {19, 10}}};
+            for (const auto& [num, den] : weights) {
+                if (probes == 2 || expired()) break;
+                ++probes;
+                ++stats.cyclo_supply_trials;
+                if (cyclo_cache_.rejects_fixed(static_cast<unsigned>(p.get_ui()), static_cast<unsigned>(e - used),
+                                               cap, excluded, num, den, [this] { return expired(); })) {
+                    ++stats.cyclo_supply;
+                    out_ << "cyclo-supply " << p << ' ' << num << ' ' << den << '\n';
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     static bool outside(const State& st, const Analysis& a, unsigned q) {
         const mpz_class p(q);
         return q > 2 && !st.exact.count(p) && !st.present.count(p) && !st.ban.count(p) && !divides(p, a.d);
@@ -884,6 +1082,8 @@ private:
     std::vector<unsigned> primes_;
     std::vector<unsigned> propagation_primes_;
     std::vector<mpz_class> hints_;
+    v22rough::Completion rough_completion_;
+    v22cyclosupply::LiftCache cyclo_cache_;
     const PrimeCandidates& candidates_;
     Clock::time_point deadline_;
 };
@@ -892,8 +1092,8 @@ private:
 int main(int argc, char** argv) {
     try {
         if (argc < 3) throw std::runtime_error(
-            "usage: ProofTreeV22 seed.txt cert.txt [--baseline] [--adaptive] [--propagate] [--blocks] "
-            "[--price] [--supply] [--euler T] [--nodes N] "
+            "usage: ProofTreeV22 seed.txt cert.txt [--baseline] [--adaptive] [--propagate] [--blocks] [--cyclo-supply] [--joint-cyclo] "
+            "[--joint-cyclo-witness P Q NUM DEN] [--cyclo-return] [--cyclo-return-witness P NUM DEN] [--cyclo-rebate] [--cyclo-rebate-witness P NUM DEN] [--cyclo-quota] [--cyclo-quota-witness P NUM DEN] [--rough-blocks R] [--price] [--supply] [--euler T] [--nodes N] "
             "[--depth N] [--seconds N] [--trial R] [--road R] [--knapsack T] [--forest HEAD] "
             "[--joint T [--joint-witness B P MU ETA TAU | --joint-exact-witness B P MU SIGNED_ETA TAU]] "
             "[--factor-cache PATH] [--prime-candidates PATH]");
@@ -905,6 +1105,33 @@ int main(int argc, char** argv) {
             if (opt == "--adaptive") { cfg.adaptive = true; continue; }
             if (opt == "--propagate") { cfg.propagate = true; continue; }
             if (opt == "--blocks") { cfg.blocks = true; continue; }
+            if (opt == "--cyclo-supply") { cfg.cyclo_supply = true; continue; }
+            if (opt == "--joint-cyclo") { cfg.joint_cyclo = true; continue; }
+            if (opt == "--cyclo-return") { cfg.cyclo_return = true; continue; }
+            if (opt == "--cyclo-rebate") { cfg.cyclo_rebate = true; continue; }
+            if (opt == "--cyclo-quota") { cfg.cyclo_quota = true; continue; }
+            if (opt == "--cyclo-return-witness" || opt == "--cyclo-rebate-witness" || opt == "--cyclo-quota-witness") {
+                const bool quota = opt == "--cyclo-quota-witness", finite = opt != "--cyclo-return-witness";
+                auto& w = quota ? cfg.cyclo_quota_witness : finite ? cfg.cyclo_rebate_witness : cfg.cyclo_return_witness;
+                if (argc - i <= 3 || w.p != 0) throw std::runtime_error("missing or duplicate " + opt + " fields");
+                w.p = number(argv[++i], v22cyclosupply::max_joint_target, "cyclotomic witness target");
+                w.num = number(argv[++i], v22cyclosupply::max_weight, "cyclotomic witness numerator");
+                w.den = number(argv[++i], w.num, "cyclotomic witness denominator");
+                if (w.p < 3 || w.den == 0 || !prime64(w.p) || (finite && w.num > 4 * w.den))
+                    throw std::runtime_error("invalid " + opt + " fields");
+                continue;
+            }
+            if (opt == "--joint-cyclo-witness") {
+                auto& w = cfg.joint_cyclo_witness;
+                if (argc - i <= 4 || w.p != 0) throw std::runtime_error("missing or duplicate joint-cyclo witness fields");
+                w.p = number(argv[++i], v22cyclosupply::max_joint_target, "joint-cyclo target p");
+                w.q = number(argv[++i], v22cyclosupply::max_joint_target, "joint-cyclo target q");
+                w.num = number(argv[++i], v22cyclosupply::max_weight, "joint-cyclo numerator");
+                w.den = number(argv[++i], w.num, "joint-cyclo denominator");
+                if (w.p < 3 || w.p >= w.q || w.den == 0 || !prime64(w.p) || !prime64(w.q))
+                    throw std::runtime_error("invalid joint-cyclo witness range or target");
+                continue;
+            }
             if (opt == "--price") { cfg.price = true; continue; }
             if (opt == "--supply") { cfg.supply = true; continue; }
             if (opt == "--joint-witness" || opt == "--joint-exact-witness") {
@@ -934,6 +1161,11 @@ int main(int argc, char** argv) {
             else if (opt == "--knapsack") cfg.knapsack = number(argv[i], MaxSieve, "knapsack limit");
             else if (opt == "--joint") cfg.joint = number(argv[i], MaxSieve, "joint limit");
             else if (opt == "--euler") cfg.euler = number(argv[i], MaxSieve, "Euler limit");
+            else if (opt == "--rough-blocks") {
+                cfg.rough_blocks = number(argv[i], v22rough::max_rough, "high rough block limit");
+                if (cfg.rough_blocks <= v22pricing::max_rough)
+                    throw std::runtime_error("rough-blocks limit must exceed 200000");
+            }
             else if (opt == "--forest") cfg.forest = number(argv[i], v22forest::max_head, "forest head");
             else if (opt == "--hints" || opt == "--factor-cache") cfg.hints = argv[i];
             else if (opt == "--prime-candidates") cfg.candidates = argv[i];
@@ -969,7 +1201,13 @@ int main(int argc, char** argv) {
                   << " adaptive_checks=" << s.adaptive_checks << " adaptive_roads=" << s.adaptive_roads
                   << " minover=" << s.minover << " ban_abund=" << s.ban_abund
                   << " propagation_checks=" << s.propagation_checks
+                  << " cyclo_supply_trials=" << s.cyclo_supply_trials << " cyclo_supply=" << s.cyclo_supply
+                  << " joint_cyclo_trials=" << s.joint_cyclo_trials << " joint_cyclo=" << s.joint_cyclo
+                  << " cyclo_return_trials=" << s.cyclo_return_trials << " cyclo_return=" << s.cyclo_return
+                  << " cyclo_rebate_trials=" << s.cyclo_rebate_trials << " cyclo_rebate=" << s.cyclo_rebate
+                  << " cyclo_quota_trials=" << s.cyclo_quota_trials << " cyclo_quota=" << s.cyclo_quota
                   << " blocks_trials=" << s.blocks_trials << " blocks=" << s.blocks
+                  << " rough_blocks_trials=" << s.rough_blocks_trials << " rough_blocks=" << s.rough_blocks
                   << " joint_trials=" << s.joint_trials << " joint=" << s.joint
                   << " joint_exact_trials=" << s.joint_exact_trials << " joint_exact=" << s.joint_exact
                   << " euler_trials=" << s.euler_trials << " euler=" << s.euler
