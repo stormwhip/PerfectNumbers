@@ -17,7 +17,7 @@ The [packet](Split166.json) verifies **17 zero-edge forests**, with base-10 floo
 | 1 | `33549059558432987` | `{4,6}` |
 | 2 | `4172622425263009186106182733041711389110509850711870432006207161` | `{1,2}` |
 
-In the bounded factor-only discovery, their size floors were 2290, 2219, 2102, and 2195 respectively; these do not rule out the cells. A strict abundance guard did not close any of them. No first fiber, key, or shard is closed by this certificate. The [receipt](Receipt.json) pins the recursive residual. [Probe.py](Probe.py) is discovery-only.
+In the bounded factor-only discovery, their size floors were 2290, 2219, 2102, and 2195 respectively; these do not rule out the cells. A strict abundance guard did not close any of them. No first fiber, key, or shard is closed by this certificate. The [first receipt](Receipt.json) pins this intermediate recursive residual. A [separate exact forest](ResidualA6Z1K4/Check.py) closes `(A6,Z1,K4)` with 8 roots, 32 owners, and strict floor 2403. The composed residual therefore consists of three cells: `(A6,Z1,K6)` and `(A6,Z2,L1/L2)`. [Probe.py](Probe.py) is discovery-only.
 
 ```sh
 python -I -S -B Research/Dec04Frontier2400/Root1304/NextEven/Check.py
