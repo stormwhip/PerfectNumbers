@@ -89,6 +89,10 @@ def main():
     assert (P, S, B, X, Y) == (31, 3229, 10**2400, 31**268 * 3229**102, 31**268 * 3229**101)
     assert 3**5099 > B
     assert 10**7 == WINDOWS[0][0] < WINDOWS[0][1] == WINDOWS[1][0] < WINDOWS[1][1] < 10**8
+    record = json.loads((HERE / "Results.json").read_bytes())["scoped_replays"]["31x268.f102"]
+    assert record["windows"] == [[lo, hi, closed, sum(n for n, _ in classes.values())]
+                                 for lo, hi, _, _, classes, closed, *_ in WINDOWS]
+    assert record["replay"] == "Origin31.py" and record["separate_near_pairs"] == 4
     assert min(REBATED) > WINDOWS[-1][1] and gcd(D, X) == 1
     bank = improved()
     for window in WINDOWS:

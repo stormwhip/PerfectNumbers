@@ -104,6 +104,8 @@ def config_flags(args):
         result += ["--lte-reserve-parity"]
     if args.lte_reserve_parity_witness:
         result += ["--lte-reserve-parity-witness", *(str(v) for v in args.lte_reserve_parity_witness)]
+    if args.lte_reserve_split is not None:
+        result += ["--lte-reserve-split", str(args.lte_reserve_split)]
     if args.lte_reserve_split_witness:
         result += ["--lte-reserve-split-witness", *(str(v) for v in args.lte_reserve_split_witness)]
     if args.joint_lte:
@@ -179,17 +181,19 @@ def run_case(name, seed, args, registry, flags, *, depth=None, folder=None):
     atomic(seed_path, seed)
     signature = search_configuration(args, flags, args.depth if depth is None else depth)
     receipt_path = folder / "Receipt.json"
-    if cert_path.exists() and receipt_path.exists():
-        receipt = json.loads(receipt_path.read_text(encoding="ascii"))
-        if receipt.get("configuration") != signature:
+    if cert_path.exists():
+        receipt = json.loads(receipt_path.read_text(encoding="ascii")) if receipt_path.exists() else {}
+        if receipt and receipt.get("configuration") != signature:
             raise ValueError(f"existing tree has a different search configuration: {folder}; use a fresh output folder or --resume-leaves")
         cert = cert_path.read_text(encoding="ascii")
         digest = sha256(cert.encode("ascii")).hexdigest()
-        if receipt.get("tree_sha256") == digest:
-            summary = verify_summary(seed, cert, registry=registry, collect_open=False)
-            return {**receipt, "id": name, "reused": True, "certificate_bytes": len(cert), **metrics(summary)}
-        # Receipts written by older versions or the tree/receipt crash
-        # boundary must not supply timings for a different proof.
+        summary = verify_summary(seed, cert, registry=registry, collect_open=False)
+        # A successful resume or a crash between tree and receipt writes can
+        # leave a valid newer tree. Preserve it, but do not attach stale costs.
+        costs_bound = receipt.get("tree_sha256") == digest
+        return {**(receipt if costs_bound else {}), "id": name, "reused": True,
+                "receipt_matches_tree": costs_bound, "tree_sha256": digest,
+                "certificate_bytes": len(cert), **metrics(summary)}
     run = measured([str(args.engine), str(seed_path), str(candidate), *flags, "--depth",
                     str(args.depth if depth is None else depth)], folder / "Timing.txt",
                    args.seconds + 15 if args.seconds else 0, limit_cpu=bool(args.seconds))
@@ -323,6 +327,7 @@ def main():
     parser.add_argument("--lte-reserve-return-witness", type=int, nargs=3, metavar=("P", "W", "F"))
     parser.add_argument("--lte-reserve-parity", action="store_true", help="also bound exterior Euler by square completion")
     parser.add_argument("--lte-reserve-parity-witness", type=int, nargs=3, metavar=("P", "W", "F"))
+    parser.add_argument("--lte-reserve-split", type=int, metavar="R", help="enable bounded exact prime-power refinement")
     parser.add_argument("--lte-reserve-split-witness", type=int, nargs="+", metavar="VALUE",
                         help="P W F R COUNT PRIME...; separate following IDs with --")
     parser.add_argument("--joint-lte", action="store_true", help="ramified two-target valuation and Euler-return price")
@@ -343,6 +348,8 @@ def main():
                         help="select open leaves by tree order or exact residual mass headroom")
     parser.add_argument("ids", nargs="+")
     args = parser.parse_args()
+    if args.lte_reserve_split is not None and not 2 <= args.lte_reserve_split <= 100_000_000:
+        parser.error("--lte-reserve-split requires 2 <= R <= 100000000")
     if args.lte_reserve_split_witness:
         fields = args.lte_reserve_split_witness
         if len(fields) < 6 or fields[4] != len(fields)-5 or not 1 <= fields[4] <= 64:

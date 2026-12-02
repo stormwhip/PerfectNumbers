@@ -1,6 +1,10 @@
-# Exact Euler subcases on two additional live keys
+# Exact Euler subcases on additional live keys
 
 These results use disjoint, narrower scopes than the full-cell counts in [the main ledger](Results.json). They do not close a parent, first fiber, canonical key, or shard.
+
+## `(11,4):f214`: exterior linear return only
+
+[Exact replay](Fiber214.py) proves that an Euler row on this still-open first fiber has exponent one, lies outside `D`, and returns `v_3221(σ(q))≥128`. A distinct-owner ordinary valuation bank excludes nonlinear returns below 94, and lifted order classes exclude all nonlinear returns at or above 94. The same bank excludes linear returns up to 126; complement congruences exclude internal linear at every remaining depth. At exact exterior depth 127 all 312 bases surviving the mass and parity caps have compositeness witnesses. This is a conditional return restriction, not a complete first fiber. The later ledger does not list `f214` as closed, but novelty against all historical partial leaves is not claimed.
 
 ## `(3,6)`: two high-exponent slices
 

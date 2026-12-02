@@ -19,6 +19,8 @@ python3 -I -S -B Research/ProofTreeV22/RunCases.py --prefix 19x46.q10 --limit 10
   --lte-supply --joint-lte --lte-reserve-parity
 ```
 
+`--lte-reserve-split R` is a more expensive opt-in for vacant Euler. It independently strips proved divisors discovered by a complete trial scan through 1,000,000 and by any checked matching hints; `R` is the completion horizon for the post-split remainder, not a claim of roughness. Start at `1000000` on selected tight queries. Search can return OPEN with no matching hint; the certificate contains the names, and replay never needs the hint bank.
+
 ## Improve or resume
 
 Sample a few stalled leaves per scope before raising time everywhere. Use the factor index or cyclotomic ledger to identify the actual operator opportunity. Trial 200,000 may help the near-bound parity cases; `--rough-blocks` carries a more expensive deterministic sieve and should not be used indiscriminately. Automatic weights are deliberately limited and may fail where a proof with an explicit witness succeeds. Before factoring, use [FactorIndex](FactorIndex.py) with `--rank-residuals` and tagged exact seeds to rank unresolved integers by number of affected scopes; bit length is only a cost proxy, not an ECM time prediction. Before a new ablation, use a distinct output directory so an earlier success cannot be mistaken for output from the new settings.

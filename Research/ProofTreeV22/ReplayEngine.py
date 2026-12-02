@@ -22,6 +22,7 @@ def main():
     p.add_argument("--prefix", default="")
     p.add_argument("--limit", type=int, default=1000)
     p.add_argument("--auto", action="store_true", help="discover weights instead of passing stored weights")
+    p.add_argument("--require-proved", action="store_true", help="also require closure in automatic mode")
     a = p.parse_args()
     if a.limit < 1:
         p.error("--limit must be positive")
@@ -56,9 +57,11 @@ def main():
                 flags = ["--price", "--trial", args[0], "--hints", str(hints)]
             else:
                 if a.auto and verb == "lte-reserve-split":
-                    print(f"{name} skipped: explicit factor-split witness required", flush=True)
-                    continue
-                flags = ["--" + verb] if a.auto else ["--" + verb + "-witness", *args]
+                    hints = Path(folder) / "Hints.txt"
+                    hints.write_text("".join(f"{q}\n" for q in args[5:]), encoding="ascii", newline="\n")
+                    flags = ["--lte-reserve-split", args[3], "--hints", str(hints)]
+                else:
+                    flags = ["--" + verb] if a.auto else ["--" + verb + "-witness", *args]
             if registry:
                 primes.write_text("".join(f"{q}\n" for q in sorted(registry.subjects)), encoding="ascii", newline="\n")
                 flags += ["--prime-candidates", str(primes)]
@@ -70,7 +73,7 @@ def main():
             if run.returncode not in (0, 3):
                 raise SystemExit(f"{name}: {run.returncode} {run.stderr}")
             s = verify_summary(seed, out.read_text(encoding="ascii"), registry=registry, collect_open=False)
-            if s.proved != (run.returncode == 0) or (not a.auto and not s.proved):
+            if s.proved != (run.returncode == 0) or ((not a.auto or a.require_proved) and not s.proved):
                 raise SystemExit(f"{name}: unexpected engine result")
             print(f"{name} {'PROVED' if s.proved else 'OPEN'} {perf_counter()-t:.4f}s", flush=True)
 

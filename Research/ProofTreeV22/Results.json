@@ -2,6 +2,11 @@
   "base": "c79c37c21dc996ef141868e64eb5f110ba3c55bb",
   "target": "N <= 10^2400",
   "ledger": "StudyDec02/OpenFrontier.json",
+  "scoped_replays": {
+    "3x12.B": {"class": "ordered least-present children", "replay": "RoadBChildren.py", "closed": [89, 97, 101, 103, 107, 109], "remaining": 16},
+    "11x4.f214": {"class": "conditional Euler restriction", "replay": "Fiber214.py", "euler_exponent": 1, "exterior_to_D": true, "minimum_actual_return": 128},
+    "31x268.f102": {"class": "exact fifth-power Euler pairs; historical reserve", "replay": "Origin31.py", "windows": [[10000000, 11200000, 3068, 3895], [11200000, 11400000, 516, 656]], "separate_near_pairs": 4}
+  },
   "scope": "Exact conditional cells in the (7,12) formerly unexpanded domain; deduplicated against ResidualAfterOptional358.json",
   "proved_cells": [
     {

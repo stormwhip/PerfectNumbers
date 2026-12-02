@@ -281,7 +281,7 @@ const auto& cyclo_weights() {
 struct Config {
     U64 nodes = 10000;
     unsigned depth = 32, trial = 1000, road = 10000, seconds = 0, knapsack = 0, forest = 0, joint = 0, euler = 0;
-    unsigned rough_blocks = 0;
+    unsigned rough_blocks = 0, lte_reserve_split = 0;
     JointWitness joint_witness;
     JointCycloWitness joint_cyclo_witness, joint_lte_witness; // num/den store the two integer weights for LTE
     CycloReturnWitness cyclo_return_witness, cyclo_rebate_witness, cyclo_quota_witness, lte_supply_witness;
@@ -488,7 +488,7 @@ public:
         if (!cfg_.baseline && stats.lte_reserve_trials == 0 && !expired() &&
             ((explicit_reserve && depth == 0) ||
              (!explicit_reserve && (cfg_.lte_reserve || cfg_.lte_reserve_full || cfg_.lte_reserve_affine ||
-                                    cfg_.lte_reserve_return || cfg_.lte_reserve_parity))) &&
+                                    cfg_.lte_reserve_return || cfg_.lte_reserve_parity || cfg_.lte_reserve_split))) &&
             lte_reserve(st, a)) return;
         if (cfg_.cyclo_supply && !cfg_.baseline && st.euler && !expired() && cyclo_supply(st)) return;
 
@@ -843,6 +843,32 @@ private:
         return false;
     }
 
+    bool discover_reserve_split(const mpz_class& d, std::vector<U64>& factors) const {
+        // Discovery and the replayed roughness bound do different jobs:
+        // in particular, a named factor can be larger than the proof's R.
+        constexpr unsigned discovery_limit = 1'000'000;
+        const auto stop = [this] { return expired(); };
+        mpz_class residual = d;
+        for (const auto& hint : hints_) {  // read_hints already proves MR64 primality
+            if (stop()) return false;
+            if (hint > residual) break;
+            if (!divides(hint, residual)) continue;
+            if (factors.size() == v22ltereserve::max_split_factors) return false;
+            U64 q;
+            if (!fits_u64(hint, q)) return false;
+            factors.push_back(q);
+            remove_all(residual, hint);  // Prevent duplicate hits in the sweep.
+        }
+        if (residual > 1 && !v22rough::detail::visit_divisors(residual, true, discovery_limit, stop,
+                [&](unsigned p) {
+                    if (factors.size() == v22ltereserve::max_split_factors) return false;
+                    factors.push_back(p);
+                    return true;
+                })) return false;
+        std::sort(factors.begin(), factors.end());
+        return !stop() && !factors.empty();
+    }
+
     bool lte_reserve(const State& st, const Analysis& a) {
         using v22ltereserve::Mode;
         using v22ltereserve::detail::bits;
@@ -854,7 +880,8 @@ private:
         if (automatic) {
             witness.w = witness.f = 9;
             // Automatic flags choose the most capable mode without retrying the census.
-            witness.mode = cfg_.lte_reserve_parity ? Mode::parity :
+            witness.rough = cfg_.lte_reserve_split;
+            witness.mode = witness.rough ? Mode::split : cfg_.lte_reserve_parity ? Mode::parity :
                            cfg_.lte_reserve_return ? Mode::returned :
                            cfg_.lte_reserve_affine ? Mode::affine :
                            cfg_.lte_reserve_full ? Mode::full : Mode::basic;
@@ -905,6 +932,7 @@ private:
                 }
             }
         }
+        if (automatic && witness.mode == Mode::split && !discover_reserve_split(a.d, witness.factors)) return false;
         // Even with the Euler slot fixed, replay authenticates every named
         // factor and performs split completion before the reserve census.
         if (witness.mode == Mode::split &&
@@ -1269,7 +1297,7 @@ int main(int argc, char** argv) {
             "[--joint-cyclo-witness P Q NUM DEN] [--cyclo-return] [--cyclo-return-witness P NUM DEN] [--cyclo-rebate] [--cyclo-rebate-witness P NUM DEN] [--cyclo-quota] [--cyclo-quota-witness P NUM DEN] [--lte-supply] [--lte-supply-witness P NUM DEN] [--lte-reserve] [--lte-reserve-witness P W F] "
             "[--lte-reserve-full] [--lte-reserve-full-witness P W F] [--lte-reserve-affine] [--lte-reserve-affine-witness P W F] "
             "[--lte-reserve-return] [--lte-reserve-return-witness P W F] [--lte-reserve-parity] [--lte-reserve-parity-witness P W F] "
-            "[--lte-reserve-split-witness P W F R COUNT primes...] "
+            "[--lte-reserve-split R] [--lte-reserve-split-witness P W F R COUNT primes...] "
             "[--joint-lte] [--joint-lte-witness P Q WP WQ] [--rough-blocks R] [--price] [--supply] [--euler T] [--nodes N] "
             "[--depth N] [--seconds N] [--trial R] [--road R] [--knapsack T] [--forest HEAD] "
             "[--joint T [--joint-witness B P MU ETA TAU | --joint-exact-witness B P MU SIGNED_ETA TAU]] "
@@ -1391,6 +1419,10 @@ int main(int argc, char** argv) {
             else if (opt == "--knapsack") cfg.knapsack = number(argv[i], MaxSieve, "knapsack limit");
             else if (opt == "--joint") cfg.joint = number(argv[i], MaxSieve, "joint limit");
             else if (opt == "--euler") cfg.euler = number(argv[i], MaxSieve, "Euler limit");
+            else if (opt == "--lte-reserve-split") {
+                cfg.lte_reserve_split = number(argv[i], v22rough::max_rough, "lte-reserve-split horizon");
+                if (cfg.lte_reserve_split < 2) throw std::runtime_error("invalid lte-reserve-split horizon");
+            }
             else if (opt == "--rough-blocks") {
                 cfg.rough_blocks = number(argv[i], v22rough::max_rough, "high rough block limit");
                 if (cfg.rough_blocks <= v22pricing::max_rough)
