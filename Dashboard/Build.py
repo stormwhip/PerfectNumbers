@@ -14,7 +14,8 @@ import subprocess
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 STUDY_LEDGER = 'StudyDec02/OpenFrontier.json'
-LEDGERS = (':(glob)Research/*/OpenFrontier.json', STUDY_LEDGER)
+NEW_STUDY_LEDGER = 'StudyDec02/Key11x16/OpenFrontier.json'
+LEDGERS = (':(glob)Research/*/OpenFrontier.json', STUDY_LEDGER, NEW_STUDY_LEDGER)
 CENSUS = 'Research/FermatRootValuation/Results.csv'
 GITHUB = 'https://github.com/stormwhip/PerfectNumbers'
 
@@ -56,7 +57,7 @@ def require(condition, message):
 
 def read_ledger(commit, filename, catalog):
     ledger = json.loads(git('show', f'{commit}:{filename}'))
-    if filename == STUDY_LEDGER:
+    if filename in (STUDY_LEDGER, NEW_STUDY_LEDGER):
         require(ledger['scope'] == 'RESEARCH_FRONTIER', 'Unexpected study ledger scope')
         require(ledger['closed'] + ledger['open'] == len(catalog), 'Study ledger total disagrees with census')
         ledger.update(TotalShards=len(catalog), ClosedShards=ledger['closed'],
