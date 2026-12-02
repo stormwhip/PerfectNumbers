@@ -1,0 +1,19 @@
+{
+  "key": [
+    7,
+    12
+  ],
+  "newCellCertificates": {
+    "7x12.new7.42-2-20.h94": {
+      "closedLeaves": 30,
+      "operators": {
+        "ban-abund": 85,
+        "conflict": 22,
+        "forest": 1,
+        "price": 2,
+        "size": 5,
+        "split": 2
+      }
+    }
+  }
+}
