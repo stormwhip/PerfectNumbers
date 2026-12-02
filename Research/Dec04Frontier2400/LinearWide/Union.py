@@ -12,8 +12,8 @@ from Replay import BANDS, EXPONENTS, FACTORS, P, S, prior, census
 
 def main():
     old,pins=prior()
-    data=json.loads((ROOT/'Research/ExactPricing2400/LinearPilot/GridQ573.json').read_bytes())
-    if data['new']!='1*10^573' or data['old']!='13*10^580' or data['matched_limit']!=4001:
+    data=json.loads((ROOT/'Research/ExactPricing2400/LinearPilot/GridQ572.json').read_bytes())
+    if data['new']!='1*10^572' or data['old']!='13*10^580' or data['matched_limit']!=4001:
         raise ValueError('wrong matched-grid comparison')
     short={tuple(t) for t in data['closed']}
     if len(short)!=data['delta'] or data['open']!=23881-len(short) or data['pins']!=pins or old&short:
