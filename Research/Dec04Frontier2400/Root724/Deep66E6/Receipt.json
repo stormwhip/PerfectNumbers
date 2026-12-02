@@ -1,0 +1,133 @@
+{
+  "scope": [
+    66,
+    2,
+    6
+  ],
+  "prior_continuation_sha256": "9fb28a4ff7fd4a61a5819d3d9be3a539f787710936013d70bad0c82437456cf1",
+  "packet_sha256": "c5c642d0eb8ec8e5b9799065fd241dc08949f4dcb8525814d174cff48345a415",
+  "pivot": 2551,
+  "domain": [
+    2,
+    4,
+    6,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42
+  ],
+  "tail": 87,
+  "remaining": [
+    2
+  ],
+  "leaves": {
+    "4": {
+      "floor": 2402,
+      "roots": 4,
+      "owners": 95
+    },
+    "6": {
+      "floor": 2402,
+      "roots": 4,
+      "owners": 65
+    },
+    "10": {
+      "floor": 2419,
+      "roots": 3,
+      "owners": 24
+    },
+    "12": {
+      "floor": 2459,
+      "roots": 8,
+      "owners": 10
+    },
+    "14": {
+      "minima": {
+        "3": 1,
+        "5": 1,
+        "13": 1
+      },
+      "excess_floor_billionths": 11044746
+    },
+    "16": {
+      "floor": 2409,
+      "roots": 6,
+      "owners": 9
+    },
+    "18": {
+      "floor": 2416,
+      "roots": 3,
+      "owners": 8
+    },
+    "20": {
+      "floor": 2463,
+      "roots": 12,
+      "owners": 11
+    },
+    "22": {
+      "floor": 2483,
+      "roots": 3,
+      "owners": 0
+    },
+    "24": {
+      "floor": 2409,
+      "roots": 4,
+      "owners": 31
+    },
+    "28": {
+      "floor": 2527,
+      "roots": 5,
+      "owners": 0
+    },
+    "30": {
+      "floor": 2618,
+      "roots": 3,
+      "owners": 0
+    },
+    "32": {
+      "floor": 2552,
+      "roots": 10,
+      "owners": 0
+    },
+    "34": {
+      "floor": 2450,
+      "roots": 9,
+      "owners": 0
+    },
+    "36": {
+      "floor": 2711,
+      "roots": 6,
+      "owners": 0
+    },
+    "38": {
+      "floor": 2511,
+      "roots": 13,
+      "owners": 0
+    },
+    "40": {
+      "floor": 2625,
+      "roots": 6,
+      "owners": 0
+    },
+    "42": {
+      "floor": 2821,
+      "roots": 4,
+      "owners": 0
+    }
+  },
+  "complete_e6": false,
+  "new_complete": [],
+  "shards_claimed": 0
+}
