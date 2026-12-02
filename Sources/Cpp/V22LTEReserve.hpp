@@ -208,6 +208,134 @@ bool excludes_nonlinear(std::uint64_t target, const mpz_class& p, unsigned g, un
     return true;
 }
 
+// Advance within the nonlinear Euler shape while preserving the exact index valuation.
+inline unsigned long index_at_least(unsigned long a, unsigned long c, unsigned long n,
+                                    const mpz_class& p) {
+    if (a >= c) return a;
+    const unsigned long period = n * (n % 2 ? 4 : 2);
+    a += ((c - a + period - 1) / period) * period;
+    // The period changes the multiplier (a+1)/n by 2 or 4, hence a single
+    // additional step suffices if the rounded exponent hits a multiple of p.
+    return (a + 1) / n % p == 0 ? a + period : a;
+}
+
+// Exact nonlinear scaled reserve from LTEReserve.py. A candidate is viable
+// unless affordability or a deterministic compositeness witness removes it.
+template<class Excluded, class Stop>
+bool excludes_scaled_nonlinear(std::uint64_t target, const mpz_class& p, unsigned g, unsigned required,
+                               const mpz_class& C, const mpz_class& H, const std::vector<mpz_class>& blocks,
+                               const std::vector<std::uint64_t>& orders, Excluded excluded, unsigned f,
+                               const mpz_class& numerator, const mpz_class& denominator,
+                               const mpz_class& qweight, v22cyclosupply::LiftCache& lifts, Stop stop) {
+    const auto amax = floor_log(C, mpz_class(5), static_cast<unsigned>(bits(C)));
+    const v22cyclosupply::detail::Stage order_one{p, {mpz_class(1)}};
+    unsigned exterior = 0, internal = 0, windows = 0;
+    std::size_t fermat_work = 0;
+    LiftWork lift_work;
+    for (auto d : orders) {
+        if (stop()) return false;
+        if (!index_classes(d, p, 4, amax, g, [&](unsigned v, unsigned long a) {
+            if (stop()) return false;
+            if ((d > 1 && v == g) || (d == 1 && v < required)) return true;
+            if (d > v22cyclosupply::max_order) return false;
+            const mpz_class max_q = floor_root(C, a);
+            // index_classes guarantees d*p^v <= amax+1, so this fits natively.
+            const mpz_class index_unit = integer(d) * power(p, v);
+            const unsigned long n = index_unit.get_ui();
+            mpz_class scale = denominator * power(qweight, g - v);
+            for (unsigned j = d == 1 ? 0 : 1; j <= (d == 1 ? 0 : g - v); ++j) {
+                if (stop()) return false;
+                const auto* stage = d == 1 ? &order_one :
+                    lifts.lifted_stage(target, static_cast<unsigned>(d), j, stop);
+                if (!stage || !lift_work.add(*stage)) return false;
+                if (j) scale /= qweight;
+                const auto& m = stage->modulus;
+                const mpz_class mod = 4 * m;
+                const auto inv4 = mpz_fdiv_ui(m.get_mpz_t(), 4);
+                std::vector<std::pair<mpz_class, mpz_class>> classes;
+                mpz_class low = 0;
+                for (const auto& root : stage->roots) {
+                    const auto residue = mpz_fdiv_ui(root.get_mpz_t(), 4);
+                    const mpz_class r = root + ((5 - residue) * inv4 % 4) * m;
+                    const mpz_class first = r >= 5 ? r : mpz_class(r + mod);
+                    if (low == 0 || first < low) low = first;
+                    classes.emplace_back(r, first);
+                }
+                if (low > max_q) break;  // Deeper lifts are subsets.
+                if (j + v < required) continue;
+                const mpz_class budget = numerator / scale;
+                if (budget < 1) continue;
+                const mpz_class ext = std::min({floor_root(budget, f * a), floor_root(H, a), max_q});
+                const mpz_class interior = std::min(floor_root(budget, (f - 1) * a), max_q);
+                const mpz_class next_lift = d > 1 ? mpz_class(m * p) : mpz_class(0);
+                const auto viable = [&](const mpz_class& q, const mpz_class* block) {
+                    if (excluded(q) || v22cyclosupply::small_composite(q)) return false;
+                    if (d > 1) {
+                        mpz_class value;
+                        mpz_powm_ui(value.get_mpz_t(), q.get_mpz_t(), static_cast<unsigned long>(d),
+                                    next_lift.get_mpz_t());
+                        if (value == 1) return false;  // Its exact supply belongs to a deeper class.
+                    }
+                    mpz_class paid_cap = H;
+                    unsigned long exponent = a, c = 0;
+                    if (block) {
+                        mpz_class paid;
+                        c = mpz_remove(paid.get_mpz_t(), block->get_mpz_t(), q.get_mpz_t());
+                        if (!c) return false;
+                        paid_cap *= *block / paid;  // mpz_remove returns the cofactor.
+                        if (paid_cap > C) paid_cap = C;
+                        exponent = index_at_least(a, c, n, p);
+                    }
+                    if (!affordable(q, exponent, paid_cap) || !affordable(q, f * exponent - c, budget))
+                        return false;
+                    const auto b = bits(q);
+                    if (b > 512 || fermat_work + b * b > 10000000) return true;
+                    fermat_work += b * b;
+                    const mpz_class two = 2, exponent_fermat = q - 1;
+                    mpz_class value;
+                    mpz_powm(value.get_mpz_t(), two.get_mpz_t(), exponent_fermat.get_mpz_t(), q.get_mpz_t());
+                    return value == 1;
+                };
+                for (const auto& [r, first] : classes) {
+                    if (stop()) return false;
+                    if (first <= ext) {
+                        const mpz_class count = (ext - first) / mod + 1;
+                        if (count > 500 || count > 50000 - exterior) return false;
+                        exterior += count.get_ui();
+                        mpz_class q = first;
+                        for (unsigned long i = count.get_ui(); i; --i, q += mod)
+                            if (stop() || viable(q, nullptr)) return false;
+                    }
+                    if (first > interior) continue;
+                    mpz_class inverse;
+                    if (!mpz_invert(inverse.get_mpz_t(), r.get_mpz_t(), mod.get_mpz_t())) return false;
+                    for (const auto& block : blocks) {
+                        if (stop()) return false;
+                        const mpz_class hi = std::min(interior, block);
+                        if (hi < first) continue;
+                        const auto k = progression((block + hi - 1) / hi, block / first, block * inverse % mod, mod);
+                        const mpz_class nq = (hi - first) / mod + 1;
+                        const mpz_class count = std::min(nq, k.count);
+                        if (++windows > 25000 || count > 500 || count > 150000 - internal) return false;
+                        internal += count.get_ui();
+                        const bool direct = nq <= k.count;
+                        mpz_class test = direct ? first : k.first;
+                        for (unsigned long i = count.get_ui(); i; --i, test += mod) {
+                            if (stop()) return false;
+                            // In the complement direction, the interval and inverse
+                            // congruence already force first <= q <= hi and q == r mod mod.
+                            if (block % test == 0 && viable(direct ? test : mpz_class(block / test), &block))
+                                return false;
+                        }
+                    }
+                }
+            }
+            return true;
+        })) return false;
+    }
+    return !stop();
+}
+
 // The Euler base consumes one factor of H (exterior), or exactly one
 // factor of its coprime block from D (interior). Unsupported work returns false.
 template<class Excluded, class Stop>
@@ -264,7 +392,7 @@ template<class Excluded, class Stop>
 bool rejects_reserve(std::uint64_t target, unsigned g, const mpz_class& C, const mpz_class& H,
                      const mpz_class& D, const std::vector<mpz_class>& blocks,
                      Excluded excluded, std::size_t excluded_count, unsigned w, unsigned f,
-                     bool fixed, Stop stop) {
+                     bool fixed, bool full, Stop stop) {
     using namespace detail;
     const mpz_class p = integer(target);
     if (target < 3 || target % 2 == 0 || target > v22cyclosupply::max_joint_target ||
@@ -287,7 +415,10 @@ bool rejects_reserve(std::uint64_t target, unsigned g, const mpz_class& C, const
     if (budget < 1 || affordable(qweight, g, budget) || stop()) return false;
     if (fixed) return true;
     const unsigned required = g - floor_log(budget, qweight, g);
-    return excludes_nonlinear(target, p, g, required, C, orders, lifts, stop) &&
-           excludes_linear(p, g, H, D, blocks, excluded, f, qweight, budget, stop);
+    const bool nonlinear = full ?
+        excludes_scaled_nonlinear(target, p, g, required, C, H, blocks, orders, excluded, f,
+                                  numerator, denominator, qweight, lifts, stop) :
+        excludes_nonlinear(target, p, g, required, C, orders, lifts, stop);
+    return nonlinear && excludes_linear(p, g, H, D, blocks, excluded, f, qweight, budget, stop);
 }
 } // namespace v22ltereserve

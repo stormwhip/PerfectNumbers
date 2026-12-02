@@ -11,6 +11,11 @@ if _spec is None or _spec.loader is None:
     raise ImportError("missing V22 supply checker")
 _lte = module_from_spec(_spec)
 _spec.loader.exec_module(_lte)
+_affine_spec = spec_from_file_location("_v22_reserve_affine", Path(__file__).resolve().with_name("AffineDivisor.py"))
+if _affine_spec is None or _affine_spec.loader is None:
+    raise ImportError("missing V22 affine checker")
+_affine = module_from_spec(_affine_spec)
+_affine_spec.loader.exec_module(_affine)
 _index_exponent, _root_ladder, _progression = _lte._index_exponent, _lte._root_ladder, _lte._progression
 _orders, _rebates, _Limit = _lte._orders, _lte._rebates, _lte._Limit
 MAX_ORDER, MAX_TARGET, MAX_GAP, MAX_WEIGHT = _lte.MAX_ORDER, _lte.MAX_TARGET, _lte.MAX_GAP, _lte.MAX_WEIGHT
@@ -157,7 +162,7 @@ def owner_envelope(p, g, C, H, D, blocks, excluded, w, f):
                 hits=hits, excl=excluded, rebate=rebate)
 
 
-def measure(p, g, C, H, D, blocks, excluded, w, f, *, fixed, full=False):
+def measure(p, g, C, H, D, blocks, excluded, w, f, *, fixed, full=False, affine=False):
     """Return a reconstruction receipt on proof; do not trust any input floor."""
     env = owner_envelope(p, g, C, H, D, blocks, excluded, w, f)
     C,H,g,D,blocks,excluded,R = (env[k] for k in ('C','H','g','D','blocks','excl','rebate'))
@@ -178,11 +183,13 @@ def measure(p, g, C, H, D, blocks, excluded, w, f, *, fixed, full=False):
         if fixed:
             return env
         k = g-limit
-        if full:
+        if full or affine:
             env['nonlinear_full'] = _scaled_nonlinear(env, p, w, f)
-            if _scaled_linear_possible(p, g, H, D, blocks, excluded, w, f, R, O):
+            work = [0, 0, 0, 0] if affine else None
+            if _scaled_linear_possible(p, g, H, D, blocks, excluded, w, f, R, O, affine=work):
                 raise NotProved('linear Euler case unresolved')
             env['linear'] = 'excluded'
+            env['affine_work'] = work
             return env
         checks = []
         total_lifts = lift_work = 0
@@ -216,7 +223,7 @@ def measure(p, g, C, H, D, blocks, excluded, w, f, *, fixed, full=False):
     return env
 
 
-def _scaled_linear_possible(p, g, H, D, blocks, excluded, w, f, R, O):
+def _scaled_linear_possible(p, g, H, D, blocks, excluded, w, f, R, O, *, affine=None):
     numerator = H**f * D**(f-1) * R.numerator * O.numerator**f
     denominator = R.denominator * O.denominator**f
     budget = numerator // denominator
@@ -249,6 +256,11 @@ def _scaled_linear_possible(p, g, H, D, blocks, excluded, w, f, R, O):
                 c, complementary = _progression((block+upper-1)//upper, block//lo,
                                                   block*inv % modulus, modulus)
                 cost = min(direct, complementary)
+                if cost > 500 and affine is not None:
+                    qs = _affine.divisors(block, modulus, residue, lo, upper, p, deep_res, affine)
+                    if any((block//q) % q and q not in excluded and not _lte._small_composite(q) for q in qs):
+                        return True
+                    continue
                 work += cost
                 if cost > 500 or work > 150_000:
                     raise NotProved('linear return window cap')
@@ -359,9 +371,9 @@ def _scaled_nonlinear(env, p, w, f):
     return stats
 
 
-def rejects_reserve(p, g, C, H, D, blocks, excluded, w, f, *, fixed, full=False):
+def rejects_reserve(p, g, C, H, D, blocks, excluded, w, f, *, fixed, full=False, affine=False):
     try:
-        measure(p, g, C, H, D, blocks, excluded, w, f, fixed=fixed, full=full)
+        measure(p, g, C, H, D, blocks, excluded, w, f, fixed=fixed, full=full, affine=affine)
         return True
-    except (NotProved, _Limit):
+    except (NotProved, _Limit, _affine.Limit):
         return False

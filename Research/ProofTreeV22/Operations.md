@@ -16,7 +16,7 @@ python3 -I -S -B Research/ProofTreeV22/RunCases.py --prefix 19x46.q10 --limit 10
   --registry .v22-local/q46.json --engine .v22-local/ProofTreeV22 \
   --output .v22-local/q10-run --workers 2 --seconds 6 --nodes 22000 --depth 19 \
   --trial 20000 --road 5000 --mode all --blocks --adaptive --propagate \
-  --lte-supply --joint-lte --lte-reserve
+  --lte-supply --joint-lte --lte-reserve-full
 ```
 
 ## Improve or resume

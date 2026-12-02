@@ -37,6 +37,24 @@ class VerifierTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             Verify.verify(s, cert(*rows))
 
+    def test_affine_divisor_boxes(self):
+        from random import Random
+        from math import gcd, isqrt
+        a = Verify._local_checker('LTEReserve')._affine
+        rng = Random(20261202)
+        for _ in range(500):
+            p = rng.choice((3,5,7)); m = 4*p**rng.randrange(4)
+            r, deeper = m//2-1, m*p//2-1
+            z = (r+m*rng.randrange(1,800))*rng.randrange(1,800)
+            if gcd(z, m*p) != 1:
+                continue
+            lo, hi = 5, min(z, 5+200*m)
+            f = {q for d in range(1,isqrt(z)+1) if z%d == 0 for q in (d,z//d)
+                 if lo <= q <= hi and q%m == r and q%(m*p) != deeper}
+            self.assertEqual(set(a.divisors(z,m,r,lo,hi,p,deeper,[0]*4)), f)
+            slope, offset, count = rng.randrange(-500,500), rng.randrange(-500,500), rng.randrange(50)
+            self.assertEqual(a.floor_sum(count,m,slope,offset), sum((slope*i+offset)//m for i in range(count)))
+
     def test_scaled_linear_and_reserve(self):
         r = Verify._local_checker("LTEReserve")
         # Equality must not close, and a squared internal base cannot be
