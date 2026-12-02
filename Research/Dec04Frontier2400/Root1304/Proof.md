@@ -10,7 +10,7 @@ The [replay](Replay.py) independently compares exact integer arithmetic with sto
 * [UnifiedEvening net](../../UnifiedEvening2400/Matrix/EulerOdd/Net.json#L114-L145): 16 even, of which five overlap `{186,196,226,228,240}`; nine odd, of which `185` overlaps. Thus **19 additional**, not 25.
 * The [forced-row surplus](../../UnifiedEvening2400/Matrix/EulerOdd/SurplusAudit.py), [Child105](../../UnifiedEvening2400/Matrix/EulerOdd/Child105.py) and [V22 residual Euler](../../ProofTreeV22/Fiber172.py) separately exclude `101,105,172`. The two UnifiedEvening supplements are not in its net JSON.
 
-This leaves **61 historically excluded and exactly 61 in the frozen complement**. The inputs are SHA-256 pinned with LF-normalized text; the [receipt](Receipt.jsonl) publishes the full original domain, historical union, pinned complement, new exclusions, and final residual. Initial exploratory re-discoveries of `101` and `105` were never promoted or credited.
+This leaves **61 historically excluded and exactly 61 in the frozen complement**. The inputs are SHA-256 pinned with LF-normalized text; the [receipt](Receipt.jsonl) publishes the full original domain, historical union, pinned complement, new exclusions, and final residual. Initial exploratory re-discoveries of `101` and `105` were never promoted or credited. A separate cold run passed the original forest packet, NetDelta, EulerOdd Check, SurplusAudit, Child105, and Fiber172. The CrossKeys arithmetic rerun was stopped before completion; its published receipt and raw certificate are pinned, and its fibers are counted only as inherited coverage.
 
 ## New whole fibers
 
