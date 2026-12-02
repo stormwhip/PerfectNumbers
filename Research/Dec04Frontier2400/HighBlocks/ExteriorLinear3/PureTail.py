@@ -63,7 +63,7 @@ def pure_rows(lower,upper):
             yield 1,r,h,q
 
 
-def run(data, lower=Q, upper=None, expected=(255,5), mixed=False, high_height=False):
+def run(data, lower=Q, upper=None, expected=(255,5), mixed=False, high_height=False, height_four=False):
     assert data.keys()=={'rows','cert','residual'}
     for row in data['rows']:
         ints(row[:3],3)
@@ -85,7 +85,9 @@ def run(data, lower=Q, upper=None, expected=(255,5), mixed=False, high_height=Fa
                    and gcd(pow(a,(n-1)//t,n)-1,n)==1 for t,e,a in cert)
         return True
     records=unique([((r,h,q),t) for r,h,q,t in data['rows']])
-    if high_height:
+    if height_four:
+        assert not mixed and not high_height and (lower,upper) in ((18*10**24,2*10**25),(16*10**24,18*10**24))
+    elif high_height:
         assert not mixed and (lower,upper)==(10**23,2*10**25)
     elif mixed or 2*lower**2<=W:
         from Cofactor import caps
@@ -97,7 +99,13 @@ def run(data, lower=Q, upper=None, expected=(255,5), mixed=False, high_height=Fa
             assert lower>nonpure
     small=unique([((r,h,q),v) for r,h,q,v in data['residual']])
     full=set(); trial=0; decided=0; checked_small=set()
-    if high_height:
+    if height_four:
+        if lower==16*10**24:
+            from Band16 import direct_rows
+        else:
+            from Band18 import direct_rows
+        source=direct_rows(lower,upper)
+    elif high_height:
         from StripBand import band_rows
         source=band_rows(lower,upper,min_height=6)
     elif mixed:

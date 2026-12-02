@@ -1,0 +1,123 @@
+{
+  "key": [
+    13,
+    4
+  ],
+  "first": 150,
+  "inherited_sha256": "fa6fa8ea95845b407b75b51dcd1e2311256c2fa749c65ecd963b7d7d6c1dcdb4",
+  "packet_sha256": "810f8b84a7ad214f09ee33efec095c688368fb7a217b5db657ac9c2543252747",
+  "children": {
+    "12": {
+      "pivot": 33670587386901396481675354750083812003,
+      "prepaid": 1,
+      "tail": 26,
+      "domain": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "remaining": [
+        2
+      ],
+      "children": {
+        "4": {
+          "floor": 2404,
+          "roots": 5,
+          "owners": 123,
+          "closed": true
+        },
+        "6": {
+          "floor": 2405,
+          "roots": 5,
+          "owners": 94,
+          "closed": true
+        },
+        "8": {
+          "floor": 2400,
+          "roots": 7,
+          "owners": 46,
+          "closed": true
+        },
+        "10": {
+          "floor": 2401,
+          "roots": 6,
+          "owners": 13,
+          "closed": true
+        },
+        "12": {
+          "floor": 2474,
+          "roots": 4,
+          "owners": 0,
+          "closed": true
+        }
+      },
+      "closed": false
+    },
+    "16": {
+      "pivot": 18132126970886254222432971875539168655328508228949351,
+      "prepaid": 1,
+      "tail": 18,
+      "domain": [
+        2,
+        4,
+        6
+      ],
+      "remaining": [
+        2,
+        4
+      ],
+      "children": {
+        "6": {
+          "floor": 2402,
+          "roots": 4,
+          "owners": 12,
+          "closed": true
+        }
+      },
+      "closed": false
+    },
+    "18": {
+      "pivot": 339037388200263608392786132054530037047157412640791140798749487131986146010498479,
+      "prepaid": 1,
+      "tail": 12,
+      "domain": [
+        4
+      ],
+      "remaining": [],
+      "children": {
+        "4": {
+          "floor": 2425,
+          "roots": 2,
+          "owners": 39,
+          "closed": true
+        }
+      },
+      "closed": true
+    }
+  },
+  "new_exact": [
+    18
+  ],
+  "remaining": [
+    4,
+    6,
+    12,
+    16,
+    22,
+    24,
+    28,
+    30,
+    34,
+    36,
+    42,
+    46,
+    48,
+    52
+  ],
+  "new_complete": [],
+  "key_closed": false,
+  "shards_claimed": 0
+}
