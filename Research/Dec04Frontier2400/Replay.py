@@ -52,7 +52,7 @@ CORE = [
     (PREFIX+'Tests.py',),
     (PREFIX+'Root1304/Replay.py',),
     (PREFIX+'Root1304/F150/Replay.py',),
-    (PREFIX+'Root1304/F150/LowChildren/Check.py',),
+    (PREFIX+'Root1304/F150/MidChildren/Check.py',),  # also replays the LowChildren and stock packets
     (PREFIX+'Root1304/NextEven/Check.py',),
     (PREFIX+'Root1304/NextEven/Tests.py',),
     (PREFIX+'Root1304/NextEven/ResidualA6Z1K4/Check.py',),
