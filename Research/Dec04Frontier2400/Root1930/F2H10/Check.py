@@ -35,7 +35,7 @@ def verify():
         assert r.proved and not r.open_leaves
         checked[e]=r.closed_leaves
     closed=checked.keys()|{32}
-    assert closed<=set(dom) and checked[28]==293 and checked[30]==783
+    assert closed<=set(dom) and checked=={24:385,28:293,30:783}
     return {'status':'OPEN','key':[19,30],'first':2,'second':10,'pivot':P,
             'bare_tail':tail,'closed':sorted(closed),'native_closed_leaves':checked,'remaining':sorted(set(dom)-closed),
             'strict_floor':len(str(v))-1,'bound_sha256':sha256(str(v).encode('ascii')).hexdigest()}

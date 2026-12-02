@@ -120,6 +120,7 @@ EXTENDED = [
     (PREFIX+'Root1916/Replay.py',),
     (PREFIX+'Root1930/Replay.py',),
     (PREFIX+'Root1930/F2H10/Check.py',),
+    (PREFIX+'Root1930/F2H6/Check.py',),
     (PREFIX+'Rough13x618.py',),
     (PREFIX+'HighBlocks/VerifyJoint.py',),
     (PREFIX+'HighBlocks/CompareReserve.py',),
