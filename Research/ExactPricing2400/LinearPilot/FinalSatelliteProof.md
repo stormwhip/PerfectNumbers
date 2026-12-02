@@ -1,4 +1,31 @@
-# Corrected strict exterior cutoff at `10^550`
+# Corrected strict exterior cutoff at `10^546`
+
+The same proof and frozen factor hints described below give **`q<10^546`** after raising the proved ordinary mass bound to `10^132`. The 16-satellite DFS reaches 5,425,716 exact nodes, with largest free prime 210,071 and at most fourteen simultaneous owners. C remains empty in its original-floor supplier census. Eleven A windows close without odd fallback: 66,141,831 primary pairs in total, a maximum of 42,768,831 in `(269,11,1)`, and zero survivors after residue filtering. The standard-library replay took 554 seconds. LF SHA-256 of the [corrected `10^546` receipt](Budget132Q546SatelliteCorrected.json): `86e49d731d4f621dc6c16b2db38027e14bfface4a85b3a4f069241429543e5bb`.
+
+```sh
+python -I -S -B -X int_max_str_digits=0 Research/ExactPricing2400/LinearPilot/SatelliteCutoff.py --budget 132 --exponent 546 --hints Research/ExactPricing2400/LinearPilot/DeepSatelliteFactors.json --hints Research/ExactPricing2400/LinearPilot/FinalSatelliteFactors.json --compare Research/ExactPricing2400/LinearPilot/Budget132Q546SatelliteCorrected.json
+```
+
+## Exact `10^546` arithmetic census
+
+| A key `(ℓ,c,a)` | Primary CRT pairs | Survivors after residue filters |
+| --- | ---: | ---: |
+| `(269,7,1)` | 26,099 | 0 |
+| `(269,11,1)` | 42,768,831 | 0 |
+| `(269,15,1)` | 1,942,026 | 0 |
+| `(269,19,1)` | 713,771 | 0 |
+| `(269,21,1)` | 251 | 0 |
+| `(269,23,2)` | 20,528,443 | 0 |
+| `(269,25,1)` | 1,145 | 0 |
+| `(269,27,1)` | 19 | 0 |
+| `(269,27,2)` | 105,496 | 0 |
+| `(269,28,1)` | 45 | 0 |
+| `(269,29,1)` | 55,705 | 0 |
+| **Total** | **66,141,831** | **0** |
+
+The [A-only receipt](Budget75Q572.json) is used only to certify the independently scanned floor `R_A=7.9·10^12` (1,013,173,907 prime divisions), **not** its withdrawn endpoint. The [uniform both-block receipt](Budget75Q573Both.json) supplies `R_C=5·10^12` (1,697,759,404 prime divisions in C and 646,176,364 in A). The [roughness audit](RoughCutoff.md) explains the scope correction. For A, the frozen one-floor census uses `R=R_A` for support and model mass `K_A=floor(K R_C/R_A)` throughout the census, refinements, and supplier gates: the compulsory opposite-block payment is then bounded conservatively by `K_A R_A≤K R_C`. The ordinary-mass DFS and historical-floor C census use the true `K`, not the model mass.
+
+## Faster reference cutoff at `10^550`
 
 For the canonical `(31,268),3229^102` fiber under `N≤10^2400`, **`q<10^550`**. This improves the [corrected `10^559` proof](DeepSatelliteProof.md) without a new roughness scan or billion-pair join. It still does not establish an axis or root-key exclusion.
 

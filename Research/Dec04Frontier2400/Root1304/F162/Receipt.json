@@ -1,0 +1,94 @@
+{
+  "key": [
+    13,
+    4
+  ],
+  "first": 162,
+  "packet_sha256": "4ca1b11f33d24f05e98f7f7133e72732182aede329c20a8f1e4baa15134db51f",
+  "block_factors": [
+    653,
+    107581,
+    91998616914358797412871
+  ],
+  "unchecked_quotient_digits": 697,
+  "result": {
+    "pivot": 91998616914358797412871,
+    "prepaid": 1,
+    "bare_tail": 42,
+    "domain": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20
+    ],
+    "remaining": [
+      10
+    ],
+    "children": {
+      "2": {
+        "floor": 2424,
+        "roots": 8,
+        "owners": 110,
+        "closed": true
+      },
+      "4": {
+        "floor": 2420,
+        "roots": 7,
+        "owners": 58,
+        "closed": true
+      },
+      "6": {
+        "floor": 2403,
+        "roots": 5,
+        "owners": 37,
+        "closed": true
+      },
+      "8": {
+        "floor": 2413,
+        "roots": 10,
+        "owners": 22,
+        "closed": true
+      },
+      "12": {
+        "floor": 2405,
+        "roots": 3,
+        "owners": 124,
+        "closed": true
+      },
+      "14": {
+        "floor": 2700,
+        "roots": 16,
+        "owners": 0,
+        "closed": true
+      },
+      "16": {
+        "floor": 2407,
+        "roots": 4,
+        "owners": 35,
+        "closed": true
+      },
+      "18": {
+        "floor": 2404,
+        "roots": 3,
+        "owners": 34,
+        "closed": true
+      },
+      "20": {
+        "floor": 2682,
+        "roots": 12,
+        "owners": 0,
+        "closed": true
+      }
+    },
+    "closed": false
+  },
+  "new_complete": [],
+  "key_closed": false,
+  "shards_claimed": 0
+}
