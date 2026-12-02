@@ -2,7 +2,7 @@
 
 V22 searches exact odd-perfect-number states and writes a proof tree that a separate Python checker can replay. The checker either proves that the supplied domain contains no odd perfect `N ≤ 10^digits`, reports an incomplete tree as `OPEN`, or rejects it as invalid. An `OPEN` result says nothing about existence. Restricted domains do not close their parents by themselves.
 
-The first delivery proves three new exact conditional cells of `(7,12)`. See [results](Results.json), [proof rules](Proof.md), and [benchmarks](Benchmark.md). The pinned primary ledger is [the December 2 frontier](../../StudyDec02/OpenFrontier.json). No first fiber, full key, or shard is closed by these three cells.
+V22 proves four new exact conditional cells of `(7,12)`. See [results](Results.json), [proof rules](Proof.md), and [benchmarks](Benchmark.md). The pinned primary ledger is [the December 2 frontier](../../StudyDec02/OpenFrontier.json). No first fiber, full key, or shard is closed by these cells.
 
 ## Build and replay
 
@@ -33,7 +33,8 @@ The search's exit code `0` means only its own tree is closed, `3` means it left 
 ## Queue and resume
 
 - List eligible work: `python3 -I -S -B Research/ProofTreeV22/Frontier.py list --supported --prefix 7x12`.
-- Run a bounded set with the independent replay driver. Start with `--workers 2`, `--nodes 20000`, `--seconds 5`, `--trial 20000`, `--depth 20`, `--mode all`; lower worker count when the machine is busy. Raise trial to `200000` only for near-bound anonymous gaps. The driver has a hard 12-worker ceiling; C++ search uses one thread per query.
+- Rank remaining scopes cheaply via `python3 -I -S -B Research/ProofTreeV22/Sweep.py --prefix 7x12 --limit 20`. It skips the already verified scopes in this packet.
+- Run a bounded set with the independent replay driver. Start with `--workers 2`, `--nodes 20000`, `--seconds 5`, `--trial 20000`, `--depth 20`, `--mode all --blocks`; lower worker count when the machine is busy. Raise trial to `200000` only for near-bound anonymous gaps. The driver has a hard 12-worker ceiling; C++ search uses one thread per query. `--adaptive` and `--propagate` are optional. `--joint 10000` attempts bounded joint certificates and `--euler 50000` tries finite return coverage (both are off by default, not included in the original `all` benchmark).
 
 ```sh
 python3 -I -S -B Research/ProofTreeV22/Run.py \
@@ -47,7 +48,7 @@ python3 -I -S -B Research/ProofTreeV22/Run.py \
     7x12.new7.42-2-6.h166
 ```
 
-The driver derives leaf hypotheses from the old proof's checked tree, replays each replacement separately, and rechecks the entire spliced tree against the original seed before publishing it. Existing certificates are reused only for the same exact seed. An interrupted partial preorder stream is not imported. Forest hints are data, not proofs; use [FactorIndex](FactorIndex.py) for the exact sigma factor dependency index or [Harvest](Harvest.py) for selected verified historical hints. Generated files live in `.v22-local` (ignored by Git).
+The driver derives leaf hypotheses from the old proof's checked tree, replays each replacement separately, and rechecks the entire spliced tree against the original seed before publishing it. An ordinary run only reuses a tree for the same seed and engine/options/hint configuration; use a fresh output directory for a new comparison. Resume can use different settings for verified open leaves. An interrupted partial preorder stream is not imported. Forest hints are data, not proofs; use [FactorIndex](FactorIndex.py) for the exact sigma factor dependency index or [Harvest](Harvest.py) for selected verified historical hints. Generated files live in `.v22-local` (ignored by Git).
 
 For `(19,46):q^10`, the first pivot is larger than 64 bits. Use the pinned historical chain, verified both on export and on load:
 

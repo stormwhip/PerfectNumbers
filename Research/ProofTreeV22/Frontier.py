@@ -79,6 +79,7 @@ class Query:
     rows: tuple[tuple[int, int], ...]
     bans: tuple[int, ...]
     note: str = ""
+    explicit_axes: tuple[int, ...] = ()
 
     @property
     def supported(self):
@@ -93,6 +94,9 @@ class Query:
             _, state = _seed(text)
         else:
             _, state = _seed(text, registry=registry)
+        for i, (p, _) in enumerate(self.rows[1:], 1):
+            emitted = prod(sig(q, f) for q, f in self.rows[:i])
+            require(emitted % p == 0 or p in self.explicit_axes, f"unattached axis {p}")
         require(not _arithmetic(state).conflict, "frozen query has contradictory premises")
         return text
 
@@ -109,17 +113,12 @@ def open_queries(repo=REPO):
         bans = tuple(sorted(set(ROOTS[:ROOTS.index(key[0])]) | set(extra)))
         for p, e in rows:
             require(p > 2 and p not in bans and e > 0, f"inconsistent exact row {identifier}")
-        query = Query(key, keys[key], scope, INPUTS.get(source, (source,))[0], rows, bans, note)
+        query = Query(key, keys[key], scope, INPUTS.get(source, (source,))[0], rows, bans, note, explicit_axes)
         require(identifier not in result, "duplicate query")
         if query.supported:
-            # Every extra row emitted by this adapter is forced by preceding
-            # exact rows. Exponents are hypotheses, not deductions.
-            _, state = _seed(query.seed())
-            for i, (p, _) in enumerate(rows[1:], 1):
-                emitted = prod(sig(q, f) for q, f in rows[:i])
-                require(emitted % p == 0 or p in explicit_axes,
-                        f"unattached prefix prime {p} for {identifier}")
-            require(not _arithmetic(state).conflict, f"frozen query conflicts: {identifier}")
+            # Validate MR64 states at import; the same checks run after an
+            # explicit registry authenticates large exact states on use.
+            query.seed()
         result[identifier] = query
 
     for key in sorted(keys.keys() - EXCLUDED):
@@ -148,9 +147,17 @@ def open_queries(repo=REPO):
             row = pivot_data[tag]
             valid = row["exponents"] if source == "old7" else row["ordinary"] + row["Euler"]
             require(len(es) == len(set(es)) and set(es) <= set(valid), "invalid seven residual set")
-            if not es or not v:
-                # Legacy tag with no fourth positive valuation has additional
-                # absent/support conditions. Do not silently drop them.
+            if not es:
+                continue
+            if not v:
+                require(source == "old7" and (f, j) == (42, 2), "unexpected zero valuation scope")
+                parent = (root7, (q, 42), (173, 2))
+                prefix = "7x12.old7.42-2-0"
+                add(prefix, root7, "parent-prefix", source, parent, (3,),
+                    "Fourth axis v_3(N)=0, so 3 (not 5) is banned.")
+                for h in es:
+                    add(f"{prefix}.h{h}", root7, "residual-cell", source,
+                        (*parent, (row["pivot"], h)), (3,))
                 continue
             t = 173 if f == 42 else sig(q, 12) // 13
             s = 3 if f == 42 else 3453283

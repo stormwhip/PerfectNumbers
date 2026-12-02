@@ -137,6 +137,34 @@ class VerifierTests(unittest.TestCase):
         self.invalid(seed("exact 5 1", digits=4), "supply 3 2 5")
         self.invalid(seed("exact 5 1", digits=2), "supply 3 2 3")
 
+    def test_joint_only_and_tail_controls(self):
+        s = seed("exact 3 2", "exact 5 1", digits=4)
+        node = "joint 3 19 71 3 838860 10000000000 838860"
+        self.assertTrue(Verify.verify(s, cert(node)))
+        for bad in ("road 3 19", "supply 3 19 3", "knapsack 3 19 71",
+                    "joint 3 19 3 3 838860 10000000000 838860",
+                    "joint 3 19 71 3 838860 10000000000 838861",
+                    "joint 3 19 71 3 838860 -10000000000 838860",
+                    "joint 11 19 71 3 838860 10000000000 838860"):
+            self.invalid(s, bad)
+        r = Verify.verify_summary(s, cert("joint 11 19 71 3 838860 10000000000 838860", "open"))
+        self.assertEqual(r.open_queries[0].present, frozenset({7}))
+        self.invalid(seed("exact 3 2", "exact 5 1", digits=5), node)
+
+    def test_signed_joint_real_and_finite_euler(self):
+        q = Frontier.open_queries()["3x12.A"].seed()
+        node = "joint-exact 228 20000 10000 3 500 -330000000 40"
+        self.assertEqual(Verify.verify_summary(q, cert(node, *("open" for _ in range(42)))).open_leaves, 42)
+        self.invalid(q, "joint 228 20000 10000 3 500 -330000000 40", *("open" for _ in range(42)))
+        self.invalid(q, node, *("open" for _ in range(41)))
+        self.invalid(q, "joint-exact 228 20000 10000 3 500 -0 40", *("open" for _ in range(42)))
+        s = seed("exact 3 2", "present 5", "present 7", "present 13")
+        self.assertTrue(Verify.verify(s, cert("euler 12 60")))
+        self.assertTrue(Verify.verify(s, cert("euler 13 60")))
+        self.invalid(s, "euler 12 5")
+        self.invalid(seed("exact 3 2", "present 5", "present 13"), "euler 13 60")
+        self.invalid(seed("exact 5 1", digits=6), "euler 13 60")
+
     def test_offline_ecpp_and_tamper(self):
         history = Frontier.REPO / "Research/Night2400/C11/DeepLeaves.json.gz"
         archive = json.loads(gzip.decompress(history.read_bytes()))
@@ -178,7 +206,8 @@ class VerifierTests(unittest.TestCase):
                 for budget in (1, 40, 250):
                     run = subprocess.run([ENGINE, str(inp), str(out), "--nodes", str(budget),
                                           "--depth", "5", "--price", "--knapsack", "1500",
-                                          "--forest", "8", "--supply", "--blocks", "--propagate", "--adaptive"],
+                                          "--forest", "8", "--supply", "--blocks", "--propagate", "--adaptive",
+                                          "--euler", "2000"],
                                          capture_output=True, text=True, timeout=10)
                     self.assertIn(run.returncode, (0, 3), run.stderr)
                     report = Verify.verify_summary(s, out.read_text(encoding="ascii"))

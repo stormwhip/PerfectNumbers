@@ -1,7 +1,9 @@
 // V22 exact-exponent search. The emitted tree is not a proof until replayed
 // by the independent checker against the original seed.
 #include "V22Blocks.hpp"
+#include "V22Euler.hpp"
 #include "V22Forest.hpp"
+#include "V22Joint.hpp"
 #include "V22Knapsack.hpp"
 #include "V22Pricing.hpp"
 #include "V22Supply.hpp"
@@ -9,6 +11,7 @@
 #include <gmpxx.h>
 
 #include <algorithm>
+#include <array>
 #include <chrono>
 #include <cstdint>
 #include <filesystem>
@@ -236,9 +239,18 @@ Seed read_seed(std::istream& in, const PrimeCandidates& candidates) {
     return seed;
 }
 
+struct JointWitness {
+    unsigned b = 0;
+    mpz_class target;
+    std::uint32_t mu = 0, tau = 0;
+    std::int64_t eta = 0;
+    bool exact_valuation = false;
+};
+
 struct Config {
     U64 nodes = 10000;
-    unsigned depth = 32, trial = 1000, road = 10000, seconds = 0, knapsack = 0, forest = 0;
+    unsigned depth = 32, trial = 1000, road = 10000, seconds = 0, knapsack = 0, forest = 0, joint = 0, euler = 0;
+    JointWitness joint_witness;
     bool baseline = false, price = false, supply = false, adaptive = false, propagate = false, blocks = false;
     std::string hints, candidates;
 };
@@ -373,13 +385,16 @@ struct Stats {
     U64 adaptive_checks = 0, adaptive_roads = 0;
     U64 minover = 0, ban_abund = 0, propagation_checks = 0;
     U64 blocks_trials = 0, blocks = 0;
+    U64 joint_trials = 0, joint = 0, joint_exact_trials = 0, joint_exact = 0;
+    U64 euler_trials = 0, euler = 0;
     unsigned max_b = 0;
 };
 
 class Search {
 public:
     Search(const Config& cfg, const mpz_class& bound, const PrimeCandidates& candidates, std::ostream& out)
-        : cfg_(cfg), bound_(bound), out_(out), primes_(sieve(std::max({cfg.road, cfg.trial, cfg.knapsack}))),
+        : cfg_(cfg), bound_(bound), out_(out),
+          primes_(sieve(std::max({cfg.road, cfg.trial, cfg.knapsack, cfg.joint_witness.b}))),
           propagation_primes_(cfg.propagate && !cfg.baseline ? sieve(20000) : std::vector<unsigned>{}),
           hints_(read_hints(cfg.hints)), candidates_(candidates),
           deadline_(Clock::now() + std::chrono::seconds(cfg.seconds)) {}
@@ -417,6 +432,18 @@ public:
         U64 residual64;
         if (residual > 1 && fits_u64(residual, residual64) && prime64(residual64))
             forced.emplace(std::move(residual), 1);
+
+        // When explicitly enabled, try the finite Euler witness before the
+        // stronger forced-size and abundance cuts can mask it in an ablation.
+        if (!cfg_.baseline && cfg_.euler && !st.euler && !expired()) {
+            ++stats.euler_trials;
+            if (v22euler::rejects_all(bound_, st.x, st.sx, a.d, st.euler, st.exact,
+                                       st.present, st.ban, cfg_.trial, cfg_.euler)) {
+                ++stats.euler;
+                out_ << "euler " << cfg_.trial << ' ' << cfg_.euler << '\n';
+                return;
+            }
+        }
 
         // Size uses every selected forced prime at its cheapest even exponent,
         // then grants the largest possible single Euler discount.
@@ -481,6 +508,17 @@ public:
             }
         }
         if (expired()) { ++stats.elapsed_open; open(true); return; }
+        const U64 joint_trials_before = stats.joint_trials + stats.joint_exact_trials;
+        if (!cfg_.baseline && cfg_.joint_witness.b && depth == 0 && st.euler) {
+            const auto& w = cfg_.joint_witness;
+            const U64 limit = depth < cfg_.depth ? available : 0;
+            auto candidates = road_candidates(st, a, w.b, limit);
+            if (candidates.size() <= limit && try_joint(st, a, w)) {
+                emit_road(st, candidates, depth, reserved, w.b,
+                          w.exact_valuation ? "joint-exact" : "joint", {}, w);
+                return;
+            }
+        }
         if (depth >= cfg_.depth || available == 0) { open(true); return; }
 
         Options chosen;
@@ -522,46 +560,130 @@ public:
             // If a split fits, only a strictly narrower road wins. Otherwise
             // all the road's mandatory siblings must still fit the node budget.
             const U64 limit = split_fits ? chosen.count - 1 : available;
-            std::vector<unsigned> candidates;
-            for (unsigned q : primes_) {
-                if (q >= b) break;
-                if (q == 2) continue;
-                const mpz_class p(q);
-                if (!st.exact.count(p) && !st.present.count(p) && !st.ban.count(p) && !divides(p, a.d)) {
-                    candidates.push_back(q);
-                    if (candidates.size() > limit) {
-                        if (split_fits) emit_split(st, chosen, depth, reserved);
-                        else open(true);
-                        return;
-                    }
-                }
+            const auto candidates = road_candidates(st, a, b, limit);
+            if (candidates.size() > limit) {
+                if (split_fits) emit_split(st, chosen, depth, reserved);
+                else open(true);
+                return;
             }
             if (compare_road) ++stats.adaptive_roads;
-            if (road_tag == "knapsack") ++stats.knapsack;
-            else if (road_tag == "supply") ++stats.supply;
-            else ++stats.roads;
-            if (candidates.empty()) ++stats.road_leaves;
-            stats.max_b = std::max(stats.max_b, b);
-            out_ << road_tag << ' ' << b << ' ' << cfg_.trial;
-            if (road_tag == "knapsack") out_ << ' ' << cfg_.knapsack;
-            if (road_tag == "supply") out_ << ' ' << supply_target;
-            out_ << '\n';
-            State prefix = st;
-            U64 left = candidates.size();
-            for (unsigned q : candidates) {
-                const mpz_class p(q);
-                prefix.present.insert(p);
-                visit(prefix, depth + 1, reserved + --left);
-                prefix.present.erase(p);
-                prefix.ban.insert(p);
-            }
+            emit_road(st, candidates, depth, reserved, b, road_tag, supply_target, {});
             return;
         }
         if (split_fits) { emit_split(st, chosen, depth, reserved); return; }
+        if (!cfg_.baseline && cfg_.joint && st.euler && a.m <= bound_ && !expired()) {
+            const JointWitness w = discover_joint(st, a, available, joint_trials_before);
+            if (w.b) {
+                emit_road(st, road_candidates(st, a, w.b, available), depth, reserved,
+                          w.b, "joint", {}, w);
+                return;
+            }
+        }
+        if (expired()) { ++stats.elapsed_open; open(true); return; }
         open(!forced.empty());
     }
 
 private:
+    static bool outside(const State& st, const Analysis& a, unsigned q) {
+        const mpz_class p(q);
+        return q > 2 && !st.exact.count(p) && !st.present.count(p) && !st.ban.count(p) && !divides(p, a.d);
+    }
+
+    std::vector<unsigned> road_candidates(const State& st, const Analysis& a,
+                                          unsigned b, U64 limit) const {
+        std::vector<unsigned> candidates;
+        for (unsigned q : primes_) {
+            if (q >= b) break;
+            if (outside(st, a, q)) {
+                candidates.push_back(q);
+                if (candidates.size() > limit) break;
+            }
+        }
+        return candidates;
+    }
+
+    void emit_road(const State& st, const std::vector<unsigned>& candidates, unsigned depth, U64 reserved,
+                   unsigned b, const std::string& tag, const mpz_class& supply_target,
+                   const JointWitness& witness) {
+        if (tag == "knapsack") ++stats.knapsack;
+        else if (tag == "supply") ++stats.supply;
+        else if (tag == "joint") ++stats.joint;
+        else if (tag == "joint-exact") ++stats.joint_exact;
+        else ++stats.roads;
+        if (candidates.empty()) ++stats.road_leaves;
+        stats.max_b = std::max(stats.max_b, b);
+        out_ << tag << ' ' << b << ' ' << cfg_.trial;
+        if (tag == "knapsack") out_ << ' ' << cfg_.knapsack;
+        if (tag == "supply") out_ << ' ' << supply_target;
+        if (tag == "joint" || tag == "joint-exact")
+            out_ << ' ' << cfg_.joint << ' ' << witness.target << ' ' << witness.mu
+                 << ' ' << witness.eta << ' ' << witness.tau;
+        out_ << '\n';
+        State prefix = st;
+        U64 left = candidates.size();
+        for (unsigned q : candidates) {
+            const mpz_class p(q);
+            prefix.present.insert(p);
+            visit(prefix, depth + 1, reserved + --left);
+            prefix.present.erase(p);
+            prefix.ban.insert(p);
+        }
+    }
+
+    bool try_joint(const State& st, const Analysis& a, const JointWitness& w) {
+        if (expired()) return false;
+        if (w.exact_valuation) {
+            ++stats.joint_exact_trials;
+            return v22joint::evaluate_exact(bound_, st.x, st.sx, a.d, st.exact, st.present, st.ban,
+                                            cfg_.trial, w.b, cfg_.joint, w.target, w.mu, w.eta,
+                                            w.tau).forces_road();
+        }
+        if (stats.joint_trials + stats.joint_exact_trials >= 24) return false;
+        ++stats.joint_trials;
+        return v22joint::evaluate(bound_, st.x, st.sx, a.d, st.exact, st.present, st.ban,
+                                  cfg_.trial, w.b, cfg_.joint, w.target, w.mu, static_cast<U64>(w.eta),
+                                  w.tau).forces_road();
+    }
+
+    JointWitness discover_joint(const State& st, const Analysis& a, U64 available, U64 trials_before) {
+        if (stats.joint_trials + stats.joint_exact_trials >= 24) return {};
+        std::vector<mpz_class> targets;
+        for (const auto& [p, e] : st.exact) {
+            const mpz_class pm1 = p - 1;
+            if (mpz_popcount(pm1.get_mpz_t()) != 1) continue;
+            mpz_class used = st.sx;
+            const Count c = remove_all(used, p);
+            if (c < e && e - c <= v22joint::max_gap) targets.push_back(p);
+        }
+        if (targets.empty()) return {};
+        // Test the no-child threshold and one narrow first-present partition.
+        // Avoid spending the whole budget on a single unsuccessful node.
+        unsigned narrow = 3, count = 0;
+        const U64 width = std::min<U64>(4, available);
+        const unsigned max_b = std::min({cfg_.joint, cfg_.road, 97U});
+        for (unsigned q : primes_) {
+            if (q >= max_b) break;
+            if (!outside(st, a, q)) continue;
+            if (count == width) break;
+            ++count;
+            narrow = q + 1;
+        }
+        // A small deterministic lattice, not an LP optimizer. A bad witness
+        // simply leaves the exact node open; it cannot remove a branch.
+        constexpr std::array<std::uint32_t, 4> masses{838860, 419430, 1677721, 3355443};
+        constexpr std::array<std::int64_t, 2> rewards{10'000'000'000LL, 25'000'000'000LL};
+        const U64 stop = std::min<U64>(24, trials_before + 8);
+        for (std::size_t i = 0; i < 16 && stats.joint_trials + stats.joint_exact_trials < stop && !expired(); ++i) {
+            const auto mass = masses[(i / 2) % masses.size()];
+            const auto reward = rewards[(i / 4) % rewards.size()];
+            const unsigned b = i % 2 ? narrow : 3;
+            if (b == 3 && narrow == 3 && i % 2) continue;
+            JointWitness w{b, targets[(i / 2) % targets.size()], mass, mass, reward};
+            if (try_joint(st, a, w)) return w;
+        }
+        return {};
+    }
+
     bool propagate(const State& st, const Analysis& a, const std::map<mpz_class, Count>& forced,
                    unsigned depth, U64 reserved, U64 available) {
         constexpr std::size_t selected_limit = 24;
@@ -771,10 +893,12 @@ int main(int argc, char** argv) {
     try {
         if (argc < 3) throw std::runtime_error(
             "usage: ProofTreeV22 seed.txt cert.txt [--baseline] [--adaptive] [--propagate] [--blocks] "
-            "[--price] [--supply] [--nodes N] "
+            "[--price] [--supply] [--euler T] [--nodes N] "
             "[--depth N] [--seconds N] [--trial R] [--road R] [--knapsack T] [--forest HEAD] "
+            "[--joint T [--joint-witness B P MU ETA TAU | --joint-exact-witness B P MU SIGNED_ETA TAU]] "
             "[--factor-cache PATH] [--prime-candidates PATH]");
         Config cfg;
+        std::string joint_target;
         for (int i = 3; i < argc; ++i) {
             const std::string opt = argv[i];
             if (opt == "--baseline") { cfg.baseline = true; continue; }
@@ -783,6 +907,24 @@ int main(int argc, char** argv) {
             if (opt == "--blocks") { cfg.blocks = true; continue; }
             if (opt == "--price") { cfg.price = true; continue; }
             if (opt == "--supply") { cfg.supply = true; continue; }
+            if (opt == "--joint-witness" || opt == "--joint-exact-witness") {
+                if (argc - i <= 5 || !joint_target.empty())
+                    throw std::runtime_error("missing or duplicate joint witness fields");
+                auto& w = cfg.joint_witness;
+                w.exact_valuation = opt == "--joint-exact-witness";
+                w.b = number(argv[++i], MaxSieve, "joint threshold");
+                joint_target = argv[++i];
+                w.mu = number(argv[++i], std::numeric_limits<std::uint32_t>::max(), "joint mu");
+                const std::string raw_eta = argv[++i];
+                const bool negative = w.exact_valuation && !raw_eta.empty() && raw_eta[0] == '-';
+                const auto magnitude = static_cast<std::int64_t>(number(
+                    negative ? raw_eta.substr(1) : raw_eta, v22joint::max_eta, "joint eta"));
+                w.eta = negative ? -magnitude : magnitude;
+                w.tau = number(argv[++i], w.mu, "joint tau");
+                if (w.b < 3 || w.mu == 0 || w.eta == 0 || joint_target.empty())
+                    throw std::runtime_error("invalid joint witness range");
+                continue;
+            }
             if (++i == argc) throw std::runtime_error("missing value for " + opt);
             if (opt == "--nodes") cfg.nodes = number(argv[i], MaxNodes, "nodes");
             else if (opt == "--depth") cfg.depth = number(argv[i], MaxDepth, "depth");
@@ -790,16 +932,21 @@ int main(int argc, char** argv) {
             else if (opt == "--road") cfg.road = number(argv[i], MaxSieve, "road limit");
             else if (opt == "--seconds") cfg.seconds = number(argv[i], 86400, "seconds");
             else if (opt == "--knapsack") cfg.knapsack = number(argv[i], MaxSieve, "knapsack limit");
+            else if (opt == "--joint") cfg.joint = number(argv[i], MaxSieve, "joint limit");
+            else if (opt == "--euler") cfg.euler = number(argv[i], MaxSieve, "Euler limit");
             else if (opt == "--forest") cfg.forest = number(argv[i], v22forest::max_head, "forest head");
             else if (opt == "--hints" || opt == "--factor-cache") cfg.hints = argv[i];
             else if (opt == "--prime-candidates") cfg.candidates = argv[i];
             else throw std::runtime_error("unknown option: " + opt);
         }
-        if (cfg.nodes == 0 || cfg.trial < 2 || cfg.road < 3 || (cfg.knapsack != 0 && cfg.knapsack < 3))
+        if (cfg.nodes == 0 || cfg.trial < 2 || cfg.road < 3 || (cfg.knapsack != 0 && cfg.knapsack < 3) ||
+            (cfg.joint != 0 && cfg.joint < 3) || cfg.joint_witness.b > cfg.joint ||
+            (cfg.euler != 0 && cfg.euler < 5))
             throw std::runtime_error("invalid resource limit");
         std::ifstream in(argv[1]);
         if (!in) throw std::runtime_error("cannot open seed");
         const PrimeCandidates candidates = read_prime_candidates(cfg.candidates);
+        if (!joint_target.empty()) cfg.joint_witness.target = prime_token(joint_target, candidates);
         const Seed seed = read_seed(in, candidates);
         in.close();
         if (std::filesystem::exists(argv[2]) && std::filesystem::equivalent(argv[1], argv[2]))
@@ -823,6 +970,9 @@ int main(int argc, char** argv) {
                   << " minover=" << s.minover << " ban_abund=" << s.ban_abund
                   << " propagation_checks=" << s.propagation_checks
                   << " blocks_trials=" << s.blocks_trials << " blocks=" << s.blocks
+                  << " joint_trials=" << s.joint_trials << " joint=" << s.joint
+                  << " joint_exact_trials=" << s.joint_exact_trials << " joint_exact=" << s.joint_exact
+                  << " euler_trials=" << s.euler_trials << " euler=" << s.euler
                   << " hint_checks=" << s.hint_checks << " hint_hits=" << s.hint_hits
                   << " budget=" << s.budget << " elapsed_open=" << s.elapsed_open
                   << " unresolved=" << s.unresolved << '\n';

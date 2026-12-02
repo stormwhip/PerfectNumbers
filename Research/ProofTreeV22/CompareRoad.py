@@ -1,8 +1,8 @@
 """Rebuild roadblock complements and compare count and knapsack cutoffs.
 
 These are forced-support statements, not exclusions of the parent query.
-The program tests every integer cutoff up to each first positive witness by
-bisection on the monotone relaxations; each final witness is replayed through
+The program bisects each monotone predicate for its first integer cutoff;
+each final witness is replayed through
 its full ordered open child list. It does not call the archive prototype.
 """
 from __future__ import annotations

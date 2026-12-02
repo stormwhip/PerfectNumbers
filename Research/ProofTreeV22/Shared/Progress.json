@@ -2,12 +2,12 @@
   "base": "c79c37c21dc996ef141868e64eb5f110ba3c55bb",
   "worktree": "PerfectNumbers-V22",
   "branch": "research/prooftree-v22",
-  "as_of": "2026-12-02T12:28:00+08:00",
-  "verified_new_residual_cells": ["7x12.new7.42-2-8.h166", "7x12.new7.42-2-6.h166", "7x12.new7.42-2-2.h166"],
+  "as_of": "2026-12-02T12:42:24+08:00",
+  "verified_new_residual_cells": ["7x12.new7.42-2-8.h166", "7x12.new7.42-2-6.h166", "7x12.new7.42-2-2.h166", "7x12.new7.42-2-2.h162"],
   "verified_new_first_fibers": 0,
   "verified_new_whole_keys": 0,
   "verified_new_shards": 0,
-  "kernel": ["factor-chain", "integer size and abundance", "exact all-Euler split", "rational road", "directed knapsack", "zero-edge price", "shared forest", "square completion", "Fermat-target fixed-Euler supply", "offline ECPP"],
-  "tests": {"test_v22": "12/12 with WSL engine", "legacy_core": "3 C++ suite passes"},
-  "benchmark": "Nine exact queries; seven configurations collected at fixed budgets. Full 3-second ablation closed 0/9 whole input queries; subsequent staged runs closed three exact residual cells. Never add descendant counts together or to frontier totals."
+  "kernel": ["factor-chain", "integer size and abundance", "exact all-Euler split", "rational road", "directed knapsack", "zero-edge price", "shared forest", "square completion", "overabundance propagation", "Fermat-target fixed-Euler supply", "signed exact joint dual", "bounded exact Euler return", "offline ECPP"],
+  "tests": {"test_v22": "14 with engine differential", "legacy_core": "3 C++ suite passes"},
+  "benchmark": "Nine exact queries under seven frozen configurations; 0/9 at uniform 3-second settings. Subsequent staged runs closed four exact cells. Real 3x12.A signed joint cutoff has 117/42 candidates at trial 1000/20000, not a closure. Never add descendant counts together or to frontier totals."
 }

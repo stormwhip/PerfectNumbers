@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from bisect import bisect_left, bisect_right
 from collections import Counter
 from dataclasses import dataclass
 from functools import lru_cache
@@ -116,6 +117,12 @@ def _prime(p: int) -> bool:
         else:
             return False
     return True
+
+
+def _signed_nonzero(token: str, maximum: int) -> int:
+    if token.startswith("-"):
+        return -_number(token[1:], 1, maximum)
+    return _number(token, 1, maximum)
 
 
 def _odd_prime(token: str, registry: PrimeRegistry | None = None) -> int:
@@ -470,6 +477,120 @@ def _supply(state: State, ar: Arithmetic, b: int, r: int, p: int, bound: int):
     yield from _road_children(state, ar, b)
 
 
+JOINT_DEN = 2**24
+JOINT_MAX_WEIGHT = 2**32 - 1
+JOINT_MAX_ETA = 10**13
+JOINT_MAX_GAP = 256
+
+
+@lru_cache(maxsize=32768)
+def _joint_logs(q: int) -> tuple[int, int]:
+    return _log_bounds(q, 1)[0], _log_bounds(q, q - 1)[1]
+
+
+def _joint(
+    state: State, ar: Arithmetic, b: int, r: int, t: int, p: int,
+    mu: int, eta: int, tau: int, bound: int, *, exact_classes: bool = False,
+):
+    exact = dict(state.exact)
+    if not state.euler or p not in exact or (p - 1) & (p - 2):
+        raise ValueError("joint: requires fixed Euler and an exact Fermat prime target")
+    gap = exact[p] - _vp(ar.sigma, p)[0]
+    if not 1 <= gap <= JOINT_MAX_GAP or ar.sigma > 2 * ar.x:
+        raise ValueError("joint: unsupported valuation gap or negative abundancy gap")
+
+    m, delta = ar.x * ar.d, ar.d
+    named = {}
+    for q in sorted(state.present):
+        c, delta = _vp(delta, q)
+        if not c:
+            m *= q
+        named[q] = max(1, c)
+    if m > bound:
+        raise ValueError("joint: use size for an oversized base")
+    for q in _sieve(r):
+        if delta == 1:
+            break
+        c, delta = _vp(delta, q)
+        if c:
+            named[q] = c
+    if delta > 1 and _prime(delta):
+        named[delta] = 1
+        delta = 1
+    budget = bound // m
+    powers = [p**j for j in range(gap + 1)]
+
+    def score(q: int, j: int, increment: int, weight: int) -> int:
+        size, abund = _joint_logs(q)
+        return JOINT_DEN * (abund + eta * j) - weight * size * increment
+
+    def supplier_exponent(c: int, j: int) -> int:
+        pj = powers[j]
+        u = ((max(2, c) + pj) // pj) | 1
+        if exact_classes and u % p == 0:
+            u += 2
+        return u * pj - 1
+
+    def row(q: int, c: int, max_topup: int | None) -> int | None:
+        # If q contributes j>0, an odd p-order must be trivial since p-1
+        # is a power of two. LTE computes v_p(a+1) in precisely that class.
+        # Legacy joint rows relax the exact class to divisibility by p**j.
+        supplier = q % p == 1
+        best = None
+        for j in range(gap + 1 if supplier else 1):
+            if j or (supplier and exact_classes):
+                a = supplier_exponent(c, j)
+            else:
+                a = _next(c, 2, 2)
+            if max_topup is not None and a - c > max_topup:
+                if exact_classes:
+                    continue
+                break
+            value = score(q, j, a - c, mu)
+            best = value if best is None else max(best, value)
+        return best
+
+    def rough_row(low: int, weight: int) -> int:
+        supplier = low + (1 - low) % (2 * p)
+        if exact_classes:
+            other = low | 1
+            if other % p == 1:
+                other += 2
+            # Exact j=0 for a congruent base may need higher exponent than
+            # j=1 (e.g. p=3), so it has its own minimum and must not be merged.
+            return max(score(other, 0, 2, weight),
+                       max(score(supplier, j, supplier_exponent(0, j), weight)
+                           for j in range(gap + 1)))
+        return max(score(low if j == 0 else supplier, j, max(2, pj - 1), weight)
+                   for j, pj in enumerate(powers))
+
+    if rough_row(t + 1, mu) > 0:
+        raise ValueError("joint: omitted prime tail has positive reduced benefit")
+    # Named top-ups and full outside rows spend at most log(budget),
+    # together with anonymous top-ups. Only anonymous rows spend already
+    # prepaid log(delta), at the smaller weight tau <= mu.
+    upper = mu * _log_bounds(budget, 1)[1] + tau * _log_bounds(delta, 1)[1]
+    for q, c in named.items():
+        gain = row(q, c, _floor_log(budget, q))
+        if gain is None:
+            raise ValueError("joint: no supported option at a named prime")
+        upper += gain  # Named prime is mandatory, so a negative maximum is retained.
+    if delta > 1:
+        rows = _floor_log(delta, r + 1)
+        upper += rows * max(0, rough_row(r + 1, tau))
+    lhs = JOINT_DEN * (_log_bounds(2 * ar.x, ar.sigma)[0] + eta * gap)
+    if upper >= lhs:
+        raise ValueError("joint: upper combined benefit reaches required lower bound")
+    omitted = exact.keys() | state.present | state.ban
+    for q in _sieve(t):
+        if q < b or q in omitted or ar.d % q == 0:
+            continue
+        upper += max(0, row(q, 0, None))
+        if upper >= lhs:
+            raise ValueError("joint: upper combined benefit reaches required lower bound")
+    yield from _road_children(state, ar, b)
+
+
 def _price(state: State, ar: Arithmetic, r: int, selected: list[int], bound: int) -> bool:
     if ar.x * ar.d > bound:
         raise ValueError("price: use size for an oversized base")
@@ -533,6 +654,76 @@ def _completion(state: State, remaining: int, r: int, *, ordinary_block: bool = 
         if remaining == 1:
             break
     return max(least_3 if need_3 else 1, least_any if need_any else 1)
+
+
+MAX_EULER_PAIRS = 5000
+
+
+def _euler_terminal(state: State, ar: Arithmetic, r: int, t: int, bound: int) -> None:
+    base = ar.x * ar.d
+    if state.euler or ar.sigma % 2 != 1 or base > bound:
+        raise ValueError("euler: requires an unoccupied Euler slot and size-admissible base")
+    fixed_return = ar.sigma // ar.d
+    spare, remainder = divmod(ar.x, fixed_return)
+    if remainder:
+        raise ValueError("euler: invalid fixed return capacity")
+    banned = state.ban | dict(state.exact).keys()
+    twice_budget = 2 * bound * spare
+
+    def component_cap(piece: int) -> int:
+        return isqrt((twice_budget * piece - 1) // base)
+
+    def possible_at_least(low: int, high: int, cap: int) -> bool:
+        first = low + (1 - low) % 4
+        return first <= high and first <= cap
+
+    checked = 0
+    def check(q: int, first: int, cap: int, required: int = 0) -> None:
+        nonlocal checked
+        # q comes only from a mathematically exact sieve. No probable-prime
+        # classification or unchecked factor hint enters this census.
+        for a in range(_next(max(first, required), 1, 4), _floor_log(cap, q) + 1, 4):
+            checked += 1
+            if checked > MAX_EULER_PAIRS:
+                raise ValueError("euler: candidate pair limit exceeded")
+            child = State(tuple(sorted((*state.exact, (q, a)))), state.present - {q}, state.ban)
+            ret = _arithmetic(child)
+            if ret.conflict or ret.sigma > 2 * ret.x:
+                continue
+            minimum = ret.x * ret.d * prod(p for p in child.present if ret.d % p)
+            if minimum <= bound:
+                raise ValueError(f"euler: exact candidate ({q}, {a}) remains open")
+
+    external_cap = component_cap(1)
+    if possible_at_least(max(5, t + 1), external_cap, external_cap):
+        raise ValueError("euler: exterior base interval exceeds sieve limit")
+    residual = ar.d
+    internal = []
+    for q in _sieve(r):
+        if residual == 1:
+            break
+        c, residual = _vp(residual, q)
+        if not c or q % 4 != 1 or q in banned:
+            continue
+        cap = component_cap(q**c)
+        if q > t and q**_next(c, 1, 4) <= cap:
+            raise ValueError("euler: named internal base exceeds sieve limit")
+        if q <= t:
+            internal.append((q, c, cap))
+    rough_cap = component_cap(residual)
+    rough_low = max(5, r + 1)
+    if residual != 1 and possible_at_least(max(rough_low, t + 1), residual, rough_cap):
+        raise ValueError("euler: rough internal base interval exceeds sieve limit")
+    primes = _sieve(min(t, max(external_cap, min(rough_cap, residual))))
+    for q in primes[:bisect_right(primes, external_cap)]:
+        if q % 4 == 1 and q not in banned and ar.d % q:
+            check(q, 1, external_cap)
+    for q, c, cap in internal:
+        check(q, 1, cap, c)
+    for q in primes[bisect_left(primes, rough_low):bisect_right(primes, min(rough_cap, residual))]:
+        if q % 4 == 1 and q not in banned and residual % q == 0:
+            v, _ = _vp(residual, q)
+            check(q, 1, rough_cap, v)
 
 
 def _blocks(state: State, ar: Arithmetic, r: int, bound: int) -> bool:
@@ -755,6 +946,10 @@ def verify_summary(
                 raise ValueError(f"line {line}: duplicate size prime")
             if _size(state, ar, selected) <= bound:
                 raise ValueError(f"line {line}: size lower bound does not strictly exceed target")
+        elif op == "euler" and len(row) == 3:
+            r = _number(row[1], 2, MAX_CUT)
+            t = _number(row[2], 5, MAX_CUT)
+            _euler_terminal(state, ar, r, t, bound)
         elif op == "blocks" and len(row) == 2:
             r = _number(row[1], 2, MAX_CUT)
             if not _blocks(state, ar, r, bound):
@@ -778,7 +973,7 @@ def verify_summary(
                      for i in range(0, len(tail), 2)]
             if not _forest(state, ar, head, r, roots, edges, bound):
                 raise ValueError(f"line {line}: forest lower bound does not strictly exceed target")
-        elif op in ("split", "support", "road", "knapsack", "supply"):
+        elif op in ("split", "support", "road", "knapsack", "supply", "joint", "joint-exact"):
             if op == "split" and len(row) == 2:
                 children = _split(state, ar, _odd_prime(row[1], registry), bound)
             elif op == "support" and len(row) == 2:
@@ -796,6 +991,19 @@ def verify_summary(
                 b = _number(row[1], 3, MAX_CUT)
                 r = _number(row[2], 2, MAX_CUT)
                 children = _supply(state, ar, b, r, _odd_prime(row[3], registry), bound)
+            elif op in ("joint", "joint-exact") and len(row) == 8:
+                b = _number(row[1], 3, MAX_CUT)
+                r = _number(row[2], 2, MAX_CUT)
+                t = _number(row[3], b, MAX_CUT)
+                p = _odd_prime(row[4], registry)
+                mu = _number(row[5], 1, JOINT_MAX_WEIGHT)
+                if op == "joint-exact":
+                    eta = _signed_nonzero(row[6], JOINT_MAX_ETA)
+                else:
+                    eta = _number(row[6], 1, JOINT_MAX_ETA)
+                tau = _number(row[7], 0, mu)
+                children = _joint(state, ar, b, r, t, p, mu, eta, tau, bound,
+                                  exact_classes=op == "joint-exact")
             else:
                 raise ValueError(f"line {line}: wrong arity for {op}")
             had_child = False

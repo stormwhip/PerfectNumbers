@@ -23,8 +23,11 @@ from Verify import MAX_DEPTH, _seed, verify_summary
 
 
 def atomic(path, text):
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(text, encoding="ascii", newline="\n")
+    import tempfile
+    with tempfile.NamedTemporaryFile(mode="w", encoding="ascii", newline="\n", dir=path.parent,
+                                     prefix=path.name + ".", suffix=".tmp", delete=False) as stream:
+        stream.write(text)
+        tmp = Path(stream.name)
     os.replace(tmp, path)
 
 
@@ -59,6 +62,14 @@ def config_flags(args):
         result.append("--propagate")
     if args.blocks:
         result.append("--blocks")
+    if args.euler is not None:
+        result += ["--euler", str(args.euler)]
+    if args.joint is not None:
+        result += ["--joint", str(args.joint)]
+    if args.joint_witness is not None:
+        result += ["--joint-witness", *(str(v) for v in args.joint_witness)]
+    if args.joint_exact_witness is not None:
+        result += ["--joint-exact-witness", *(str(v) for v in args.joint_exact_witness)]
     if args.hints:
         result += ["--hints", str(args.hints.resolve())]
     if args.registry:
@@ -200,6 +211,10 @@ def main():
     parser.add_argument("--adaptive", action="store_true")
     parser.add_argument("--propagate", action="store_true")
     parser.add_argument("--blocks", action="store_true")
+    parser.add_argument("--euler", type=int, metavar="T", help="finite Euler-return census through candidate cap T")
+    parser.add_argument("--joint", type=int, metavar="T", help="bounded joint-dual witness search through prime horizon T")
+    parser.add_argument("--joint-witness", type=int, nargs=5, metavar=("B", "P", "MU", "ETA", "TAU"))
+    parser.add_argument("--joint-exact-witness", type=int, nargs=5, metavar=("B", "P", "MU", "ETA", "TAU"))
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--hints", type=Path)
     parser.add_argument("--registry", type=Path)
@@ -211,6 +226,10 @@ def main():
         parser.error("invalid worker, depth or resume limit")
     if args.legacy and args.seconds <= 0:
         parser.error("a positive --seconds budget is required for V21")
+    if (args.joint_witness is not None or args.joint_exact_witness is not None) and args.joint is None:
+        parser.error("joint witness options need --joint T")
+    if args.joint_witness is not None and args.joint_exact_witness is not None:
+        parser.error("choose one explicit joint witness")
     if len(set(args.ids)) != len(args.ids):
         parser.error("duplicate query ID")
     args.engine = args.engine.resolve()

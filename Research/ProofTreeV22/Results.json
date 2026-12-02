@@ -30,9 +30,18 @@
       "nodes": 2088,
       "leaves": 1598,
       "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-2.h162",
+      "seed": "Seven4222H162Seed.txt",
+      "proof": "Seven4222H162.txt",
+      "proof_sha256": "b884f02fdfdfc60552b258556e718e2063a75ba821a28dd1d02ca27814a4e815",
+      "nodes": 20,
+      "leaves": 17,
+      "source_residual_cells_before": 711
     }
   ],
-  "source_residual_cells_after": 708,
+  "source_residual_cells_after": 707,
   "new_full_parents": 0,
   "new_full_first_fibers": 0,
   "new_full_keys": 0,
