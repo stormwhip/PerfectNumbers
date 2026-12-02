@@ -33,7 +33,7 @@ def polynomial(r):return (((r+1)*r+1)*r+1)*r+1
 
 
 def rows(lower,upper,block=100000):
-    assert 10**24<=lower<upper<=2*10**25 and block>0
+    assert 10**23<=lower<upper<=2*10**25 and block>0
     hi=min(10**8,iroot(W//lower,4))
     lo=first(3,hi+1,lambda r:polynomial(r)>=lower)
     m=polynomial(hi)//lower
