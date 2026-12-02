@@ -6,7 +6,7 @@
 
 **[查看证明进度与研究数据](https://stormwhip.github.io/PerfectNumbers/)**
 
-截至 2026 年 12 月 1 日，研究账本记录 3,072 个规范分片中 3,037 个闭合、35 个开放。[最新复验](Research/GeminiAppRevision20261201/IndependentReview.md)涉及条件域推进，未新增完整键或闭合分片。
+截至 2026 年 12 月 2 日，3,072 个规范分片中 3,037 个闭合、35 个开放。[最新研究](Research/Dec02Frontier2400/Readme.md)新增 92 个完整首纤维。
 
 ## 项目文档
 
