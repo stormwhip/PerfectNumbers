@@ -14,13 +14,17 @@ HISTORY = HERE.parent / "UnifiedEvening2400/Matrix/EulerOdd/Net.json"
 HISTORY_SHA256 = "a0e1578df06d8b92b67793cb7b243fefcf1153605d6f619047270d65f2ec664a"
 
 
-def overlaps(rows):
+def historical_first_fibers():
     raw = HISTORY.read_bytes().replace(b"\r\n", b"\n")
     if sha256(raw).hexdigest() != HISTORY_SHA256:
         raise ValueError("later historical accounting snapshot changed")
     hist = json.loads(raw)
-    earlier = {f'{k.replace(":", "x")}.f{f}' for k, record in hist.items()
-               for label in ("odd", "even", "odd_surplus", "odd_child") for f in record.get(label, ())}
+    return {f'{k.replace(":", "x")}.f{f}' for k, record in hist.items()
+            for label in ("odd", "even", "odd_surplus", "odd_child") for f in record.get(label, ())}
+
+
+def overlaps(rows):
+    earlier = historical_first_fibers()
     ours = {v["query"] for v in rows}
     return sorted(ours & earlier), sorted(ours - earlier)
 

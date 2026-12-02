@@ -2,7 +2,7 @@
   "base": "c79c37c21dc996ef141868e64eb5f110ba3c55bb",
   "worktree": "PerfectNumbers-V22",
   "branch": "research/prooftree-v22",
-  "as_of": "2026-12-02T13:42:00+08:00",
+  "as_of": "2026-12-02T13:53:00+08:00",
   "verified_residual_cell_count": 49,
   "reproved_historical_first_fibers": {"11x4": 23, "13x4": 14},
   "new_full_first_fibers_after_deduplication": 0,
@@ -10,7 +10,7 @@
   "results": "Research/ProofTreeV22/Results.json",
   "verified_new_whole_keys": 0,
   "verified_new_shards": 0,
-  "kernel": ["factor-chain", "integer size and abundance", "exact all-Euler split", "rational road", "directed knapsack", "zero-edge price", "shared forest", "square completion", "overabundance propagation", "Fermat-target fixed-Euler supply", "signed exact joint dual", "bounded exact Euler return", "offline ECPP"],
-  "tests": {"test_v22": "14 with engine differential", "legacy_core": "3 C++ suite passes"},
-  "benchmark": "Nine exact queries under seven frozen configurations; 0/9 at uniform 3-second settings. Later staged runs closed four exact cells; simultaneous cyclotomic pricing closes three more at their roots. Real 3x12.A signed joint cutoff has 117/42 candidates at trial 1000/20000, not a closure. Never add descendant counts together or to frontier totals."
+  "kernel": ["factor-chain", "integer size and abundance", "exact all-Euler split", "rational road", "directed knapsack", "zero-edge price", "shared forest", "coprime square completion", "overabundance propagation", "signed exact joint dual", "bounded exact Euler return", "Hensel/CRT valuation and Euler rebates", "single and joint ramified LTE", "offline ECPP"],
+  "tests": {"test_v22": "18 with engine differential", "legacy_core": "3 C++ suite passes", "replay": "136 scope-bound proofs; 194.69 CPU seconds, 42080 KiB peak"},
+  "benchmark": "Matched 3-second campaigns gave 3/3 closed vs 0/3 baseline on true h156 and q10 packets. Real 3x12.A signed joint cutoff has 117/42 candidates at trial 1000/20000, not a closure."
 }
