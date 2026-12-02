@@ -13,7 +13,7 @@ from Replay import BANDS, EXPONENTS, FACTORS, P, S, prior, census
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--short',type=int,choices=(565,569,571,572),default=572)
+    parser.add_argument('--short',type=int,choices=(563,565,569,571,572),default=572)
     args=parser.parse_args()
     old,pins=prior()
     short=set()

@@ -5,8 +5,10 @@ No hidden factor bank: all selected cheap-source divisibilities are rechecked.
 """
 import argparse
 import json
+from bisect import bisect_left
 from fractions import Fraction
 from functools import lru_cache
+from itertools import chain,islice
 from math import isqrt
 from pathlib import Path
 import sys
@@ -96,12 +98,19 @@ def merge(need0,known,items):
     return NN
 
 
-def verify(K,free=300000,trial=150000,extras=None,eu_min=MIN_EULER,owner_cap=T,block_roughness=ROUGH):
-    """If all branches terminate, product of ordinary powers at r<=T is >K."""
+def verify(K,free=300000,trial=150000,extras=None,eu_min=MIN_EULER,owner_cap=T,block_roughness=ROUGH,satellites=()):
+    """Prove mass >K for ordinary powers at r<=owner_cap or a certified satellite."""
     # D itself is larger than q, but each distinct compulsory block is below it.
     A=sig(P,268)//S; C=sig(S,102)
     need(A*C==D and eu_min>max(A,C,owner_cap) and eu_min**5>B,'large linear Euler scope')
     need(ROUGH<=block_roughness and T<=owner_cap<block_roughness and 100000<=free<owner_cap and 10000<=trial<=owner_cap,'prime scan parameters')
+    satellites=frozenset(satellites)
+    satellite_prime=prime
+    if any(type(p) is int and p>=2**64 for p in satellites):
+        from SatellitePrimes import certified
+        satellite_prime=certified
+    need(all(type(p) is int and owner_cap<p<eu_min and satellite_prime(p) and A%p and C%p for p in satellites),
+         'satellite not prime, ordinary, and block-disjoint')
     primes=sieve(free)
     nodes=0; prune={}; max_free=0; max_used=0
     extra=extras or {}
@@ -124,7 +133,9 @@ def verify(K,free=300000,trial=150000,extras=None,eu_min=MIN_EULER,owner_cap=T,b
         remain=K//mass
         # X, D, Euler q and the selected small ordinary powers are
         # disjoint in support by the rough-block premise. Every other
-        # large ordinary base then spends at least (T+1)^2 separately.
+        # large ordinary base then spends at least (owner_cap+1)^2.
+        # Unforced satellites remain in this large tail; only selected ones
+        # contribute to mass and are removed from the remaining tail budget.
         exterior_budget=B//(X*D*eu_min*mass)
         if not exterior_budget:
             stop('fixed-size');return
@@ -144,7 +155,8 @@ def verify(K,free=300000,trial=150000,extras=None,eu_min=MIN_EULER,owner_cap=T,b
             # and gives already paid sizes no extra credit.
             if I*large_tail>=2:
                 raise ArithmeticError(('open-tail',known,lower,nodes))
-            forced=False; options=(*[p for p in primes if p>=lower],free+1)
+            forced=False
+            options=chain(islice(primes,bisect_left(primes,lower),None),(free+1,))
         for r in options:
             if not forced:
                 if r in BAN or r in FIX or r in known:continue
@@ -159,7 +171,7 @@ def verify(K,free=300000,trial=150000,extras=None,eu_min=MIN_EULER,owner_cap=T,b
                 z=(r*power-1)//(r-1)
                 out=dict(factors(r,a,trial,owner_cap))
                 for s in extra.get((r,a),()):
-                    need(type(s)==int and 3<=s<=owner_cap and prime(s) and z%s==0,'bad suggested prime')
+                    need(type(s)==int and (3<=s<=owner_cap or s in satellites) and satellite_prime(s) and z%s==0,'bad suggested prime')
                     zz=z;e=0
                     while zz%s==0:zz//=s;e+=1
                     out[s]=e
