@@ -16,7 +16,11 @@ SEED=f'V22SEED1\nbound 2400\nexact 19 30\nexact {T} 2\nexact {Q} 2\n'
 STAGES=(('Partial.tree.gz','8567aaa1167ec0516964a4837bec45ecbbfb8b2c7a1816f97d1ea7997c349d98',46,
          {3:(2,None),4:(4,None),6:(6,None)}),
         ('Paired.tree.gz','49bbca026b008cd68945d511f67510ab565b4f22e7f8cf7c001c3b17f8431ac1',62,
-         {3:(2,None),4:(4,None),8:(6,4),9:(6,6)}))
+         {3:(2,None),4:(4,None),8:(6,4),9:(6,6)}),
+        ('C6Refined.tree.gz','8d03ef898d62f27583532e490284d2b21efaf820dea6fd5fc7156c545bb18598',1690,
+         {3:(2,None),4:(4,None),8:(6,4)}))
+C6_DONOR=159824476460538391069820183
+TAIL_DONOR=1662437438555294106361
 
 
 def verify():
@@ -27,8 +31,16 @@ def verify():
         raise ValueError('incorrect complete fixed output factorization')
     base=HERE.parent/'F2H8/Satellite'
     regs=[old,*[load_registry(base/f'{n}.json') for n in ('DonorRegistry','DaughterRegistry','U10Owners','P6Registry')]]
-    reg=lambda p:any(c(p) for c in regs)
+    c6=load_registry(HERE/'C6Registry.json')
+    tail=load_registry(HERE/'C6TailRegistry.json')
+    sigma_c6=sum(C**i for i in range(7))
+    if not c6(C6_DONOR) or sigma_c6%C6_DONOR or not sigma_c6%C6_DONOR**2:
+        raise ValueError('wrong C6 donor certificate or output valuation')
+    if not tail(TAIL_DONOR) or TAIL_DONOR!=sum(201923**i for i in range(5)):
+        raise ValueError('wrong tail donor certificate or output')
     for filename,digest,closed,expected in STAGES:
+        stage_registries=regs+[c6,tail] if filename=='C6Refined.tree.gz' else regs
+        reg=lambda p:any(c(p) for c in stage_registries)
         raw=gzip.decompress((HERE/filename).read_bytes())
         if sha256(raw).hexdigest()!=digest:raise ValueError(f'wrong digest: {filename}')
         opened={}
