@@ -27,7 +27,7 @@ python -I -S -B Research/Dec04Frontier2400/Rough13x618.py
 
 ## 根 31 指数 268：补验五次 Euler 近程漏类
 
-`PROVED`（固定 Euler 底和指数）。在 $31^{268}\parallel N,\,3229^{102}\parallel N$、禁 $7,11,19$、$\alpha=5$、$\gcd(q+1,31\cdot3229)=1$ 下，[旧近程枚举](../Dec02Frontier2400/VerifyOrigin05Small.py#L30-L36)漏掉 $q\equiv2\pmod3$。本轮独立重建漏类 $1000<q\le10^7$ 的 17,372 个合格素底；相对于 [V22 已证的四个漏类见证](../ProofTreeV22/ResidualEuler.md#L46-L48)，[新证书](NearOrigin31.json.gz)严格排除 14,802 个不同 $(q,5)$，保留 2,566 个未获本证书排除的候选。不能把这一结果加到一次 Euler 的 23,881 个坐标格上。
+`PROVED`（固定 Euler 底和指数）。在 $31^{268}\parallel N,\,3229^{102}\parallel N$、禁 $7,11,19$、$\alpha=5$、$\gcd(q+1,31\cdot3229)=1$ 下，[旧近程枚举](../Dec02Frontier2400/VerifyOrigin05Small.py#L30-L36)漏掉 $q\equiv2\pmod3$。本轮独立重建漏类 $1000<q\le10^7$ 的 17,372 个合格素底；相对于 [V22 已证的四个漏类见证](../ProofTreeV22/ResidualEuler.md#L46-L48)，[新证书](NearOrigin31.json.gz)首批严格排除 14,802 个不同 $(q,5)$，随后[多级互斥森林](NearOriginForest.py)再证其中余域的 144 个（零返流 122 个、$(1,0)$ 返流 22 个）。两批不交，累计新证 14,946 个，余 2,422 个。不能把这一结果加到一次 Euler 的 23,881 个坐标格上。下表只列首批，便于直接与首批证书比对。
 
 | 真实返流 $(v_{31}(\sigma(q^5)),v_{3229}(\sigma(q^5)))$ | 合格 | V22 已证 | 本轮新证 | 保留 |
 |---|---:|---:|---:|---:|
@@ -42,6 +42,7 @@ python -I -S -B Research/Dec04Frontier2400/Rough13x618.py
 
 ```sh
 python -I -S -B Research/Dec04Frontier2400/NearOrigin31.py Research/Dec04Frontier2400/NearOrigin31.json.gz
+python -I -S -B Research/Dec04Frontier2400/NearOriginForest.py
 ```
 
 ## 根 7 指数 10：完整首纤维的条件增量
