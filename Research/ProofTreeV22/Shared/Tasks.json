@@ -1,0 +1,14 @@
+{
+  "shared_cpu_limit": 12,
+  "repository_scope": "Only PerfectNumbers-V22. Do not run excluded Gemini keys (11,16), (11,6), (19,30).",
+  "tasks": [
+    {"agent": "A", "status": "review", "scope": "Independent verifier, malformed proofs, exact coverage and resource caps"},
+    {"agent": "B", "status": "implemented", "scope": "C++ core integration, adaptive branching, exact cyclotomic price families and option ablation"},
+    {"agent": "C", "status": "implemented", "scope": "Fermat-type fixed-Euler valuation forcing, anonymous capacity bound"},
+    {"agent": "D", "status": "implemented", "scope": "Zero-edge pricing, parity completion, shared forest recurrence"},
+    {"agent": "E", "status": "test", "scope": "Offline factor and witness indexing, checked discovery data"},
+    {"agent": "F", "status": "implemented", "scope": "Directed interval knapsack with an infinite tail"},
+    {"agent": "G", "status": "experiment", "scope": "Real open near-tail states, ECPP import, local proof gains"},
+    {"agent": "lead", "status": "integrate", "scope": "Scope importer, resume driver, benchmark, evidence and PR"}
+  ]
+}

@@ -1,0 +1,45 @@
+name: ProofTreeV22 replay
+on:
+  pull_request:
+    paths:
+      - 'Sources/Cpp/ProofTreeV22.cpp'
+      - 'Sources/Cpp/V22*.hpp'
+      - 'Research/ProofTreeV22/**'
+      - '.github/workflows/ProofTreeV22.yml'
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build GMP engine
+        run: |
+          sudo apt-get install -y libgmp-dev
+          mkdir -p .v22-local
+          g++ -std=c++20 -O2 -Wall -Wextra -Werror Sources/Cpp/ProofTreeV22.cpp -lgmpxx -lgmp -o .v22-local/ProofTreeV22
+      - name: Verify test cases and engine differential
+        run: python3 -I -S -B Research/ProofTreeV22/TestV22.py --engine .v22-local/ProofTreeV22
+      - name: Cold replay exact scopes and historical overlap
+        run: python3 -I -S -B Research/ProofTreeV22/Recheck.py
+      - name: Replay exact B support partition and child closures
+        run: python3 -I -S -B Research/ProofTreeV22/RoadBChildren.py
+      - name: Replay both lower Euler slice packets
+        run: python3 -I -S -B -X int_max_str_digits=0 Research/ProofTreeV22/Euler36Lower.py
+      - name: Replay the complete f214 unique-emitter census
+        run: python3 -I -S -B Research/ProofTreeV22/Fiber214.py
+      - name: Replay exact fifth-power origin pairs using pinned reserve
+        run: python3 -I -S -B -X int_max_str_digits=0 Research/ProofTreeV22/Origin31.py
+      - name: Regenerate representative prices with the GMP engine
+        run: |
+          for scope in 7x12.new7.42-2-8.h156 11x4.f310 13x4.f198 11x4.f250 19x46.q10.f2.h306 19x46.q10.f12.h270 19x46.q10.f2.h300 19x46.q10.f4.h288 19x46.q10.f16.h228 19x46.q10.f2.h298 19x46.q10.f2.h294 19x46.q10.f2.h292 7x12.new7.42-2-46.h70 7x12.new7.42-2-30.h82 3x6.B2-102.q193.a253 3x6.B2-102.q229.a241; do
+            python3 -I -S -B Research/ProofTreeV22/ReplayEngine.py \
+              --engine .v22-local/ProofTreeV22 --prefix "$scope"
+          done
+      - name: Discover split factors with independent replay
+        run: |
+          python3 -I -S -B Research/ProofTreeV22/ReplayEngine.py \
+            --engine .v22-local/ProofTreeV22 --auto --prefix 19x46.q10.f2.h292 --require-proved

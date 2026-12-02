@@ -1,0 +1,2196 @@
+V22CERT1
+ban-abund 3 7 11 79
+split 79
+conflict
+road 37 20000
+road 95 20000
+split 11
+split 7
+conflict
+split 2801
+conflict
+ban-abund 17 5 13 37 43 4933
+ban-abund 29 5 13 37 43 4933
+ban-abund 31 5 13 37 43 4933
+ban-abund 41 5 13 37 43 4933
+ban-abund 47 5 13 37 43 4933
+blocks 20000
+blocks 20000
+conflict
+size
+size
+conflict
+ban-abund 17 5 13 29 4733
+forest 16 20000 2 29 4733 31 29 41 4733 67 29 101 4733 109 4733 732541 29 22406023 4733
+conflict
+blocks 20000
+blocks 20000
+conflict
+blocks 20000
+blocks 20000
+conflict
+size
+size
+conflict
+size
+size
+conflict
+size
+size
+conflict
+size
+size
+forest 16 20000 3 5 7 3221 29 5 31 5 37 7 41 3221 67 5 71 5 73 3221 179 3221 2801 7 19531 5 10378063 3221 12207031 5 305175781 5 16148168401 7
+ban-abund 17 5 7 13 43
+forest 16 20000 2 7 43 29 7 37 7 181 43 199 43 2801 7 3500201 43 16148168401 7
+split 7
+conflict
+blocks 20000
+ban-abund 17 5 13 29 4733
+blocks 20000
+conflict
+blocks 20000
+blocks 20000
+conflict
+size
+size
+conflict
+size
+size
+conflict
+blocks 20000
+blocks 20000
+blocks 20000
+blocks 20000
+size
+size
+size
+size
+size
+size
+size
+size
+size
+split 11
+split 17
+conflict
+forest 16 20000 2 7 307 29 7 37 7 43 307 53 307 131 307 2801 7 16148168401 7
+split 7
+conflict
+blocks 20000
+blocks 20000
+conflict
+blocks 20000
+blocks 20000
+conflict
+size
+size
+conflict
+size
+size
+conflict
+size
+size
+conflict
+blocks 20000
+blocks 20000
+conflict
+blocks 20000
+blocks 20000
+conflict
+size
+size
+conflict
+size
+size
+conflict
+size
+size
+conflict
+size
+forest 16 20000 3 5 7 3221 29 5 31 5 37 7 41 3221 67 5 71 5 73 3221 179 3221 2801 7 19531 5 10378063 3221 12207031 5 305175781 5 16148168401 7
+forest 16 20000 2 7 43 29 7 37 7 181 43 199 43 2801 7 3500201 43 16148168401 7
+split 17
+conflict
+blocks 20000
+blocks 20000
+conflict
+blocks 20000
+size 5 7 307
+conflict
+size
+size
+conflict
+size
+size
+conflict
+blocks 20000
+blocks 20000
+blocks 20000
+blocks 20000
+size
+size
+size
+size
+size
+size
+size
+size
+size
+split 11
+split 29
+conflict
+conflict
+split 7
+conflict
+blocks 20000
+blocks 20000
+conflict
+blocks 20000
+blocks 20000
+conflict
+size
+size
+conflict
+size
+size
+conflict
+size
+conflict
+blocks 20000
+conflict
+conflict
+blocks 20000
+size
+conflict
+conflict
+size
+conflict
+size
+conflict
+conflict
+size
+forest 16 20000 3 5 7 3221 31 5 37 7 41 3221 67 5 71 5 73 3221 179 3221 2801 7 19531 5 10378063 3221 12207031 5 305175781 5 16148168401 7
+forest 16 20000 2 7 43 37 7 181 43 199 43 2801 7 3500201 43 16148168401 7
+split 29
+conflict
+conflict
+blocks 20000
+conflict
+blocks 20000
+conflict
+conflict
+size
+size
+conflict
+conflict
+blocks 20000
+blocks 20000
+blocks 20000
+size 5 7 29
+size
+size
+size
+size
+size
+size
+size
+size
+size
+split 31
+conflict
+price 20000 5 7 11 17351
+blocks 20000
+conflict
+blocks 20000
+size 5 7 11
+conflict
+size
+size
+conflict
+size
+size
+split 37
+split 11
+road 101 20000
+split 41
+price 20000 7 1723
+blocks 20000
+blocks 20000
+size 5 7 487 1723
+blocks 20000
+size
+conflict
+size
+size
+size
+split 43
+conflict
+blocks 20000
+blocks 20000
+conflict
+size
+size
+conflict
+size
+size
+split 47
+forest 16 20000 2 7 61 97 61 131 61 199 61 2801 7 16148168401 7 52379047267 61
+conflict
+conflict
+blocks 20000
+size
+size
+conflict
+size
+size
+split 53
+price 20000 7 409
+blocks 20000
+conflict
+size 5 7 163 307 409 11971
+size
+conflict
+size
+size
+size
+split 59
+price 20000 7 3541
+conflict
+conflict
+size 5 7 1459 3541
+size
+size
+conflict
+size
+size
+split 61
+conflict
+blocks 20000
+blocks 20000
+conflict
+size
+size
+conflict
+size
+size
+split 67
+conflict
+blocks 20000
+blocks 20000
+conflict
+size
+size
+conflict
+size
+split 71
+blocks 20000
+blocks 20000
+blocks 20000
+size 5 7 5113
+size
+size
+conflict
+size
+split 73
+conflict
+blocks 20000
+blocks 20000
+conflict
+size
+size
+conflict
+size
+split 83
+price 20000 7 367
+blocks 20000
+conflict
+blocks 20000
+size
+size
+conflict
+size
+split 89
+blocks 20000
+blocks 20000
+blocks 20000
+conflict
+conflict
+conflict
+size
+size
+split 97
+conflict
+conflict
+conflict
+conflict
+conflict
+conflict
+conflict
+size
+forest 16 20000 3 5 7 3221 71 5 2801 7 19531 5 10378063 3221 12207031 5 305175781 5 16148168401 7
+blocks 20000
+blocks 20000
+blocks 20000
+blocks 20000
+blocks 20000
+size 5 7
+size
+size
+size
+size
+size
+size
+size
+size
+conflict
+forest 16 20000 4 7 11 41 4271 43 11 61 41 71 41 199 4271 1723 41 2801 7 16148168401 7
+conflict
+forest 16 20000 3 7 11 71 43 11 211 71 2801 7 5113 71 16148168401 7
+conflict
+blocks 20000
+size 5 7 11 2663
+size
+size
+conflict
+size
+conflict
+size
+conflict
+size
+size
+road 113 20000
+split 43
+conflict
+split 41
+conflict
+blocks 20000
+blocks 20000
+conflict
+blocks 20000
+size
+conflict
+size
+size
+conflict
+conflict
+blocks 20000
+conflict
+size 5 7 11 41
+size
+conflict
+size
+size
+conflict
+split 47
+conflict
+conflict
+conflict
+conflict
+size 5 7 11 41
+size
+conflict
+size
+size
+conflict
+split 53
+conflict
+split 409
+forest 16 20000 4 5 7 11 41 71 5 1723 41 2801 7 19531 5 12207031 5 305175781 5 16148168401 7
+conflict
+blocks 20000
+conflict
+size 5 7 11 41 6133 15919
+conflict
+size
+size
+size
+forest 16 20000 4 7 11 131 5581 61 131 67 131 127 131 2791 5581 2801 7 17293 131 16148168401 7
+conflict
+conflict
+conflict
+conflict
+size 5 7 11 41
+conflict
+conflict
+size
+size
+conflict
+size
+conflict
+split 59
+split 3541
+split 41
+blocks 20000
+blocks 20000
+conflict
+size 5 7 11 487 1723
+size
+size
+conflict
+size
+conflict
+size 5 7 11 41
+conflict
+size
+conflict
+size
+price 20000 7 11 41 151 181
+conflict
+size 5 7 11 41 1459 3541
+size 5 7 11 41 67 419
+size
+conflict
+size
+size
+conflict
+split 61
+conflict
+conflict
+price 20000 5 7 11 131
+conflict
+blocks 20000
+conflict
+conflict
+size 5 7 11 41 199 859
+size
+conflict
+conflict
+size
+conflict
+size
+conflict
+split 67
+conflict
+forest 16 20000 3 7 11 761 127 761 239 761 2801 7 579883 761 16148168401 7
+blocks 20000
+conflict
+size
+size
+conflict
+size
+size
+split 71
+forest 16 20000 3 7 11 5113 113 5113 2557 5113 2801 7 16148168401 7
+price 20000 5 7 11 211 2221
+blocks 20000
+conflict
+size 5 7 11 41
+size
+conflict
+size
+size
+split 73
+conflict
+conflict
+split 41
+conflict
+blocks 20000
+blocks 20000
+conflict
+conflict
+size
+conflict
+size
+size
+conflict
+conflict
+blocks 20000
+conflict
+conflict
+size
+size
+conflict
+conflict
+size
+conflict
+size
+split 83
+forest 16 20000 3 7 11 367 113 367 2801 7 16148168401 7
+split 41
+conflict
+blocks 20000
+blocks 20000
+conflict
+conflict
+size
+conflict
+size
+size
+conflict
+conflict
+size
+size
+conflict
+size
+size
+split 89
+conflict
+price 20000 7 11 8011
+price 20000 7 11 131 691 701
+conflict
+blocks 20000
+conflict
+conflict
+conflict
+conflict
+conflict
+size
+size
+conflict
+size
+split 97
+split 41
+price 20000 7 11 1723
+blocks 20000
+conflict
+size 5 7 11 487 1723
+size 5 7 11
+size
+conflict
+size
+size
+conflict
+conflict
+conflict
+conflict
+conflict
+conflict
+conflict
+conflict
+conflict
+conflict
+size
+conflict
+size
+split 101
+conflict
+price 20000 7 11 10303
+conflict
+conflict
+conflict
+size 5 7 11 41 10303
+conflict
+size
+size
+conflict
+conflict
+size
+conflict
+split 103
+conflict
+forest 16 20000 2 7 11 2801 7 16148168401 7
+conflict
+conflict
+size
+size
+conflict
+conflict
+split 107
+conflict
+price 20000 7 11 211
+conflict
+conflict
+conflict
+size
+conflict
+size
+split 109
+forest 16 20000 3 5 7 11 2801 7 19531 5 12207031 5 305175781 5 16148168401 7
+conflict
+conflict
+conflict
+blocks 20000
+conflict
+conflict
+size
+size
+conflict
+conflict
+size
+conflict
+split 43
+conflict
+split 11
+blocks 20000
+blocks 20000
+blocks 20000
+blocks 20000
+blocks 20000
+size
+size
+size
+size
+size
+size
+blocks 20000
+conflict
+blocks 20000
+size
+conflict
+size
+size
+conflict
+split 47
+conflict
+conflict
+conflict
+conflict
+size 5 7 11
+size
+conflict
+size
+size
+conflict
+split 53
+conflict
+forest 16 20000 3 7 11 409 71 409 2801 7 16148168401 7
+forest 16 20000 4 7 11 131 5581 61 131 67 131 127 131 2791 5581 2801 7 17293 131 16148168401 7
+conflict
+conflict
+conflict
+conflict
+size 5 7 11
+conflict
+conflict
+size
+size
+conflict
+size
+conflict
+split 59
+split 3541
+split 11
+split 7
+blocks 20000
+conflict
+conflict
+blocks 20000
+blocks 20000
+conflict
+size 5 14009
+size
+conflict
+conflict
+size
+conflict
+size
+size
+conflict
+blocks 20000
+conflict
+blocks 20000
+blocks 20000
+size 5 7 1093
+size 5 7 3221
+size
+size
+conflict
+size
+size
+size
+conflict
+blocks 20000
+conflict
+size
+conflict
+size
+conflict
+conflict
+blocks 20000
+size 5 7 11 67 419
+size
+conflict
+size
+size
+conflict
+split 61
+conflict
+conflict
+price 20000 5 7 11 131
+conflict
+blocks 20000
+conflict
+conflict
+size 5 7 11 199 859
+size
+conflict
+conflict
+size
+conflict
+size
+conflict
+split 67
+conflict
+forest 16 20000 3 7 11 761 127 761 239 761 2801 7 579883 761 16148168401 7
+blocks 20000
+conflict
+size
+size
+conflict
+size
+size
+split 71
+forest 16 20000 3 7 11 5113 113 5113 2557 5113 2801 7 16148168401 7
+price 20000 5 7 11 211 2221
+blocks 20000
+conflict
+size 5 7 11
+size
+conflict
+size
+size
+split 73
+conflict
+conflict
+split 11
+blocks 20000
+blocks 20000
+conflict
+blocks 20000
+size 5 7 15797
+size
+size
+size
+size
+conflict
+conflict
+blocks 20000
+conflict
+conflict
+size
+size
+conflict
+conflict
+size
+conflict
+size
+split 83
+forest 16 20000 3 7 11 367 113 367 2801 7 16148168401 7
+split 11
+blocks 20000
+blocks 20000
+conflict
+blocks 20000
+size 5 7 15797
+size
+size
+size
+size
+conflict
+conflict
+conflict
+size
+size
+conflict
+size
+size
+split 89
+conflict
+price 20000 7 11 8011
+price 20000 7 11 131 691 701
+conflict
+blocks 20000
+conflict
+conflict
+conflict
+conflict
+conflict
+size
+size
+conflict
+size
+road 46 20000
+road 57 20000
+road 64 20000
+split 31
+conflict
+conflict
+blocks 20000
+conflict
+size 7 11 13 17 29 397 617
+size 7 11 13 17 29
+conflict
+size
+size
+conflict
+size
+conflict
+road 70 20000
+road 85 20000
+split 43
+conflict
+split 41
+conflict
+blocks 20000
+conflict
+conflict
+size 7 11 13 17 29 37
+size
+conflict
+size
+size
+conflict
+conflict
+size 7 11 13 17 29 37 41 5839
+conflict
+size 7 11 13 17 29 37 41
+size
+conflict
+size
+size
+conflict
+split 47
+forest 16 20000 4 7 11 37 61 67 37 71 37 73 37 97 61 127 37 131 61 199 37 2801 7 16148168401 7 52379047267 61 6765811783780036261 37
+conflict
+conflict
+size 7 11 13 17 29 37 41 61
+size 7 11 13 17 29 37 41
+size
+conflict
+size
+size
+conflict
+split 53
+conflict
+forest 16 20000 3 7 11 409 71 409 2801 7 16148168401 7
+forest 16 20000 4 7 11 131 5581 61 131 67 131 127 131 2791 5581 2801 7 17293 131 16148168401 7
+conflict
+blocks 20000
+size 7 11 13 17 29 37 41 163 307 409 11971
+conflict
+size 7 11 13 17 29 37 41
+size
+conflict
+size
+size
+conflict
+size
+conflict
+split 59
+split 3541
+split 41
+blocks 20000
+conflict
+conflict
+size 7 11 13 17 29 37 487 1723
+size
+size
+conflict
+size
+conflict
+conflict
+conflict
+size
+conflict
+conflict
+price 20000 7 11 41 151 181
+conflict
+size 7 11 13 17 29 37 41 1459 3541
+size 7 11 13 17 29 37 41 67 419
+size
+conflict
+size
+size
+conflict
+split 61
+conflict
+conflict
+conflict
+conflict
+blocks 20000
+conflict
+conflict
+size 7 11 13 17 29 37 41 199 859
+size
+conflict
+conflict
+size
+conflict
+size
+conflict
+split 67
+conflict
+forest 16 20000 3 7 11 761 127 761 239 761 2801 7 579883 761 16148168401 7
+size 7 11 13 17 29 37 41
+conflict
+size
+size
+conflict
+size
+size
+split 71
+forest 16 20000 3 7 11 5113 113 5113 2557 5113 2801 7 16148168401 7
+conflict
+size 7 11 13 17 29 37 41 883
+size 7 11 13 17 29 37 41 5113
+size 7 11 13 17 29 37 41
+size
+conflict
+size
+size
+split 73
+split 41
+price 20000 7 11 37 1723
+conflict
+conflict
+size 7 11 13 17 29 37 487 1723
+size 7 11 13 17 29 37
+size
+conflict
+size
+size
+conflict
+conflict
+split 41
+conflict
+blocks 20000
+conflict
+conflict
+conflict
+size
+conflict
+size
+size
+conflict
+conflict
+size 7 11 13 17 29 37 41
+conflict
+size 7 11 13 17 29 37 41 131 19441
+size
+size
+size
+conflict
+size
+conflict
+size
+split 83
+split 367
+conflict
+size 7 11 13 17 29 37 41 281
+size 7 11 13 17 29 37 41 113
+conflict
+size
+conflict
+split 41
+conflict
+size 7 11 13 17 29 37 1723
+conflict
+conflict
+conflict
+size
+conflict
+size
+size
+blocks 20000
+size 7 11 13 17 29 37 41 367
+size
+size
+conflict
+size
+size
+split 43
+conflict
+split 37
+blocks 20000
+conflict
+conflict
+conflict
+size 7 11 13 17 29 71
+conflict
+conflict
+size
+size
+size
+conflict
+blocks 20000
+conflict
+size 7 11 13 17 29 37
+size
+conflict
+size
+size
+conflict
+split 47
+forest 16 20000 4 7 11 37 61 67 37 71 37 73 37 97 61 127 37 131 61 199 37 2801 7 16148168401 7 52379047267 61 6765811783780036261 37
+conflict
+conflict
+size 7 11 13 17 29 37 61
+size 7 11 13 17 29 37
+size
+conflict
+size
+size
+conflict
+split 53
+conflict
+forest 16 20000 3 7 11 409 71 409 2801 7 16148168401 7
+forest 16 20000 4 7 11 131 5581 61 131 67 131 127 131 2791 5581 2801 7 17293 131 16148168401 7
+conflict
+blocks 20000
+size 7 11 13 17 29 37 163 307 409 11971
+conflict
+size 7 11 13 17 29 37
+size
+conflict
+size
+size
+conflict
+size
+conflict
+split 59
+split 3541
+split 37
+conflict
+conflict
+size 7 11 13 17 29 71
+conflict
+size
+size
+conflict
+size
+conflict
+conflict
+conflict
+size
+conflict
+conflict
+conflict
+conflict
+size 7 11 13 17 29 37 1459 3541
+size 7 11 13 17 29 37 67 419
+size
+conflict
+size
+size
+conflict
+split 61
+conflict
+conflict
+conflict
+conflict
+blocks 20000
+conflict
+conflict
+size 7 11 13 17 29 37 199 859
+size
+conflict
+conflict
+size
+conflict
+size
+conflict
+split 67
+conflict
+forest 16 20000 3 7 11 761 127 761 239 761 2801 7 579883 761 16148168401 7
+blocks 20000
+conflict
+size
+size
+conflict
+size
+size
+road 68 20000
+split 43
+conflict
+split 41
+conflict
+blocks 20000
+conflict
+conflict
+size 7 11 13 17 29
+size
+conflict
+size
+size
+conflict
+conflict
+blocks 20000
+conflict
+size 7 11 13 17 29 41
+size
+conflict
+size
+size
+conflict
+split 47
+conflict
+conflict
+conflict
+conflict
+size 7 11 13 17 29 41
+size
+conflict
+size
+size
+conflict
+split 53
+conflict
+forest 16 20000 3 7 11 409 71 409 2801 7 16148168401 7
+forest 16 20000 4 7 11 131 5581 61 131 67 131 127 131 2791 5581 2801 7 17293 131 16148168401 7
+conflict
+blocks 20000
+conflict
+conflict
+size 7 11 13 17 29 41
+size
+conflict
+size
+size
+conflict
+size
+conflict
+split 59
+split 3541
+split 41
+blocks 20000
+conflict
+conflict
+size 7 11 13 17 29 487 1723
+size
+size
+conflict
+size
+conflict
+conflict
+conflict
+size
+conflict
+conflict
+price 20000 7 11 41 151 181
+conflict
+size 7 11 13 17 29 41 1459 3541
+size 7 11 13 17 29 41 67 419
+size
+conflict
+size
+size
+conflict
+split 61
+conflict
+conflict
+conflict
+conflict
+blocks 20000
+conflict
+conflict
+size 7 11 13 17 29 41 199 859
+size
+conflict
+conflict
+size
+conflict
+size
+conflict
+split 67
+conflict
+forest 16 20000 3 7 11 761 127 761 239 761 2801 7 579883 761 16148168401 7
+blocks 20000
+conflict
+size
+size
+conflict
+size
+size
+split 43
+conflict
+split 29
+conflict
+blocks 20000
+blocks 20000
+conflict
+blocks 20000
+size
+conflict
+size
+size
+conflict
+size
+blocks 20000
+conflict
+size 7 11 13 17 29
+size
+conflict
+size
+size
+conflict
+split 47
+conflict
+conflict
+conflict
+conflict
+size 7 11 13 17 29
+size
+conflict
+size
+size
+conflict
+split 53
+conflict
+forest 16 20000 3 7 11 409 71 409 2801 7 16148168401 7
+forest 16 20000 4 7 11 131 5581 61 131 67 131 127 131 2791 5581 2801 7 17293 131 16148168401 7
+conflict
+blocks 20000
+conflict
+conflict
+size 7 11 13 17 29
+size
+conflict
+size
+size
+conflict
+size
+conflict
+split 59
+split 3541
+split 29
+blocks 20000
+blocks 20000
+blocks 20000
+size 7 11 13 17 67 14437
+size
+size
+size
+size
+size
+conflict
+conflict
+conflict
+size
+conflict
+conflict
+conflict
+conflict
+size 7 11 13 17 29 1459 3541
+size 7 11 13 17 29 67 419
+size
+conflict
+size
+size
+conflict
+split 61
+conflict
+conflict
+conflict
+conflict
+blocks 20000
+conflict
+conflict
+size 7 11 13 17 29 199 859
+size
+conflict
+conflict
+size
+conflict
+size
+conflict
+split 31
+conflict
+conflict
+blocks 20000
+conflict
+size 7 11 13 17 397 617
+size 7 11 13 17
+conflict
+size
+size
+conflict
+size
+conflict
+road 61 20000
+road 64 20000
+split 43
+conflict
+split 41
+conflict
+blocks 20000
+conflict
+conflict
+size 7 11 13 17 37
+size
+conflict
+size
+size
+conflict
+conflict
+blocks 20000
+conflict
+size 7 11 13 17 37 41
+size
+conflict
+size
+size
+conflict
+split 47
+forest 16 20000 4 7 11 37 61 67 37 71 37 73 37 97 61 127 37 131 61 199 37 2801 7 16148168401 7 52379047267 61 6765811783780036261 37
+conflict
+conflict
+size 7 11 13 17 37 41 61
+size 7 11 13 17 37 41
+size
+conflict
+size
+size
+conflict
+split 53
+conflict
+forest 16 20000 3 7 11 409 71 409 2801 7 16148168401 7
+forest 16 20000 4 7 11 131 5581 61 131 67 131 127 131 2791 5581 2801 7 17293 131 16148168401 7
+conflict
+conflict
+size 7 11 13 17 37 41 163 307 409 11971
+conflict
+size 7 11 13 17 37 41
+size
+conflict
+size
+size
+conflict
+size
+conflict
+split 59
+split 3541
+split 41
+blocks 20000
+conflict
+conflict
+size 7 11 13 17 37 487 1723
+size
+size
+conflict
+size
+conflict
+conflict
+conflict
+size
+conflict
+conflict
+price 20000 7 11 41 151 181
+conflict
+size 7 11 13 17 37 41 1459 3541
+size 7 11 13 17 37 41 67 419
+size
+conflict
+size
+size
+conflict
+split 61
+conflict
+conflict
+conflict
+conflict
+blocks 20000
+conflict
+conflict
+size 7 11 13 17 37 41 199 859
+size
+conflict
+conflict
+size
+conflict
+size
+conflict
+split 43
+conflict
+split 37
+blocks 20000
+conflict
+conflict
+conflict
+size 7 11 13 17 71
+conflict
+conflict
+size
+size
+size
+conflict
+blocks 20000
+conflict
+size 7 11 13 17 37
+size
+conflict
+size
+size
+conflict
+split 47
+forest 16 20000 4 7 11 37 61 67 37 71 37 73 37 97 61 127 37 131 61 199 37 2801 7 16148168401 7 52379047267 61 6765811783780036261 37
+conflict
+conflict
+blocks 20000
+size 7 11 13 17 37
+size
+conflict
+size
+size
+conflict
+split 53
+conflict
+forest 16 20000 3 7 11 409 71 409 2801 7 16148168401 7
+forest 16 20000 4 7 11 131 5581 61 131 67 131 127 131 2791 5581 2801 7 17293 131 16148168401 7
+conflict
+conflict
+size 7 11 13 17 37 163 307 409 11971
+conflict
+size 7 11 13 17 37
+size
+conflict
+size
+size
+conflict
+size
+conflict
+split 59
+split 3541
+split 37
+conflict
+conflict
+blocks 20000
+conflict
+size
+size
+conflict
+size
+conflict
+conflict
+conflict
+size
+conflict
+conflict
+conflict
+conflict
+size 7 11 13 17 37 1459 3541
+size 7 11 13 17 37 67 419
+size
+conflict
+size
+size
+conflict
+road 60 20000
+split 43
+conflict
+split 41
+conflict
+blocks 20000
+conflict
+conflict
+size 7 11 13 17
+size
+conflict
+size
+size
+conflict
+conflict
+blocks 20000
+conflict
+size 7 11 13 17 41
+size
+conflict
+size
+size
+conflict
+split 47
+conflict
+conflict
+conflict
+conflict
+size 7 11 13 17 41
+size
+conflict
+size
+size
+conflict
+split 53
+conflict
+forest 16 20000 3 7 11 409 71 409 2801 7 16148168401 7
+forest 16 20000 4 7 11 131 5581 61 131 67 131 127 131 2791 5581 2801 7 17293 131 16148168401 7
+conflict
+conflict
+conflict
+conflict
+size 7 11 13 17 41
+size
+conflict
+size
+size
+conflict
+size
+conflict
+split 59
+split 3541
+split 41
+blocks 20000
+conflict
+conflict
+size 7 11 13 17 487 1723
+size
+size
+conflict
+size
+conflict
+conflict
+conflict
+size
+conflict
+conflict
+price 20000 7 11 41 151 181
+conflict
+size 7 11 13 17 41 1459 3541
+size 7 11 13 17 41 67 419
+size
+conflict
+size
+size
+conflict
+split 43
+conflict
+split 11
+blocks 20000
+conflict
+blocks 20000
+blocks 20000
+size 7 13 17 15797
+size
+conflict
+size
+size
+size
+size
+blocks 20000
+conflict
+size 7 11 13 17
+size
+conflict
+size
+size
+conflict
+split 47
+conflict
+conflict
+conflict
+conflict
+size 7 11 13 17
+size
+conflict
+size
+size
+conflict
+split 53
+conflict
+forest 16 20000 3 7 11 409 71 409 2801 7 16148168401 7
+forest 16 20000 4 7 11 131 5581 61 131 67 131 127 131 2791 5581 2801 7 17293 131 16148168401 7
+conflict
+conflict
+conflict
+conflict
+size 7 11 13 17
+size
+conflict
+size
+size
+conflict
+size
+conflict
+road 50 20000
+split 31
+conflict
+conflict
+blocks 20000
+conflict
+size 7 11 13 29 397 617
+size 7 11 13 29
+conflict
+size
+size
+conflict
+size
+conflict
+road 52 20000
+road 60 20000
+split 43
+conflict
+split 41
+conflict
+blocks 20000
+conflict
+conflict
+size 7 11 13 29 37
+size
+conflict
+size
+size
+conflict
+conflict
+blocks 20000
+conflict
+size 7 11 13 29 37 41
+size
+conflict
+size
+size
+conflict
+split 47
+forest 16 20000 4 7 11 37 61 67 37 71 37 73 37 97 61 127 37 131 61 199 37 2801 7 16148168401 7 52379047267 61 6765811783780036261 37
+conflict
+conflict
+size 7 11 13 29 37 41 61
+size 7 11 13 29 37 41
+size
+conflict
+size
+size
+conflict
+split 53
+conflict
+forest 16 20000 3 7 11 409 71 409 2801 7 16148168401 7
+forest 16 20000 4 7 11 131 5581 61 131 67 131 127 131 2791 5581 2801 7 17293 131 16148168401 7
+conflict
+blocks 20000
+size 7 11 13 29 37 41 163 307 409 11971
+conflict
+size 7 11 13 29 37 41
+size
+conflict
+size
+size
+conflict
+size
+conflict
+split 59
+split 3541
+split 41
+blocks 20000
+conflict
+conflict
+size 7 11 13 29 37 487 1723
+size
+size
+conflict
+size
+conflict
+conflict
+conflict
+size
+conflict
+conflict
+price 20000 7 11 41 151 181
+conflict
+size 7 11 13 29 37 41 1459 3541
+size 7 11 13 29 37 41 67 419
+size
+conflict
+size
+size
+conflict
+split 43
+conflict
+split 37
+blocks 20000
+conflict
+conflict
+conflict
+size 7 11 13 29 71
+conflict
+conflict
+size
+size
+size
+conflict
+blocks 20000
+conflict
+size 7 11 13 29 37
+size
+conflict
+size
+size
+conflict
+split 47
+forest 16 20000 4 7 11 37 61 67 37 71 37 73 37 97 61 127 37 131 61 199 37 2801 7 16148168401 7 52379047267 61 6765811783780036261 37
+conflict
+conflict
+blocks 20000
+size 7 11 13 29 37
+size
+conflict
+size
+size
+conflict
+road 51 20000
+split 43
+conflict
+split 41
+conflict
+blocks 20000
+conflict
+conflict
+size 7 11 13 29
+size
+conflict
+size
+size
+conflict
+conflict
+blocks 20000
+conflict
+size 7 11 13 29 41
+size
+conflict
+size
+size
+conflict
+split 47
+conflict
+conflict
+conflict
+conflict
+size 7 11 13 29 41
+size
+conflict
+size
+size
+conflict
+split 43
+conflict
+split 29
+conflict
+blocks 20000
+blocks 20000
+conflict
+blocks 20000
+size
+conflict
+size
+size
+conflict
+size
+blocks 20000
+conflict
+size 7 11 13 29
+size
+conflict
+size
+size
+conflict
+split 47
+conflict
+conflict
+conflict
+conflict
+size 7 11 13 29
+size
+conflict
+size
+size
+conflict
+split 31
+conflict
+conflict
+blocks 20000
+conflict
+blocks 20000
+size 7 11 13
+conflict
+size
+size
+conflict
+size
+conflict
+road 48 20000
+road 49 20000
+split 43
+conflict
+split 41
+conflict
+blocks 20000
+conflict
+conflict
+size 7 11 13 37
+size
+conflict
+size
+size
+conflict
+conflict
+blocks 20000
+conflict
+size 7 11 13 37 41
+size
+conflict
+size
+size
+conflict
+split 47
+forest 16 20000 4 7 11 37 61 67 37 71 37 73 37 97 61 127 37 131 61 199 37 2801 7 16148168401 7 52379047267 61 6765811783780036261 37
+conflict
+conflict
+blocks 20000
+size 7 11 13 37 41
+size
+conflict
+size
+size
+conflict
+split 43
+conflict
+split 37
+blocks 20000
+conflict
+conflict
+conflict
+size 7 11 13 71
+conflict
+conflict
+size
+size
+size
+conflict
+blocks 20000
+conflict
+size 7 11 13 37
+size
+conflict
+size
+size
+conflict
+split 47
+forest 16 20000 4 7 11 37 61 67 37 71 37 73 37 97 61 127 37 131 61 199 37 2801 7 16148168401 7 52379047267 61 6765811783780036261 37
+conflict
+conflict
+blocks 20000
+size 7 11 13 37
+size
+conflict
+size
+size
+conflict
+road 48 20000
+split 43
+conflict
+split 41
+conflict
+blocks 20000
+conflict
+conflict
+blocks 20000
+size
+conflict
+size
+size
+conflict
+conflict
+blocks 20000
+conflict
+size 7 11 13 41
+size
+conflict
+size
+size
+conflict
+split 47
+conflict
+conflict
+conflict
+conflict
+size 7 11 13 41
+size
+conflict
+size
+size
+conflict
+split 43
+conflict
+split 11
+blocks 20000
+conflict
+blocks 20000
+blocks 20000
+size 7 13 15797
+size
+conflict
+size
+size
+size
+size
+blocks 20000
+conflict
+blocks 20000
+size
+conflict
+size
+size
+conflict
+road 44 20000
+road 46 20000
+split 31
+conflict
+conflict
+blocks 20000
+conflict
+size 7 11 17 29 397 617
+size 7 11 17 29
+conflict
+size
+size
+conflict
+size
+conflict
+road 47 20000
+road 54 20000
+split 43
+conflict
+split 41
+conflict
+blocks 20000
+conflict
+conflict
+size 7 11 17 29 37
+size
+conflict
+size
+size
+conflict
+conflict
+blocks 20000
+conflict
+size 7 11 17 29 37 41
+size
+conflict
+size
+size
+conflict
+split 47
+forest 16 20000 4 7 11 37 61 67 37 71 37 73 37 97 61 127 37 131 61 199 37 2801 7 16148168401 7 52379047267 61 6765811783780036261 37
+conflict
+conflict
+size 7 11 17 29 37 41 61
+size 7 11 17 29 37 41
+size
+conflict
+size
+size
+conflict
+split 53
+conflict
+forest 16 20000 3 7 11 409 71 409 2801 7 16148168401 7
+forest 16 20000 4 7 11 131 5581 61 131 67 131 127 131 2791 5581 2801 7 17293 131 16148168401 7
+conflict
+blocks 20000
+size 7 11 17 29 37 41 163 307 409 11971
+conflict
+size 7 11 17 29 37 41
+conflict
+conflict
+size
+size
+conflict
+size
+conflict
+split 43
+conflict
+split 37
+blocks 20000
+conflict
+conflict
+conflict
+size 7 11 17 29 71
+conflict
+conflict
+size
+size
+size
+conflict
+blocks 20000
+conflict
+size 7 11 17 29 37
+size
+conflict
+size
+size
+conflict
+road 47 20000
+split 43
+conflict
+split 41
+conflict
+blocks 20000
+conflict
+conflict
+size 7 11 17 29
+size
+conflict
+size
+size
+conflict
+conflict
+blocks 20000
+conflict
+size 7 11 17 29 41
+size
+conflict
+size
+size
+conflict
+split 43
+conflict
+split 29
+conflict
+conflict
+blocks 20000
+conflict
+blocks 20000
+conflict
+conflict
+size
+size
+conflict
+conflict
+blocks 20000
+conflict
+size 7 11 17 29
+size
+conflict
+size
+size
+conflict
+split 31
+conflict
+conflict
+blocks 20000
+conflict
+blocks 20000
+size 7 11 17
+conflict
+size
+size
+conflict
+size
+conflict
+road 44 20000
+road 46 20000
+split 43
+conflict
+split 41
+conflict
+blocks 20000
+conflict
+conflict
+size 7 11 17 37
+size
+conflict
+size
+size
+conflict
+conflict
+blocks 20000
+conflict
+size 7 11 17 37 41
+size
+conflict
+size
+size
+conflict
+split 43
+conflict
+split 37
+blocks 20000
+conflict
+conflict
+conflict
+size 7 11 17 71
+conflict
+conflict
+size
+size
+size
+conflict
+blocks 20000
+conflict
+size 7 11 17 37
+size
+conflict
+size
+size
+conflict
+road 44 20000
+split 43
+conflict
+split 41
+conflict
+blocks 20000
+conflict
+conflict
+blocks 20000
+size
+conflict
+size
+size
+conflict
+conflict
+blocks 20000
+conflict
+size 7 11 17 41
+size
+conflict
+size
+size
+conflict
+split 43
+conflict
+split 11
+blocks 20000
+conflict
+blocks 20000
+blocks 20000
+size 7 17 15797
+size
+conflict
+size
+size
+size
+size
+blocks 20000
+conflict
+blocks 20000
+size
+conflict
+size
+size
+conflict
+road 40 20000
+split 31
+conflict
+conflict
+blocks 20000
+conflict
+blocks 20000
+size 7 11 29
+conflict
+size
+size
+conflict
+size
+conflict
+road 40 20000
+split 31
+conflict
+conflict
+blocks 20000
+conflict
+blocks 20000
+size 7 11
+conflict
+size
+size
+conflict
+size
+conflict
+price 20000 7 11 281 337 1289 2017
+conflict
+blocks 20000
+blocks 20000
+conflict
+size
+size
+conflict
+size
+size
+conflict

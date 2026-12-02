@@ -1,0 +1,481 @@
+V22CERT1
+split 1093
+split 547
+price 1000 43 163 613
+forest 8 1000 2 43 431 29 431 67 431 71 431 181 43 191 431 199 43 3500201 43
+price 1000 29 43
+size
+size
+size
+split 43
+split 631
+split 307
+forest 8 1000 2 433 733 11 433 13 433 31 433 37 433 367 733
+size
+size
+conflict
+size
+conflict
+knapsack 48 100000 200000
+split 11
+conflict
+conflict
+price 100000 45319
+conflict
+size
+size
+conflict
+size
+split 13
+road 111 100000
+split 17
+over
+over
+over
+conflict
+size
+size
+split 23
+over
+over
+size
+conflict
+conflict
+split 29
+over
+over
+size
+size
+conflict
+split 31
+over
+conflict
+size
+size
+conflict
+split 37
+price 100000 67
+conflict
+size
+size
+size
+split 41
+price 100000 1723
+conflict
+size
+size
+conflict
+split 47
+conflict
+conflict
+size
+conflict
+split 53
+price 100000 409
+conflict
+conflict
+conflict
+split 59
+price 100000 3541
+conflict
+size
+size
+split 61
+split 97
+price 100000 3169
+conflict
+size
+conflict
+size
+conflict
+split 67
+conflict
+size 761 26881
+size
+conflict
+split 71
+price 100000 5113
+conflict
+size
+conflict
+split 73
+price 100000 1801
+price 100000
+size
+conflict
+split 79
+road 139 100000
+split 83
+conflict
+size
+conflict
+split 89
+price 100000 8011
+size
+size
+split 97
+price 100000 3169
+conflict
+size
+split 101
+price 100000 10303
+conflict
+conflict
+split 103
+price 100000 3571
+conflict
+conflict
+split 107
+price 100000 127
+size
+conflict
+split 109
+price 100000 571
+conflict
+size
+split 113
+price 100000 991
+conflict
+size
+split 127
+price 100000 5419
+size
+split 131
+size 17293
+conflict
+split 137
+conflict
+conflict
+price 100000
+size
+size
+split 83
+conflict
+price 100000
+conflict
+conflict
+split 89
+price 100000 8011
+size 131 691 701
+size
+conflict
+split 97
+price 100000 3169
+conflict
+size
+size
+split 101
+price 100000 10303
+conflict
+conflict
+conflict
+split 103
+price 100000 3571
+conflict
+conflict
+size
+split 107
+price 100000 127
+size
+conflict
+split 109
+price 100000 571
+conflict
+size
+split 61
+split 31
+over
+conflict
+size
+size
+split 97
+over
+over
+conflict
+size
+conflict
+size
+size
+conflict
+split 30941
+price 100000 191
+size
+price 100000 61 157
+price 100000
+price 100000 61
+conflict
+size
+size
+size
+size
+split 17
+knapsack 84 100000 200000
+split 23
+split 79
+over
+size
+size
+price 200000
+size
+conflict
+conflict
+split 29
+conflict
+price 100000
+size
+conflict
+conflict
+split 31
+price 100000 331
+conflict
+size
+size
+conflict
+split 37
+price 100000 67
+conflict
+size
+size
+size
+split 41
+price 100000 1723
+conflict
+size
+size
+split 47
+conflict
+conflict
+size
+conflict
+split 53
+price 100000 409
+conflict
+conflict
+conflict
+split 59
+price 100000 3541
+conflict
+size
+size
+split 61
+conflict
+conflict
+size
+conflict
+split 67
+conflict
+size 761 26881
+size
+conflict
+split 71
+price 100000 5113
+conflict
+size
+conflict
+split 73
+price 100000 1801
+price 100000
+size
+conflict
+split 79
+knapsack 90 100000 200000
+split 83
+conflict
+size
+conflict
+split 89
+price 100000 8011
+size
+size
+price 100000
+size
+size
+split 83
+conflict
+price 100000
+conflict
+conflict
+split 307
+forest 8 100000 1 733 367 733
+size
+forest 8 100000 1 88741 61 88741 44371 88741
+conflict
+price 100000
+conflict
+conflict
+size
+size
+size
+size
+split 23
+split 79
+road 69 100000
+split 29
+conflict
+conflict
+size
+conflict
+size
+split 31
+price 100000 331
+conflict
+size
+split 37
+conflict
+price 100000 67
+conflict
+conflict
+size
+split 41
+road 100 100000
+split 47
+conflict
+conflict
+split 53
+price 100000 409
+conflict
+split 59
+size 3541
+conflict
+split 61
+conflict
+conflict
+split 67
+conflict
+size
+split 71
+size 5113
+conflict
+split 73
+size 1801
+size
+split 83
+conflict
+size
+split 89
+size 8011
+size
+split 97
+size 3169
+conflict
+price 100000 1723
+conflict
+size
+size
+split 47
+conflict
+conflict
+size
+split 53
+road 79 100000
+split 59
+size 3541
+conflict
+split 61
+conflict
+conflict
+split 67
+conflict
+size
+split 71
+size 5113
+conflict
+split 73
+size 1801
+size
+price 100000 409
+conflict
+size
+conflict
+split 59
+price 100000 3541
+conflict
+size
+split 61
+conflict
+conflict
+conflict
+conflict
+size
+split 67
+conflict
+size
+size
+size
+road 36 100000
+split 29
+conflict
+conflict
+size
+split 31
+size 331
+conflict
+price 100000 29
+conflict
+conflict
+size
+split 29
+conflict
+conflict
+road 31 100000
+conflict
+road 4 100000
+conflict
+conflict
+conflict
+split 31
+split 331
+forest 8 100000 1 5233 2617 5233
+conflict
+conflict
+size
+size
+conflict
+split 37
+conflict
+price 100000 67
+conflict
+conflict
+size
+size
+conflict
+size
+split 41
+knapsack 48 100000 200000
+split 47
+conflict
+conflict
+size
+conflict
+split 1723
+price 100000
+size
+conflict
+size 547 1723
+size
+size
+conflict
+conflict
+split 47
+conflict
+conflict
+size
+conflict
+size
+split 5839
+price 100000
+size
+conflict
+size
+size
+size
+size
+size
+price 1000 11 31 43
+price 1000 43 547
+price 1000 29 43
+size
+size
+size
+size
+size
