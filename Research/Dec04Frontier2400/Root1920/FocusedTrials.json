@@ -1,0 +1,16 @@
+{
+  "scope": {"key": [19, 20], "pivot": 68443621, "bound_digits": 2400},
+  "status": "DISCOVERY_ONLY_NO_COMPLETE_FIBERS_IN_THIS_SUBSET",
+  "notes": "Open leaves are unresolved producer endpoints, not a count of first fibers. Each run is an alternative tree; these numbers are neither cumulative nor necessarily monotone.",
+  "first_domain_baseline": {"live_fibers_attempted": 113, "nodes_upper": 4500, "depth_upper": 90, "seconds_upper": 11},
+  "focused_donor": [
+    {"f":121,"nodes":21107,"open_leaves":363,"resource_stop":"seconds"},
+    {"f":122,"nodes":23188,"open_leaves":177,"resource_stop":"seconds"},
+    {"f":126,"nodes":27000,"open_leaves":58,"resource_stop":"nodes"},
+    {"f":128,"nodes":20955,"open_leaves":190,"resource_stop":"seconds"},
+    {"f":130,"nodes":23209,"open_leaves":240,"resource_stop":"seconds"},
+    {"f":136,"nodes":27000,"open_leaves":257,"resource_stop":"nodes"},
+    {"f":138,"nodes":27000,"open_leaves":216,"resource_stop":"nodes"},
+    {"f":126,"nodes":85000,"open_leaves":203,"resource_stop":"nodes"}
+  ]
+}
