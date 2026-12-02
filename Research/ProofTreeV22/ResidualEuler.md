@@ -1,10 +1,16 @@
 # Exact Euler subcases on additional live keys
 
-[The main ledger](Results.json) keeps exact Euler pairs separate from full cells and one newly closed first fiber. No whole canonical key or shard is claimed.
+[The main ledger](Results.json) keeps exact Euler pairs separate from full cells and four newly closed first fibers. No whole canonical key or shard is claimed.
 
 ## `(11,4):f214`: complete first-fiber exclusion
 
 [Exact replay](Fiber214.py) first proves that any hypothetical Euler row on this first fiber has exponent one, lies outside `D`, and returns `v_3221(σ(q))≥141`. A distinct-owner ordinary valuation bank excludes nonlinear returns below 94, and lifted order classes exclude all nonlinear returns at or above 94. The same bank excludes linear returns up to 126; complement congruences exclude internal linear at every remaining depth. At exact exterior depth 127 all 312 bases surviving the mass and parity caps have compositeness witnesses. Four globally disjoint mandatory ordinary families have zero return here (checked order and index cost). Their naked input masses multiply with the positive-return bank, not with prepaid `D`. This removes exterior depths 128–140 exactly. For depth 141 or more, the exterior linear Euler prime has exactly one ordinary emitter. At zero emitter return, independent input mass or the exact [generalized back-edge inequality](../JointConservation2400/GeneralizedBackEdge.md#L7-L28) excludes it. At positive return, the corrected paid support and naked valuation budgets leave only `Φ215(3221)`: in all 757 surviving location cells, the lifted base and its cofactor cannot both fit. This closes the **entire** fiber with no factorization of that anonymous block or enumeration of millions of potential Euler primes. The pinned later ledger does not list this whole fiber as closed; some prior partial lemmas are reused.
+
+## Three additional complete first fibers
+
+- [`(11,4):f210`](Fiber210.py): a separate Pocklington chain prices the one large named forced satellite. All seven relaxed Euler bases at return 130 are composite. The later emitter census excludes 1,472 global back-edge cells and 1,229 local numerator rows, with ten exact short progression scans.
+- [`(11,4):f212`](Fiber212.py): linear exterior Euler return is at least 131. The general back edge and a tighter nonzero `M` bound using the actual CRT base and top-up caps close the lifted ranges. Only one direct divisor test survives the filters and fails exactly.
+- [`(13,4):f172`](Fiber172.py): mandatory zero-return outputs rooted at 3461 first raise the Euler-return floor to 112. The cubic and paid mass inequalities leave one coarse cell `(Euler return, emitter return)=(112,37)`; all four lifted order-five classes miss their affordable intervals. A small explicitly replayed Pocklington chain covers the one large named prime.
 
 ## `(3,6)`: two high-exponent slices
 

@@ -113,18 +113,22 @@ class Divisors:
             yield from (z//c for c in intervals((z+hi-1)//hi,z//lo,complement_r))
 
 
-def certify(bound, st, ar):
-    # A discovery receipt for a single exact scope. More restrictive bans or
-    # extra presence are not needed, and cannot be substituted as another seed.
-    need(bound==10**2400 and st.exact == ((19,46), (23,212), (4098026841288271,16), (Q46,10))
-         and not st.ban and not st.present, 'lattice-212 only supports the exact pinned cell')
+def certify(bound, st, ar, height=212):
+    # These two discovery receipts have exact, non-substitutable seed signatures.
+    need(height in (210,212) and bound==10**2400
+         and st.exact == ((19,46), (23,height), (4098026841288271,16), (Q46,10))
+         and not st.ban and not st.present, 'lattice receipt only supports its exact pinned cell')
     started = process_time()
-    tool = Divisors(receipt(HERE / 'Certificates/Q46F16H212.json.gz'))
+    if height==210:
+        from Lattice210 import ReuseDivisors
+        tool=ReuseDivisors()
+    else:
+        tool = Divisors(receipt(HERE / 'Certificates/Q46F16H212.json.gz'))
     p,w,f = 23,9,9
     ex = st.ban | dict(st.exact).keys()
     g = dict(st.exact)[p]-V._vp(ar.sigma,p)[0]
     C,H,U = bound//ar.x, bound//(ar.x*ar.d), ar.x//gcd(ar.x,ar.sigma)
-    need(g==211 and not (ar.conflict or st.euler) and H>=1, 'unexpected lattice scope')
+    need(g==height-1 and not (ar.conflict or st.euler) and H>=1, 'unexpected lattice scope')
     blocks = V._block_partition(st, ar)
     env = R.measure(p,g,C,H,ar.d,blocks,ex,w,f,fixed=True)
     nonlinear = R._scaled_nonlinear(env,p,w,f)
@@ -138,8 +142,21 @@ def certify(bound, st, ar):
                 named.append((q,a))
         if z>1:
             residuals.append(z)
-    need(sorted(q for q,_ in named)==list(FACTORS) and prod(q**a for q,a in named)*prod(residuals)==ar.d,
+    expected = FACTORS if height==212 else (111317,)
+    need(sorted(q for q,_ in named)==list(expected) and prod(q**a for q,a in named)*prod(residuals)==ar.d,
          'incomplete factor partition')
+    order={}
+    if height==210:
+        for b,e in st.exact:
+            for n in (11,17,211):
+                if (e+1)%n or not V._prime(n):
+                    continue
+                phi=(b**n-1)//(b-1)
+                for z in residuals:
+                    if phi%z==0 and z%n:
+                        need(z not in order,'ambiguous h210 residue order')
+                        order[z]=n
+        need(len(order)==len(residuals),'missing h210 prime divisor order')
 
     premium = prod(V._completion(st,z,V.MAX_CUT,ordinary_block=True) for z in blocks)
     r,o = env['rebate'],env['exterior_rebate']
@@ -186,14 +203,20 @@ def certify(bound, st, ar):
                 else:
                     windows+=1
                     need(windows<=100,'lattice window cap')
-                    candidates = tool.divisors(z,M,d,lower,upper)
+                    candidates = (tool.divisors(z,M,d,lower,upper,order[z]) if height==210
+                                  else tool.divisors(z,M,d,lower,upper))
                 for q in candidates:
                     if lower<=q<=upper and q%M==d:
                         screen(q)
         K//=weight
         m//=p
-    need(windows==74 and probes==24 and tool.used==tool.rows.keys(),'incomplete lattice packet coverage')
-    return {'windows': windows, 'bands': len(tool.used), 'direct_probes': probes,
+    need(windows==(76 if height==210 else 74) and probes==24, 'unexpected direct census')
+    if height==210:
+        historical,extra,direct=tool.finish()
+    else:
+        need(tool.used==tool.rows.keys(),'incomplete h212 lattice packet coverage')
+        historical,extra,direct=0,len(tool.used),0
+    return {'windows': windows, 'reused_bands': historical, 'bands':extra, 'direct_probes': probes+direct,
             'cpu_seconds': process_time()-started}
 
 

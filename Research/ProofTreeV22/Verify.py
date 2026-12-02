@@ -36,7 +36,7 @@ MAX_SEED_ROWS = 2048
 MAX_SEED_EXACT = 64
 MAX_OPEN_STATE_MEMBERS = 2_000_000
 HEAVY_LEAF_LIMITS = dict.fromkeys(("cyclo-return", "cyclo-rebate", "cyclo-quota", "lte-supply",
-                                 "joint-lte", "joint-cyclo"), 16) | {"rough-blocks": MAX_ROUGH_LEAVES, "lte-reserve": 4, "lte-reserve-full": 4, "lte-reserve-affine": 2, "lte-reserve-return": 2, "lte-reserve-parity": 2, "lte-reserve-split": 2, "reduced-three": 2, "road-reduced-three": 2, "lattice-212": 1, "fiber-214": 1}
+                                 "joint-lte", "joint-cyclo"), 16) | {"rough-blocks": MAX_ROUGH_LEAVES, "lte-reserve": 4, "lte-reserve-full": 4, "lte-reserve-affine": 2, "lte-reserve-return": 2, "lte-reserve-parity": 2, "lte-reserve-split": 2, "reduced-three": 2, "road-reduced-three": 2, "lattice-212": 1, "lattice-210": 1, "fiber-214": 1, "fiber-212": 1, "fiber-210": 1, "fiber-172": 1}
 MR64 = (2, 325, 9375, 28178, 450775, 9780504, 1795265022)
 SMALL = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)
 DECIMAL = re.compile(r"0|[1-9][0-9]*", re.ASCII)
@@ -1135,9 +1135,13 @@ def verify_summary(
                     ar.d, pieces, state.ban | exact.keys(), w, f, fixed=state.euler,
                     full=op != "lte-reserve", affine=op == "lte-reserve-affine", return_unit=unit, parity=parity):
                 raise ValueError("lte-reserve: insufficient certified ordinary reserve or Euler return")
-        elif op in ("lattice-212", "fiber-214") and len(row) == 1:
-            checker = {"lattice-212": "Lattice212", "fiber-214": "Fiber214"}[op]
-            _local_checker(checker).certify(bound, state, ar)
+        elif op in ("lattice-212", "lattice-210", "fiber-214", "fiber-212", "fiber-210", "fiber-172") and len(row) == 1:
+            checker = "Fiber" + op[-3:] if op.startswith("fiber-") else "Lattice212"
+            args = (210,) if op == "lattice-210" else ()
+            try:
+                _local_checker(checker).certify(bound, state, ar, *args)
+            except AssertionError as error:
+                raise ValueError(f"{op}: archived theorem conditions failed") from error
         elif (op == "reduced-three" and len(row) == 1 or op == "road-reduced-three" and len(row) == 2):
             cutoff = _number(row[1], 4, 20001) if op == "road-reduced-three" else None
             if cutoff is not None:

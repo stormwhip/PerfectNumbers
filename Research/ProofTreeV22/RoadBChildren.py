@@ -158,6 +158,10 @@ def verify_children():
         if margin > 0:
             closed[q0] = margin
     assert closed == EXPECTED, closed
+    from RoadBEdges import replay_edges
+    edges=replay_edges(bound,states,candidates)
+    assert closed.keys().isdisjoint(edges)
+    closed.update(edges)
     opened = tuple(q for q in candidates if q not in closed)
     ledger = json.loads((HERE / "Results.json").read_bytes())["scoped_replays"]["3x12.B"]
     assert ledger["replay"] == "RoadBChildren.py" and ledger["closed"] == sorted(closed) and ledger["remaining"] == len(opened)

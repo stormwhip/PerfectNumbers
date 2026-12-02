@@ -7,6 +7,9 @@
       "class": "ordered least-present children",
       "replay": "RoadBChildren.py",
       "closed": [
+        73,
+        79,
+        83,
         89,
         97,
         101,
@@ -14,7 +17,7 @@
         107,
         109
       ],
-      "remaining": 16
+      "remaining": 13
     },
     "3x6.lower-euler": {
       "class": "exact Euler pairs [census, new, historical, open]",
@@ -671,9 +674,9 @@
   ],
   "source_residual_cells_after": 652,
   "new_full_parents": 0,
-  "proved_first_fibers_against_pinned_frontier": 38,
+  "proved_first_fibers_against_pinned_frontier": 41,
   "first_fibers_already_published": 37,
-  "first_fibers_novel_after_historical_overlap": 1,
+  "first_fibers_novel_after_historical_overlap": 4,
   "new_full_keys": 0,
   "new_closed_shards": 0,
   "proved_first_fibers": [
@@ -980,11 +983,35 @@
       "proof_sha256": "ec5e6858411188551dcd482de4754a91c773cc6b3fde9fcf3272799decdf0888",
       "nodes": 1,
       "leaves": 1
+    },
+    {
+      "query": "11x4.f212",
+      "seed": "Fiber11x4F212Seed.txt",
+      "proof": "Fiber11x4F212.txt",
+      "proof_sha256": "d67d6e24a45a48451295fd1e35e61a78c1d01011e66dac8470f9e82fb26d87de",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "13x4.f172",
+      "seed": "Fiber13x4F172Seed.txt",
+      "proof": "Fiber13x4F172.txt",
+      "proof_sha256": "0aa7538b15d1a2fc8ef3d4411d418f8e87a6f289ba7b9621b64f959d48981909",
+      "nodes": 1,
+      "leaves": 1
+    },
+    {
+      "query": "11x4.f210",
+      "seed": "Fiber11x4F210Seed.txt",
+      "proof": "Fiber11x4F210.txt",
+      "proof_sha256": "15cec1a0b29b25184a422c868ba81426a8b64c6824e7a23b946b06b2d435e9b3",
+      "nodes": 1,
+      "leaves": 1
     }
   ],
   "first_fibers_remaining": {
-    "11x4": 109,
-    "13x4": 69
+    "11x4": 107,
+    "13x4": 68
   },
   "proved_q46_cells": [
     {
@@ -1877,9 +1904,18 @@
       "nodes": 1,
       "leaves": 1,
       "source_residual_cells_before": 905
+    },
+    {
+      "query": "19x46.q10.f16.h210",
+      "seed": "Q46F16H210Seed.txt",
+      "proof": "Q46F16H210.txt",
+      "proof_sha256": "5eeb65d2f3a95105e51c14a6ea2436d73a41f7889dae8556e71b60e73ea7a917",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 905
     }
   ],
-  "q46_residual_cells_after": 806,
+  "q46_residual_cells_after": 805,
   "proved_high_euler_pairs": [
     {
       "query": "3x6.B2-102.q193.a237",
