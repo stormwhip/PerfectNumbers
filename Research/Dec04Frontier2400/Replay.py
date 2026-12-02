@@ -52,6 +52,7 @@ CORE = [
     ('Research/CHGN2400/AlternateParity/Replay.py','270','268','266'),
     ('Research/CHGN2400/Phi7/Replay.py',),
     ('Research/CHGN2400/Phi7/Inventory.py',),
+    ('Research/CHGN2400/ExteriorFactors/Replay.py',),
     (PREFIX+'Tests.py',),
     (PREFIX+'Root1304/Replay.py',),
     (PREFIX+'Root1304/F150/Replay.py',),
