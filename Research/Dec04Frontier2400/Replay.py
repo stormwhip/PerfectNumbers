@@ -78,6 +78,8 @@ CORE = [
     (PREFIX+'Root724/Deep66E6/Tests.py',),
     (PREFIX+'Root724/Deep66E4/Check.py',),
     (PREFIX+'Root724/Deep66E4/Tests.py',),
+    (PREFIX+'Root724/Deep66E4K18/Check.py',),
+    (PREFIX+'Root724/Deep66E4K18/Tests.py',),
     (PREFIX+'LowKeys/Replay.py',),
     ('Research/SharedLemmas2400/Tests.py',),
     ('Research/ProofDag2400/TestExactDag.py',),
