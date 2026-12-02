@@ -214,6 +214,10 @@ EXTENDED = [
     ('Research/ExactPricing2400/LinearPilot/PowerCutoff540.py','--compare',
      'Research/ExactPricing2400/LinearPilot/Budget144Q540Power.json'),
     (PREFIX+'LinearWide/Projected540.py',),
+    ('Research/ExactPricing2400/LinearPilot/Delta540.py','--self-test'),
+    ('Research/ExactPricing2400/LinearPilot/Delta540.py','--factor','1','--budget','145','--compare',
+     'Research/ExactPricing2400/LinearPilot/Budget145Q539Delta.json'),
+    (PREFIX+'LinearWide/Projected539.py',),
     ('Research/ExactPricing2400/TestCore.py',),
     ('Research/ExactPricing2400/Verify.py',),
 ]
