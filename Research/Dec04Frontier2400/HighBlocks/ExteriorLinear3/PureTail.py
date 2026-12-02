@@ -37,9 +37,7 @@ def unique(pairs):
 
 @cache
 def satellite_net(t,e):
-    # The standard shortcut is pinned to owners with nondeficient net price.
-    # The one deficient small owner below is priced without that assertion.
-    if t!=6287:return net(t,e)[0]
+    # Small owners can have a deficient price; allow the full rational refund.
     from VerifyJoint import sigma_valuation
     best=None
     assert 3**5099>B
@@ -51,11 +49,21 @@ def satellite_net(t,e):
         m=P**sigma_valuation(P,t,k)*S**sigma_valuation(S,t,k)
         cost=Fraction(power**20,m**39)
         best=cost if best is None else min(cost,best)
-    assert best is not None and 0<best<1
+    assert best is not None and best>0
     return best
 
 
-def run(data, lower=Q, upper=None, expected=(255,5)):
+def pure_rows(lower,upper):
+    for h,d,lo,hi in windows(lower):
+        if d!=h+1 or not prime64(d):continue
+        for r in range(lo|1,hi+1,2):
+            if r in (P,S) or gcd(r,BAN)>1 or not prime64(r):continue
+            q=phi(d,r)
+            if q<lower or (upper is not None and q>=upper) or q*r**h>W or q%4!=1 or gcd(q*(q+1),BAN*P*S)>1 or gcd(q,D*X)>1:continue
+            yield 1,r,h,q
+
+
+def run(data, lower=Q, upper=None, expected=(255,5), mixed=False):
     assert data.keys()=={'rows','cert','residual'}
     for row in data['rows']:
         ints(row[:3],3)
@@ -77,37 +85,53 @@ def run(data, lower=Q, upper=None, expected=(255,5)):
                    and gcd(pow(a,(n-1)//t,n)-1,n)==1 for t,e,a in cert)
         return True
     records=unique([((r,h,q),t) for r,h,q,t in data['rows']])
-    if 2*lower**2<=W:
+    if mixed or 2*lower**2<=W:
         from Cofactor import caps
         composite,_,nonpure=caps()
-        assert lower>=10**24 and lower>nonpure and lower>max(z for _,_,z in composite)
+        assert lower>=10**24 and lower>max(z for _,_,z in composite)
+        if mixed:
+            assert (lower,upper) in ((4*10**25,nonpure+1),(3*10**25,4*10**25))
+        else:
+            assert lower>nonpure
     small=unique([((r,h,q),v) for r,h,q,v in data['residual']])
     full=set(); trial=0; decided=0; checked_small=set()
-    for h,d,lo,hi in windows(lower):
-        if d!=h+1 or not prime64(d):continue
-        for r in range(lo|1,hi+1,2):
-            if r in (P,S) or gcd(r,BAN)>1 or not prime64(r):continue
-            q=phi(d,r)
-            if q<lower or (upper is not None and q>=upper) or q*r**h>W or q%4!=1 or gcd(q*(q+1),BAN*P*S)>1 or gcd(q,D*X)>1:continue
-            trial+=1
-            if any(mr_witness(q,a) for a in range(2,38)):
-                decided+=1
-                continue
-            key=(r,h,q);t=records[key];full.add(key)
-            if t==0:
-                atoms=small[key]; checked_small.add(key)
-                assert len({u for u,e in atoms})==len(atoms)
-                assert all(prime(u) and u<=10**8 and u not in (r,q) and gcd(u,D*X*BAN)==1 and e>0 for u,e in atoms)
-                assert prod(u**e for u,e in atoms)==(q+1)//2
-                # These children are small: drop the entire leave-one-out premium,
-                # rather than counting their costs as a second price.
-                c=prod((satellite_net(u,e) for u,e in atoms),start=Fraction(1))
-                assert F*(q*r**h)**40*c.numerator**2>H*c.denominator**2*10**1200
-                continue
-            assert t>10**8 and t not in (q,r) and gcd(t,D*X*BAN)==1 and prime(t)
-            assert ((q+1)//2)%t==0
-            c,ah=net(t)
-            assert F*(q*r**h)**40*c.numerator**2>H*c.denominator**2
+    if mixed:
+        if lower==3*10**25:
+            from Band30Count import band_rows
+        else:
+            from Band40Count import band_rows
+        source=band_rows(lower,upper)
+    else:
+        source=pure_rows(lower,upper)
+    counts={}
+    for cofactor,r,h,q in source:
+        a=counts.setdefault(cofactor,[0,0,0]);a[0]+=1
+        trial+=1
+        if any(mr_witness(q,z) for z in range(2,38)):
+            decided+=1
+            continue
+        a[1]+=1
+        key=(r,h,q);t=records[key];full.add(key)
+        if t==0:
+            a[2]+=1
+            atoms=small[key]; checked_small.add(key)
+            assert len({u for u,e in atoms})==len(atoms)
+            assert all(prime(u) and u<=10**8 and u not in (r,q) and gcd(u,D*X*BAN)==1 and e>0 for u,e in atoms)
+            assert prod(u**e for u,e in atoms)==(q+1)//2
+            # These children are small: drop the entire leave-one-out premium,
+            # rather than counting their costs as a second price. Do not buy
+            # the cofactor's separate 5, even if present, as another owner.
+            c=prod((satellite_net(u,e) for u,e in atoms),start=Fraction(1))
+            assert F*(q*r**h)**40*c.numerator**2>H*c.denominator**2*10**1200
+            continue
+        assert t>10**8 and t not in (q,r) and gcd(t,D*X*BAN)==1 and prime(t)
+        assert ((q+1)//2)%t==0
+        c,ah=net(t)
+        assert F*(q*r**h)**40*c.numerator**2>H*c.denominator**2
+    if mixed:
+        summary={1:[4691,389],5:[1229,126]} if lower==4*10**25 else {1:[5604,474],5:[1549,169]}
+        assert {c:a[:2] for c,a in counts.items()}==summary
+        if lower==4*10**25:assert counts=={1:[4691,389,8],5:[1229,126,4]}
     assert full==records.keys()
     assert checked_small==small.keys() and (len(full),len(checked_small))==expected
     return dict(relaxed_cases=len(full),compositeness_witnesses=decided,trial=trial,
