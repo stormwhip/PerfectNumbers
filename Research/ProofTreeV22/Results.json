@@ -1207,5 +1207,158 @@
       "source_residual_cells_before": 905
     }
   ],
-  "q46_residual_cells_after": 855
+  "q46_residual_cells_after": 855,
+  "proved_high_euler_pairs": [
+    {
+      "query": "3x6.B2-102.q193.a237",
+      "seed": "E36H102Q193A237Seed.txt",
+      "proof": "E36H102Q193A237.txt",
+      "proof_sha256": "424586a9e6ea72a93e5d3b5d1dca870145622f776653fa47e6f7a0b7947b30eb",
+      "leaves": 422,
+      "nodes": 445
+    },
+    {
+      "query": "3x6.B2-102.q193.a241",
+      "seed": "E36H102Q193A241Seed.txt",
+      "proof": "E36H102Q193A241.txt",
+      "proof_sha256": "9bcf8830443cfc2a6e37b0c114de36e4afd28701be037475321c93b9382d9104",
+      "leaves": 1,
+      "nodes": 2
+    },
+    {
+      "query": "3x6.B2-102.q193.a261",
+      "seed": "E36H102Q193A261Seed.txt",
+      "proof": "E36H102Q193A261.txt",
+      "proof_sha256": "16984b9b5b0031f7b13da2ff4e7e5f7fddc2f8842b89326039afd1f8c040009b",
+      "leaves": 40,
+      "nodes": 47
+    },
+    {
+      "query": "3x6.B2-102.q193.a265",
+      "seed": "E36H102Q193A265Seed.txt",
+      "proof": "E36H102Q193A265.txt",
+      "proof_sha256": "62827e3755417bd7108bac28aad41604c8f47e82aa56e1f5859de68cd75782b7",
+      "leaves": 1,
+      "nodes": 1
+    },
+    {
+      "query": "3x6.B2-102.q229.a237",
+      "seed": "E36H102Q229A237Seed.txt",
+      "proof": "E36H102Q229A237.txt",
+      "proof_sha256": "3d429816fa968a3a6fa11ff4783c0b58fea0181dc6c87651618917719c65f26e",
+      "leaves": 1,
+      "nodes": 16
+    },
+    {
+      "query": "3x6.B2-102.q229.a253",
+      "seed": "E36H102Q229A253Seed.txt",
+      "proof": "E36H102Q229A253.txt",
+      "proof_sha256": "83dc5fe490e359dbb6bf98c709f1443180256720c636030d3c7d1482e1edb0cf",
+      "leaves": 1,
+      "nodes": 7
+    },
+    {
+      "query": "3x6.B2-102.q277.a237",
+      "seed": "E36H102Q277A237Seed.txt",
+      "proof": "E36H102Q277A237.txt",
+      "proof_sha256": "ce6912b2286332f0f647fb778dc58f181dbfa5f27237ae93b4a7723784a41316",
+      "leaves": 1,
+      "nodes": 1
+    },
+    {
+      "query": "3x6.B2-102.q277.a241",
+      "seed": "E36H102Q277A241Seed.txt",
+      "proof": "E36H102Q277A241.txt",
+      "proof_sha256": "ec29ed5bc80b1c44194bd90a7fb228b1410402e78786ae05b7930a3cd3daf844",
+      "leaves": 1,
+      "nodes": 1
+    },
+    {
+      "query": "3x6.B2-102.q313.a237",
+      "seed": "E36H102Q313A237Seed.txt",
+      "proof": "E36H102Q313A237.txt",
+      "proof_sha256": "a8812ee1ca7c3cbb17261e11fef48d7a1618f208e3c3b9c5d2a54f1f172079bf",
+      "leaves": 1,
+      "nodes": 1
+    },
+    {
+      "query": "3x6.B2-102.q313.a241",
+      "seed": "E36H102Q313A241Seed.txt",
+      "proof": "E36H102Q313A241.txt",
+      "proof_sha256": "776bf05c8e8b903b2cc0ed9d7db0ce719708b9d11aa1d5805ac99cdf40bd71a9",
+      "leaves": 1,
+      "nodes": 2
+    },
+    {
+      "query": "3x6.B2-102.q397.a229",
+      "seed": "E36H102Q397A229Seed.txt",
+      "proof": "E36H102Q397A229.txt",
+      "proof_sha256": "1734e6094866ad7eea23aaf6fc54782f20fd0af71afe50fc20db08a5580d2351",
+      "leaves": 1,
+      "nodes": 1
+    },
+    {
+      "query": "3x6.B2-108.q193.a237",
+      "seed": "E36H108Q193A237Seed.txt",
+      "proof": "E36H108Q193A237.txt",
+      "proof_sha256": "6a10a229551ddcf779cb6e63a8fdc3d54cfeafa9c2b6bcdeec12b2a84ba9d8a1",
+      "leaves": 1,
+      "nodes": 2
+    },
+    {
+      "query": "3x6.B2-108.q193.a241",
+      "seed": "E36H108Q193A241Seed.txt",
+      "proof": "E36H108Q193A241.txt",
+      "proof_sha256": "743b9677632107d3aef0a05887829ba27391d4525be14ee4193cbf4eb9d5aae0",
+      "leaves": 1,
+      "nodes": 2
+    },
+    {
+      "query": "3x6.B2-108.q193.a253",
+      "seed": "E36H108Q193A253Seed.txt",
+      "proof": "E36H108Q193A253.txt",
+      "proof_sha256": "3ee9d502ab2a10d8c84a575c7344005d41e3e5fcd8923dff60b346675317c5f7",
+      "leaves": 8,
+      "nodes": 10
+    },
+    {
+      "query": "3x6.B2-108.q229.a237",
+      "seed": "E36H108Q229A237Seed.txt",
+      "proof": "E36H108Q229A237.txt",
+      "proof_sha256": "3d429816fa968a3a6fa11ff4783c0b58fea0181dc6c87651618917719c65f26e",
+      "leaves": 1,
+      "nodes": 16
+    },
+    {
+      "query": "3x6.B2-108.q229.a241",
+      "seed": "E36H108Q229A241Seed.txt",
+      "proof": "E36H108Q229A241.txt",
+      "proof_sha256": "31557347c09d0d88b901899f37531567446cf989c7650ef8c18f179697b700c2",
+      "leaves": 1,
+      "nodes": 6
+    },
+    {
+      "query": "3x6.B2-108.q277.a237",
+      "seed": "E36H108Q277A237Seed.txt",
+      "proof": "E36H108Q277A237.txt",
+      "proof_sha256": "35dc20889bbcd9312396d646184dbbe36a0772c426666280bb71d2c18a0e7839",
+      "leaves": 1,
+      "nodes": 1
+    }
+  ],
+  "high_euler_pair_summary": {
+    "102": {
+      "prior": 13,
+      "remaining": [
+        "3x6.B2-102.q193.a253",
+        "3x6.B2-102.q229.a241"
+      ],
+      "alpha_ceiling": 253
+    },
+    "108": {
+      "prior": 6,
+      "remaining": [],
+      "alpha_ceiling": 225
+    }
+  }
 }

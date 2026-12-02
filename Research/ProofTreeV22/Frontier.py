@@ -31,6 +31,8 @@ INPUTS = {
     "domains7": (SEVEN + "Domains.json", "46411fc32a9368db0b872e52a0a05d0ff9427ca42bda9bda984ee67a5dceb176"),
     "frozen7": ("Research/GeminiMorning2400/Key7x12/Residual4.json", "e6d4d5403d4ccaf2af95ac2c72e3de5e168b49663e83a1551310fb5f1dadafd1"),
     "three6": ("Research/FlashOvernight2400/Keys3/Residual36.json", "70368808477d0e2754db31258977861867fb474387e8e6285c42ab9780c1c0ff"),
+    "late102": ("Research/DualKeyBreakthrough2400/B/36/LateHeights-102.json", "4adf2b2439aa4f4d7258e5fbdb52dc2ce000d7518afde015a84cacf2773ae4d0"),
+    "late108": ("Research/DualKeyBreakthrough2400/B/36/LateHeights-108.json", "a886a6995dde29ddde4a0235c8461920c845dee84a00ac291c3b18d2c33687ce"),
     "three12": ("Research/FlashOvernight2400/Keys3/Residual312.json", "47268f627cc872d1ba136de5b057c4d6625c0ed31b3848d58d9ac6872b842e77"),
     "nineteen46": ("Research/Dec02Frontier2400/NineteenDomains/Q10RowCoverage.json", "372bb506add1b498c8b03fa6244ff42aee1d82836179bcf29867abf49ba60d4b"),
 }
@@ -179,8 +181,23 @@ def open_queries(repo=REPO):
         data = load(repo, source)
         require(tuple(data["key"]) == key, "wrong root-three ledger")
         for tag, branch in data["branches"].items():
-            add(f"3x{key[1]}.{tag}", key, "residual-prefix", source, branch["rows"],
+            prefix = f"3x{key[1]}.{tag}"
+            add(prefix, key, "residual-prefix", source, branch["rows"],
                 note="Exact rows only; does not assume bounds or Euler return ranges from the source ledger.")
+            if (key, tag) not in {((3, 6), "B2-102"), ((3, 6), "B2-108")}:
+                continue
+            height = int(tag.split("-")[1])
+            residual = data["residual"][tag + "_alpha_ge5"]
+            pairs = list(map(tuple, residual["exact_high_alpha_pairs"]))
+            late = load(repo, f"late{height}")
+            require(set(pairs) == {(int(a), q) for a, qs in late.items() for q in qs}
+                    and len(pairs) == len(set(pairs)) == (13 if height == 102 else 6)
+                    == residual["exact_high_alpha_pair_count"], "high Euler pair ledger mismatch")
+            for a, q in pairs:
+                require(a > 225 and a % 4 == q % 4 == 1 and _prime(q), "invalid high Euler pair")
+                add(f"{prefix}.q{q}.a{a}", key, "euler-pair", source,
+                    (*branch["rows"], (q, a)), explicit_axes=(q,),
+                    note="Pinned exact Euler pair; not a whole prefix or a new first fiber.")
 
     key = (31, 268)
     add("31x268.f102", key, "first-fiber", "Research/Dec02Frontier2400/Readme.md", (key, (3229, 102)),

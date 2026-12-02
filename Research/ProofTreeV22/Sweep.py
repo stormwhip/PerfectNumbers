@@ -22,14 +22,14 @@ from Verify import _arithmetic, _seed
 
 def queue(prefixes=(), registry=None, include_proved=False):
     delivered = json.loads((HERE / "Results.json").read_bytes())
-    completed = {item["query"] for scope in ("proved_cells", "proved_q46_cells", "proved_first_fibers")
+    completed = {item["query"] for scope in ("proved_cells", "proved_q46_cells", "proved_first_fibers", "proved_high_euler_pairs")
                  for item in delivered.get(scope, [])}
     if not include_proved:
         completed |= historical_first_fibers()
     for name, q in open_queries().items():
         if prefixes and not any(name.startswith(p) for p in prefixes):
             continue
-        if q.scope not in ("first-fiber", "residual-cell", "residual-prefix"):
+        if q.scope not in ("first-fiber", "residual-cell", "residual-prefix", "euler-pair"):
             continue
         if not include_proved and name in completed:
             continue

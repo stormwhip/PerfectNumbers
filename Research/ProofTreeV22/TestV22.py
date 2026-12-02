@@ -265,6 +265,11 @@ class VerifierTests(unittest.TestCase):
         self.assertEqual(imported["11x4.f228"].rows, ((11, 4), (3221, 228)))
         self.assertIn("7x12.new7.42-2-38.h58", imported)
         self.assertFalse(imported["19x46.q10.f2.h10"].supported)
+        pairs = {name: q for name, q in imported.items() if q.scope == "euler-pair"}
+        self.assertEqual(len(pairs), 19)
+        highest = pairs["3x6.B2-102.q193.a265"]
+        self.assertEqual(highest.rows, ((3, 6), (1093, 2), (398581, 102), (193, 265)))
+        self.assertEqual(highest.bans, (7, 11, 13, 19, 31))
         self.assertEqual(FactorIndex.cache_text({13, 39, 341550071728321, 3221}), "13\n3221\n")
 
     def test_engine_differential(self):

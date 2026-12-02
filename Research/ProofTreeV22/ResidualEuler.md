@@ -1,0 +1,36 @@
+# Exact Euler subcases on two additional live keys
+
+These results use disjoint, narrower scopes than the full-cell counts in [the main ledger](Results.json). They do not close a parent, first fiber, canonical key, or shard.
+
+## `(3,6)`: two high-exponent slices
+
+The historical [high-layer proof](../DualKeyBreakthrough2400/B/36/ProofHighTwo.md) and the two final exact lists [102](../DualKeyBreakthrough2400/B/36/LateHeights-102.json), [108](../DualKeyBreakthrough2400/B/36/LateHeights-108.json) cover `α>225` for `3^6,1093^2,398581^h` under bans `7,11,13,19,31`. The later [Flash residual table](../FlashOvernight2400/Keys3/Residual36.json) explicitly left all 19 pairs open. V22 checks each delivered pair from its own `bound 2400` exact seed with those bans; the historical coverage is needed only to derive the resulting exponent ceilings. The duplicate historical first-fiber count is unrelated.
+
+| Exact ordinary row | Prior high pairs | New pair exclusions | Residual high pairs `(q,α)` | Consequent Euler ceiling |
+|---|---:|---:|---|---:|
+| `398581^102` | 13 | 11 | `(229,241)`, `(193,253)` | 253 |
+| `398581^108` | 6 | 6 | none | 225 |
+
+Replay all 17 trees with [Recheck](Recheck.py). Exact Euler exponent 1 and the remaining small nonlinear range are **not** eliminated.
+
+## `(31,268):f102`: fifth-power Euler origin window
+
+The exact scope is `31^268∥N`, `3229^102∥N`, `N≤10^2400`, bans `7,11,19`, Euler row `Q^5` with `10,000,000 < Q ≤ 11,200,000` and `gcd(Q+1,31·3229)=1`. The interval is disjoint from the earlier [near receipt](../Dec02Frontier2400/VerifyOrigin05Small.py#L31-L36) and the old zero-return `Q>10^8` tail. We do not rely on blanket coverage below `10^7`: the linked near verifier uses step 84 and checks only one mod-3 class, whereas this packet enumerates both via step 28. We distinguish the origin test on `Q+1` from the **actual** return `(i,j)` of `σ(Q^5)`: the quadratic factors can make one coordinate positive.
+
+| Actual return `(i,j)` | Eligible in window | New exclusions | Not closed |
+|---|---:|---:|---:|
+| `(0,0)` | 3352 | 2651 | 701 |
+| `(1,0)` | 514 | 395 | 119 |
+| `(2,0)` | 23 | 18 | 5 |
+| `(0,1)` | 6 | 4 | 2 |
+| Total | **3895** | **3068** | **827** |
+
+The [receipt](Certificates/Origin31Fifth.json) names distinct exterior ordinary owners, never the Euler base, a fixed prime, a factor of the compulsory residual `D`, or an ordinary rebate owner. In 468 cases it splits one owner between `h=2` and every even `h≥4`; the former child triggers only named divisors of `r²+r+1` disjoint from all other charges. The [checker](Origin31.py) regenerates the full primality/congruence census, exact σ divisibility, ordinary bank, net prices and strict integer lower bound; no discovery factors or decimal floors enter the decision. Multiplying bank and named prices is sound here: the raw bank applies to subsets and the remaining ordinary subset is closed under the improved bank's two forced cubic rebates. Both refund primes exceed the window, hence are not `Q`; neither refund prime nor rebate parent may occur among named charges. With `Y=31^268·3229^101`, `m=31^i·3229^j`, remaining bank loss bounded by `2^k` at scale 20, and combined rational named price `w`, the exact strict test is `X^40 D^5 (Y/m)^78 Q^200 w² > B^40·2^(2k)`.
+
+**Separate historical theorem dependency:** the `D^5` term is the [published 1/8 internal reserve](../Dec02Frontier2400/Reserve8Proof.md). The window checker does not replay its 126,454 capacity queries. To cold-check that theorem separately, use the command in that proof; `--consequences-only` does not check the capacity lemma. The explicit new receipt is independently replayed with:
+
+```sh
+python3 -I -S -B -X int_max_str_digits=0 Research/ProofTreeV22/Origin31.py
+```
+
+Counts here are exact Euler pairs, not complete fibers or full return classes. The remaining 827 bases in this interval and the rest of the origin require additional arguments.

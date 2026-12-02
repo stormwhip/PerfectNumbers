@@ -4,6 +4,8 @@ V22 searches exact odd-perfect-number states and writes a proof tree that a sepa
 
 V22 independently proves 49 exact conditional cells of `(7,12)`, 50 of the `(19,46),v_q=10` grid, and 37 complete first fibers across `(11,4)` and `(13,4)` that the pinned residual snapshots list as open. All 37 first-fiber results duplicate published proofs from a different ledger horizon; they are kept as reproducible regression witnesses and are not counted as new exclusions. See [the scope comparison](Overlap.py). The `h156` cells close at the root by joint cyclotomic valuation pricing, including all Euler cases. The first fibers use a separate exact Euler-return inequality. See [results](Results.json), [proof rules](Proof.md), and [benchmarks](Benchmark.md). The primary baseline is [the pinned December 2 frontier](../../StudyDec02/OpenFrontier.json). No full key or shard is claimed.
 
+[Residual Euler subcases](ResidualEuler.md) describes separately scoped gains on `(3,6)` and `(31,268)`; Euler-pair exclusions are not full-cell or first-fiber closures.
+
 ## Build and replay
 
 From the repository root on Linux or WSL (C++20, GMP development headers, Python 3.10+):

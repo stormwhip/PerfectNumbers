@@ -23,7 +23,8 @@ def main():
     items = data["proved_cells"]
     fibers = data.get("proved_first_fibers", [])
     nineteen = data.get("proved_q46_cells", [])
-    all_items = items + fibers + nineteen
+    euler_pairs = data.get("proved_high_euler_pairs", [])
+    all_items = items + fibers + nineteen + euler_pairs
     if len({x["query"] for x in all_items}) != len(all_items):
         raise ValueError("duplicate proof coverage")
     fresh = {name for name, entry in queries.items()
@@ -37,11 +38,22 @@ def main():
         raise ValueError("q46 residual-ledger mismatch")
     q46_registry = (_historical_q46(REPO / "Research/Night2400/C11/DeepLeaves.json.gz")[0]
                     if nineteen else None)
+    for height in (102, 108):
+        prefix = f"3x6.B2-{height}."
+        pairs = {name: q.rows[-1][1] for name, q in queries.items()
+                 if q.scope == "euler-pair" and name.startswith(prefix)}
+        closed = {x["query"] for x in euler_pairs if x["query"].startswith(prefix)}
+        remaining = set(pairs) - closed
+        if euler_pairs and (not closed <= pairs.keys() or data["high_euler_pair_summary"][str(height)] != {
+                "prior": len(pairs), "remaining": sorted(remaining),
+                "alpha_ceiling": max([225, *(pairs[q] for q in remaining)])}):
+            raise ValueError("high Euler pair residual mismatch")
     fiber_counts: dict[str, int] = {}
     for item, scope, registry, cell_count in (
             [(x, "residual-cell", None, len(fresh)) for x in items]
             + [(x, "residual-cell", q46_registry, len(q46_base)) for x in nineteen]
-            + [(x, "first-fiber", None, 0) for x in fibers]):
+            + [(x, "first-fiber", None, 0) for x in fibers]
+            + [(x, "euler-pair", None, 0) for x in euler_pairs]):
         name = item["query"]
         query = queries[name]
         if query.scope != scope:
@@ -70,6 +82,7 @@ def main():
     if len(old) != data["first_fibers_already_published"] or len(other) != data["first_fibers_novel_after_historical_overlap"]:
         raise ValueError("later first-fiber overlap accounting mismatch")
     print(f"PASS {len(items)} seven-root cells, {len(nineteen)} nineteen-root cells; "
+          f"{len(euler_pairs)} high Euler pairs, "
           f"{len(fibers)} complete first fibers ({len(old)} already in later historical ledger); no whole key or shard claimed")
 
 
