@@ -39,9 +39,36 @@
       "nodes": 20,
       "leaves": 17,
       "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-8.h156",
+      "seed": "Seven4228H156Seed.txt",
+      "proof": "Seven422H156Joint.txt",
+      "proof_sha256": "cffbd99c3dacf314effc75f637c009b6ccad5e7da3fb0b9eb63f437fe0e367fd",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-6.h156",
+      "seed": "Seven4226H156Seed.txt",
+      "proof": "Seven422H156Joint.txt",
+      "proof_sha256": "cffbd99c3dacf314effc75f637c009b6ccad5e7da3fb0b9eb63f437fe0e367fd",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-2.h156",
+      "seed": "Seven4222H156Seed.txt",
+      "proof": "Seven422H156Joint.txt",
+      "proof_sha256": "cffbd99c3dacf314effc75f637c009b6ccad5e7da3fb0b9eb63f437fe0e367fd",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 711
     }
   ],
-  "source_residual_cells_after": 707,
+  "source_residual_cells_after": 704,
   "new_full_parents": 0,
   "new_full_first_fibers": 0,
   "new_full_keys": 0,

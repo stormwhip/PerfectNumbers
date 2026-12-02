@@ -2,7 +2,7 @@
 
 V22 searches exact odd-perfect-number states and writes a proof tree that a separate Python checker can replay. The checker either proves that the supplied domain contains no odd perfect `N ≤ 10^digits`, reports an incomplete tree as `OPEN`, or rejects it as invalid. An `OPEN` result says nothing about existence. Restricted domains do not close their parents by themselves.
 
-V22 proves four new exact conditional cells of `(7,12)`. See [results](Results.json), [proof rules](Proof.md), and [benchmarks](Benchmark.md). The pinned primary ledger is [the December 2 frontier](../../StudyDec02/OpenFrontier.json). No first fiber, full key, or shard is closed by these cells.
+V22 proves seven new exact conditional cells of `(7,12)`. The three `h156` cells close at the root using joint pricing of two cyclotomic valuation targets, including all Euler cases. See [results](Results.json), [proof rules](Proof.md), and [benchmarks](Benchmark.md). The pinned primary ledger is [the December 2 frontier](../../StudyDec02/OpenFrontier.json). No first fiber, full key, or shard is closed by these cells.
 
 ## Build and replay
 
@@ -29,6 +29,8 @@ python3 -I -S -B Research/ProofTreeV22/Verify.py \
 ```
 
 The search's exit code `0` means only its own tree is closed, `3` means it left open work, and `2` denotes invalid input or IO failure. Independently check the output in either case. The verifier prints `PROVED` or `OPEN` (valid result, exit `0`), or `INVALID` (exit `1`). Add `--summary` for exact open obligations and file offsets. On Windows PowerShell 5, avoid native `>` for ASCII seed or JSON outputs; pipe to `Set-Content -Encoding ascii` or use WSL.
+
+[History](History.py) optionally cold-replays an allowlisted historical first-fiber packet in an isolated Python process, pinning its code and data dependencies. For example it replays `(11,4), v_3221=105` at `10^2400` with canonical bans `7,19` via `--packet 11x4-fast`. This is a replayed historical result, not a new V22 exclusion; the adapter does not use aggregate historical coverage as proof.
 
 ## Queue and resume
 

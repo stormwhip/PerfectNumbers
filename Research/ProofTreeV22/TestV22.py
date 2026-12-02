@@ -17,6 +17,7 @@ sys.path.insert(0, str(HERE))
 import BigPrime
 import FactorIndex
 import Frontier
+import History
 import Verify
 
 ENGINE = None
@@ -150,6 +151,51 @@ class VerifierTests(unittest.TestCase):
         r = Verify.verify_summary(s, cert("joint 11 19 71 3 838860 10000000000 838860", "open"))
         self.assertEqual(r.open_queries[0].present, frozenset({7}))
         self.invalid(seed("exact 3 2", "exact 5 1", digits=5), node)
+
+    def test_cyclotomic_target_pricing(self):
+        s = Frontier.open_queries()["7x12.new7.42-2-8.h156"].seed()
+        fixed = s + "exact 757 1\n"
+        self.assertTrue(Verify.verify(fixed, cert("cyclo-supply 30103 39 20")))
+        self.invalid(s, "cyclo-supply 30103 39 20")
+        self.invalid(fixed, "cyclo-supply 30103 1 1")
+        self.invalid(fixed, "cyclo-supply 30103 64 1")
+        self.invalid(fixed, "cyclo-supply 30109 39 20")
+        self.invalid(s, "joint-cyclo 16148168401 30103 17 10")
+        self.invalid(s, "joint-cyclo 30103 16148168401 1 1")
+        self.invalid(s, "joint-cyclo 30103 16148168401 17 18")
+
+    def test_historical_fiber_scope(self):
+        fiber = seed("exact 11 4", "exact 3221 105", "ban 7", "ban 19", digits=2400)
+        self.assertEqual(History._scope(fiber, "11x4-fast"), (11, 3221, 105, [7, 19]))
+        for bad in (fiber.replace("ban 7\n", ""), fiber.replace("2400", "2399"),
+                    fiber.replace("105", "10000"), fiber.replace("3221", "30941")):
+            with self.assertRaises(ValueError):
+                History._scope(bad, "11x4-fast")
+        with self.assertRaises(ValueError):
+            History._scope(fiber, "arbitrary-untrusted.json")
+
+    def test_segmented_block_completion(self):
+        a, b = 732541, 3500201
+        self.assertEqual(Verify._rough_completion(a, a-2, False), a-1)
+        self.assertEqual(Verify._rough_completion(a, a, False), a)
+        self.assertEqual(Verify._rough_completion(a*a*b, b, False), b)
+        self.assertEqual(Verify._rough_completion(a*b, b, False), a)
+        self.assertEqual(Verify._rough_completion(3**2 * 1000003, 1000003, True), 1000003)
+        self.assertEqual(Verify._rough_completion(3 * b, b, True), 3)
+        self.invalid(seed("exact 3 2"), "rough-blocks 200000")
+        self.invalid(seed("exact 3 2"), "rough-blocks 100000001")
+        s = seed("exact 5 18", digits=26)
+        self.assertTrue(Verify.verify(s, cert("rough-blocks 200001")))
+        self.invalid(s, "blocks 2")
+        if ENGINE:
+            with tempfile.TemporaryDirectory() as directory:
+                source = Path(directory) / "Seed.txt"
+                result = Path(directory) / "Tree.txt"
+                source.write_text(s, encoding="ascii")
+                cmd = [str(ENGINE), str(source), str(result), "--nodes", "1", "--trial", "2",
+                       "--rough-blocks", "200001"]
+                run = subprocess.run(cmd, capture_output=True, text=True, check=True)
+                self.assertEqual(result.read_text(encoding="ascii"), cert("rough-blocks 200001"), run.stdout)
 
     def test_signed_joint_real_and_finite_euler(self):
         q = Frontier.open_queries()["3x12.A"].seed()

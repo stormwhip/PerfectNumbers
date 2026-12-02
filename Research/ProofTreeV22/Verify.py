@@ -27,6 +27,8 @@ MAX_PRIME_DIGITS = 2467
 MAX_BOUND = 2400
 MAX_EXP = 6000
 MAX_CUT = 200000
+MAX_ROUGH_CUT = 100_000_000
+MAX_ROUGH_LEAVES = 16
 MAX_DEPTH = 256
 MAX_BYTES = 32_000_000
 MAX_SEED_ROWS = 2048
@@ -656,6 +658,63 @@ def _completion(state: State, remaining: int, r: int, *, ordinary_block: bool = 
     return max(least_3 if need_3 else 1, least_any if need_any else 1)
 
 
+@lru_cache(maxsize=4)
+def _rough_prefix(bound: int, primes_3_only: bool) -> tuple[tuple[int, int, int], ...]:
+    """Chunk products covering every relevant prime <= bound, no external table."""
+    products = []
+    roots = _sieve(isqrt(bound))
+    width = 1 << 18
+    for lower in range(3, bound + 1, 2 * width):
+        n = min(width, (bound - lower) // 2 + 1)
+        upper = lower + 2 * (n - 1)
+        live = bytearray(b"\x01") * n
+        for p in roots:
+            if p == 2:
+                continue
+            if p * p > upper:
+                break
+            start = max(p * p, lower + (-lower) % p)
+            if start % 2 == 0:
+                start += p
+            k = (start - lower) // 2
+            if k < n:
+                live[k::p] = bytes((n - 1 - k) // p + 1)
+        if primes_3_only:
+            live[(1 if lower % 4 == 3 else 0)::2] = bytes((n + (lower % 4 == 1)) // 2)
+        # A segment's product is a cheap cache key for collision-free gcd
+        # rejection; use bounded chunks to avoid huge quadratic products.
+        primes = [lower + 2 * i for i, flag in enumerate(live) if flag]
+        for i in range(0, len(primes), 256):
+            batch = primes[i:i + 256]
+            products.append((batch[0], batch[-1], prod(batch)))
+    return tuple(products)
+
+
+@lru_cache(maxsize=64)
+def _rough_completion(value: int, r: int, need_3: bool) -> int:
+    # A cheap direct sieve handles most smooth blocks without constructing
+    # the high prefix. For a 3 mod 4 block, the required odd valuation in
+    # that class alone suffices to price both the square and mod-4 needs.
+    low = _completion(State(), value, MAX_CUT, ordinary_block=not need_3)
+    if low <= MAX_CUT:
+        return low
+    for first, last, squarefree_product in _rough_prefix(r, need_3):
+        common = gcd(value, squarefree_product)
+        if common == 1:
+            continue
+        # Recover only divisors in a hit chunk by trial from the known
+        # interval. Since this gcd divides a product of proved distinct
+        # primes, every prime factor is guaranteed to be within the chunk.
+        for p in range(first, last + 1, 2):
+            if common % p == 0 and _prime(p):
+                if _vp(value, p)[0] % 2:
+                    return p
+                common //= p
+                if common == 1:
+                    break
+    return r + 1
+
+
 MAX_EULER_PAIRS = 5000
 
 
@@ -726,7 +785,7 @@ def _euler_terminal(state: State, ar: Arithmetic, r: int, t: int, bound: int) ->
             check(q, 1, rough_cap, v)
 
 
-def _blocks(state: State, ar: Arithmetic, r: int, bound: int) -> bool:
+def _block_partition(state: State, ar: Arithmetic) -> list[int]:
     # Every retained factor is charged exactly once, including factors that
     # overlap across source rows. Merging gives disjoint prime supports.
     pieces = []
@@ -762,20 +821,38 @@ def _blocks(state: State, ar: Arithmetic, r: int, bound: int) -> bool:
                 else:
                     retained.append(old)
             pieces = [*retained, value]
-    if not pieces or prod(pieces) != ar.d:
-        raise ValueError("blocks: missing or inconsistent factor partition")
+    if prod(pieces) != ar.d:
+        raise ValueError("blocks: inconsistent factor partition")
+    return pieces
+
+
+def _blocks(state: State, ar: Arithmetic, r: int, bound: int) -> bool:
+    pieces = _block_partition(state, ar)
+    if not pieces:
+        return False
     mandatory = refundable = discount = 1
+    wide_scans = 0
+    cap = bound // (ar.x * ar.d)
     for value in pieces:
         if isqrt(value) ** 2 == value:
             continue
         must_3 = value % 4 == 3
-        multiplier = _completion(state, value, r, ordinary_block=True)
+        if r > MAX_CUT:
+            # Bound the independent cost. Only the first two nonsquare
+            # blocks use the elevated sieve; the rest use the fixed prefix.
+            wide_scans += 1
+            multiplier = (_rough_completion(value, r, must_3) if wide_scans <= 2 else
+                          _completion(state, value, MAX_CUT, ordinary_block=True))
+        else:
+            multiplier = _completion(state, value, r, ordinary_block=True)
         if state.euler or must_3:
             mandatory *= multiplier
         else:
             refundable *= multiplier
             discount = max(discount, multiplier)
-    return ar.x * ar.d * mandatory * (refundable // discount) > bound
+        if mandatory * (refundable // discount) > cap:
+            return True
+    return False
 
 
 def _forest(
@@ -950,8 +1027,54 @@ def verify_summary(
             r = _number(row[1], 2, MAX_CUT)
             t = _number(row[2], 5, MAX_CUT)
             _euler_terminal(state, ar, r, t, bound)
-        elif op == "blocks" and len(row) == 2:
-            r = _number(row[1], 2, MAX_CUT)
+        elif op == "joint-cyclo" and len(row) == 5:
+            if operators[op] > 16:
+                raise ValueError("too many joint-cyclo leaves")
+            p = _number(row[1], 3, 19_999_999_999)
+            q = _number(row[2], p + 1, 20_000_000_000)
+            num = _number(row[3], 1, 64)
+            den = _number(row[4], 1, num)
+            exact = dict(state.exact)
+            if p not in exact or q not in exact:
+                raise ValueError("joint-cyclo: both targets must be exact")
+            g, h = (exact[z] - _vp(ar.sigma, z)[0] for z in (p, q))
+            euler_cap = (1 if state.euler else
+                         max(bound // (ar.x * ar.d), *_block_partition(state, ar), 1))
+            original_path = sys.path[:]
+            try:
+                sys.path.insert(0, str(Path(__file__).resolve().parent))
+                from CycloSupply import rejects_joint
+            finally:
+                sys.path[:] = original_path
+            if not rejects_joint(p, g, q, h, bound // ar.x, state.ban | exact.keys(),
+                                 euler_cap, num, den, fixed=state.euler):
+                raise ValueError("joint-cyclo: insufficient joint full-mass bound")
+        elif op == "cyclo-supply" and len(row) == 4:
+            p = _number(row[1], 3, MAX_CUT)
+            num = _number(row[2], 1, 64)
+            den = _number(row[3], 1, num)
+            exact = dict(state.exact)
+            if not state.euler or p not in exact:
+                raise ValueError("cyclo-supply: target must be exact and Euler fixed")
+            deficit = exact[p] - _vp(ar.sigma, p)[0]
+            if __package__:
+                from .CycloSupply import rejects_fixed
+            else:
+                original_path = sys.path[:]
+                try:
+                    sys.path.insert(0, str(Path(__file__).resolve().parent))
+                    from CycloSupply import rejects_fixed
+                finally:
+                    sys.path[:] = original_path
+            if not rejects_fixed(p, deficit, bound // ar.x, state.ban | exact.keys(), num, den):
+                raise ValueError("cyclo-supply: insufficient exact per-row mass bound")
+        elif op in ("blocks", "rough-blocks") and len(row) == 2:
+            if op == "rough-blocks":
+                if operators[op] > MAX_ROUGH_LEAVES:
+                    raise ValueError("too many rough-blocks leaves")
+                r = _number(row[1], MAX_CUT + 1, MAX_ROUGH_CUT)
+            else:
+                r = _number(row[1], 2, MAX_CUT)
             if not _blocks(state, ar, r, bound):
                 raise ValueError(f"line {line}: block completion lower bound does not strictly exceed target")
         elif op == "price" and len(row) >= 2:

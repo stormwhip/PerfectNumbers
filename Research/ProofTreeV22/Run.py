@@ -62,6 +62,12 @@ def config_flags(args):
         result.append("--propagate")
     if args.blocks:
         result.append("--blocks")
+    if args.cyclo_supply:
+        result += ["--cyclo-supply"]
+    if args.joint_cyclo:
+        result += ["--joint-cyclo"]
+    if args.rough_blocks is not None:
+        result += ["--rough-blocks", str(args.rough_blocks)]
     if args.euler is not None:
         result += ["--euler", str(args.euler)]
     if args.joint is not None:
@@ -211,6 +217,9 @@ def main():
     parser.add_argument("--adaptive", action="store_true")
     parser.add_argument("--propagate", action="store_true")
     parser.add_argument("--blocks", action="store_true")
+    parser.add_argument("--cyclo-supply", action="store_true", help="single-target cyclotomic pricing when Euler is fixed")
+    parser.add_argument("--joint-cyclo", action="store_true", help="bounded two-target cyclotomic pricing including vacant Euler")
+    parser.add_argument("--rough-blocks", type=int, metavar="R", help="also try cyclotomic block completion with 200000 < R <= 100000000")
     parser.add_argument("--euler", type=int, metavar="T", help="finite Euler-return census through candidate cap T")
     parser.add_argument("--joint", type=int, metavar="T", help="bounded joint-dual witness search through prime horizon T")
     parser.add_argument("--joint-witness", type=int, nargs=5, metavar=("B", "P", "MU", "ETA", "TAU"))
@@ -226,6 +235,8 @@ def main():
         parser.error("invalid worker, depth or resume limit")
     if args.legacy and args.seconds <= 0:
         parser.error("a positive --seconds budget is required for V21")
+    if args.rough_blocks is not None and not 200000 < args.rough_blocks <= 100_000_000:
+        parser.error("--rough-blocks requires 200000 < R <= 100000000")
     if (args.joint_witness is not None or args.joint_exact_witness is not None) and args.joint is None:
         parser.error("joint witness options need --joint T")
     if args.joint_witness is not None and args.joint_exact_witness is not None:
