@@ -1,0 +1,106 @@
+{
+  "inherited_sha256": "7ece3e2a4e638214516ff7d5622f71edb80aeea118f5bef61d243ebbcfdfa3af",
+  "packet": {
+    "f": 66,
+    "g": 2,
+    "pivot": 595311860829152636957,
+    "third_domain": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      13
+    ],
+    "bare_tail": 27,
+    "remaining": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "complete_child": false,
+    "leaves": [
+      {
+        "e": 5,
+        "floor": 2420,
+        "roots": 8,
+        "edges": 37
+      },
+      {
+        "e": 8,
+        "floor": 2403,
+        "roots": 3,
+        "edges": 80
+      },
+      {
+        "e": 9,
+        "floor": 2510,
+        "roots": 8,
+        "edges": 14
+      },
+      {
+        "e": 10,
+        "floor": 2407,
+        "roots": 5,
+        "edges": 20
+      },
+      {
+        "e": 12,
+        "floor": 2402,
+        "roots": 3,
+        "edges": 8
+      },
+      {
+        "e": 13,
+        "floor": 2492,
+        "roots": 6,
+        "edges": 0
+      }
+    ],
+    "sha256": "03985f08a99d387ccadc2dad715d189bfad6af97d59546b16fbcaf71951a6020"
+  },
+  "new_complete": [],
+  "shards_claimed": 0,
+  "under_third_exponent_1": {
+    "pivot": 99218643471525439493,
+    "domain": [
+      2,
+      4,
+      6,
+      10,
+      12
+    ],
+    "bare_tail": 26,
+    "open": [
+      12
+    ],
+    "leaves": {
+      "2": {
+        "floor": 2407,
+        "roots": 9,
+        "edges": 44
+      },
+      "4": {
+        "floor": 2402,
+        "roots": 7,
+        "edges": 76
+      },
+      "6": {
+        "floor": 2421,
+        "roots": 6,
+        "edges": 57
+      },
+      "10": {
+        "floor": 2401,
+        "roots": 5,
+        "edges": 16
+      }
+    },
+    "sha256": "5b6e0f2c7de81a25f0817073f7fc3221c9d5a0861e750a4a87af2e601ec3fe9f"
+  }
+}
