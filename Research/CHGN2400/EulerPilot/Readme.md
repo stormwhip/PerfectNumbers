@@ -1,0 +1,23 @@
+# Optional pilot: internal Euler position below the cube threshold
+
+This packet treats Euler **position**, not the ordinary order-three row in the [parent packet](../Readme.md). Let `q` be the Euler prime. In `(31,268)` restrict to the open exact first fiber `3229^102`; use `i=v31(q+1)` and `j=v3229(q+1)`. If `q|C=Φ103(3229)`, the [certificate](Certificate.json.gz) excludes its internal position whenever `(i,j)` dominates any certified anchor `(61,1)`, `(45,8)`, `(40,10)`, `(28,15)`, `(16,20)`, `(5,25)`, or `(1,27)` componentwise. Both target powers are present in each tested modulus. This is not a claim that the coordinate itself is impossible: an exterior linear Euler may still occur there. For `(13,612)`, the same packet excludes `q|Φ613(13)` whenever `v13(q+1)≥165`. Its 24 complete windows improve the [old internal cap](../../LiteratureBreakthrough2400/Thirteen.md#L3-L10) from 175 to **164**, i.e. 11 additional depths. Combined with the historical all-position high-exponent exclusion for `j≥160`, all Euler primes at `j≥165` are exterior and linear. The packet does not rule out those exterior primes.
+
+For each anchor `a,b`, the tested class is `q=1 mod 4ℓ`, `q=-1 mod M`, with `M=31^a·3229^b` and `s=4ℓM`. Euler primes are `1 mod 4`; a prime divisor of `Φ_ℓ(p)` has order `ℓ` modulo that prime, since `ℓ` is prime and `p≢1 mod ℓ`, ruling out the index exception. Therefore the indicated class is necessary. The powers are lower bounds, not assertions about the exact valuation of each residue. The checker proves the stronger integer statement that **no divisor >1** in the whole class divides the block, so never needs to certify a putative prime. It checks `s³<Z<s⁴` exactly. The parent [cold engine](../Verify.py) reconstructs disjoint direct and reciprocal ranges, including complement `1`, checks that the windows cover every progression index, and checks exact integer-lattice membership, strict shortness and exact root completeness. It never imports the optional discovery backend.
+
+## Novelty and scope
+
+* [Old cubic and small subcubic tables](../../UnifiedEvening2400/C/README.md#L11-L20) provide the named first comparisons; [the old `10^7 s³>C` table](../../UnifiedEvening2400/C/README.md#L41-L43) is stronger for C.
+* The strongest **named blanket C-region** for this comparison is the [old `2/7` lattice certificate](../../UnifiedEvening2400/Lattice/README.md#L7-L11) and its [coordinate checker](../../UnifiedEvening2400/Lattice/Root31.py#L5-L22): `i>=64`, `j>=28`, or `(412·31^i·3229^j)^7>C²`. The seven C anchors above, after taking their union and subtracting that full prior region, give **33 additional positive-positive C-position coordinates**. Compared with the earlier Euclidean subcube threshold this union gives 246, or 289 against the literal cube threshold, in both cases omitting `j>=28` (already excluded in [HigherReturn](../../LiteratureBreakthrough2400/HigherReturn.md#L1-L3)). These are nested comparison baselines, not additive gains.
+* The later [Dec02 high-height exclusions](../../Dec02Frontier2400/Readme.md#L21-L23) already remove all positively returning nonlinear exponents. This result restricts **linear Euler position**; the stronger integer statement applies independently of exponent. The exact coordinates in our C novelty band are far outside the size/multiplier ranges of the previously reported [upper linear scans](../../Dec02Frontier2400/NarrowWideGrid31Proof.md#L1-L20), whose final cutoff is around `10^581`. We do **not** claim an exhaustive audit against every historical filtering predicate. The [V22 fifth-power windows](../../ProofTreeV22/ResidualEuler.md#L26-L50) require `i=j=0` on `q+1`, so none of the new positions is part of those windows. Their `σ(q^5)` valuations must not be substituted for the `q+1` valuations used here.
+
+## Reproduce
+
+The [receipt](Certificate.json.gz) covers 232 windows (208 in C and 24 in root 13), has 982,515 bytes, and has SHA-256 `3613430e4707ca914e5482525eebe282296ae6d853e562299560cc2380c615f0`.
+
+```text
+python -I -S -B Research/CHGN2400/EulerPilot/VerifyEuler.py
+python -I -S -B Research/CHGN2400/EulerPilot/AuditNovelty.py
+python -I -S -B Research/CHGN2400/EulerPilot/TestEuler.py
+```
+
+[Discovery](DiscoverEuler.py) is optional and uses the same FLINT-assisted lattice proposal routine as [parent discovery](../Discover.py); exact checking does not require FLINT. Arguments are `BLOCK@i@j`, with a separate `--output` advised when experimenting. The negative tests reject an out-of-scope anchor, a prior-covered anchor, deleted reciprocal side, truncated coverage, and coefficient tampering. No full coordinate, key, or shard closes here.
