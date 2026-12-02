@@ -1,0 +1,93 @@
+{
+  "key": [
+    11,
+    6
+  ],
+  "prior_complete_fibers": 63,
+  "new_complete_fibers": [],
+  "updated_open_fibers": [
+    2,
+    4,
+    10,
+    12,
+    16,
+    18,
+    22,
+    24,
+    28,
+    30,
+    36,
+    40,
+    42,
+    46,
+    52,
+    58,
+    60,
+    66,
+    70,
+    78,
+    82,
+    96,
+    102,
+    106,
+    112,
+    130,
+    136,
+    148,
+    150,
+    156,
+    162,
+    166,
+    172,
+    178,
+    196
+  ],
+  "whole_key_closed": false,
+  "seconds": 1.234,
+  "results": [
+    {
+      "file": "F102Graft14.json",
+      "sha256": "f7d9e409bdc8bbf653e0afa695175d3ed04117a4551d5d904faed4373e246d0f",
+      "rows": [
+        [
+          11,
+          6
+        ],
+        [
+          45319,
+          102
+        ]
+      ],
+      "present": [],
+      "absent": [],
+      "status": "VERIFIED_EXACT_SUBDOMAIN",
+      "replay": {
+        "split": 1658573459428402793226019315820862080965941499,
+        "domain": [
+          2,
+          4,
+          6,
+          10,
+          12,
+          14,
+          16
+        ],
+        "size_tail": 33,
+        "aux_closed": 1,
+        "aux_floor_min": 2524,
+        "children": {
+          "14": {
+            "floor": 2465
+          }
+        },
+        "open": [
+          2,
+          4,
+          6,
+          10,
+          12
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "key": [
+    11,
+    6
+  ],
+  "prior_complete_fibers": 63,
+  "new_complete_fibers": [
+    30
+  ],
+  "updated_open_fibers": [
+    2,
+    4,
+    10,
+    12,
+    16,
+    18,
+    22,
+    24,
+    28,
+    36,
+    40,
+    42,
+    46,
+    52,
+    58,
+    60,
+    66,
+    70,
+    78,
+    82,
+    96,
+    102,
+    106,
+    112,
+    130,
+    136,
+    148,
+    150,
+    156,
+    162,
+    166,
+    172,
+    178,
+    196
+  ],
+  "whole_key_closed": false,
+  "seconds": 26.406,
+  "results": [
+    {
+      "file": "F30Complete.json",
+      "sha256": "bf407c21f474ac2f722ddda76ab1b19d8dc77544b1547a31a3aa5bedbee4a230",
+      "rows": [
+        [
+          11,
+          6
+        ],
+        [
+          45319,
+          30
+        ]
+      ],
+      "present": [],
+      "absent": [],
+      "status": "VERIFIED_COMPLETE_FIBER",
+      "replay": {
+        "split": 1928718128039960603501812665225321636474828371610490903,
+        "domain": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16
+        ],
+        "size_tail": 40,
+        "aux_closed": 0,
+        "aux_floor_min": null,
+        "children": {
+          "2": {
+            "floor": 2424
+          },
+          "4": {
+            "floor": 2416
+          },
+          "6": {
+            "floor": 2419
+          },
+          "8": {
+            "floor": 2400
+          },
+          "10": {
+            "floor": 2501
+          },
+          "12": {
+            "floor": 2434
+          },
+          "14": {
+            "floor": 2437
+          },
+          "16": {
+            "floor": 2426
+          }
+        },
+        "open": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# Remaining canonical `(11,6)` fibers
+
+There are 19 open values after the frozen 57, six Stage 1 additions, and 16 Stage 2 additions: `2,4,10,12,16,18,22,24,60,66,78,96,106,130,148,166,172,178,196`. This is first-fiber accounting, not whole-key closure. The [release index](Index.md) lists the published exact proof artifacts; the partial branches discussed below do not count as first-fiber exclusions.
+
+- Closest existing proved split `f24`: [certificate](F24Only6.json) and [cold replay](F24Only6Replay.json) close 6/7; only exponent 6 of the 49-digit pivot is unclosed. No-edge initial floor 953, exact discovery floor 2286 after 120 local graft rounds; global donor variants gave 2115/2124. This is a ~114-order residual in the best current *scout*, not an exclusion and not an impossibility theorem about the method. Splitting the smaller carried pivot reduces the highest part of its inner axis, but 16 inner values survive the first screen.
+- `f18` and `f22` are 5/7 each. At f18, outer k2 has an available three-value inner split; its smallest leaf was still low. Outer k8 has 57 inner values under the currently proved forced factors. At f22, the 286/479-digit composite residues at outer k4/k6 are useful targets for new factor discovery; current proved primes expose much larger secondary domains.
+- The f172 14-digit pivot has finite domain 13; the upper four are close enough to justify small grafts when resuming. A whole-fiber attempt should not infer ease for lower values merely from those upper-tail estimates.
+- An efficient future experiment is to checkpoint the local search (`roots`, `edges`, certificates, minimizing witness state) and separate discovery work from cold replay. The existing formal verifier need not be changed to do this.

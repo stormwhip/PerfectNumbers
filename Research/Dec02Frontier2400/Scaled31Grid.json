@@ -1,0 +1,24 @@
+{
+  "base": 4001,
+  "new_cutoff": "8*10^582",
+  "mass_change": 0,
+  "shortened": 0,
+  "window_shift": 3,
+  "overlap": 3,
+  "delta": 0,
+  "newly": [
+    [
+      181,
+      88
+    ],
+    [
+      221,
+      71
+    ],
+    [
+      261,
+      54
+    ]
+  ],
+  "open_positive_after": 23981
+}

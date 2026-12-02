@@ -1,0 +1,543 @@
+{
+  "records": [
+    {
+      "key": [
+        13,
+        4
+      ],
+      "domain": 122,
+      "raw_tail": 534,
+      "old_complete": 28,
+      "new_complete": [
+        85,
+        102,
+        128,
+        142,
+        148,
+        185,
+        186,
+        196,
+        226,
+        228,
+        240
+      ],
+      "total_complete": 39,
+      "remaining": [
+        1,
+        2,
+        5,
+        10,
+        12,
+        16,
+        18,
+        21,
+        22,
+        25,
+        28,
+        30,
+        32,
+        33,
+        36,
+        37,
+        38,
+        40,
+        42,
+        45,
+        46,
+        50,
+        52,
+        56,
+        57,
+        58,
+        60,
+        61,
+        65,
+        66,
+        68,
+        70,
+        72,
+        73,
+        77,
+        78,
+        81,
+        82,
+        86,
+        88,
+        92,
+        93,
+        96,
+        100,
+        101,
+        105,
+        106,
+        108,
+        110,
+        112,
+        117,
+        120,
+        121,
+        122,
+        126,
+        130,
+        133,
+        136,
+        137,
+        138,
+        140,
+        141,
+        145,
+        150,
+        156,
+        158,
+        162,
+        165,
+        166,
+        168,
+        172,
+        177,
+        178,
+        180,
+        182,
+        190,
+        192,
+        198,
+        210,
+        212,
+        218,
+        222,
+        238
+      ],
+      "proofs": {
+        "85": {
+          "floor": 2549,
+          "roots": 1,
+          "largest_root_digits": 162
+        },
+        "102": {
+          "floor": 2914,
+          "roots": 1,
+          "largest_root_digits": 406
+        },
+        "128": {
+          "floor": 2935,
+          "roots": 1,
+          "largest_root_digits": 162
+        },
+        "142": {
+          "floor": 2524,
+          "roots": 2,
+          "largest_root_digits": 40
+        },
+        "148": {
+          "floor": 3105,
+          "roots": 1,
+          "largest_root_digits": 629
+        },
+        "185": {
+          "floor": 2511,
+          "roots": 3,
+          "largest_root_digits": 80
+        },
+        "186": {
+          "floor": 2593,
+          "roots": 1,
+          "largest_root_digits": 40
+        },
+        "196": {
+          "floor": 3323,
+          "roots": 1,
+          "largest_root_digits": 842
+        },
+        "226": {
+          "floor": 2455,
+          "roots": 2,
+          "largest_root_digits": 33
+        },
+        "228": {
+          "floor": 2420,
+          "roots": 3,
+          "largest_root_digits": 39
+        },
+        "240": {
+          "floor": 3485,
+          "roots": 1,
+          "largest_root_digits": 1075
+        }
+      },
+      "ecpp_subjects": 13,
+      "full_key": false,
+      "file": "FiberPacket-13x4.json.gz",
+      "sha256": "2890a70b7edaf7369ec005bc09f5ef4e8c1469638a33985a747badb568997a66"
+    },
+    {
+      "key": [
+        11,
+        4
+      ],
+      "domain": 211,
+      "raw_tail": 683,
+      "old_complete": 42,
+      "new_complete": [
+        105,
+        108,
+        121,
+        129,
+        137,
+        144,
+        145,
+        149,
+        152,
+        157,
+        158,
+        173,
+        182,
+        185,
+        193,
+        194,
+        205,
+        206,
+        208,
+        217,
+        218,
+        220,
+        221,
+        222,
+        224,
+        232,
+        238,
+        240,
+        242,
+        249,
+        253,
+        257,
+        260,
+        285,
+        297,
+        312
+      ],
+      "total_complete": 78,
+      "remaining": [
+        1,
+        2,
+        4,
+        5,
+        8,
+        9,
+        10,
+        12,
+        14,
+        16,
+        18,
+        21,
+        22,
+        24,
+        25,
+        26,
+        28,
+        29,
+        30,
+        32,
+        33,
+        36,
+        37,
+        38,
+        40,
+        42,
+        44,
+        45,
+        46,
+        49,
+        50,
+        52,
+        54,
+        56,
+        57,
+        58,
+        60,
+        61,
+        64,
+        65,
+        66,
+        68,
+        70,
+        72,
+        73,
+        74,
+        77,
+        78,
+        80,
+        81,
+        82,
+        84,
+        85,
+        86,
+        88,
+        92,
+        93,
+        94,
+        96,
+        98,
+        100,
+        101,
+        102,
+        106,
+        109,
+        110,
+        112,
+        113,
+        114,
+        116,
+        117,
+        120,
+        122,
+        124,
+        126,
+        128,
+        130,
+        133,
+        134,
+        136,
+        138,
+        140,
+        141,
+        142,
+        148,
+        150,
+        154,
+        156,
+        162,
+        164,
+        165,
+        166,
+        168,
+        169,
+        170,
+        172,
+        176,
+        177,
+        178,
+        180,
+        184,
+        186,
+        190,
+        192,
+        196,
+        198,
+        200,
+        201,
+        210,
+        212,
+        213,
+        214,
+        225,
+        226,
+        228,
+        236,
+        241,
+        246,
+        250,
+        252,
+        256,
+        261,
+        262,
+        266,
+        268,
+        270,
+        273,
+        276,
+        280,
+        282,
+        292,
+        306,
+        310
+      ],
+      "proofs": {
+        "105": {
+          "floor": 2478,
+          "roots": 4,
+          "largest_root_digits": 155
+        },
+        "108": {
+          "floor": 2839,
+          "roots": 1,
+          "largest_root_digits": 324
+        },
+        "121": {
+          "floor": 2593,
+          "roots": 2,
+          "largest_root_digits": 200
+        },
+        "129": {
+          "floor": 2449,
+          "roots": 6,
+          "largest_root_digits": 102
+        },
+        "137": {
+          "floor": 2579,
+          "roots": 3,
+          "largest_root_digits": 143
+        },
+        "144": {
+          "floor": 2463,
+          "roots": 4,
+          "largest_root_digits": 353
+        },
+        "145": {
+          "floor": 2632,
+          "roots": 1,
+          "largest_root_digits": 231
+        },
+        "149": {
+          "floor": 2420,
+          "roots": 8,
+          "largest_root_digits": 127
+        },
+        "152": {
+          "floor": 2476,
+          "roots": 5,
+          "largest_root_digits": 271
+        },
+        "157": {
+          "floor": 2604,
+          "roots": 1,
+          "largest_root_digits": 215
+        },
+        "158": {
+          "floor": 2409,
+          "roots": 5,
+          "largest_root_digits": 118
+        },
+        "173": {
+          "floor": 2428,
+          "roots": 1,
+          "largest_root_digits": 174
+        },
+        "182": {
+          "floor": 2726,
+          "roots": 2,
+          "largest_root_digits": 367
+        },
+        "185": {
+          "floor": 2490,
+          "roots": 6,
+          "largest_root_digits": 70
+        },
+        "193": {
+          "floor": 3425,
+          "roots": 1,
+          "largest_root_digits": 296
+        },
+        "194": {
+          "floor": 2404,
+          "roots": 5,
+          "largest_root_digits": 102
+        },
+        "205": {
+          "floor": 2453,
+          "roots": 4,
+          "largest_root_digits": 253
+        },
+        "206": {
+          "floor": 2407,
+          "roots": 10,
+          "largest_root_digits": 134
+        },
+        "208": {
+          "floor": 2433,
+          "roots": 3,
+          "largest_root_digits": 632
+        },
+        "217": {
+          "floor": 3603,
+          "roots": 1,
+          "largest_root_digits": 324
+        },
+        "218": {
+          "floor": 2539,
+          "roots": 3,
+          "largest_root_digits": 457
+        },
+        "220": {
+          "floor": 2502,
+          "roots": 2,
+          "largest_root_digits": 667
+        },
+        "221": {
+          "floor": 2408,
+          "roots": 8,
+          "largest_root_digits": 115
+        },
+        "222": {
+          "floor": 3221,
+          "roots": 1,
+          "largest_root_digits": 741
+        },
+        "224": {
+          "floor": 2401,
+          "roots": 11,
+          "largest_root_digits": 127
+        },
+        "232": {
+          "floor": 2416,
+          "roots": 1,
+          "largest_root_digits": 784
+        },
+        "238": {
+          "floor": 3278,
+          "roots": 1,
+          "largest_root_digits": 797
+        },
+        "240": {
+          "floor": 2530,
+          "roots": 1,
+          "largest_root_digits": 842
+        },
+        "242": {
+          "floor": 2451,
+          "roots": 2,
+          "largest_root_digits": 561
+        },
+        "249": {
+          "floor": 2793,
+          "roots": 1,
+          "largest_root_digits": 348
+        },
+        "253": {
+          "floor": 2948,
+          "roots": 1,
+          "largest_root_digits": 390
+        },
+        "257": {
+          "floor": 2566,
+          "roots": 1,
+          "largest_root_digits": 109
+        },
+        "260": {
+          "floor": 3039,
+          "roots": 1,
+          "largest_root_digits": 174
+        },
+        "285": {
+          "floor": 2410,
+          "roots": 2,
+          "largest_root_digits": 43
+        },
+        "297": {
+          "floor": 2494,
+          "roots": 2,
+          "largest_root_digits": 39
+        },
+        "312": {
+          "floor": 3264,
+          "roots": 1,
+          "largest_root_digits": 1072
+        }
+      },
+      "ecpp_subjects": 72,
+      "full_key": false,
+      "file": "FiberPacket-11x4.json.gz",
+      "sha256": "8ca9b08fbb470bf5ec537a48a96724ff3a938ac762bb71684892dca5510c4086"
+    }
+  ],
+  "seconds": 1218.235
+}

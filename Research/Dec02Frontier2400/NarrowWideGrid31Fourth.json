@@ -1,0 +1,98 @@
+{
+  "band_defined_at_exponent": 583,
+  "exponent": 581,
+  "factor": 5,
+  "retained_positive": 23920,
+  "rows": [
+    {
+      "fermat_survivors": 970,
+      "ij": [
+        148,
+        101
+      ],
+      "kmax": 1821951,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 654,
+      "ij": [
+        174,
+        90
+      ],
+      "kmax": 1215853,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 760,
+      "ij": [
+        181,
+        87
+      ],
+      "kmax": 1487830,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 954,
+      "ij": [
+        188,
+        84
+      ],
+      "kmax": 1820647,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 647,
+      "ij": [
+        214,
+        73
+      ],
+      "kmax": 1214983,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 831,
+      "ij": [
+        221,
+        70
+      ],
+      "kmax": 1486765,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 972,
+      "ij": [
+        228,
+        67
+      ],
+      "kmax": 1819343,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 663,
+      "ij": [
+        254,
+        56
+      ],
+      "kmax": 1214113,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 804,
+      "ij": [
+        261,
+        53
+      ],
+      "kmax": 1485701,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 953,
+      "ij": [
+        268,
+        50
+      ],
+      "kmax": 1818041,
+      "status": "excluded"
+    }
+  ]
+}
