@@ -1,0 +1,14 @@
+# Read-only exact-state V22 DAG benchmark
+
+**VERIFIED_EXPERIMENT, not a new closure verifier.** [ExactDag](ExactDag.py) imports each existing proof through the native [V22 verifier](../ProofTreeV22/Verify.py) with the exact seed and optional offline prime registry. No native acceptance rule is copied, bypassed, or memoized. A profiling hook observes the current native recursive visitor and checks line sequence, operator counts and per-tree OPEN/PROVED parity before committing any graph records. If visitor internals change, the adapter may need updating; it is deliberately not a production verifier interface. Run with `-I -S -B` and without `-O` or profiling.
+
+A node key is `(size bound, exact valuations, explicit present set, explicit ban set)`, with the native representation and Python equality, not a truncated hash or a projection. A proof alternative is the checked row plus its complete ordered child-key list. Branch rules increase `2·len(exact) + len(present) + len(ban)` strictly (a split may remove at most one present marker), so the index can fold alternatives in descending rank: OR across alternative rules; AND across the required children of one rule. A native terminal is a zero-child alternative; an `open` record is never such a witness. A graph-supported open key is only diagnostic. Artifact emission, search shortcuts, cross-state implication, import persistence, and ledger updates are all out of scope. Duplicate imports neither increase the distinct proved root count nor create closures. Actual arithmetic and proof limits are still enforced separately on every tree import.
+
+## Reproduce
+
+```sh
+python -I -S -B Research/ProofDag2400/TestExactDag.py
+python -I -S -B Research/ProofDag2400/ExactDag.py --root710 --pair Research/ProofTreeV22/Certificates/Seven4222H166Seed.txt Research/ProofTreeV22/Certificates/Seven4222H166.txt --pair Research/ProofTreeV22/Certificates/Seven4222H166Seed.txt Research/ProofTreeV22/Certificates/Seven4222H166.txt
+```
+
+The first sample uses all available [Root710](../Dec04Frontier2400/Root710/VerifyFibers.py) certified V22 trees and two repetitions of a [2,088-node archived V22 proof](../ProofTreeV22/Certificates/Seven4222H166.txt). An extended local benchmark also imported the two partial Root724 work trees for `f=2,16` (when available, pass their own `--pair SEED TREE` arguments). They remain `OPEN`. Across all 22 imports, there were **54,114 node occurrences / 52,026 unique exact states**; the difference is exactly the deliberately repeated 2,088-node proof. There were 15,224 open occurrences and 15,224 distinct exact open states. The fold supported exactly the 19 distinct roots already proved by their input trees and no open key. The absence of natural duplicates in this sample says nothing about deeper or differently ordered searches.
