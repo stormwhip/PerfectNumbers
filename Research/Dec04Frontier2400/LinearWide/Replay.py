@@ -1,0 +1,69 @@
+"""Replay disjoint complete double-positive windows at the strict 10^578 cap."""
+import argparse
+from concurrent.futures import ProcessPoolExecutor
+from functools import partial
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+
+HERE=Path(__file__).resolve().parent
+H=HERE.parents[1]/'Dec02Frontier2400'
+sys.path.insert(0,str(H))
+from VerifyNarrowWideGrid import check, P, S, MIN
+
+Q=10**578
+BEFORE=10**583-1
+BANDS=((300_000_000,1_000_000_000,13),(1_000_000_000,3_000_000_000,18),
+       (3_000_000_000,10_000_000_000,18),(10_000_000_000,30_000_000_000,16))
+PREVIOUS=[H/'Wider583Coverage.json',H/'NarrowWideGrid31.json',*(H/f'NarrowWideGrid31{s}.json' for s in ('Third','Fourth','Fifth','Sixth','Seventh','Eighth'))]
+
+
+def prior():
+    old=set(); pins={}
+    for p, n in zip(PREVIOUS,(66,30,21,10,9,15,9,6),strict=True):
+        raw=p.read_bytes().replace(b'\r\n',b'\n')
+        rows=json.loads(raw)['rows']
+        found={tuple(r['ij']) for r in rows if r['status']=='excluded'}
+        if len(rows)!=n or len(found)!=n or old&found:
+            raise ValueError(f'invalid historical domain: {p.name}')
+        old.update(found)
+        pins[p.name]=sha256(raw).hexdigest()
+    return old,pins
+
+
+def census(lo,hi):
+    return [(i,j) for i in range(1,269) for j in range(1,102)
+            if (m:=P**i*S**j) and MIN<=2*m-1 and
+            (4*lo+2)*m-1<=BEFORE<(4*hi+2)*m-1 and
+            (4*4001+2)*m-1<=Q-1]
+
+
+def main():
+    if not __debug__:raise SystemExit('Assertions required')
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--scanner',type=Path,help='optional source-built GMP full modular prefilter')
+    ap.add_argument('--workers',type=int,choices=range(1,13),default=3)
+    ap.add_argument('--record',type=Path)
+    ap.add_argument('--band',choices=range(1,len(BANDS)+1),type=int,default=1)
+    a=ap.parse_args()
+    old,pins=prior(); lo,hi,count=BANDS[a.band-1]
+    c=census(lo,hi)
+    if len(c)!=count or set(c)&old:raise ValueError('historical overlap or wrong exact domain')
+    scanner=str(a.scanner.resolve(strict=True)) if a.scanner else None
+    with ProcessPoolExecutor(max_workers=a.workers) as pool:
+        rows=[]
+        for row in pool.map(partial(check,binary=scanner,Q=Q),c):
+            rows.append(row)
+            print(row,flush=True)
+    report=dict(factor=1,exponent=578,historicalHalfIndex=[lo,hi],historicalNormalizedHashes=pins,
+                rows=rows)
+    if a.record:
+        with a.record.open('x',encoding='utf-8',newline='\n') as fp:
+            json.dump(report,fp,indent=2,sort_keys=True);fp.write('\n')
+    elif report!=json.loads((HERE/f'Band{a.band}.json').read_bytes()):
+        raise ValueError('cold arithmetic or historical pins differ')
+    print('PASS',len(rows),'entire double-positive coordinate windows in band',a.band,flush=True)
+
+
+if __name__=='__main__':main()

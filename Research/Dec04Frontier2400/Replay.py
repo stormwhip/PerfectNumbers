@@ -53,6 +53,9 @@ EXTENDED = [
     (PREFIX+'HighBlocks/VerifyMixedReserve.py',),
     (PREFIX+'HighBlocks/InternalFifth/Verify.py',),
     (PREFIX+'HighBlocks/InternalLinear/Verify.py',),
+    (PREFIX+'HighBlocks/ExteriorLinear/Verify.py',),
+    (PREFIX+'LinearWide/Test.py',),
+    (PREFIX+'LinearWide/Union.py',),
     (PREFIX+'NearOrigin31.py',PREFIX+'NearOrigin31.json.gz'),
     (PREFIX+'NearOriginForest.py',),
     (PREFIX+'NearOriginMultiplicity.py',),
@@ -76,11 +79,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--extended',action='store_true')
     ap.add_argument('--outer-band',action='store_true',help='also replay all 18 complete exterior origin bands (long)')
+    ap.add_argument('--linear-wide',action='store_true',help='also replay all four linear wide bands in pure Python (long)')
     ap.add_argument('--verbose',action='store_true',help='include full JSON receipts in the output')
     args = ap.parse_args()
     programs = CORE + (EXTENDED if args.extended else [])
     if args.outer_band:
         programs += [('Research/ExactPricing2400/OuterBand/VerifyBand.py','--complete')]
+    if args.linear_wide:
+        programs += [(PREFIX+'LinearWide/Replay.py','--band',str(k)) for k in range(1,5)]
     clock = monotonic()
     for program in programs:
         start = monotonic()
