@@ -194,7 +194,7 @@ def main():
     if args.linear_wide:
         programs += [(PREFIX+'LinearWide/Replay.py','--band',str(k)) for k in range(1,15)]
     if args.compose_euler36:
-        programs += [(PREFIX+'Euler36193/ComposeCap.py',)]
+        programs += [(PREFIX+'Euler36181/ComposeCap.py','--both')]
     if args.lower_euler_cap:
         programs += [('Research/ExactPricing2400/LinearPilot/OddCompletion.py','--fast',str(args.lower_euler_cap.resolve(strict=True)),
                       '--factor','5','--exponent','574','--budget','75',
