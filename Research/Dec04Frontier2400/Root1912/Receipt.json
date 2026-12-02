@@ -112,6 +112,31 @@
     146
   ],
   "excluded": [
+    1,
+    5,
+    9,
+    13,
+    17,
+    21,
+    25,
+    29,
+    33,
+    37,
+    41,
+    45,
+    49,
+    53,
+    57,
+    61,
+    65,
+    69,
+    73,
+    77,
+    81,
+    85,
+    89,
+    93,
+    97,
     101,
     102,
     104,
@@ -158,6 +183,181 @@
   ],
   "pivot": 133338869,
   "proofs": {
+    "1": {
+      "leaves": 1,
+      "ops": {
+        "minover": 1
+      },
+      "sha256": "5a3a3b1364f3d3fdc7779eae7807345aa1859b4f41a6ed3cd7800faa26b31654"
+    },
+    "5": {
+      "leaves": 1,
+      "ops": {
+        "minover": 1
+      },
+      "sha256": "5a3a3b1364f3d3fdc7779eae7807345aa1859b4f41a6ed3cd7800faa26b31654"
+    },
+    "9": {
+      "leaves": 1,
+      "ops": {
+        "minover": 1
+      },
+      "sha256": "5a3a3b1364f3d3fdc7779eae7807345aa1859b4f41a6ed3cd7800faa26b31654"
+    },
+    "13": {
+      "leaves": 1,
+      "ops": {
+        "minover": 1
+      },
+      "sha256": "5a3a3b1364f3d3fdc7779eae7807345aa1859b4f41a6ed3cd7800faa26b31654"
+    },
+    "17": {
+      "leaves": 1,
+      "ops": {
+        "minover": 1
+      },
+      "sha256": "5a3a3b1364f3d3fdc7779eae7807345aa1859b4f41a6ed3cd7800faa26b31654"
+    },
+    "21": {
+      "leaves": 1,
+      "ops": {
+        "minover": 1
+      },
+      "sha256": "5a3a3b1364f3d3fdc7779eae7807345aa1859b4f41a6ed3cd7800faa26b31654"
+    },
+    "25": {
+      "leaves": 1,
+      "ops": {
+        "minover": 1
+      },
+      "sha256": "5a3a3b1364f3d3fdc7779eae7807345aa1859b4f41a6ed3cd7800faa26b31654"
+    },
+    "29": {
+      "leaves": 1,
+      "ops": {
+        "minover": 1
+      },
+      "sha256": "5a3a3b1364f3d3fdc7779eae7807345aa1859b4f41a6ed3cd7800faa26b31654"
+    },
+    "33": {
+      "leaves": 1,
+      "ops": {
+        "minover": 1
+      },
+      "sha256": "5a3a3b1364f3d3fdc7779eae7807345aa1859b4f41a6ed3cd7800faa26b31654"
+    },
+    "37": {
+      "leaves": 1,
+      "ops": {
+        "minover": 1
+      },
+      "sha256": "5a3a3b1364f3d3fdc7779eae7807345aa1859b4f41a6ed3cd7800faa26b31654"
+    },
+    "41": {
+      "leaves": 1,
+      "ops": {
+        "minover": 1
+      },
+      "sha256": "5a3a3b1364f3d3fdc7779eae7807345aa1859b4f41a6ed3cd7800faa26b31654"
+    },
+    "45": {
+      "leaves": 1,
+      "ops": {
+        "minover": 1
+      },
+      "sha256": "5a3a3b1364f3d3fdc7779eae7807345aa1859b4f41a6ed3cd7800faa26b31654"
+    },
+    "49": {
+      "leaves": 1,
+      "ops": {
+        "minover": 1
+      },
+      "sha256": "5a3a3b1364f3d3fdc7779eae7807345aa1859b4f41a6ed3cd7800faa26b31654"
+    },
+    "53": {
+      "leaves": 1,
+      "ops": {
+        "minover": 1
+      },
+      "sha256": "5a3a3b1364f3d3fdc7779eae7807345aa1859b4f41a6ed3cd7800faa26b31654"
+    },
+    "57": {
+      "leaves": 1,
+      "ops": {
+        "minover": 1
+      },
+      "sha256": "5a3a3b1364f3d3fdc7779eae7807345aa1859b4f41a6ed3cd7800faa26b31654"
+    },
+    "61": {
+      "leaves": 1,
+      "ops": {
+        "lte-reserve-parity": 1
+      },
+      "sha256": "956528f5c000113c0a807c597d55559fa0cb97b89e1fe2bc6ec8187253fcdca7"
+    },
+    "65": {
+      "leaves": 1,
+      "ops": {
+        "lte-reserve-parity": 1
+      },
+      "sha256": "956528f5c000113c0a807c597d55559fa0cb97b89e1fe2bc6ec8187253fcdca7"
+    },
+    "69": {
+      "leaves": 1,
+      "ops": {
+        "lte-reserve-parity": 1
+      },
+      "sha256": "956528f5c000113c0a807c597d55559fa0cb97b89e1fe2bc6ec8187253fcdca7"
+    },
+    "73": {
+      "leaves": 1,
+      "ops": {
+        "lte-reserve-parity": 1
+      },
+      "sha256": "956528f5c000113c0a807c597d55559fa0cb97b89e1fe2bc6ec8187253fcdca7"
+    },
+    "77": {
+      "leaves": 1,
+      "ops": {
+        "lte-reserve-parity": 1
+      },
+      "sha256": "956528f5c000113c0a807c597d55559fa0cb97b89e1fe2bc6ec8187253fcdca7"
+    },
+    "81": {
+      "leaves": 1,
+      "ops": {
+        "lte-reserve-parity": 1
+      },
+      "sha256": "956528f5c000113c0a807c597d55559fa0cb97b89e1fe2bc6ec8187253fcdca7"
+    },
+    "85": {
+      "leaves": 1,
+      "ops": {
+        "lte-reserve-parity": 1
+      },
+      "sha256": "956528f5c000113c0a807c597d55559fa0cb97b89e1fe2bc6ec8187253fcdca7"
+    },
+    "89": {
+      "leaves": 1,
+      "ops": {
+        "lte-reserve-parity": 1
+      },
+      "sha256": "956528f5c000113c0a807c597d55559fa0cb97b89e1fe2bc6ec8187253fcdca7"
+    },
+    "93": {
+      "leaves": 1,
+      "ops": {
+        "lte-reserve-parity": 1
+      },
+      "sha256": "956528f5c000113c0a807c597d55559fa0cb97b89e1fe2bc6ec8187253fcdca7"
+    },
+    "97": {
+      "leaves": 1,
+      "ops": {
+        "lte-reserve-parity": 1
+      },
+      "sha256": "956528f5c000113c0a807c597d55559fa0cb97b89e1fe2bc6ec8187253fcdca7"
+    },
     "101": {
       "leaves": 1,
       "ops": {
@@ -416,79 +616,54 @@
   },
   "rawTail": 293,
   "residual": [
-    1,
     2,
     4,
-    5,
     6,
     8,
-    9,
     10,
     12,
-    13,
     14,
     16,
-    17,
     18,
     20,
-    21,
     22,
     24,
-    25,
     26,
     28,
-    29,
     30,
     32,
-    33,
     34,
     36,
-    37,
     38,
     40,
-    41,
     42,
     44,
-    45,
     46,
     48,
-    49,
     50,
     52,
-    53,
     54,
     56,
-    57,
     58,
     60,
-    61,
     62,
     64,
-    65,
     66,
     68,
-    69,
     70,
     72,
-    73,
     74,
     76,
-    77,
     78,
     80,
-    81,
     82,
     84,
-    85,
     86,
     88,
-    89,
     90,
     92,
-    93,
     94,
     96,
-    97,
     98,
     100
   ]
