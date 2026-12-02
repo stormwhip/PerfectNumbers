@@ -72,5 +72,7 @@
     "samples": [
       {"source": "Research/FlashOvernight2400/Results.json", "at": ["Targets", "19,46", "after", "openCells"]}
     ]
-  }
+  },
+  {"key":[7,12],"label":"新展开域子格","unit":"格","total":711,"scope":"新展开的 18 个父前缀内，冻结时尚余的 711 格","method":"有序分支与整数量价复验","proof":"Research/ProofTreeV22/Acceptance.md","samples":[{"source":"Research/ProofTreeV22/Results.json","at":["source_residual_cells_after"]}]},
+  {"key":[19,46],"label":"q¹⁰ 子格","unit":"格","total":1534,"scope":"首枢轴赋值 10 的 1,534 个精确子格","method":"整数下界、联合赋值与独立复验","proof":"Research/ProofTreeV22/Acceptance.md","samples":[{"source":"Research/Dec02Frontier2400/NineteenDomains/Q10RowCoverage.json","at":["remaining_count"]},{"source":"Research/ProofTreeV22/Results.json","at":["q46_residual_cells_after"]}]}
 ]

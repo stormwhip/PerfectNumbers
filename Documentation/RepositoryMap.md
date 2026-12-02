@@ -1,5 +1,9 @@
 # PerfectNumbers 仓库目录与文件职责
 
+## ProofTreeV22 与当前分片账本
+
+[ProofTreeV22](../Research/ProofTreeV22/Readme.md) 提供搜索引擎与执行示例。[验收说明](../Research/ProofTreeV22/Acceptance.md) 给出离线复验命令和历史去重依据，[分项结果](../Research/ProofTreeV22/Results.json) 记录各条件域。最新整键、分片对应关系见 [PR #30 的主线账本](../StudyDec02/Key11x16/OpenFrontier.json)。
+
 ## PR #24 研究证据
 
 [研究报告](../Research/GeminiMorning2400/Proof.md) · [结果](../Research/GeminiMorning2400/Results.json) · [前沿](../Research/GeminiMorning2400/OpenFrontier.json) · [统一复验](../Research/GeminiMorning2400/Verify.py)。证书与前序研究依赖保留在原路径。
