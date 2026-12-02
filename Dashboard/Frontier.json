@@ -4,9 +4,10 @@
     "scope": "强制素数 45319 的 98 个活纤维",
     "method": "单纤维证书、分裂枢轴与素性证书",
     "task": "逐条排除尚存的活纤维。",
-    "proof": "Research/GeminiMorning2400/Proof.md",
+    "proof": "StudyDec02/Readme.md",
     "samples": [
-      {"source": "Research/GeminiMorning2400/Results.json", "at": ["results", "(11,6)", "remaining_after"]}
+      {"source": "Research/GeminiMorning2400/Results.json", "at": ["results", "(11,6)", "remaining_after"]},
+      {"source": "StudyDec02/F24/Manifest.json", "at": ["remaining_firsts"], "count_list": true}
     ]
   },
   {
