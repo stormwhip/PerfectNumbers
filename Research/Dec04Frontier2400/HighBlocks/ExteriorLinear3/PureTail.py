@@ -35,6 +35,26 @@ def unique(pairs):
     return out
 
 
+@cache
+def satellite_net(t,e):
+    # The standard shortcut is pinned to owners with nondeficient net price.
+    # The one deficient small owner below is priced without that assertion.
+    if t!=6287:return net(t,e)[0]
+    from VerifyJoint import sigma_valuation
+    best=None
+    assert 3**5099>B
+    for k in range(max(2,2*((e+1)//2)),5099,2):
+        power=t**k
+        if power>B:break
+        sigma=(power*t-1)//(t-1)
+        if gcd(sigma,BAN)>1:continue
+        m=P**sigma_valuation(P,t,k)*S**sigma_valuation(S,t,k)
+        cost=Fraction(power**20,m**39)
+        best=cost if best is None else min(cost,best)
+    assert best is not None and 0<best<1
+    return best
+
+
 def run(data, lower=Q, upper=None, expected=(255,5)):
     assert data.keys()=={'rows','cert','residual'}
     for row in data['rows']:
@@ -57,7 +77,10 @@ def run(data, lower=Q, upper=None, expected=(255,5)):
                    and gcd(pow(a,(n-1)//t,n)-1,n)==1 for t,e,a in cert)
         return True
     records=unique([((r,h,q),t) for r,h,q,t in data['rows']])
-    assert 2*lower**2>W
+    if 2*lower**2<=W:
+        from Cofactor import caps
+        composite,_,nonpure=caps()
+        assert lower>=10**24 and lower>nonpure and lower>max(z for _,_,z in composite)
     small=unique([((r,h,q),v) for r,h,q,v in data['residual']])
     full=set(); trial=0; decided=0; checked_small=set()
     for h,d,lo,hi in windows(lower):
@@ -78,7 +101,7 @@ def run(data, lower=Q, upper=None, expected=(255,5)):
                 assert prod(u**e for u,e in atoms)==(q+1)//2
                 # These children are small: drop the entire leave-one-out premium,
                 # rather than counting their costs as a second price.
-                c=prod((net(u,e)[0] for u,e in atoms),start=Fraction(1))
+                c=prod((satellite_net(u,e) for u,e in atoms),start=Fraction(1))
                 assert F*(q*r**h)**40*c.numerator**2>H*c.denominator**2*10**1200
                 continue
             assert t>10**8 and t not in (q,r) and gcd(t,D*X*BAN)==1 and prime(t)
