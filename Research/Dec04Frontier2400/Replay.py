@@ -188,6 +188,7 @@ EXTENDED = [
     ('Research/ExactPricing2400/LinearPilot/PowerResidueJoin.py',),
     ('Research/ExactPricing2400/LinearPilot/PowerCutoff544.py','--compare',
      'Research/ExactPricing2400/LinearPilot/Budget136Q544Power.json'),
+    (PREFIX+'LinearWide/Projected544.py',),
     ('Research/ExactPricing2400/TestCore.py',),
     ('Research/ExactPricing2400/Verify.py',),
 ]
