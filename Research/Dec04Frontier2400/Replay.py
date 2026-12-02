@@ -1,4 +1,4 @@
-"""Run the scoped cold suites for this research increment (stdlib only).
+"""Run the scoped cold suites for this research increment (stdlib by default).
 
 Longer exact arithmetic is opt-in with --extended. This does not replay all
 historical shard proofs or rerun the inherited 1/8 capacity computation.
@@ -142,7 +142,8 @@ def main():
     ap.add_argument('--extended',action='store_true')
     ap.add_argument('--outer-band',action='store_true',help='also replay all 18 complete exterior origin bands (long)')
     ap.add_argument('--linear-wide',action='store_true',help='also replay all sixteen linear wide bands in pure Python (long)')
-    ap.add_argument('--lower-euler-cap',action='store_true',help='also replay the 5*10^574 strict cutoff in pure Python (long)')
+    ap.add_argument('--lower-euler-cap',type=Path,metavar='CPP_JOIN',
+                    help='also replay the intermediate 5*10^574 cutoff using the source-built C++ join (long)')
     ap.add_argument('--compose-euler36',action='store_true',help='compose the h102/h108 conditional Euler-exponent cap (long)')
     ap.add_argument('--verbose',action='store_true',help='include full JSON receipts in the output')
     args = ap.parse_args()
@@ -154,7 +155,8 @@ def main():
     if args.compose_euler36:
         programs += [(PREFIX+'Euler36201/ComposeCap.py','--independent-q457')]
     if args.lower_euler_cap:
-        programs += [('Research/ExactPricing2400/LinearPilot/OddCompletion.py','--factor','5','--exponent','574','--budget','75',
+        programs += [('Research/ExactPricing2400/LinearPilot/OddCompletion.py','--fast',str(args.lower_euler_cap.resolve(strict=True)),
+                      '--factor','5','--exponent','574','--budget','75',
                       '--compare','Research/ExactPricing2400/LinearPilot/Budget75Q5e574.json')]
     clock = monotonic()
     for program in programs:
