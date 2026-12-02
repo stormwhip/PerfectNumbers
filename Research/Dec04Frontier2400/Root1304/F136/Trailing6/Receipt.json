@@ -1,0 +1,34 @@
+{
+  "key": [
+    13,
+    4
+  ],
+  "first": 136,
+  "excluded_exact_exponent": 6,
+  "inherited_sha256": "ce4db79e9c893f6227a2136424b2f48d908a0cb3184e9dc167b1f898730faa7f",
+  "packet_sha256": "34872e3845f80fc80f3ed9dc739d73bb117bddfffabe7fb6350d5dc38faca8ce",
+  "certified_sigma_factors": [
+    197,
+    211
+  ],
+  "untreated_quotient_digits": 153,
+  "roots": [
+    197,
+    211,
+    1097,
+    3320566819,
+    92415556026500867
+  ],
+  "eligible_euler_among_roots": [
+    1097
+  ],
+  "owners": 216,
+  "ecpp_subjects": 41,
+  "floor": 2406,
+  "remaining": [],
+  "new_complete": [
+    136
+  ],
+  "key_closed": false,
+  "shards_claimed": 0
+}
