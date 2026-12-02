@@ -22,6 +22,7 @@ CORE = [
     ('Research/CHGN2400/Followup/VerifySparse.py',),
     ('Research/CHGN2400/Followup/TestRepeated.py',),
     (PREFIX+'Tests.py',),
+    (PREFIX+'Root1902/Run.py',),
     (PREFIX+'Root1904/Replay.py',),
     (PREFIX+'Root1906/Run.py',),
     (PREFIX+'Root1908/Run.py',),
