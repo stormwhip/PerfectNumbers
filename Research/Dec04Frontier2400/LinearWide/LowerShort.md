@@ -6,6 +6,13 @@ Write `L=XAC`, and let `F=max(1+max(A,C),6001,1+floor_sqrt(floor(3B/(2L))))` for
 
 For all positive `i,j`, use `m=31^i·3229^j`; the least base is `2m−1`, and the exact strict upper multiplier is `⌊10^550/(2m)⌋`. The [new replay](LowerShort.py) takes precisely the coordinates with `F≤2m−1<10^550` and `1≤kmax≤8003`. All 157 coordinates close. There are 69 base-2 Fermat survivors checked for possible emitters, none viable under the necessary order test. A finite generator search is not used as evidence of primality. These coordinates are strictly below the old direct cutoff and disjoint from the named historical aligned and wide packets; this is not a whole key or either axis.
 
+The [wider replay](LowerBands.py) uses the same guard for the next three complete `kmax` bands, `(8003,25000]`, `(25000,80000]`, and `(80000,250000]`. It verifies 22, 17, and 21 further positions respectively. The pure-Python scan is the default; `--cpp-prefilter` may use a local build of the [exact GMP sieve](../../Dec02Frontier2400/GridPrefilter31.cpp). The [historical union](Union.py) checks exact sets before deducting the 60 extra coordinates, leaving 22,763 at the `10^550` cutoff.
+
+The [corrected `10^546` cutoff](../../ExactPricing2400/LinearPilot/FinalSatelliteProof.md) can be composed with these packets. The 161 coordinates between the two caps are already covered by those 217 low bands, so tightening the cap by itself adds no credit relative to that ledger. The [new projected scan](Projected546.py) excludes 105 additional complete windows with `kmax≤8003`; the exact disjoint count after this scan is **22,658**. It verifies that the 56 inherited low-band coordinates below `10^546` are removed exactly once. The origin and the axes are not part of these claims.
+
 ```text
 python -I -S -B Research/Dec04Frontier2400/LinearWide/LowerShort.py
+python -I -S -B Research/Dec04Frontier2400/LinearWide/LowerBands.py --band 1
+python -I -S -B Research/Dec04Frontier2400/LinearWide/LowerBands.py --band 2
+python -I -S -B Research/Dec04Frontier2400/LinearWide/LowerBands.py --band 3
 ```

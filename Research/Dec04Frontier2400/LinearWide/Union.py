@@ -13,12 +13,12 @@ from Replay import BANDS, EXPONENTS, FACTORS, P, S, prior, census
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--short',type=int,choices=(550,559,565,572),default=559)
+    parser.add_argument('--short',type=int,choices=(550,559,565),default=559)
     args=parser.parse_args()
     old,pins=prior()
     short=set()
     short_counts={}
-    for threshold in sorted({572,args.short},reverse=True):
+    for threshold in (args.short,):
         data=json.loads((ROOT/f'Research/ExactPricing2400/LinearPilot/GridQ{threshold}.json').read_bytes())
         if data['new']!=f'1*10^{threshold}' or data['old']!='13*10^580' or data['matched_limit']!=4001:
             raise ValueError('wrong matched-grid comparison')
@@ -41,6 +41,9 @@ def main():
         for row,(i,j) in zip(d['rows'],cases,strict=True):
             if row['status']!='excluded' or row['kmax']!=Q//(2*P**i*S**j):
                 raise ValueError(f'wrong verdict or endpoint in band {k}')
+        if k>=15:
+            if not set(got)<=short:
+                raise ValueError('withdrawn A-only threshold cannot add independent credit')
         wide.update(got)
         lines.append({'band':k,'windows':n,'kmaxSum':sum(row['kmax'] for row in d['rows']),
                       'fermatSurvivors':sum(row['fermat_survivors'] for row in d['rows'])})
@@ -50,6 +53,16 @@ def main():
         new=json.loads((HERE/'LowerShort550.json').read_bytes())
         lower={tuple(t) for t in new['closed']}
         assert new['strict_exp']==550 and len(lower)==len(new['closed'])==157 and not new['unresolved']
+        from LowerBands import BANDS as LOWER_BANDS,candidates as low_candidates,receipt
+        for lo, hi, n in LOWER_BANDS:
+            packet=receipt(hi)
+            rows=packet['rows']
+            got=[tuple(r['ij']) for r in rows]
+            assert (packet['strict_exp'],packet['low'],packet['high'])==(550,lo,hi)
+            assert len(got)==n and got==low_candidates(lo,hi) and not lower&set(got)
+            assert all(r['status']=='excluded' and r['kmax']==10**550//(2*P**i*S**j)
+                       for (i,j),r in zip(got,rows,strict=True))
+            lower.update(got)
         assert not lower&(old|union)
         assert all(2*P**i*S**j-1<10**550 for i,j in lower)
         union|=lower

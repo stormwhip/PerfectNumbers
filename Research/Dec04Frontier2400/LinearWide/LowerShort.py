@@ -23,9 +23,9 @@ def need(ok, msg):
         raise ValueError(msg)
 
 
-def preconditions():
+def preconditions(strict_cap=Q):
     need(2*L*FLOOR**2>3*B and FLOOR>max(A,C,6000),'exterior emitter not excluded')
-    need(Q>FLOOR and ROUGH>2**26 and ROUGH**6000>B and gcd(A,C)==gcd(A*C,X)==1,'order and disjointness premises')
+    need(strict_cap>FLOOR and ROUGH>2**26 and ROUGH**6000>B and gcd(A,C)==gcd(A*C,X)==1,'order and disjointness premises')
     # Cold certify the roughness actually spent by the blocked() predicate.
     for Z,ell,base in ((A,269,P),(C,103,S)):
         phi=(base**ell-1)//(base-1)
