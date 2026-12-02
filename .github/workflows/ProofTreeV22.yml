@@ -20,14 +20,14 @@ jobs:
         run: |
           sudo apt-get install -y libgmp-dev
           mkdir -p .v22-local
-          g++ -std=c++20 -O2 -Wall -Wextra Sources/Cpp/ProofTreeV22.cpp -lgmpxx -lgmp -o .v22-local/ProofTreeV22
+          g++ -std=c++20 -O2 -Wall -Wextra -Werror Sources/Cpp/ProofTreeV22.cpp -lgmpxx -lgmp -o .v22-local/ProofTreeV22
       - name: Verify test cases and engine differential
         run: python3 -I -S -B Research/ProofTreeV22/TestV22.py --engine .v22-local/ProofTreeV22
       - name: Cold replay exact scopes and historical overlap
         run: python3 -I -S -B Research/ProofTreeV22/Recheck.py
       - name: Replay exact B support partition and child closures
         run: python3 -I -S -B Research/ProofTreeV22/RoadBChildren.py
-      - name: Replay exact Euler slices at 221 and 225
+      - name: Replay both lower Euler slice packets
         run: python3 -I -S -B -X int_max_str_digits=0 Research/ProofTreeV22/Euler36Lower.py
       - name: Replay the independent f214 return restriction
         run: python3 -I -S -B Research/ProofTreeV22/Fiber214.py

@@ -340,7 +340,40 @@ struct Analysis {
     std::map<mpz_class, Count> known; // Present primes and all trial primes in D.
 };
 
-Analysis analyze(const State& st, const std::vector<unsigned>& primes, unsigned trial) {
+struct TrialRow {
+    mpz_class residual;
+    std::map<mpz_class, Count> factors;
+};
+
+class TrialCache {
+public:
+    TrialRow get(const mpz_class& d, const std::vector<unsigned>& primes, unsigned trial) {
+        if (const auto found = rows_.find(d); found != rows_.end()) {
+            ++hits;
+            return found->second;
+        }
+        ++misses;
+        TrialRow row{d, {}};
+        for (unsigned p : primes) {
+            if (p > trial || row.residual == 1) break;
+            if (p == 2 || !mpz_divisible_ui_p(row.residual.get_mpz_t(), p)) continue;
+            const mpz_class q(p);
+            row.factors.emplace(q, remove_all(row.residual, q));
+        }
+        // Held per search and tied to its one fixed trial horizon. Limit the
+        // retained integers and clear in batches rather than growing forever.
+        if (mpz_sizeinbase(d.get_mpz_t(), 2) <= 8192) {
+            if (rows_.size() == 256) rows_.clear();
+            rows_.emplace(d, row);
+        }
+        return row;
+    }
+    U64 hits = 0, misses = 0;
+private:
+    std::map<mpz_class, TrialRow> rows_;
+};
+
+Analysis analyze(const State& st, const std::vector<unsigned>& primes, unsigned trial, TrialCache& cache) {
     Analysis a;
     a.d = st.sx;
     const Count twos = mpz_scan1(a.d.get_mpz_t(), 0);
@@ -355,17 +388,15 @@ Analysis analyze(const State& st, const std::vector<unsigned>& primes, unsigned 
     if (a.conflict) return a;
     a.base = st.x * a.d;
     a.m = a.base;
-    a.residual = a.d;
+    auto row = cache.get(a.d, primes, trial);
+    a.residual = std::move(row.residual);
+    a.known = std::move(row.factors);
     for (const auto& p : st.present) {
+        const auto it = a.known.find(p);
+        if (it != a.known.end()) continue;
         const Count c = remove_all(a.residual, p);
         a.known.emplace(p, c);
         if (c == 0) a.m *= p;
-    }
-    for (unsigned p : primes) {
-        if (p > trial || a.residual == 1) break;
-        if (p == 2 || !mpz_divisible_ui_p(a.residual.get_mpz_t(), p)) continue;
-        const mpz_class q(p);
-        a.known.emplace(q, remove_all(a.residual, q));
     }
     return a;
 }
@@ -452,6 +483,7 @@ public:
           deadline_(Clock::now() + std::chrono::seconds(cfg.seconds)) {}
 
     Stats stats;
+    TrialCache trial_cache;
 
     // reserved is the number of already promised siblings on the DFS stack.
     // A rule can only be emitted if *all* its children fit (at least as open).
@@ -460,7 +492,7 @@ public:
         if (expired()) { ++stats.elapsed_open; open(true); return; }
         const U64 available = cfg_.nodes - stats.nodes - reserved;
         if (st.x > bound_) { ++stats.size; out_ << "size\n"; return; }
-        const Analysis a = analyze(st, primes_, cfg_.trial);
+        const Analysis a = analyze(st, primes_, cfg_.trial, trial_cache);
         if (a.conflict) { ++stats.conflict; out_ << "conflict\n"; return; }
         if (a.base > bound_) { ++stats.size; out_ << "size\n"; return; }
         if (st.sx > 2 * st.x) { ++stats.over; out_ << "over\n"; return; }
@@ -1520,6 +1552,7 @@ int main(int argc, char** argv) {
                   << " joint_exact_trials=" << s.joint_exact_trials << " joint_exact=" << s.joint_exact
                   << " euler_trials=" << s.euler_trials << " euler=" << s.euler
                   << " hint_checks=" << s.hint_checks << " hint_hits=" << s.hint_hits
+                  << " trial_cache_hits=" << search.trial_cache.hits << " trial_cache_misses=" << search.trial_cache.misses
                   << " budget=" << s.budget << " elapsed_open=" << s.elapsed_open
                   << " unresolved=" << s.unresolved;
         if (cfg.reduced_three_witness || cfg.road_reduced_three) {
