@@ -35,4 +35,6 @@ python3 -I -S -B -X int_max_str_digits=0 Research/ProofTreeV22/Origin31.py
 
 The same checker replays [four separate near-range witnesses](Certificates/Origin31Mod3.json), at `Q=1289,5153,7001,7757`, all `Q≡2 mod 3`, a class not enumerated by the cited historical near verifier. This is a concrete recovery of four pairs, not a claim about all omitted bases or proof that no other historical argument applies. The two packets have disjoint intervals.
 
-Counts here are exact Euler pairs, not complete fibers or full return classes. The remaining 827 bases in the 1.2-million-wide interval and unproved parts of the origin require additional arguments.
+A second disjoint window, `11,200,000 < Q ≤ 11,400,000`, checks the same restrictions. It excludes 455/571 with actual return `(0,0)`, 60/84 with `(1,0)`, and 1/1 with `(1,1)`: **516/656**, with 140 remaining. The two windows total **3,584/4,551** exact Euler pairs and 967 unclosed. In the `Q≡2 (mod 3)` class alone they cover 1,528/1,962 and 267/339, respectively, not a blanket exclusion. The combined replay shares the 1/8 reserve bank, independently verifies both interval censuses and packet digests, and never mixes counts with the four separate near cases.
+
+Counts here are exact Euler pairs, not complete fibers or full return classes.

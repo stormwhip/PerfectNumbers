@@ -289,7 +289,8 @@ struct Config {
     bool cyclo_supply = false, joint_cyclo = false, cyclo_return = false, cyclo_rebate = false, cyclo_quota = false;
     struct ReserveWitness {
         U64 p = 0;
-        unsigned w = 0, f = 0;
+        unsigned w = 0, f = 0, rough = 0;
+        std::vector<U64> factors;
         v22ltereserve::Mode mode = v22ltereserve::Mode::basic;
     } lte_reserve_witness;
     bool lte_supply = false, joint_lte = false;
@@ -904,15 +905,26 @@ private:
                 }
             }
         }
+        // Even with the Euler slot fixed, replay authenticates every named
+        // factor and performs split completion before the reserve census.
+        if (witness.mode == Mode::split &&
+            !v22ltereserve::split_completion(blocks, witness.factors, witness.rough, rough_completion_, stop,
+                                            exterior.parity)) return false;
         if (!v22ltereserve::rejects_reserve(witness.p, best_gap, cap, bound_ / a.base, a.d, blocks,
                                           excluded, count, witness.w, witness.f, st.euler, witness.mode, stop,
                                           exterior)) return false;
         ++stats.lte_reserve;
-        out_ << (witness.mode == Mode::parity ? "lte-reserve-parity " :
+        out_ << (witness.mode == Mode::split ? "lte-reserve-split " :
+                 witness.mode == Mode::parity ? "lte-reserve-parity " :
                  witness.mode == Mode::returned ? "lte-reserve-return " :
                  witness.mode == Mode::affine ? "lte-reserve-affine " :
                  witness.mode == Mode::full ? "lte-reserve-full " : "lte-reserve ")
-             << witness.p << ' ' << witness.w << ' ' << witness.f << '\n';
+             << witness.p << ' ' << witness.w << ' ' << witness.f;
+        if (witness.mode == Mode::split) {
+            out_ << ' ' << witness.rough << ' ' << witness.factors.size();
+            for (const auto q : witness.factors) out_ << ' ' << q;
+        }
+        out_ << '\n';
         return true;
     }
 
@@ -1257,6 +1269,7 @@ int main(int argc, char** argv) {
             "[--joint-cyclo-witness P Q NUM DEN] [--cyclo-return] [--cyclo-return-witness P NUM DEN] [--cyclo-rebate] [--cyclo-rebate-witness P NUM DEN] [--cyclo-quota] [--cyclo-quota-witness P NUM DEN] [--lte-supply] [--lte-supply-witness P NUM DEN] [--lte-reserve] [--lte-reserve-witness P W F] "
             "[--lte-reserve-full] [--lte-reserve-full-witness P W F] [--lte-reserve-affine] [--lte-reserve-affine-witness P W F] "
             "[--lte-reserve-return] [--lte-reserve-return-witness P W F] [--lte-reserve-parity] [--lte-reserve-parity-witness P W F] "
+            "[--lte-reserve-split-witness P W F R COUNT primes...] "
             "[--joint-lte] [--joint-lte-witness P Q WP WQ] [--rough-blocks R] [--price] [--supply] [--euler T] [--nodes N] "
             "[--depth N] [--seconds N] [--trial R] [--road R] [--knapsack T] [--forest HEAD] "
             "[--joint T [--joint-witness B P MU ETA TAU | --joint-exact-witness B P MU SIGNED_ETA TAU]] "
@@ -1296,11 +1309,13 @@ int main(int argc, char** argv) {
             if (opt == "--lte-reserve-parity") { cfg.lte_reserve_parity = true; continue; }
             if (opt == "--lte-reserve-witness" || opt == "--lte-reserve-full-witness" ||
                 opt == "--lte-reserve-affine-witness" || opt == "--lte-reserve-return-witness" ||
-                opt == "--lte-reserve-parity-witness") {
+                opt == "--lte-reserve-parity-witness" || opt == "--lte-reserve-split-witness") {
                 using v22ltereserve::Mode;
+                const bool split = opt == "--lte-reserve-split-witness";
                 auto& w = cfg.lte_reserve_witness;
-                if (argc - i <= 3 || w.p != 0) throw std::runtime_error("missing or duplicate lte-reserve witness fields");
-                w.mode = opt == "--lte-reserve-parity-witness" ? Mode::parity :
+                if (argc - i <= (split ? 5 : 3) || w.p != 0)
+                    throw std::runtime_error("missing or duplicate lte-reserve witness fields");
+                w.mode = split ? Mode::split : opt == "--lte-reserve-parity-witness" ? Mode::parity :
                          opt == "--lte-reserve-return-witness" ? Mode::returned :
                          opt == "--lte-reserve-affine-witness" ? Mode::affine :
                          opt == "--lte-reserve-full-witness" ? Mode::full : Mode::basic;
@@ -1309,6 +1324,19 @@ int main(int argc, char** argv) {
                 w.f = number(argv[++i], v22ltereserve::max_scale, "lte-reserve scale");
                 if (w.p < 3 || !prime64(w.p) || w.w == 0 || w.f < 2)
                     throw std::runtime_error("invalid lte-reserve witness fields");
+                if (split) {
+                    w.rough = number(argv[++i], v22rough::max_rough, "lte-reserve-split horizon");
+                    const int count = number(argv[++i], v22ltereserve::max_split_factors, "lte-reserve-split factor count");
+                    if (w.rough < 2 || count == 0 || argc - i <= count)
+                        throw std::runtime_error("invalid lte-reserve-split horizon or factor count");
+                    std::set<U64> seen;
+                    for (int j = 0; j < count; ++j) {
+                        const U64 q = number(argv[++i], std::numeric_limits<U64>::max(), "lte-reserve-split factor");
+                        if (q < 3 || !prime64(q) || !seen.insert(q).second)
+                            throw std::runtime_error("lte-reserve-split: expected distinct proved odd primes");
+                        w.factors.push_back(q);
+                    }
+                }
                 continue;
             }
             if (opt == "--joint-lte") { cfg.joint_lte = true; continue; }

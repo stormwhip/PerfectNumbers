@@ -36,7 +36,7 @@ MAX_SEED_ROWS = 2048
 MAX_SEED_EXACT = 64
 MAX_OPEN_STATE_MEMBERS = 2_000_000
 HEAVY_LEAF_LIMITS = dict.fromkeys(("cyclo-return", "cyclo-rebate", "cyclo-quota", "lte-supply",
-                                 "joint-lte", "joint-cyclo"), 16) | {"rough-blocks": MAX_ROUGH_LEAVES, "lte-reserve": 4, "lte-reserve-full": 4, "lte-reserve-affine": 2, "lte-reserve-return": 2, "lte-reserve-parity": 2}
+                                 "joint-lte", "joint-cyclo"), 16) | {"rough-blocks": MAX_ROUGH_LEAVES, "lte-reserve": 4, "lte-reserve-full": 4, "lte-reserve-affine": 2, "lte-reserve-return": 2, "lte-reserve-parity": 2, "lte-reserve-split": 2}
 MR64 = (2, 325, 9375, 28178, 450775, 9780504, 1795265022)
 SMALL = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)
 DECIMAL = re.compile(r"0|[1-9][0-9]*", re.ASCII)
@@ -844,6 +844,25 @@ def _block_partition(state: State, ar: Arithmetic) -> list[int]:
     return pieces
 
 
+def _split_completion(pieces: list[int], factors: list[int], horizon: int) -> int:
+    """Independent exterior Euler premiums after moving named prime powers out."""
+    premium = 1
+    remain = list(pieces)
+    for q in factors:
+        hits = [i for i, z in enumerate(remain) if z % q == 0]
+        if len(hits) != 1:
+            raise ValueError("lte-reserve-split: factor is not in exactly one block")
+        i = hits[0]
+        a, remain[i] = _vp(remain[i], q)
+        if a % 2:
+            premium *= q
+    for z in remain:
+        if isqrt(z)**2 != z:
+            premium *= (_completion(State(), z, horizon, ordinary_block=True) if horizon <= MAX_CUT
+                        else _rough_completion(z, horizon, z % 4 == 3))
+    return premium
+
+
 def _blocks(state: State, ar: Arithmetic, r: int, bound: int) -> bool:
     pieces = _block_partition(state, ar)
     if not pieces:
@@ -1065,7 +1084,8 @@ def verify_summary(
             if not evaluate(p, deficit, bound // ar.x, state.ban | exact.keys(),
                             bound // (ar.x * ar.d), pieces, num, den, fixed=state.euler, **kwargs):
                 raise ValueError(f"{op}: insufficient returned valuation bound")
-        elif op in ("lte-reserve", "lte-reserve-full", "lte-reserve-affine", "lte-reserve-return", "lte-reserve-parity") and len(row) == 4:
+        elif (op in ("lte-reserve", "lte-reserve-full", "lte-reserve-affine", "lte-reserve-return", "lte-reserve-parity") and len(row) == 4
+              or op == "lte-reserve-split" and len(row) >= 7):
             p = _number(row[1], 3, 20_000_000_000)
             w = _number(row[2], 1, 64)
             f = _number(row[3], 2, 32)
@@ -1074,8 +1094,17 @@ def verify_summary(
                 raise ValueError("lte-reserve: target must be exact")
             g = exact[p] - _vp(ar.sigma, p)[0]
             pieces = _block_partition(state, ar)
-            unit = ar.x // gcd(ar.x, ar.sigma) if op in ("lte-reserve-return", "lte-reserve-parity") else None
+            unit = ar.x // gcd(ar.x, ar.sigma) if op in ("lte-reserve-return", "lte-reserve-parity", "lte-reserve-split") else None
             parity = prod(_completion(state, z, MAX_CUT, ordinary_block=True) for z in pieces) if op == "lte-reserve-parity" else 1
+            if op == "lte-reserve-split":
+                horizon = _number(row[4], 2, MAX_ROUGH_CUT)
+                n = _number(row[5], 1, 64)
+                if len(row) != 6+n:
+                    raise ValueError("lte-reserve-split: wrong factor count")
+                factors = [_number(t, 3, 2**64-1) for t in row[6:]]
+                if len(set(factors)) != n or not all(_prime(q) for q in factors):
+                    raise ValueError("lte-reserve-split: expected distinct proved odd primes")
+                parity = _split_completion(pieces, factors, horizon)
             if not _local_checker("LTEReserve").rejects_reserve(p, g, bound // ar.x, bound // (ar.x*ar.d),
                     ar.d, pieces, state.ban | exact.keys(), w, f, fixed=state.euler,
                     full=op != "lte-reserve", affine=op == "lte-reserve-affine", return_unit=unit, parity=parity):

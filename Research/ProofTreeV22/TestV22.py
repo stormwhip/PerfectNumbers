@@ -79,8 +79,22 @@ class VerifierTests(unittest.TestCase):
         self.assertTrue(Verify.verify(full, cert("lte-reserve-full 23 9 9"), registry=registry))
         ext = q["19x46.q10.f2.h298"].seed(registry=registry)
         self.assertTrue(Verify.verify(ext, cert("lte-reserve-return 23 9 9"), registry=registry))
+        parity = q["19x46.q10.f2.h294"].seed(registry=registry)
+        self.assertTrue(Verify.verify(parity, cert("lte-reserve-parity 23 9 9"), registry=registry))
         with self.assertRaises(ValueError):
-            Verify.verify(q["19x46.q10.f2.h294"].seed(registry=registry), cert("lte-reserve-return 23 9 9"), registry=registry)
+            Verify.verify(parity, cert("lte-reserve-return 23 9 9"), registry=registry)
+        with self.assertRaises(ValueError):
+            Verify.verify(q["19x46.q10.f2.h292"].seed(registry=registry), cert("lte-reserve-parity 23 9 9"), registry=registry)
+
+    def test_split_parity_strict(self):
+        registry, _ = BigPrime._historical_q46(HERE.parent / "Night2400/C11/DeepLeaves.json.gz")
+        s = Frontier.open_queries()["19x46.q10.f2.h292"].seed(registry=registry)
+        self.assertTrue(Verify.verify(s, cert("lte-reserve-split 23 9 9 736651 3 3 127163 17958013"), registry=registry))
+        for form in ("736651 3 3 3 17958013",
+                     "736651 2 3 127163 17958013", "736651 3 3 9 17958013",
+                     "736651 3 3 127163 17958017", "100000001 3 3 127163 17958013"):
+            with self.subTest(form=form), self.assertRaises(ValueError):
+                Verify.verify(s, cert("lte-reserve-split 23 9 9 " + form), registry=registry)
 
     def test_resume_heavy_leaves_transaction(self):
         counts = {"lte-supply": 15, "rough-blocks": 16}

@@ -104,6 +104,8 @@ def config_flags(args):
         result += ["--lte-reserve-parity"]
     if args.lte_reserve_parity_witness:
         result += ["--lte-reserve-parity-witness", *(str(v) for v in args.lte_reserve_parity_witness)]
+    if args.lte_reserve_split_witness:
+        result += ["--lte-reserve-split-witness", *(str(v) for v in args.lte_reserve_split_witness)]
     if args.joint_lte:
         result += ["--joint-lte"]
     if args.joint_lte_witness:
@@ -276,7 +278,9 @@ def resume_case(name, seed, args, registry, flags):
     if new != old:
         atomic(folder / f"Tree-{old_digest[:16]}.txt", old)
         atomic(path, new)
-    result = {"id": name, "previous": metrics(summary), "resumed": len(patches), "resume_order": args.resume_order,
+    result = {"id": name, "previous": metrics(summary), "previous_tree_sha256": old_digest,
+              "tree_sha256": sha256(new.encode("ascii")).hexdigest(),
+              "resumed": len(patches), "resume_order": args.resume_order,
               "resume_seconds_soft_cap": args.resume_seconds, "resume_wall_s": perf_counter() - resume_start,
               "runs": runs, "skipped_patches": skipped, "certificate_bytes": len(new.encode("ascii")), **metrics(verified)}
     atomic(folder / "ResumeReceipt.json", json.dumps(result, indent=2, sort_keys=True) + "\n")
@@ -319,6 +323,8 @@ def main():
     parser.add_argument("--lte-reserve-return-witness", type=int, nargs=3, metavar=("P", "W", "F"))
     parser.add_argument("--lte-reserve-parity", action="store_true", help="also bound exterior Euler by square completion")
     parser.add_argument("--lte-reserve-parity-witness", type=int, nargs=3, metavar=("P", "W", "F"))
+    parser.add_argument("--lte-reserve-split-witness", type=int, nargs="+", metavar="VALUE",
+                        help="P W F R COUNT PRIME...; separate following IDs with --")
     parser.add_argument("--joint-lte", action="store_true", help="ramified two-target valuation and Euler-return price")
     parser.add_argument("--joint-lte-witness", type=int, nargs=4, metavar=("P", "Q", "WP", "WQ"))
     parser.add_argument("--rough-blocks", type=int, metavar="R", help="also try cyclotomic block completion with 200000 < R <= 100000000")
@@ -337,6 +343,10 @@ def main():
                         help="select open leaves by tree order or exact residual mass headroom")
     parser.add_argument("ids", nargs="+")
     args = parser.parse_args()
+    if args.lte_reserve_split_witness:
+        fields = args.lte_reserve_split_witness
+        if len(fields) < 6 or fields[4] != len(fields)-5 or not 1 <= fields[4] <= 64:
+            parser.error("--lte-reserve-split-witness expects P W F R COUNT and COUNT primes (1–64)")
     if (not 1 <= args.workers <= 12 or not 0 <= args.depth <= MAX_DEPTH
             or args.resume_leaves < 0 or args.resume_seconds < 0):
         parser.error("invalid worker, depth or resume limit")

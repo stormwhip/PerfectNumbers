@@ -2,6 +2,7 @@
 
 #include "V22AffineDivisor.hpp"
 #include "V22LTESupply.hpp"
+#include "V22Rough.hpp"
 
 #include <algorithm>
 #include <cstdint>
@@ -12,9 +13,12 @@
 namespace v22ltereserve {
 inline constexpr unsigned max_cap_bits = 8192, max_scale = 32;
 inline constexpr unsigned max_price_bits = 300000;
-enum class Mode { basic, full, affine, returned, parity };
+inline constexpr unsigned max_split_factors = 64;
+enum class Mode { basic, full, affine, returned, parity, split };
 
-inline bool uses_return(Mode mode) { return mode == Mode::returned || mode == Mode::parity; }
+inline bool uses_return(Mode mode) {
+    return mode == Mode::returned || mode == Mode::parity || mode == Mode::split;
+}
 
 struct ExteriorReturn {
     mpz_class unit = 0, parity = 1;
@@ -442,6 +446,46 @@ bool excludes_linear(const mpz_class& p, unsigned g, const mpz_class& H, const m
     return !stop();
 }
 } // namespace detail
+
+// The caller validates distinct odd MR64 primes and builds the coprime
+// partition. Strip full powers from a copy for exterior Euler completion only;
+// the valuation census still needs the original paid blocks.
+template<class Stop>
+bool split_completion(const std::vector<mpz_class>& blocks, const std::vector<std::uint64_t>& factors,
+                      unsigned rough, v22rough::Completion& completion, Stop stop, mpz_class& premium) {
+    if (rough < 2 || rough > v22rough::max_rough || factors.empty() || factors.size() > max_split_factors ||
+        blocks.empty() || stop()) return false;
+    auto residual = blocks;
+    premium = 1;
+    for (const auto q : factors) {
+        if (stop()) return false;
+        const mpz_class p = detail::integer(q);
+        mpz_class* hit = nullptr;
+        for (auto& block : residual) {
+            if (!mpz_divisible_p(block.get_mpz_t(), p.get_mpz_t())) continue;
+            if (hit) return false;
+            hit = &block;
+        }
+        if (!hit) return false;
+        if (mpz_remove(hit->get_mpz_t(), hit->get_mpz_t(), p.get_mpz_t()) % 2 != 0) premium *= p;
+    }
+    for (const auto& block : residual) {
+        if (stop()) return false;
+        if (mpz_perfect_square_p(block.get_mpz_t())) continue;
+        // A 3 mod 4 block requires an odd valuation in that same residue
+        // class, which also pays for its nonsquare completion.
+        const bool any_prime = mpz_fdiv_ui(block.get_mpz_t(), 4) != 3;
+        if (rough > v22pricing::max_rough) {
+            const auto low = v22pricing::detail::anonymous_multiplier(block, any_prime, v22pricing::max_rough, stop);
+            if (low == 0) return false;
+            if (low <= v22pricing::max_rough) { premium *= low; continue; }
+        }
+        const unsigned cost = completion.multiplier(block, any_prime, rough, stop);
+        if (cost == 0) return false;
+        premium *= cost;
+    }
+    return !stop();
+}
 
 // Counterpart of LTEReserve.py. The caller authenticates the exact prime target,
 // gap and complete coprime partition of D. All caps and interruption fail open.

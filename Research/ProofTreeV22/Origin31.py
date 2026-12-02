@@ -18,6 +18,12 @@ BAN = 7 * 11 * 19
 REBATED = {138902479, 104638903, 14716545665249, 325315045204823183}
 EXPECTED = {(0, 0): (3352, 2651), (1, 0): (514, 395), (2, 0): (23, 18), (0, 1): (6, 4)}
 DIGEST = "69286b1313bb59b5611c86d840698293cb0970533d29a05b207a10ff9c8d81ca"
+WINDOWS = (
+    (LO, HI, "Origin31Fifth.json", DIGEST, EXPECTED, 3068, 468, 11013269, 1528),
+    (HI, 11_400_000, "Origin31FifthNext.json",
+     "e25037198b98dfcea22049dba0323c2fb25f73b961ad4919dc4c15b72fb4db53",
+     {(0, 0): (571, 455), (1, 0): (84, 60), (1, 1): (1, 1)}, 516, 74, 11336557, 267),
+)
 
 
 def _object(pairs):
@@ -82,15 +88,25 @@ def main():
     from FastOriginNet import net
     assert (P, S, B, X, Y) == (31, 3229, 10**2400, 31**268 * 3229**102, 31**268 * 3229**101)
     assert 3**5099 > B
-    assert min(REBATED) > HI and gcd(D, X) == 1
-    raw = (HERE / "Certificates/Origin31Fifth.json").read_bytes().replace(b"\r\n", b"\n")
-    assert sha256(raw).hexdigest() == DIGEST
+    assert 10**7 == WINDOWS[0][0] < WINDOWS[0][1] == WINDOWS[1][0] < WINDOWS[1][1] < 10**8
+    assert min(REBATED) > WINDOWS[-1][1] and gcd(D, X) == 1
+    bank = improved()
+    for window in WINDOWS:
+        _window(window, bank, getk, net, (X, Y, D, P, S, B), prime, value)
+    _near(bank, getk, net, (X, Y, D, P, S, B), prime, value)
+
+
+def _window(window, bank, getk, net, facts, prime, value):
+    X, Y, D, P, S, B = facts
+    lo, hi, file, digest, expected, proved, split_count, weakest_q, mod3 = window
+    raw = (HERE / "Certificates" / file).read_bytes().replace(b"\r\n", b"\n")
+    assert sha256(raw).hexdigest() == digest
     entries = json.loads(raw, object_pairs_hook=_object)
-    assert len(entries) == 3068
+    assert len(entries) == proved and sum(int(q) % 3 == 2 for q in entries) == mod3
     # q ≡ 1 mod 4, and unless q=7 the ban forces q ≡ 1 mod 7.
     assert [r for r in range(1, 7) if sum(r**e for e in range(6)) % 7] == [1]
     qualified = {}
-    for q in range(LO + 1 + (-LO) % 28, HI + 1, 28):
+    for q in range(lo + 1 + (-lo) % 28, hi + 1, 28):
         if gcd(q * (q + 1), BAN * P * S) != 1 or not prime(q):
             continue
         z = (q**6 - 1) // (q - 1)
@@ -100,7 +116,6 @@ def main():
         i, j = value(z, P), value(z, S)
         assert 0 <= i <= 268 and 0 <= j <= 101
         qualified[q] = (i, j)
-    bank = improved()
     bases = {}
     for i, j in set(qualified.values()):
         k = (getk(bank, 268 - i, 101 - j) + 15) // 16
@@ -117,7 +132,7 @@ def main():
         avoid = REBATED | {q}
 
         def owner(r):
-            assert r not in avoid and gcd(r, D*X*BAN) == 1 and prime(r)
+            assert 2 < r < 2**64 and r not in avoid and gcd(r, D*X*BAN) == 1 and prime(r)
             avoid.add(r)
 
         # Verify each distinct owner belongs to the exact output of its parent.
@@ -148,12 +163,11 @@ def main():
         if weakest is None or n * weakest[1] < d * weakest[0]:
             weakest = n, d, q
         visited[i, j] += 1
-    assert splits == 468 and weakest[2] == 11013269
+    assert splits == split_count and weakest[2] == weakest_q
     census = Counter(qualified.values())
-    assert {k: (v, visited[k]) for k, v in census.items()} == EXPECTED and sum(visited.values()) == 3068
-    assert 10**(40*2400) * weakest[1] < weakest[0] < 10**(40*2401) * weakest[1]
-    print(f"PASS {sum(visited.values())}/{len(qualified)} exact Euler pairs, {splits} price splits; weakest {weakest[2]}", flush=True)
-    _near(bank, getk, net, (X, Y, D, P, S, B), prime, value)
+    assert {k: (v, visited[k]) for k, v in census.items()} == expected and sum(visited.values()) == proved
+    assert B**40 * weakest[1] < weakest[0] < (10*B)**40 * weakest[1]
+    print(f"PASS ({lo},{hi}] {proved}/{len(qualified)} exact Euler pairs, {splits} price splits; weakest {weakest_q}", flush=True)
 
 
 if __name__ == "__main__":

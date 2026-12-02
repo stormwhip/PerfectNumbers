@@ -61,7 +61,10 @@ inline const std::vector<unsigned>& small_primes() {
     return primes;
 }
 
-inline mpz_class anonymous_multiplier(const mpz_class& block, bool has_euler, unsigned rough) {
+// Zero is reserved for an interrupted scan.
+template<class Stop>
+mpz_class anonymous_multiplier(const mpz_class& block, bool has_euler, unsigned rough, Stop stop) {
+    if (stop()) return 0;
     if (rough == 0) return 1;
     // With the Euler slot spent, any prime of odd valuation in a nonsquare
     // block needs another copy. Otherwise we need a guaranteed ordinary
@@ -71,15 +74,22 @@ inline mpz_class anonymous_multiplier(const mpz_class& block, bool has_euler, un
 
     if (rough >= 3) {
         mpz_class rest;
+        unsigned checked = 0;
         for (unsigned p : small_primes()) {
             if (p > rough) break;
+            if (++checked % 256 == 0 && stop()) return 0;
             if ((!has_euler && p % 4 != 3) || !mpz_divisible_ui_p(block.get_mpz_t(), p)) continue;
             const mpz_class prime = p;
             if (mpz_remove(rest.get_mpz_t(), block.get_mpz_t(), prime.get_mpz_t()) % 2 != 0)
                 return prime;
         }
     }
+    if (stop()) return 0;
     return rough + 1;
+}
+
+inline mpz_class anonymous_multiplier(const mpz_class& block, bool has_euler, unsigned rough) {
+    return anonymous_multiplier(block, has_euler, rough, [] { return false; });
 }
 
 struct Root {

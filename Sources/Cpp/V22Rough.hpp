@@ -31,7 +31,8 @@ class Completion {
     std::vector<Entry> cache_;
     std::size_t replace_ = 0;
 
-    static unsigned scan(const mpz_class& block, bool any_prime, unsigned rough) {
+    template<class Stop>
+    static unsigned scan(const mpz_class& block, bool any_prime, unsigned rough, Stop stop) {
         std::vector<unsigned char> composite(sieve_segment);
         std::array<unsigned, batch_size> primes{};
         unsigned count = 0;
@@ -61,6 +62,7 @@ class Completion {
         // odd multiple of p in the segment) so that p itself is never erased.
         const auto& strike_primes = v22pricing::detail::small_primes();
         for (unsigned low = 3; low <= rough;) {
+            if (stop()) return 0;
             const unsigned high = std::min(rough, low + 2u * (sieve_segment - 1));
             const unsigned n = (high - low) / 2u + 1u;
             std::fill_n(composite.begin(), n, static_cast<unsigned char>(0));
@@ -77,11 +79,13 @@ class Completion {
                 primes[count++] = p;
                 mpz_mul_ui(product.get_mpz_t(), product.get_mpz_t(), p);
                 if (count == batch_size) {
+                    if (stop()) return 0;
                     if (const unsigned hit = finish_batch()) return hit;
                 }
             }
             low += 2u * n;
         }
+        if (stop()) return 0;
         if (count != 0) {
             if (const unsigned hit = finish_batch()) return hit;
         }
@@ -94,10 +98,15 @@ public:
     // requires a 3 mod 4 block. A block not needing this premium returns 1.
     // 0 means invalid/unsupported; callers must not accept a cut on this input.
     unsigned multiplier(const mpz_class& block, bool any_prime, unsigned rough) {
-        if (block <= 0 || !mpz_odd_p(block.get_mpz_t()) || rough > max_rough) return 0;
+        return multiplier(block, any_prime, rough, [] { return false; });
+    }
+
+    template<class Stop>
+    unsigned multiplier(const mpz_class& block, bool any_prime, unsigned rough, Stop stop) {
+        if (block <= 0 || !mpz_odd_p(block.get_mpz_t()) || rough > max_rough || stop()) return 0;
         if (rough <= v22pricing::max_rough) {
             return static_cast<unsigned>(
-                v22pricing::detail::anonymous_multiplier(block, any_prime, rough).get_ui());
+                v22pricing::detail::anonymous_multiplier(block, any_prime, rough, stop).get_ui());
         }
         if (any_prime ? mpz_perfect_square_p(block.get_mpz_t()) != 0
                       : mpz_fdiv_ui(block.get_mpz_t(), 4) != 3) return 1;
@@ -109,7 +118,8 @@ public:
             if (entry.multiplier <= entry.rough || rough <= entry.rough)
                 return std::min(entry.multiplier, rough + 1u);
         }
-        const unsigned result = scan(block, any_prime, rough);
+        const unsigned result = scan(block, any_prime, rough, stop);
+        if (!result || stop()) return 0;  // Never cache an interrupted prefix.
         if (mpz_sizeinbase(block.get_mpz_t(), 2) <= max_cached_bits) {
             for (auto& entry : cache_) {
                 if (entry.any_prime == any_prime && entry.block == block) {

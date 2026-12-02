@@ -55,6 +55,9 @@ def main():
                 hints.write_text("".join(f"{q}\n" for q in args[1:]), encoding="ascii", newline="\n")
                 flags = ["--price", "--trial", args[0], "--hints", str(hints)]
             else:
+                if a.auto and verb == "lte-reserve-split":
+                    print(f"{name} skipped: explicit factor-split witness required", flush=True)
+                    continue
                 flags = ["--" + verb] if a.auto else ["--" + verb + "-witness", *args]
             if registry:
                 primes.write_text("".join(f"{q}\n" for q in sorted(registry.subjects)), encoding="ascii", newline="\n")
