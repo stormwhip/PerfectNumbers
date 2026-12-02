@@ -29,6 +29,7 @@ CORE = [
     (PREFIX+'Root1914/Run.py',),
     (PREFIX+'Root1920/Replay.py',),
     (PREFIX+'Root1932/Run.py',),
+    (PREFIX+'Root1948/Replay.py',),
     (PREFIX+'Root710/VerifyFibers.py',),
     (PREFIX+'Seven12Cells/Replay.py',),
     (PREFIX+'Root724/Replay.py',),

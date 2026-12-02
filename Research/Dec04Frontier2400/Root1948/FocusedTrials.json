@@ -1,0 +1,256 @@
+{
+  "scope": [
+    19,
+    48
+  ],
+  "status": "DISCOVERY_ONLY",
+  "baseline_count": 25,
+  "donor_count": 25,
+  "unclosed_runs": {
+    "F1.donor": {
+      "nodes": 9600,
+      "open": 4359,
+      "budget": 4359,
+      "elapsed_open": 4358,
+      "unresolved": 0
+    },
+    "F10.donor": {
+      "nodes": 12000,
+      "open": 2396,
+      "budget": 2396,
+      "elapsed_open": 1769,
+      "unresolved": 0
+    },
+    "F12.donor": {
+      "nodes": 12000,
+      "open": 3397,
+      "budget": 3397,
+      "elapsed_open": 3054,
+      "unresolved": 0
+    },
+    "F13.donor": {
+      "nodes": 5937,
+      "open": 1679,
+      "budget": 1679,
+      "elapsed_open": 1672,
+      "unresolved": 0
+    },
+    "F14.cyclo": {
+      "nodes": 19177,
+      "open": 1510,
+      "budget": 1510,
+      "elapsed_open": 1509,
+      "unresolved": 0
+    },
+    "F14.donor": {
+      "nodes": 4310,
+      "open": 1449,
+      "budget": 1449,
+      "elapsed_open": 1447,
+      "unresolved": 0
+    },
+    "F16.donor": {
+      "nodes": 11146,
+      "open": 2163,
+      "budget": 2163,
+      "elapsed_open": 2116,
+      "unresolved": 0
+    },
+    "F17.cyclo": {
+      "nodes": 24000,
+      "open": 325,
+      "budget": 325,
+      "elapsed_open": 0,
+      "unresolved": 0
+    },
+    "F17.donor": {
+      "nodes": 12000,
+      "open": 584,
+      "budget": 584,
+      "elapsed_open": 0,
+      "unresolved": 0
+    },
+    "F18.donor": {
+      "nodes": 11220,
+      "open": 1659,
+      "budget": 1659,
+      "elapsed_open": 1623,
+      "unresolved": 0
+    },
+    "F2.cyclo": {
+      "nodes": 24000,
+      "open": 1621,
+      "budget": 1621,
+      "elapsed_open": 0,
+      "unresolved": 0
+    },
+    "F2.donor": {
+      "nodes": 12000,
+      "open": 1304,
+      "budget": 1304,
+      "elapsed_open": 0,
+      "unresolved": 0
+    },
+    "F20.cyclo": {
+      "nodes": 24000,
+      "open": 79,
+      "budget": 79,
+      "elapsed_open": 0,
+      "unresolved": 0
+    },
+    "F20.donor": {
+      "nodes": 12000,
+      "open": 419,
+      "budget": 419,
+      "elapsed_open": 0,
+      "unresolved": 0
+    },
+    "F20.long": {
+      "nodes": 62678,
+      "open": 272,
+      "budget": 272,
+      "elapsed_open": 272,
+      "unresolved": 0
+    },
+    "F20.rescue": {
+      "nodes": 43254,
+      "open": 453,
+      "budget": 453,
+      "elapsed_open": 453,
+      "unresolved": 0
+    },
+    "F21.donor": {
+      "nodes": 12000,
+      "open": 780,
+      "budget": 780,
+      "elapsed_open": 0,
+      "unresolved": 0
+    },
+    "F22.donor": {
+      "nodes": 3694,
+      "open": 610,
+      "budget": 610,
+      "elapsed_open": 609,
+      "unresolved": 0
+    },
+    "F24.donor": {
+      "nodes": 12000,
+      "open": 157,
+      "budget": 157,
+      "elapsed_open": 0,
+      "unresolved": 0
+    },
+    "F24.rescue": {
+      "nodes": 45000,
+      "open": 162,
+      "budget": 162,
+      "elapsed_open": 0,
+      "unresolved": 0
+    },
+    "F25.donor": {
+      "nodes": 12000,
+      "open": 105,
+      "budget": 105,
+      "elapsed_open": 0,
+      "unresolved": 0
+    },
+    "F25.rescue": {
+      "nodes": 37405,
+      "open": 438,
+      "budget": 438,
+      "elapsed_open": 438,
+      "unresolved": 0
+    },
+    "F26.donor": {
+      "nodes": 12000,
+      "open": 56,
+      "budget": 56,
+      "elapsed_open": 0,
+      "unresolved": 0
+    },
+    "F26.rescue": {
+      "nodes": 44618,
+      "open": 201,
+      "budget": 201,
+      "elapsed_open": 199,
+      "unresolved": 0
+    },
+    "F28.donor": {
+      "nodes": 12000,
+      "open": 158,
+      "budget": 158,
+      "elapsed_open": 0,
+      "unresolved": 0
+    },
+    "F28.rescue": {
+      "nodes": 45000,
+      "open": 152,
+      "budget": 152,
+      "elapsed_open": 0,
+      "unresolved": 0
+    },
+    "F30.donor": {
+      "nodes": 12000,
+      "open": 428,
+      "budget": 428,
+      "elapsed_open": 0,
+      "unresolved": 0
+    },
+    "F30.rescue": {
+      "nodes": 45000,
+      "open": 402,
+      "budget": 402,
+      "elapsed_open": 0,
+      "unresolved": 0
+    },
+    "F4.donor": {
+      "nodes": 12000,
+      "open": 2100,
+      "budget": 2100,
+      "elapsed_open": 0,
+      "unresolved": 0
+    },
+    "F5.cyclo": {
+      "nodes": 24000,
+      "open": 2942,
+      "budget": 2942,
+      "elapsed_open": 0,
+      "unresolved": 0
+    },
+    "F5.donor": {
+      "nodes": 12000,
+      "open": 2371,
+      "budget": 2371,
+      "elapsed_open": 0,
+      "unresolved": 0
+    },
+    "F6.donor": {
+      "nodes": 12000,
+      "open": 2125,
+      "budget": 1984,
+      "elapsed_open": 0,
+      "unresolved": 141
+    },
+    "F8.cyclo": {
+      "nodes": 14213,
+      "open": 2200,
+      "budget": 2200,
+      "elapsed_open": 2191,
+      "unresolved": 0
+    },
+    "F8.donor": {
+      "nodes": 5723,
+      "open": 2736,
+      "budget": 2736,
+      "elapsed_open": 2735,
+      "unresolved": 0
+    },
+    "F9.donor": {
+      "nodes": 6071,
+      "open": 4106,
+      "budget": 4106,
+      "elapsed_open": 3996,
+      "unresolved": 0
+    }
+  }
+}
