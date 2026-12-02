@@ -18,7 +18,7 @@ The `f=82, v_2551=2` limiting child uses `20933428948889`, a new divisor found b
 This is a promising *local* tactic: six of the seven targeted first fibers yield 40 checked second-pivot leaves, but only three additional complete first fibers. That moves the key to **18/43** with **25 open**; at the low end, the single-forest controls for `f=2,4,6` reached only floors 173, 350, 461. The exact split route is therefore not evidence for a short whole-key closure, and even a whole-key result here cannot by itself close shared shard `P7_I00002`. For cheap first-fiber output, previously demonstrated controls such as the [19,2 high-end V22 batch](../../Root1902/Proof.md) delivered six complete first fibers from forty four-second attempts, then six more with selected hints. For shard advancement, prioritize a near-closing **singleton** key if available; the [7,10 comparison receipt](../../Root710/Receipt.json) still has 72 residuals, so switching to that key solely for complete closure is not obviously cheaper. These cohorts are targeted and not directly comparable success-rate estimates.
 
 ```sh
-python -I -S -B Research/Dec04Frontier2400/Root724/Novel/Check.py
+python -I -S -B Research/Dec04Frontier2400/Root724/Novel/Check.py --compare
 python -I -S -B Research/Dec04Frontier2400/Root724/Novel/Tests.py -v
 ```
 

@@ -43,7 +43,7 @@ CORE = [
     (PREFIX+'Seven12Cells/Replay.py',),
     (PREFIX+'Root724/Replay.py',),
     (PREFIX+'Root724/Tests.py',),
-    (PREFIX+'Root724/Novel/Check.py',),
+    (PREFIX+'Root724/Novel/Check.py','--compare'),
     (PREFIX+'Root724/Novel/Tests.py',),
     (PREFIX+'LowKeys/Replay.py',),
     ('Research/SharedLemmas2400/Tests.py',),

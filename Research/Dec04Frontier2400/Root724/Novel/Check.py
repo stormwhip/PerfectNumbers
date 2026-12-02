@@ -68,6 +68,7 @@ def run():
         raise SystemExit('do not use -O')
     sys.set_int_max_str_digits(0)
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--compare', action='store_true', help='require the default bundle receipt exactly')
     parser.add_argument('packets', type=Path, nargs='*')
     args = parser.parse_args()
     direct, _ = domain()
@@ -78,9 +79,13 @@ def run():
     records = [check(p,eligible) for p in (args.packets or sorted(HERE.glob('Split*.json')))]
     require(len({r['first'] for r in records}) == len(records), 'duplicate first fiber')
     new = {r['first'] for r in records if r['complete']}
-    print(json.dumps({'existing_complete':sorted(HISTORY|parent_new),
+    receipt={'existing_complete':sorted(HISTORY|parent_new),
                       'new_complete':sorted(new),'remaining':sorted(eligible-new), 'records':records,
-                      'key_closed':not (eligible-new),'shards_claimed':0},indent=2))
+                      'key_closed':not (eligible-new),'shards_claimed':0}
+    if args.compare:
+        require(not args.packets, 'pinned comparison requires the default complete packet bundle')
+        require(receipt == load(HERE/'FinalReceipt.json')[0], 'pinned split receipt differs')
+    print(json.dumps(receipt,indent=2))
 
 
 if __name__ == '__main__':
