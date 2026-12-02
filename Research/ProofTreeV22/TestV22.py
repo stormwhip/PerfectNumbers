@@ -183,6 +183,13 @@ class VerifierTests(unittest.TestCase):
             Verify.verify(low, cert("lte-supply 23 8 1"), registry=reg)
         with self.assertRaises(ValueError):
             Verify.verify(good, cert("lte-supply 23 8 1"))
+        atom = "joint-lte 23 4098026841288271 8 2"
+        joint_scope = q["19x46.q10.f12.h270"].seed(registry=reg)
+        self.assertTrue(Verify.verify(joint_scope, cert(atom), registry=reg))
+        for bad in ("joint-lte 23 4098026841288271 1 1", "joint-lte 23 4098026841288273 8 2",
+                    "joint-lte 4098026841288271 23 2 8"):
+            with self.assertRaises(ValueError):
+                Verify.verify(joint_scope, cert(bad), registry=reg)
         index_seed = FactorIndex.parse_seed(good, registry=reg)
         self.assertIn(BigPrime.Q46, dict(index_seed.exact))
         with self.assertRaises(ValueError):

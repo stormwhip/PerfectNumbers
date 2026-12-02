@@ -70,18 +70,18 @@ template<class Excluded, class Stop>
 bool linear_possible(const mpz_class& p, unsigned gap, const mpz_class& cap, const mpz_class& exterior,
                      const std::vector<mpz_class>& blocks, unsigned num, unsigned den, Excluded excluded,
                      const mpz_class& threshold_num, const mpz_class& threshold_den, Stop stop) {
-    mpz_class m = power(p, gap);
+    mpz_class m = power(p, gap), weight = power(m, num);
+    const mpz_class step_weight = power(p, num), cap_cost = power(cap, den);
     unsigned complement_work = 0;
     for (unsigned k = gap + 1; k != 0; --k) {
         if (stop()) return true;
         const mpz_class residue = 2 * m - 1, modulus = 4 * m;
         const mpz_class too_deep = 2 * m * p - 1, deeper_mod = modulus * p;
         const mpz_class lo = std::max(mpz_class(5), residue);
-        const mpz_class budget = threshold_num * power(m, num) / threshold_den;
-        if (lo <= cap && power(lo, den) <= budget) {
-            mpz_class hi;
-            mpz_root(hi.get_mpz_t(), budget.get_mpz_t(), den);
-            if (cap < hi) hi = cap;
+        const mpz_class budget = threshold_num * weight / threshold_den;
+        if (lo <= cap && cost(lo, mpz_class(den), budget) != 0) {
+            mpz_class hi = cap;
+            if (budget < cap_cost) mpz_root(hi.get_mpz_t(), budget.get_mpz_t(), den);
             mpz_class q = progression(lo, hi, residue, modulus).first;
             if (q % deeper_mod == too_deep) q += modulus;
             if (q <= hi && q <= exterior) return true;
@@ -106,7 +106,10 @@ bool linear_possible(const mpz_class& p, unsigned gap, const mpz_class& cap, con
                 }
             }
         }
-        if (k != 1) mpz_divexact(m.get_mpz_t(), m.get_mpz_t(), p.get_mpz_t());
+        if (k != 1) {
+            mpz_divexact(m.get_mpz_t(), m.get_mpz_t(), p.get_mpz_t());
+            mpz_divexact(weight.get_mpz_t(), weight.get_mpz_t(), step_weight.get_mpz_t());
+        }
     }
     return false;
 }
@@ -127,7 +130,8 @@ bool rejects_lte(std::uint64_t p, unsigned gap, const mpz_class& cap, Excluded e
         mpz_sizeinbase(cap.get_mpz_t(), 2) > 32768 || excluded_count > max_excluded ||
         !excluded(prime) || exterior < 0 || exterior > cap || blocks.size() > 128) return false;
     for (const auto& b : blocks)
-        if (b < 1 || b > cap || mpz_divisible_p(b.get_mpz_t(), prime.get_mpz_t())) return false;
+        if (b < 1 || b > cap || mpz_even_p(b.get_mpz_t()) ||
+            mpz_divisible_p(b.get_mpz_t(), prime.get_mpz_t())) return false;
     const mpz_class target = power(prime, num * gap), cap_cost = power(cap, den);
     if (target <= cap_cost || stop()) return false;
 
@@ -200,28 +204,36 @@ bool rejects_lte(std::uint64_t p, unsigned gap, const mpz_class& cap, Excluded e
                     const mpz_class unit = power(base_cost, den);
                     if (unit >= price) break;
                     if (excluded(q) || small_composite(q)) continue;
-                    auto [it, fresh] = fermat.try_emplace(q, false);
-                    if (fresh) {
+                    auto it = fermat.find(q);
+                    const auto bits = mpz_sizeinbase(q.get_mpz_t(), 2);
+                    if (it == fermat.end() && bits <= 512 && fermat_work + bits * bits <= 10000000) {
+                        fermat_work += bits * bits;
                         const mpz_class two(2), qm1 = q - 1;
                         mpz_class residue;
                         mpz_powm(residue.get_mpz_t(), two.get_mpz_t(), qm1.get_mpz_t(), q.get_mpz_t());
-                        it->second = residue == 1;
+                        it = fermat.emplace(q, residue == 1).first;
                     }
-                    if (!it->second) continue;
+                    if (it != fermat.end() && !it->second) continue;
                     mpq_class rebate(price, unit);
                     rebate.canonicalize();
                     auto [hit, inserted] = by_base.try_emplace(q, rebate);
-                    if (!inserted && hit->second < rebate) hit->second = std::move(rebate);
-                    if (by_base.size() > max_rebates) return false;
+                    if (inserted) {
+                        base_order.push_back(q);
+                        rebate_bits += fraction_bits(rebate);
+                    } else if (hit->second < rebate) {
+                        rebate_bits -= fraction_bits(hit->second);
+                        rebate_bits += fraction_bits(rebate);
+                        hit->second = std::move(rebate);
+                    }
+                    if (by_base.size() > max_rebates || rebate_bits > 4194304) return false;
                 }
             }
         }
     }
     mpq_class ordinary = 1;
-    for (const auto& [q, rebate] : by_base) {
-        (void)q;
+    for (const auto& q : base_order) {
         if (stop()) return false;
-        ordinary *= rebate;
+        ordinary *= by_base.at(q);
         if (mpz_sizeinbase(ordinary.get_num_mpz_t(), 2) > max_product_bits ||
             mpz_sizeinbase(ordinary.get_den_mpz_t(), 2) > max_product_bits ||
             target * ordinary.get_den() <= cap_cost * ordinary.get_num()) return false;

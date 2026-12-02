@@ -6,6 +6,7 @@
 #include "V22Forest.hpp"
 #include "V22Joint.hpp"
 #include "V22Knapsack.hpp"
+#include "V22LTEJoint.hpp"
 #include "V22LTESupply.hpp"
 #include "V22Pricing.hpp"
 #include "V22Supply.hpp"
@@ -281,11 +282,11 @@ struct Config {
     unsigned depth = 32, trial = 1000, road = 10000, seconds = 0, knapsack = 0, forest = 0, joint = 0, euler = 0;
     unsigned rough_blocks = 0;
     JointWitness joint_witness;
-    JointCycloWitness joint_cyclo_witness;
+    JointCycloWitness joint_cyclo_witness, joint_lte_witness; // num/den store the two integer weights for LTE
     CycloReturnWitness cyclo_return_witness, cyclo_rebate_witness, cyclo_quota_witness, lte_supply_witness;
     bool baseline = false, price = false, supply = false, adaptive = false, propagate = false, blocks = false;
     bool cyclo_supply = false, joint_cyclo = false, cyclo_return = false, cyclo_rebate = false, cyclo_quota = false;
-    bool lte_supply = false;
+    bool lte_supply = false, joint_lte = false;
     std::string hints, candidates;
 };
 
@@ -421,6 +422,7 @@ struct Stats {
     U64 cyclo_supply_trials = 0, cyclo_supply = 0, joint_cyclo_trials = 0, joint_cyclo = 0;
     U64 cyclo_return_trials = 0, cyclo_return = 0, cyclo_rebate_trials = 0, cyclo_rebate = 0;
     U64 cyclo_quota_trials = 0, cyclo_quota = 0, lte_supply_trials = 0, lte_supply = 0;
+    U64 joint_lte_trials = 0, joint_lte = 0;
     U64 blocks_trials = 0, blocks = 0, rough_blocks_trials = 0, rough_blocks = 0;
     U64 joint_trials = 0, joint = 0, joint_exact_trials = 0, joint_exact = 0;
     U64 euler_trials = 0, euler = 0;
@@ -449,6 +451,10 @@ public:
         if (a.conflict) { ++stats.conflict; out_ << "conflict\n"; return; }
         if (a.base > bound_) { ++stats.size; out_ << "size\n"; return; }
         if (st.sx > 2 * st.x) { ++stats.over; out_ << "over\n"; return; }
+        const bool explicit_joint_lte = cfg_.joint_lte_witness.p != 0;
+        if (!cfg_.baseline && stats.joint_lte_trials == 0 && !expired() &&
+            ((explicit_joint_lte && depth == 0) || (!explicit_joint_lte && cfg_.joint_lte)) &&
+            joint_lte(st, a)) return;
         const bool explicit_cyclo = cfg_.joint_cyclo_witness.p != 0;
         if (!cfg_.baseline && stats.joint_cyclo_trials == 0 && !expired() &&
             ((explicit_cyclo && depth == 0) || (!explicit_cyclo && cfg_.joint_cyclo)) &&
@@ -652,6 +658,53 @@ public:
     }
 
 private:
+    bool joint_lte(const State& st, const Analysis& a) {
+        auto w = cfg_.joint_lte_witness;
+        const auto gap = [&](const mpz_class& p, Count e) -> unsigned {
+            mpz_class unused = st.sx;
+            const Count used = remove_all(unused, p);
+            return used < e && e - used <= v22ltejoint::max_gap ? static_cast<unsigned>(e - used) : 0;
+        };
+        unsigned gaps[2]{};
+        if (w.p) {
+            unsigned i = 0;
+            for (U64 prime : {w.p, w.q}) {
+                const auto it = st.exact.find(v22cyclosupply::detail::integer(prime));
+                if (it == st.exact.end() || !(gaps[i++] = gap(it->first, it->second))) return false;
+            }
+        } else {
+            // One generic asymmetric pair: prioritize the greatest gap among
+            // small exact primes, then the largest other exact prime with gap.
+            for (const auto& [p, e] : st.exact) {
+                if (p > 200000 || e < 24) continue;
+                const unsigned g = gap(p, e);
+                if (g >= 24 && g > gaps[0]) { w.p = p.get_ui(); gaps[0] = g; }
+            }
+            if (!w.p) return false;
+            for (auto it = st.exact.rbegin(); it != st.exact.rend(); ++it) {
+                U64 candidate;
+                if (!fits_u64(it->first, candidate) || candidate <= w.p) continue;
+                const unsigned g = gap(it->first, it->second);
+                if (g) { w.q = candidate; gaps[1] = g; break; }
+            }
+            if (!w.q) return false;
+            w.num = 8; w.den = 2;
+        }
+        std::vector<mpz_class> blocks;
+        const auto stop = [this] { return expired(); };
+        if (!st.euler && !v22blocks::partition(st.x, a.d, st.exact, blocks, stop)) return false;
+        const auto excluded = [&](const mpz_class& q) { return st.exact.count(q) || st.ban.count(q); };
+        std::size_t count = st.exact.size();
+        for (const auto& q : st.ban) if (!st.exact.count(q)) ++count;
+        ++stats.joint_lte_trials;
+        if (!v22ltejoint::rejects_joint_lte(w.p, gaps[0], w.num, w.q, gaps[1], w.den, bound_ / st.x,
+                                            excluded, count, bound_ / a.base, blocks, st.euler, cyclo_cache_, stop))
+            return false;
+        ++stats.joint_lte;
+        out_ << "joint-lte " << w.p << ' ' << w.q << ' ' << w.num << ' ' << w.den << '\n';
+        return true;
+    }
+
     bool joint_cyclo(const State& st, const Analysis& a) {
         using v22cyclosupply::detail::integer;
         std::vector<std::pair<U64, unsigned>> targets;
@@ -1113,7 +1166,7 @@ int main(int argc, char** argv) {
     try {
         if (argc < 3) throw std::runtime_error(
             "usage: ProofTreeV22 seed.txt cert.txt [--baseline] [--adaptive] [--propagate] [--blocks] [--cyclo-supply] [--joint-cyclo] "
-            "[--joint-cyclo-witness P Q NUM DEN] [--cyclo-return] [--cyclo-return-witness P NUM DEN] [--cyclo-rebate] [--cyclo-rebate-witness P NUM DEN] [--cyclo-quota] [--cyclo-quota-witness P NUM DEN] [--lte-supply] [--lte-supply-witness P NUM DEN] [--rough-blocks R] [--price] [--supply] [--euler T] [--nodes N] "
+            "[--joint-cyclo-witness P Q NUM DEN] [--cyclo-return] [--cyclo-return-witness P NUM DEN] [--cyclo-rebate] [--cyclo-rebate-witness P NUM DEN] [--cyclo-quota] [--cyclo-quota-witness P NUM DEN] [--lte-supply] [--lte-supply-witness P NUM DEN] [--joint-lte] [--joint-lte-witness P Q WP WQ] [--rough-blocks R] [--price] [--supply] [--euler T] [--nodes N] "
             "[--depth N] [--seconds N] [--trial R] [--road R] [--knapsack T] [--forest HEAD] "
             "[--joint T [--joint-witness B P MU ETA TAU | --joint-exact-witness B P MU SIGNED_ETA TAU]] "
             "[--factor-cache PATH] [--prime-candidates PATH]");
@@ -1143,6 +1196,18 @@ int main(int argc, char** argv) {
                 w.den = number(argv[++i], w.num, "cyclotomic witness denominator");
                 if (w.p < 3 || w.den == 0 || !prime64(w.p) || (finite && w.num > 4 * w.den))
                     throw std::runtime_error("invalid " + opt + " fields");
+                continue;
+            }
+            if (opt == "--joint-lte") { cfg.joint_lte = true; continue; }
+            if (opt == "--joint-lte-witness") {
+                auto& w = cfg.joint_lte_witness;
+                if (argc - i <= 4 || w.p != 0) throw std::runtime_error("missing or duplicate joint-lte witness fields");
+                w.p = number(argv[++i], std::numeric_limits<U64>::max(), "joint-lte target p");
+                w.q = number(argv[++i], std::numeric_limits<U64>::max(), "joint-lte target q");
+                w.num = number(argv[++i], v22ltejoint::max_weight, "joint-lte p price");
+                w.den = number(argv[++i], v22ltejoint::max_weight, "joint-lte q price");
+                if (w.p < 3 || w.q < 3 || w.p == w.q || !prime64(w.p) || !prime64(w.q) || !w.num || !w.den)
+                    throw std::runtime_error("invalid joint-lte witness fields");
                 continue;
             }
             if (opt == "--joint-cyclo-witness") {
@@ -1231,6 +1296,7 @@ int main(int argc, char** argv) {
                   << " cyclo_rebate_trials=" << s.cyclo_rebate_trials << " cyclo_rebate=" << s.cyclo_rebate
                   << " cyclo_quota_trials=" << s.cyclo_quota_trials << " cyclo_quota=" << s.cyclo_quota
                   << " lte_supply_trials=" << s.lte_supply_trials << " lte_supply=" << s.lte_supply
+                  << " joint_lte_trials=" << s.joint_lte_trials << " joint_lte=" << s.joint_lte
                   << " blocks_trials=" << s.blocks_trials << " blocks=" << s.blocks
                   << " rough_blocks_trials=" << s.rough_blocks_trials << " rough_blocks=" << s.rough_blocks
                   << " joint_trials=" << s.joint_trials << " joint=" << s.joint

@@ -141,7 +141,8 @@ class LiftCache {
             for (unsigned k = 0; k < entry.order; ++k) {
                 if (std::gcd(k, entry.order) == 1) {
                     first.roots.push_back(integer(root));
-                    const auto derivative = entry.order * modular(root, entry.order - 1, entry.p) % entry.p;
+                    const auto derivative = static_cast<std::uint64_t>(static_cast<__uint128_t>(entry.order) *
+                        modular(root, entry.order - 1, entry.p) % entry.p);
                     if (derivative == 0) return false;
                     first_inverses.push_back(modular(derivative, entry.p - 2, entry.p));
                 }
@@ -270,7 +271,7 @@ public:
     // Used by the independent LTE census with the same exact lift kernel.
     template<class Stop>
     const detail::Stage* lifted_stage(std::uint64_t p, unsigned order, unsigned j, Stop stop) {
-        if (p < 3 || p > max_joint_target || order < 2 || order > max_order ||
+        if (p < 3 || order < 2 || order > 8192 ||
             (p - 1) % order != 0 || j == 0 || j > max_return_gap) return nullptr;
         return stage(p, order, j, stop);
     }

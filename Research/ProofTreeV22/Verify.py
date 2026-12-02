@@ -40,7 +40,7 @@ SMALL = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)
 DECIMAL = re.compile(r"0|[1-9][0-9]*", re.ASCII)
 
 
-@lru_cache(maxsize=2)
+@lru_cache(maxsize=3)
 def _local_checker(name: str):
     path = Path(__file__).resolve().with_name(name + ".py")
     spec = spec_from_file_location("_v22_local_" + name, path)
@@ -1063,6 +1063,21 @@ def verify_summary(
             if not evaluate(p, deficit, bound // ar.x, state.ban | exact.keys(),
                             bound // (ar.x * ar.d), pieces, num, den, fixed=state.euler, **kwargs):
                 raise ValueError(f"{op}: insufficient returned valuation bound")
+        elif op == "joint-lte" and len(row) == 5:
+            if operators[op] > 16:
+                raise ValueError("too many joint LTE leaves")
+            p = _number(row[1], 3, 2**64-2)
+            q = _number(row[2], p + 1, 2**64-1)
+            wp = _number(row[3], 1, 64)
+            wq = _number(row[4], 1, 64)
+            exact = dict(state.exact)
+            if p not in exact or q not in exact:
+                raise ValueError("joint-lte: both targets must be exact")
+            g, h = (exact[z] - _vp(ar.sigma, z)[0] for z in (p, q))
+            parts = [] if state.euler else _block_partition(state, ar)
+            if not _local_checker("LTEJoint").rejects_joint_lte(p, g, wp, q, h, wq, bound // ar.x,
+                    state.ban | exact.keys(), bound // (ar.x * ar.d), parts, fixed=state.euler):
+                raise ValueError("joint-lte: insufficient jointly certified mass bound")
         elif op == "joint-cyclo" and len(row) == 5:
             if operators[op] > 16:
                 raise ValueError("too many joint-cyclo leaves")

@@ -173,6 +173,8 @@ def _rebates(p, gap, cap, excluded, num, den, fixed, target, cap_cost):
                         # The next lifted classes are subsets of this one.
                         break
                     price = powers[v + j]
+                    if (low_cost.bit_length() - 1) * den >= price.bit_length():
+                        continue
                     low_unit = low_cost**den
                     if low_unit >= price:
                         continue
@@ -187,6 +189,8 @@ def _rebates(p, gap, cap, excluded, num, den, fixed, target, cap_cost):
                                 raise _Limit
                             cost = _cost(q, a, cap)
                             if cost is None:
+                                break
+                            if (cost.bit_length() - 1) * den >= price.bit_length():
                                 break
                             unit = cost**den
                             if unit >= price:
@@ -248,16 +252,17 @@ def _linear_possible(p, gap, cap, exterior, blocks, num, den, excluded,
     m = p**gap
     weight_step = p**num
     weight = m**num
+    cap_cost = cap**den
     complement_work = 0
-    for _ in range(gap, -1, -1):
+    for _ in range(gap + 1):
         residue = 2 * m - 1  # q = 1 mod 4 and q = -1 mod p**j.
         modulus = 4 * m
         too_deep = 2 * m * p - 1
         deeper_mod = modulus * p
         lo = max(5, residue)
         budget = threshold_num * weight // threshold_den
-        if lo <= cap and lo**den <= budget:
-            hi = min(cap, _floor_root(budget, den))
+        if lo <= cap and (lo.bit_length() - 1) * den < budget.bit_length() and lo**den <= budget:
+            hi = cap if budget >= cap_cost else _floor_root(budget, den)
             q = lo + (residue - lo) % modulus
             if q % deeper_mod == too_deep:
                 q += modulus

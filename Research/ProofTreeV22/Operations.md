@@ -1,0 +1,28 @@
+# Running bounded proof campaigns
+
+Build and smoke-test from the isolated repository root using [the build instructions](Readme.md). The engine is single-threaded per query; impose a small worker cap in [Run](Run.py) or [RunCases](RunCases.py). With the current evidence prioritize by exact `B/(XD)`, not a floating size gap, and require an independently verified `PROVED` tree before changing a ledger.
+
+## First pass
+
+* Normal starting settings: two workers, 4–8 search seconds, 16,000–30,000 nodes, depth 17–21, trial 20,000. Enable cheap block/propagation first. Enable large joint pricing on exact high-deficit queries; the remaining search receives only the unused time budget. Use the default of one trial for the expensive joint/extended operator per search.
+* Record the frozen executable digest, query and option digests, wall/CPU, peak RSS, completed scopes, and certificate bytes. Do not treat a bounded timeout, open tree node count, or a candidate profile as a mathematical result.
+* Example of the first ten live q10 cells, using the existing offline ECPP chain:
+
+```sh
+python3 -I -S -B Research/ProofTreeV22/BigPrime.py \
+  --historical-q46 Research/Night2400/C11/DeepLeaves.json.gz --emit-registry \
+  > .v22-local/q46.json
+python3 -I -S -B Research/ProofTreeV22/RunCases.py --prefix 19x46.q10 --limit 10 \
+  --registry .v22-local/q46.json --engine .v22-local/ProofTreeV22 \
+  --output .v22-local/q10-run --workers 2 --seconds 6 --nodes 22000 --depth 19 \
+  --trial 20000 --road 5000 --mode all --blocks --adaptive --propagate \
+  --lte-supply --joint-lte
+```
+
+## Improve or resume
+
+Sample a few stalled leaves per scope before raising time everywhere. Use the factor index or cyclotomic ledger to identify the actual operator opportunity. Trial 200,000 may help the near-bound parity cases; `--rough-blocks` carries a more expensive deterministic sieve and should not be used indiscriminately. Automatic weights are deliberately limited and may fail where a proof with an explicit witness succeeds. Before a new ablation, use a distinct output directory so an earlier success cannot be mistaken for output from the new settings.
+
+Pass `--resume-leaves 16` in a staged rerun. The launcher replays the old tree from the original scoped seed, checks replacement leaves individually, then rechecks the full combined tree before updating the proof. If a wall timeout interrupts an engine output, leave its old proof in place. Keep the frontier import immutable and increment only disjoint complete scopes. [Recheck](Recheck.py) includes a later-ledger duplicate report: a historical overlap is a regression proof, not new coverage.
+
+Use `nice` on Linux/WSL, inspect real host CPU pressure, and reduce worker count instead of consuming a fixed thread quota. For sustained work use batches with written run boundaries; check real evidence throughput, peak memory, and CPU per complete scope before expanding. Initial constant parallelism should stay well below the configured maximum 12.

@@ -84,6 +84,10 @@ def config_flags(args):
         result += ["--lte-supply"]
     if args.lte_supply_witness:
         result += ["--lte-supply-witness", *(str(v) for v in args.lte_supply_witness)]
+    if args.joint_lte:
+        result += ["--joint-lte"]
+    if args.joint_lte_witness:
+        result += ["--joint-lte-witness", *(str(v) for v in args.joint_lte_witness)]
     if args.rough_blocks is not None:
         result += ["--rough-blocks", str(args.rough_blocks)]
     if args.euler is not None:
@@ -246,6 +250,8 @@ def main():
     parser.add_argument("--cyclo-quota-witness", type=int, nargs=3, metavar=("P", "NUM", "DEN"))
     parser.add_argument("--lte-supply", action="store_true", help="include ramified index valuations and exact linear Euler intervals")
     parser.add_argument("--lte-supply-witness", type=int, nargs=3, metavar=("P", "NUM", "DEN"))
+    parser.add_argument("--joint-lte", action="store_true", help="ramified two-target valuation and Euler-return price")
+    parser.add_argument("--joint-lte-witness", type=int, nargs=4, metavar=("P", "Q", "WP", "WQ"))
     parser.add_argument("--rough-blocks", type=int, metavar="R", help="also try cyclotomic block completion with 200000 < R <= 100000000")
     parser.add_argument("--euler", type=int, metavar="T", help="finite Euler-return census through candidate cap T")
     parser.add_argument("--joint", type=int, metavar="T", help="bounded joint-dual witness search through prime horizon T")

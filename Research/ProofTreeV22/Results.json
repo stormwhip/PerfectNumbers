@@ -1106,7 +1106,106 @@
       "nodes": 1,
       "leaves": 1,
       "source_residual_cells_before": 905
+    },
+    {
+      "query": "19x46.q10.f4.h294",
+      "seed": "Q46F4H294Seed.txt",
+      "proof": "Q46F4H294.txt",
+      "proof_sha256": "3f685f172769b1a1bfd6c521eaa9f6f5f5bf8c7f75742fcc51dfb3e0815ef92c",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 905
+    },
+    {
+      "query": "19x46.q10.f10.h276",
+      "seed": "Q46F10H276Seed.txt",
+      "proof": "Q46F10H276.txt",
+      "proof_sha256": "3f685f172769b1a1bfd6c521eaa9f6f5f5bf8c7f75742fcc51dfb3e0815ef92c",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 905
+    },
+    {
+      "query": "19x46.q10.f10.h280",
+      "seed": "Q46F10H280Seed.txt",
+      "proof": "Q46F10H280.txt",
+      "proof_sha256": "3f685f172769b1a1bfd6c521eaa9f6f5f5bf8c7f75742fcc51dfb3e0815ef92c",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 905
+    },
+    {
+      "query": "19x46.q10.f10.h292",
+      "seed": "Q46F10H292Seed.txt",
+      "proof": "Q46F10H292.txt",
+      "proof_sha256": "3f685f172769b1a1bfd6c521eaa9f6f5f5bf8c7f75742fcc51dfb3e0815ef92c",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 905
+    },
+    {
+      "query": "19x46.q10.f10.h294",
+      "seed": "Q46F10H294Seed.txt",
+      "proof": "Q46F10H294.txt",
+      "proof_sha256": "3f685f172769b1a1bfd6c521eaa9f6f5f5bf8c7f75742fcc51dfb3e0815ef92c",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 905
+    },
+    {
+      "query": "19x46.q10.f12.h268",
+      "seed": "Q46F12H268Seed.txt",
+      "proof": "Q46F12H268.txt",
+      "proof_sha256": "3f685f172769b1a1bfd6c521eaa9f6f5f5bf8c7f75742fcc51dfb3e0815ef92c",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 905
+    },
+    {
+      "query": "19x46.q10.f12.h270",
+      "seed": "Q46F12H270Seed.txt",
+      "proof": "Q46F12H270.txt",
+      "proof_sha256": "3f685f172769b1a1bfd6c521eaa9f6f5f5bf8c7f75742fcc51dfb3e0815ef92c",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 905
+    },
+    {
+      "query": "19x46.q10.f12.h262",
+      "seed": "Q46F12H262Seed.txt",
+      "proof": "Q46F12H262.txt",
+      "proof_sha256": "3ec081a3cfdec908c2022ab1e71b068e3fcadfedb56286bfa238b8f321745e52",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 905
+    },
+    {
+      "query": "19x46.q10.f10.h270",
+      "seed": "Q46F10H270Seed.txt",
+      "proof": "Q46F10H270.txt",
+      "proof_sha256": "3ec081a3cfdec908c2022ab1e71b068e3fcadfedb56286bfa238b8f321745e52",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 905
+    },
+    {
+      "query": "19x46.q10.f10.h268",
+      "seed": "Q46F10H268Seed.txt",
+      "proof": "Q46F10H268.txt",
+      "proof_sha256": "3ec081a3cfdec908c2022ab1e71b068e3fcadfedb56286bfa238b8f321745e52",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 905
+    },
+    {
+      "query": "19x46.q10.f4.h292",
+      "seed": "Q46F4H292Seed.txt",
+      "proof": "Q46F4H292.txt",
+      "proof_sha256": "8b795f9185be8b3c816bfcbbfd58736eeb14f225cd159af9fa48f31a1aabf986",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 905
     }
   ],
-  "q46_residual_cells_after": 866
+  "q46_residual_cells_after": 855
 }
