@@ -112,6 +112,7 @@ CORE = [
     (PREFIX+'Root724/Deep66E4K18/Check.py',),
     (PREFIX+'Root724/Deep66E4K18/Tests.py',),
     (PREFIX+'LowKeys/Replay.py',),
+    (PREFIX+'LowKeys/Weighted718/Check.py',),
     ('Research/SharedLemmas2400/Tests.py',),
     ('Research/ProofDag2400/TestExactDag.py',),
 ]
@@ -145,6 +146,7 @@ EXTENDED = [
     (PREFIX+'HighBlocks/ExteriorLinear3/Band16.py',),
     (PREFIX+'HighBlocks/ExteriorLinear3/Band14.py',),
     (PREFIX+'HighBlocks/ExteriorLinear3/Band12.py',),
+    (PREFIX+'HighBlocks/ExteriorLinear3/Band10.py',),
     (PREFIX+'HighBlocks/ExteriorLinear3/Mixed31.py',),
     (PREFIX+'HighBlocks/ExteriorLinear3/Mixed31Below.py',),
     (PREFIX+'HighBlocks/ExteriorLinear3/Euler31.py',),
@@ -203,6 +205,10 @@ EXTENDED = [
     ('Research/ExactPricing2400/LinearPilot/PowerCutoff542.py','--compare',
      'Research/ExactPricing2400/LinearPilot/Budget142Q542Power.json'),
     (PREFIX+'LinearWide/Projected542.py',),
+    ('Research/ExactPricing2400/LinearPilot/PowerCutoff540.py','--self-test'),
+    ('Research/ExactPricing2400/LinearPilot/PowerCutoff540.py','--compare',
+     'Research/ExactPricing2400/LinearPilot/Budget144Q540Power.json'),
+    (PREFIX+'LinearWide/Projected540.py',),
     ('Research/ExactPricing2400/TestCore.py',),
     ('Research/ExactPricing2400/Verify.py',),
 ]
