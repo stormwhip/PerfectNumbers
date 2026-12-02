@@ -9,9 +9,10 @@ from Tail import D,X,P,S,W,iroot,phi,prime64
 from Band40Count import first
 
 
-def plans(lower):
+def plans(lower,min_height=2):
     assert lower>10**8
     for h in range(2,40,2):
+        if h<min_height:continue
         hi=min(10**8,iroot(W//lower,h))
         if hi<3:continue
         for d in range(3,h+2,2):
@@ -33,10 +34,10 @@ def plans(lower):
             yield (h,d,lo,hi,m,tuple(factors))
 
 
-def band_rows(lower,upper):
+def band_rows(lower,upper,min_height=2):
     assert lower<upper
     seen=set()
-    for h,d,lo,hi,m,factors in plans(lower):
+    for h,d,lo,hi,m,factors in plans(lower,min_height):
         for r in range(lo|1,hi+1,2):
             if gcd(r,BAN)>1 or not prime64(r):continue
             v=(r**(h+1)-1)//(r-1)

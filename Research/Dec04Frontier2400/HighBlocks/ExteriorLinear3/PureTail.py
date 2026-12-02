@@ -63,7 +63,7 @@ def pure_rows(lower,upper):
             yield 1,r,h,q
 
 
-def run(data, lower=Q, upper=None, expected=(255,5), mixed=False):
+def run(data, lower=Q, upper=None, expected=(255,5), mixed=False, high_height=False):
     assert data.keys()=={'rows','cert','residual'}
     for row in data['rows']:
         ints(row[:3],3)
@@ -85,7 +85,9 @@ def run(data, lower=Q, upper=None, expected=(255,5), mixed=False):
                    and gcd(pow(a,(n-1)//t,n)-1,n)==1 for t,e,a in cert)
         return True
     records=unique([((r,h,q),t) for r,h,q,t in data['rows']])
-    if mixed or 2*lower**2<=W:
+    if high_height:
+        assert not mixed and (lower,upper)==(10**23,2*10**25)
+    elif mixed or 2*lower**2<=W:
         from Cofactor import caps
         composite,_,nonpure=caps()
         assert lower>=10**24 and lower>max(z for _,_,z in composite)
@@ -95,7 +97,10 @@ def run(data, lower=Q, upper=None, expected=(255,5), mixed=False):
             assert lower>nonpure
     small=unique([((r,h,q),v) for r,h,q,v in data['residual']])
     full=set(); trial=0; decided=0; checked_small=set()
-    if mixed:
+    if high_height:
+        from StripBand import band_rows
+        source=band_rows(lower,upper,min_height=6)
+    elif mixed:
         if lower==2*10**25:
             from StripBand import band20_rows as band_rows
         elif lower==3*10**25:
@@ -107,7 +112,7 @@ def run(data, lower=Q, upper=None, expected=(255,5), mixed=False):
         source=pure_rows(lower,upper)
     counts={}
     for cofactor,r,h,q in source:
-        a=counts.setdefault(cofactor,[0,0,0]);a[0]+=1
+        a=counts.setdefault(h if high_height else cofactor,[0,0,0]);a[0]+=1
         trial+=1
         if any(mr_witness(q,z) for z in range(2,38)):
             decided+=1
@@ -130,6 +135,7 @@ def run(data, lower=Q, upper=None, expected=(255,5), mixed=False):
         assert ((q+1)//2)%t==0
         c,ah=net(t)
         assert F*(q*r**h)**40*c.numerator**2>H*c.denominator**2
+    if high_height:assert counts=={6:[283,140,6],10:[3,1,0],36:[1,0,0]}
     if mixed:
         summary={2:{1:[5472,584],5:[1914,229],29:[1,0]},
                  3:{1:[5604,474],5:[1549,169]},4:{1:[4691,389],5:[1229,126]}}[lower//10**25]
