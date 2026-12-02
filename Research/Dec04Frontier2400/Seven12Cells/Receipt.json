@@ -4,6 +4,29 @@
     12
   ],
   "newCellCertificates": {
+    "7x12.new7.42-2-10.h114": {
+      "closedLeaves": 72,
+      "operators": {
+        "ban-abund": 127,
+        "conflict": 35,
+        "forest": 1,
+        "price": 15,
+        "size": 21,
+        "split": 3
+      }
+    },
+    "7x12.new7.42-2-10.h118": {
+      "closedLeaves": 909,
+      "operators": {
+        "ban-abund": 863,
+        "conflict": 345,
+        "forest": 15,
+        "minover": 2,
+        "price": 174,
+        "size": 373,
+        "split": 54
+      }
+    },
     "7x12.new7.42-2-20.h94": {
       "closedLeaves": 30,
       "operators": {
@@ -13,6 +36,18 @@
         "price": 2,
         "size": 5,
         "split": 2
+      }
+    },
+    "7x12.new7.42-2-8.h120": {
+      "closedLeaves": 59,
+      "operators": {
+        "ban-abund": 70,
+        "blocks": 1,
+        "conflict": 39,
+        "minover": 1,
+        "price": 4,
+        "size": 14,
+        "split": 8
       }
     }
   }
