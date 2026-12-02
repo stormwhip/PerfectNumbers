@@ -126,7 +126,7 @@ class VerifierTests(unittest.TestCase):
 
     def test_pinned_archive_scope_not_portable(self):
         wrong = seed("exact 11 4", "exact 3221 216", "ban 7", "ban 19", digits=2400)
-        for op in ("fiber-214", "fiber-212", "fiber-210", "fiber-172", "lattice-210", "lattice-212"):
+        for op in Verify.ARCHIVED_LEAVES:
             with self.assertRaises(ValueError):
                 Verify.verify_summary(wrong, cert(op))
 

@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from BigPrime import _historical_q46, load_registry
 from Frontier import REPO, open_queries
-from Verify import verify_summary
+from Verify import ARCHIVED_LEAVES, verify_summary
 
 
 def main():
@@ -51,7 +51,7 @@ def main():
             seed = queries[name].seed(registry=registry)
             _, op = (HERE / "Certificates" / row["proof"]).read_text(encoding="ascii").splitlines()
             verb, *args = op.split()
-            if verb in ("lattice-212", "lattice-210", "fiber-214", "fiber-212", "fiber-210", "fiber-172"):
+            if verb in ARCHIVED_LEAVES:
                 if not verify_summary(seed, "V22CERT1\n" + op + "\n", registry=registry, collect_open=False).proved:
                     raise SystemExit(f"{name}: archived exact replay failed")
                 print(f"{name} PROVED by independent archived replay ({verb}); no C++ discovery", flush=True)

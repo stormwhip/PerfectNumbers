@@ -5,13 +5,13 @@ The certificate uses no factorization of the residual 769-digit block.
 """
 from pathlib import Path
 import sys
-from math import gcd, prod, isqrt
+from math import gcd, prod
 from time import process_time
 from collections import Counter
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from Fiber214 import ordinary_bank, clr, _root_ladder, _orders
 from LTEReserve import iroot as rt
-from Verify import _seed, _arithmetic, _vp, _prime, _block_partition, _split_completion
+from Verify import _seed, _arithmetic, _vp, _prime
 from Frontier import open_queries
 
 def certify(B,state,a):
@@ -21,7 +21,7 @@ def certify(B,state,a):
     started=process_time()
     assert not a.conflict
     p=30941
-    X,S,D=a.x,a.sigma,a.d; C=B//X; H=C//D; U=X//gcd(X,S)
+    X,S,D=a.x,a.sigma,a.d; C=B//X; H=C//D
     g=172-_vp(S,p)[0]
     assert g==171 and _prime(173) and (p-1)==4*7735
     assert 3**(p-1)>C
@@ -30,7 +30,6 @@ def certify(B,state,a):
     def cap(i):return (C<<f[g-i])//p**(4*(g-i))
     raw=(p**173-1)//(p-1)
     assert D==_vp(raw,13)[1]
-    named=tuple(r for r in (3,5,17,61,3461) if D%r==0)
     cut={}
     assert 5**(p-1)>C
     for d in _orders(p-1)[1:]:
@@ -44,16 +43,12 @@ def certify(B,state,a):
         else: raise AssertionError(d)
     lo=max(cut.values()); first=next(i for i in range(g+1) if cap(i)>=max(5,2*p**i-1))
     assert all(cap(i)==0 for i in range(lo))
-    internal=[]; outside=[]
-    P=_split_completion(_block_partition(state,a),list(named),200000)
+    internal=[]
     for i in range(first,g+1):
         m=p**i; Q=2*m-1; r=clr(m-1,m,692); M=692*m
         assert Q>173 and D%173
         comp=D*pow(r,-1,M)%M or M
         if r<=cap(i) and r*comp<=D:internal.append((i,(min(D//comp,cap(i))-r)//M+1,(D//r-comp)//M+1))
-        upper=min(cap(i),H//P,H//(m//gcd(m,U)), (isqrt(1+8*H*U)-1)//2)
-        count=max(0,(upper-Q)//(4*m)+1)
-        if count:outside.append((i,count))
     assert first==108 and lo==73 and not internal
     # Ordinary 3461 has zero p-return (its order modulo p is even).
     # On each low branch charge only proved distinct zero-return inputs.
@@ -106,7 +101,6 @@ def certify(B,state,a):
             assert 2*q0**2*pb>3*H*3461
             assert w%(p*Z)==0
             if q0*Z*min(w,q0)*(premium if b else 1)>=H*w*(w//Z+4):continue
-            if 3461*q0**3>=6*C*m*13**(4-_vp(S,13)[0]):continue
             positions.append((i,b))
             if not b:
                 calc['zero']+=1
@@ -127,7 +121,6 @@ def certify(B,state,a):
                         if A<F or Q*Z*min(w,Q)*premium>=H*w*(w//Z+4):
                             shape_rows.append((d,h,e,'input' if A<F else 'back edge')); continue
                         shape_rows.append((d,h,e,'CRT'))
-                        if 3461*Q**3>=6*C*m*13**(4-_vp(S,13)[0]):continue
                         for c in range(1,h+1):
                             lo=max(rt(V-1,c)+1,rt(F-1,h)+1)
                             hi=min(rt(block,c),rt(A,h),rt(T,h-c) if h!=c else block)

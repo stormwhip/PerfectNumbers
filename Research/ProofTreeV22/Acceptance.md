@@ -20,6 +20,6 @@ The [CI workflow](../../.github/workflows/ProofTreeV22.yml) also checks C++ rege
 
 ## Coverage checks
 
-See [the ledger](Results.json) and [the historical overlap projection](Overlap.py). Full cells, first fibers, ordered support branches, and exact Euler pairs are different units; do not add them to report a number of closed shards. Partial `OPEN` trees are useful search state but not new exact-cell exclusions.
+See [the ledger](Results.json) and [the historical overlap projection](Overlap.py). In the frozen run, 219 proof trees replayed in 322.34 CPU seconds and 67,432 KiB peak RSS; 25 Python/C++ tests passed. The separately scoped nine ordered B-child proofs replayed in 20.18 CPU seconds, both lower Euler packets in 7.58 CPU seconds, and the three fifth-power windows, multi-owner increments and near cases in 33.71 CPU seconds. These numbers are host observations, not timeout guarantees. Full cells, first fibers, ordered support branches, and exact Euler pairs are different units; do not add them to report a number of closed shards. Partial `OPEN` trees are useful search state but not new exact-cell exclusions.
 
 For campaigns and reproducible comparisons, see [operation guidance](Operations.md) and [measured controls](Benchmark.md). The common 3-second nine-input experiment does not establish a general advantage over V21; selected same-information V22 ablations do prove effects of individual rules. The original V21 adapter's heuristic closure status is diagnostic, not independently certified.
