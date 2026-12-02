@@ -19,7 +19,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from BigPrime import load_registry
 from Frontier import BASE, open_queries
-from Verify import HEAVY_LEAF_LIMITS, MAX_DEPTH, _arithmetic, _seed, verify_summary
+from Verify import (HEAVY_LEAF_LIMITS, MAX_BYTES, MAX_DEPTH, MAX_SEED_EXACT, MAX_SEED_ROWS,
+                    _arithmetic, _seed, verify_summary)
 
 
 def atomic(path, text):
@@ -183,7 +184,8 @@ def run_case(name, seed, args, registry, flags, *, depth=None, folder=None):
     if seed_path.exists() and seed_path.read_text(encoding="ascii") != seed:
         raise ValueError(f"seed mismatch in existing output folder: {folder}")
     atomic(seed_path, seed)
-    signature = search_configuration(args, flags, args.depth if depth is None else depth)
+    relative_depth = args.depth if depth is None else depth
+    signature = search_configuration(args, flags, relative_depth)
     receipt_path = folder / "Receipt.json"
     if cert_path.exists():
         receipt = json.loads(receipt_path.read_text(encoding="ascii")) if receipt_path.exists() else {}
@@ -191,7 +193,8 @@ def run_case(name, seed, args, registry, flags, *, depth=None, folder=None):
             raise ValueError(f"existing tree has a different search configuration: {folder}; use a fresh output folder or --resume-leaves")
         cert = cert_path.read_text(encoding="ascii")
         digest = sha256(cert.encode("ascii")).hexdigest()
-        summary = verify_summary(seed, cert, registry=registry, collect_open=False)
+        child_cap = relative_depth if depth is not None else MAX_DEPTH
+        summary = verify_summary(seed, cert, registry=registry, collect_open=False, depth_limit=child_cap)
         # A successful resume or a crash between tree and receipt writes can
         # leave a valid newer tree. Preserve it, but do not attach stale costs.
         costs_bound = receipt.get("tree_sha256") == digest
@@ -213,7 +216,7 @@ def run_case(name, seed, args, registry, flags, *, depth=None, folder=None):
         run["search"] = parse_stats(run["stdout"], "V22_RESULT")
     start = perf_counter()
     cpu = process_time()
-    summary = verify_summary(seed, cert, registry=registry, collect_open=False)
+    summary = verify_summary(seed, cert, registry=registry, collect_open=False, depth_limit=relative_depth)
     # process_time includes other verification threads when workers>1; report
     # verifier wall instead of attributing unrelated CPU time in that case.
     run["verify_wall_s"] = perf_counter() - start
@@ -237,6 +240,21 @@ def reserve_heavy_leaves(used, extra):
     return exceeds
 
 
+def splice_open_rows(old, rows, patches):
+    if not patches:
+        return old
+    chunks = []
+    offset = 0
+    for line, repl in sorted(patches.items()):
+        if not offset <= line < len(rows) or rows[line].split() != ["open"]:
+            raise ValueError("verifier identified an inconsistent leaf offset")
+        chunks.extend(rows[offset:line])
+        chunks.extend(repl)
+        offset = line+1
+    chunks.extend(rows[offset:])
+    return "\n".join(chunks) + "\n"
+
+
 def resume_case(name, seed, args, registry, flags):
     folder = args.output / name
     path = folder / "Tree.txt"
@@ -244,14 +262,21 @@ def resume_case(name, seed, args, registry, flags):
         raise ValueError(f"{name}: no existing verified tree to resume")
     if (folder / "Seed.txt").read_text(encoding="ascii") != seed:
         raise ValueError(f"{name}: existing seed differs from current scope")
+    initial_start = perf_counter()
     old = path.read_text(encoding="ascii")
     summary = verify_summary(seed, old, registry=registry)
+    initial_verify_wall = perf_counter() - initial_start
     digits = int(seed.splitlines()[1].split()[1])
     old_digest = sha256(old.encode("ascii")).hexdigest()
     patches = {}
     runs = []
     heavy_counts = {op: summary.operators.get(op, 0) for op in HEAVY_LEAF_LIMITS}
     skipped = []
+    cached_leaves = {}
+    cache_bytes = 0
+    old_lines = old.splitlines()
+    tree_bytes = sum(len(row) + 1 for row in old_lines)
+    ranking_started = perf_counter()
     selected = list(zip(summary.open_lines, summary.open_depths, summary.open_queries))
     if args.resume_order == "headroom":
         bound = 10**digits
@@ -261,35 +286,63 @@ def resume_case(name, seed, args, registry, flags):
             return bound // (raw.x * raw.d), line
         selected.sort(key=headroom)
     resume_start = perf_counter()
+    ranking_wall = resume_start - ranking_started
     for line, depth, state in selected[:args.resume_leaves]:
         if args.resume_seconds and perf_counter() - resume_start >= args.resume_seconds:
             break
         child_depth = min(args.depth, MAX_DEPTH - depth)
-        configuration = search_configuration(args, flags, child_depth)
-        variant = sha256(json.dumps(configuration, sort_keys=True).encode("ascii")).hexdigest()[:16]
+        if len(state.exact) > MAX_SEED_EXACT or 1+len(state.exact)+len(state.present)+len(state.ban) > MAX_SEED_ROWS:
+            skipped.append({"line": line, "resource_limits": ["standalone-seed-rows"]})
+            continue
+        configuration = json.dumps(search_configuration(args, flags, child_depth), sort_keys=True)
+        variant = sha256(configuration.encode("ascii")).hexdigest()[:16]
         sub = folder / "Resume" / old_digest[:16] / str(line) / variant
         text = seed_text(digits, state)
-        receipt = run_case(f"{name}:{line}", text, args, registry, flags, depth=child_depth, folder=sub)
-        runs.append(receipt)
+        if len(text) > MAX_BYTES:
+            skipped.append({"line": line, "resource_limits": ["standalone-seed-bytes"]})
+            continue
+        key = (text, configuration)
+        if key not in cached_leaves:
+            receipt = run_case(f"{name}:{line}", text, args, registry, flags, depth=child_depth, folder=sub)
+            repl = (sub / "Tree.txt").read_text(encoding="ascii").splitlines()[1:]
+            debit = len(text) + len(configuration) + 128*len(repl) + sum(map(len, repl))
+            if cache_bytes + debit <= 4_000_000:
+                cached_leaves[key] = (line, receipt, repl)
+                cache_bytes += debit
+            runs.append(receipt)
+        else:
+            source, original, repl = cached_leaves[key]
+            receipt = {"id": f"{name}:{line}", "same_verified_state_as": source,
+                       "status": original["status"], "operators": original["operators"]}
+            runs.append(receipt)
+        if len(repl) == 1 and repl[0].split() == ["open"]:
+            continue
+        projected = tree_bytes + sum(len(row)+1 for row in repl) - (len(old_lines[line])+1)
+        if projected > MAX_BYTES:
+            skipped.append({"line": line, "resource_limits": ["certificate-bytes"]})
+            continue
         exceeds = reserve_heavy_leaves(heavy_counts, receipt["operators"])
         if exceeds:
             skipped.append({"line": line, "resource_limits": exceeds})
             continue
-        patches[line] = (sub / "Tree.txt").read_text(encoding="ascii").splitlines()[1:]
-    tree_lines = old.splitlines()
-    for line, repl in sorted(patches.items(), reverse=True):
-        if tree_lines[line].split() != ["open"]:
-            raise ValueError("verifier identified an inconsistent leaf offset")
-        tree_lines[line:line+1] = repl
-    new = "\n".join(tree_lines) + "\n"
-    verified = verify_summary(seed, new, registry=registry)
-    if new != old:
+        patches[line] = repl
+        tree_bytes = projected
+    searched_wall = perf_counter() - resume_start
+    assembly_start = perf_counter()
+    new = splice_open_rows(old, old_lines, patches)
+    assembly_wall = perf_counter() - assembly_start
+    final_start = perf_counter()
+    verified = verify_summary(seed, new, registry=registry) if patches else summary
+    final_wall = perf_counter() - final_start
+    if patches:
         atomic(folder / f"Tree-{old_digest[:16]}.txt", old)
         atomic(path, new)
     result = {"id": name, "previous": metrics(summary), "previous_tree_sha256": old_digest,
               "tree_sha256": sha256(new.encode("ascii")).hexdigest(),
               "resumed": len(patches), "resume_order": args.resume_order,
               "resume_seconds_soft_cap": args.resume_seconds, "resume_wall_s": perf_counter() - resume_start,
+              "phase_wall_s": {"initial_replay": initial_verify_wall, "ranking": ranking_wall, "search": searched_wall,
+                               "assembly": assembly_wall, "final_replay": final_wall},
               "runs": runs, "skipped_patches": skipped, "certificate_bytes": len(new.encode("ascii")), **metrics(verified)}
     atomic(folder / "ResumeReceipt.json", json.dumps(result, indent=2, sort_keys=True) + "\n")
     return result

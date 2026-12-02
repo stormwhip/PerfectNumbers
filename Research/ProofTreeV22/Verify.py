@@ -36,7 +36,7 @@ MAX_SEED_ROWS = 2048
 MAX_SEED_EXACT = 64
 MAX_OPEN_STATE_MEMBERS = 2_000_000
 HEAVY_LEAF_LIMITS = dict.fromkeys(("cyclo-return", "cyclo-rebate", "cyclo-quota", "lte-supply",
-                                 "joint-lte", "joint-cyclo"), 16) | {"rough-blocks": MAX_ROUGH_LEAVES, "lte-reserve": 4, "lte-reserve-full": 4, "lte-reserve-affine": 2, "lte-reserve-return": 2, "lte-reserve-parity": 2, "lte-reserve-split": 2, "reduced-three": 2, "road-reduced-three": 2}
+                                 "joint-lte", "joint-cyclo"), 16) | {"rough-blocks": MAX_ROUGH_LEAVES, "lte-reserve": 4, "lte-reserve-full": 4, "lte-reserve-affine": 2, "lte-reserve-return": 2, "lte-reserve-parity": 2, "lte-reserve-split": 2, "reduced-three": 2, "road-reduced-three": 2, "lattice-212": 1}
 MR64 = (2, 325, 9375, 28178, 450775, 9780504, 1795265022)
 SMALL = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)
 DECIMAL = re.compile(r"0|[1-9][0-9]*", re.ASCII)
@@ -989,7 +989,7 @@ def _forest(
 
 def verify_summary(
     seed_text: str, cert_text: str, *, registry: PrimeRegistry | None = None,
-    collect_open: bool = True,
+    collect_open: bool = True, depth_limit: int = MAX_DEPTH,
 ) -> Summary:
     """Return independently derived proof status, counts, and open query states.
 
@@ -997,6 +997,8 @@ def verify_summary(
     query state inherits the bound from the separately validated seed. Set
     collect_open=False for counts and status without retaining open states.
     """
+    if not 0 <= depth_limit <= MAX_DEPTH:
+        raise ValueError("invalid root-relative depth cap")
     bound, root = _seed(seed_text, registry)
     rows = _rows(cert_text, "V22CERT1")
     next_row = 0
@@ -1008,8 +1010,8 @@ def verify_summary(
 
     def visit(state: State, depth: int) -> None:
         nonlocal next_row, closed, open_count, open_members
-        if depth > MAX_DEPTH:
-            raise ValueError("certificate exceeds maximum depth")
+        if depth > depth_limit:
+            raise ValueError("certificate exceeds root-relative depth cap")
         if next_row == len(rows):
             raise ValueError("certificate is missing a required proof node")
         row = rows[next_row]
@@ -1109,6 +1111,8 @@ def verify_summary(
                     ar.d, pieces, state.ban | exact.keys(), w, f, fixed=state.euler,
                     full=op != "lte-reserve", affine=op == "lte-reserve-affine", return_unit=unit, parity=parity):
                 raise ValueError("lte-reserve: insufficient certified ordinary reserve or Euler return")
+        elif op == "lattice-212" and len(row) == 1:
+            _local_checker("Lattice212").certify(bound, state, ar)
         elif (op == "reduced-three" and len(row) == 1 or op == "road-reduced-three" and len(row) == 2):
             cutoff = _number(row[1], 4, 20001) if op == "road-reduced-three" else None
             if cutoff is not None:

@@ -1,7 +1,7 @@
 """Replay exact (3,6), h=102/108 Euler exponent slices, entirely offline.
 
 Run from the checkout: python3 -I -S -B -X int_max_str_digits=0 Euler36Lower.py
-An optional positional argument overrides the location of the frozen JSON witness.
+The two digest-bound packets replay disjoint exact exponent layers at or below 225.
 """
 from hashlib import sha256
 import json
@@ -19,17 +19,26 @@ HISTORY = tuple(f'{HIST}/{f}.py' for f in ('HighTwo','Reserve256','TargetPrime',
 P, B, BAN = 398581, 10**2400, (7, 11, 13, 19, 31)
 SLICES = ((102,225), (102,221), (102,209), (108,225), (108,221), (108,209))
 LIMITS = (1359,1551,2374,480,537,773)
+NEXT_SLICES = ((102,185), (108,185), (102,189), (108,189), (102,197), (108,197),
+               (102,213), (108,213), (102,217), (108,217))
+NEXT_LIMITS = (6581,1851,5452,1575,3831,1165,2049,682,1778,604)
+PACKETS = (
+    ('Euler36Lower.json', '6b8780eb281a25aaa7ba68f7a96142077308eee28872e6b997c6eb1020042d61',
+     SLICES, LIMITS, '3x6.lower-euler', 42),
+    ('Euler36Next.json', '0362dc0aa5b1a22249cd637b5e2f388dc70f237df8113ca8fa958cf5cffe0276',
+     NEXT_SLICES, NEXT_LIMITS, '3x6.next-euler', 111),
+)
 CAPS = {102: 193, 108: 165}
 
 
-def replay(path):
+def replay(path, digest, slices, limits, label, expected_new):
     if not __debug__:
         raise ValueError('assertions must be enabled')
     t = process_time()
     raw = path.read_bytes().replace(b'\r\n', b'\n')
-    assert sha256(raw).hexdigest() == '6b8780eb281a25aaa7ba68f7a96142077308eee28872e6b997c6eb1020042d61'
+    assert len(raw) <= 4_000_000 and sha256(raw).hexdigest() == digest
     data = json.loads(raw)
-    ledger = json.loads((HERE/'Results.json').read_bytes())['scoped_replays']['3x6.lower-euler']
+    ledger = json.loads((HERE/'Results.json').read_bytes())['scoped_replays'][label]
     assert ledger['replay'] == 'Euler36Lower.py'
     assert data['scope'] == {'key':[3,6], 'ordinary_prefix':[[3,6],[1093,2]],
                              'terminal_prime':P, 'ban':list(BAN), 'bound_digits':2400}
@@ -42,8 +51,9 @@ def replay(path):
     from HighTwo import K, get_context, price2, root, prime, prod, vp, sig, gcd
     from TargetPrime import discounts
     from FermatJoint import run as fermat_cap
-    assert len(data['slices']) == len(SLICES)
-    for rec, (h,a), limit in zip(data['slices'], SLICES, LIMITS, strict=True):
+    assert len(data['slices']) == len(slices)
+    new_total = 0
+    for rec, (h,a), limit in zip(data['slices'], slices, limits, strict=True):
         assert (rec['h'],rec['alpha'],rec['base_cap']) == (h,a,limit)
         rows = ((3,6),(1093,2),(P,h))
         fx,odd,X,S,D,_ = get_context(rows)
@@ -102,16 +112,19 @@ def replay(path):
                 assert proof.proved and proof.open_leaves==0
                 nodes+=sum(proof.operators.values())
         assert counts==rec['counts'] and remaining==rec['open_bases'] and nodes==rec['tree_nodes']
-        if a in (221, 225):
-            assert ledger['slices'][f'{h},{a}'] == [len(census), counts['tree'] + counts['scalar'],
-                                                    counts['historical-fermat'], len(remaining)]
-        else:
-            assert a == 209 and not census
+        new = counts['tree'] + counts['scalar']
+        new_total += new
+        assert ledger['slices'].get(f'{h},{a}', [0]*4) == [len(census), new, counts['historical-fermat'], len(remaining)]
         print(f'h={h} alpha={a} cap={limit} candidates={len(census)} counts={counts} open={remaining} nodes={nodes}',flush=True)
-    print(f'PASS; CPU {process_time()-t:.3f}s')
+    assert new_total == expected_new and set(ledger['slices']) <= {f'{h},{a}' for h,a in slices}
+    print(f'PASS {label}: {new_total} exact newly checked pairs; CPU {process_time()-t:.3f}s')
 
 
 if __name__=='__main__':
-    if len(sys.argv) > 2:
-        raise SystemExit('usage: Euler36Lower.py [witness.json]')
-    replay(Path(sys.argv[1]) if len(sys.argv)>1 else HERE/'Certificates/Euler36Lower.json')
+    if len(sys.argv) != 1:
+        raise SystemExit('usage: Euler36Lower.py')
+    all_slices = SLICES + NEXT_SLICES
+    if len(set(all_slices)) != len(all_slices) or any(a > 225 for _,a in all_slices):
+        raise ValueError('overlapping or unsupported Euler slice')
+    for name, *args in PACKETS:
+        replay(HERE/'Certificates'/name, *args)

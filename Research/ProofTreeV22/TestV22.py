@@ -124,6 +124,23 @@ class VerifierTests(unittest.TestCase):
             with self.subTest(form=form), self.assertRaises(ValueError):
                 Verify.verify(s, cert("lte-reserve-split 23 9 9 " + form), registry=registry)
 
+    def test_splice_and_depth_cap(self):
+        base = seed("present 7", digits=2)
+        tree = cert("split 7", "open")
+        # The helper need not know mathematical validity; it must enforce exact
+        # open offsets and preserve untouched bytes on a no-op.
+        spelling = "V22CERT1\nopen "
+        self.assertIs(Run.splice_open_rows(spelling, spelling.splitlines(), {}), spelling)
+        old = cert("open", "open", "open", "open", "open")
+        self.assertEqual(Run.splice_open_rows(old, old.splitlines(), {5:["tail"],1:["first","a"],3:["mid"]}),
+                         cert("first", "a", "open", "mid", "open", "tail"))
+        with self.assertRaises(ValueError):
+            Run.splice_open_rows(tree, tree.splitlines(), {1:["size"]})
+        # At bound 100 the only exponent for known ordinary-capable 7 is 2.
+        self.assertFalse(Verify.verify_summary(base, tree, depth_limit=1).proved)
+        with self.assertRaises(ValueError):
+            Verify.verify_summary(base, tree, depth_limit=0)
+
     def test_resume_heavy_leaves_transaction(self):
         counts = {"lte-supply": 15, "rough-blocks": 16}
         with self.subTest("one exhausted rule prevents any change"):

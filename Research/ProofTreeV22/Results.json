@@ -19,7 +19,39 @@
     "3x6.lower-euler": {
       "class": "exact Euler pairs [census, new, historical, open]",
       "replay": "Euler36Lower.py",
-      "slices": {"102,221": [3, 3, 0, 0], "108,221": [2, 2, 0, 0], "102,225": [30, 21, 1, 8], "108,225": [23, 16, 1, 6]}
+      "slices": {
+        "102,221": [
+          3,
+          3,
+          0,
+          0
+        ],
+        "108,221": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "102,225": [
+          30,
+          21,
+          1,
+          8
+        ],
+        "108,225": [
+          23,
+          16,
+          1,
+          6
+        ]
+      }
+    },
+    "3x6.next-euler": {
+      "class": "exact Euler pairs [census, new, historical, open]",
+      "replay": "Euler36Lower.py",
+      "slices": {"102,185": [9, 8, 0, 1], "108,185": [6, 5, 0, 1], "102,189": [7, 5, 0, 2],
+                 "108,189": [5, 4, 0, 1], "102,213": [45, 28, 1, 16], "108,213": [29, 17, 1, 11],
+                 "102,217": [39, 26, 1, 12], "108,217": [27, 18, 1, 8]}
     },
     "11x4.f214": {
       "class": "conditional Euler restriction",
@@ -1719,9 +1751,36 @@
       "nodes": 1,
       "leaves": 1,
       "source_residual_cells_before": 905
+    },
+    {
+      "query": "19x46.q10.f10.h236",
+      "seed": "Q46F10H236Seed.txt",
+      "proof": "Q46F10H236.txt",
+      "proof_sha256": "d202ae613414275a22ac4fd95a49ee812b25b5d086123fbe0bb70a126b4c7ecf",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 905
+    },
+    {
+      "query": "19x46.q10.f10.h234",
+      "seed": "Q46F10H234Seed.txt",
+      "proof": "Q46F10H234.txt",
+      "proof_sha256": "f6892b08a1b055e7f20701c5e0b3ddf1ee8a0ff104fb5fb110b1f0b7a59346bd",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 905
+    },
+    {
+      "query": "19x46.q10.f16.h212",
+      "seed": "Q46F16H212Seed.txt",
+      "proof": "Q46F16H212.txt",
+      "proof_sha256": "9fd8736ea6631b01f18ccd830ece667d3b6568e0d5ce9ab7de411b1be0592ebb",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 905
     }
   ],
-  "q46_residual_cells_after": 813,
+  "q46_residual_cells_after": 810,
   "proved_high_euler_pairs": [
     {
       "query": "3x6.B2-102.q193.a237",
