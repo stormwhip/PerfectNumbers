@@ -236,6 +236,10 @@ EXTENDED = [
     ('Research/ExactPricing2400/LinearPilot/Delta538.py','--compare',
      'Research/ExactPricing2400/LinearPilot/Budget147Q12e536Delta.json'),
     (PREFIX+'LinearWide/Projected12e537.py',),
+    ('Research/ExactPricing2400/LinearPilot/Integer537.py','--self-test'),
+    ('Research/ExactPricing2400/LinearPilot/Integer537.py','--compare',
+     'Research/ExactPricing2400/LinearPilot/Budget147Q537Delta.json'),
+    (PREFIX+'LinearWide/Projected537.py',),
     ('Research/ExactPricing2400/TestCore.py',),
     ('Research/ExactPricing2400/Verify.py',),
 ]
