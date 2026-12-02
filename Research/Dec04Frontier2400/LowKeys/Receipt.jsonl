@@ -1,4 +1,4 @@
-{"key": [7, 18], "f": 58, "proved": false, "necessary_euler_exponent": 1, "open_euler_returns": [51, 52, 53, 54, 55, 56, 57], "supplier_overlap_strict_floor10": {"51": 377, "52": 402, "53": 428, "54": 453, "55": 478, "56": 503, "57": 529}}
+{"key": [7, 18], "f": 58, "proved": false, "necessary_euler_exponent": 1, "open_euler_returns": [51, 52, 53, 54, 55, 56, 57], "supplier_overlap_strict_floor10": {"51": 377, "52": 402, "53": 428, "54": 453, "55": 478, "56": 503, "57": 529}, "supplier_requires_square_divisor_of_residual": true, "residual_composite_digits": 713, "residual_prime_factor_strict_lower_bound": 10000000, "progression_values_tested": 84745}
 {"historical_7x18": [8, 10, 14, 16, 20, 24, 26, 32, 34, 38, 44, 48, 50, 52, 54, 60, 62, 64, 66, 68, 70, 72, 74, 76, 78, 80, 82, 84, 86, 88, 90, 92], "open_before_7x18": [2, 4, 6, 12, 22, 28, 30, 36, 40, 42, 46, 58]}
 {"key": [19, 18], "f": 14, "proved": true, "closed_leaves": 1, "open_leaves": 0, "operators": {"minover": 1}}
 {"key": [19, 18], "f": 21, "proved": true, "closed_leaves": 3, "open_leaves": 0, "operators": {"split": 1, "ban-abund": 2, "price": 1, "size": 2}}

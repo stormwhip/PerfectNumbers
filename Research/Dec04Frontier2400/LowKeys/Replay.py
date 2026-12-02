@@ -6,7 +6,7 @@ import argparse
 from functools import cache
 from hashlib import sha256
 import json
-from math import gcd, prod
+from math import gcd, isqrt, prod
 from pathlib import Path
 import sys
 
@@ -71,13 +71,12 @@ def verify_7_history():
     assert int(proof['Parameters']['primitive_root']) == primes[Q7]['g']
     r = env['verify_single_target_open_euler_qr_outer'](proof, primes)
     assert r.startswith('CLOSED') and 66 in report['open']
-    window58(env, primes)
     residual = sorted(set(report['open']) - {8, 66})
     assert residual == list(OPEN7)
-    return whole, residual
+    return whole, residual, env, primes
 
 
-def window58(env, primes):
+def window58(env, primes, registry):
     # Same square-atom price and reciprocity as the frozen G_h66 proof.
     # This is an explicit window restriction, not a first-fiber exclusion.
     f = 58
@@ -91,6 +90,21 @@ def window58(env, primes):
     u, exceptions = env['compute_single_target_deficit_exact'](
         Q7, primes[Q7]['g'], 12, f-1, primes[Q7]['factors'], {7,Q7}, {19}, False)
     assert len(exceptions) == 1
+    satellite = 1657512883366138664291
+    assert registry(satellite) and C.pc.prime64(419)
+    assert a0 % satellite == 0 and a0 % satellite**2 != 0
+    residual = a0 // satellite
+    assert len(str(residual)) == 713
+    assert pow(2, residual-1, residual) != 1  # compositeness, not squarefreeness
+    assert isqrt(residual)**2 != residual
+    assert a0 % 59 != 0  # every prime divisor of Phi_59(t) has order 59
+    assert C.pc.prime64(59) and a0 % 2 == 1
+    # Direct odd-perfect-partition-safe roughness certificate for the large
+    # cofactor: the only possible prime candidates are 1 mod 118. Testing
+    # all progression values (primality unnecessary) gives strict roughness.
+    rough = 10**7
+    tested = (rough-1)//118
+    assert all(residual % (118*k+1) != 0 for k in range(1,tested+1))
     alive = []
     source_floors = {}
     for i in range(f):
@@ -111,12 +125,23 @@ def window58(env, primes):
             from PivotCheck import floor10
             floor = floor10(n//den)
             assert n > den * 10**floor and k > 1
+            # v_r(D)=1 would leave an unpaid factor r since g>=2.
+            # The required r > 10**floor is already too expensive.
+            assert x*d*a*10**floor > B
+            # Every possible r is therefore in the residual (both known
+            # prime factors occur only once), with r**2 dividing it. Its
+            # prime-power overlap uses more than half the residual's log mass.
+            assert 10**(2*floor) > residual
             source_floors[i] = floor
     assert alive == list(range(51,58))
     assert list(source_floors.values()) == [377, 402, 428, 453, 478, 503, 529]
     print(json.dumps({'key': [7,18], 'f': 58, 'proved': False,
                       'necessary_euler_exponent': 1, 'open_euler_returns': alive,
-                      'supplier_overlap_strict_floor10': source_floors}), flush=True)
+                      'supplier_overlap_strict_floor10': source_floors,
+                      'supplier_requires_square_divisor_of_residual': True,
+                      'residual_composite_digits': len(str(residual)),
+                      'residual_prime_factor_strict_lower_bound': rough,
+                      'progression_values_tested': tested}), flush=True)
 
 
 def seed(p, q, f):
@@ -151,7 +176,8 @@ def main():
     args = cli.parse_args()
     registry = load_registry(HERE / 'Registry.json')
     assert registry(Q19) and C.pc.prime64(Q7)
-    whole7, open7 = verify_7_history()
+    whole7, open7, env, primes = verify_7_history()
+    window58(env, primes, registry)
     domains = {19: domain(19, Q19), 7: (whole7, 189)}
     assert domains[19] == independent_domain(19, Q19)
     assert domains[7] == independent_domain(7, Q7)

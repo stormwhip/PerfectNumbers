@@ -24,7 +24,7 @@ For `(7,18)`, `A=419q`, and `q` is proved by deterministic MR64. The replay veri
 
    `gcd(D,r^g) > 2XD(2t^i−1)^2/(3·10^2400)`.
 
-   Exact arithmetic therefore yields strict lower bounds `10^k` with `k=[377,402,428,453,478,503,529]` respectively. In particular no supplier external to the forced odd row support can work in any of these seven windows. This does **not** exclude an internal supplier from the large still-incompletely-factored `D`, and the independent V22 tree has not been intersected with these seven windows.
+   Exact arithmetic yields strict lower bounds `10^k` with `k=[377,402,428,453,478,503,529]` respectively. Write `d_r=v_r(D)`. If `d_r=0`, there is no overlap; if `d_r=1`, the required overlap gives `r>10^k`, but the unpaid factor `r` from the ordinary exponent `g≥2` then implies `N≥XDq_E r>10^2400` in every window. Hence a supplier must satisfy `d_r≥2`. The proved primes `419` and `1657512883366138664291` each occur exactly once in `D`; the source thus has `r²|A'` in the remaining 713-digit cofactor `A'=σ(t^58)/1657512883366138664291`. In fact `r^min(g,d_r)>10^k>sqrt(A')`: at most one distinct candidate base can meet the overlap requirement in any hypothetical completion (two such powers would have product exceeding `A'`). The replay proves `A'` composite by a base-2 Fermat witness, verifies it is not a square, and tests every integer `118k+1` through `10^7`. Every prime divisor has order 59 modulo that prime (a divisor of `t−1` would have to be 59, which is excluded), hence is `1 mod 118`. The scan proves every prime divisor of `A'` is strictly greater than `10^7`; it does **not** assert squarefreeness or exclude the required large repeated prime. The V22 tree has not been intersected with these seven windows.
 
 ## Replay
 
@@ -32,4 +32,4 @@ For `(7,18)`, `A=419q`, and `q` is proved by deterministic MR64. The replay veri
 python -I -S -B -X int_max_str_digits=0 Research/Dec04Frontier2400/LowKeys/Replay.py
 ```
 
-The cold local run exited 0 in 33.685 seconds; see [Receipt.jsonl](Receipt.jsonl). Replay requires no external package, network, WSL, binary producer or scratch state. Discovery scripts (`Prepare.py`, `Donors.py`, `RootHints.py`, `Search.sh`, `Promote.py`) are optional; they use local factoring tools and an optional read-only WSL factor bank. All scratch material is ignored under `Work/`.
+The cold local run exited 0 in 34.869 seconds; see [Receipt.jsonl](Receipt.jsonl). Replay requires no external package, network, WSL, binary producer or scratch state. Discovery scripts (`Prepare.py`, `Donors.py`, `RootHints.py`, `Search.sh`, `Promote.py`) are optional; they use local factoring tools and an optional read-only WSL factor bank. All scratch material is ignored under `Work/`.
