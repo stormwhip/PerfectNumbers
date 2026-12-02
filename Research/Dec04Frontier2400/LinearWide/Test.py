@@ -26,7 +26,7 @@ def control(scanner):
             assert MIN<=2*m-1 and 4001<=((Q//(2*m))-1)//2
             kmax=Q//(2*m)
             assert 2*m*kmax-1<Q<=2*m*(kmax+1)-1
-    assert len(all_cases)==102
+    assert len(all_cases)==137
     if scanner:
         chosen=sorted(all_cases)[::8]
         for n,(i,j) in enumerate(chosen):

@@ -29,6 +29,7 @@ CORE = [
     ('Research/CHGN2400/Neighbor208/Test.py',),
     (PREFIX+'Tests.py',),
     (PREFIX+'Root1304/Replay.py',),
+    (PREFIX+'Euler36225/Replay.py',),
     (PREFIX+'Root1902/Run.py',),
     (PREFIX+'Root1904/Replay.py',),
     (PREFIX+'Root1906/Run.py',),
@@ -45,6 +46,8 @@ CORE = [
     (PREFIX+'Root724/Tests.py',),
     (PREFIX+'Root724/Novel/Check.py','--compare'),
     (PREFIX+'Root724/Novel/Tests.py',),
+    (PREFIX+'Root724/Residual/Check.py',),
+    (PREFIX+'Root724/Residual/Tests.py',),
     (PREFIX+'LowKeys/Replay.py',),
     ('Research/SharedLemmas2400/Tests.py',),
     ('Research/ProofDag2400/TestExactDag.py',),
@@ -60,6 +63,7 @@ EXTENDED = [
     (PREFIX+'HighBlocks/InternalLinear/Verify.py',),
     (PREFIX+'HighBlocks/ExteriorLinear/Verify.py',),
     (PREFIX+'HighBlocks/ExteriorLinear2/Verify.py',),
+    (PREFIX+'HighBlocks/ExteriorLinear3/Verify.py',),
     (PREFIX+'LinearWide/Test.py',),
     (PREFIX+'LinearWide/Union.py',),
     (PREFIX+'NearOrigin31.py',PREFIX+'NearOrigin31.json.gz'),
@@ -86,14 +90,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--extended',action='store_true')
     ap.add_argument('--outer-band',action='store_true',help='also replay all 18 complete exterior origin bands (long)')
-    ap.add_argument('--linear-wide',action='store_true',help='also replay all six linear wide bands in pure Python (long)')
+    ap.add_argument('--linear-wide',action='store_true',help='also replay all eight linear wide bands in pure Python (long)')
     ap.add_argument('--verbose',action='store_true',help='include full JSON receipts in the output')
     args = ap.parse_args()
     programs = CORE + (EXTENDED if args.extended else [])
     if args.outer_band:
         programs += [('Research/ExactPricing2400/OuterBand/VerifyBand.py','--complete')]
     if args.linear_wide:
-        programs += [(PREFIX+'LinearWide/Replay.py','--band',str(k)) for k in range(1,7)]
+        programs += [(PREFIX+'LinearWide/Replay.py','--band',str(k)) for k in range(1,9)]
     clock = monotonic()
     for program in programs:
         start = monotonic()
