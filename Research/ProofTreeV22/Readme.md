@@ -8,6 +8,8 @@ V22 independently proves 59 exact conditional cells of `(7,12)`, 100 of the `(19
 
 ## Build and replay
 
+See [acceptance checks](Acceptance.md) for the cold-replay sequence and audited novelty boundaries.
+
 From the repository root on Linux or WSL (C++20, GMP development headers, Python 3.10+):
 
 ```sh
