@@ -1,0 +1,109 @@
+{
+  "scope": [
+    102,
+    201,
+    457
+  ],
+  "pivot": 46663,
+  "forced_valuation": 1,
+  "raw_tail": 40,
+  "conditional_even_tail": 40,
+  "cases": [
+    {
+      "exponent": 2,
+      "status": "independent-guarded-joint",
+      "direct_floor10": 2233
+    },
+    {
+      "exponent": 4,
+      "status": "conflict",
+      "direct_floor10": 2253
+    },
+    {
+      "exponent": 6,
+      "status": "conflict",
+      "direct_floor10": 2271
+    },
+    {
+      "exponent": 8,
+      "status": "inherited-row-inequality-smaller-budget",
+      "direct_floor10": 2289
+    },
+    {
+      "exponent": 10,
+      "status": "conflict",
+      "direct_floor10": 2309
+    },
+    {
+      "exponent": 12,
+      "status": "inherited-row-inequality-smaller-budget",
+      "direct_floor10": 2327
+    },
+    {
+      "exponent": 14,
+      "status": "conflict",
+      "direct_floor10": 2346
+    },
+    {
+      "exponent": 16,
+      "status": "inherited-row-inequality-smaller-budget",
+      "direct_floor10": 2365
+    },
+    {
+      "exponent": 18,
+      "status": "inherited-row-inequality-smaller-budget",
+      "direct_floor10": 2383
+    },
+    {
+      "exponent": 20,
+      "status": "conflict",
+      "direct_floor10": 2402
+    },
+    {
+      "exponent": 22,
+      "status": "size",
+      "direct_floor10": 2421
+    },
+    {
+      "exponent": 24,
+      "status": "conflict",
+      "direct_floor10": 2439
+    },
+    {
+      "exponent": 26,
+      "status": "size",
+      "direct_floor10": 2457
+    },
+    {
+      "exponent": 28,
+      "status": "size",
+      "direct_floor10": 2477
+    },
+    {
+      "exponent": 30,
+      "status": "size",
+      "direct_floor10": 2495
+    },
+    {
+      "exponent": 32,
+      "status": "conflict",
+      "direct_floor10": 2514
+    },
+    {
+      "exponent": 34,
+      "status": "conflict",
+      "direct_floor10": 2533
+    },
+    {
+      "exponent": 36,
+      "status": "size",
+      "direct_floor10": 2551
+    },
+    {
+      "exponent": 38,
+      "status": "size",
+      "direct_floor10": 2570
+    }
+  ],
+  "open_after_independent_child_check": []
+}

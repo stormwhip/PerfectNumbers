@@ -37,12 +37,17 @@ CORE = [
     ('Research/CHGN2400/Neighbor196/Compare.py',),
     ('Research/CHGN2400/Neighbor190/Replay.py',),
     ('Research/CHGN2400/Neighbor190/Test.py',),
+    ('Research/CHGN2400/Neighbor186/Replay.py','186'),
+    ('Research/CHGN2400/Neighbor186/Test.py','186'),
     (PREFIX+'Tests.py',),
     (PREFIX+'Root1304/Replay.py',),
     (PREFIX+'Root1304/F150/Replay.py',),
     (PREFIX+'Euler36225/Replay.py',),
     (PREFIX+'Euler36217/Replay.py',),
     (PREFIX+'Euler36213/Replay.py',),
+    (PREFIX+'Euler36201/Replay.py',),
+    (PREFIX+'Euler36201/Hard457.py',),
+    (PREFIX+'Euler36201/GuardedJoint457.py',),
     (PREFIX+'Root1902/Run.py',),
     (PREFIX+'Root1904/Replay.py',),
     (PREFIX+'Root1906/Run.py',),
@@ -70,6 +75,8 @@ CORE = [
     (PREFIX+'Root724/Deep66Further/Tests.py',),
     (PREFIX+'Root724/Deep66E6/Check.py',),
     (PREFIX+'Root724/Deep66E6/Tests.py',),
+    (PREFIX+'Root724/Deep66E4/Check.py',),
+    (PREFIX+'Root724/Deep66E4/Tests.py',),
     (PREFIX+'LowKeys/Replay.py',),
     ('Research/SharedLemmas2400/Tests.py',),
     ('Research/ProofDag2400/TestExactDag.py',),
@@ -124,7 +131,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--extended',action='store_true')
     ap.add_argument('--outer-band',action='store_true',help='also replay all 18 complete exterior origin bands (long)')
-    ap.add_argument('--linear-wide',action='store_true',help='also replay all fourteen linear wide bands in pure Python (long)')
+    ap.add_argument('--linear-wide',action='store_true',help='also replay all sixteen linear wide bands in pure Python (long)')
     ap.add_argument('--lower-euler-cap',action='store_true',help='also replay the 5*10^574 strict cutoff in pure Python (long)')
     ap.add_argument('--compose-euler36',action='store_true',help='compose the h102/h108 conditional Euler-exponent cap (long)')
     ap.add_argument('--verbose',action='store_true',help='include full JSON receipts in the output')
@@ -133,9 +140,9 @@ def main():
     if args.outer_band:
         programs += [('Research/ExactPricing2400/OuterBand/VerifyBand.py','--complete')]
     if args.linear_wide:
-        programs += [(PREFIX+'LinearWide/Replay.py','--band',str(k)) for k in range(1,15)]
+        programs += [(PREFIX+'LinearWide/Replay.py','--band',str(k)) for k in range(1,17)]
     if args.compose_euler36:
-        programs += [(PREFIX+'Euler36205/ComposeCap.py','--endpoint')]
+        programs += [(PREFIX+'Euler36201/ComposeCap.py','--independent-q457')]
     if args.lower_euler_cap:
         programs += [('Research/ExactPricing2400/LinearPilot/OddCompletion.py','--factor','5','--exponent','574','--budget','75',
                       '--compare','Research/ExactPricing2400/LinearPilot/Budget75Q5e574.json')]
