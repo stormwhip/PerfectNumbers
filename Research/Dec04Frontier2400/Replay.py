@@ -49,6 +49,7 @@ CORE = [
     (PREFIX+'Root1304/NextEven/Tests.py',),
     (PREFIX+'Root1304/NextEven/ResidualA6Z1K4/Check.py',),
     (PREFIX+'Root1304/NextEven/ResidualA6Z1K4/Tests.py',),
+    (PREFIX+'Root1304/NextEven/FinalResidual/Tests.py',),
     (PREFIX+'Root1304/F168/SecondPivot/Tests.py',),
     (PREFIX+'Euler36225/Replay.py',),
     (PREFIX+'Euler36217/Replay.py',),

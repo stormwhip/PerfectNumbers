@@ -1,0 +1,35 @@
+{
+  "key": [
+    13,
+    4
+  ],
+  "first": 166,
+  "k4_sha256": "5a087d7e0556d2a3823f60b65e9e3988af75f03a39a6d85f7c278a140be9fae2",
+  "packet_sha256": "931f0550b87ff1edd60275324062a36d28027d34b90cf37fad5ac104d20b39a0",
+  "leaves": {
+    "K6": {
+      "floor": 2418,
+      "roots": 4,
+      "owners": 7,
+      "closed": true
+    },
+    "L1": {
+      "floor": 2410,
+      "roots": 5,
+      "owners": 32,
+      "closed": true
+    },
+    "L2": {
+      "floor": 2426,
+      "roots": 3,
+      "owners": 12,
+      "closed": true
+    }
+  },
+  "remaining": [],
+  "new_complete": [
+    166
+  ],
+  "key_closed": false,
+  "shards_claimed": 0
+}
