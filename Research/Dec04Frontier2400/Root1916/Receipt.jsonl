@@ -1,0 +1,69 @@
+{"pivot": 3044803, "f": 122, "proved": true, "closed_leaves": 1, "open_leaves": 0, "operators": {"price": 1}}
+{"pivot": 3044803, "f": 132, "proved": true, "closed_leaves": 353, "open_leaves": 0, "operators": {"split": 39, "ban-abund": 346, "minover": 18, "forest": 4, "price": 65, "conflict": 47, "size": 219, "knapsack": 1}}
+{"pivot": 3044803, "f": 134, "proved": true, "closed_leaves": 3625, "open_leaves": 0, "operators": {"ban-abund": 7860, "split": 168, "conflict": 2040, "price": 285, "size": 1022, "minover": 121, "blocks": 84, "forest": 73}}
+{"pivot": 3044803, "f": 142, "proved": true, "closed_leaves": 151, "open_leaves": 0, "operators": {"split": 17, "ban-abund": 413, "price": 29, "conflict": 43, "size": 74, "forest": 4, "minover": 1}}
+{"pivot": 3044803, "f": 144, "proved": true, "closed_leaves": 3, "open_leaves": 0, "operators": {"split": 1, "ban-abund": 2, "price": 1, "size": 2}}
+{"pivot": 3044803, "f": 152, "proved": true, "closed_leaves": 3, "open_leaves": 0, "operators": {"split": 1, "ban-abund": 1, "price": 1, "size": 2}}
+{"pivot": 3044803, "f": 154, "proved": true, "closed_leaves": 1, "open_leaves": 0, "operators": {"price": 1}}
+{"pivot": 3044803, "f": 158, "proved": true, "closed_leaves": 33, "open_leaves": 0, "operators": {"split": 5, "ban-abund": 13, "forest": 4, "conflict": 4, "price": 5, "size": 20}}
+{"pivot": 3044803, "f": 160, "proved": true, "closed_leaves": 1, "open_leaves": 0, "operators": {"price": 1}}
+{"pivot": 3044803, "f": 164, "proved": true, "closed_leaves": 1, "open_leaves": 0, "operators": {"ban-abund": 2, "price": 1}}
+{"pivot": 3044803, "f": 168, "proved": true, "closed_leaves": 1, "open_leaves": 0, "operators": {"price": 1}}
+{"pivot": 3044803, "f": 170, "proved": true, "closed_leaves": 1, "open_leaves": 0, "operators": {"price": 1}}
+{"pivot": 3044803, "f": 174, "proved": true, "closed_leaves": 1, "open_leaves": 0, "operators": {"price": 1}}
+{"pivot": 3044803, "f": 176, "proved": true, "closed_leaves": 1, "open_leaves": 0, "operators": {"price": 1}}
+{"pivot": 3044803, "f": 178, "proved": true, "closed_leaves": 1, "open_leaves": 0, "operators": {"forest": 1}}
+{"pivot": 3044803, "f": 180, "proved": true, "closed_leaves": 1, "open_leaves": 0, "operators": {"price": 1}}
+{"pivot": 3044803, "f": 182, "proved": true, "closed_leaves": 1, "open_leaves": 0, "operators": {"size": 1}}
+{"key": [19, 16], "factorization": [3044803, 99995282631947], "pivot": 3044803, "domain": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70, 72, 74, 76, 78, 80, 82, 84, 86, 88, 90, 92, 94, 96, 98, 100, 102, 104, 106, 108, 110, 112, 114, 116, 118, 120, 122, 124, 126, 128, 130, 132, 134, 136, 138, 140, 142, 144, 146, 148, 150, 152, 154, 156, 158, 160, 162, 164, 166, 168, 170, 172, 174, 176, 178, 180, 182], "tail": 365, "proved": [122, 132, 134, 142, 144, 152, 154, 158, 160, 164, 168, 170, 174, 176, 178, 180, 182], "partial": [], "open": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70, 72, 74, 76, 78, 80, 82, 84, 86, 88, 90, 92, 94, 96, 98, 100, 102, 104, 106, 108, 110, 112, 114, 116, 118, 120, 124, 126, 128, 130, 136, 138, 140, 146, 148, 150, 156, 162, 166, 172]}
+{"pivot": 99995282631947, "f": 50, "proved": true, "closed_leaves": 35, "open_leaves": 0, "operators": {"split": 5, "minover": 5, "ban-abund": 5, "price": 7, "size": 23}}
+{"pivot": 99995282631947, "f": 54, "proved": true, "closed_leaves": 1021, "open_leaves": 0, "operators": {"split": 54, "ban-abund": 1370, "minover": 9, "conflict": 312, "forest": 75, "size": 447, "price": 173, "blocks": 5}}
+{"pivot": 99995282631947, "f": 56, "proved": true, "closed_leaves": 38, "open_leaves": 0, "operators": {"split": 6, "ban-abund": 5, "forest": 2, "conflict": 4, "size": 28, "price": 3, "minover": 1}}
+{"pivot": 99995282631947, "f": 60, "proved": true, "closed_leaves": 1, "open_leaves": 0, "operators": {"size": 1}}
+{"pivot": 99995282631947, "f": 64, "proved": true, "closed_leaves": 7, "open_leaves": 0, "operators": {"split": 2, "ban-abund": 3, "price": 2, "size": 5}}
+{"pivot": 99995282631947, "f": 66, "proved": true, "closed_leaves": 1, "open_leaves": 0, "operators": {"price": 1}}
+{"pivot": 99995282631947, "f": 70, "proved": true, "closed_leaves": 1, "open_leaves": 0, "operators": {"price": 1}}
+{"pivot": 99995282631947, "f": 74, "proved": true, "closed_leaves": 22, "open_leaves": 0, "operators": {"split": 4, "ban-abund": 10, "forest": 1, "price": 4, "size": 17}}
+{"pivot": 99995282631947, "f": 76, "proved": true, "closed_leaves": 1, "open_leaves": 0, "operators": {"price": 1}}
+{"pivot": 99995282631947, "f": 78, "proved": true, "closed_leaves": 63, "open_leaves": 0, "operators": {"split": 8, "ban-abund": 51, "price": 10, "conflict": 7, "size": 39, "forest": 5, "minover": 2}}
+{"pivot": 99995282631947, "f": 80, "proved": true, "closed_leaves": 33, "open_leaves": 0, "operators": {"split": 5, "ban-abund": 12, "price": 9, "size": 24}}
+{"pivot": 99995282631947, "f": 82, "proved": true, "closed_leaves": 25, "open_leaves": 0, "operators": {"split": 3, "forest": 2, "ban-abund": 69, "price": 7, "size": 14, "conflict": 1, "minover": 1}}
+{"pivot": 99995282631947, "f": 84, "proved": true, "closed_leaves": 49, "open_leaves": 0, "operators": {"split": 5, "ban-abund": 9, "knapsack": 1, "blocks": 14, "minover": 2, "size": 24, "conflict": 8, "forest": 1}}
+{"key": [19, 16], "factorization": [3044803, 99995282631947], "pivot": 99995282631947, "domain": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70, 72, 74, 76, 78, 80, 82, 84], "tail": 170, "proved": [50, 54, 56, 60, 64, 66, 70, 74, 76, 78, 80, 82, 84], "partial": [], "open": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 52, 58, 62, 68, 72]}
+{"pair": [140, 10], "proved": true, "closed_leaves": 1, "operators": {"price": 1}}
+{"pair": [140, 12], "proved": true, "closed_leaves": 1, "operators": {"ban-abund": 1, "price": 1}}
+{"pair": [140, 14], "proved": true, "closed_leaves": 1, "operators": {"price": 1}}
+{"pair": [140, 16], "proved": true, "closed_leaves": 1, "operators": {"size": 1}}
+{"pair": [140, 18], "proved": true, "closed_leaves": 1, "operators": {"size": 1}}
+{"pair": [140, 20], "proved": true, "closed_leaves": 1, "operators": {"size": 1}}
+{"pair": [140, 6], "proved": true, "closed_leaves": 79, "operators": {"split": 13, "minover": 5, "ban-abund": 167, "price": 12, "conflict": 5, "size": 56, "forest": 1}}
+{"pair": [140, 8], "proved": true, "closed_leaves": 661, "operators": {"split": 62, "minover": 16, "ban-abund": 1012, "conflict": 103, "price": 119, "size": 409, "joint-cyclo": 1, "forest": 13}}
+{"pair": [146, 10], "proved": true, "closed_leaves": 1, "operators": {"price": 1}}
+{"pair": [146, 12], "proved": true, "closed_leaves": 1, "operators": {"size": 1}}
+{"pair": [146, 14], "proved": true, "closed_leaves": 1, "operators": {"size": 1}}
+{"pair": [146, 16], "proved": true, "closed_leaves": 1, "operators": {"size": 1}}
+{"pair": [146, 4], "proved": true, "closed_leaves": 36, "operators": {"split": 6, "minover": 1, "ban-abund": 35, "price": 9, "size": 26}}
+{"pair": [146, 6], "proved": true, "closed_leaves": 1, "operators": {"price": 1}}
+{"pair": [146, 8], "proved": true, "closed_leaves": 42, "operators": {"split": 5, "ban-abund": 11, "conflict": 4, "forest": 2, "price": 7, "size": 29}}
+{"pair": [148, 10], "proved": true, "closed_leaves": 1, "operators": {"price": 1}}
+{"pair": [148, 12], "proved": true, "closed_leaves": 1, "operators": {"price": 1}}
+{"pair": [148, 14], "proved": true, "closed_leaves": 1, "operators": {"size": 1}}
+{"pair": [148, 16], "proved": true, "closed_leaves": 1, "operators": {"size": 1}}
+{"pair": [148, 6], "proved": true, "closed_leaves": 3253, "operators": {"split": 380, "ban-abund": 2064, "conflict": 1390, "price": 132, "forest": 60, "size": 1190, "blocks": 466, "knapsack": 20, "minover": 13}}
+{"pair": [150, 10], "proved": true, "closed_leaves": 1, "operators": {"price": 1}}
+{"pair": [150, 12], "proved": true, "closed_leaves": 1, "operators": {"size": 1}}
+{"pair": [150, 14], "proved": true, "closed_leaves": 1, "operators": {"size": 1}}
+{"pair": [150, 6], "proved": true, "closed_leaves": 258, "operators": {"split": 38, "ban-abund": 265, "forest": 7, "price": 18, "blocks": 35, "size": 128, "conflict": 66, "knapsack": 1, "minover": 4}}
+{"pair": [156, 10], "proved": true, "closed_leaves": 1, "operators": {"price": 1}}
+{"pair": [156, 12], "proved": true, "closed_leaves": 1, "operators": {"size": 1}}
+{"pair": [156, 6], "proved": true, "closed_leaves": 7, "operators": {"split": 3, "price": 1, "size": 5, "forest": 1}}
+{"pair": [156, 8], "proved": true, "closed_leaves": 48, "operators": {"split": 7, "ban-abund": 12, "forest": 2, "conflict": 2, "price": 10, "size": 34}}
+{"pair": [162, 4], "proved": true, "closed_leaves": 1, "operators": {"price": 1}}
+{"pair": [162, 6], "proved": true, "closed_leaves": 1, "operators": {"price": 1}}
+{"pair": [162, 8], "proved": true, "closed_leaves": 1, "operators": {"price": 1}}
+{"pair": [166, 4], "proved": true, "closed_leaves": 1, "operators": {"price": 1}}
+{"pair": [166, 6], "proved": true, "closed_leaves": 1, "operators": {"price": 1}}
+{"pair": [166, 8], "proved": true, "closed_leaves": 1, "operators": {"size": 1}}
+{"pair": [172, 2], "proved": true, "closed_leaves": 19, "operators": {"split": 4, "ban-abund": 4, "price": 5, "size": 14}}
+{"pair": [172, 4], "proved": true, "closed_leaves": 1, "operators": {"size": 1}}
+{"key": [19, 16], "paired_live": 1884, "paired_excluded_by_verified_marginals": 312, "direct_pairs": [[140, 6], [140, 8], [140, 10], [140, 12], [140, 14], [140, 16], [140, 18], [140, 20], [146, 4], [146, 6], [146, 8], [146, 10], [146, 12], [146, 14], [146, 16], [148, 6], [148, 10], [148, 12], [148, 14], [148, 16], [150, 6], [150, 10], [150, 12], [150, 14], [156, 6], [156, 8], [156, 10], [156, 12], [162, 4], [162, 6], [162, 8], [166, 4], [166, 6], [166, 8], [172, 2], [172, 4]], "paired_open": 1536, "eliminated_marginals_after_joint_union": {"3044803": [122, 132, 134, 142, 144, 152, 154, 158, 160, 164, 168, 170, 172, 174, 176, 178, 180, 182], "99995282631947": [50, 54, 56, 60, 64, 66, 70, 74, 76, 78, 80, 82, 84]}}

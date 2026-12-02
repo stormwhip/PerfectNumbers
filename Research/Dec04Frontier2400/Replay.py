@@ -31,6 +31,7 @@ CORE = [
     ('Research/ProofDag2400/TestExactDag.py',),
 ]
 EXTENDED = [
+    (PREFIX+'Root1916/Replay.py',),
     (PREFIX+'Rough13x618.py',),
     (PREFIX+'HighBlocks/VerifyJoint.py',),
     (PREFIX+'HighBlocks/CompareReserve.py',),
