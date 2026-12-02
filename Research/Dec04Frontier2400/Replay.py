@@ -164,7 +164,7 @@ EXTENDED = [
      '--hints','Research/ExactPricing2400/LinearPilot/DeepSatelliteFactors.json',
      '--hints','Research/ExactPricing2400/LinearPilot/FinalSatelliteFactors.json',
      '--compare','Research/ExactPricing2400/LinearPilot/Budget132Q546SatelliteCorrected.json'),
-    (PREFIX+'LinearWide/Projected546.py',),
+    (PREFIX+'LinearWide/Projected546.py','--through','250000'),
     ('Research/ExactPricing2400/TestCore.py',),
     ('Research/ExactPricing2400/Verify.py',),
 ]
