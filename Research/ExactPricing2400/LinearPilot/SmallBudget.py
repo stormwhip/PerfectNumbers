@@ -98,7 +98,24 @@ def merge(need0,known,items):
     return NN
 
 
-def verify(K,free=300000,trial=150000,extras=None,eu_min=MIN_EULER,owner_cap=T,block_roughness=ROUGH,satellites=()):
+def distinct_tail_short(r, remain, target, primes, free, unavailable):
+    """Upper-envelope tail from the cheapest distinct admissible bases.
+
+    Beyond the sieve use all odd integers, not just primes; that relaxation
+    makes the monotone envelope safe even at the free-prime sentinel.
+    """
+    bound=Fraction(1)
+    if bound>=target:return False
+    for p in chain(islice(primes,bisect_left(primes,r),None),range(max(free+1,r)|1,isqrt(remain)+1,2)):
+        if p in unavailable:continue
+        if p*p>remain:break
+        remain//=p*p
+        bound*=Fraction(p,p-1)
+        if bound>=target:return False
+    return True
+
+
+def verify(K,free=300000,trial=150000,extras=None,eu_min=MIN_EULER,owner_cap=T,block_roughness=ROUGH,satellites=(),distinct_free=False):
     """Prove mass >K for ordinary powers at r<=owner_cap or a certified satellite."""
     # D itself is larger than q, but each distinct compulsory block is below it.
     A=sig(P,268)//S; C=sig(S,102)
@@ -157,12 +174,17 @@ def verify(K,free=300000,trial=150000,extras=None,eu_min=MIN_EULER,owner_cap=T,b
                 raise ArithmeticError(('open-tail',known,lower,nodes))
             forced=False
             options=chain(islice(primes,bisect_left(primes,lower),None),(free+1,))
+            if distinct_free:
+                unavailable=set(BAN)|set(FIX)|known.keys()
+                target=2/(I*large_tail)
         for r in options:
             if not forced:
                 if r in BAN or r in FIX or r in known:continue
                 k=top_count(remain,r)
                 if I*large_tail*Fraction(r,r-1)**k<2:
                     stop('free-tail');break
+                if distinct_free and distinct_tail_short(r,remain,target,primes,free,unavailable):
+                    stop('distinct-free-tail');break
                 if r==free+1:raise ArithmeticError(('free-scan',known,lower,nodes))
                 max_free=max(max_free,r)
             a=pending.get(r,1);a+=a%2
