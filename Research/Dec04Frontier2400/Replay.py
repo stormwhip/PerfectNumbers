@@ -41,10 +41,11 @@ CORE = [
     ('Research/CHGN2400/Neighbor186/Test.py','186'),
     ('Research/CHGN2400/Neighbor186/Replay.py','184'),
     ('Research/CHGN2400/Neighbor186/Test.py','184'),
+    ('Research/CHGN2400/NeighborScreen/Partial174.py',),
     (PREFIX+'Tests.py',),
     (PREFIX+'Root1304/Replay.py',),
     (PREFIX+'Root1304/F150/Replay.py',),
-    (PREFIX+'Root1304/F168/Replay.py',),
+    (PREFIX+'Root1304/F168/SecondPivot/Tests.py',),
     (PREFIX+'Euler36225/Replay.py',),
     (PREFIX+'Euler36217/Replay.py',),
     (PREFIX+'Euler36213/Replay.py',),
@@ -52,6 +53,7 @@ CORE = [
     (PREFIX+'Euler36201/Hard457.py',),
     (PREFIX+'Euler36201/GuardedJoint457.py',),
     (PREFIX+'Euler36201/TestGuarded.py',),
+    (PREFIX+'Euler36193/Replay.py',),
     (PREFIX+'Root1902/Run.py',),
     (PREFIX+'Root1904/Replay.py',),
     (PREFIX+'Root1906/Run.py',),
@@ -110,8 +112,8 @@ EXTENDED = [
     (PREFIX+'HighBlocks/ExteriorLinear3/Band30Count.py',),
     (PREFIX+'HighBlocks/ExteriorLinear3/Band20.py',),
     (PREFIX+'HighBlocks/ExteriorLinear3/ResidueAbundance.py','--count'),
+    (PREFIX+'HighBlocks/ExteriorLinear3/ResidueClosure5.py','--count'),
     (PREFIX+'LinearWide/Test.py',),
-    (PREFIX+'LinearWide/Union.py',),
     (PREFIX+'NearOrigin31.py',PREFIX+'NearOrigin31.json.gz'),
     (PREFIX+'NearOriginForest.py',),
     (PREFIX+'NearOriginMultiplicity.py',),
@@ -127,21 +129,16 @@ EXTENDED = [
     ('Research/ExactPricing2400/LinearPilot/TestOddCompletion.py',),
     ('Research/ExactPricing2400/LinearPilot/FactorTile.py',),
     ('Research/ExactPricing2400/LinearPilot/OddCompletion.py','--exponent','575','--budget','75','--compare','Research/ExactPricing2400/LinearPilot/Budget75Q575.json'),
-    ('Research/ExactPricing2400/LinearPilot/Grid.py','--exponent','572','--compare','Research/ExactPricing2400/LinearPilot/GridQ572.json'),
+    # Superseded A-only endpoint receipts are not replayed as proofs here.
     ('Research/ExactPricing2400/LinearPilot/TestMedium.py',),
-    ('Research/ExactPricing2400/LinearPilot/MediumCutoff.py','--exponent','571','--budget','80','--compare','Research/ExactPricing2400/LinearPilot/Budget80Q571Medium.json'),
-    ('Research/ExactPricing2400/LinearPilot/MediumCutoff.py','--exponent','569','--budget','86','--compare','Research/ExactPricing2400/LinearPilot/Budget86Q569Medium.json'),
-    ('Research/ExactPricing2400/LinearPilot/Grid.py','--exponent','571','--compare','Research/ExactPricing2400/LinearPilot/GridQ571.json'),
-    ('Research/ExactPricing2400/LinearPilot/Grid.py','--exponent','569','--compare','Research/ExactPricing2400/LinearPilot/GridQ569.json'),
-    (PREFIX+'LinearWide/Union.py','--short','569'),
-    ('Research/ExactPricing2400/LinearPilot/DeepMediumCutoff.py','--exponent','565','--budget','100','--compare','Research/ExactPricing2400/LinearPilot/Budget100Q565Medium.json'),
-    ('Research/ExactPricing2400/LinearPilot/Grid.py','--exponent','565','--compare','Research/ExactPricing2400/LinearPilot/GridQ565.json'),
-    (PREFIX+'LinearWide/Union.py','--short','565'),
     ('Research/ExactPricing2400/LinearPilot/TestSatellite.py',),
-    ('Research/ExactPricing2400/LinearPilot/SatelliteCutoff.py','--compare','Research/ExactPricing2400/LinearPilot/Budget108Q563Satellite.json'),
-    ('Research/ExactPricing2400/LinearPilot/Grid.py','--exponent','563','--compare','Research/ExactPricing2400/LinearPilot/GridQ563.json'),
-    (PREFIX+'LinearWide/Union.py','--short','563'),
-    ('Research/ExactPricing2400/LinearPilot/ReusePlan.py',),
+    ('Research/ExactPricing2400/LinearPilot/DeepMediumCutoff.py','--exponent','565','--budget','100',
+     '--compare','Research/ExactPricing2400/LinearPilot/Budget100Q565Medium.json'),
+    ('Research/ExactPricing2400/LinearPilot/SatelliteCutoff.py','--budget','112','--exponent','559',
+     '--hints','Research/ExactPricing2400/LinearPilot/DeepSatelliteFactors.json',
+     '--compare','Research/ExactPricing2400/LinearPilot/Budget112Q559SatelliteCorrected.json'),
+    ('Research/ExactPricing2400/LinearPilot/Grid.py','--exponent','559','--compare','Research/ExactPricing2400/LinearPilot/GridQ559.json'),
+    (PREFIX+'LinearWide/Union.py','--short','559'),
     ('Research/ExactPricing2400/TestCore.py',),
     ('Research/ExactPricing2400/Verify.py',),
 ]
@@ -151,7 +148,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--extended',action='store_true')
     ap.add_argument('--outer-band',action='store_true',help='also replay all 18 complete exterior origin bands (long)')
-    ap.add_argument('--linear-wide',action='store_true',help='also replay all sixteen linear wide bands in pure Python (long)')
+    ap.add_argument('--linear-wide',action='store_true',help='replay the 14 bands justified by uniform-block cutoffs (long)')
     ap.add_argument('--lower-euler-cap',type=Path,metavar='CPP_JOIN',
                     help='also replay the intermediate 5*10^574 cutoff using the source-built C++ join (long)')
     ap.add_argument('--compose-euler36',action='store_true',help='compose the h102/h108 conditional Euler-exponent cap (long)')
@@ -161,9 +158,9 @@ def main():
     if args.outer_band:
         programs += [('Research/ExactPricing2400/OuterBand/VerifyBand.py','--complete')]
     if args.linear_wide:
-        programs += [(PREFIX+'LinearWide/Replay.py','--band',str(k)) for k in range(1,17)]
+        programs += [(PREFIX+'LinearWide/Replay.py','--band',str(k)) for k in range(1,15)]
     if args.compose_euler36:
-        programs += [(PREFIX+'Euler36201/ComposeCap.py','--independent-q457')]
+        programs += [(PREFIX+'Euler36193/ComposeCap.py',)]
     if args.lower_euler_cap:
         programs += [('Research/ExactPricing2400/LinearPilot/OddCompletion.py','--fast',str(args.lower_euler_cap.resolve(strict=True)),
                       '--factor','5','--exponent','574','--budget','75',

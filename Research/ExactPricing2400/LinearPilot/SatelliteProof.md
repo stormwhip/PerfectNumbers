@@ -1,6 +1,6 @@
 # Proving a deeper exterior cutoff with finite ordinary satellite charges
 
-The canonical `(31,268),3229^102` fiber under `N≤10^2400` has **`q<10^563`**. This strengthens the [`10^565` endpoint](DeepMediumProof.md) without any new roughness scan. The same two exact pinned roughness receipts are required; C’s supplier census is checked empty at the original `10^11+1` floor.
+**Historical pilot; not an independent cutoff certificate.** The original `10^563` pilot used the stronger A roughness for the opposite C parity charge. Its four tested windows are valid arithmetic exclusions but do not cover the corrected census. See the [corrected strict `10^559` proof](DeepSatelliteProof.md), which explicitly uses separate A support and C compensation floors and supersedes this pilot.
 
 Let `U=4,999,999,999,999`. In addition to ordinary bases at most `U`, the expanded mass includes the following fixed satellite bases:
 

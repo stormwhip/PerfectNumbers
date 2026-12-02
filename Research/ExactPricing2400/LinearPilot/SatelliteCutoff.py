@@ -49,14 +49,20 @@ def execute(K,Q,workers,hint_layers=()):
     sat=sorted({p for ps in data.values() for p in ps if p>U})
     mass=verify(K,extras=data,eu_min=Q,owner_cap=U,block_roughness=BOTH_R,satellites=sat)
     print('mass proof',mass,flush=True)
+    # Frozen uniform-R census uses R both for A's internal support and for
+    # the compulsory parity increment in the other (C) block. De-rate K in
+    # every A size bound so model K_A*R <= true K*R_C. The ordinary cap and
+    # C-original census above use the actual proved K, not this relaxation.
+    K_A=K*BOTH_R//R
+    need(K_A>0 and K_A*R<=K*BOTH_R,'opposite block compensation')
     F.R=R;windows.cache_clear()
     def no_scan(Z,ell,lower,upper):
         need(upper<lower,'new rough prime scan refused');return 0
-    bins,traces=refined(K,Q,scan=no_scan,ell_only=269)
+    bins,traces=refined(K_A,Q,scan=no_scan,ell_only=269)
     print('tightened keys',sorted(bins),flush=True)
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        tested=list(pool.map(partial(cheap_join,K=K,Q=Q),sorted(bins.items())))
-    return dict(Q=str(Q),K=str(K),A_R=R,C_R_for_mass=BOTH_R,C_R_for_census=BASE_R,
+        tested=list(pool.map(partial(cheap_join,K=K_A,Q=Q),sorted(bins.items())))
+    return dict(Q=str(Q),K=str(K),K_A=str(K_A),A_R=R,C_R_for_mass=BOTH_R,C_R_for_census=BASE_R,
                 owner_cap=U,satellites=sat,base=PIN,both=BOTH_PIN,mass=mass,refinements=traces,tests=tested)
 
 

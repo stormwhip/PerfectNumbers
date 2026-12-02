@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 from math import gcd
 from pathlib import Path
+import runpy
 import sys
 
 HERE=Path(__file__).resolve().parent
@@ -93,9 +94,18 @@ def main():
         assert result.proved and not result.open_leaves
         new.add(f)
         print(json.dumps({'f':f,'closed_leaves':result.closed_leaves,'operators':result.operators}),flush=True)
-    assert new=={81,93,122,140,158} and len(rem-new)==56
-    print(json.dumps({'key':[P,E],'pivot':AXIS,'bans':BANS,'domain':vals,'tail':tail,'historical_closed':sorted(covered),
-                      'pinned_residual':sorted(rem),'new_closed':sorted(new),'open':sorted(rem-new)}),flush=True)
+    assert new=={81,93,122,140,158}
+    nested_path=HERE/'F168'/'SecondPivot'
+    nested=runpy.run_path(str(nested_path/'Check.py'))['verify'](nested_path/'Split.json')
+    assert nested==json.loads((nested_path/'Receipt.json').read_bytes())
+    complete=set(nested['new_complete'])
+    assert complete=={168} and complete<=rem and not complete&new
+    new|=complete
+    assert len(covered|new)==67 and len(rem-new)==55
+    summary={'key':[P,E],'pivot':AXIS,'bans':BANS,'domain':vals,'tail':tail,'historical_closed':sorted(covered),
+             'pinned_residual':sorted(rem),'new_closed':sorted(new),'open':sorted(rem-new)}
+    assert json.loads(json.dumps(summary))==json.loads((HERE/'Receipt.jsonl').read_bytes().splitlines()[-1])
+    print(json.dumps(summary),flush=True)
 
 
 if __name__=='__main__':main()

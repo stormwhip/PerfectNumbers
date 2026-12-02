@@ -1,4 +1,6 @@
-# Exact carry-forward plan below 10^572 (not a cutoff)
+# Historical carry-forward study below 10^572 (not a cutoff)
+
+**Scope correction.** The A-only census used the opposite-block parity factor at A’s stronger floor. The table’s two square intervals remain unchanged, but the full old A-only endpoint is not certified by that receipt. Reuse is limited to the named, directly checked arithmetic ranges and the independently checked roughness strip. The planner now uses `K_A=floor(K·R_C/R_A)` with original `R_C`; use its output rather than this historical census for obligation counts. The analytic caps below were sensitivity diagnostics at the old equal-floor model, not corrections.
 
 The [A-only 10^572 replay](Budget75Q572.json) certifies no divisor on the entire A progression from `10^11+1` through `7.9·10^12−1`. For a future `10^571` search at proposed A roughness `1.3·10^13`, the exact adjacent progression interval needing proof is `[7.9·10^12, 1.3·10^13−1]`; none of the certified prefix needs rescanning. The `C` block must still be treated at its original roughness, by independently verifying its full cofactor census remains empty. A higher A roughness floor is not inferred from the smaller cutoff.
 

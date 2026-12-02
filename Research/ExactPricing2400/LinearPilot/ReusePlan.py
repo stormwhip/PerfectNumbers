@@ -25,7 +25,7 @@ def plan_571(p=H/'Budget75Q572.json'):
     need(old['rough_trial_counts']==[1013173907] and all(row['result']['excluded'] is True for row in old['tests']),'base not a complete A-only replay')
     need(not any(key[0]==103 for key in windows(K,Q)),'new C source obligations require proof')
     try:
-        F.R=R; windows.cache_clear(); new=windows(K,Q)
+        F.R=R; windows.cache_clear(); new=windows(K*old['base_roughness']//R,Q)
     finally:
         F.R=old['base_roughness']; windows.cache_clear()
     tests={tuple(row['key']):row for row in old['tests']}; pending=[]
@@ -37,6 +37,6 @@ def plan_571(p=H/'Budget75Q572.json'):
         missing=pieces(low,high,base_lo,base_hi)
         pending.append(dict(key=key,required=(low,high),inherited=(max(low,base_lo),min(high,base_hi)),pending=missing))
     return dict(base=PIN,base_R=oldR,R=R,Q=str(Q),rough_extension=[oldR,R-1],new_window_count=len(new),windows=pending,
-                status='PLAN ONLY; rough and CRT tails not proved')
+                status='PLAN ONLY; inherits named checked intervals, not the old endpoint; rough and CRT tails not proved')
 
 if __name__=='__main__':print(json.dumps(plan_571(),indent=1))

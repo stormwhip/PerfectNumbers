@@ -52,18 +52,23 @@ def main():
     F.R=a.rough
     windows.cache_clear()
     ell_only=269 if a.only_A else None
-    wins,traces=refined(K,Q,scan,ell_only)
+    # In the uniform census each A size bound spends K_model*R_A for
+    # the opposite C block's parity lift. In A-only mode C still has R0.
+    K_model=K*R0//a.rough if a.only_A else K
+    need(K_model>0 and K_model*a.rough<=K*(R0 if a.only_A else a.rough),'opposite block compensation')
+    wins,traces=refined(K_model,Q,scan,ell_only)
     if a.only_A:wins |= c_original
     print('refined exact windows',len(wins),flush=True)
-    task=partial(worker,R=a.rough,binary=a.join.resolve(strict=True),analytic=a.analytic_17,K=K,Q=Q)
+    task=partial(worker,R=a.rough,binary=a.join.resolve(strict=True),analytic=a.analytic_17,K=K_model,Q=Q)
     with ProcessPoolExecutor(max_workers=a.workers) as ex:
         tests=list(ex.map(task,sorted(wins.items())))
     per_block={ell:(a.rough if not a.only_A or ell==269 else R0) for ell in (269,103)}
     need(all(r['lower']>=per_block[r['key'][0]] or r['lower']>r['upper'] for r in tests if 'lower' in r),'emitter/cofactor lower range below block floor')
     if a.only_A:need(all(r['key'][0]==269 for r in tests),'non-A row in tightened census')
     report=dict(Q=str(Q),K=str(K),R=a.rough,base_roughness=R0,rough_trial_counts=counts,mass=mass,
-                standard_windows=len([k for k in windows(K,Q) if ell_only is None or k[0]==ell_only]),
+                standard_windows=len([k for k in windows(K_model,Q) if ell_only is None or k[0]==ell_only]),
                 refined_windows=len(wins),traces=traces,tests=tests)
+    if a.only_A:report['K_A']=str(K_model)
     need(all(r['result']['excluded'] for r in tests),'unresolved cutoff window')
     if a.compare: need(json.loads(json.dumps(report))==json.loads(a.compare.read_bytes()),'roughness replay receipt difference')
     if a.out: a.out.write_text(json.dumps(report,indent=1)+'\n',encoding='ascii')

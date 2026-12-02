@@ -1,0 +1,83 @@
+{
+  "scope": [
+    13,
+    4,
+    168,
+    6
+  ],
+  "inherited_sha256": "f9ec77412c8e52b3eaa3a40ea1d743337268bc5468887c408f33abb14c88c059",
+  "packet_sha256": "e9a05aa07404a76b821d88e8fef00bfdeff23b6b29442f6baeedce9f8dea59ee",
+  "pivot": 10068227440673533,
+  "inherited_direct": [
+    2,
+    4,
+    8,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30
+  ],
+  "inherited_stock_verified": [
+    10,
+    12
+  ],
+  "domain": [
+    2,
+    6,
+    8,
+    10,
+    12,
+    16,
+    18
+  ],
+  "bare_tail": 37,
+  "prepaid_powers": 1,
+  "leaves": {
+    "2": {
+      "floor": 2415,
+      "roots": 12,
+      "owners": 0
+    },
+    "6": {
+      "floor": 2745,
+      "roots": 15,
+      "owners": 0
+    },
+    "8": {
+      "floor": 2699,
+      "roots": 14,
+      "owners": 0
+    },
+    "10": {
+      "floor": 2622,
+      "roots": 10,
+      "owners": 0
+    },
+    "12": {
+      "floor": 3817,
+      "roots": 17,
+      "owners": 0
+    },
+    "16": {
+      "floor": 2789,
+      "roots": 11,
+      "owners": 0
+    },
+    "18": {
+      "floor": 3083,
+      "roots": 11,
+      "owners": 0
+    }
+  },
+  "remaining": [],
+  "new_complete": [
+    168
+  ],
+  "key_closed": false,
+  "shards_claimed": 0
+}

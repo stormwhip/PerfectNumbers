@@ -36,14 +36,19 @@ def execute(K,Q,workers):
              for (r,h),ps in extras.items() for p in ps),'invalid or overlapping medium factor hint')
     mass=verify(K,extras=extras,eu_min=Q,owner_cap=T)
     print('mass proof',mass,flush=True)
+    both=(H/'Budget75Q573Both.json').read_bytes().replace(b'\r\n',b'\n')
+    need(sha256(both).hexdigest()=='3fbed848102304193438c102e04d936d6d090691e411d77df44c33068c6ce1b5','opposite block roughness receipt changed')
+    R_C=json.loads(both)['R']
+    need(R_C==5_000_000_000_000,'unexpected opposite block roughness')
+    K_A=K*R_C//R
     F.R=R;windows.cache_clear()
-    bins,traces=refined(K,Q,ell_only=269)
+    bins,traces=refined(K_A,Q,ell_only=269)
     print('tightened keys',sorted(bins),flush=True)
     expected=((269,11,2),(269,17,2))
     with ProcessPoolExecutor(max_workers=workers) as ex:
-        tested=list(ex.map(partial(job,K=K,Q=Q,analytic=expected),sorted(bins.items())))
+        tested=list(ex.map(partial(job,K=K_A,Q=Q,analytic=expected),sorted(bins.items())))
     need(all(t['result']['excluded'] for t in tested),'unresolved bin')
-    return dict(Q=str(Q),K=str(K),R=R,owner_cap=T,base=PIN,mass=mass,refinements=traces,tests=tested)
+    return dict(Q=str(Q),K=str(K),K_A=str(K_A),R=R,R_C=R_C,owner_cap=T,base=PIN,mass=mass,refinements=traces,tests=tested)
 
 
 if __name__=='__main__':

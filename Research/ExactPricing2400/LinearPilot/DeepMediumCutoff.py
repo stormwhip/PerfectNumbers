@@ -31,11 +31,13 @@ def execute(K,Q,workers):
              for (r,h),ps in extras.items() for p in ps),'invalid or overlapping deep-medium factor hint')
     mass=verify(K,extras=extras,eu_min=Q,owner_cap=U,block_roughness=BOTH_R)
     print('mass proof',mass,flush=True)
+    K_A=K*BOTH_R//R
+    need(K_A>0 and K_A*R<=K*BOTH_R,'opposite block compensation')
     F.R=R;windows.cache_clear()
-    bins,traces=refined(K,Q,ell_only=269)
+    bins,traces=refined(K_A,Q,ell_only=269)
     print('tightened keys',sorted(bins),flush=True)
     with ProcessPoolExecutor(max_workers=workers) as ex:
-        tested=list(ex.map(partial(job,K=K,Q=Q,analytic=((269,11,2),(269,17,2))),sorted(bins.items())))
+        tested=list(ex.map(partial(job,K=K_A,Q=Q,analytic=((269,11,2),(269,17,2))),sorted(bins.items())))
     need(all(t['result']['excluded'] for t in tested),'unresolved bin')
     return dict(Q=str(Q),K=str(K),A_R=R,C_R_for_mass=BOTH_R,C_R_for_census=BASE_R,
                 owner_cap=U,base=PIN,both=BOTH_PIN,mass=mass,refinements=traces,tests=tested)

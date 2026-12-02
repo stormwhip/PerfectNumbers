@@ -1,6 +1,6 @@
 # Certified medium ordinary mass removes the large exterior windows
 
-In the fixed canonical `(31,268),3229^102` fiber, `N≤10^2400`, **`q<10^569`**. This improves the [strict `10^572` endpoint](RoughCutoff.md) without redoing the earlier giant joins or strengthening either block's roughness. The new proof uses the existing A-only floor `7.9·10^12` from the pinned [earlier certificate](Budget75Q572.json). The full C census is exhausted at its original `10^11+1` floor and is empty.
+**Historical pilot; not an independent cutoff certificate.** The original `10^569` and `10^571` censuses used the stronger A roughness for the opposite C parity charge. Their recorded scoped arithmetic remains valid, but these receipts do not cover the corrected censuses. See the [corrected strict `10^559` proof](DeepSatelliteProof.md), which explicitly uses separate A support and C compensation floors.
 
 ## Expanded ordinary mass with disjoint support
 
