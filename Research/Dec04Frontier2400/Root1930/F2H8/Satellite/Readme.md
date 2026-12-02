@@ -15,3 +15,11 @@ The old [partial tree](../Partial.tree.gz) had 108 open states; 103 fixed `v_U=2
 python -I -S -B Research/Dec04Frontier2400/Root1930/F2H8/Satellite/Split.py
 python -I -S -B -X int_max_str_digits=0 Research/Dec04Frontier2400/Root1930/F2H8/Satellite/CheckRefined.py
 ```
+
+## Focused satellite split: 21 → 14 open occurrences
+
+The 16 compound `v_U=2` states have 12–18 native bare-split children each. Checking complete output, prescribed valuations, forbidden primes, and size reduces them to 12 rows with heights `{4,6}`, three `{4,6,10}`, and one `{4,6,10,12}`. A bounded search closes all children in five of these states, plus the independent `v_U=8` leaf and the `v_U`-undecided leaf (all eleven of its native children). The standalone [focused tree](Focused.tree.gz) cold-verifies at **37,874 closed and 14 open**: 11 open `v_U=2` leaves and one each at `v_U=4,6,10`. In the 11 square states, the focused search still needed exactly eleven `3746802582418798429^4` and two `3746802582418798429^6` child proofs; the whole unresolved states are deliberately retained rather than installing incomplete replacements. This stage predates any subsequent factorization of those fourth or sixth row outputs.
+
+```sh
+python -I -S -B -X int_max_str_digits=0 Research/Dec04Frontier2400/Root1930/F2H8/Satellite/CheckFocused.py
+```
