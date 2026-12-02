@@ -13,6 +13,7 @@ import CheckBaseline as ledger
 import Rough13x618 as rough
 import ZelinskyScreen as zs
 import NearOrigin31 as origin
+import NearOriginForest as forest
 from Verify import State
 
 spec = importlib.util.spec_from_file_location('root710', HERE/'Root710/VerifyFibers.py')
@@ -67,6 +68,13 @@ class Controls(unittest.TestCase):
             origin.prices(1289, [17], [])
         with self.assertRaises(ValueError):
             origin.scope(999, 10000)
+
+    def test_near_forest_prior_tamper(self):
+        with tempfile.TemporaryDirectory() as directory:
+            tampered = Path(directory)/'prior.json.gz'
+            tampered.write_bytes(forest.FIRST.read_bytes()+b'\x00')
+            with self.assertRaisesRegex(ValueError,'digest mismatch'):
+                forest.prior_pairs(tampered)
 
     def test_zelinsky_existing_conflict_precedence(self):
         s = State(((13,6),),frozenset({3,5,7}),frozenset({7}))

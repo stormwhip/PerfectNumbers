@@ -8,6 +8,7 @@ from collections import Counter
 from fractions import Fraction
 from functools import cache
 import gzip
+from hashlib import sha256
 import json
 from math import gcd, prod
 from pathlib import Path
@@ -18,6 +19,7 @@ sys.path.insert(0, str(HERE))
 import NearOrigin31 as n
 
 FIRST = HERE/'NearOrigin31.json.gz'
+FIRST_SHA256 = '536f113ab4ec278cf82bbb5ea1ebae93aa3e7642cf5e1e35f83f0029da58d208'
 SECOND = HERE/'NearOriginForest.json.gz'
 
 
@@ -66,18 +68,30 @@ def cost(q,roots):
     return children(roots,n.sig(q),0)
 
 
-def prior_pairs():
-    first = data(FIRST)
+def prior_pairs(path=FIRST, qualified=None):
+    raw = path.read_bytes()
+    if sha256(raw).hexdigest() != FIRST_SHA256:
+        raise ValueError('first packet digest mismatch; replay the pinned first packet separately')
+    first = json.loads(gzip.decompress(raw),object_pairs_hook=n.unique_object)
     if (first['lo'],first['hi']) != (n.LOW,n.HIGH):
         raise ValueError('wrong first packet scope')
-    return set(map(int,first['pairs'])) | n.PRIOR
+    allowed = (n.scope() if qualified is None else qualified).keys()
+    keys = set()
+    for k in first['pairs']:
+        q = int(k)
+        if str(q) != k or q not in allowed or q in n.PRIOR:
+            raise ValueError(f'invalid or non-incremental first packet key: {k}')
+        keys.add(q)
+    if len(keys) != 14802 or not n.PRIOR <= allowed:
+        raise ValueError('wrong predecessor coverage')
+    return keys | n.PRIOR
 
 
 def replay(path=SECOND):
     if not __debug__:
         raise ValueError('inherited price kernel requires assertions')
     qualified = n.scope()
-    prior = prior_pairs()
+    prior = prior_pairs(qualified=qualified)
     rows = data(path)
     hits = Counter()
     for key, roots in rows.items():

@@ -91,7 +91,7 @@ def replay_history():
         owners = [tuple(x) for x in raw['owners']]
         head = raw['head']
         book = mod.Book(raw['ecpp'], raw['pock'])
-        mod.C.validate_forest(state, roots, owners, head, lambda q: certified(book,q))
+        mod.C.validate_forest(state, roots, owners, head, lambda q: q > 2 and certified(book,q))
         a = mod.C.Forest(state, roots, owners, head).lower()[0]
         b = mod.exact_leaf(P0, roots, owners, head)
         if min(a,b) <= B or [a.bit_length(),b.bit_length()] != [raw['compose_bits'],raw['leaf_bits']]:
