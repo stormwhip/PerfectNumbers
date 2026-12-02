@@ -22,7 +22,7 @@ def find_band(pair):
             if more is None: misses[str(q)]=rr
             else: hits[str(q)]=more
     print(lo,hi,len(d),ds,len(hits)-ds,len(misses),round(monotonic()-start,2),flush=True)
-    target=Path(sys.argv[1]); target.mkdir(exist_ok=True)
+    target=Path(sys.argv[1]); target.mkdir(parents=True,exist_ok=True)
     rec={'lo':lo,'hi':hi,'witnesses':hits}
     name=f'Band{lo:09d}.json.gz' if not misses else f'Partial{lo:09d}.json.gz'
     (target/name).write_bytes(gzip.compress(json.dumps(rec,separators=(',',':'),sort_keys=True).encode(),mtime=0))

@@ -34,11 +34,8 @@ def scope(lo, hi):
     return out
 
 
-def evaluate(path):
-    start=monotonic()
+def check(rec):
     need(__debug__,'inherited assertions must be on')
-    raw=path.read_bytes()
-    rec=json.loads(gzip.decompress(raw),object_pairs_hook=n.unique_object)
     need(set(rec)=={'lo','hi','witnesses'},'invalid receipt schema')
     lo,hi=rec['lo'],rec['hi']; need(type(lo)==type(hi)==int,'invalid endpoint')
     domain=scope(lo,hi); seen=set(); hits=Counter()
@@ -48,9 +45,15 @@ def evaluate(path):
         need(strict(q,domain[q],tree),f'non-strict proof at {q}')
         seen.add(q); hits[domain[q],q%3]+=1
     need(seen==domain.keys(),'incomplete band coverage')
-    data={'lo':lo,'hi':hi,'excluded':len(seen),'remaining':len(domain)-len(seen),
-          'byReturnAndMod3':{f'{i},{j};{c}':v for ((i,j),c),v in sorted(hits.items())},
-          'sha256':sha256(raw).hexdigest()}
+    return {'lo':lo,'hi':hi,'excluded':len(seen),'remaining':len(domain)-len(seen),
+            'byReturnAndMod3':{f'{i},{j};{c}':v for ((i,j),c),v in sorted(hits.items())}}
+
+
+def evaluate(path):
+    start=monotonic()
+    raw=path.read_bytes()
+    data=check(json.loads(gzip.decompress(raw),object_pairs_hook=n.unique_object))
+    data['sha256']=sha256(raw).hexdigest()
     print(json.dumps(data,sort_keys=True),flush=True)
     print(f'PASS {path.name} {monotonic()-start:.3f}s',flush=True)
     return data

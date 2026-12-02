@@ -27,6 +27,19 @@
         "split": 54
       }
     },
+    "7x12.new7.42-2-10.h126": {
+      "closedLeaves": 5285,
+      "operators": {
+        "ban-abund": 3677,
+        "blocks": 190,
+        "conflict": 2251,
+        "forest": 195,
+        "minover": 67,
+        "price": 506,
+        "size": 2076,
+        "split": 400
+      }
+    },
     "7x12.new7.42-2-12.h90": {
       "closedLeaves": 1448,
       "operators": {
@@ -38,6 +51,19 @@
         "price": 209,
         "size": 471,
         "split": 84
+      }
+    },
+    "7x12.new7.42-2-16.h120": {
+      "closedLeaves": 13926,
+      "operators": {
+        "ban-abund": 11323,
+        "blocks": 727,
+        "conflict": 4472,
+        "forest": 278,
+        "minover": 118,
+        "price": 1529,
+        "size": 6802,
+        "split": 1272
       }
     },
     "7x12.new7.42-2-18.h102": {
