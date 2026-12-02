@@ -131,6 +131,7 @@ EXTENDED = [
     (PREFIX+'HighBlocks/ExteriorLinear3/HeightSix.py',),
     (PREFIX+'HighBlocks/ExteriorLinear3/Band18.py',),
     (PREFIX+'HighBlocks/ExteriorLinear3/Band16.py',),
+    (PREFIX+'HighBlocks/ExteriorLinear3/Band14.py',),
     ('Research/ProofDag2400/TestExportExact.py',),
     (PREFIX+'HighBlocks/ExteriorLinear3/CofactorPrice4.py','--prefix','997','--large'),
     (PREFIX+'LinearWide/Test.py',),
@@ -175,6 +176,9 @@ EXTENDED = [
      '--hints','Research/ExactPricing2400/LinearPilot/FinalSatelliteFactors.json',
      '--compare','Research/ExactPricing2400/LinearPilot/Budget132Q546SatelliteCorrected.json'),
     (PREFIX+'LinearWide/Projected546.py','--through','250000'),
+    ('Research/ExactPricing2400/LinearPilot/Fractional546.py','--self-test'),
+    ('Research/ExactPricing2400/LinearPilot/Fractional546.py','--compare',
+     'Research/ExactPricing2400/LinearPilot/Budget132Q24e544Fractional.json'),
     ('Research/ExactPricing2400/TestCore.py',),
     ('Research/ExactPricing2400/Verify.py',),
 ]
