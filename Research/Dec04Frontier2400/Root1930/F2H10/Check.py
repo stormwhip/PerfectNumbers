@@ -1,6 +1,6 @@
 """Partial f2.h10 proof: one exact child of the certified factor 467187333647."""
 from hashlib import sha256
-import json,runpy,sys
+import gzip,json,runpy,sys
 from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
@@ -34,8 +34,13 @@ def verify():
         r=STOCK.verify_summary(SEED(2,10)+f'exact {P} {e}\n',(HERE/f'H{e}.v22').read_text(encoding='ascii'),registry=reg,collect_open=False)
         assert r.proved and not r.open_leaves
         checked[e]=r.closed_leaves
+    raw=gzip.decompress((HERE/'H26.tree.gz').read_bytes())
+    assert sha256(raw).hexdigest()=='5f10cbc05f87edce61d3a2a5d6a629d47014baf5740acc62371d5e62e94bb661'
+    r=STOCK.verify_summary(SEED(2,10)+f'exact {P} 26\n',raw.decode('ascii'),registry=reg,collect_open=False)
+    assert r.proved and not r.open_leaves
+    checked[26]=r.closed_leaves
     closed=checked.keys()|{32}
-    assert closed<=set(dom) and checked=={24:385,28:293,30:783}
+    assert closed<=set(dom) and checked=={24:385,26:15513,28:293,30:783}
     return {'status':'OPEN','key':[19,30],'first':2,'second':10,'pivot':P,
             'bare_tail':tail,'closed':sorted(closed),'native_closed_leaves':checked,'remaining':sorted(set(dom)-closed),
             'strict_floor':len(str(v))-1,'bound_sha256':sha256(str(v).encode('ascii')).hexdigest()}
