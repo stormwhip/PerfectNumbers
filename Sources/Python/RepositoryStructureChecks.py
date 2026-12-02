@@ -171,6 +171,31 @@ def resolve_href(source: str, href: str) -> Path | None:
     return (ROOT / source).parent / relative
 
 
+# Preserve the PR #28 packet paths used by the archived replays and links.
+STUDY_FROZEN_PATHS = frozenset('StudyDec02/' + name for name in (
+    ".gitattributes",
+    "Decision/Receipt-b7c7cf3d2af3996c.json",
+    "Decision/blind.jsonl",
+    "Decision/history.jsonl",
+    "F24/Axis2_26.json",
+    "F24/Axis2_36.json",
+    "F24/Focus_any_0.json",
+    "F24/Focus_has3_0.json",
+    "F24/Focus_no3_0.json",
+    "Low/axis1.py",
+    "Low/axis22.py",
+    "Low/bans.py",
+    "Low/finish_axis.py",
+    "Low/forest.py",
+    "Low/linear.py",
+    "Low/scan.py",
+    "Low/seal_axis1.py",
+    "Low/seal_exterior.py",
+    "Low/seal_forest.py",
+    "Low/seal_support.py",
+))
+
+
 def main() -> int:
     failures: list[str] = []
     paths = tracked_files()
@@ -195,7 +220,7 @@ def main() -> int:
     assert all(p.startswith("Research/FlashOvernight2400/") and p in published
                for p in flash_overnight_legacy)
     for rel in paths:
-        if rel in flash_overnight_legacy:
+        if rel in flash_overnight_legacy or rel in STUDY_FROZEN_PATHS:
             continue
         segments = rel.split("/")
         for idx, segment in enumerate(segments):

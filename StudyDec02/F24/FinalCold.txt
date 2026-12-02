@@ -1,0 +1,44 @@
+new P^6 strict forest {'floor': 2403}
+complete f24 {"split": 1249563624711317169570468747276672763279080661651, "domain": [4, 6, 10, 12, 16, 18, 22], "size_tail": 47, "aux_closed": 1, "aux_floor_min": 2492, "children": {"4": {"floor": 2418}, "6": {"floor": 2403}, "10": {"floor": 2408}, "12": {"floor": 3362}, "16": {"floor": 2429}, "18": {"floor": 2402}}, "open": []}
+elapsed_seconds 224.984
+sibling 18 {"split": 3404253904642598840161913302701587626837449819596812423232352244427345242057474631, "domain": [2, 4, 6, 8, 10, 12, 14], "size_tail": 29, "aux_closed": 0, "aux_floor_min": null, "children": {"2": {"floor": 2414}, "4": {"floor": 2905}, "6": {"floor": 2551}, "8": {"floor": 2448}, "10": {"floor": 2402}, "12": {"floor": 2405}, "14": {"floor": 2444}}, "open": []}
+sibling 22 {"split": 2520692811002845030610342944354976154319106374207956622203839162756420163506448209, "domain": [1, 4, 6, 9, 10, 12, 13], "size_tail": 28, "aux_closed": 0, "aux_floor_min": null, "children": {"1": {"abundancy_contradiction": true}, "4": {"floor": 2437}, "6": {"floor": 2425}, "9": {"abundancy_contradiction": true}, "10": {"floor": 2413}, "12": {"floor": 2436}, "13": {"abundancy_contradiction": true}}, "open": []}
+extra complete firsts [18, 22]
+first 66 {'floor': 2402} edges 652
+complete [66]
+verified 172 2 {'floor': 2407}
+verified 172 4 {'floor': 2420}
+verified 172 8 {'floor': 2415}
+verified 172 10 {'floor': 2406}
+verified 172 12 {'floor': 2470}
+verified 172 14 {'floor': 2560}
+verified 172 16 {'floor': 2420}
+verified 172 18 {'floor': 2414}
+verified 172 22 {'floor': 2434}
+verified 172 24 {'floor': 2612}
+verified 172 26 {'floor': 2508}
+verified 172 28 {'floor': 2429}
+verified 172 30 {'floor': 2431}
+f/pivot/tail 172 18975794535223 61 remaining []
+verified 178 88 {'floor': 2742}
+verified 178 90 {'floor': 2550}
+verified 178 94 {'floor': 3351}
+verified 178 96 {'floor': 3416}
+verified 178 100 {'floor': 2945}
+verified 178 102 {'floor': 3860}
+verified 178 106 {'floor': 2405}
+verified 178 108 {'floor': 2503}
+verified 178 112 {'floor': 2431}
+verified 178 114 {'floor': 2551}
+verified 178 118 {'floor': 2850}
+verified 178 120 {'floor': 2540}
+verified 178 124 {'floor': 2763}
+verified 178 126 {'floor': 2521}
+verified 178 130 {'floor': 2701}
+verified 178 132 {'floor': 2891}
+verified 178 136 {'floor': 2592}
+verified 178 138 {'floor': 2402}
+verified 178 142 {'floor': 2963}
+verified 178 144 {'floor': 3171}
+f/pivot/tail 178 359 289 remaining [4, 6, 10, 12, 16, 18, 22, 24, 28, 30, 34, 36, 40, 42, 46, 48, 52, 54, 58, 60, 64, 66, 70, 72, 76, 78, 82, 84]
+FINAL (11,6): 84/98 closed; additions [18, 22, 24, 66, 172] remaining [2, 4, 10, 12, 16, 60, 78, 96, 106, 130, 148, 166, 178, 196] whole_key_closed=False; elapsed_seconds 301.157

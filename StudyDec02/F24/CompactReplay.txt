@@ -1,0 +1,3 @@
+new P^6 strict forest {'floor': 2403}
+complete f24 {"split": 1249563624711317169570468747276672763279080661651, "domain": [4, 6, 10, 12, 16, 18, 22], "size_tail": 47, "aux_closed": 1, "aux_floor_min": 2492, "children": {"4": {"floor": 2418}, "6": {"floor": 2403}, "10": {"floor": 2408}, "12": {"floor": 3362}, "16": {"floor": 2429}, "18": {"floor": 2402}}, "open": []}
+elapsed_seconds 166.125

@@ -1,0 +1,98 @@
+{
+  "baseline": "adbccdcd623613113c469da8b53f91bcd21f213a",
+  "key": [
+    11,
+    18
+  ],
+  "first_domain": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    9,
+    10,
+    12,
+    14,
+    16,
+    17,
+    21,
+    22,
+    24,
+    25,
+    26,
+    28,
+    29,
+    30,
+    32,
+    33,
+    36,
+    38,
+    40,
+    42,
+    44,
+    45,
+    46,
+    49,
+    50,
+    52,
+    53,
+    54,
+    57,
+    58,
+    60,
+    61
+  ],
+  "tail": 127,
+  "baseline_firsts": 33,
+  "new_firsts": [
+    1,
+    2,
+    8,
+    30
+  ],
+  "remaining": [],
+  "whole_key": true,
+  "closed_shard": "P11_I00006",
+  "root11_open_after": [
+    "P11_I00001",
+    "P11_I00002",
+    "P11_I00005"
+  ],
+  "research_frontier": {
+    "closed": 3038,
+    "total": 3072,
+    "open": 34,
+    "distinct_keys": 41,
+    "singleton_shards": 28,
+    "shard_key_edges": 44
+  },
+  "f30": {
+    "second_domain": 32,
+    "second_tail": 194,
+    "old": 26,
+    "new": [
+      4,
+      6,
+      22,
+      24,
+      46,
+      60
+    ],
+    "axis22": 81,
+    "axis22_tail": 367,
+    "axis22_separate": [
+      2,
+      162
+    ]
+  },
+  "artifacts": {
+    "f1": "b8d1485f70fa6fd2ac1f6c32a341a7fa9ac3c9ac1b51845a882ac489b42a4595",
+    "f2": "00ea765851774e869c230e04a26bb18f25fa95b0a5c48d396e93559db30ca2f5",
+    "Whole8.json.gz": "46a3dfaede548560c92c824d9895c658f2835e4ce1e1468a9dda0146f41e6002",
+    "Axis30.json.gz": "2c9be434c286382c54c98910aaa3a1bd95c7fa01efe8001345434d4af137de3b",
+    "branch_packet": "af082d1075de14df2f9965e788250113990d988c1323be170f34df17dd16c243",
+    "exterior": "e53087731bc0bbc961ac3d1717b7a68491302c8470752580d5e940e1ede10468"
+  },
+  "wall": 368.26600000006147
+}

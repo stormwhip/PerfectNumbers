@@ -1,0 +1,29 @@
+{
+  "whole_cell": true,
+  "rows": [
+    [
+      11,
+      18
+    ],
+    [
+      6115909044841454629,
+      30
+    ],
+    [
+      3349427,
+      22
+    ],
+    [
+      461,
+      2
+    ]
+  ],
+  "exterior_floor": 2400,
+  "interior_alpha1_floor": 4567,
+  "interior_positions": 378,
+  "high_euler_floor": 2500,
+  "ecpp": 224,
+  "sha256": "e53087731bc0bbc961ac3d1717b7a68491302c8470752580d5e940e1ede10468",
+  "cpu": 19.390625,
+  "wall": 19.57799999997951
+}

@@ -1,0 +1,2571 @@
+{
+ "w": [
+  -0.00884459043924215,
+  0.01595056975956742,
+  -0.1962593006796901,
+  -0.06824502841649904,
+  0.058172516153568415,
+  0.018977976783344532,
+  0.16326944313973085,
+  0.09675785737158749,
+  -0.0010742347313389665
+ ],
+ "v": [
+  0.0036010252603634993,
+  0.0035962346206904975,
+  -0.02562941409513499,
+  -0.009542100354364673,
+  0.010444885476092958,
+  0.009525765372608387,
+  0.023135906791557536,
+  0.021882037133607837,
+  0.0017641256544154685,
+  0.09464556479957097,
+  -0.17151346364265976,
+  -0.01101419441737993,
+  -0.0055053250353020895
+ ],
+ "cut": -0.07182506560308924,
+ "rows": [
+  {
+   "id": "11:4:105",
+   "kind": "root",
+   "pivot": 0,
+   "probe": {
+    "gap": 5403.690580645699,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.00011234000000000244,
+   "full": {
+    "gap": 5403.690580645699,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 7.157600000000375e-05,
+   "utility": -0.0144743099709276,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "11:4:105",
+   "kind": "graft",
+   "pivot": 0,
+   "probe": {
+    "gap": 5340.515939364695,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0001735139999999996,
+   "full": {
+    "gap": 5336.154881374599,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.00015546099999999563,
+   "utility": -0.006116232562040157,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "11:4:105",
+   "kind": "split",
+   "pivot": 179,
+   "probe": {
+    "gap": 5349.341906146016,
+    "open": 241,
+    "closed": false,
+    "paid": 2,
+    "tail": 725,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0009119460000000107,
+   "full": {
+    "gap": 5325.17065666271,
+    "open": 241,
+    "closed": false,
+    "paid": 16,
+    "tail": 725,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.0027707500000000024,
+   "utility": -0.19919011529692365,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:105",
+   "kind": "split",
+   "pivot": 107,
+   "probe": {
+    "gap": 5353.998873337498,
+    "open": 268,
+    "closed": false,
+    "paid": 2,
+    "tail": 805,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.000928184999999998,
+   "full": {
+    "gap": 5336.154881374599,
+    "open": 267,
+    "closed": false,
+    "paid": 16,
+    "tail": 804,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.002842794999999995,
+   "utility": -0.2047171585600766,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:105",
+   "kind": "split",
+   "pivot": 5,
+   "probe": {
+    "gap": 5339.018130781263,
+    "open": 1024,
+    "closed": false,
+    "paid": 2,
+    "tail": 2306,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.002067750000000007,
+   "full": {
+    "gap": 5330.005134255096,
+    "open": 1024,
+    "closed": false,
+    "paid": 16,
+    "tail": 2306,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.004266871999999991,
+   "utility": -0.25903095361260475,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:108",
+   "kind": "root",
+   "pivot": 0,
+   "probe": {
+    "gap": 5403.709440473829,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.00010443200000000152,
+   "full": {
+    "gap": 5403.709440473829,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 6.956900000000543e-05,
+   "utility": -0.023339630158480916,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "11:4:108",
+   "kind": "graft",
+   "pivot": 0,
+   "probe": {
+    "gap": 5359.880161521828,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.00029699899999999224,
+   "full": {
+    "gap": 5334.331850291248,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.0003123609999999971,
+   "utility": -0.01491022338565827,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "11:4:108",
+   "kind": "split",
+   "pivot": 2617,
+   "probe": {
+    "gap": 5381.002595439203,
+    "open": 239,
+    "closed": false,
+    "paid": 2,
+    "tail": 480,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0008289200000000108,
+   "full": {
+    "gap": 5334.331850291248,
+    "open": 239,
+    "closed": false,
+    "paid": 16,
+    "tail": 480,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.002826683999999996,
+   "utility": -0.2089242160969401,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:108",
+   "kind": "split",
+   "pivot": 5,
+   "probe": {
+    "gap": 5353.540311518944,
+    "open": 1411,
+    "closed": false,
+    "paid": 2,
+    "tail": 2310,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.002847213000000001,
+   "full": {
+    "gap": 5334.331850291248,
+    "open": 1410,
+    "closed": false,
+    "paid": 16,
+    "tail": 2308,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.006396787000000001,
+   "utility": -0.283350920237373,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:121",
+   "kind": "root",
+   "pivot": 0,
+   "probe": {
+    "gap": 5077.9890218299915,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 5.819900000000877e-05,
+   "full": {
+    "gap": 5077.9890218299915,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 4.4534999999998326e-05,
+   "utility": -0.02034774590049544,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "11:4:121",
+   "kind": "graft",
+   "pivot": 0,
+   "probe": {
+    "gap": 5041.766701962857,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.00013801099999999344,
+   "full": {
+    "gap": 5037.419190504601,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.0001069880000000023,
+   "utility": -0.015338969984821616,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "11:4:121",
+   "kind": "split",
+   "pivot": 179,
+   "probe": {
+    "gap": 5050.592668744179,
+    "open": 228,
+    "closed": false,
+    "paid": 2,
+    "tail": 685,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0007293480000000047,
+   "full": {
+    "gap": 5026.4349657927105,
+    "open": 228,
+    "closed": false,
+    "paid": 16,
+    "tail": 685,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.0019632710000000025,
+   "utility": -0.2054452178156071,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:121",
+   "kind": "split",
+   "pivot": 5,
+   "probe": {
+    "gap": 5040.268893379425,
+    "open": 967,
+    "closed": false,
+    "paid": 2,
+    "tail": 2177,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0017914930000000051,
+   "full": {
+    "gap": 5031.269443385096,
+    "open": 967,
+    "closed": false,
+    "paid": 16,
+    "tail": 2177,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.0032025730000000002,
+   "utility": -0.2649492328635487,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:121",
+   "kind": "split",
+   "pivot": 3,
+   "probe": {
+    "gap": 5041.766701962857,
+    "open": 1592,
+    "closed": false,
+    "paid": 2,
+    "tail": 3186,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0025551410000000108,
+   "full": {
+    "gap": 5037.419190504601,
+    "open": 1591,
+    "closed": false,
+    "paid": 16,
+    "tail": 3183,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.004091745000000008,
+   "utility": -0.2865076944185969,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:129",
+   "kind": "root",
+   "pivot": 0,
+   "probe": {
+    "gap": 4472.232377569862,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.00018206300000001008,
+   "full": {
+    "gap": 4472.232377569862,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.00017629199999999456,
+   "utility": 0.0323659206935849,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "11:4:129",
+   "kind": "graft",
+   "pivot": 0,
+   "probe": {
+    "gap": 4314.741842128499,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0004121299999999828,
+   "full": {
+    "gap": 4292.275583219657,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.0004391380000000056,
+   "utility": 0.05459767398736054,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "11:4:129",
+   "kind": "split",
+   "pivot": 1957650063931,
+   "probe": {
+    "gap": 4305.45412974895,
+    "open": 37,
+    "closed": false,
+    "paid": 2,
+    "tail": 114,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.001239892999999992,
+   "full": {
+    "gap": 4287.013472670092,
+    "open": 37,
+    "closed": false,
+    "paid": 16,
+    "tail": 113,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.008292889999999997,
+   "utility": -0.0703758733606014,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:129",
+   "kind": "split",
+   "pivot": 1171,
+   "probe": {
+    "gap": 4335.128892849501,
+    "open": 144,
+    "closed": false,
+    "paid": 2,
+    "tail": 436,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0014417449999999943,
+   "full": {
+    "gap": 4292.275583219657,
+    "open": 144,
+    "closed": false,
+    "paid": 16,
+    "tail": 434,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.006707461999999997,
+   "utility": -0.1230141124870646,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:129",
+   "kind": "split",
+   "pivot": 179,
+   "probe": {
+    "gap": 4323.567808909821,
+    "open": 195,
+    "closed": false,
+    "paid": 2,
+    "tail": 588,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0015742909999999777,
+   "full": {
+    "gap": 4281.291358507767,
+    "open": 194,
+    "closed": false,
+    "paid": 16,
+    "tail": 585,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.00729376399999998,
+   "utility": -0.1340780190438052,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:137",
+   "kind": "root",
+   "pivot": 0,
+   "probe": {
+    "gap": 4408.746150798212,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.00019018900000000727,
+   "full": {
+    "gap": 4408.746150798212,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.00016692200000001378,
+   "utility": 0.016572054196945886,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "11:4:137",
+   "kind": "graft",
+   "pivot": 0,
+   "probe": {
+    "gap": 4060.1833450450754,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0006211060000000101,
+   "full": {
+    "gap": 3990.8379201579496,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.0006555699999999942,
+   "utility": 0.06832193502697866,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "11:4:137",
+   "kind": "split",
+   "pivot": 10378063,
+   "probe": {
+    "gap": 4103.337981291659,
+    "open": 81,
+    "closed": false,
+    "paid": 2,
+    "tail": 183,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.001853803000000015,
+   "full": {
+    "gap": 3990.8379201579496,
+    "open": 79,
+    "closed": false,
+    "paid": 16,
+    "tail": 180,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.011814701999999982,
+   "utility": -0.09039237513757878,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:137",
+   "kind": "split",
+   "pivot": 5843,
+   "probe": {
+    "gap": 4085.2083321929654,
+    "open": 166,
+    "closed": false,
+    "paid": 2,
+    "tail": 333,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0020682990000000234,
+   "full": {
+    "gap": 3990.8379201579496,
+    "open": 163,
+    "closed": false,
+    "paid": 16,
+    "tail": 327,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.011555555999999995,
+   "utility": -0.1188468208635915,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:137",
+   "kind": "split",
+   "pivot": 3643,
+   "probe": {
+    "gap": 4078.890971294174,
+    "open": 175,
+    "closed": false,
+    "paid": 2,
+    "tail": 351,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0020241420000000065,
+   "full": {
+    "gap": 3985.8837238475626,
+    "open": 172,
+    "closed": false,
+    "paid": 16,
+    "tail": 345,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.011182637999999995,
+   "utility": -0.11999163499173633,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:144",
+   "kind": "root",
+   "pivot": 0,
+   "probe": {
+    "gap": 4260.844429641547,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.00020899600000001683,
+   "full": {
+    "gap": 4260.844429641547,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.00017754700000000012,
+   "utility": 0.014963310639438607,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "11:4:144",
+   "kind": "graft",
+   "pivot": 0,
+   "probe": {
+    "gap": 4182.491489098156,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0005432619999999888,
+   "full": {
+    "gap": 4158.936254846475,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.0005370959999999869,
+   "utility": 0.02734228348882265,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "11:4:144",
+   "kind": "split",
+   "pivot": 1957650063931,
+   "probe": {
+    "gap": 4159.272208149283,
+    "open": 36,
+    "closed": false,
+    "paid": 2,
+    "tail": 111,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0013918679999999906,
+   "full": {
+    "gap": 4135.395064269329,
+    "open": 36,
+    "closed": false,
+    "paid": 16,
+    "tail": 111,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.009631135000000013,
+   "utility": -0.09551993597240527,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:144",
+   "kind": "split",
+   "pivot": 4931,
+   "probe": {
+    "gap": 4196.695217014145,
+    "open": 174,
+    "closed": false,
+    "paid": 2,
+    "tail": 349,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0013804510000000048,
+   "full": {
+    "gap": 4153.9820585360885,
+    "open": 173,
+    "closed": false,
+    "paid": 16,
+    "tail": 347,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.0070604920000000015,
+   "utility": -0.1571981627185624,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:144",
+   "kind": "split",
+   "pivot": 59,
+   "probe": {
+    "gap": 4194.25677519688,
+    "open": 359,
+    "closed": false,
+    "paid": 2,
+    "tail": 719,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.001766893999999991,
+   "full": {
+    "gap": 4158.936254846475,
+    "open": 359,
+    "closed": false,
+    "paid": 16,
+    "tail": 719,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.007927416999999992,
+   "utility": -0.18776631154678577,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:145",
+   "kind": "root",
+   "pivot": 0,
+   "probe": {
+    "gap": 4518.630960451617,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 6.326500000000679e-05,
+   "full": {
+    "gap": 4518.630960451617,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 6.861699999999304e-05,
+   "utility": -0.020371827900495434,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "11:4:145",
+   "kind": "graft",
+   "pivot": 0,
+   "probe": {
+    "gap": 4482.408640584483,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.00013102199999998065,
+   "full": {
+    "gap": 4478.061129126225,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.00011304799999997672,
+   "utility": -0.015345029984821363,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "11:4:145",
+   "kind": "split",
+   "pivot": 179,
+   "probe": {
+    "gap": 4491.234607365805,
+    "open": 203,
+    "closed": false,
+    "paid": 2,
+    "tail": 611,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.000722271999999996,
+   "full": {
+    "gap": 4467.076904414335,
+    "open": 202,
+    "closed": false,
+    "paid": 16,
+    "tail": 610,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.002026567000000007,
+   "utility": -0.2006878728351089,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:145",
+   "kind": "split",
+   "pivot": 5,
+   "probe": {
+    "gap": 4480.91083200105,
+    "open": 859,
+    "closed": false,
+    "paid": 2,
+    "tail": 1936,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0016670480000000043,
+   "full": {
+    "gap": 4471.911382006721,
+    "open": 859,
+    "closed": false,
+    "paid": 16,
+    "tail": 1936,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.0031671259999999923,
+   "utility": -0.2601817979423878,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:145",
+   "kind": "split",
+   "pivot": 3,
+   "probe": {
+    "gap": 4482.408640584483,
+    "open": 1416,
+    "closed": false,
+    "paid": 2,
+    "tail": 2833,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.002309565999999985,
+   "full": {
+    "gap": 4478.061129126225,
+    "open": 1414,
+    "closed": false,
+    "paid": 16,
+    "tail": 2830,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.003976626999999983,
+   "utility": -0.28167811416551713,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:149",
+   "kind": "root",
+   "pivot": 0,
+   "probe": {
+    "gap": 3719.265489729166,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0003209200000000023,
+   "full": {
+    "gap": 3719.265489729166,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.00029568800000001616,
+   "utility": 0.06810092094675779,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "11:4:149",
+   "kind": "graft",
+   "pivot": 0,
+   "probe": {
+    "gap": 3191.3635516512277,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.001034764999999993,
+   "full": {
+    "gap": 3050.0119450212496,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.0010647010000000012,
+   "utility": 0.15098860103524736,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "11:4:149",
+   "kind": "split",
+   "pivot": 1957650063931,
+   "probe": {
+    "gap": 3191.3635516512277,
+    "open": 28,
+    "closed": false,
+    "paid": 2,
+    "tail": 86,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.003039608000000027,
+   "full": {
+    "gap": 3050.0119450212496,
+    "open": 24,
+    "closed": false,
+    "paid": 16,
+    "tail": 83,
+    "done": false,
+    "subclosed": 3
+   },
+   "fullCPU": 0.02203786999999996,
+   "utility": 0.028986286262917188,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:149",
+   "kind": "split",
+   "pivot": 10378063,
+   "probe": {
+    "gap": 3234.518187897811,
+    "open": 64,
+    "closed": false,
+    "paid": 2,
+    "tail": 145,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.002996586999999995,
+   "full": {
+    "gap": 3050.0119450212496,
+    "open": 61,
+    "closed": false,
+    "paid": 16,
+    "tail": 139,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.02007211200000003,
+   "utility": -0.00537829814415855,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:149",
+   "kind": "split",
+   "pivot": 9811,
+   "probe": {
+    "gap": 3191.3635516512277,
+    "open": 82,
+    "closed": false,
+    "paid": 2,
+    "tail": 249,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0031876160000000042,
+   "full": {
+    "gap": 3050.0119450212496,
+    "open": 78,
+    "closed": false,
+    "paid": 16,
+    "tail": 238,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.02017260000000004,
+   "utility": -0.015171324841035755,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:152",
+   "kind": "root",
+   "pivot": 0,
+   "probe": {
+    "gap": 4124.565848003776,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.00024572900000002784,
+   "full": {
+    "gap": 4124.565848003776,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.00024775199999999,
+   "utility": 0.008188913501064765,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "11:4:152",
+   "kind": "graft",
+   "pivot": 0,
+   "probe": {
+    "gap": 3911.4472608815777,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0008309899999999759,
+   "full": {
+    "gap": 3890.9886344728106,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.0008016690000000048,
+   "utility": 0.036832148192435465,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "11:4:152",
+   "kind": "split",
+   "pivot": 10378063,
+   "probe": {
+    "gap": 3951.120943261319,
+    "open": 77,
+    "closed": false,
+    "paid": 2,
+    "tail": 176,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.002231127999999971,
+   "full": {
+    "gap": 3884.648784469926,
+    "open": 77,
+    "closed": false,
+    "paid": 16,
+    "tail": 175,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.013994361999999982,
+   "utility": -0.12211052940238977,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:152",
+   "kind": "split",
+   "pivot": 6733,
+   "probe": {
+    "gap": 3911.4472608815777,
+    "open": 104,
+    "closed": false,
+    "paid": 2,
+    "tail": 316,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0025656400000000357,
+   "full": {
+    "gap": 3890.9886344728106,
+    "open": 104,
+    "closed": false,
+    "paid": 16,
+    "tail": 314,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.015085903000000012,
+   "utility": -0.13588461259146767,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:152",
+   "kind": "split",
+   "pivot": 1429,
+   "probe": {
+    "gap": 3911.4472608815777,
+    "open": 215,
+    "closed": false,
+    "paid": 2,
+    "tail": 377,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0029728360000000342,
+   "full": {
+    "gap": 3890.9886344728106,
+    "open": 214,
+    "closed": false,
+    "paid": 16,
+    "tail": 376,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.011614648999999977,
+   "utility": -0.16108046571027318,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:157",
+   "kind": "root",
+   "pivot": 0,
+   "probe": {
+    "gap": 4118.86292866998,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.00011795300000000397,
+   "full": {
+    "gap": 4118.86292866998,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.00010429000000000688,
+   "utility": -0.0053963757639391464,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "11:4:157",
+   "kind": "graft",
+   "pivot": 0,
+   "probe": {
+    "gap": 3921.5422068029493,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.00038021099999996366,
+   "full": {
+    "gap": 3872.57200926334,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.0005837690000000118,
+   "utility": 0.02491051016189081,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "11:4:157",
+   "kind": "split",
+   "pivot": 2371,
+   "probe": {
+    "gap": 3936.221740733982,
+    "open": 178,
+    "closed": false,
+    "paid": 2,
+    "tail": 358,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0012665360000000403,
+   "full": {
+    "gap": 3867.145744508638,
+    "open": 176,
+    "closed": false,
+    "paid": 16,
+    "tail": 353,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.006557428000000032,
+   "utility": -0.1597049678243268,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:157",
+   "kind": "split",
+   "pivot": 2213,
+   "probe": {
+    "gap": 3940.595857273109,
+    "open": 139,
+    "closed": false,
+    "paid": 2,
+    "tail": 365,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.001073040000000025,
+   "full": {
+    "gap": 3872.57200926334,
+    "open": 139,
+    "closed": false,
+    "paid": 16,
+    "tail": 365,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.005161485999999993,
+   "utility": -0.1496070165200835,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:157",
+   "kind": "split",
+   "pivot": 317,
+   "probe": {
+    "gap": 3932.737178390488,
+    "open": 160,
+    "closed": false,
+    "paid": 2,
+    "tail": 484,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0013620040000000277,
+   "full": {
+    "gap": 3852.417983558953,
+    "open": 158,
+    "closed": false,
+    "paid": 16,
+    "tail": 478,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.006403135000000004,
+   "utility": -0.15341988349147223,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:158",
+   "kind": "root",
+   "pivot": 0,
+   "probe": {
+    "gap": 4155.316874781294,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.00014857499999998414,
+   "full": {
+    "gap": 4155.316874781294,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.00011834299999996523,
+   "utility": -0.01300549526419925,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "11:4:158",
+   "kind": "graft",
+   "pivot": 0,
+   "probe": {
+    "gap": 4040.180812034371,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0003318240000000361,
+   "full": {
+    "gap": 4040.1672655025327,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.000318922999999971,
+   "utility": 0.001187625895645937,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "11:4:158",
+   "kind": "split",
+   "pivot": 10378063,
+   "probe": {
+    "gap": 4081.750485780233,
+    "open": 80,
+    "closed": false,
+    "paid": 2,
+    "tail": 182,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0008458599999999761,
+   "full": {
+    "gap": 4038.5823030018114,
+    "open": 80,
+    "closed": false,
+    "paid": 16,
+    "tail": 182,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.004516333000000039,
+   "utility": -0.1508637427562637,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:158",
+   "kind": "split",
+   "pivot": 107,
+   "probe": {
+    "gap": 4053.663746007173,
+    "open": 203,
+    "closed": false,
+    "paid": 2,
+    "tail": 612,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0012525780000000042,
+   "full": {
+    "gap": 4040.1672655025327,
+    "open": 203,
+    "closed": false,
+    "paid": 16,
+    "tail": 612,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.005004072999999998,
+   "utility": -0.18849643663572493,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:158",
+   "kind": "split",
+   "pivot": 5,
+   "probe": {
+    "gap": 4033.840962031486,
+    "open": 1064,
+    "closed": false,
+    "paid": 2,
+    "tail": 1742,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0024780420000000136,
+   "full": {
+    "gap": 4033.827415499648,
+    "open": 1064,
+    "closed": false,
+    "paid": 16,
+    "tail": 1742,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.0060721460000000005,
+   "utility": -0.25487643175733665,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:173",
+   "kind": "root",
+   "pivot": 0,
+   "probe": {
+    "gap": 3665.645760518125,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.00016388200000000408,
+   "full": {
+    "gap": 3665.645760518125,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.0001677730000000377,
+   "utility": 0.004579115473511357,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "11:4:173",
+   "kind": "graft",
+   "pivot": 0,
+   "probe": {
+    "gap": 3403.2475662113375,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0005381840000000526,
+   "full": {
+    "gap": 3353.972154723676,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.0005504980000000104,
+   "utility": 0.043155591197817506,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "11:4:173",
+   "kind": "split",
+   "pivot": 10378063,
+   "probe": {
+    "gap": 3446.402202457921,
+    "open": 67,
+    "closed": false,
+    "paid": 2,
+    "tail": 154,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0015426920000000122,
+   "full": {
+    "gap": 3353.972154723676,
+    "open": 67,
+    "closed": false,
+    "paid": 16,
+    "tail": 152,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.010154987000000004,
+   "utility": -0.10750331878682896,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:173",
+   "kind": "split",
+   "pivot": 3643,
+   "probe": {
+    "gap": 3421.9551924604366,
+    "open": 147,
+    "closed": false,
+    "paid": 2,
+    "tail": 296,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0017682090000000206,
+   "full": {
+    "gap": 3349.0179584132884,
+    "open": 145,
+    "closed": false,
+    "paid": 16,
+    "tail": 292,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.009384734000000006,
+   "utility": -0.1366777479093197,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "11:4:173",
+   "kind": "split",
+   "pivot": 349,
+   "probe": {
+    "gap": 3420.1417326637566,
+    "open": 138,
+    "closed": false,
+    "paid": 2,
+    "tail": 415,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0018134380000000005,
+   "full": {
+    "gap": 3353.972154723676,
+    "open": 136,
+    "closed": false,
+    "paid": 16,
+    "tail": 410,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.009754075000000029,
+   "utility": -0.13512133561290973,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "13:4:85",
+   "kind": "root",
+   "pivot": 0,
+   "probe": {
+    "gap": 5227.3484128052505,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.00011465900000001694,
+   "full": {
+    "gap": 5226.764110123906,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 8.733700000002065e-05,
+   "utility": -0.00329671955236837,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "13:4:85",
+   "kind": "graft",
+   "pivot": 0,
+   "probe": {
+    "gap": 5123.709827654993,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.00022430200000000955,
+   "full": {
+    "gap": 5102.4544631845965,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.00021161299999999938,
+   "utility": 0.012117710315045334,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "13:4:85",
+   "kind": "split",
+   "pivot": 1291,
+   "probe": {
+    "gap": 5144.378374225608,
+    "open": 201,
+    "closed": false,
+    "paid": 2,
+    "tail": 506,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0009732869999999894,
+   "full": {
+    "gap": 5102.4544631845965,
+    "open": 201,
+    "closed": false,
+    "paid": 16,
+    "tail": 506,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.0035800759999999876,
+   "utility": -0.17585557335860505,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "13:4:85",
+   "kind": "split",
+   "pivot": 1033,
+   "probe": {
+    "gap": 5143.735076732724,
+    "open": 174,
+    "closed": false,
+    "paid": 2,
+    "tail": 524,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0008885339999999964,
+   "full": {
+    "gap": 5102.4544631845965,
+    "open": 173,
+    "closed": false,
+    "paid": 16,
+    "tail": 522,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.0031625970000000447,
+   "utility": -0.16946959843113807,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "13:4:85",
+   "kind": "split",
+   "pivot": 191,
+   "probe": {
+    "gap": 5123.717400874699,
+    "open": 174,
+    "closed": false,
+    "paid": 2,
+    "tail": 689,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0010796519999999865,
+   "full": {
+    "gap": 5102.4544631845965,
+    "open": 173,
+    "closed": false,
+    "paid": 16,
+    "tail": 686,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.0040030390000000415,
+   "utility": -0.17031004043113807,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "13:4:102",
+   "kind": "root",
+   "pivot": 0,
+   "probe": {
+    "gap": 4877.385051003499,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 5.8320000000000594e-05,
+   "full": {
+    "gap": 4877.385051003499,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 4.0126000000029194e-05,
+   "utility": -0.023100363030940426,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "13:4:102",
+   "kind": "graft",
+   "pivot": 0,
+   "probe": {
+    "gap": 4827.6187208033825,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.00014474799999997234,
+   "full": {
+    "gap": 4811.189715659756,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.00018415899999996155,
+   "utility": -0.014969979112972489,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "13:4:102",
+   "kind": "split",
+   "pivot": 5563,
+   "probe": {
+    "gap": 4852.50201558389,
+    "open": 185,
+    "closed": false,
+    "paid": 2,
+    "tail": 397,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0005771689999999885,
+   "full": {
+    "gap": 4811.189715659756,
+    "open": 185,
+    "closed": false,
+    "paid": 16,
+    "tail": 397,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.001482262000000012,
+   "utility": -0.1975720618391028,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "13:4:128",
+   "kind": "root",
+   "pivot": 0,
+   "probe": {
+    "gap": 3963.9935813088878,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.00015410300000001653,
+   "full": {
+    "gap": 3963.9935813088878,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.00013904300000000536,
+   "utility": -0.005987355647596275,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "13:4:128",
+   "kind": "graft",
+   "pivot": 0,
+   "probe": {
+    "gap": 3673.1227121571383,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0006804380000000054,
+   "full": {
+    "gap": 3634.931765780123,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.0006741000000000108,
+   "utility": 0.03461031429349931,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "13:4:128",
+   "kind": "split",
+   "pivot": 14083,
+   "probe": {
+    "gap": 3699.1010838027987,
+    "open": 98,
+    "closed": false,
+    "paid": 2,
+    "tail": 279,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0018712359999999983,
+   "full": {
+    "gap": 3633.3468032794017,
+    "open": 97,
+    "closed": false,
+    "paid": 16,
+    "tail": 276,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.011505071000000033,
+   "utility": -0.13169534831833563,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "13:4:128",
+   "kind": "split",
+   "pivot": 1291,
+   "probe": {
+    "gap": 3693.7912587277533,
+    "open": 145,
+    "closed": false,
+    "paid": 2,
+    "tail": 366,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0019763630000000365,
+   "full": {
+    "gap": 3634.931765780123,
+    "open": 145,
+    "closed": false,
+    "paid": 16,
+    "tail": 364,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.011053496000000052,
+   "utility": -0.14738745935243636,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "13:4:128",
+   "kind": "split",
+   "pivot": 1033,
+   "probe": {
+    "gap": 3693.1479612348685,
+    "open": 126,
+    "closed": false,
+    "paid": 2,
+    "tail": 379,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.002131995000000053,
+   "full": {
+    "gap": 3634.931765780123,
+    "open": 124,
+    "closed": false,
+    "paid": 16,
+    "tail": 376,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.010851830000000007,
+   "utility": -0.14097407797619493,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "13:4:142",
+   "kind": "root",
+   "pivot": 0,
+   "probe": {
+    "gap": 3533.2038979265108,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.00021125399999999406,
+   "full": {
+    "gap": 3533.2038979265108,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.00018981300000009416,
+   "utility": -0.003937172975368133,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "13:4:142",
+   "kind": "graft",
+   "pivot": 0,
+   "probe": {
+    "gap": 3376.5446874133268,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0006819340000000507,
+   "full": {
+    "gap": 3343.647149677354,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.0007024959999999414,
+   "utility": 0.019244737555776638,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "13:4:142",
+   "kind": "split",
+   "pivot": 4027,
+   "probe": {
+    "gap": 3381.4026684084547,
+    "open": 88,
+    "closed": false,
+    "paid": 2,
+    "tail": 294,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0019254199999999555,
+   "full": {
+    "gap": 3348.5051306724818,
+    "open": 87,
+    "closed": false,
+    "paid": 16,
+    "tail": 292,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.011058328999999922,
+   "utility": -0.1430859284253448,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "13:4:142",
+   "kind": "split",
+   "pivot": 2393,
+   "probe": {
+    "gap": 3398.9938967764037,
+    "open": 154,
+    "closed": false,
+    "paid": 2,
+    "tail": 309,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0018589920000000593,
+   "full": {
+    "gap": 3343.647149677354,
+    "open": 154,
+    "closed": false,
+    "paid": 16,
+    "tail": 309,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.009119787000000046,
+   "utility": -0.16318367089859553,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "13:4:142",
+   "kind": "split",
+   "pivot": 79,
+   "probe": {
+    "gap": 3389.1522489096806,
+    "open": 182,
+    "closed": false,
+    "paid": 2,
+    "tail": 548,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.002239886999999996,
+   "full": {
+    "gap": 3343.647149677354,
+    "open": 180,
+    "closed": false,
+    "paid": 16,
+    "tail": 543,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.010986529000000078,
+   "utility": -0.17125328947245871,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "13:4:148",
+   "kind": "root",
+   "pivot": 0,
+   "probe": {
+    "gap": 3542.3248897320254,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 2.1403999999947132e-05,
+   "full": {
+    "gap": 3542.3248897320254,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 1.3649000000004463e-05,
+   "utility": -0.027739536222397818,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "13:4:185",
+   "kind": "root",
+   "pivot": 0,
+   "probe": {
+    "gap": 2005.4107294205187,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0002186320000000519,
+   "full": {
+    "gap": 2004.8264267391733,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.00022776800000001707,
+   "utility": 0.02637425476117633,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "13:4:185",
+   "kind": "graft",
+   "pivot": 0,
+   "probe": {
+    "gap": 1718.7808637071394,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0005298520000001083,
+   "full": {
+    "gap": 1700.6665439419548,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.0005206819999999945,
+   "utility": 0.06410132611082865,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "13:4:185",
+   "kind": "split",
+   "pivot": 14083,
+   "probe": {
+    "gap": 1746.344197853521,
+    "open": 48,
+    "closed": false,
+    "paid": 2,
+    "tail": 137,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0014809530000000626,
+   "full": {
+    "gap": 1700.6665439419548,
+    "open": 47,
+    "closed": false,
+    "paid": 16,
+    "tail": 136,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.009185701000000046,
+   "utility": -0.07168584610308923,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "13:4:185",
+   "kind": "split",
+   "pivot": 5023,
+   "probe": {
+    "gap": 1718.7808637071394,
+    "open": 47,
+    "closed": false,
+    "paid": 2,
+    "tail": 148,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0016019780000000594,
+   "full": {
+    "gap": 1700.6665439419548,
+    "open": 47,
+    "closed": false,
+    "paid": 16,
+    "tail": 147,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.009464140000000065,
+   "utility": -0.07196428510308925,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "13:4:185",
+   "kind": "split",
+   "pivot": 3313,
+   "probe": {
+    "gap": 1718.7808637071394,
+    "open": 51,
+    "closed": false,
+    "paid": 2,
+    "tail": 155,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0015465869999999882,
+   "full": {
+    "gap": 1700.6665439419548,
+    "open": 50,
+    "closed": false,
+    "paid": 16,
+    "tail": 154,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.009715462999999924,
+   "utility": -0.07464059297574649,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "13:4:186",
+   "kind": "root",
+   "pivot": 0,
+   "probe": {
+    "gap": 2289.887466793246,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.00013590099999993832,
+   "full": {
+    "gap": 2289.887466793246,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.0001151329999999895,
+   "utility": -0.013000048296678089,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "13:4:186",
+   "kind": "graft",
+   "pivot": 0,
+   "probe": {
+    "gap": 2223.8912597175104,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0003991349999999949,
+   "full": {
+    "gap": 2223.8912597175104,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.0003598120000000149,
+   "utility": -0.004995201412211166,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "13:4:186",
+   "kind": "split",
+   "pivot": 4027,
+   "probe": {
+    "gap": 2228.7492407126374,
+    "open": 59,
+    "closed": false,
+    "paid": 2,
+    "tail": 198,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0010394339999999502,
+   "full": {
+    "gap": 2228.7492407126374,
+    "open": 59,
+    "closed": false,
+    "paid": 16,
+    "tail": 198,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.005290015000000037,
+   "utility": -0.14658054730308828,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "13:4:186",
+   "kind": "split",
+   "pivot": 23,
+   "probe": {
+    "gap": 2228.7492407126374,
+    "open": 152,
+    "closed": false,
+    "paid": 2,
+    "tail": 504,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0014802039999999295,
+   "full": {
+    "gap": 2228.7492407126374,
+    "open": 152,
+    "closed": false,
+    "paid": 16,
+    "tail": 504,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.006083221999999999,
+   "utility": -0.18481748866990164,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "13:4:186",
+   "kind": "split",
+   "pivot": 17,
+   "probe": {
+    "gap": 2223.8912597175104,
+    "open": 315,
+    "closed": false,
+    "paid": 2,
+    "tail": 546,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0014988040000000202,
+   "full": {
+    "gap": 2223.8912597175104,
+    "open": 315,
+    "closed": false,
+    "paid": 16,
+    "tail": 546,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.006183364999999941,
+   "utility": -0.2133225557332898,
+   "childPrefixCensored": true
+  },
+  {
+   "id": "13:4:196",
+   "kind": "root",
+   "pivot": 0,
+   "probe": {
+    "gap": 2110.270598111366,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 4.119699999993731e-05,
+   "full": {
+    "gap": 2110.270598111366,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 2.787500000001053e-05,
+   "utility": -0.027753762222397824,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "13:4:226",
+   "kind": "root",
+   "pivot": 0,
+   "probe": {
+    "gap": 1215.2366658484534,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 5.476299999995771e-05,
+   "full": {
+    "gap": 1215.2366658484534,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 2.9716000000012954e-05,
+   "utility": -0.027755603222397826,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "13:4:228",
+   "kind": "root",
+   "pivot": 0,
+   "probe": {
+    "gap": 1155.5677370309259,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 3.698999999990349e-05,
+   "full": {
+    "gap": 1155.5677370309259,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 3.064200000002515e-05,
+   "utility": -0.027756529222397838,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "13:4:240",
+   "kind": "root",
+   "pivot": 0,
+   "probe": {
+    "gap": 766.0566191370617,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.00010120099999999521,
+   "full": {
+    "gap": 766.0566191370617,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 8.074400000002147e-05,
+   "utility": -0.023869438098810487,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "13:4:240",
+   "kind": "graft",
+   "pivot": 0,
+   "probe": {
+    "gap": 724.0622196800387,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "probeCPU": 0.00023338799999994553,
+   "full": {
+    "gap": 707.8154172270615,
+    "open": 1,
+    "closed": false,
+    "paid": 1,
+    "tail": null,
+    "done": true,
+    "subclosed": 0
+   },
+   "fullCPU": 0.00029510700000001666,
+   "utility": -0.016803650860060457,
+   "childPrefixCensored": false
+  },
+  {
+   "id": "13:4:240",
+   "kind": "split",
+   "pivot": 1447,
+   "probe": {
+    "gap": 745.0599180931022,
+    "open": 38,
+    "closed": false,
+    "paid": 2,
+    "tail": 77,
+    "done": false,
+    "subclosed": 0
+   },
+   "probeCPU": 0.0005079140000000537,
+   "full": {
+    "gap": 707.8154172270615,
+    "open": 38,
+    "closed": false,
+    "paid": 16,
+    "tail": 77,
+    "done": false,
+    "subclosed": 0
+   },
+   "fullCPU": 0.0025269319999999817,
+   "utility": -0.13785205448284846,
+   "childPrefixCensored": true
+  }
+ ],
+ "trainCPU": 0.574339786,
+ "trainWall": 0.5743517590000096
+}

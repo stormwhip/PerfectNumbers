@@ -1,0 +1,100 @@
+{
+  "clean_checkout": "9a66a120e2ea6c6dd77b913cdfde2e372a9c50b8",
+  "python": "3.11.9",
+  "proof_replay_network": false,
+  "identical_key_receipt_except_wall": true,
+  "key_wall_seconds": 375.5,
+  "five_fibers_final": "FINAL (11,6): 84/98 closed; additions [18, 22, 24, 66, 172] remaining [2, 4, 10, 12, 16, 60, 78, 96, 106, 130, 148, 166, 178, 196] whole_key_closed=False; elapsed_seconds 238.531",
+  "baseline_cold": {
+    "command": "python -I -S -B Research/CrossKeys2400/ScopeDigest.py --repo . --without-large",
+    "seconds": 1145.953,
+    "key": {
+      "key": [
+        11,
+        18
+      ],
+      "old": 16,
+      "new": [
+        4,
+        5,
+        10,
+        12,
+        16,
+        17,
+        22,
+        24,
+        25,
+        26,
+        28,
+        33,
+        36,
+        40,
+        42,
+        46,
+        52
+      ],
+      "after": 33,
+      "initial": 37,
+      "remaining": [
+        1,
+        2,
+        8,
+        30
+      ]
+    },
+    "components": [
+      {
+        "script": "Verify.py",
+        "packets": [
+          "FiberPacket11x16.json.gz",
+          "Fiber24x11x16.json.gz",
+          "FiberPacket11x18.json.gz",
+          "Fiber10x11x18.json.gz",
+          "FiberSupplement11x18.json.gz",
+          "Fiber22x11x18.json.gz",
+          "Fiber24x11x18.json.gz",
+          "Fiber12x11x18.json.gz",
+          "Fiber04x11x18.json.gz",
+          "Fiber05x11x18.json.gz"
+        ],
+        "options": [],
+        "seconds": 1137.547
+      },
+      {
+        "script": "Full52.py",
+        "packets": "Fiber52x11x16.json.gz",
+        "options": [],
+        "seconds": 2.25
+      },
+      {
+        "script": "Full46.py",
+        "packets": "Fiber46x11x18.json.gz",
+        "options": [],
+        "seconds": 3.094
+      },
+      {
+        "script": "GenericPrice.py",
+        "packets": "Fiber42x11x18.json.gz",
+        "options": [
+          "--key",
+          "11:18",
+          "--fiber",
+          "42"
+        ],
+        "seconds": 1.453
+      },
+      {
+        "script": "GenericPrice.py",
+        "packets": "Fiber36x11x18.json.gz",
+        "options": [
+          "--key",
+          "11:18",
+          "--fiber",
+          "36"
+        ],
+        "seconds": 1.609
+      }
+    ],
+    "original_forest_and_nested_audits": "both exited 0"
+  }
+}

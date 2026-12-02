@@ -13,7 +13,8 @@ import subprocess
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-LEDGERS = ':(glob)Research/*/OpenFrontier.json'
+STUDY_LEDGER = 'StudyDec02/OpenFrontier.json'
+LEDGERS = (':(glob)Research/*/OpenFrontier.json', STUDY_LEDGER)
 CENSUS = 'Research/FermatRootValuation/Results.csv'
 GITHUB = 'https://github.com/stormwhip/PerfectNumbers'
 
@@ -55,6 +56,13 @@ def require(condition, message):
 
 def read_ledger(commit, filename, catalog):
     ledger = json.loads(git('show', f'{commit}:{filename}'))
+    if filename == STUDY_LEDGER:
+        require(ledger['scope'] == 'RESEARCH_FRONTIER', 'Unexpected study ledger scope')
+        require(ledger['closed'] + ledger['open'] == len(catalog), 'Study ledger total disagrees with census')
+        ledger.update(TotalShards=len(catalog), ClosedShards=ledger['closed'],
+                      OpenShards=ledger['open'], DistinctKeys=ledger['distinctKeys'],
+                      SingletonShards=ledger['singletonShards'], ShardKeyEdges=ledger['shardKeyEdges'],
+                      GlobalStatus='INCOMPLETE_FRONTIER')
     remainder = ledger['ShardRemainders']
     require(remainder.keys() <= catalog.keys(), 'Frontier contains an unknown canonical shard')
     keys = set()
@@ -138,6 +146,9 @@ def research_series(ref, keys):
                     value = next(item for item in value if item.get('key') == key)
                 else:
                     value = value[key]
+            if sample.get('count_list'):
+                require(type(value) is list, f'Expected a list of remaining obligations in {src}')
+                value = len(value)
             require(type(value) is int and value >= 0, f'Invalid frontier observation {src}')
             require('total' not in row or value <= row['total'], f'Out-of-domain observation {src}')
             samples.append(dict(commit_info(audit if review else sha), value=value,
@@ -165,7 +176,7 @@ def build(ref):
 
     # Read changes along main's first parents so branch experiments never enter the chart.
     # On merges, diff explicitly against the first parent to resolve new ledger paths.
-    revisions = git('log', '--first-parent', '--format=%H', ref, '--', LEDGERS).splitlines()
+    revisions = git('log', '--first-parent', '--format=%H', ref, '--', *LEDGERS).splitlines()
     require(bool(revisions), 'No mainline frontier ledger found')
     history = [dict(commit_info(sha), closed=closed, label=label) for sha, closed, label in MILESTONES]
     early_remainder = document('79781fc0', EARLY_REMAINDER)
@@ -175,7 +186,7 @@ def build(ref):
     previous_remainder = early_remainder
     latest = None
     for revision in reversed(revisions):
-        changes = git('diff', '--name-only', '--diff-filter=AM', f'{revision}^1', revision, '--', LEDGERS)
+        changes = git('diff', '--name-only', '--diff-filter=AM', f'{revision}^1', revision, '--', *LEDGERS)
         candidates = changes.splitlines()
         if not candidates:
             continue
