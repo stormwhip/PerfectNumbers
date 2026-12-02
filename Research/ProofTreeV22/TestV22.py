@@ -138,6 +138,13 @@ class VerifierTests(unittest.TestCase):
             Run.splice_open_rows(tree, tree.splitlines(), {1:["size"]})
         # At bound 100 the only exponent for known ordinary-capable 7 is 2.
         self.assertFalse(Verify.verify_summary(base, tree, depth_limit=1).proved)
+        for order in ("dfs", "headroom"):
+            selector = Run.OpenQueue(1, order, 100)
+            s = Verify.verify_summary(base, tree, collect_open=False, open_selector=selector)
+            expected = Verify.verify_summary(base, tree)
+            self.assertEqual(selector.chosen(), list(zip(expected.open_lines, expected.open_depths, expected.open_queries)))
+            self.assertEqual(s.open_queries, ())
+            self.assertEqual(s.open_members, expected.open_members)
         with self.assertRaises(ValueError):
             Verify.verify_summary(base, tree, depth_limit=0)
         self.assertEqual(Run.without_lte_supply(["--adaptive", "--lte-supply", "--lte-supply-witness",

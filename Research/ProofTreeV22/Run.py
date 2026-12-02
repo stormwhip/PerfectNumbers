@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
+import heapq
 import json
 import os
 from pathlib import Path
@@ -271,6 +272,35 @@ def splice_open_rows(old, rows, patches):
     return "\n".join(chunks) + "\n"
 
 
+class OpenQueue:
+    """Keep only the selected checked states, not every large inherited ban set."""
+    def __init__(self, limit, order, bound):
+        self.limit, self.order, self.bound = limit, order, bound
+        self.heap = []
+        self.wall = 0.0
+
+    def __call__(self, line, depth, state):
+        if self.limit == 0:
+            return
+        if self.order == "dfs":
+            if len(self.heap) < self.limit:
+                self.heap.append((line, depth, state))
+            return
+        t = perf_counter()
+        raw = _arithmetic(state)
+        entry = (-(self.bound//(raw.x*raw.d)), -line, depth, state)
+        if len(self.heap) < self.limit:
+            heapq.heappush(self.heap, entry)
+        elif entry > self.heap[0]:
+            heapq.heapreplace(self.heap, entry)
+        self.wall += perf_counter()-t
+
+    def chosen(self):
+        if self.order == "dfs":
+            return self.heap
+        return [(-line, depth, state) for _,line,depth,state in sorted(self.heap, reverse=True)]
+
+
 def resume_case(name, seed, args, registry, flags):
     folder = args.output / name
     path = folder / "Tree.txt"
@@ -280,9 +310,11 @@ def resume_case(name, seed, args, registry, flags):
         raise ValueError(f"{name}: existing seed differs from current scope")
     initial_start = perf_counter()
     old = path.read_text(encoding="ascii")
-    summary = verify_summary(seed, old, registry=registry)
-    initial_verify_wall = perf_counter() - initial_start
-    digits = int(seed.splitlines()[1].split()[1])
+    bound, _ = _seed(seed, registry)
+    digits = len(str(bound))-1
+    selection = OpenQueue(args.resume_leaves, args.resume_order, bound)
+    summary = verify_summary(seed, old, registry=registry, collect_open=False, open_selector=selection)
+    initial_verify_wall = perf_counter() - initial_start - selection.wall
     old_digest = sha256(old.encode("ascii")).hexdigest()
     patches = {}
     runs = []
@@ -294,17 +326,10 @@ def resume_case(name, seed, args, registry, flags):
     tree_bytes = sum(len(row) + 1 for row in old_lines)
     tree_members = summary.open_members
     ranking_started = perf_counter()
-    selected = list(zip(summary.open_lines, summary.open_depths, summary.open_queries))
-    if args.resume_order == "headroom":
-        bound = 10**digits
-        def headroom(row):
-            line, _, state = row
-            raw = _arithmetic(state)
-            return bound // (raw.x * raw.d), line
-        selected.sort(key=headroom)
+    selected = selection.chosen()
     resume_start = perf_counter()
-    ranking_wall = resume_start - ranking_started
-    for line, depth, state in selected[:args.resume_leaves]:
+    ranking_wall = selection.wall + resume_start-ranking_started
+    for line, depth, state in selected:
         if args.resume_seconds and perf_counter() - resume_start >= args.resume_seconds:
             break
         child_depth = min(args.depth, MAX_DEPTH - depth)
@@ -343,7 +368,9 @@ def resume_case(name, seed, args, registry, flags):
             skipped.append({"line": line, "resource_limits": ["certificate-bytes"]})
             continue
         projected_members = tree_members + receipt["open_members"] - (1+len(state.exact)+len(state.present)+len(state.ban))
-        if projected_members > MAX_OPEN_STATE_MEMBERS:
+        # Large OPEN trees can still resume with streamed states, but patches
+        # must not grow an already over-limit member count.
+        if projected_members > max(MAX_OPEN_STATE_MEMBERS, tree_members):
             skipped.append({"line": line, "resource_limits": ["open-state-members"]})
             continue
         exceeds = reserve_heavy_leaves(heavy_counts, receipt["operators"])
@@ -358,7 +385,7 @@ def resume_case(name, seed, args, registry, flags):
     new = splice_open_rows(old, old_lines, patches)
     assembly_wall = perf_counter() - assembly_start
     final_start = perf_counter()
-    verified = verify_summary(seed, new, registry=registry) if patches else summary
+    verified = verify_summary(seed, new, registry=registry, collect_open=False) if patches else summary
     final_wall = perf_counter() - final_start
     if patches:
         if verified.open_members != tree_members or len(new) != tree_bytes:

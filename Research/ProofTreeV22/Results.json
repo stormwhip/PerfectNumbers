@@ -49,9 +49,56 @@
     "3x6.next-euler": {
       "class": "exact Euler pairs [census, new, historical, open]",
       "replay": "Euler36Lower.py",
-      "slices": {"102,185": [9, 8, 0, 1], "108,185": [6, 5, 0, 1], "102,189": [7, 5, 0, 2],
-                 "108,189": [5, 4, 0, 1], "102,213": [45, 28, 1, 16], "108,213": [29, 17, 1, 11],
-                 "102,217": [39, 26, 1, 12], "108,217": [27, 18, 1, 8]}
+      "slices": {
+        "102,185": [
+          9,
+          8,
+          0,
+          1
+        ],
+        "108,185": [
+          6,
+          5,
+          0,
+          1
+        ],
+        "102,189": [
+          7,
+          5,
+          0,
+          2
+        ],
+        "108,189": [
+          5,
+          4,
+          0,
+          1
+        ],
+        "102,213": [
+          45,
+          28,
+          1,
+          16
+        ],
+        "108,213": [
+          29,
+          17,
+          1,
+          11
+        ],
+        "102,217": [
+          39,
+          26,
+          1,
+          12
+        ],
+        "108,217": [
+          27,
+          18,
+          1,
+          8
+        ]
+      }
     },
     "11x4.f214": {
       "class": "conditional Euler restriction",
@@ -1785,9 +1832,45 @@
       "nodes": 1,
       "leaves": 1,
       "source_residual_cells_before": 905
+    },
+    {
+      "query": "19x46.q10.f8.h250",
+      "seed": "Q46F8H250Seed.txt",
+      "proof": "Q46F8H250.txt",
+      "proof_sha256": "66bd43af777a640a0bb3c5c85f4a87b06dac78bddaf6c15f063cd15c29db9db0",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 905
+    },
+    {
+      "query": "19x46.q10.f8.h248",
+      "seed": "Q46F8H248Seed.txt",
+      "proof": "Q46F8H248.txt",
+      "proof_sha256": "585242babf3851eae3a25c9b888a17ed92187ae1d5487e258ab9a58979047a81",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 905
+    },
+    {
+      "query": "19x46.q10.f4.h282",
+      "seed": "Q46F4H282Seed.txt",
+      "proof": "Q46F4H282.txt",
+      "proof_sha256": "b4b1d71694434cf98d0b129765540bc3d1ec1ac0c171fff286a9be37598342a4",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 905
+    },
+    {
+      "query": "19x46.q10.f4.h280",
+      "seed": "Q46F4H280Seed.txt",
+      "proof": "Q46F4H280.txt",
+      "proof_sha256": "b03768a95f7aa5025d362c5b43da8a7a6cf35bb2299fc59725ce97a33a8eba15",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 905
     }
   ],
-  "q46_residual_cells_after": 810,
+  "q46_residual_cells_after": 806,
   "proved_high_euler_pairs": [
     {
       "query": "3x6.B2-102.q193.a237",

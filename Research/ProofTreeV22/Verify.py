@@ -1009,12 +1009,15 @@ def _forest(
 def verify_summary(
     seed_text: str, cert_text: str, *, registry: PrimeRegistry | None = None,
     collect_open: bool = True, depth_limit: int = MAX_DEPTH,
+    open_selector=None,
 ) -> Summary:
     """Return independently derived proof status, counts, and open query states.
 
     Raises ValueError for an invalid certificate or unsupported input. An open
     query state inherits the bound from the separately validated seed. Set
     collect_open=False for counts and status without retaining open states.
+    An optional callable (line, depth, state) can receive every checked open
+    state in streaming order; it is a consumer, never a proof predicate.
     """
     if not 0 <= depth_limit <= MAX_DEPTH:
         raise ValueError("invalid root-relative depth cap")
@@ -1043,6 +1046,8 @@ def verify_summary(
         if op == "open" and len(row) == 1:
             open_count += 1
             open_members += 1 + len(state.exact) + len(state.present) + len(state.ban)
+            if open_selector is not None:
+                open_selector(next_row, depth, state)
             if collect_open:
                 if open_members > MAX_OPEN_STATE_MEMBERS:
                     raise ValueError("open query listing exceeds resource cap; replay without collecting open states")
