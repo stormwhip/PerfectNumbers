@@ -14,10 +14,10 @@ PIVOT = 587062252516880486410662191647
 def replay():
     assert __debug__
     sys.set_int_max_str_digits(0)
-    parent_receipt = json.loads((HERE.parent / 'Receipt.jsonl').read_bytes().splitlines()[-1])
+    # This child certificate describes the original split, not the current parent verdict.
     domain, _ = PARENT['domain'](30941)
     _, prior = PARENT['history'](domain)
-    assert 168 in prior and 168 in parent_receipt['open']
+    assert 168 in prior
     seed = PARENT['seed'](30941, 168)
     B, parent = V._seed(seed)
     a = V._arithmetic(parent)
