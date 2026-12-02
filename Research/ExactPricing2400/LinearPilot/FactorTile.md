@@ -1,0 +1,13 @@
+# One exact repeated-multiplicity lattice tile
+
+This is a **finite diagnostic subcell** of the `(269,11,2)` supplier, not another grid coordinate or cutoff theorem. It excludes every integer `r≡1 mod 538` for which `r^11 | A=Φ269(31)/3229` in the interval `[59948425031894101481155956305342, 59948425031894111481155956305341]`.
+
+Write `r=a+538x` with `a` the least representative in the interval and `0≤x≤X=18,587,360,594,794`. Let `f=x+a/538` modulo `A`; the denominator is inverted exactly modulo `A`. If `r^11 | A`, then `f(x)^11≡0 mod r^11`; it would be invalid to use the degree-one `f` as vanishing modulo `r^11`. For auxiliary power `m=1`, dimension `n=20`, the triangular basis rows are `x^u A^(m−j) f^(11j)`, with `j=min(m,⌊k/11⌋)` and `u=k−11j` at row `k`; reduce the coefficients of the last factor modulo `A^j` before scaling `x→Xx`. That reduction changes only a multiple of `A^m`, hence preserves vanishing modulo `r^(11m)`. The determinant is `A^(11m(m+1)/2) X^(n(n−1)/2)`. Before LLL, the verifier checks the integer inequality `n^(2n)·2^(n(n−1))·det^4 < (r_min^(11m))^(4n)`.
+
+Discovery takes approximately 63 seconds in exact SymPy LLL. The [certificate](FactorTileCertificate.json) records basis weights; the [cold verifier](FactorTile.py) recomputes their exact integer combination without importing SymPy or performing another reduction. The scaled polynomial is nonzero, has all 20 coefficients nonzero, and has L1 norm of 1,143 bits, below the 1,162-bit bound `r_min^11`. A hypothetical divisor therefore gives an integer root, not just a modular one. The [frozen exact integer-root routine](../../CHGN2400/Verify.py#L84-L116) square-free reduces, takes every root modulo an admissible prime, follows every simple Hensel path until the lifted modulus is wider than the interval, and tests integer roots exactly. No integer roots are found in this tile.
+
+For perspective, at the weakest `r_min` in the full `Q=10^572` c11 supplier interval, the exact determinant inequality first passes at dimensions 68, 89 and 124 for tile widths `10^26`, `10^27` and `10^28` in the scanned integer parameter range. Those dimensions have not been timed or used to cover the entire interval. Pure SymPy LLL on many such tiles is not currently a practical replacement for the compiled CRT replay.
+
+```sh
+python -I -S -B -X int_max_str_digits=0 Research/ExactPricing2400/LinearPilot/FactorTile.py
+```
