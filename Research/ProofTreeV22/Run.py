@@ -1,0 +1,260 @@
+"""Bounded search, independent cold replay, and append-only exact-tree resume.
+
+Run on Linux/WSL. Each engine invocation uses one worker; --workers bounds
+concurrent independent seeds/leaf tasks, never more than twelve.
+"""
+from __future__ import annotations
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from time import perf_counter, process_time
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from BigPrime import load_registry
+from Frontier import BASE, open_queries
+from Verify import MAX_DEPTH, _seed, verify_summary
+
+
+def atomic(path, text):
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(text, encoding="ascii", newline="\n")
+    os.replace(tmp, path)
+
+
+def seed_text(digits, state):
+    return "\n".join(["V22SEED1", f"bound {digits}",
+                      *(f"exact {p} {e}" for p, e in state.exact),
+                      *(f"present {p}" for p in sorted(state.present)),
+                      *(f"ban {p}" for p in sorted(state.ban))]) + "\n"
+
+
+def metrics(summary):
+    return {"status": "PROVED" if summary.proved else "OPEN", "closed_leaves": summary.closed_leaves,
+            "open_leaves": summary.open_leaves, "operators": summary.operators}
+
+
+def config_flags(args):
+    result = ["--nodes", str(args.nodes), "--seconds", str(args.seconds), "--trial", str(args.trial),
+              "--road", str(args.road)]
+    if args.mode == "baseline":
+        result.append("--baseline")
+    if args.mode in ("price", "all"):
+        result.append("--price")
+    if args.mode in ("knapsack", "all"):
+        result += ["--knapsack", str(args.knapsack)]
+    if args.mode in ("supply", "all"):
+        result.append("--supply")
+    if args.mode in ("forest", "all"):
+        result += ["--forest", str(args.forest)]
+    if args.adaptive:
+        result.append("--adaptive")
+    if args.propagate:
+        result.append("--propagate")
+    if args.blocks:
+        result.append("--blocks")
+    if args.hints:
+        result += ["--hints", str(args.hints.resolve())]
+    if args.registry:
+        result += ["--prime-candidates", str((args.output / "prime-candidates.txt").resolve())]
+    return result
+
+
+def parse_stats(stdout, prefix):
+    all_lines = [line for line in stdout.splitlines() if line.startswith(prefix + " ")]
+    if len(all_lines) != 1:
+        raise ValueError(f"engine did not emit exactly one {prefix} line: {stdout[-1000:]}")
+    result = {}
+    for field in all_lines[0].split()[1:]:
+        k, v = field.split("=", 1)
+        result[k] = int(v) if v.isdecimal() else v
+    return result
+
+
+def measured(command, timing_file, timeout, *, limit_cpu):
+    env = {**os.environ, "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}
+    # GNU time accounts only this child, unlike RUSAGE_CHILDREN with parallel jobs.
+    full = ["/usr/bin/time", "-f", "%U %S %M %e", "-o", str(timing_file), *command]
+    if limit_cpu:
+        full = ["timeout", "--signal=TERM", "--kill-after=3", str(timeout), *full]
+    started = perf_counter()
+    try:
+        run = subprocess.run(full, env=env, capture_output=True, text=True, encoding="utf-8",
+                             errors="replace", timeout=timeout + 8 if timeout else None)
+    except subprocess.TimeoutExpired:
+        return {"rc": 124, "wall_s": perf_counter() - started, "stdout": "", "stderr": "driver timeout"}
+    value = {"rc": run.returncode, "wall_s": perf_counter() - started,
+             "stdout": run.stdout, "stderr": run.stderr}
+    if timing_file.exists():
+        tokens = timing_file.read_text(encoding="utf-8", errors="replace").splitlines()[-1:]
+        if tokens and len(tokens[0].split()) == 4:
+            try:
+                user, system, rss, wall = map(float, tokens[0].split())
+                value.update(cpu_s=user + system, peak_kib=int(rss), measured_wall_s=wall)
+            except ValueError:
+                pass
+    return value
+
+
+def run_case(name, seed, args, registry, flags, *, depth=None, folder=None):
+    folder = folder or args.output / name
+    folder.mkdir(parents=True, exist_ok=True)
+    seed_path = folder / "Seed.txt"
+    cert_path = folder / "Tree.txt"
+    candidate = folder / "Candidate.txt"
+    if seed_path.exists() and seed_path.read_text(encoding="ascii") != seed:
+        raise ValueError(f"seed mismatch in existing output folder: {folder}")
+    atomic(seed_path, seed)
+    signature = {"engine_sha256": args.engine_sha256, "options": [*flags, "--depth", str(args.depth if depth is None else depth)],
+                 "hints_sha256": args.hints_sha256, "registry_sha256": args.registry_sha256}
+    if cert_path.exists():
+        receipt = json.loads((folder / "Receipt.json").read_text(encoding="ascii"))
+        if receipt.get("configuration") != signature:
+            raise ValueError(f"existing tree has a different search configuration: {folder}; use a fresh output folder or --resume-leaves")
+        cert = cert_path.read_text(encoding="ascii")
+        summary = verify_summary(seed, cert, registry=registry, collect_open=False)
+        return {**receipt, "id": name, "reused": True, "certificate_bytes": len(cert), **metrics(summary)}
+    run = measured([str(args.engine), str(seed_path), str(candidate), *flags, "--depth",
+                    str(args.depth if depth is None else depth)], folder / "Timing.txt",
+                   args.seconds + 15 if args.seconds else 0, limit_cpu=bool(args.seconds))
+    if run["rc"] not in (0, 3):
+        if run["rc"] == 124:
+            # An interrupted preorder stream is not a replayable certificate.
+            cert = "V22CERT1\nopen\n"
+            run["forced_open_after_timeout"] = True
+        else:
+            raise ValueError(f"{name}: engine exit {run['rc']}: {run['stderr'][-1000:]}")
+    else:
+        cert = candidate.read_text(encoding="ascii")
+        run["search"] = parse_stats(run["stdout"], "V22_RESULT")
+    start = perf_counter()
+    cpu = process_time()
+    summary = verify_summary(seed, cert, registry=registry, collect_open=False)
+    # process_time includes other verification threads when workers>1; report
+    # verifier wall instead of attributing unrelated CPU time in that case.
+    run["verify_wall_s"] = perf_counter() - start
+    if args.workers == 1:
+        run["verify_cpu_s"] = process_time() - cpu
+    run.update(id=name, configuration=signature, certificate_bytes=len(cert.encode("ascii")), **metrics(summary))
+    if not run.get("forced_open_after_timeout") and (run["rc"] == 0) != summary.proved:
+        raise ValueError(f"{name}: C++/checker status mismatch")
+    atomic(cert_path, cert)
+    atomic(folder / "Receipt.json", json.dumps(run, indent=2, sort_keys=True) + "\n")
+    return run
+
+
+def resume_case(name, seed, args, registry, flags):
+    folder = args.output / name
+    path = folder / "Tree.txt"
+    if not path.exists():
+        raise ValueError(f"{name}: no existing verified tree to resume")
+    if (folder / "Seed.txt").read_text(encoding="ascii") != seed:
+        raise ValueError(f"{name}: existing seed differs from current scope")
+    old = path.read_text(encoding="ascii")
+    summary = verify_summary(seed, old, registry=registry)
+    digits = int(seed.splitlines()[1].split()[1])
+    old_digest = sha256(old.encode("ascii")).hexdigest()
+    patches = {}
+    runs = []
+    for line, depth, state in list(zip(summary.open_lines, summary.open_depths, summary.open_queries))[:args.resume_leaves]:
+        sub = folder / "Resume" / old_digest[:16] / str(line)
+        text = seed_text(digits, state)
+        receipt = run_case(f"{name}:{line}", text, args, registry, flags,
+                           depth=min(args.depth, MAX_DEPTH - depth), folder=sub)
+        runs.append(receipt)
+        patches[line] = (sub / "Tree.txt").read_text(encoding="ascii").splitlines()[1:]
+    tree_lines = old.splitlines()
+    for line, repl in sorted(patches.items(), reverse=True):
+        if tree_lines[line].split() != ["open"]:
+            raise ValueError("verifier identified an inconsistent leaf offset")
+        tree_lines[line:line+1] = repl
+    new = "\n".join(tree_lines) + "\n"
+    verified = verify_summary(seed, new, registry=registry)
+    if new != old:
+        atomic(folder / f"Tree-{old_digest[:16]}.txt", old)
+        atomic(path, new)
+    result = {"id": name, "previous": metrics(summary), "resumed": len(patches),
+              "runs": runs, "certificate_bytes": len(new.encode("ascii")), **metrics(verified)}
+    atomic(folder / "ResumeReceipt.json", json.dumps(result, indent=2, sort_keys=True) + "\n")
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--engine", required=True, type=Path)
+    parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--mode", choices=["baseline", "basic", "price", "knapsack", "forest", "supply", "all"], default="basic")
+    parser.add_argument("--nodes", type=int, default=20000)
+    parser.add_argument("--seconds", type=int, default=5)
+    parser.add_argument("--depth", type=int, default=20)
+    parser.add_argument("--trial", type=int, default=1000)
+    parser.add_argument("--road", type=int, default=10000)
+    parser.add_argument("--knapsack", type=int, default=10000)
+    parser.add_argument("--forest", type=int, default=8)
+    parser.add_argument("--adaptive", action="store_true")
+    parser.add_argument("--propagate", action="store_true")
+    parser.add_argument("--blocks", action="store_true")
+    parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--hints", type=Path)
+    parser.add_argument("--registry", type=Path)
+    parser.add_argument("--legacy", type=Path, help="also run diagnostic V21 with this prepared data directory")
+    parser.add_argument("--resume-leaves", type=int, default=0)
+    parser.add_argument("ids", nargs="+")
+    args = parser.parse_args()
+    if not 1 <= args.workers <= 12 or not 0 <= args.depth <= MAX_DEPTH or args.resume_leaves < 0:
+        parser.error("invalid worker, depth or resume limit")
+    if args.legacy and args.seconds <= 0:
+        parser.error("a positive --seconds budget is required for V21")
+    if len(set(args.ids)) != len(args.ids):
+        parser.error("duplicate query ID")
+    args.engine = args.engine.resolve()
+    args.engine_sha256 = sha256(args.engine.read_bytes()).hexdigest()
+    args.hints_sha256 = sha256(args.hints.read_bytes()).hexdigest() if args.hints else None
+    args.registry_sha256 = sha256(args.registry.read_bytes()).hexdigest() if args.registry else None
+    args.output = args.output.resolve()
+    args.output.mkdir(parents=True, exist_ok=True)
+    registry = load_registry(args.registry) if args.registry else None
+    if registry:
+        atomic(args.output / "prime-candidates.txt", "".join(f"{p}\n" for p in sorted(registry.subjects)))
+    queries = open_queries()
+    if set(args.ids) - queries.keys():
+        parser.error("unknown, stale or excluded research query")
+    flags = config_flags(args)
+
+    def task(name):
+        seed = queries[name].seed(registry=registry)
+        _seed(seed, registry=registry)
+        run = (resume_case if args.resume_leaves else run_case)(name, seed, args, registry, flags)
+        if args.legacy:
+            folder = args.output / name
+            legacy_dir = args.legacy.resolve()
+            old = measured([str(legacy_dir / "LegacyProbe"), str(folder / "Seed.txt"), str(legacy_dir), "--no-prefix-lp"],
+                           folder / "LegacyTiming.txt", args.seconds, limit_cpu=True)
+            if old["rc"] in (0, 3):
+                old["search"] = parse_stats(old["stdout"], "V21_PROBE")
+            old["verified_exclusions"] = 0  # No independent proof object from V21.
+            run["legacy"] = old
+        run["query"] = {"key": queries[name].key, "shards": queries[name].shards, "scope": queries[name].scope,
+                        "source": queries[name].source, "note": queries[name].note}
+        return run
+
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        runs = list(pool.map(task, args.ids))
+    report = {"baseline": BASE, "mode": args.mode, "budget": {"nodes": args.nodes, "seconds": args.seconds,
+              "depth": args.depth, "workers": args.workers, "trial": args.trial, "road": args.road}, "runs": runs}
+    atomic(args.output / "Runs.json", json.dumps(report, indent=2, sort_keys=True) + "\n")
+    for run in runs:
+        print(run["id"], run["status"], "closed leaves", run["closed_leaves"], "open leaves", run["open_leaves"])
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, OSError) as exc:
+        raise SystemExit(str(exc)) from None

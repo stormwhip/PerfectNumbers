@@ -1,0 +1,62 @@
+# Benchmarks
+
+The frozen base is `c79c37c21dc996ef141868e64eb5f110ba3c55bb`. We measure separately (1) closed input scopes, (2) replayed descendant obligations, and (3) roadblock candidate-set size. The second count is not a comparable number of excluded integers: two strategies may partition a domain differently. No performance claim rests on node count or a rounded floor.
+
+## Bounded search ablation
+
+Nine identical exact seeds: `(7,12)` cells `42-2-38.h1`, `42-2-8.h166`, `42-2-6.h166`; `(11,4):f228`; `(13,4):f156`; `(3,6):B2-150`; `(3,12):A`; `(31,268):f102`; `(19,46):q10.f2.h10`. See the pinned scopes in the [frontier adapter](Frontier.py). All runs had up to 8000 nodes, 18 levels, 3 seconds per query, trial 1000, road cap 10000, and the same local small factor-hint file and replayed q46 ECPP registry. Each query was single-threaded, two independent queries at a time, WSL2 GCC/GMP, priority `nice -n 10` or `12`. GNU time reports per-process CPU rounded to hundredths and peak RSS; replay column sums per-query wall, not additional search CPU.
+
+| Mode | Proved input scopes | Search CPU (s) | Nodes | Open leaves | Max RSS (KiB) | Certificates (bytes total) | Python replay (s wall sum) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Factor chain only | 0/9 | 0.78 | 24,181 | 5,307 | 5,240 | 134,458 | 2.50 |
+| Rational recursive road | 0/9 | 1.69 | 48,178 | 10,794 | 5,248 | 286,450 | 4.64 |
+| Road + zero-edge price | 0/9 | 2.38 | 48,112 | 10,655 | 5,492 | 288,480 | 4.74 |
+| Road + forest | 0/9 | 3.01 | 48,088 | 10,584 | 5,512 | 307,497 | 3.49 |
+| Road + fractional knapsack | 0/9 | 1.84 | 48,178 | 10,618 | 12,880 | 286,835 | 5.28 |
+| Road + valuation supply | 0/9 | 1.54 | 48,178 | 10,795 | 5,240 | 286,454 | 4.30 |
+| All of the above | 0/9 | 4.28 | 48,089 | 10,339 | 13,384 | 298,674 | 4.03 |
+
+All trees were accepted as *incomplete* by the independent verifier. The all-mode trees include 152 `price`, 96 `forest`, five `knapsack`, and 68 `supply` nodes. The first two are terminal exclusions, the latter can be first-present splits. Hint-hit counts are discovery divisibility hits, not validated prunes. Aggregating independent incumbent trees does not prove any additional projection.
+
+To repeat, first build the executable as in the [readme](Readme.md) and prepare the [legacy data](LegacyData.py) and q46 registry. Then in WSL or Linux:
+
+```sh
+python3 -I -S -B Research/ProofTreeV22/LegacyData.py .v22-local/legacy
+for m in baseline basic price forest knapsack supply all; do
+  nice -n 10 python3 -I -S -B Research/ProofTreeV22/Run.py \
+    --engine .v22-local/ProofTreeV22 --output ".v22-local/bench-$m" --mode "$m" \
+    --nodes 8000 --seconds 3 --depth 18 --workers 2 \
+    --hints .v22-local/legacy/common-hints.txt --registry .v22-local/q46.json \
+    7x12.new7.42-2-38.h1 7x12.new7.42-2-8.h166 7x12.new7.42-2-6.h166 \
+    11x4.f228 13x4.f156 3x6.B2-150 3x12.A 31x268.f102 19x46.q10.f2.h10
+done
+```
+
+## V21 diagnostic comparator
+
+The [adapter](LegacyProbe.cpp) calls the original V21 search on the same exact seed. Initialization computes its exact prefix; descendant selection and arithmetic are unchanged. It disables the nonportable 256-mask prefix LP dataset and uses the same small local hint corpus, indexed for the seed rows, plus V21's original deterministic primorial builder. It uses the same 3-second wall limit but cannot honor V22's node or depth limits; V21 counts component branches, V22 counts preorder nodes. This is not the full historical V21 database configuration. V21 does not write replayable proof objects; its raw closed status is never added to the proved count.
+
+| Seed | V21 diagnostic | V21 CPU / branch nodes where available | V22 all, independently replayed |
+|---|---|---|---|
+| `(7,12):42-2-38.h1` | Open | 0.52 s / 1,466 | Open, 5,680 closed descendant leaves |
+| `(7,12):42-2-8.h166` | Legacy closed, unverified | 0.03 s | Open at uniform settings; closed under staged trial settings |
+| `(7,12):42-2-6.h166` | Legacy closed, unverified | 0.04 s | Open at uniform settings; closed under staged trial settings |
+| `(11,4):f228`, `(31,268):f102`, `(19,46):q10.f2.h10` | 3 s timeout each | — | Open for each |
+| `(13,4):f156`, `(3,6):B2-150`, `(3,12):A` | Open | 0.24, 0.24, 0.14 s | Open for each |
+
+Use `--legacy .v22-local/legacy` on the above `all` run. These data do **not** show a verified speedup relative to full V21.
+
+## Certified roadblock candidate reductions
+
+[CompareRoad](CompareRoad.py) rebuilds the exact seed, computes the complement directly, verifies its strict inequality, and replays every resulting **open** child in first-present order. At trial 20,000 and finite knapsack limit 5,000:
+
+| State | Count cutoff / candidates | Directed knapsack cutoff / candidates |
+|---|---:|---:|
+| [Ochem–Rao Figure 1](https://www.lirmm.fr/~ochem/opn/), `127^192`, `B=10^1500` | 218 / 45 | 30 / 9 |
+| Canonical `(31,268)`, `3229^102` exact, `B=10^2400` | 280 / 54 | 38 / 7 |
+
+These independently certified counts do not reproduce the attachment's `45→7` and `53→4` under identical premises; V22 uses a narrower certified trial horizon and does not remove the ordinary item for the selected Euler proxy. These are strong reductions of a certified candidate set, not claims that either state is excluded. No fairness claim compares these numbers against V21's floating cutoff as if both were independently verified.
+
+## Actual exclusions beyond the bounded ablation
+
+The `(7,12)` exact cells `42-2-8.h166`, `42-2-6.h166`, and `42-2-2.h166` were in the frozen 711-cell newly expanded residual table. Staged higher trial limits and stronger cuts closed all three. The first admits a 32-node / 471-byte proof including a real shared forest; without forest a 36-node proof closes the same cell after trial 20,000. The second has a 480-node proof: its last leaf fixes Euler `17` and has an anonymous nonsquare residual, with `⌊B/(XD)⌋=129241`. Trial through 200,000 proves its least odd-multiplicity factor exceeds that budget. The third has a 2,088-node proof; five residual leaves close via coprime cyclotomic blocks and the final one via exact root pricing at 3500201 (ordinary exponent 2 overfills the fixed `13^1`, exponent 4 emits the banned 5, exponent ≥6 already overspends the size budget). The [check](Recheck.py) ran in about 0.02, 0.51, and 3.98 seconds in WSL respectively, checks the exact scopes and digests, and reports a 711→708 local projection. No full parent, first fiber, key, or shard is closed.

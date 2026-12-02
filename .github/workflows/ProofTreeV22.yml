@@ -1,0 +1,27 @@
+name: ProofTreeV22 replay
+on:
+  pull_request:
+    paths:
+      - 'Sources/Cpp/ProofTreeV22.cpp'
+      - 'Sources/Cpp/V22*.hpp'
+      - 'Research/ProofTreeV22/**'
+      - '.github/workflows/ProofTreeV22.yml'
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build GMP engine
+        run: |
+          sudo apt-get install -y libgmp-dev
+          mkdir -p .v22-local
+          g++ -std=c++20 -O2 -Wall -Wextra Sources/Cpp/ProofTreeV22.cpp -lgmpxx -lgmp -o .v22-local/ProofTreeV22
+      - name: Verify test cases and engine differential
+        run: python3 -I -S -B Research/ProofTreeV22/TestV22.py --engine .v22-local/ProofTreeV22
+      - name: Cold replay the exact residual exclusions
+        run: python3 -I -S -B Research/ProofTreeV22/Recheck.py

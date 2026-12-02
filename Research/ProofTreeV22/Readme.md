@@ -1,0 +1,62 @@
+# ProofTreeV22
+
+V22 searches exact odd-perfect-number states and writes a proof tree that a separate Python checker can replay. The checker either proves that the supplied domain contains no odd perfect `N ≤ 10^digits`, reports an incomplete tree as `OPEN`, or rejects it as invalid. An `OPEN` result says nothing about existence. Restricted domains do not close their parents by themselves.
+
+The first delivery proves three new exact conditional cells of `(7,12)`. See [results](Results.json), [proof rules](Proof.md), and [benchmarks](Benchmark.md). The pinned primary ledger is [the December 2 frontier](../../StudyDec02/OpenFrontier.json). No first fiber, full key, or shard is closed by these three cells.
+
+## Build and replay
+
+From the repository root on Linux or WSL (C++20, GMP development headers, Python 3.10+):
+
+```sh
+mkdir -p .v22-local
+c++ -std=c++20 -O2 -Wall -Wextra Sources/Cpp/ProofTreeV22.cpp \
+    -lgmpxx -lgmp -o .v22-local/ProofTreeV22
+python3 -I -S -B Research/ProofTreeV22/TestV22.py --engine .v22-local/ProofTreeV22
+python3 -I -S -B Research/ProofTreeV22/Recheck.py
+```
+
+A short reproducible search on the now-proved `h=166` cell:
+
+```sh
+python3 -I -S -B Research/ProofTreeV22/Frontier.py seed 7x12.new7.42-2-8.h166 \
+    > .v22-local/seed.txt
+.v22-local/ProofTreeV22 .v22-local/seed.txt .v22-local/tree.txt \
+    --nodes 12000 --depth 9 --seconds 3 --trial 20000 --road 200 \
+    --price --forest 24 --knapsack 2500 --supply
+python3 -I -S -B Research/ProofTreeV22/Verify.py \
+    .v22-local/seed.txt .v22-local/tree.txt
+```
+
+The search's exit code `0` means only its own tree is closed, `3` means it left open work, and `2` denotes invalid input or IO failure. Independently check the output in either case. The verifier prints `PROVED` or `OPEN` (valid result, exit `0`), or `INVALID` (exit `1`). Add `--summary` for exact open obligations and file offsets. On Windows PowerShell 5, avoid native `>` for ASCII seed or JSON outputs; pipe to `Set-Content -Encoding ascii` or use WSL.
+
+## Queue and resume
+
+- List eligible work: `python3 -I -S -B Research/ProofTreeV22/Frontier.py list --supported --prefix 7x12`.
+- Run a bounded set with the independent replay driver. Start with `--workers 2`, `--nodes 20000`, `--seconds 5`, `--trial 20000`, `--depth 20`, `--mode all`; lower worker count when the machine is busy. Raise trial to `200000` only for near-bound anonymous gaps. The driver has a hard 12-worker ceiling; C++ search uses one thread per query.
+
+```sh
+python3 -I -S -B Research/ProofTreeV22/Run.py \
+    --engine .v22-local/ProofTreeV22 --output .v22-local/run --mode all \
+    --workers 2 --nodes 20000 --seconds 5 --trial 20000 \
+    7x12.new7.42-2-6.h166 11x4.f228
+# Use the same output and ID, optionally adjusting search options, to resume:
+python3 -I -S -B Research/ProofTreeV22/Run.py \
+    --engine .v22-local/ProofTreeV22 --output .v22-local/run --mode all \
+    --nodes 30000 --seconds 5 --trial 200000 --resume-leaves 10 \
+    7x12.new7.42-2-6.h166
+```
+
+The driver derives leaf hypotheses from the old proof's checked tree, replays each replacement separately, and rechecks the entire spliced tree against the original seed before publishing it. Existing certificates are reused only for the same exact seed. An interrupted partial preorder stream is not imported. Forest hints are data, not proofs; use [FactorIndex](FactorIndex.py) for the exact sigma factor dependency index or [Harvest](Harvest.py) for selected verified historical hints. Generated files live in `.v22-local` (ignored by Git).
+
+For `(19,46):q^10`, the first pivot is larger than 64 bits. Use the pinned historical chain, verified both on export and on load:
+
+```sh
+python3 -I -S -B Research/ProofTreeV22/BigPrime.py --historical-q46 \
+    Research/Night2400/C11/DeepLeaves.json.gz --emit-registry > .v22-local/q46.json
+python3 -I -S -B Research/ProofTreeV22/Run.py \
+    --engine .v22-local/ProofTreeV22 --output .v22-local/q46-run \
+    --registry .v22-local/q46.json --mode all 19x46.q10.f2.h10
+```
+
+`--prime-candidates` is a search-side allowlist only. Any large prime claimed by a cert is rejected unless an independent offline registry actually proves it. Never pass probable-prime labels as registry evidence. Relative to V21, V22 keeps the GMP factor-chain/roadblock design and node-partition strategy, but replaces the proof-facing floating-point decisions and representative exponent shortcuts with a checked exact-exponent tree. The original V21 and its historical data stay unchanged.

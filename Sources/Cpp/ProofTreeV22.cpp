@@ -1,0 +1,834 @@
+// V22 exact-exponent search. The emitted tree is not a proof until replayed
+// by the independent checker against the original seed.
+#include "V22Blocks.hpp"
+#include "V22Forest.hpp"
+#include "V22Knapsack.hpp"
+#include "V22Pricing.hpp"
+#include "V22Supply.hpp"
+
+#include <gmpxx.h>
+
+#include <algorithm>
+#include <chrono>
+#include <cstdint>
+#include <filesystem>
+#include <fstream>
+#include <iostream>
+#include <limits>
+#include <map>
+#include <set>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <utility>
+#include <vector>
+
+namespace {
+using U64 = std::uint64_t;
+using Count = unsigned long; // GMP exponent/valuation type (also on LLP64).
+constexpr unsigned MaxDigits = 2400;
+constexpr unsigned MaxSeedExponent = 6000;
+constexpr unsigned MaxSieve = 200000;
+constexpr unsigned MaxDepth = 256;
+constexpr U64 MaxNodes = 1000000;
+
+bool canonical_decimal(const std::string& s) {
+    return !s.empty() && (s.size() == 1 || s[0] != '0') &&
+           s.find_first_not_of("0123456789") == std::string::npos;
+}
+
+U64 number(const std::string& s, U64 max, const char* what) {
+    if (!canonical_decimal(s)) throw std::runtime_error(std::string("invalid ") + what);
+    U64 n = 0;
+    for (char ch : s) {
+        const auto digit = static_cast<unsigned>(ch - '0');
+        if (n > max / 10 || (n == max / 10 && digit > max % 10))
+            throw std::runtime_error(std::string(what) + " exceeds supported range");
+        n = 10 * n + digit;
+    }
+    return n;
+}
+
+U64 powmod(U64 a, U64 n, U64 m) {
+    U64 b = 1;
+    while (n) {
+        if (n & 1) b = static_cast<__uint128_t>(b) * a % m;
+        a = static_cast<__uint128_t>(a) * a % m;
+        n >>= 1;
+    }
+    return b;
+}
+
+bool prime64(U64 n) {
+    if (n < 2) return false;
+    for (U64 p : {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37})
+        if (n % p == 0) return n == p;
+    U64 d = n - 1;
+    unsigned s = 0;
+    while (!(d & 1)) { d >>= 1; ++s; }
+    // Deterministic Miller–Rabin basis for the entire uint64 range.
+    for (U64 a : {2ULL, 325ULL, 9375ULL, 28178ULL, 450775ULL, 9780504ULL, 1795265022ULL}) {
+        if (a % n == 0) continue;
+        U64 x = powmod(a % n, d, n);
+        if (x == 1 || x == n - 1) continue;
+        bool passed = false;
+        for (unsigned i = 1; i < s; ++i) {
+            x = static_cast<__uint128_t>(x) * x % n;
+            if (x == n - 1) { passed = true; break; }
+        }
+        if (!passed) return false;
+    }
+    return true;
+}
+
+constexpr char MaxU64Text[] = "18446744073709551615";
+constexpr unsigned MaxPrimeBits = 8192;
+constexpr unsigned MaxPrimeText = 2467; // ceil(8192*log10(2))
+
+bool large_decimal(const std::string& s) {
+    return s.size() > 20 || (s.size() == 20 && s > MaxU64Text);
+}
+
+mpz_class bounded_large(const std::string& s) {
+    if (s.size() > MaxPrimeText) throw std::runtime_error("prime candidate exceeds supported range");
+    mpz_class p(s);
+    if (mpz_sizeinbase(p.get_mpz_t(), 2) > MaxPrimeBits || !mpz_odd_p(p.get_mpz_t()))
+        throw std::runtime_error("invalid large odd prime candidate");
+    return p;
+}
+
+using PrimeCandidates = std::set<mpz_class>;
+
+// This is only a search allowlist. Neither membership nor the engine's
+// output implies primality. The external checker must validate the registry.
+PrimeCandidates read_prime_candidates(const std::string& path) {
+    if (path.empty()) return {};
+    std::ifstream in(path);
+    if (!in) throw std::runtime_error("cannot open prime candidates");
+    PrimeCandidates approved;
+    std::string line;
+    unsigned rows = 0;
+    while (std::getline(in, line)) {
+        if (!line.empty() && line.back() == '\r') line.pop_back();
+        if (++rows > 2048 || !canonical_decimal(line) || !large_decimal(line) ||
+            !approved.insert(bounded_large(line)).second)
+            throw std::runtime_error("invalid or duplicate large prime candidate");
+    }
+    if (in.bad()) throw std::runtime_error("cannot read prime candidates");
+    return approved;
+}
+
+mpz_class prime_token(const std::string& s, const PrimeCandidates& candidates) {
+    if (!canonical_decimal(s)) throw std::runtime_error("invalid prime token");
+    if (large_decimal(s)) {
+        mpz_class p = bounded_large(s);
+        if (!candidates.count(p)) throw std::runtime_error("large prime missing from search allowlist");
+        return p;
+    }
+    const U64 p = number(s, std::numeric_limits<U64>::max(), "prime");
+    if (p <= 2 || !prime64(p)) throw std::runtime_error("expected a certified odd prime: " + s);
+    return mpz_class(s);
+}
+
+bool fits_u64(const mpz_class& n, U64& out) {
+    if (n < 0 || mpz_sizeinbase(n.get_mpz_t(), 2) > 64) return false;
+    out = 0;
+    mpz_export(&out, nullptr, 1, sizeof(out), 0, 0, n.get_mpz_t());
+    return true;
+}
+
+mpz_class power(const mpz_class& base, Count e) {
+    mpz_class out;
+    mpz_pow_ui(out.get_mpz_t(), base.get_mpz_t(), e);
+    return out;
+}
+
+mpz_class sigma(const mpz_class& p, Count e) {
+    return (power(p, e + 1) - 1) / (p - 1);
+}
+
+bool divides(const mpz_class& p, const mpz_class& n) {
+    return mpz_divisible_p(n.get_mpz_t(), p.get_mpz_t()) != 0;
+}
+
+Count remove_all(mpz_class& n, const mpz_class& p) {
+    return mpz_remove(n.get_mpz_t(), n.get_mpz_t(), p.get_mpz_t());
+}
+
+Count floorlog(const mpz_class& n, const mpz_class& base) {
+    if (n < base) return 0;
+    const Count n_bits = mpz_sizeinbase(n.get_mpz_t(), 2);
+    const Count min_base_bits = mpz_sizeinbase(base.get_mpz_t(), 2) - 1;
+    Count low = 1, high = (n_bits - 1) / min_base_bits;
+    while (low < high) {
+        const Count mid = low + (high - low + 1) / 2;
+        if (power(base, mid) <= n) low = mid; else high = mid - 1;
+    }
+    return low;
+}
+
+struct State {
+    std::map<mpz_class, Count> exact;
+    std::set<mpz_class> present, ban;
+    bool euler = false;
+    mpz_class x = 1, sx = 1;
+
+    void select(const mpz_class& p, Count e) {
+        exact.emplace(p, e);
+        present.erase(p);
+        if (e % 2) euler = true;
+        x *= power(p, e);
+        sx *= sigma(p, e);
+    }
+};
+
+struct Seed { State state; mpz_class bound; };
+
+Seed read_seed(std::istream& in, const PrimeCandidates& candidates) {
+    std::string line;
+    if (!std::getline(in, line)) throw std::runtime_error("empty seed");
+    if (!line.empty() && line.back() == '\r') line.pop_back();
+    if (line != "V22SEED1") throw std::runtime_error("expected V22SEED1");
+    Seed seed;
+    unsigned digits = 0, directives = 0;
+    while (std::getline(in, line)) {
+        if (++directives > 2048 || line.size() > 4096) throw std::runtime_error("seed exceeds resource limit");
+        if (!line.empty() && line.back() == '\r') line.pop_back();
+        for (unsigned char ch : line)
+            if ((ch < 32 && ch != '\t') || ch > 126) throw std::runtime_error("invalid seed character");
+        std::istringstream row(line);
+        std::string rule, a, b, extra;
+        if (!(row >> rule >> a)) throw std::runtime_error("expected a seed directive and argument");
+        if (digits == 0 && rule != "bound") throw std::runtime_error("bound must be first");
+        if (rule == "bound") {
+            if (digits != 0) throw std::runtime_error("duplicate bound");
+            digits = static_cast<unsigned>(number(a, MaxDigits, "bound"));
+            if (digits == 0) throw std::runtime_error("bound must be positive");
+        } else if (rule == "exact") {
+            if (!(row >> b)) throw std::runtime_error("expected exact prime and exponent");
+            const mpz_class p = prime_token(a, candidates);
+            const auto e = static_cast<Count>(number(b, MaxSeedExponent, "exponent"));
+            if (e == 0 || seed.state.exact.size() >= 64 || seed.state.exact.count(p) ||
+                (e % 2 && (seed.state.euler || e % 4 != 1 || mpz_fdiv_ui(p.get_mpz_t(), 4) != 1)))
+                throw std::runtime_error("illegal exact branch: " + a + " " + b);
+            // Defer constructing the products until the complete seed is checked.
+            seed.state.exact.emplace(p, e);
+            if (e % 2) seed.state.euler = true;
+        } else if (rule == "present" || rule == "ban") {
+            auto& set = rule == "present" ? seed.state.present : seed.state.ban;
+            if (!set.insert(prime_token(a, candidates)).second)
+                throw std::runtime_error("duplicate " + rule + ": " + a);
+        } else {
+            throw std::runtime_error("unknown seed directive: " + rule);
+        }
+        if (row >> extra) throw std::runtime_error("unexpected seed field: " + extra);
+    }
+    if (in.bad() || digits == 0) throw std::runtime_error("incomplete seed");
+    seed.bound = power(mpz_class(10), digits);
+    for (const auto& p : seed.state.present)
+        if (seed.state.exact.count(p)) throw std::runtime_error("exact prime repeated in present");
+    for (const auto& [p, e] : seed.state.exact) {
+        seed.state.x *= power(p, e);
+        // X alone is already a sufficient size witness; no unneeded products.
+        if (seed.state.x > seed.bound) break;
+        seed.state.sx *= sigma(p, e);
+    }
+    return seed;
+}
+
+struct Config {
+    U64 nodes = 10000;
+    unsigned depth = 32, trial = 1000, road = 10000, seconds = 0, knapsack = 0, forest = 0;
+    bool baseline = false, price = false, supply = false, adaptive = false, propagate = false, blocks = false;
+    std::string hints, candidates;
+};
+
+// The hint file is untrusted; neither its contents nor its provenance appear
+// in the proof. Only a certified prime actually dividing this state's D is used.
+std::vector<mpz_class> read_hints(const std::string& path) {
+    if (path.empty()) return {};
+    std::ifstream in(path);
+    if (!in) throw std::runtime_error("cannot open factor hints");
+    std::set<mpz_class> accepted;
+    std::string line;
+    for (unsigned lines = 0; std::getline(in, line);) {
+        if (++lines > MaxSieve || line.size() > 4096)
+            throw std::runtime_error("factor hints exceed resource limit");
+        if (!line.empty() && line.back() == '\r') line.pop_back();
+        if (!canonical_decimal(line)) throw std::runtime_error("invalid factor hint");
+        if (line.size() > 20 || (line.size() == 20 && line > "18446744073709551615")) continue;
+        const U64 q = number(line, std::numeric_limits<U64>::max(), "factor hint");
+        if (q > 2 && prime64(q)) accepted.emplace(line);
+    }
+    if (in.bad()) throw std::runtime_error("cannot read factor hints");
+    return {accepted.begin(), accepted.end()};
+}
+
+std::vector<unsigned> sieve(unsigned limit) {
+    std::vector<bool> composite(limit + 1);
+    std::vector<unsigned> primes;
+    for (unsigned n = 2; n <= limit; ++n) {
+        if (composite[n]) continue;
+        primes.push_back(n);
+        if (n <= limit / n)
+            for (unsigned j = n * n; j <= limit; j += n) composite[j] = true;
+    }
+    return primes;
+}
+
+struct Analysis {
+    mpz_class d, base, m, residual;
+    bool conflict = false;
+    std::map<mpz_class, Count> known; // Present primes and all trial primes in D.
+};
+
+Analysis analyze(const State& st, const std::vector<unsigned>& primes, unsigned trial) {
+    Analysis a;
+    a.d = st.sx;
+    const Count twos = mpz_scan1(a.d.get_mpz_t(), 0);
+    a.d >>= twos;
+    a.conflict = twos > 1;
+    for (const auto& [p, e] : st.exact)
+        if (st.ban.count(p) || remove_all(a.d, p) > e) a.conflict = true;
+    if (!a.conflict) {
+        for (const auto& p : st.ban)
+            if (st.present.count(p) || divides(p, a.d)) { a.conflict = true; break; }
+    }
+    if (a.conflict) return a;
+    a.base = st.x * a.d;
+    a.m = a.base;
+    a.residual = a.d;
+    for (const auto& p : st.present) {
+        const Count c = remove_all(a.residual, p);
+        a.known.emplace(p, c);
+        if (c == 0) a.m *= p;
+    }
+    for (unsigned p : primes) {
+        if (p > trial || a.residual == 1) break;
+        if (p == 2 || !mpz_divisible_ui_p(a.residual.get_mpz_t(), p)) continue;
+        const mpz_class q(p);
+        a.known.emplace(q, remove_all(a.residual, q));
+    }
+    return a;
+}
+
+Count first_even(Count c) { return c <= 2 ? 2 : c + c % 2; }
+Count first_euler(Count c) { c = std::max<Count>(1, c); return c + (5 - c % 4) % 4; }
+bool euler_prime(const mpz_class& p) { return mpz_fdiv_ui(p.get_mpz_t(), 4) == 1; }
+
+mpq_class abundance(const mpz_class& p, Count e) {
+    mpq_class result(sigma(p, e), power(p, e));
+    result.canonicalize();
+    return result;
+}
+
+// At most one chosen prime can take the Euler exponent. Keeping the least
+// per-prime relative factor captures the optimum without testing every mix.
+struct MinAbundance {
+    mpq_class even;
+    mpq_class discount = 1;
+    bool euler_spent;
+
+    explicit MinAbundance(const State& st) : even(st.sx, st.x), euler_spent(st.euler) {
+        even.canonicalize();
+    }
+
+    void add(const mpz_class& p, Count c) {
+        const Count e = first_even(c);
+        const mpq_class ordinary = abundance(p, e);
+        even *= ordinary;
+        if (!euler_spent && euler_prime(p)) {
+            const Count s = first_euler(c);
+            if (s < e) {
+                const mpq_class relative = abundance(p, s) / ordinary;
+                if (relative < discount) discount = relative;
+            }
+        }
+    }
+
+    bool exceeds_two() const { return even * discount > 2; }
+};
+
+struct Options {
+    mpz_class p;
+    Count even = 0, odd = 0, top = 0, count = 0;
+};
+
+Options options(const mpz_class& p, Count c, const mpz_class& budget, bool euler) {
+    Options o;
+    o.p = p;
+    o.even = first_even(c);
+    o.odd = !euler && euler_prime(p) ? first_euler(c) : 0;
+    o.top = c + floorlog(budget, p);
+    if (o.top >= o.even) o.count += (o.top - o.even) / 2 + 1;
+    if (o.odd && o.top >= o.odd) o.count += (o.top - o.odd) / 4 + 1;
+    return o;
+}
+
+struct Stats {
+    U64 nodes = 0, open = 0, splits = 0, roads = 0, road_leaves = 0;
+    U64 conflict = 0, size = 0, over = 0, budget = 0, unresolved = 0;
+    U64 price = 0, hint_hits = 0, knapsack = 0, supply = 0, elapsed_open = 0;
+    U64 hint_checks = 0, forest = 0, forest_trials = 0, forest_edges = 0;
+    U64 adaptive_checks = 0, adaptive_roads = 0;
+    U64 minover = 0, ban_abund = 0, propagation_checks = 0;
+    U64 blocks_trials = 0, blocks = 0;
+    unsigned max_b = 0;
+};
+
+class Search {
+public:
+    Search(const Config& cfg, const mpz_class& bound, const PrimeCandidates& candidates, std::ostream& out)
+        : cfg_(cfg), bound_(bound), out_(out), primes_(sieve(std::max({cfg.road, cfg.trial, cfg.knapsack}))),
+          propagation_primes_(cfg.propagate && !cfg.baseline ? sieve(20000) : std::vector<unsigned>{}),
+          hints_(read_hints(cfg.hints)), candidates_(candidates),
+          deadline_(Clock::now() + std::chrono::seconds(cfg.seconds)) {}
+
+    Stats stats;
+
+    // reserved is the number of already promised siblings on the DFS stack.
+    // A rule can only be emitted if *all* its children fit (at least as open).
+    void visit(const State& st, unsigned depth = 0, U64 reserved = 0) {
+        ++stats.nodes;
+        if (expired()) { ++stats.elapsed_open; open(true); return; }
+        const U64 available = cfg_.nodes - stats.nodes - reserved;
+        if (st.x > bound_) { ++stats.size; out_ << "size\n"; return; }
+        const Analysis a = analyze(st, primes_, cfg_.trial);
+        if (a.conflict) { ++stats.conflict; out_ << "conflict\n"; return; }
+        if (a.base > bound_) { ++stats.size; out_ << "size\n"; return; }
+        if (st.sx > 2 * st.x) { ++stats.over; out_ << "over\n"; return; }
+
+        auto forced = a.known;
+        mpz_class residual = a.residual;
+        for (const auto& p : hints_) {
+            if (p > residual) break;
+            ++stats.hint_checks;
+            if (!divides(p, residual)) continue;
+            forced.emplace(p, remove_all(residual, p));
+            ++stats.hint_hits;
+        }
+        for (const auto& p : candidates_) {
+            if (p > residual) break;
+            ++stats.hint_checks;
+            if (!divides(p, residual)) continue;
+            forced.emplace(p, remove_all(residual, p));
+            ++stats.hint_hits;
+        }
+        U64 residual64;
+        if (residual > 1 && fits_u64(residual, residual64) && prime64(residual64))
+            forced.emplace(std::move(residual), 1);
+
+        // Size uses every selected forced prime at its cheapest even exponent,
+        // then grants the largest possible single Euler discount.
+        mpz_class minimum = a.base, discount = 1;
+        for (const auto& [p, c] : forced) {
+            const Count e = first_even(c);
+            minimum *= power(p, e - c);
+            if (!st.euler && euler_prime(p) && first_euler(c) < e && p > discount) discount = p;
+        }
+        if (minimum > bound_ * discount) {
+            ++stats.size;
+            out_ << "size";
+            for (const auto& [p, c] : forced) { (void)c; out_ << ' ' << p; }
+            out_ << '\n';
+            return;
+        }
+        if (cfg_.propagate && !cfg_.baseline && !expired() &&
+            propagate(st, a, forced, depth, reserved, available)) return;
+        if (cfg_.blocks && !cfg_.baseline && a.d > 1 && !expired()) {
+            ++stats.blocks_trials;
+            if (v22blocks::exceeds(bound_, st.x, a.d, st.euler, st.exact, cfg_.trial)) {
+                ++stats.blocks;
+                out_ << "blocks " << cfg_.trial << '\n';
+                return;
+            }
+        }
+        if (!cfg_.baseline && (cfg_.price || cfg_.forest != 0) && !expired()) {
+            std::vector<std::pair<mpz_class, unsigned>> fixed;
+            for (const auto& [p, e] : st.exact) fixed.emplace_back(p, static_cast<unsigned>(e));
+            const std::vector<mpz_class> banned(st.ban.begin(), st.ban.end());
+            std::vector<mpz_class> roots;
+            // Cap the expensive optional look-ahead and favor greatest forced emitters.
+            for (auto i = forced.rbegin(); i != forced.rend() && roots.size() < 8; ++i)
+                if (i->second != 0) roots.push_back(i->first);
+            std::reverse(roots.begin(), roots.end());
+            mpz_class odd_sigma = st.sx;
+            odd_sigma >>= mpz_scan1(odd_sigma.get_mpz_t(), 0);
+            if (cfg_.price && v22pricing::price(bound_, st.x, odd_sigma, a.d, st.euler,
+                                               fixed, banned, roots, cfg_.trial).exceeds_bound()) {
+                ++stats.price;
+                out_ << "price " << cfg_.trial;
+                for (const auto& p : roots) out_ << ' ' << p;
+                out_ << '\n';
+                return;
+            }
+            if (cfg_.forest && !expired()) {
+                const auto edges = forest_edges(st, a, roots);
+                if (!edges.empty() && !expired()) {
+                    ++stats.forest_trials;
+                    if (v22forest::price(bound_, st.x, odd_sigma, a.d, st.euler,
+                                         fixed, banned, roots, edges, cfg_.forest,
+                                         cfg_.trial).exceeds_bound()) {
+                        ++stats.forest;
+                        stats.forest_edges += edges.size();
+                        out_ << "forest " << cfg_.forest << ' ' << cfg_.trial << ' ' << roots.size();
+                        for (const auto& p : roots) out_ << ' ' << p;
+                        for (const auto& [child, parent] : edges) out_ << ' ' << child << ' ' << parent;
+                        out_ << '\n';
+                        return;
+                    }
+                }
+            }
+        }
+        if (expired()) { ++stats.elapsed_open; open(true); return; }
+        if (depth >= cfg_.depth || available == 0) { open(true); return; }
+
+        Options chosen;
+        chosen.count = std::numeric_limits<Count>::max();
+        if (!forced.empty()) {
+            const mpz_class budget = bound_ / a.base;
+            for (const auto& [p, c] : forced) {
+                Options o = options(p, c, budget, st.euler);
+                if (o.count <= chosen.count) chosen = std::move(o);
+            }
+        }
+        const bool split_fits = chosen.count <= available;
+        // This comparison uses only immediate fan-out, never proof validity.
+        // For small splits, skip the extra arithmetic; on a tie, preserve the
+        // baseline's forced-prime priority.
+        constexpr Count adaptive_threshold = 16;
+        const bool compare_road = split_fits && cfg_.adaptive && !cfg_.baseline &&
+                                  chosen.count >= adaptive_threshold && a.m <= bound_;
+        if (split_fits && !compare_road) { emit_split(st, chosen, depth, reserved); return; }
+        if (compare_road) ++stats.adaptive_checks;
+
+        unsigned b = 0;
+        std::string road_tag = "road";
+        mpz_class supply_target;
+        if (!cfg_.baseline && a.m <= bound_) {
+            const mpq_class known = known_abundance(st, a);
+            b = road_bound(st, a, known);
+            if (cfg_.knapsack != 0 && b != 3 && !expired()) {
+                const unsigned improved = knapsack_bound(st, a, known, b);
+                if (improved != 0) { b = improved; road_tag = "knapsack"; }
+            }
+            if (cfg_.supply && st.euler && b != 3 && !expired()) {
+                auto [improved, target] = supply_bound(st, a, b);
+                if (improved != 0) { b = improved; road_tag = "supply"; supply_target = std::move(target); }
+            }
+        }
+        if (expired()) { ++stats.elapsed_open; open(true); return; }
+        if (b != 0) {
+            // If a split fits, only a strictly narrower road wins. Otherwise
+            // all the road's mandatory siblings must still fit the node budget.
+            const U64 limit = split_fits ? chosen.count - 1 : available;
+            std::vector<unsigned> candidates;
+            for (unsigned q : primes_) {
+                if (q >= b) break;
+                if (q == 2) continue;
+                const mpz_class p(q);
+                if (!st.exact.count(p) && !st.present.count(p) && !st.ban.count(p) && !divides(p, a.d)) {
+                    candidates.push_back(q);
+                    if (candidates.size() > limit) {
+                        if (split_fits) emit_split(st, chosen, depth, reserved);
+                        else open(true);
+                        return;
+                    }
+                }
+            }
+            if (compare_road) ++stats.adaptive_roads;
+            if (road_tag == "knapsack") ++stats.knapsack;
+            else if (road_tag == "supply") ++stats.supply;
+            else ++stats.roads;
+            if (candidates.empty()) ++stats.road_leaves;
+            stats.max_b = std::max(stats.max_b, b);
+            out_ << road_tag << ' ' << b << ' ' << cfg_.trial;
+            if (road_tag == "knapsack") out_ << ' ' << cfg_.knapsack;
+            if (road_tag == "supply") out_ << ' ' << supply_target;
+            out_ << '\n';
+            State prefix = st;
+            U64 left = candidates.size();
+            for (unsigned q : candidates) {
+                const mpz_class p(q);
+                prefix.present.insert(p);
+                visit(prefix, depth + 1, reserved + --left);
+                prefix.present.erase(p);
+                prefix.ban.insert(p);
+            }
+            return;
+        }
+        if (split_fits) { emit_split(st, chosen, depth, reserved); return; }
+        open(!forced.empty());
+    }
+
+private:
+    bool propagate(const State& st, const Analysis& a, const std::map<mpz_class, Count>& forced,
+                   unsigned depth, U64 reserved, U64 available) {
+        constexpr std::size_t selected_limit = 24;
+        constexpr unsigned candidate_limit = 16;
+        std::vector<mpz_class> selected;
+        MinAbundance minimum(st);
+        for (const auto& [p, c] : forced) {
+            if (selected.size() == selected_limit || expired()) break;
+            selected.push_back(p);
+            minimum.add(p, c);
+            if (minimum.exceeds_two()) {
+                ++stats.minover;
+                out_ << "minover";
+                for (const auto& q : selected) out_ << ' ' << q;
+                out_ << '\n';
+                return true;
+            }
+        }
+        if (depth >= cfg_.depth || available == 0) return false;
+        unsigned checked = 0;
+        for (unsigned q : propagation_primes_) {
+            if (q == 2) continue;
+            if (checked >= candidate_limit || expired()) break;
+            const mpz_class p(q);
+            if (st.exact.count(p) || st.present.count(p) || st.ban.count(p) || divides(p, a.d)) continue;
+            ++checked;
+            ++stats.propagation_checks;
+            MinAbundance conditional = minimum;
+            conditional.add(p, 0);
+            if (!conditional.exceeds_two()) continue;
+            ++stats.ban_abund;
+            out_ << "ban-abund " << p;
+            for (const auto& r : selected) out_ << ' ' << r;
+            out_ << '\n';
+            State next = st;
+            next.ban.insert(p);
+            visit(next, depth + 1, reserved);
+            return true;
+        }
+        return false;
+    }
+
+    void emit_split(const State& st, const Options& chosen, unsigned depth, U64 reserved) {
+        ++stats.splits;
+        out_ << "split " << chosen.p << '\n';
+        Count left = chosen.count;
+        Count even = chosen.even, odd = chosen.odd;
+        while (left) {
+            const bool use_odd = odd && odd <= chosen.top && (even > chosen.top || odd < even);
+            const Count e = use_odd ? odd : even;
+            if (use_odd) odd += 4; else even += 2;
+            State next = st;
+            next.select(chosen.p, e);
+            visit(next, depth + 1, reserved + --left);
+        }
+    }
+
+    using Clock = std::chrono::steady_clock;
+
+    bool expired() const { return cfg_.seconds != 0 && Clock::now() >= deadline_; }
+
+    void open(bool budget) {
+        ++stats.open;
+        if (budget) ++stats.budget; else ++stats.unresolved;
+        out_ << "open\n";
+    }
+
+    using Edge = std::pair<mpz_class, mpz_class>;
+
+    std::vector<Edge> forest_edges(const State& st, const Analysis& a,
+                                  const std::vector<mpz_class>& roots) const {
+        // Heuristic edges affect only which forest is proposed. Replay prices
+        // every retained exponent and uses a conservative tail, not these samples.
+        constexpr std::size_t edge_limit = 32;
+        std::vector<Edge> edges;
+        std::set<mpz_class> used;
+        std::size_t probes = 0;
+        const auto append = [&](const mpz_class& q, const mpz_class& p) {
+            if (q > 2 && !st.ban.count(q) && !st.present.count(q) &&
+                !divides(q, a.base) && used.insert(q).second)
+                edges.emplace_back(q, p);
+        };
+        for (const auto& p : roots) {
+            if (edges.size() >= edge_limit || expired()) break;
+            mpz_class unused = a.d;
+            const Count c = remove_all(unused, p);
+            const auto sample = [&](Count start, Count stride) {
+                for (unsigned i = 0; i < std::min(cfg_.forest, 6U) && edges.size() < edge_limit && !expired(); ++i) {
+                    const Count e = start + stride * i;
+                    if (a.base * power(p, e - c) > bound_) break;
+                    mpz_class s = sigma(p, e);
+                    s >>= mpz_scan1(s.get_mpz_t(), 0);
+                    for (unsigned q : primes_) {
+                        if (q == 2) continue;
+                        if (q > std::min(cfg_.trial, 257U) || edges.size() >= edge_limit) break;
+                        if (mpz_divisible_ui_p(s.get_mpz_t(), q)) append(mpz_class(q), p);
+                    }
+                    // Bounded look-ahead; a large hint file cannot multiply
+                    // node work by the entire number of sampled exponent rows.
+                    for (const auto& q : hints_) {
+                        if (q > s || edges.size() >= edge_limit || probes >= 4096) break;
+                        ++probes;
+                        if (divides(q, s)) append(q, p);
+                    }
+                    for (const auto& q : candidates_) {
+                        if (q > s || edges.size() >= edge_limit || probes >= 4096) break;
+                        ++probes;
+                        if (divides(q, s)) append(q, p);
+                    }
+                    U64 q;
+                    if (edges.size() < edge_limit && fits_u64(s, q) && prime64(q)) append(s, p);
+                }
+            };
+            sample(first_even(c), 2);
+            if (!st.euler && euler_prime(p)) sample(first_euler(c), 4);
+        }
+        std::sort(edges.begin(), edges.end());
+        return edges;
+    }
+
+    mpq_class known_abundance(const State& st, const Analysis& a) const {
+        mpq_class known(st.sx, st.x);
+        known.canonicalize();
+        for (const auto& [p, c] : a.known) { (void)c; known *= mpq_class(p, p - 1); }
+        const mpz_class rough(cfg_.trial + 1);
+        const Count k = floorlog(a.residual, rough);
+        known *= mpq_class(power(rough, k), power(rough - 1, k));
+        return known;
+    }
+
+    unsigned road_bound(const State& st, const Analysis& a, const mpq_class& known) const {
+        if (known >= 2) return 0;
+        const mpz_class budget = bound_ / a.m;
+        const auto closes = [&](unsigned b) {
+            const mpz_class p(b);
+            const Count m = floorlog(budget, p);
+            const Count count = st.euler ? m / 2 : (m + 1) / 2;
+            return known.get_num() * power(p, count) <
+                   2 * known.get_den() * power(p - 1, count);
+        };
+        unsigned low = 3, high = cfg_.road;
+        if (!closes(high)) return 0;
+        while (low < high) {
+            const unsigned mid = low + (high - low) / 2;
+            if (closes(mid)) high = mid; else low = mid + 1;
+        }
+        return low;
+    }
+
+    unsigned knapsack_bound(const State& st, const Analysis& a, const mpq_class& known,
+                            unsigned basic_b) const {
+        if (known >= 2) return 0;
+        unsigned low = 3, high = std::min(cfg_.road, cfg_.knapsack);
+        if (basic_b) high = std::min(high, basic_b - 1);
+        std::vector<std::uint32_t> excluded;
+        for (unsigned q : primes_) {
+            if (q == 2) continue;
+            if (q > cfg_.knapsack) break;
+            const mpz_class p(q);
+            if (st.exact.count(p) || st.present.count(p) || st.ban.count(p) || divides(p, a.d))
+                excluded.push_back(q);
+        }
+        const auto closes = [&](unsigned b) {
+            return v22::knapsack::strict_upper_below_two(bound_, a.m, known, st.euler, b,
+                                                         cfg_.knapsack, excluded);
+        };
+        if (high < low || !closes(high)) return 0;
+        while (low < high && !expired()) {
+            const unsigned mid = low + (high - low) / 2;
+            if (closes(mid)) high = mid; else low = mid + 1;
+        }
+        return high;
+    }
+
+    std::pair<unsigned, mpz_class> supply_bound(const State& st, const Analysis& a,
+                                                unsigned current_b) const {
+        unsigned low = 3, high = current_b ? current_b - 1 : cfg_.road;
+        if (high < low) return {};
+        mpz_class odd_sigma = st.sx;
+        odd_sigma >>= mpz_scan1(odd_sigma.get_mpz_t(), 0);
+        const auto eval = [&](unsigned b, const mpz_class& target) {
+            return v22supply::evaluate(bound_, st.x, odd_sigma, a.d, st.exact, st.present,
+                                       st.ban, cfg_.trial, b, target);
+        };
+        const auto candidate = eval(high, mpz_class(0));
+        if (!candidate.forces_road()) return {};
+        // Keep the first explicitly validated target throughout the search.
+        while (low < high && !expired()) {
+            const unsigned mid = low + (high - low) / 2;
+            if (eval(mid, candidate.target).forces_road()) high = mid; else low = mid + 1;
+        }
+        return {high, candidate.target};
+    }
+
+    Config cfg_;
+    const mpz_class& bound_;
+    std::ostream& out_;
+    std::vector<unsigned> primes_;
+    std::vector<unsigned> propagation_primes_;
+    std::vector<mpz_class> hints_;
+    const PrimeCandidates& candidates_;
+    Clock::time_point deadline_;
+};
+} // namespace
+
+int main(int argc, char** argv) {
+    try {
+        if (argc < 3) throw std::runtime_error(
+            "usage: ProofTreeV22 seed.txt cert.txt [--baseline] [--adaptive] [--propagate] [--blocks] "
+            "[--price] [--supply] [--nodes N] "
+            "[--depth N] [--seconds N] [--trial R] [--road R] [--knapsack T] [--forest HEAD] "
+            "[--factor-cache PATH] [--prime-candidates PATH]");
+        Config cfg;
+        for (int i = 3; i < argc; ++i) {
+            const std::string opt = argv[i];
+            if (opt == "--baseline") { cfg.baseline = true; continue; }
+            if (opt == "--adaptive") { cfg.adaptive = true; continue; }
+            if (opt == "--propagate") { cfg.propagate = true; continue; }
+            if (opt == "--blocks") { cfg.blocks = true; continue; }
+            if (opt == "--price") { cfg.price = true; continue; }
+            if (opt == "--supply") { cfg.supply = true; continue; }
+            if (++i == argc) throw std::runtime_error("missing value for " + opt);
+            if (opt == "--nodes") cfg.nodes = number(argv[i], MaxNodes, "nodes");
+            else if (opt == "--depth") cfg.depth = number(argv[i], MaxDepth, "depth");
+            else if (opt == "--trial") cfg.trial = number(argv[i], MaxSieve, "trial limit");
+            else if (opt == "--road") cfg.road = number(argv[i], MaxSieve, "road limit");
+            else if (opt == "--seconds") cfg.seconds = number(argv[i], 86400, "seconds");
+            else if (opt == "--knapsack") cfg.knapsack = number(argv[i], MaxSieve, "knapsack limit");
+            else if (opt == "--forest") cfg.forest = number(argv[i], v22forest::max_head, "forest head");
+            else if (opt == "--hints" || opt == "--factor-cache") cfg.hints = argv[i];
+            else if (opt == "--prime-candidates") cfg.candidates = argv[i];
+            else throw std::runtime_error("unknown option: " + opt);
+        }
+        if (cfg.nodes == 0 || cfg.trial < 2 || cfg.road < 3 || (cfg.knapsack != 0 && cfg.knapsack < 3))
+            throw std::runtime_error("invalid resource limit");
+        std::ifstream in(argv[1]);
+        if (!in) throw std::runtime_error("cannot open seed");
+        const PrimeCandidates candidates = read_prime_candidates(cfg.candidates);
+        const Seed seed = read_seed(in, candidates);
+        in.close();
+        if (std::filesystem::exists(argv[2]) && std::filesystem::equivalent(argv[1], argv[2]))
+            throw std::runtime_error("seed and certificate paths must differ");
+        std::ofstream out(argv[2]);
+        if (!out) throw std::runtime_error("cannot open certificate output");
+        out << "V22CERT1\n";
+        Search search(cfg, seed.bound, candidates, out);
+        search.visit(seed.state);
+        out.close();
+        if (!out) throw std::runtime_error("cannot finish certificate output");
+        const auto& s = search.stats;
+        std::cout << "V22_RESULT status=" << (s.open ? "OPEN" : "CLOSED_UNVERIFIED")
+                  << " nodes=" << s.nodes << " open=" << s.open << " splits=" << s.splits
+                  << " roads=" << s.roads << " road_leaves=" << s.road_leaves << " max_b=" << s.max_b
+                  << " conflict=" << s.conflict << " size=" << s.size << " over=" << s.over
+                  << " price=" << s.price << " knapsack=" << s.knapsack
+                  << " supply=" << s.supply << " forest=" << s.forest
+                  << " forest_trials=" << s.forest_trials << " forest_edges=" << s.forest_edges
+                  << " adaptive_checks=" << s.adaptive_checks << " adaptive_roads=" << s.adaptive_roads
+                  << " minover=" << s.minover << " ban_abund=" << s.ban_abund
+                  << " propagation_checks=" << s.propagation_checks
+                  << " blocks_trials=" << s.blocks_trials << " blocks=" << s.blocks
+                  << " hint_checks=" << s.hint_checks << " hint_hits=" << s.hint_hits
+                  << " budget=" << s.budget << " elapsed_open=" << s.elapsed_open
+                  << " unresolved=" << s.unresolved << '\n';
+        return s.open ? 3 : 0;
+    } catch (const std::exception& error) {
+        std::cerr << "V22_ERROR " << error.what() << '\n';
+        return 2;
+    }
+}

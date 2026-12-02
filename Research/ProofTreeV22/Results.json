@@ -1,0 +1,40 @@
+{
+  "base": "c79c37c21dc996ef141868e64eb5f110ba3c55bb",
+  "target": "N <= 10^2400",
+  "ledger": "StudyDec02/OpenFrontier.json",
+  "scope": "Exact conditional cells in the (7,12) formerly unexpanded domain; deduplicated against ResidualAfterOptional358.json",
+  "proved_cells": [
+    {
+      "query": "7x12.new7.42-2-8.h166",
+      "seed": "Seven4228H166Seed.txt",
+      "proof": "Seven4228H166Compact.txt",
+      "proof_sha256": "af06572010fb520fe8b220093b783db22a4db0a164c5def8857fd6e5ae89e2c0",
+      "nodes": 32,
+      "leaves": 26,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-6.h166",
+      "seed": "Seven4226H166Seed.txt",
+      "proof": "Seven4226H166.txt",
+      "proof_sha256": "8e6466ba60f2e90c52ee1620ca89054921c0c56ec47935585b039d1e7055b1f4",
+      "nodes": 480,
+      "leaves": 370,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-2.h166",
+      "seed": "Seven4222H166Seed.txt",
+      "proof": "Seven4222H166.txt",
+      "proof_sha256": "81cc5b0de423ba3c5d927ec425fc539b6ff6e13b01957ac182ba6a3942f4f28f",
+      "nodes": 2088,
+      "leaves": 1598,
+      "source_residual_cells_before": 711
+    }
+  ],
+  "source_residual_cells_after": 708,
+  "new_full_parents": 0,
+  "new_full_first_fibers": 0,
+  "new_full_keys": 0,
+  "new_closed_shards": 0
+}

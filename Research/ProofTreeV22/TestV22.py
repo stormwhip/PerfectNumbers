@@ -1,0 +1,195 @@
+"""Self-contained positive, adversarial and optional engine differential tests."""
+from __future__ import annotations
+
+import argparse
+from fractions import Fraction
+import gzip
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import BigPrime
+import FactorIndex
+import Frontier
+import Verify
+
+ENGINE = None
+
+
+def seed(*rows, digits=3):
+    return "\n".join(["V22SEED1", f"bound {digits}", *rows, ""])
+
+
+def cert(*rows):
+    return "\n".join(["V22CERT1", *rows, ""])
+
+
+class VerifierTests(unittest.TestCase):
+    def invalid(self, s, *rows):
+        with self.assertRaises(ValueError):
+            Verify.verify(s, cert(*rows))
+
+    def test_untrusted_derived_quantities(self):
+        s = seed("exact 3 2")
+        for node in ("size", "over", "conflict", "ln_M_floor 99999999999", "deficit 3 2", "road 3 2"):
+            self.invalid(s, node)
+        self.assertFalse(Verify.verify(s, cert("open")))
+        self.invalid(s + "ln_M_floor 9999\n", "open")
+        self.invalid(s, "open", "open")
+        self.invalid(s, "open 0")
+
+    def test_prime_exponent_validation(self):
+        for bad in ("exact 9 4", "exact 7 1", "exact 5 3", "exact 5 0", "exact 05 2",
+                    "present 341", "ban 2", "present 341550071728321", "present 18446744073709551617"):
+            self.invalid(seed(bad), "open")
+        self.invalid(seed("exact 5 5", "exact 13 9"), "open")
+        self.invalid(seed("exact 5 4", "present 5"), "open")
+        self.invalid(seed("exact 5 4", "exact 5 4"), "open")
+        self.assertFalse(Verify.verify(seed("exact 5 9"), cert("open")))
+
+    def test_branch_coverage_and_euler_tail(self):
+        s = seed("present 5", digits=4)
+        expected = [1, 2, 4, 5]
+        r = Verify.verify_summary(s, cert("split 5", *("open" for _ in expected)))
+        self.assertEqual([q.exact[0][1] for q in r.open_queries], expected)
+        self.assertEqual(r.open_lines, (2, 3, 4, 5))
+        self.assertEqual(r.open_depths, (1, 1, 1, 1))
+        self.invalid(s, "split 5", "open", "open", "open")
+        self.invalid(s, "split 5", *("open" for _ in range(5)))
+        self.invalid(seed(), "split 5")
+        # The forced p is already paid in D: 13 divides sigma(3^2), use 13^2
+        # total, not 13^3. Both e=1 and e=2 are below 10^4.
+        r = Verify.verify_summary(seed("exact 3 2", digits=4), cert("split 13", "open", "open"))
+        self.assertEqual([dict(q.exact)[13] for q in r.open_queries], [1, 2])
+
+    def test_overlap_and_sources(self):
+        s = seed("exact 3 2")
+        self.invalid(s, "size 13 13")
+        self.invalid(s, "size 17")
+        self.invalid(s, "price 2 13 13")
+        self.invalid(s, "price 2 17")
+        self.invalid(s, "price 2 13")
+        self.assertTrue(Verify.verify(seed("exact 3 2", "ban 7"), cert("price 2 13")))
+        # Both distinct sigma rows supply factor 3; capacity 1 is exceeded
+        # for the normalized input below by a genuinely forbidden divisor.
+        self.assertTrue(Verify.verify(seed("exact 5 2", "exact 11 2", "ban 7"), cert("conflict")))
+
+    def test_road_partition(self):
+        s = seed(digits=1)
+        r = Verify.verify_summary(s, cert("road 5 2", "open"))
+        self.assertEqual(r.open_queries[0].present, frozenset({3}))
+        self.invalid(s, "road 5 2")
+        self.invalid(s, "road 5 2", "open", "open")
+        r = Verify.verify_summary(s, cert("road 7 2", "open", "open"))
+        self.assertEqual(r.open_queries[1].present, frozenset({5}))
+        self.assertEqual(r.open_queries[1].ban, frozenset({3}))
+
+    def test_knapsack_and_directed_arithmetic(self):
+        self.assertTrue(Verify.verify(seed("ban 3", "ban 5", digits=2), cert("knapsack 3 2 19")))
+        self.invalid(seed(digits=1), "knapsack 3 2 19")
+        self.invalid(seed(digits=1), "knapsack 7 2 3")
+        from decimal import Decimal, localcontext
+        with localcontext() as ctx:
+            ctx.prec = 90
+            for n, d in ((2, 1), (4, 3), (10**80+1, 10**80), (999983, 999982), (10**200, 3)):
+                l, u = Verify._log_bounds(n, d)
+                target = (Decimal(n) / Decimal(d)).ln() * Verify.LOG_SCALE
+                self.assertLessEqual(l, target)
+                self.assertGreaterEqual(u, target)
+
+    def test_forest_graph_and_coverage(self):
+        s = seed("exact 3 2")
+        self.assertTrue(Verify.verify(s, cert("forest 2 2 1 13 7 13")))
+        self.invalid(s, "forest 2 2 1 13")
+        self.invalid(s, "forest 2 2 1 13 7 11 11 7")
+        self.invalid(s, "forest 2 2 1 13 7 13 7 13")
+        self.invalid(s, "forest 2 2 1 13 3 13")
+        self.invalid(s, "forest 2 2 1 13 49 13")
+        self.invalid(s, "forest 0 2 1 13 7 13")
+
+    def test_blocks_and_unary_propagation(self):
+        s = seed("exact 3 8", digits=8)
+        self.assertTrue(Verify.verify(s, cert("blocks 200")))
+        self.invalid(s, "price 200")
+        self.invalid(s, "blocks 1")
+        self.invalid(s, "blocks 200001")
+        self.invalid(s, "blocks 2", "open")
+        b = seed("present 5", "present 7", "present 11", "present 13", digits=10)
+        z = Verify.verify_summary(b, cert("ban-abund 3 5 7 11 13", "open"))
+        self.assertEqual(z.open_queries[0].ban, frozenset({3}))
+        self.invalid(b, "ban-abund 3 5 7 11 13")
+        self.invalid(b, "ban-abund 3 3 5 7 11 13", "open")
+        self.assertTrue(Verify.verify(b + "present 3\n", cert("minover 3 5 7 11 13")))
+        r = Verify.verify_summary(b, cert("support 3", "open", "open"))
+        self.assertEqual(r.open_queries[0].ban, frozenset({3}))
+        self.assertIn(3, r.open_queries[1].present)
+        self.invalid(b, "support 3", "open")
+
+    def test_supply_rebuilds_target_and_gap(self):
+        self.assertTrue(Verify.verify(seed("exact 5 1", digits=2), cert("supply 3 2 5")))
+        self.invalid(seed("exact 5 2", digits=2), "supply 3 2 5")
+        self.invalid(seed("exact 5 1", digits=4), "supply 3 2 5")
+        self.invalid(seed("exact 5 1", digits=2), "supply 3 2 3")
+
+    def test_offline_ecpp_and_tamper(self):
+        history = Frontier.REPO / "Research/Night2400/C11/DeepLeaves.json.gz"
+        archive = json.loads(gzip.decompress(history.read_bytes()))
+        q = BigPrime.Q46
+        chain = archive["ecpp"][str(q)]
+        registry = BigPrime.PrimeRegistry({str(q): chain})
+        s = seed(f"present {q}", digits=2400)
+        with self.assertRaises(ValueError):
+            Verify.verify(s, cert("open"))
+        self.assertFalse(Verify.verify(s, cert("open"), registry=registry))
+        chain[0][4][1] = "0"
+        with self.assertRaises(ValueError):
+            BigPrime.PrimeRegistry({str(q): chain})
+
+    def test_real_import_and_factor_hints(self):
+        imported = Frontier.open_queries()
+        self.assertNotIn("11x16", imported)
+        self.assertNotIn("11x18", imported)
+        self.assertNotIn("11x6", imported)
+        self.assertNotIn("19x30", imported)
+        self.assertEqual(imported["11x4.f228"].rows, ((11, 4), (3221, 228)))
+        self.assertIn("7x12.new7.42-2-38.h58", imported)
+        self.assertFalse(imported["19x46.q10.f2.h10"].supported)
+        self.assertEqual(FactorIndex.cache_text({13, 39, 341550071728321, 3221}), "13\n3221\n")
+
+    def test_engine_differential(self):
+        if ENGINE is None:
+            self.skipTest("--engine not supplied")
+        # Use known leaves plus real exact queries, over two distinct cutoff budgets.
+        cases = [seed(), seed("exact 3 8", digits=8), seed("exact 3 2"), seed("exact 3 2", "ban 7"), seed("exact 5 1", digits=2),
+                 seed("exact 7 2", "ban 3"), seed("present 5", digits=4)]
+        q = Frontier.open_queries()
+        cases += [q[x].seed() for x in ("7x12.new7.42-2-38.h1", "3x12.A", "31x268.f102")]
+        with tempfile.TemporaryDirectory(dir=HERE) as tmp:
+            p = Path(tmp)
+            inp, out = p / "seed.txt", p / "tree.txt"
+            for s in cases:
+                inp.write_text(s, encoding="ascii")
+                for budget in (1, 40, 250):
+                    run = subprocess.run([ENGINE, str(inp), str(out), "--nodes", str(budget),
+                                          "--depth", "5", "--price", "--knapsack", "1500",
+                                          "--forest", "8", "--supply", "--blocks", "--propagate", "--adaptive"],
+                                         capture_output=True, text=True, timeout=10)
+                    self.assertIn(run.returncode, (0, 3), run.stderr)
+                    report = Verify.verify_summary(s, out.read_text(encoding="ascii"))
+                    self.assertEqual(report.proved, run.returncode == 0)
+                    self.assertLessEqual(sum(report.operators.values()), budget)
+
+
+if __name__ == "__main__":
+    args = argparse.ArgumentParser()
+    args.add_argument("--engine", type=Path)
+    opts, unittest_args = args.parse_known_args()
+    if opts.engine:
+        ENGINE = str(opts.engine.resolve())
+    unittest.main(argv=[sys.argv[0], *unittest_args])
