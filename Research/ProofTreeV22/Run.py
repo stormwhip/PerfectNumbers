@@ -56,6 +56,10 @@ def config_flags(args):
         result.append("--supply")
     if args.mode in ("forest", "all"):
         result += ["--forest", str(args.forest)]
+    if args.reduced_three:
+        result.append("--reduced-three-witness")
+    if args.road_reduced_three is not None:
+        result += ["--road-reduced-three", str(args.road_reduced_three)]
     if args.adaptive:
         result.append("--adaptive")
     if args.propagate:
@@ -301,6 +305,8 @@ def main():
     parser.add_argument("--depth", type=int, default=20)
     parser.add_argument("--trial", type=int, default=1000)
     parser.add_argument("--road", type=int, default=10000)
+    parser.add_argument("--reduced-three", action="store_true", help="narrow reduced-gain terminal on the fixed (3,12):B signature")
+    parser.add_argument("--road-reduced-three", type=int, metavar="B", help="narrow ordered support branch on the (3,12):B signature")
     parser.add_argument("--knapsack", type=int, default=10000)
     parser.add_argument("--forest", type=int, default=8)
     parser.add_argument("--adaptive", action="store_true")
@@ -348,6 +354,8 @@ def main():
                         help="select open leaves by tree order or exact residual mass headroom")
     parser.add_argument("ids", nargs="+")
     args = parser.parse_args()
+    if args.road_reduced_three is not None and not 4 <= args.road_reduced_three <= 20001:
+        parser.error("--road-reduced-three requires 4 <= B <= 20001")
     if args.lte_reserve_split is not None and not 2 <= args.lte_reserve_split <= 100_000_000:
         parser.error("--lte-reserve-split requires 2 <= R <= 100000000")
     if args.lte_reserve_split_witness:

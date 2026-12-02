@@ -60,8 +60,6 @@ def _menu(bound, state, ar, candidates):
                             and pow(2,q-1,q) == 1):
                         retained.add(q)
                     q += m
-    assert retained == {159738511301}
-
     def odd_order(q, z):
         if q % z == 1:
             return z  # In the unramified order-1 case use the LTE index test.
@@ -102,6 +100,31 @@ def _menu(bound, state, ar, candidates):
             costs[key] = min(costs.get(key, floor), floor)
         records[q] = (uq, costs)
     return records, retained
+
+
+def reduced_three_margin(bound, state, ar):
+    """Strict directed margin, or None on an unsupported state."""
+    required_bans = {7, 11, 13, 19, 31}
+    if (not __debug__ or bound != 10**2400 or dict(state.exact) != {3: 12, P: 108, CAP_PRIME: 1}
+            or not required_bans <= state.ban or len(state.ban) > 32 or len(state.present) > 32
+            or any(q > HORIZON for q in state.ban | state.present) or ar.conflict):
+        return None
+    try:
+        data, _ = _menu(bound, state, ar, ())
+    except (AssertionError, ValueError):
+        return None
+    need = _log_bounds(2*ar.x, ar.sigma)[0]
+    budget = _log_bounds(bound//ar.x, P**(2*GAP))[1]
+    margin = JOINT_DEN*(need + ETA*WANT) - MU*budget
+    for q, (abundancy, costs) in data.items():
+        if not costs:
+            if q in state.present:
+                # No affordable exponent is stronger, but keep this narrow.
+                return None
+            continue
+        best = max(JOINT_DEN*(abundancy + ETA*j) - MU*v for (j, _),v in costs.items())
+        margin -= best if q in state.present else max(0, best)
+    return margin if state.present <= data.keys() else None
 
 
 def verify_children():

@@ -86,6 +86,34 @@ class VerifierTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             Verify.verify(q["19x46.q10.f2.h292"].seed(registry=registry), cert("lte-reserve-parity 23 9 9"), registry=registry)
 
+    def test_road_reduced_three_partition(self):
+        base = Frontier.open_queries()["3x12.B"].seed()
+        tree = cert("road-reduced-three 89", *(["open"] * 16))
+        result = Verify.verify_summary(base, tree)
+        self.assertEqual(len(result.open_queries), 16)
+        self.assertEqual(result.open_queries[-1].present, {83})
+        self.assertEqual(result.open_queries[0].present, {5})
+        if ENGINE:
+            parking = HERE.parents[1] / ".v22-local"
+            parking.mkdir(exist_ok=True)
+            with tempfile.TemporaryDirectory(dir=parking) as directory:
+                inp, out = Path(directory)/"Seed.txt", Path(directory)/"Tree.txt"
+                inp.write_text(base, encoding="ascii")
+                run = subprocess.run([str(ENGINE), str(inp), str(out), "--nodes", "17",
+                                      "--road-reduced-three", "89"], capture_output=True, text=True, timeout=10)
+                self.assertEqual(run.returncode, 3, run.stderr)
+                self.assertEqual(out.read_text(encoding="ascii"), tree)
+                first = Run.seed_text(2400, result.open_queries[-1])
+                inp.write_text(first, encoding="ascii")
+                run = subprocess.run([str(ENGINE), str(inp), str(out), "--nodes", "1",
+                                      "--reduced-three-witness"], capture_output=True, text=True, timeout=10)
+                self.assertEqual(run.returncode, 3, run.stderr)
+                self.assertFalse(Verify.verify(first, out.read_text(encoding="ascii")))
+        # The witness is a coverage operation, never a self-contained closure.
+        self.invalid(base, "road-reduced-three 89", *(["open"] * 15))
+        self.invalid(base, "reduced-three")
+        self.invalid(seed("exact 3 12"), "reduced-three")
+
     def test_split_parity_strict(self):
         registry, _ = BigPrime._historical_q46(HERE.parent / "Night2400/C11/DeepLeaves.json.gz")
         s = Frontier.open_queries()["19x46.q10.f2.h292"].seed(registry=registry)

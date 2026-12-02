@@ -36,7 +36,7 @@ MAX_SEED_ROWS = 2048
 MAX_SEED_EXACT = 64
 MAX_OPEN_STATE_MEMBERS = 2_000_000
 HEAVY_LEAF_LIMITS = dict.fromkeys(("cyclo-return", "cyclo-rebate", "cyclo-quota", "lte-supply",
-                                 "joint-lte", "joint-cyclo"), 16) | {"rough-blocks": MAX_ROUGH_LEAVES, "lte-reserve": 4, "lte-reserve-full": 4, "lte-reserve-affine": 2, "lte-reserve-return": 2, "lte-reserve-parity": 2, "lte-reserve-split": 2}
+                                 "joint-lte", "joint-cyclo"), 16) | {"rough-blocks": MAX_ROUGH_LEAVES, "lte-reserve": 4, "lte-reserve-full": 4, "lte-reserve-affine": 2, "lte-reserve-return": 2, "lte-reserve-parity": 2, "lte-reserve-split": 2, "reduced-three": 2, "road-reduced-three": 2}
 MR64 = (2, 325, 9375, 28178, 450775, 9780504, 1795265022)
 SMALL = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)
 DECIMAL = re.compile(r"0|[1-9][0-9]*", re.ASCII)
@@ -1109,6 +1109,24 @@ def verify_summary(
                     ar.d, pieces, state.ban | exact.keys(), w, f, fixed=state.euler,
                     full=op != "lte-reserve", affine=op == "lte-reserve-affine", return_unit=unit, parity=parity):
                 raise ValueError("lte-reserve: insufficient certified ordinary reserve or Euler return")
+        elif (op == "reduced-three" and len(row) == 1 or op == "road-reduced-three" and len(row) == 2):
+            cutoff = _number(row[1], 4, 20001) if op == "road-reduced-three" else None
+            if cutoff is not None:
+                from itertools import islice
+                children = tuple(islice(_road_children(state, ar, cutoff), 33))
+                if len(children) > 32:
+                    raise ValueError("road-reduced-three: support window exceeds its cap")
+                additions = frozenset(next(iter(x.present - state.present)) for x in children)
+                restricted = State(state.exact, state.present, state.ban | additions)
+            else:
+                restricted = state
+            margin = _local_checker("RoadBChildren").reduced_three_margin(bound, restricted, ar)
+            if margin is None or margin <= 0:
+                raise ValueError(f"{op}: unsupported state or nonpositive margin")
+            if cutoff is not None:
+                for child in children:
+                    visit(child, depth + 1)
+                return
         elif op == "joint-lte" and len(row) == 5:
             p = _number(row[1], 3, 2**64-2)
             q = _number(row[2], p + 1, 2**64-1)

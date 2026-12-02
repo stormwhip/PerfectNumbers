@@ -3,9 +3,50 @@
   "target": "N <= 10^2400",
   "ledger": "StudyDec02/OpenFrontier.json",
   "scoped_replays": {
-    "3x12.B": {"class": "ordered least-present children", "replay": "RoadBChildren.py", "closed": [89, 97, 101, 103, 107, 109], "remaining": 16},
-    "11x4.f214": {"class": "conditional Euler restriction", "replay": "Fiber214.py", "euler_exponent": 1, "exterior_to_D": true, "minimum_actual_return": 128},
-    "31x268.f102": {"class": "exact fifth-power Euler pairs; historical reserve", "replay": "Origin31.py", "windows": [[10000000, 11200000, 3068, 3895], [11200000, 11400000, 516, 656]], "separate_near_pairs": 4}
+    "3x12.B": {
+      "class": "ordered least-present children",
+      "replay": "RoadBChildren.py",
+      "closed": [
+        89,
+        97,
+        101,
+        103,
+        107,
+        109
+      ],
+      "remaining": 16
+    },
+    "3x6.lower-euler": {
+      "class": "exact Euler pairs [census, new, historical, open]",
+      "replay": "Euler36Lower.py",
+      "slices": {"102,221": [3, 3, 0, 0], "108,221": [2, 2, 0, 0], "102,225": [30, 21, 1, 8], "108,225": [23, 16, 1, 6]}
+    },
+    "11x4.f214": {
+      "class": "conditional Euler restriction",
+      "replay": "Fiber214.py",
+      "euler_exponent": 1,
+      "exterior_to_D": true,
+      "minimum_actual_return": 128
+    },
+    "31x268.f102": {
+      "class": "exact fifth-power Euler pairs; historical reserve",
+      "replay": "Origin31.py",
+      "windows": [
+        [
+          10000000,
+          11200000,
+          3068,
+          3895
+        ],
+        [
+          11200000,
+          11400000,
+          516,
+          656
+        ]
+      ],
+      "separate_near_pairs": 4
+    }
   },
   "scope": "Exact conditional cells in the (7,12) formerly unexpanded domain; deduplicated against ResidualAfterOptional358.json",
   "proved_cells": [
@@ -253,6 +294,15 @@
       "source_residual_cells_before": 711
     },
     {
+      "query": "7x12.new7.42-2-28.h70",
+      "seed": "Seven42228H70Seed.txt",
+      "proof": "Seven42228H70.txt",
+      "proof_sha256": "f60b1d17002e11c43c64af19c335ded7addc0e1bbad2e4fc4d84a06b04e4e5df",
+      "leaves": 1,
+      "nodes": 1,
+      "source_residual_cells_before": 711
+    },
+    {
       "query": "7x12.new7.42-2-28.h72",
       "seed": "Seven42228H72Seed.txt",
       "proof": "Seven42228H72.txt",
@@ -280,6 +330,15 @@
       "source_residual_cells_before": 711
     },
     {
+      "query": "7x12.new7.42-2-30.h74",
+      "seed": "Seven42230H74Seed.txt",
+      "proof": "Seven42230H74.txt",
+      "proof_sha256": "11a9be00b0d1ff0d747763b2965db7a5a36c0433f2c12f1c6187a1a592efa810",
+      "leaves": 1,
+      "nodes": 1,
+      "source_residual_cells_before": 711
+    },
+    {
       "query": "7x12.new7.42-2-30.h78",
       "seed": "Seven42230H78Seed.txt",
       "proof": "Seven42230H78.txt",
@@ -302,6 +361,15 @@
       "seed": "Seven42230H82Seed.txt",
       "proof": "Seven42230H82.txt",
       "proof_sha256": "e111f3ce1f0774d60ecc73224455fa097758633145b4097b08d5d2f79233c42e",
+      "leaves": 1,
+      "nodes": 1,
+      "source_residual_cells_before": 711
+    },
+    {
+      "query": "7x12.new7.42-2-46.h62",
+      "seed": "Seven42246H62Seed.txt",
+      "proof": "Seven42246H62.txt",
+      "proof_sha256": "82dd8e6f407965320aa1fed7139ea43e2f539b1b5a127da03b223024ed0ca5b7",
       "leaves": 1,
       "nodes": 1,
       "source_residual_cells_before": 711
@@ -514,7 +582,7 @@
       "source_residual_cells_before": 711
     }
   ],
-  "source_residual_cells_after": 655,
+  "source_residual_cells_after": 652,
   "new_full_parents": 0,
   "proved_first_fibers_against_pinned_frontier": 37,
   "first_fibers_already_published": 37,
@@ -1642,9 +1710,18 @@
       "nodes": 1,
       "leaves": 1,
       "source_residual_cells_before": 905
+    },
+    {
+      "query": "19x46.q10.f2.h286",
+      "seed": "Q46F2H286Seed.txt",
+      "proof": "Q46F2H286.txt",
+      "proof_sha256": "6c8643349740cbe21f24751cccc5e3d8610ce182b59c6c02af84dd14b7474126",
+      "nodes": 1,
+      "leaves": 1,
+      "source_residual_cells_before": 905
     }
   ],
-  "q46_residual_cells_after": 814,
+  "q46_residual_cells_after": 813,
   "proved_high_euler_pairs": [
     {
       "query": "3x6.B2-102.q193.a237",

@@ -10,6 +10,7 @@
 #include "V22LTEReserve.hpp"
 #include "V22LTESupply.hpp"
 #include "V22Pricing.hpp"
+#include "V22ReducedThree.hpp"
 #include "V22Supply.hpp"
 
 #include <gmpxx.h>
@@ -293,7 +294,8 @@ struct Config {
         std::vector<U64> factors;
         v22ltereserve::Mode mode = v22ltereserve::Mode::basic;
     } lte_reserve_witness;
-    bool lte_supply = false, joint_lte = false;
+    bool lte_supply = false, joint_lte = false, reduced_three_witness = false;
+    unsigned road_reduced_three = 0;
     bool lte_reserve = false, lte_reserve_full = false, lte_reserve_affine = false;
     bool lte_reserve_return = false, lte_reserve_parity = false;
     std::string hints, candidates;
@@ -435,6 +437,8 @@ struct Stats {
     U64 blocks_trials = 0, blocks = 0, rough_blocks_trials = 0, rough_blocks = 0;
     U64 joint_trials = 0, joint = 0, joint_exact_trials = 0, joint_exact = 0;
     U64 euler_trials = 0, euler = 0;
+    U64 reduced_three_trials = 0, reduced_three = 0, road_reduced_three = 0;
+    v22reducedthree::Result reduced_three_result;
     unsigned max_b = 0;
 };
 
@@ -442,7 +446,7 @@ class Search {
 public:
     Search(const Config& cfg, const mpz_class& bound, const PrimeCandidates& candidates, std::ostream& out)
         : cfg_(cfg), bound_(bound), out_(out),
-          primes_(sieve(std::max({cfg.road, cfg.trial, cfg.knapsack, cfg.joint_witness.b}))),
+          primes_(sieve(std::max({cfg.road, cfg.trial, cfg.knapsack, cfg.joint_witness.b, cfg.road_reduced_three}))),
           propagation_primes_(cfg.propagate && !cfg.baseline ? sieve(20000) : std::vector<unsigned>{}),
           hints_(read_hints(cfg.hints)), candidates_(candidates),
           deadline_(Clock::now() + std::chrono::seconds(cfg.seconds)) {}
@@ -460,6 +464,35 @@ public:
         if (a.conflict) { ++stats.conflict; out_ << "conflict\n"; return; }
         if (a.base > bound_) { ++stats.size; out_ << "size\n"; return; }
         if (st.sx > 2 * st.x) { ++stats.over; out_ << "over\n"; return; }
+        if (!cfg_.baseline && cfg_.road_reduced_three && depth == 0 && depth < cfg_.depth && !expired() &&
+            v22reducedthree::applicable(bound_, st.euler, st.exact, st.present, st.ban)) {
+            const unsigned b = cfg_.road_reduced_three;
+            const auto children = road_candidates(st, a, b, available);
+            if (children.size() <= available) {
+                State absent = st;
+                for (const auto q : children) absent.ban.insert(mpz_class(q));
+                ++stats.reduced_three_trials;
+                stats.reduced_three_result = v22reducedthree::evaluate(bound_, st.x, st.sx, a.d, st.euler,
+                    absent.exact, absent.present, absent.ban, [this] { return expired(); });
+                if (stats.reduced_three_result.rejects()) {
+                    emit_road(st, children, depth, reserved, b, "road-reduced-three", {}, {});
+                    return;
+                }
+            }
+            if (expired()) { ++stats.elapsed_open; open(true); return; }
+        }
+        if (!cfg_.baseline && cfg_.reduced_three_witness && !stats.reduced_three_trials && !expired() &&
+            v22reducedthree::applicable(bound_, st.euler, st.exact, st.present, st.ban)) {
+            ++stats.reduced_three_trials;
+            stats.reduced_three_result = v22reducedthree::evaluate(bound_, st.x, st.sx, a.d, st.euler,
+                st.exact, st.present, st.ban, [this] { return expired(); });
+            if (stats.reduced_three_result.rejects()) {
+                ++stats.reduced_three;
+                out_ << "reduced-three\n";
+                return;
+            }
+            if (expired()) { ++stats.elapsed_open; open(true); return; }
+        }
         const bool explicit_joint_lte = cfg_.joint_lte_witness.p != 0;
         if (!cfg_.baseline && stats.joint_lte_trials == 0 && !expired() &&
             ((explicit_joint_lte && depth == 0) || (!explicit_joint_lte && cfg_.joint_lte)) &&
@@ -1008,10 +1041,12 @@ private:
         else if (tag == "supply") ++stats.supply;
         else if (tag == "joint") ++stats.joint;
         else if (tag == "joint-exact") ++stats.joint_exact;
+        else if (tag == "road-reduced-three") ++stats.road_reduced_three;
         else ++stats.roads;
         if (candidates.empty()) ++stats.road_leaves;
         stats.max_b = std::max(stats.max_b, b);
-        out_ << tag << ' ' << b << ' ' << cfg_.trial;
+        out_ << tag << ' ' << b;
+        if (tag != "road-reduced-three") out_ << ' ' << cfg_.trial;
         if (tag == "knapsack") out_ << ' ' << cfg_.knapsack;
         if (tag == "supply") out_ << ' ' << supply_target;
         if (tag == "joint" || tag == "joint-exact")
@@ -1301,7 +1336,7 @@ int main(int argc, char** argv) {
             "[--joint-lte] [--joint-lte-witness P Q WP WQ] [--rough-blocks R] [--price] [--supply] [--euler T] [--nodes N] "
             "[--depth N] [--seconds N] [--trial R] [--road R] [--knapsack T] [--forest HEAD] "
             "[--joint T [--joint-witness B P MU ETA TAU | --joint-exact-witness B P MU SIGNED_ETA TAU]] "
-            "[--factor-cache PATH] [--prime-candidates PATH]");
+            "[--reduced-three-witness] [--road-reduced-three B] [--factor-cache PATH] [--prime-candidates PATH]");
         Config cfg;
         std::string joint_target;
         for (int i = 3; i < argc; ++i) {
@@ -1316,6 +1351,10 @@ int main(int argc, char** argv) {
             if (opt == "--cyclo-rebate") { cfg.cyclo_rebate = true; continue; }
             if (opt == "--cyclo-quota") { cfg.cyclo_quota = true; continue; }
             if (opt == "--lte-supply") { cfg.lte_supply = true; continue; }
+            if (opt == "--reduced-three-witness" || opt == "--reduced-three") {
+                cfg.reduced_three_witness = true;
+                continue;
+            }
             if (opt == "--cyclo-return-witness" || opt == "--cyclo-rebate-witness" ||
                 opt == "--cyclo-quota-witness" || opt == "--lte-supply-witness") {
                 const bool lte = opt == "--lte-supply-witness", quota = opt == "--cyclo-quota-witness";
@@ -1418,6 +1457,10 @@ int main(int argc, char** argv) {
             else if (opt == "--seconds") cfg.seconds = number(argv[i], 86400, "seconds");
             else if (opt == "--knapsack") cfg.knapsack = number(argv[i], MaxSieve, "knapsack limit");
             else if (opt == "--joint") cfg.joint = number(argv[i], MaxSieve, "joint limit");
+            else if (opt == "--road-reduced-three") {
+                cfg.road_reduced_three = number(argv[i], 20001, "reduced road cutoff");
+                if (cfg.road_reduced_three < 4) throw std::runtime_error("invalid reduced road cutoff");
+            }
             else if (opt == "--euler") cfg.euler = number(argv[i], MaxSieve, "Euler limit");
             else if (opt == "--lte-reserve-split") {
                 cfg.lte_reserve_split = number(argv[i], v22rough::max_rough, "lte-reserve-split horizon");
@@ -1478,7 +1521,13 @@ int main(int argc, char** argv) {
                   << " euler_trials=" << s.euler_trials << " euler=" << s.euler
                   << " hint_checks=" << s.hint_checks << " hint_hits=" << s.hint_hits
                   << " budget=" << s.budget << " elapsed_open=" << s.elapsed_open
-                  << " unresolved=" << s.unresolved << '\n';
+                  << " unresolved=" << s.unresolved;
+        if (cfg.reduced_three_witness || cfg.road_reduced_three) {
+            std::cout << " reduced_three_trials=" << s.reduced_three_trials << " reduced_three=" << s.reduced_three
+                      << " road_reduced_three=" << s.road_reduced_three;
+            if (s.reduced_three_result.valid) std::cout << " reduced_three_margin=" << s.reduced_three_result.margin;
+        }
+        std::cout << '\n';
         return s.open ? 3 : 0;
     } catch (const std::exception& error) {
         std::cerr << "V22_ERROR " << error.what() << '\n';
