@@ -39,6 +39,7 @@ CORE = [
     ('Research/CHGN2400/Neighbor190/Test.py',),
     (PREFIX+'Tests.py',),
     (PREFIX+'Root1304/Replay.py',),
+    (PREFIX+'Root1304/F150/Replay.py',),
     (PREFIX+'Euler36225/Replay.py',),
     (PREFIX+'Euler36217/Replay.py',),
     (PREFIX+'Euler36213/Replay.py',),
@@ -94,6 +95,7 @@ EXTENDED = [
     (PREFIX+'HighBlocks/ExteriorLinear3/Band40Count.py',),
     (PREFIX+'HighBlocks/ExteriorLinear3/Band30.py',),
     (PREFIX+'HighBlocks/ExteriorLinear3/Band30Count.py',),
+    (PREFIX+'HighBlocks/ExteriorLinear3/Band20.py',),
     (PREFIX+'LinearWide/Test.py',),
     (PREFIX+'LinearWide/Union.py',),
     (PREFIX+'NearOrigin31.py',PREFIX+'NearOrigin31.json.gz'),
@@ -120,15 +122,18 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--extended',action='store_true')
     ap.add_argument('--outer-band',action='store_true',help='also replay all 18 complete exterior origin bands (long)')
-    ap.add_argument('--linear-wide',action='store_true',help='also replay all ten linear wide bands in pure Python (long)')
+    ap.add_argument('--linear-wide',action='store_true',help='also replay all fourteen linear wide bands in pure Python (long)')
     ap.add_argument('--lower-euler-cap',action='store_true',help='also replay the 5*10^574 strict cutoff in pure Python (long)')
+    ap.add_argument('--compose-euler36',action='store_true',help='compose the h102/h108 conditional Euler-exponent cap (long)')
     ap.add_argument('--verbose',action='store_true',help='include full JSON receipts in the output')
     args = ap.parse_args()
     programs = CORE + (EXTENDED if args.extended else [])
     if args.outer_band:
         programs += [('Research/ExactPricing2400/OuterBand/VerifyBand.py','--complete')]
     if args.linear_wide:
-        programs += [(PREFIX+'LinearWide/Replay.py','--band',str(k)) for k in range(1,11)]
+        programs += [(PREFIX+'LinearWide/Replay.py','--band',str(k)) for k in range(1,15)]
+    if args.compose_euler36:
+        programs += [(PREFIX+'Euler36205/ComposeCap.py','--endpoint')]
     if args.lower_euler_cap:
         programs += [('Research/ExactPricing2400/LinearPilot/OddCompletion.py','--factor','5','--exponent','574','--budget','75',
                       '--compare','Research/ExactPricing2400/LinearPilot/Budget75Q5e574.json')]

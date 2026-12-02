@@ -90,13 +90,15 @@ def run(data, lower=Q, upper=None, expected=(255,5), mixed=False):
         composite,_,nonpure=caps()
         assert lower>=10**24 and lower>max(z for _,_,z in composite)
         if mixed:
-            assert (lower,upper) in ((4*10**25,nonpure+1),(3*10**25,4*10**25))
+            assert (lower,upper) in ((4*10**25,nonpure+1),(3*10**25,4*10**25),(2*10**25,3*10**25))
         else:
             assert lower>nonpure
     small=unique([((r,h,q),v) for r,h,q,v in data['residual']])
     full=set(); trial=0; decided=0; checked_small=set()
     if mixed:
-        if lower==3*10**25:
+        if lower==2*10**25:
+            from StripBand import band20_rows as band_rows
+        elif lower==3*10**25:
             from Band30Count import band_rows
         else:
             from Band40Count import band_rows
@@ -129,7 +131,8 @@ def run(data, lower=Q, upper=None, expected=(255,5), mixed=False):
         c,ah=net(t)
         assert F*(q*r**h)**40*c.numerator**2>H*c.denominator**2
     if mixed:
-        summary={1:[4691,389],5:[1229,126]} if lower==4*10**25 else {1:[5604,474],5:[1549,169]}
+        summary={2:{1:[5472,584],5:[1914,229],29:[1,0]},
+                 3:{1:[5604,474],5:[1549,169]},4:{1:[4691,389],5:[1229,126]}}[lower//10**25]
         assert {c:a[:2] for c,a in counts.items()}==summary
         if lower==4*10**25:assert counts=={1:[4691,389,8],5:[1229,126,4]}
     assert full==records.keys()

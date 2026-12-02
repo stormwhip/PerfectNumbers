@@ -27,7 +27,7 @@ def control(scanner):
             assert MIN<=2*m-1 and 4001<=((Q//(2*m))-1)//2
             kmax=Q//(2*m)
             assert 2*m*kmax-1<Q<=2*m*(kmax+1)-1
-    assert len(all_cases)==171
+    assert len(all_cases)==244
     boundary=2*P**212*S**72*95521-1
     assert not blocked(boundary,32) and blocked(boundary)
     g=pow(37,(boundary-1)//87,boundary)
