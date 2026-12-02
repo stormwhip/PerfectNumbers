@@ -27,7 +27,7 @@ jobs:
         run: python3 -I -S -B Research/ProofTreeV22/Recheck.py
       - name: Regenerate representative prices with the GMP engine
         run: |
-          for scope in 7x12.new7.42-2-8.h156 11x4.f310 13x4.f198 11x4.f250; do
+          for scope in 7x12.new7.42-2-8.h156 11x4.f310 13x4.f198 11x4.f250 19x46.q10.f2.h306; do
             python3 -I -S -B Research/ProofTreeV22/ReplayEngine.py \
               --engine .v22-local/ProofTreeV22 --prefix "$scope"
           done

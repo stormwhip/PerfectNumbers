@@ -40,15 +40,19 @@ SMALL = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)
 DECIMAL = re.compile(r"0|[1-9][0-9]*", re.ASCII)
 
 
-@lru_cache(maxsize=1)
-def _cyclo_checker():
-    path = Path(__file__).resolve().with_name("CycloSupply.py")
-    spec = spec_from_file_location("_v22_local_cyclo_supply", path)
+@lru_cache(maxsize=2)
+def _local_checker(name: str):
+    path = Path(__file__).resolve().with_name(name + ".py")
+    spec = spec_from_file_location("_v22_local_" + name, path)
     if spec is None or spec.loader is None:
-        raise ValueError("could not load local cyclotomic checker")
+        raise ValueError("could not load local exact checker")
     module = module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+def _cyclo_checker():
+    return _local_checker("CycloSupply")
 
 
 @dataclass(frozen=True)
@@ -1039,7 +1043,7 @@ def verify_summary(
             r = _number(row[1], 2, MAX_CUT)
             t = _number(row[2], 5, MAX_CUT)
             _euler_terminal(state, ar, r, t, bound)
-        elif op in ("cyclo-return", "cyclo-rebate", "cyclo-quota") and len(row) == 4:
+        elif op in ("cyclo-return", "cyclo-rebate", "cyclo-quota", "lte-supply") and len(row) == 4:
             if operators[op] > 16:
                 raise ValueError("too many cyclotomic-return leaves")
             p = _number(row[1], 3, 20_000_000_000)
@@ -1050,9 +1054,12 @@ def verify_summary(
                 raise ValueError("cyclo-return: target must be exact")
             deficit = exact[p] - _vp(ar.sigma, p)[0]
             pieces = [] if state.euler else _block_partition(state, ar)
-            checker = _cyclo_checker()
-            evaluate = checker.rejects_single_return if op == "cyclo-return" else checker.rejects_finite
-            kwargs = {} if op == "cyclo-return" else {"quota": op == "cyclo-quota"}
+            if op == "lte-supply":
+                evaluate = _local_checker("LTESupply").rejects_lte
+            else:
+                checker = _cyclo_checker()
+                evaluate = checker.rejects_single_return if op == "cyclo-return" else checker.rejects_finite
+            kwargs = ({"quota": op == "cyclo-quota"} if op in ("cyclo-quota", "cyclo-rebate") else {})
             if not evaluate(p, deficit, bound // ar.x, state.ban | exact.keys(),
                             bound // (ar.x * ar.d), pieces, num, den, fixed=state.euler, **kwargs):
                 raise ValueError(f"{op}: insufficient returned valuation bound")

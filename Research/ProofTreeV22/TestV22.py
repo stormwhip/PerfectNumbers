@@ -173,6 +173,21 @@ class VerifierTests(unittest.TestCase):
         self.invalid(q["11x4.f252"].seed(), "cyclo-rebate 3221 2 1")
         self.invalid(q["13x4.f238"].seed(), "cyclo-return 3221 2 1")
 
+    def test_lte_supply_with_large_fixed_pivot(self):
+        reg, _ = BigPrime._historical_q46(HERE.parents[1] / "Research/Night2400/C11/DeepLeaves.json.gz")
+        q = Frontier.open_queries()
+        good = q["19x46.q10.f2.h306"].seed(registry=reg)
+        low = q["19x46.q10.f2.h302"].seed(registry=reg)
+        self.assertTrue(Verify.verify(good, cert("lte-supply 23 8 1"), registry=reg))
+        with self.assertRaises(ValueError):
+            Verify.verify(low, cert("lte-supply 23 8 1"), registry=reg)
+        with self.assertRaises(ValueError):
+            Verify.verify(good, cert("lte-supply 23 8 1"))
+        index_seed = FactorIndex.parse_seed(good, registry=reg)
+        self.assertIn(BigPrime.Q46, dict(index_seed.exact))
+        with self.assertRaises(ValueError):
+            FactorIndex.parse_seed(good)
+
     def test_historical_fiber_scope(self):
         fiber = seed("exact 11 4", "exact 3221 105", "ban 7", "ban 19", digits=2400)
         self.assertEqual(History._scope(fiber, "11x4-fast"), (11, 3221, 105, [7, 19]))

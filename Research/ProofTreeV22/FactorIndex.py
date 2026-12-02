@@ -116,8 +116,8 @@ class SeedCase:
     slice: str = "-"
 
 
-def parse_seed(text: str) -> Seed:
-    """Read V22SEED1. Unproved primes (including >= 2**64) are rejected."""
+def parse_seed(text: str, registry=None) -> Seed:
+    """Read V22SEED1. Unproved primes are rejected; an explicit registry may prove larger bases."""
     if len(text) > MAX_SEED_BYTES or not text.isascii():
         raise ValueError("seed must be ASCII and within the input size cap")
     lines = text.replace("\r\n", "\n").removesuffix("\n").split("\n")
@@ -153,9 +153,10 @@ def parse_seed(text: str) -> Seed:
                 raise ValueError(f"unknown or misplaced field {tag!r}")
             if len(tokens) != (2 if tag == "exact" else 1):
                 raise ValueError(f"wrong field count for {tag}")
-            p = bounded(tokens[0], U64 - 1)
-            if p == 2 or not is_prime64(p):
-                raise ValueError(f"{tag} base must be a deterministic odd uint64 prime")
+            p = positive_decimal(tokens[0]) if len(tokens[0]) <= 2467 else 0
+            if p < 3 or p % 2 == 0 or p.bit_length() > 8192 or not (
+                    is_prime64(p) if p < U64 else registry is not None and registry(p)):
+                raise ValueError(f"{tag} base must be a proved odd prime")
             target = {"exact": exact, "present": present, "ban": ban}[tag]
             if p in target:
                 raise ValueError(f"duplicate {tag} base {p}")
@@ -238,7 +239,7 @@ def trial_primes(limit: int) -> list[int]:
 
 
 def _row(p: int, e: int, known: set[int], trial: list[int],
-         trial_limit: int, rough_min: int, candidates: tuple[int, ...]) -> dict:
+         trial_limit: int, rough_min: int, candidates: tuple[int, ...], registry=None) -> dict:
     sigma = (pow(p, e + 1) - 1) // (p - 1)
     rem = sigma
     extracted = []
@@ -272,9 +273,15 @@ def _row(p: int, e: int, known: set[int], trial: list[int],
             hits.append({"n": str(q), "status": "prime64"})
             peel(q, "verified_hint")
         elif q >= U64:
-            hits.append({"n": decimal(q), "status": "unproven_large_divisor"})
+            if registry and registry(q):
+                hits.append({"n": decimal(q), "status": "ecpp_prime"})
+                peel(q, "verified_ecpp_hint")
+            else:
+                hits.append({"n": decimal(q), "status": "unproven_large_divisor"})
     if is_prime64(rem):
         peel(rem, "prime64_residual")
+    elif rem > 1 and registry and registry(rem):
+        peel(rem, "ecpp_residual")
     return {"p": str(p), "e": e, "sigma": decimal(sigma),
             "factors": sorted(extracted, key=lambda item: int(item["p"])),
             "trial_limit": trial_limit, "pre_hint_residual": decimal(trial_residual),
@@ -285,7 +292,7 @@ def _row(p: int, e: int, known: set[int], trial: list[int],
 
 
 def build_index(seeds: Iterable[Seed | SeedCase], *, trial_limit: int = 1000,
-                hints: Iterable[int] = ()) -> dict:
+                hints: Iterable[int] = (), registry=None) -> dict:
     """Build C -> state ID -> key -> slice -> exact row labels for C > 1."""
     trial = trial_primes(trial_limit)
     rough_min = trial_limit + 1
@@ -298,14 +305,14 @@ def build_index(seeds: Iterable[Seed | SeedCase], *, trial_limit: int = 1000,
         case = item if isinstance(item, SeedCase) else SeedCase(item)
         text = case.seed.canonical_text()
         # The Python API does not bypass checks if given a manually built Seed.
-        seed = parse_seed(text)
+        seed = parse_seed(text, registry=registry)
         state_id = sha256(text.encode("ascii")).hexdigest()
         if state_id not in states:
             # A banned prime is still a proven prime, not a known divisor of N.
             # If it divides a sigma row we record that arithmetic only.
             known = {p for p, _ in seed.exact} | set(seed.present) | set(seed.ban)
             rows = {f"{p}^{e}": _row(p, e, known, trial, trial_limit,
-                                     rough_min, candidates) for p, e in seed.exact}
+                                     rough_min, candidates, registry) for p, e in seed.exact}
             states[state_id] = {"seed": text, "rows": rows, "labels": []}
         state = states[state_id]
         label = {"key": case.key, "slice": case.slice}
@@ -340,6 +347,8 @@ def ochem_cache_text(index: dict) -> str:
         for row in state["rows"].values():
             p = positive_decimal(row["p"])
             d = row["e"] + 1
+            if p >= U64:
+                continue  # The legacy V21 wire cannot represent this base.
             if not is_prime64(p) or not 2 <= d <= MAX_EXPONENT + 1:
                 raise ValueError("unsupported row in Ochem cache export")
             sigma = (pow(p, d) - 1) // (p - 1)
@@ -357,6 +366,7 @@ def main(argv: list[str] | None = None) -> int:
     cli.add_argument("--seed-case", nargs=3, action="append", default=[],
                      metavar=("KEY", "SLICE", "PATH"))
     cli.add_argument("--trial-limit", type=int, default=1000)
+    cli.add_argument("--registry", type=Path, help="offline V22ECPP1 data for large seed bases")
     cli.add_argument("--source", type=Path, action="append", default=[],
                      help="explicit flat list, one decimal candidate per line")
     cli.add_argument("--ochem", type=Path, action="append", default=[],
@@ -372,6 +382,14 @@ def main(argv: list[str] | None = None) -> int:
     if not inputs and args.emit_hints != "all":
         cli.error("provide --seed or --seed-case (not required with --emit-hints all)")
     try:
+        registry = None
+        if args.registry:
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            try:
+                from BigPrime import load_registry
+            finally:
+                sys.path.pop(0)
+            registry = load_registry(args.registry)
         hints = repo_hints() if args.repo_cache else set()
         for path in args.source:
             hints.update(read_hints(path.read_text(encoding="utf-8")))
@@ -380,13 +398,13 @@ def main(argv: list[str] | None = None) -> int:
         cases = []
         for key, slice_, path in inputs:
             try:
-                cases.append(SeedCase(parse_seed(path.read_bytes().decode("ascii")), key, slice_))
+                cases.append(SeedCase(parse_seed(path.read_bytes().decode("ascii"), registry=registry), key, slice_))
             except (OSError, ValueError) as exc:
                 raise ValueError(f"{path}: {exc}") from exc
         if args.emit_hints == "all":
             sys.stdout.write(cache_text(hints))
         else:
-            index = build_index(cases, trial_limit=args.trial_limit, hints=hints)
+            index = build_index(cases, trial_limit=args.trial_limit, hints=hints, registry=registry)
             if args.emit_hints == "matched":
                 sys.stdout.write(cache_text(matched_hints(index)))
             elif args.emit_hints == "ochem-matched":

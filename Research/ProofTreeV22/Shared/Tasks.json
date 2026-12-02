@@ -3,7 +3,7 @@
   "repository_scope": "Only PerfectNumbers-V22. Do not run excluded Gemini keys (11,16), (11,6), (19,30).",
   "tasks": [
     {"agent": "A", "status": "review", "scope": "Independent verifier, malformed proofs, exact coverage and resource caps"},
-    {"agent": "B", "status": "implement", "scope": "C++ core search integration and opt-in adaptive branching"},
+    {"agent": "B", "status": "implemented", "scope": "C++ core integration, adaptive branching, exact cyclotomic price families and option ablation"},
     {"agent": "C", "status": "implemented", "scope": "Fermat-type fixed-Euler valuation forcing, anonymous capacity bound"},
     {"agent": "D", "status": "implemented", "scope": "Zero-edge pricing, parity completion, shared forest recurrence"},
     {"agent": "E", "status": "test", "scope": "Offline factor and witness indexing, checked discovery data"},

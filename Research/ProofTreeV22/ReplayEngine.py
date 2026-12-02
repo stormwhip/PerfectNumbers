@@ -11,7 +11,8 @@ from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from Frontier import open_queries
+from BigPrime import _historical_q46
+from Frontier import REPO, open_queries
 from Verify import verify_summary
 
 
@@ -26,19 +27,27 @@ def main():
         p.error("--limit must be positive")
     ledger = json.loads((HERE / "Results.json").read_bytes())
     queries = open_queries()
-    rows = [v for k in ("proved_cells", "proved_first_fibers") for v in ledger.get(k, [])
+    rows = [v for k in ("proved_cells", "proved_q46_cells", "proved_first_fibers") for v in ledger.get(k, [])
             if v["nodes"] == 1 and v["query"].startswith(a.prefix)][:a.limit]
     engine = a.engine.resolve(strict=True)
     temp = HERE.parents[1] / ".v22-local"
     temp.mkdir(exist_ok=True)
     with TemporaryDirectory(prefix="v22-engine-", dir=temp) as folder:
         seedpath, out = Path(folder) / "Seed.txt", Path(folder) / "Proof.txt"
+        primes = Path(folder) / "Primes.txt"
+        q46_registry = None
+        if any(v["query"].startswith("19x46.q10.") for v in rows):
+            q46_registry, _ = _historical_q46(REPO / "Research/Night2400/C11/DeepLeaves.json.gz")
+            primes.write_text("".join(f"{q}\n" for q in sorted(q46_registry.subjects)), encoding="ascii")
         for row in rows:
             name = row["query"]
-            seed = queries[name].seed()
+            registry = q46_registry if name.startswith("19x46.q10.") else None
+            seed = queries[name].seed(registry=registry)
             _, op = (HERE / "Certificates" / row["proof"]).read_text(encoding="ascii").splitlines()
             verb, *args = op.split()
             flags = ["--" + verb] if a.auto else ["--" + verb + "-witness", *args]
+            if registry:
+                flags += ["--prime-candidates", str(primes)]
             seedpath.write_text(seed, encoding="ascii", newline="\n")
             t = perf_counter()
             run = subprocess.run([str(engine), str(seedpath), str(out), "--nodes", "1",
@@ -46,7 +55,7 @@ def main():
                                  text=True, timeout=45)
             if run.returncode not in (0, 3):
                 raise SystemExit(f"{name}: {run.returncode} {run.stderr}")
-            s = verify_summary(seed, out.read_text(encoding="ascii"), collect_open=False)
+            s = verify_summary(seed, out.read_text(encoding="ascii"), registry=registry, collect_open=False)
             if s.proved != (run.returncode == 0) or (not a.auto and not s.proved):
                 raise SystemExit(f"{name}: unexpected engine result")
             print(f"{name} {'PROVED' if s.proved else 'OPEN'} {perf_counter()-t:.4f}s", flush=True)

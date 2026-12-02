@@ -266,6 +266,15 @@ class LiftCache {
     }
 
 public:
+    // Borrowed complete lift stage; valid until the next cache access.
+    // Used by the independent LTE census with the same exact lift kernel.
+    template<class Stop>
+    const detail::Stage* lifted_stage(std::uint64_t p, unsigned order, unsigned j, Stop stop) {
+        if (p < 3 || p > max_joint_target || order < 2 || order > max_order ||
+            (p - 1) % order != 0 || j == 0 || j > max_return_gap) return nullptr;
+        return stage(p, order, j, stop);
+    }
+
     template<class Excluded, class Stop>
     bool rejects_finite(std::uint64_t p, unsigned gap, const mpz_class& cap, Excluded excluded,
                         unsigned credit, unsigned num, unsigned den, bool fixed, Stop stop, bool quota = false) {
