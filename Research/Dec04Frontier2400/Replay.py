@@ -221,6 +221,10 @@ EXTENDED = [
     ('Research/ExactPricing2400/LinearPilot/Delta540.py','--factor','1','--budget','145','--compare',
      'Research/ExactPricing2400/LinearPilot/Budget145Q539Delta.json'),
     (PREFIX+'LinearWide/Projected539.py',),
+    ('Research/ExactPricing2400/LinearPilot/Delta539.py','--self-test'),
+    ('Research/ExactPricing2400/LinearPilot/Delta539.py','--compare',
+     'Research/ExactPricing2400/LinearPilot/Budget146Q538Delta.json'),
+    (PREFIX+'LinearWide/Projected538.py',),
     ('Research/ExactPricing2400/TestCore.py',),
     ('Research/ExactPricing2400/Verify.py',),
 ]
@@ -242,7 +246,9 @@ def main():
     if args.linear_wide:
         programs += [(PREFIX+'LinearWide/Replay.py','--band',str(k)) for k in range(1,15)]
     if args.compose_euler36:
-        programs += [(PREFIX+'Euler36181/ComposeCap.py','--both')]
+        programs += [(PREFIX+'Euler36169/ComposeCap.py','--full'),
+                     (PREFIX+'Euler36165Scout/Census.py',),
+                     (PREFIX+'Euler36165Scout/GuardedQ5.py',)]
     if args.lower_euler_cap:
         programs += [('Research/ExactPricing2400/LinearPilot/OddCompletion.py','--fast',str(args.lower_euler_cap.resolve(strict=True)),
                       '--factor','5','--exponent','574','--budget','75',
