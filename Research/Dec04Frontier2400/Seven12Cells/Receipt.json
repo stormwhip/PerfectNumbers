@@ -27,6 +27,32 @@
         "split": 54
       }
     },
+    "7x12.new7.42-2-12.h90": {
+      "closedLeaves": 1448,
+      "operators": {
+        "ban-abund": 2451,
+        "blocks": 17,
+        "conflict": 709,
+        "forest": 29,
+        "minover": 13,
+        "price": 209,
+        "size": 471,
+        "split": 84
+      }
+    },
+    "7x12.new7.42-2-18.h102": {
+      "closedLeaves": 2370,
+      "operators": {
+        "ban-abund": 2778,
+        "blocks": 41,
+        "conflict": 762,
+        "forest": 82,
+        "minover": 43,
+        "price": 322,
+        "size": 1120,
+        "split": 178
+      }
+    },
     "7x12.new7.42-2-20.h94": {
       "closedLeaves": 30,
       "operators": {
@@ -36,6 +62,45 @@
         "price": 2,
         "size": 5,
         "split": 2
+      }
+    },
+    "7x12.new7.42-2-26.h126": {
+      "closedLeaves": 1882,
+      "operators": {
+        "ban-abund": 2318,
+        "blocks": 26,
+        "conflict": 1215,
+        "forest": 21,
+        "minover": 49,
+        "price": 142,
+        "size": 429,
+        "split": 92
+      }
+    },
+    "7x12.new7.42-2-48.h108": {
+      "closedLeaves": 11668,
+      "operators": {
+        "ban-abund": 6818,
+        "blocks": 286,
+        "conflict": 3164,
+        "forest": 326,
+        "minover": 94,
+        "price": 1537,
+        "size": 6261,
+        "split": 1008
+      }
+    },
+    "7x12.new7.42-2-6.h114": {
+      "closedLeaves": 871,
+      "operators": {
+        "ban-abund": 424,
+        "blocks": 1,
+        "conflict": 377,
+        "forest": 16,
+        "minover": 7,
+        "price": 143,
+        "size": 327,
+        "split": 57
       }
     },
     "7x12.new7.42-2-8.h120": {

@@ -22,6 +22,7 @@ CORE = [
     ('Research/CHGN2400/Followup/VerifySparse.py',),
     ('Research/CHGN2400/Followup/TestRepeated.py',),
     (PREFIX+'Tests.py',),
+    (PREFIX+'Root1906/Run.py',),
     (PREFIX+'Root1908/Run.py',),
     (PREFIX+'Root1910/Run.py',),
     (PREFIX+'Root1912/Run.py',),
@@ -47,6 +48,9 @@ EXTENDED = [
     (PREFIX+'NearOriginForest.py',),
     (PREFIX+'NearOriginMultiplicity.py',),
     (PREFIX+'NearOriginAbundance.py',),
+    ('Research/ExactPricing2400/NearPilot/Replay.py',),
+    ('Research/ExactPricing2400/NearPilot/Independent.py',),
+    ('Research/ExactPricing2400/NearPilot/Test.py',),
     ('Research/ExactPricing2400/TestCore.py',),
     ('Research/ExactPricing2400/Verify.py',),
 ]
