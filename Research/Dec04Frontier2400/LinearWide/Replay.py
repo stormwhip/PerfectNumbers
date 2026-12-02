@@ -1,4 +1,4 @@
-"""Replay disjoint complete double-positive windows at the strict 10^578 cap."""
+"""Replay complete double-positive windows at individually proved strict Euler caps."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
@@ -15,7 +15,9 @@ from VerifyNarrowWideGrid import check, P, S, MIN
 Q=10**578
 BEFORE=10**583-1
 BANDS=((300_000_000,1_000_000_000,13),(1_000_000_000,3_000_000_000,18),
-       (3_000_000_000,10_000_000_000,18),(10_000_000_000,30_000_000_000,16))
+       (3_000_000_000,10_000_000_000,18),(10_000_000_000,30_000_000_000,16),
+       (30_000_000_000,100_000_000_000,19),(100_000_000_000,300_000_000_000,18))
+EXPONENTS=(578,578,578,578,577,577)
 PREVIOUS=[H/'Wider583Coverage.json',H/'NarrowWideGrid31.json',*(H/f'NarrowWideGrid31{s}.json' for s in ('Third','Fourth','Fifth','Sixth','Seventh','Eighth'))]
 
 
@@ -32,7 +34,7 @@ def prior():
     return old,pins
 
 
-def census(lo,hi):
+def census(lo,hi,Q=Q):
     return [(i,j) for i in range(1,269) for j in range(1,102)
             if (m:=P**i*S**j) and MIN<=2*m-1 and
             (4*lo+2)*m-1<=BEFORE<(4*hi+2)*m-1 and
@@ -48,7 +50,8 @@ def main():
     ap.add_argument('--band',choices=range(1,len(BANDS)+1),type=int,default=1)
     a=ap.parse_args()
     old,pins=prior(); lo,hi,count=BANDS[a.band-1]
-    c=census(lo,hi)
+    e=EXPONENTS[a.band-1]; Q=10**e
+    c=census(lo,hi,Q)
     if len(c)!=count or set(c)&old:raise ValueError('historical overlap or wrong exact domain')
     scanner=str(a.scanner.resolve(strict=True)) if a.scanner else None
     with ProcessPoolExecutor(max_workers=a.workers) as pool:
@@ -56,7 +59,7 @@ def main():
         for row in pool.map(partial(check,binary=scanner,Q=Q),c):
             rows.append(row)
             print(row,flush=True)
-    report=dict(factor=1,exponent=578,historicalHalfIndex=[lo,hi],historicalNormalizedHashes=pins,
+    report=dict(factor=1,exponent=e,historicalHalfIndex=[lo,hi],historicalNormalizedHashes=pins,
                 rows=rows)
     if a.record:
         with a.record.open('x',encoding='utf-8',newline='\n') as fp:

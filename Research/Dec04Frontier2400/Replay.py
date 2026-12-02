@@ -74,8 +74,8 @@ EXTENDED = [
     ('Research/ExactPricing2400/OuterBand/CompareHistory.py',),
     ('Research/ExactPricing2400/OuterPositive/Test.py',),
     ('Research/ExactPricing2400/OuterPositive/Verify.py','--dual-tail'),
-    ('Research/ExactPricing2400/LinearPilot/Cofactor.py','--exponent','578','--budget','74','--compare','Research/ExactPricing2400/LinearPilot/Budget74Q578.json'),
-    ('Research/ExactPricing2400/LinearPilot/Grid.py','--exponent','578','--compare','Research/ExactPricing2400/LinearPilot/GridQ578.json'),
+    ('Research/ExactPricing2400/LinearPilot/OddCompletion.py','--exponent','576','--budget','75','--compare','Research/ExactPricing2400/LinearPilot/Budget75Q576.json'),
+    ('Research/ExactPricing2400/LinearPilot/Grid.py','--exponent','576','--compare','Research/ExactPricing2400/LinearPilot/GridQ576.json'),
     ('Research/ExactPricing2400/TestCore.py',),
     ('Research/ExactPricing2400/Verify.py',),
 ]
@@ -85,14 +85,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--extended',action='store_true')
     ap.add_argument('--outer-band',action='store_true',help='also replay all 18 complete exterior origin bands (long)')
-    ap.add_argument('--linear-wide',action='store_true',help='also replay all four linear wide bands in pure Python (long)')
+    ap.add_argument('--linear-wide',action='store_true',help='also replay all six linear wide bands in pure Python (long)')
     ap.add_argument('--verbose',action='store_true',help='include full JSON receipts in the output')
     args = ap.parse_args()
     programs = CORE + (EXTENDED if args.extended else [])
     if args.outer_band:
         programs += [('Research/ExactPricing2400/OuterBand/VerifyBand.py','--complete')]
     if args.linear_wide:
-        programs += [(PREFIX+'LinearWide/Replay.py','--band',str(k)) for k in range(1,5)]
+        programs += [(PREFIX+'LinearWide/Replay.py','--band',str(k)) for k in range(1,7)]
     clock = monotonic()
     for program in programs:
         start = monotonic()

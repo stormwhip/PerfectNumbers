@@ -20,7 +20,7 @@ First partition by the two valuations of **`q+1`**, not of the full `σ(q^5)`. T
 
 Every numerical count is for entire pairs in its finite residue regime, not for linear coordinates or providers. Use these packet theorems disjunctively; their reserve or small-row premiums are never multiplied across cases. The cap and price proofs in this ledger inherit the published `1/8` reserve, ordinary bank, and (where stated) `10^42` small-base net premium. The individual backends do not reproduce all those historical theorem proofs. No result here bears on the rest of the global `10^2400` frontier.
 
-The [layer-specific cold entry](ReplayFifthLayer.py) runs the finite checks on both historical and new disjuncts. It uses standard-library Python with assertions enabled and takes tens of minutes; `--components` lists exactly what it runs.
+The [layer-specific cold entry](ReplayFifthLayer.py) runs the finite checks on both historical and new disjuncts. It uses standard-library Python with assertions enabled; the isolated end-to-end run passed all 16 invocations in 2,513.625 seconds on the research host. `--components` lists exactly what it runs.
 
 ```sh
 python -I -S -B Research/Dec04Frontier2400/ReplayFifthLayer.py

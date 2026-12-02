@@ -38,7 +38,7 @@ def work(item):
         lo,hi,b,e=F.R,U,a,c
     def run(lo,hi,b,e):
         return join(Z,ell,b,e,lo,hi,F.P,list_cap=16_000_000,
-                    cost_cap=220_000_000 if c==11 else 180_000_000)
+                    cost_cap={11:1_700_000_000,17:330_000_000}.get(c,180_000_000))
     out=run(lo,hi,b,e)
     if not out['excluded'] and out.get('reason')=='budget' and b==c:
         lo,hi,b,e=F.R,U,a,c

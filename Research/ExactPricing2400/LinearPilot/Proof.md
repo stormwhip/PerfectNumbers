@@ -1,6 +1,6 @@
 # Linear Euler upper cutoff via necessary small ordinary mass
 
-**Proved:** in the canonical `(31,268),3229^102` fiber with `N≤10^2400`, the Euler prime satisfies **`q<10^578`**, a factor 1300 below the prior [strict cutoff `13·10^580`](../../Dec02Frontier2400/Scaled31Factor013Proof.md). The intermediate `q<10^580` and `q<10^579` proofs serve as matched-budget controls. This is an exterior-tail exclusion: any `q≥10^578` is larger than each compulsory block and its fifth power would exceed the global bound, so it necessarily occupies the exterior with exponent 1. No Nielsen lift is applied to the linear return. The matched `4001` two-sided grid comparator finds **six additional complete cells** at `10^578` versus the frozen 23,881-open baseline; none were new at the two intermediate thresholds. New wider bands are separate work, and their overlap must be removed before combining counts.
+**Proved:** in the canonical `(31,268),3229^102` fiber with `N≤10^2400`, the Euler prime satisfies **`q<10^576`**, a factor 130,000 below the prior [strict cutoff `13·10^580`](../../Dec02Frontier2400/Scaled31Factor013Proof.md). The intermediate `q<10^580` and `q<10^579` proofs serve as matched-budget controls. This is an exterior-tail exclusion: any `q≥10^576` is larger than each compulsory block and its fifth power would exceed the global bound, so it necessarily occupies the exterior with exponent 1. No Nielsen lift is applied to the linear return. The matched `4001` two-sided grid comparator finds **77 additional complete cells** at `10^576` versus the frozen 23,881-open baseline, including the 52 at `5·10^576`, 40 at `10^577`, and six at `10^578`; none were new at the two preceding thresholds. New wider bands are separate work, and their overlap must be removed before combining counts.
 
 ## 1. Small ordinary support has mass `>10^72`
 
@@ -45,4 +45,33 @@ python -I -S -B -X int_max_str_digits=0 Research/ExactPricing2400/LinearPilot/Co
 python -I -S -B -X int_max_str_digits=0 Research/ExactPricing2400/LinearPilot/Grid.py --exponent 578 --compare Research/ExactPricing2400/LinearPilot/GridQ578.json
 ```
 
-These are standard-library/no factor-bank exact replay. [FindBudget.py](FindBudget.py) is only a SymPy discovery aid for supplying factors when the proof hits an honest unknown. No result here closes `(31,268)`, another key, or any shard.
+At `Q=10^577`, `K=10^74` reduces the census **42→18**. All 18 close; `(269,11,2)` requires 403,206,283 primary CRT pairs and no full-filter survivor exists. The [strict cutoff certificate](Budget74Q577.json) and [matched grid](GridQ577.json) record 40 new coordinates versus the frozen baseline, before any wider-band union.
+
+```sh
+python -I -S -B -X int_max_str_digits=0 Research/ExactPricing2400/LinearPilot/Cofactor.py --exponent 577 --budget 74 --compare Research/ExactPricing2400/LinearPilot/Budget74Q577.json
+python -I -S -B -X int_max_str_digits=0 Research/ExactPricing2400/LinearPilot/Grid.py --exponent 577 --compare Research/ExactPricing2400/LinearPilot/GridQ577.json
+```
+
+At `Q=5·10^576`, the same `K=10^74` reduces the census **42→19**. All 19 close, including 498,328,102 primary pairs and zero final survivors in `(269,11,2)`. The [strict cutoff certificate](Budget74Q5e576.json) and [matched grid](GridQ5e576.json) record 52 new coordinates versus the frozen baseline, before merging wider bands.
+
+```sh
+python -I -S -B -X int_max_str_digits=0 Research/ExactPricing2400/LinearPilot/Cofactor.py --factor 5 --exponent 576 --budget 74 --compare Research/ExactPricing2400/LinearPilot/Budget74Q5e576.json
+python -I -S -B -X int_max_str_digits=0 Research/ExactPricing2400/LinearPilot/Grid.py --factor 5 --exponent 576 --compare Research/ExactPricing2400/LinearPilot/GridQ5e576.json
+```
+
+## 4. Exact odd-multiplicity completion
+
+[OddCompletion.py](OddCompletion.py) refines the frozen fallback when a nonsquare cofactor `y=Z/r^c` has odd `c` and its raw bound is between `R^3` and `R^4`. It re-enumerates **every** supplier `(h,d)` entering that key. If any source allows `y≥R^4` the fallback is retained. Otherwise `Ω(y)≤3` and all nonsquares are covered by three disjoint shapes:
+
+* **Squarefree `y`:** its odd kernel is the whole `y`. The historical exact increment becomes `LQKR·Z·r^(h−2c)≤B`. Apply it separately to each source (when the exponent of `r` is negative use an exact integer lower root).
+* **`y=p³`:** the odd kernel is `p`. Check `p≤ min(⌊U_raw^(1/3)⌋,⌊B/(LQKR·r_min^(h−c))⌋)` by the ordinary exact `(ℓ,c,3)` join.
+* **`y=p²s` with `p≠s`:** the odd kernel is `s`. Then `s` divides `Z`, is a prime `1 mod 2ℓ`, and is at most `min(⌊U_raw/R²⌋,⌊B/(LQKR·r_min^(h−c))⌋)`. The segmented exact progression sieve removes only composites by factors up to `⌊√upper⌋`, checks all remaining primes by actual divisibility, and treats a real divisor as a hard replay failure. Neither the proof nor the sieve assumes the entire block is squarefree.
+
+For example, at `Q=10^576`, `K=10^75`, the sole widened odd fallback is `(269,29,1)`, originating from `(h,d)=(46,47)`. There are no admissible squarefree candidates, the bound on `s` is 114,728,564,342 (2,163,742 exact prime divisibility checks), and the cubical branch bounds `p` by 104,686,461,306 (11 primary CRT pairs, no full-filter survivor). All 19 refined windows close, certifying **`q<10^576`**. The historical `10^56` census at this same cutoff has 43 windows, versus 19 at `10^75`; the exact small-owner DFS uses the same two hints and reaches 167,821 nodes. The largest remaining standard join `(269,11,2)` checks 814,882,476 primary pairs with zero full-filter survivors. The [strict proof receipt](Budget75Q576.json) records all 19 successful joins, and the [matched grid receipt](GridQ576.json) records 77 complete coordinates, including all previously listed matched closures. Wider bands require a set union, not addition.
+
+```sh
+python -I -S -B -X int_max_str_digits=0 Research/ExactPricing2400/LinearPilot/OddCompletion.py --compare Research/ExactPricing2400/LinearPilot/Budget75Q576.json
+python -I -S -B -X int_max_str_digits=0 Research/ExactPricing2400/LinearPilot/Grid.py --exponent 576 --compare Research/ExactPricing2400/LinearPilot/GridQ576.json
+```
+
+These are standard-library/no factor-bank exact replays. [FindBudget.py](FindBudget.py) is only a SymPy discovery aid for supplying factors when the proof hits an honest unknown. No result here closes `(31,268)`, another key, or any shard.
