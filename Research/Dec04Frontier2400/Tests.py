@@ -12,6 +12,7 @@ sys.path.insert(0, str(HERE))
 import CheckBaseline as ledger
 import Rough13x618 as rough
 import ZelinskyScreen as zs
+import NearOrigin31 as origin
 from Verify import State
 
 spec = importlib.util.spec_from_file_location('root710', HERE/'Root710/VerifyFibers.py')
@@ -55,6 +56,17 @@ class Controls(unittest.TestCase):
         self.assertEqual(rough.audit(200_000,band=7), rough.audit(200_000,band=1024))
         with self.assertRaises(ValueError):
             rough.audit(rough.TARGET+1)
+
+    def test_near_origin_scope_and_ownership(self):
+        eligible = origin.scope(1000, 10000)
+        self.assertTrue(origin.PRIOR <= eligible.keys())
+        self.assertTrue(all(q % 84 == 29 for q in eligible))
+        with self.assertRaises(ValueError):
+            origin.prices(1289, [3,3], [])
+        with self.assertRaises(ValueError):
+            origin.prices(1289, [17], [])
+        with self.assertRaises(ValueError):
+            origin.scope(999, 10000)
 
     def test_zelinsky_existing_conflict_precedence(self):
         s = State(((13,6),),frozenset({3,5,7}),frozenset({7}))
