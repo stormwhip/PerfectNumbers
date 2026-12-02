@@ -23,8 +23,8 @@ NEXT_SLICES = ((102,185), (108,185), (102,189), (108,189), (102,197), (108,197),
                (102,213), (108,213), (102,217), (108,217))
 NEXT_LIMITS = (6581,1851,5452,1575,3831,1165,2049,682,1778,604)
 PACKETS = (
-    ('Euler36Lower.json', 'aa11f7a15ae252371121c5479f332f2d241637249646d1ed4cbd11c408c5511d',
-     SLICES, LIMITS, '3x6.lower-euler', 46),
+    ('Euler36Lower.json', '0cbd77b630ea42ab351eb784ebc9006a301d2ce4eb75d770e611e4ae2527eb66',
+     SLICES, LIMITS, '3x6.lower-euler', 47),
     ('Euler36Next.json', '0362dc0aa5b1a22249cd637b5e2f388dc70f237df8113ca8fa958cf5cffe0276',
      NEXT_SLICES, NEXT_LIMITS, '3x6.next-euler', 111),
 )
