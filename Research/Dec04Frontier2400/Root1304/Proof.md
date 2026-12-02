@@ -1,0 +1,21 @@
+# Canonical (13,4): whole first fibers at 30941
+
+**The canonical key and its [singleton shard](../../../StudyDec02/OpenFrontier.json#L176-L181) remain open.** For `v₁₃(N)=4`, the exact row forces prime `q=σ(13⁴)=30941`; the canonical order forbids `19,7,11,31`. All new proofs use exactly those four forbiddens and only the two exact rows `(13,4),(30941,f)`. No extra support/Euler hypothesis is added.
+
+The [replay](Replay.py) independently compares exact integer arithmetic with stock Compose (Euler parity, banned emission, fixed-row oversupply, partial abundancy, and complete forced-divisor size). It checks 122 arithmetic-live first values and a strict raw size tail at `f=534`. Equality is retained. No surviving value is claimed to occur in an odd perfect number.
+
+## Frozen history and non-overlap
+
+* [Original integer forests](../../AstraFinalAfternoon2400/ElevenThirteen/ForestCoverage.json): 28; [CrossKeys](../../CrossKeys2400/ReplayLarge.json): 11 disjoint new, giving 39.
+* [UnifiedEvening net](../../UnifiedEvening2400/Matrix/EulerOdd/Net.json#L114-L145): 16 even, of which five overlap `{186,196,226,228,240}`; nine odd, of which `185` overlaps. Thus **19 additional**, not 25.
+* The [forced-row surplus](../../UnifiedEvening2400/Matrix/EulerOdd/SurplusAudit.py), [Child105](../../UnifiedEvening2400/Matrix/EulerOdd/Child105.py) and [V22 residual Euler](../../ProofTreeV22/Fiber172.py) separately exclude `101,105,172`. The two UnifiedEvening supplements are not in its net JSON.
+
+This leaves **61 historically excluded and exactly 61 in the frozen complement**. The inputs are SHA-256 pinned with LF-normalized text; the [receipt](Receipt.jsonl) publishes the full original domain, historical union, pinned complement, new exclusions, and final residual. Initial exploratory re-discoveries of `101` and `105` were never promoted or credited.
+
+## New whole fibers
+
+Stock V22 excludes **five** new whole first fibers, `81,93,122,140,158` (49 checked terminal leaves). The covered total is now **66 of 122**, leaving **56**. Four trees use the cyclotomic quota rule; the `f=140` tree uses cyclotomic return and rebate checks. Both producer hints and probable-prime tests are discovery only. The stock V22 verifier authenticates all 64-bit primes and any [offline ECPP chains](Registry.json) used in the exact-tree replay. The [focused trials](FocusedTrials.json) record selected unsuccessful runs; an unfinished tree is not a certificate.
+
+```text
+python -I -S -B -X int_max_str_digits=0 Research/Dec04Frontier2400/Root1304/Replay.py
+```
