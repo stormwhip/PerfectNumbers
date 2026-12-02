@@ -35,6 +35,8 @@ CORE = [
     ('Research/CHGN2400/Neighbor196/Replay.py','192'),
     ('Research/CHGN2400/Neighbor196/Test.py',),
     ('Research/CHGN2400/Neighbor196/Compare.py',),
+    ('Research/CHGN2400/Neighbor190/Replay.py',),
+    ('Research/CHGN2400/Neighbor190/Test.py',),
     (PREFIX+'Tests.py',),
     (PREFIX+'Root1304/Replay.py',),
     (PREFIX+'Euler36225/Replay.py',),
@@ -57,6 +59,8 @@ CORE = [
     (PREFIX+'Root724/Novel/Tests.py',),
     (PREFIX+'Root724/Residual/Check.py',),
     (PREFIX+'Root724/Residual/Tests.py',),
+    (PREFIX+'Root724/Deep72/Check.py',),
+    (PREFIX+'Root724/Deep72/Tests.py',),
     (PREFIX+'LowKeys/Replay.py',),
     ('Research/SharedLemmas2400/Tests.py',),
     ('Research/ProofDag2400/TestExactDag.py',),
@@ -76,6 +80,7 @@ EXTENDED = [
     (PREFIX+'HighBlocks/ExteriorLinear3/Tail.py',),
     (PREFIX+'HighBlocks/ExteriorLinear3/PureTail.py',),
     (PREFIX+'HighBlocks/ExteriorLinear3/PureExtension.py',),
+    (PREFIX+'HighBlocks/ExteriorLinear3/Cofactor.py',),
     (PREFIX+'LinearWide/Test.py',),
     (PREFIX+'LinearWide/Union.py',),
     (PREFIX+'NearOrigin31.py',PREFIX+'NearOrigin31.json.gz'),
@@ -92,7 +97,7 @@ EXTENDED = [
     ('Research/ExactPricing2400/OuterPositive/Verify.py','--dual-tail'),
     ('Research/ExactPricing2400/LinearPilot/TestOddCompletion.py',),
     ('Research/ExactPricing2400/LinearPilot/OddCompletion.py','--exponent','575','--budget','75','--compare','Research/ExactPricing2400/LinearPilot/Budget75Q575.json'),
-    ('Research/ExactPricing2400/LinearPilot/Grid.py','--exponent','575','--compare','Research/ExactPricing2400/LinearPilot/GridQ575.json'),
+    ('Research/ExactPricing2400/LinearPilot/Grid.py','--factor','5','--exponent','574','--compare','Research/ExactPricing2400/LinearPilot/GridQ5e574.json'),
     ('Research/ExactPricing2400/TestCore.py',),
     ('Research/ExactPricing2400/Verify.py',),
 ]
@@ -102,14 +107,18 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--extended',action='store_true')
     ap.add_argument('--outer-band',action='store_true',help='also replay all 18 complete exterior origin bands (long)')
-    ap.add_argument('--linear-wide',action='store_true',help='also replay all eight linear wide bands in pure Python (long)')
+    ap.add_argument('--linear-wide',action='store_true',help='also replay all ten linear wide bands in pure Python (long)')
+    ap.add_argument('--lower-euler-cap',action='store_true',help='also replay the 5*10^574 strict cutoff in pure Python (long)')
     ap.add_argument('--verbose',action='store_true',help='include full JSON receipts in the output')
     args = ap.parse_args()
     programs = CORE + (EXTENDED if args.extended else [])
     if args.outer_band:
         programs += [('Research/ExactPricing2400/OuterBand/VerifyBand.py','--complete')]
     if args.linear_wide:
-        programs += [(PREFIX+'LinearWide/Replay.py','--band',str(k)) for k in range(1,9)]
+        programs += [(PREFIX+'LinearWide/Replay.py','--band',str(k)) for k in range(1,11)]
+    if args.lower_euler_cap:
+        programs += [('Research/ExactPricing2400/LinearPilot/OddCompletion.py','--factor','5','--exponent','574','--budget','75',
+                      '--compare','Research/ExactPricing2400/LinearPilot/Budget75Q5e574.json')]
     clock = monotonic()
     for program in programs:
         start = monotonic()
