@@ -19,7 +19,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from BigPrime import load_registry
 from Frontier import BASE, open_queries
-from Verify import MAX_DEPTH, _seed, verify_summary
+from Verify import MAX_DEPTH, _arithmetic, _seed, verify_summary
 
 
 def atomic(path, text):
@@ -201,7 +201,18 @@ def resume_case(name, seed, args, registry, flags):
     old_digest = sha256(old.encode("ascii")).hexdigest()
     patches = {}
     runs = []
-    for line, depth, state in list(zip(summary.open_lines, summary.open_depths, summary.open_queries))[:args.resume_leaves]:
+    selected = list(zip(summary.open_lines, summary.open_depths, summary.open_queries))
+    if args.resume_order == "headroom":
+        bound = 10**digits
+        def headroom(row):
+            line, _, state = row
+            raw = _arithmetic(state)
+            return bound // (raw.x * raw.d), line
+        selected.sort(key=headroom)
+    resume_start = perf_counter()
+    for line, depth, state in selected[:args.resume_leaves]:
+        if args.resume_seconds and perf_counter() - resume_start >= args.resume_seconds:
+            break
         sub = folder / "Resume" / old_digest[:16] / str(line)
         text = seed_text(digits, state)
         receipt = run_case(f"{name}:{line}", text, args, registry, flags,
@@ -218,7 +229,8 @@ def resume_case(name, seed, args, registry, flags):
     if new != old:
         atomic(folder / f"Tree-{old_digest[:16]}.txt", old)
         atomic(path, new)
-    result = {"id": name, "previous": metrics(summary), "resumed": len(patches),
+    result = {"id": name, "previous": metrics(summary), "resumed": len(patches), "resume_order": args.resume_order,
+              "resume_seconds_soft_cap": args.resume_seconds, "resume_wall_s": perf_counter() - resume_start,
               "runs": runs, "certificate_bytes": len(new.encode("ascii")), **metrics(verified)}
     atomic(folder / "ResumeReceipt.json", json.dumps(result, indent=2, sort_keys=True) + "\n")
     return result
@@ -262,10 +274,17 @@ def main():
     parser.add_argument("--registry", type=Path)
     parser.add_argument("--legacy", type=Path, help="also run diagnostic V21 with this prepared data directory")
     parser.add_argument("--resume-leaves", type=int, default=0)
+    parser.add_argument("--resume-seconds", type=int, default=0,
+                        help="soft total wall budget for new leaf work per resumed query (0: unlimited)")
+    parser.add_argument("--resume-order", choices=("dfs", "headroom"), default="dfs",
+                        help="select open leaves by tree order or exact residual mass headroom")
     parser.add_argument("ids", nargs="+")
     args = parser.parse_args()
-    if not 1 <= args.workers <= 12 or not 0 <= args.depth <= MAX_DEPTH or args.resume_leaves < 0:
+    if (not 1 <= args.workers <= 12 or not 0 <= args.depth <= MAX_DEPTH
+            or args.resume_leaves < 0 or args.resume_seconds < 0):
         parser.error("invalid worker, depth or resume limit")
+    if args.resume_seconds and not args.resume_leaves:
+        parser.error("--resume-seconds needs --resume-leaves")
     if args.legacy and args.seconds <= 0:
         parser.error("a positive --seconds budget is required for V21")
     if args.rough_blocks is not None and not 200000 < args.rough_blocks <= 100_000_000:
