@@ -1,4 +1,9 @@
-# One canonical shard closed: `P11_I00006` (research frontier, N ≤ 10^2400)
+# December 2 research packets (N ≤ 10^2400)
+
+- [`(11,6)` / `P11_I00002` candidate and audit](Key11x6/Audit.md) — not accepted; the key and shard remain open.
+- [`(11,16)` / `P11_I00005` evidence](Key11x16/Proof.md) · [current mainline research ledger](Key11x16/OpenFrontier.json).
+
+## Historical snapshot: `P11_I00006` closed
 
 Base `adbccdcd623613113c469da8b53f91bcd21f213a`, the merge of PR #26. The [research ledger](../Research/GeminiMorning2400/OpenFrontier.json) assigns this shard **only** `(11,18)`. This is not a proof that the whole frontier is closed. [Isolated union verifier](VerifyKey.py) · [union receipt](KeyReceipt.json) · [machine-readable research remainder](OpenFrontier.json).
 

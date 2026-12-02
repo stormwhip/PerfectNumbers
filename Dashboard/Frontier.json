@@ -3,8 +3,8 @@
     "key": [11, 6], "label": "首枢轴纤维", "unit": "条", "total": 98,
     "scope": "强制素数 45319 的 98 个活纤维",
     "method": "单纤维证书、分裂枢轴与素性证书",
-    "task": "逐条排除尚存的活纤维。",
-    "proof": "StudyDec02/Readme.md",
+    "task": "Issue #31 的 14 条候选仍待验收；先修正定价规则，再全量复验。",
+    "proof": "StudyDec02/Key11x6/Audit.md",
     "samples": [
       {"source": "Research/GeminiMorning2400/Results.json", "at": ["results", "(11,6)", "remaining_after"]},
       {"source": "StudyDec02/F24/Manifest.json", "at": ["remaining_firsts"], "count_list": true}

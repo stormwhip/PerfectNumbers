@@ -1,0 +1,29 @@
+{
+  "status": "CANDIDATE_REPLAYED_NOT_ACCEPTED",
+  "baseline_commit": "d35ca7c7bdc27399138926c367ee94b59239d031",
+  "command": "python -I -S -B -X int_max_str_digits=0 StudyDec02/Key11x6/Verify.py --workers 16 --strict-unused-ecpp",
+  "python": "3.11.9",
+  "platform": "Windows",
+  "exit_code": 0,
+  "elapsed_seconds": 546.52,
+  "key": [11, 6],
+  "shard": "P11_I00002",
+  "bundle_sha256": "1c494561eac0b3477ac71efed95b26ef84beadc05c64255aea84e787106cd505",
+  "verifier_sha256": "bfdfa84565c28d2620f0beb4345171b2ea602b731e780c90fced9c475c4838c7",
+  "first_fiber_domain_size": 98,
+  "strict_power_tail": 514,
+  "historical_fibers_counted_not_replayed": 84,
+  "candidate_fibers_replayed": [2, 4, 10, 12, 16, 60, 78, 96, 106, 130, 148, 166, 178, 196],
+  "reported_decimal_floors": {"2": 2400, "4": 2400, "10": 2400, "12": 2400, "16": 2400, "60": 2400, "78": 2400, "96": 2400, "106": 2400, "130": 2402, "148": 2400, "166": 2400, "178": 2404, "196": 2401},
+  "stats": {
+    "forest_leaves": 99687,
+    "rgp_leaves": 426,
+    "splits": 3403,
+    "ban5": 3601,
+    "split35": 795,
+    "conflicts": 833,
+    "ecpp_verified": 23889
+  },
+  "accepted_shards_delta": 0,
+  "audit": "StudyDec02/Key11x6/Audit.md"
+}

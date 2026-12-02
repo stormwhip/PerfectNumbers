@@ -2,7 +2,7 @@
 
 ## ProofTreeV22 与当前分片账本
 
-[ProofTreeV22](../Research/ProofTreeV22/Readme.md) 提供搜索引擎与执行示例。[验收说明](../Research/ProofTreeV22/Acceptance.md) 给出离线复验命令和历史去重依据，[分项结果](../Research/ProofTreeV22/Results.json) 记录各条件域。最新整键、分片对应关系见 [PR #30 的主线账本](../StudyDec02/Key11x16/OpenFrontier.json)。
+[ProofTreeV22](../Research/ProofTreeV22/Readme.md) 提供搜索引擎与执行示例。[验收说明](../Research/ProofTreeV22/Acceptance.md) 给出离线复验命令和历史去重依据，[分项结果](../Research/ProofTreeV22/Results.json) 记录各条件域。最新整键、分片对应关系见 [PR #30 的主线账本](../StudyDec02/Key11x16/OpenFrontier.json)。[Issue #31 候选包与审计](../StudyDec02/Key11x6/Audit.md) 单独保存在本轮研究目录；不作为已验收分片的证据。
 
 ## PR #24 研究证据
 
