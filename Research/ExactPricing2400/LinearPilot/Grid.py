@@ -39,7 +39,10 @@ def matched(factor,exponent,workers):
     W,pins=old_wide()
     old=13*10**580-1
     new=factor*10**exponent-1
-    need(MIN<new<old,'threshold order')
+    need(0<new<old and MIN<old,'threshold order')
+    # This is a matched historical domain: MIN remains the old lower
+    # coordinate endpoint. If the new strict cap is below MIN, all selected
+    # windows are empty, independently of the emitter-order test.
     todo=[]; inherited=0; shift=0
     for i in range(1,269):
         for j in range(1,102):

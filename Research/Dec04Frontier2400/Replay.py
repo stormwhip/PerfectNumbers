@@ -139,6 +139,13 @@ EXTENDED = [
      '--compare','Research/ExactPricing2400/LinearPilot/Budget112Q559SatelliteCorrected.json'),
     ('Research/ExactPricing2400/LinearPilot/Grid.py','--exponent','559','--compare','Research/ExactPricing2400/LinearPilot/GridQ559.json'),
     (PREFIX+'LinearWide/Union.py','--short','559'),
+    ('Research/ExactPricing2400/LinearPilot/SatelliteCutoff.py','--budget','128','--exponent','550',
+     '--hints','Research/ExactPricing2400/LinearPilot/DeepSatelliteFactors.json',
+     '--hints','Research/ExactPricing2400/LinearPilot/FinalSatelliteFactors.json',
+     '--compare','Research/ExactPricing2400/LinearPilot/Budget128Q550SatelliteCorrected.json'),
+    ('Research/ExactPricing2400/LinearPilot/Grid.py','--exponent','550','--compare','Research/ExactPricing2400/LinearPilot/GridQ550.json'),
+    (PREFIX+'LinearWide/Union.py','--short','550'),
+    (PREFIX+'LinearWide/DirectProjection.py',),
     ('Research/ExactPricing2400/TestCore.py',),
     ('Research/ExactPricing2400/Verify.py',),
 ]
