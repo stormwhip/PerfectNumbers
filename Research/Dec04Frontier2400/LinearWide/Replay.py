@@ -20,6 +20,7 @@ BANDS=((300_000_000,1_000_000_000,13),(1_000_000_000,3_000_000_000,18),
        (300_000_000_000,1_000_000_000_000,19),(1_000_000_000_000,3_000_000_000_000,16),
        (3_000_000_000_000,10_000_000_000_000,18),(10_000_000_000_000,30_000_000_000_000,16))
 EXPONENTS=(578,578,578,578,577,577,576,576,575,575)
+FACTORS=(1,)*len(EXPONENTS)
 PREVIOUS=[H/'Wider583Coverage.json',H/'NarrowWideGrid31.json',*(H/f'NarrowWideGrid31{s}.json' for s in ('Third','Fourth','Fifth','Sixth','Seventh','Eighth'))]
 
 
@@ -52,16 +53,19 @@ def main():
     ap.add_argument('--band',choices=range(1,len(BANDS)+1),type=int,default=1)
     a=ap.parse_args()
     old,pins=prior(); lo,hi,count=BANDS[a.band-1]
-    e=EXPONENTS[a.band-1]; Q=10**e
+    e=EXPONENTS[a.band-1]; f=FACTORS[a.band-1]; Q=f*10**e
+    checker=check
+    if a.band>=11:
+        from OrderProof import check as checker
     c=census(lo,hi,Q)
     if len(c)!=count or set(c)&old:raise ValueError('historical overlap or wrong exact domain')
     scanner=str(a.scanner.resolve(strict=True)) if a.scanner else None
     with ProcessPoolExecutor(max_workers=a.workers) as pool:
         rows=[]
-        for row in pool.map(partial(check,binary=scanner,Q=Q),c):
+        for row in pool.map(partial(checker,binary=scanner,Q=Q),c):
             rows.append(row)
             print(row,flush=True)
-    report=dict(factor=1,exponent=e,historicalHalfIndex=[lo,hi],historicalNormalizedHashes=pins,
+    report=dict(factor=f,exponent=e,historicalHalfIndex=[lo,hi],historicalNormalizedHashes=pins,
                 rows=rows)
     if a.record:
         with a.record.open('x',encoding='utf-8',newline='\n') as fp:

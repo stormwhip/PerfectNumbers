@@ -7,25 +7,25 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
 if str(HERE) not in sys.path:
     sys.path.insert(0,str(HERE))
-from Replay import BANDS, EXPONENTS, P, S, prior, census
+from Replay import BANDS, EXPONENTS, FACTORS, P, S, prior, census
 
 
 def main():
     old,pins=prior()
-    data=json.loads((ROOT/'Research/ExactPricing2400/LinearPilot/GridQ5e574.json').read_bytes())
-    if data['new']!='5*10^574' or data['old']!='13*10^580' or data['matched_limit']!=4001:
+    data=json.loads((ROOT/'Research/ExactPricing2400/LinearPilot/GridQ573.json').read_bytes())
+    if data['new']!='1*10^573' or data['old']!='13*10^580' or data['matched_limit']!=4001:
         raise ValueError('wrong matched-grid comparison')
     short={tuple(t) for t in data['closed']}
     if len(short)!=data['delta'] or data['open']!=23881-len(short) or data['pins']!=pins or old&short:
         raise ValueError('inconsistent historical or matched-grid receipt')
     wide=set(); lines=[]
-    for k,((lo,hi,n),e) in enumerate(zip(BANDS,EXPONENTS,strict=True),1):
-        Q=10**e
+    for k,((lo,hi,n),e,f) in enumerate(zip(BANDS,EXPONENTS,FACTORS,strict=True),1):
+        Q=f*10**e
         d=json.loads((HERE/f'Band{k}.json').read_bytes())
         cases=census(lo,hi,Q)
         got=[tuple(row['ij']) for row in d['rows']]
         if (d['historicalHalfIndex']!=[lo,hi] or d['historicalNormalizedHashes']!=pins or
-                (d['factor'],d['exponent'])!=(1,e) or got!=cases or len(got)!=n):
+                (d['factor'],d['exponent'])!=(f,e) or got!=cases or len(got)!=n):
             raise ValueError(f'wrong complete domain in band {k}')
         if (old|wide)&set(got):
             raise ValueError(f'double credit in band {k}')

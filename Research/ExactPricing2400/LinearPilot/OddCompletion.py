@@ -8,6 +8,7 @@ from SmallBudget import sieve,verify
 from concurrent.futures import ProcessPoolExecutor
 import argparse,json
 from functools import partial
+from subprocess import run
 from time import perf_counter
 from Cofactor import H
 
@@ -34,9 +35,20 @@ def no_progression_prime_divisor(Z,ell,lower,upper):
     return hits
 
 
-def refined(K,Q):
+def compiled_scan(Z,ell,lo,hi,binary):
+    if hi<lo:return 0
+    need(lo>max(2*ell,isqrt(hi)),'rough scan scope')
+    cp=run([str(binary)],input=f'{ell} {lo} {hi} {Z}\n',text=True,capture_output=True,check=True,timeout=7200)
+    tag,count=cp.stdout.split()
+    need(tag=='COMPLETE' and count.isascii() and count.isdecimal(),'invalid rough scan transcript')
+    count=int(count)
+    need(count<=(hi-1)//(2*ell)-(lo+2*ell-2)//(2*ell)+1,'invalid rough prime count')
+    return count
+
+
+def refined(K,Q,scan=no_progression_prime_divisor,ell_only=None):
     B=F.B; R=F.R; L=F.L; X=F.X
-    original=windows(K,Q)
+    original={k:u for k,u in windows(K,Q).items() if ell_only is None or k[0]==ell_only}
     historical=windows(10**56,Q)
     need(original.keys()<=historical.keys() and all(u<=historical[k] for k,u in original.items()),'not a subwindow of historical comparison')
     # For each reported fallback key every contributing source is re-enumerated;
@@ -65,7 +77,7 @@ def refined(K,Q):
             sfmax=max(sfmax,sf)
             cube=max(cube,min(v.iroot(u,3),B//(L*Q*K*R*r**(h-c))))
             umax=max(umax,min(u//R**2,B//(L*Q*K*R*r**(h-c))))
-        trials=no_progression_prime_divisor(Z,ell,R,umax)
+        trials=scan(Z,ell,R,umax)
         if sfmax>=R:out[(ell,c,1)]=sfmax
         if cube>=R:out[(ell,c,3)]=max(cube,out.get((ell,c,3),0))
         trace=dict(key=[ell,c,a],sources=sources,original=U,squarefree_bound=sfmax,cube_bound=cube,odd_prime_bound=umax,odd_prime_trials=trials)
@@ -73,7 +85,17 @@ def refined(K,Q):
     return out,traces
 
 
+def with_analytic_17(item,K,Q,worker):
+    (ell,c,a),U=item
+    if (ell,c,a)!=(269,17,2):return worker(item)
+    from SupplierAnalytic import analytic_17
+    out=analytic_17(K,Q)
+    print(item,'analytic multiplier',out,flush=True)
+    return dict(key=(ell,c,a),U=U,result=out)
+
+
 def main():
+    need(__debug__,'replay necessarily uses assertions in frozen inputs')
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--budget',type=int,default=75)
     parser.add_argument('--factor',type=int,default=1)
@@ -82,15 +104,19 @@ def main():
     parser.add_argument('--out',type=Path)
     parser.add_argument('--compare',type=Path)
     parser.add_argument('--fast',type=Path,help='optional compiled frozen FastJoinDouble31 executable')
+    parser.add_argument('--fast-rough',type=Path,help='optional compiled RoughProgression executable')
+    parser.add_argument('--analytic-17',action='store_true',help='try exact multiplier/Hensel instead of the c=17 square join')
     a=parser.parse_args();t=perf_counter()
     K=10**a.budget;Q=a.factor*10**a.exponent
     met=verify(K,extras={(r,e):v for r,e,v in json.loads((H/'SmallFactors.json').read_bytes())},eu_min=Q)
-    wins,traces=refined(K,Q)
+    scan=no_progression_prime_divisor if a.fast_rough is None else partial(compiled_scan,binary=a.fast_rough.resolve(strict=True))
+    wins,traces=refined(K,Q,scan)
     print('mass',met,'refined windows',len(wins),flush=True)
     worker=work
     if a.fast is not None:
         from SpeedJoin import exact_work
         worker=partial(exact_work,binary=a.fast.resolve(strict=True))
+    if a.analytic_17:worker=partial(with_analytic_17,K=K,Q=Q,worker=worker)
     with ProcessPoolExecutor(max_workers=a.workers) as pool:
         tests=list(pool.map(worker,sorted(wins.items())))
     report=dict(threshold=str(Q),budget=str(K),small=met,old_windows=len(windows(K,Q)),new_windows=len(wins),traces=traces,tests=tests)

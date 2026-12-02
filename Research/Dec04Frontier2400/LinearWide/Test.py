@@ -7,15 +7,16 @@ import sys
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
-from Replay import BANDS, EXPONENTS, BEFORE, P, S, MIN, census, prior
+from Replay import BANDS, EXPONENTS, FACTORS, BEFORE, P, S, MIN, census, prior
 from OrderSlit import small
+from OrderProof import blocked
 
 
 def control(scanner):
     old,_=prior()
     all_cases=set()
-    for (lo,hi,expected),e in zip(BANDS,EXPONENTS,strict=True):
-        Q=10**e
+    for (lo,hi,expected),e,f in zip(BANDS,EXPONENTS,FACTORS,strict=True):
+        Q=f*10**e
         cases=census(lo,hi,Q)
         assert len(cases)==expected and not (old|all_cases)&set(cases)
         all_cases.update(cases)
@@ -27,6 +28,10 @@ def control(scanner):
             kmax=Q//(2*m)
             assert 2*m*kmax-1<Q<=2*m*(kmax+1)-1
     assert len(all_cases)==171
+    boundary=2*P**212*S**72*95521-1
+    assert not blocked(boundary,32) and blocked(boundary)
+    g=pow(37,(boundary-1)//87,boundary)
+    assert pow(g,87,boundary)==1 and pow(g,29,boundary)!=1 and pow(g,3,boundary)!=1
     if scanner:
         chosen=sorted(all_cases)[::8]
         for n,(i,j) in enumerate(chosen):

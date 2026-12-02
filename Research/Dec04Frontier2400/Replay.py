@@ -110,7 +110,7 @@ EXTENDED = [
     ('Research/ExactPricing2400/OuterPositive/Verify.py','--dual-tail'),
     ('Research/ExactPricing2400/LinearPilot/TestOddCompletion.py',),
     ('Research/ExactPricing2400/LinearPilot/OddCompletion.py','--exponent','575','--budget','75','--compare','Research/ExactPricing2400/LinearPilot/Budget75Q575.json'),
-    ('Research/ExactPricing2400/LinearPilot/Grid.py','--factor','5','--exponent','574','--compare','Research/ExactPricing2400/LinearPilot/GridQ5e574.json'),
+    ('Research/ExactPricing2400/LinearPilot/Grid.py','--exponent','573','--compare','Research/ExactPricing2400/LinearPilot/GridQ573.json'),
     ('Research/ExactPricing2400/TestCore.py',),
     ('Research/ExactPricing2400/Verify.py',),
 ]
