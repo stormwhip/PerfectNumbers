@@ -113,28 +113,14 @@ bool linear_possible(const mpz_class& p, unsigned gap, const mpz_class& cap, con
     }
     return false;
 }
-} // namespace detail
 
-// C++ discovery counterpart of LTESupply.py. The caller supplies exact, prime
-// target data and the complete coprime sigma partition; interruption or any
-// resource guard returns false (no prune).
+// Shared finite rebate envelope. A false return is inconclusive, not a proof.
 template<class Excluded, class Stop>
-bool rejects_lte(std::uint64_t p, unsigned gap, const mpz_class& cap, Excluded excluded,
-                 std::size_t excluded_count, const mpz_class& exterior,
-                 const std::vector<mpz_class>& blocks, unsigned num, unsigned den, bool fixed,
-                 v22cyclosupply::LiftCache& lifts, Stop stop) {
-    using namespace detail;
+bool rebates(std::uint64_t p, unsigned gap, const mpz_class& cap, Excluded excluded,
+             unsigned num, unsigned den, bool fixed, const mpz_class& target,
+             const mpz_class& cap_cost, v22cyclosupply::LiftCache& lifts, Stop stop,
+             mpq_class& ordinary, mpq_class& euler) {
     const mpz_class prime = integer(p);
-    if (p < 3 || p % 2 == 0 || p > v22cyclosupply::max_joint_target || gap < 1 || gap > max_gap ||
-        den < 1 || den > num || num > v22cyclosupply::max_weight || cap < 1 ||
-        mpz_sizeinbase(cap.get_mpz_t(), 2) > 32768 || excluded_count > max_excluded ||
-        !excluded(prime) || exterior < 0 || exterior > cap || blocks.size() > 128) return false;
-    for (const auto& b : blocks)
-        if (b < 1 || b > cap || mpz_even_p(b.get_mpz_t()) ||
-            mpz_divisible_p(b.get_mpz_t(), prime.get_mpz_t())) return false;
-    const mpz_class target = power(prime, num * gap), cap_cost = power(cap, den);
-    if (target <= cap_cost || stop()) return false;
-
     std::vector<mpz_class> prices{1}, index_powers;
     const mpz_class unit_price = power(prime, num);
     if (1ULL * mpz_sizeinbase(unit_price.get_mpz_t(), 2) * gap * (gap + 1) / 2 > 64000000) return false;
@@ -154,7 +140,7 @@ bool rejects_lte(std::uint64_t p, unsigned gap, const mpz_class& cap, Excluded e
     };
     std::map<mpz_class, mpq_class> by_base;
     std::map<mpz_class, bool> fermat;
-    mpq_class euler = 1;
+    euler = 1;
     for (unsigned shape : {2, 4}) {
         if (shape == 4 && fixed) break;
         for (auto d : orders) for (unsigned v = 0; v < index_powers.size(); ++v) {
@@ -230,7 +216,7 @@ bool rejects_lte(std::uint64_t p, unsigned gap, const mpz_class& cap, Excluded e
             }
         }
     }
-    mpq_class ordinary = 1;
+    ordinary = 1;
     for (const auto& q : base_order) {
         if (stop()) return false;
         ordinary *= by_base.at(q);
@@ -238,6 +224,30 @@ bool rejects_lte(std::uint64_t p, unsigned gap, const mpz_class& cap, Excluded e
             mpz_sizeinbase(ordinary.get_den_mpz_t(), 2) > max_product_bits ||
             target * ordinary.get_den() <= cap_cost * ordinary.get_num()) return false;
     }
+    return true;
+}
+} // namespace detail
+
+// The caller supplies exact, prime target data and the complete coprime
+// sigma partition. Interruption or any resource guard returns false.
+template<class Excluded, class Stop>
+bool rejects_lte(std::uint64_t p, unsigned gap, const mpz_class& cap, Excluded excluded,
+                 std::size_t excluded_count, const mpz_class& exterior,
+                 const std::vector<mpz_class>& blocks, unsigned num, unsigned den, bool fixed,
+                 v22cyclosupply::LiftCache& lifts, Stop stop) {
+    using namespace detail;
+    const mpz_class prime = integer(p);
+    if (p < 3 || p % 2 == 0 || p > v22cyclosupply::max_joint_target || gap < 1 || gap > max_gap ||
+        den < 1 || den > num || num > v22cyclosupply::max_weight || cap < 1 ||
+        mpz_sizeinbase(cap.get_mpz_t(), 2) > 32768 || excluded_count > max_excluded ||
+        !excluded(prime) || exterior < 0 || exterior > cap || blocks.size() > 128) return false;
+    for (const auto& b : blocks)
+        if (b < 1 || b > cap || mpz_even_p(b.get_mpz_t()) ||
+            mpz_divisible_p(b.get_mpz_t(), prime.get_mpz_t())) return false;
+    const mpz_class target = power(prime, num * gap), cap_cost = power(cap, den);
+    mpq_class ordinary, euler;
+    if (target <= cap_cost || stop() ||
+        !rebates(p, gap, cap, excluded, num, den, fixed, target, cap_cost, lifts, stop, ordinary, euler)) return false;
     const mpz_class threshold_num = cap_cost * ordinary.get_num(), threshold_den = target * ordinary.get_den();
     if (threshold_den * euler.get_den() <= threshold_num * euler.get_num()) return false;
     return fixed || !linear_possible(prime, gap, cap, exterior, blocks, num, den, excluded,

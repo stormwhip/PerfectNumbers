@@ -111,6 +111,7 @@ class LiftCache {
     static constexpr std::size_t capacity_ = 8;
     static constexpr std::size_t max_cache_bytes_ = 8 * 1024 * 1024;
     std::size_t next_ = 0, cache_bytes_ = 0;
+    std::uint64_t generator_limit_;
 
     static std::size_t estimate(const detail::Ladder& ladder) {
         std::size_t total = 0;
@@ -120,7 +121,7 @@ class LiftCache {
     }
 
     template<class Stop>
-    static bool add_stage(detail::Ladder& entry, Stop stop) {
+    bool add_stage(detail::Ladder& entry, Stop stop) const {
         using namespace detail;
         if (entry.stages.empty()) {
             auto factors = divisors(entry.order);
@@ -128,7 +129,7 @@ class LiftCache {
                 return f < 2 || divisors(f).size() != 2;
             }), factors.end());
             std::uint64_t generator = 0;
-            for (std::uint64_t z = 2; z < std::min<std::uint64_t>(entry.p, 65536) && !stop(); ++z) {
+            for (std::uint64_t z = 2; z < std::min(entry.p, generator_limit_) && !stop(); ++z) {
                 const auto w = modular(z, (entry.p - 1) / entry.order, entry.p);
                 if (std::all_of(factors.begin(), factors.end(), [&](unsigned f) {
                         return modular(w, entry.order / f, entry.p) != 1;
@@ -267,6 +268,8 @@ class LiftCache {
     }
 
 public:
+    explicit LiftCache(std::uint64_t generator_limit = 65536) : generator_limit_(generator_limit) {}
+
     // Borrowed complete lift stage; valid until the next cache access.
     // Used by the independent LTE census with the same exact lift kernel.
     template<class Stop>

@@ -35,12 +35,14 @@ MAX_BYTES = 32_000_000
 MAX_SEED_ROWS = 2048
 MAX_SEED_EXACT = 64
 MAX_OPEN_STATE_MEMBERS = 2_000_000
+HEAVY_LEAF_LIMITS = dict.fromkeys(("cyclo-return", "cyclo-rebate", "cyclo-quota", "lte-supply",
+                                 "joint-lte", "joint-cyclo"), 16) | {"rough-blocks": MAX_ROUGH_LEAVES, "lte-reserve": 4, "lte-reserve-full": 4}
 MR64 = (2, 325, 9375, 28178, 450775, 9780504, 1795265022)
 SMALL = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)
 DECIMAL = re.compile(r"0|[1-9][0-9]*", re.ASCII)
 
 
-@lru_cache(maxsize=3)
+@lru_cache(maxsize=4)
 def _local_checker(name: str):
     path = Path(__file__).resolve().with_name(name + ".py")
     spec = spec_from_file_location("_v22_local_" + name, path)
@@ -996,6 +998,8 @@ def verify_summary(
         line = next_row + 1
         op = row[0]
         operators[op] += 1
+        if op in HEAVY_LEAF_LIMITS and operators[op] > HEAVY_LEAF_LIMITS[op]:
+            raise ValueError(f"too many {op} leaves")
         if op == "open" and len(row) == 1:
             open_count += 1
             if collect_open:
@@ -1044,8 +1048,6 @@ def verify_summary(
             t = _number(row[2], 5, MAX_CUT)
             _euler_terminal(state, ar, r, t, bound)
         elif op in ("cyclo-return", "cyclo-rebate", "cyclo-quota", "lte-supply") and len(row) == 4:
-            if operators[op] > 16:
-                raise ValueError("too many cyclotomic-return leaves")
             p = _number(row[1], 3, 20_000_000_000)
             num = _number(row[2], 1, 64)
             den = _number(row[3], 1, num)
@@ -1063,9 +1065,19 @@ def verify_summary(
             if not evaluate(p, deficit, bound // ar.x, state.ban | exact.keys(),
                             bound // (ar.x * ar.d), pieces, num, den, fixed=state.euler, **kwargs):
                 raise ValueError(f"{op}: insufficient returned valuation bound")
+        elif op in ("lte-reserve", "lte-reserve-full") and len(row) == 4:
+            p = _number(row[1], 3, 20_000_000_000)
+            w = _number(row[2], 1, 64)
+            f = _number(row[3], 2, 32)
+            exact = dict(state.exact)
+            if p not in exact:
+                raise ValueError("lte-reserve: target must be exact")
+            g = exact[p] - _vp(ar.sigma, p)[0]
+            if not _local_checker("LTEReserve").rejects_reserve(p, g, bound // ar.x, bound // (ar.x*ar.d),
+                    ar.d, _block_partition(state, ar), state.ban | exact.keys(), w, f,
+                    fixed=state.euler, full=op == "lte-reserve-full"):
+                raise ValueError("lte-reserve: insufficient certified ordinary reserve or Euler return")
         elif op == "joint-lte" and len(row) == 5:
-            if operators[op] > 16:
-                raise ValueError("too many joint LTE leaves")
             p = _number(row[1], 3, 2**64-2)
             q = _number(row[2], p + 1, 2**64-1)
             wp = _number(row[3], 1, 64)
@@ -1079,8 +1091,6 @@ def verify_summary(
                     state.ban | exact.keys(), bound // (ar.x * ar.d), parts, fixed=state.euler):
                 raise ValueError("joint-lte: insufficient jointly certified mass bound")
         elif op == "joint-cyclo" and len(row) == 5:
-            if operators[op] > 16:
-                raise ValueError("too many joint-cyclo leaves")
             p = _number(row[1], 3, 19_999_999_999)
             q = _number(row[2], p + 1, 20_000_000_000)
             num = _number(row[3], 1, 64)
@@ -1107,8 +1117,6 @@ def verify_summary(
                 raise ValueError("cyclo-supply: insufficient exact per-row mass bound")
         elif op in ("blocks", "rough-blocks") and len(row) == 2:
             if op == "rough-blocks":
-                if operators[op] > MAX_ROUGH_LEAVES:
-                    raise ValueError("too many rough-blocks leaves")
                 r = _number(row[1], MAX_CUT + 1, MAX_ROUGH_CUT)
             else:
                 r = _number(row[1], 2, MAX_CUT)

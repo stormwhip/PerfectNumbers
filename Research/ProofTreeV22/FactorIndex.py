@@ -329,6 +329,22 @@ def build_index(seeds: Iterable[Seed | SeedCase], *, trial_limit: int = 1000,
     return {"format": "V22FACTORINDEX1", "states": states, "by_residual": by_residual}
 
 
+def ranked_residuals(index: dict) -> list[dict]:
+    """Schedule by fan-out and certified roughness; this is not a proof predicate."""
+    result = []
+    for block, by_state in index["by_residual"].items():
+        keys = {key for by_key in by_state.values() for key in by_key}
+        scopes = {(key, scope) for by_key in by_state.values() for key, slices in by_key.items() for scope in slices}
+        occurrences = {(state, row) for state, by_key in by_state.items()
+                       for slices in by_key.values() for rs in slices.values() for row in rs}
+        rows = [index["states"][state]["rows"][row] for state, row in sorted(occurrences)]
+        bits = positive_decimal(block).bit_length()
+        result.append({"residual": block, "bits": bits, "states": len(by_state), "scopes": len(scopes),
+                       "keys": sorted(keys), "rough_floor": max(r["residual_min_prime"] for r in rows),
+                       "cost_proxy_bits": bits, "status": rows[0]["residual_status"]})
+    return sorted(result, key=lambda r: (-r["scopes"], -r["states"], r["cost_proxy_bits"], r["residual"]))
+
+
 def matched_hints(index: dict) -> set[int]:
     """Candidates matching a real row after seed/rough trial, before cache peeling."""
     return {positive_decimal(hit["n"]) for state in index["states"].values()
@@ -371,12 +387,15 @@ def main(argv: list[str] | None = None) -> int:
                      help="explicit flat list, one decimal candidate per line")
     cli.add_argument("--ochem", type=Path, action="append", default=[],
                      help="explicit small p d f [f ...] checkfacts sample")
+    cli.add_argument("--rank-residuals", action="store_true", help="emit a scheduling index ordered by affected scopes")
     cli.add_argument("--repo-cache", action="store_true",
                      help="read the two small committed Ochem-derived JSON dumps")
     cli.add_argument("--emit-hints", choices=("all", "matched", "ochem-matched"),
                      help="print odd verified uint64 candidates, not JSON; matched modes require seeds; "
                           "ochem-matched prints p e+1 f for the V21 index builder")
     args = cli.parse_args(argv)
+    if args.rank_residuals and args.emit_hints:
+        cli.error("choose ranking or wire-format hints")
     inputs = [("-", "-", path) for path in args.seed]
     inputs.extend((key, slice_, Path(path)) for key, slice_, path in args.seed_case)
     if not inputs and args.emit_hints != "all":
@@ -405,7 +424,9 @@ def main(argv: list[str] | None = None) -> int:
             sys.stdout.write(cache_text(hints))
         else:
             index = build_index(cases, trial_limit=args.trial_limit, hints=hints, registry=registry)
-            if args.emit_hints == "matched":
+            if args.rank_residuals:
+                print(json.dumps(ranked_residuals(index), sort_keys=True, indent=2))
+            elif args.emit_hints == "matched":
                 sys.stdout.write(cache_text(matched_hints(index)))
             elif args.emit_hints == "ochem-matched":
                 sys.stdout.write(ochem_cache_text(index))

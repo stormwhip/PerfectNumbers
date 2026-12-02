@@ -18,6 +18,7 @@ import BigPrime
 import FactorIndex
 import Frontier
 import History
+import Run
 import Verify
 
 ENGINE = None
@@ -35,6 +36,39 @@ class VerifierTests(unittest.TestCase):
     def invalid(self, s, *rows):
         with self.assertRaises(ValueError):
             Verify.verify(s, cert(*rows))
+
+    def test_scaled_linear_and_reserve(self):
+        r = Verify._local_checker("LTEReserve")
+        # Equality must not close, and a squared internal base cannot be
+        # the linear Euler component. All these pure arithmetic inputs use p=3.
+        one = Fraction(1)
+        for w, f, g, H, D, viable in ((1,2,1,1,5,True), (2,2,1,1,17,False),
+                                     (2,2,1,1,25,False), (2,2,2,5,19,False), (2,2,1,5,1,True)):
+            self.assertEqual(r._scaled_linear_possible(3, g, H, D, [D], {3}, w, f, one, one), viable)
+        registry, _ = BigPrime._historical_q46(HERE.parent / "Night2400/C11/DeepLeaves.json.gz")
+        q = Frontier.open_queries()
+        for name in ("19x46.q10.f2.h300", "19x46.q10.f4.h290"):
+            s = q[name].seed(registry=registry)
+            self.assertTrue(Verify.verify(s, cert("lte-reserve 23 9 9"), registry=registry))
+            for bad in ("lte-supply 23 9 1", "lte-reserve 3 9 9", "lte-reserve 23 9 1"):
+                with self.assertRaises(ValueError):
+                    Verify.verify(s, cert(bad), registry=registry)
+        with self.assertRaises(ValueError):
+            Verify.verify(q["19x46.q10.f2.h298"].seed(registry=registry), cert("lte-reserve 23 9 9"), registry=registry)
+        full = q["19x46.q10.f4.h288"].seed(registry=registry)
+        with self.assertRaises(ValueError):
+            Verify.verify(full, cert("lte-reserve 23 9 9"), registry=registry)
+        self.assertTrue(Verify.verify(full, cert("lte-reserve-full 23 9 9"), registry=registry))
+
+    def test_resume_heavy_leaves_transaction(self):
+        counts = {"lte-supply": 15, "rough-blocks": 16}
+        with self.subTest("one exhausted rule prevents any change"):
+            before = counts.copy()
+            self.assertEqual(Run.reserve_heavy_leaves(counts, {"lte-supply": 1, "rough-blocks": 1}), ["rough-blocks"])
+            self.assertEqual(counts, before)
+        self.assertEqual(Run.reserve_heavy_leaves(counts, {"lte-supply": 1, "price": 100}), [])
+        self.assertEqual(counts["lte-supply"], 16)
+        self.assertEqual(Run.reserve_heavy_leaves(counts, {"lte-supply": 1}), ["lte-supply"])
 
     def test_untrusted_derived_quantities(self):
         s = seed("exact 3 2")
@@ -271,6 +305,12 @@ class VerifierTests(unittest.TestCase):
         self.assertEqual(highest.rows, ((3, 6), (1093, 2), (398581, 102), (193, 265)))
         self.assertEqual(highest.bans, (7, 11, 13, 19, 31))
         self.assertEqual(FactorIndex.cache_text({13, 39, 341550071728321, 3221}), "13\n3221\n")
+        s = FactorIndex.parse_seed(seed("exact 31 4", digits=10))
+        index = FactorIndex.build_index([FactorIndex.SeedCase(s, "A", "left"),
+                                         FactorIndex.SeedCase(s, "B", "right")], trial_limit=3)
+        ranked = FactorIndex.ranked_residuals(index)
+        self.assertTrue(ranked)
+        self.assertEqual((ranked[0]["states"], ranked[0]["scopes"], ranked[0]["keys"]), (1, 2, ["A", "B"]))
 
     def test_engine_differential(self):
         if ENGINE is None:

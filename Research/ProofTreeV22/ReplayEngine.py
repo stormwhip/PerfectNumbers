@@ -50,6 +50,9 @@ def main():
             seed = queries[name].seed(registry=registry)
             _, op = (HERE / "Certificates" / row["proof"]).read_text(encoding="ascii").splitlines()
             verb, *args = op.split()
+            if verb == "lte-reserve-full":
+                print(f"{name} skipped: independent Python-only witness; use Recheck.py", flush=True)
+                continue
             if verb == "price":
                 hints = Path(folder) / "Hints.txt"
                 hints.write_text("".join(f"{q}\n" for q in args[1:]), encoding="ascii", newline="\n")

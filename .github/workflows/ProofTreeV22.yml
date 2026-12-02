@@ -29,7 +29,7 @@ jobs:
         run: python3 -I -S -B -X int_max_str_digits=0 Research/ProofTreeV22/Origin31.py
       - name: Regenerate representative prices with the GMP engine
         run: |
-          for scope in 7x12.new7.42-2-8.h156 11x4.f310 13x4.f198 11x4.f250 19x46.q10.f2.h306 19x46.q10.f12.h270 3x6.B2-102.q193.a253 3x6.B2-102.q229.a241; do
+          for scope in 7x12.new7.42-2-8.h156 11x4.f310 13x4.f198 11x4.f250 19x46.q10.f2.h306 19x46.q10.f12.h270 19x46.q10.f2.h300 3x6.B2-102.q193.a253 3x6.B2-102.q229.a241; do
             python3 -I -S -B Research/ProofTreeV22/ReplayEngine.py \
               --engine .v22-local/ProofTreeV22 --prefix "$scope"
           done

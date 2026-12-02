@@ -19,7 +19,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from BigPrime import load_registry
 from Frontier import BASE, open_queries
-from Verify import MAX_DEPTH, _arithmetic, _seed, verify_summary
+from Verify import HEAVY_LEAF_LIMITS, MAX_DEPTH, _arithmetic, _seed, verify_summary
 
 
 def atomic(path, text):
@@ -84,6 +84,10 @@ def config_flags(args):
         result += ["--lte-supply"]
     if args.lte_supply_witness:
         result += ["--lte-supply-witness", *(str(v) for v in args.lte_supply_witness)]
+    if args.lte_reserve:
+        result += ["--lte-reserve"]
+    if args.lte_reserve_witness:
+        result += ["--lte-reserve-witness", *(str(v) for v in args.lte_reserve_witness)]
     if args.joint_lte:
         result += ["--joint-lte"]
     if args.joint_lte_witness:
@@ -141,6 +145,11 @@ def measured(command, timing_file, timeout, *, limit_cpu):
     return value
 
 
+def search_configuration(args, flags, depth):
+    return {"engine_sha256": args.engine_sha256, "options": [*flags, "--depth", str(depth)],
+            "hints_sha256": args.hints_sha256, "registry_sha256": args.registry_sha256}
+
+
 def run_case(name, seed, args, registry, flags, *, depth=None, folder=None):
     folder = folder or args.output / name
     folder.mkdir(parents=True, exist_ok=True)
@@ -150,8 +159,7 @@ def run_case(name, seed, args, registry, flags, *, depth=None, folder=None):
     if seed_path.exists() and seed_path.read_text(encoding="ascii") != seed:
         raise ValueError(f"seed mismatch in existing output folder: {folder}")
     atomic(seed_path, seed)
-    signature = {"engine_sha256": args.engine_sha256, "options": [*flags, "--depth", str(args.depth if depth is None else depth)],
-                 "hints_sha256": args.hints_sha256, "registry_sha256": args.registry_sha256}
+    signature = search_configuration(args, flags, args.depth if depth is None else depth)
     if cert_path.exists():
         receipt = json.loads((folder / "Receipt.json").read_text(encoding="ascii"))
         if receipt.get("configuration") != signature:
@@ -188,6 +196,15 @@ def run_case(name, seed, args, registry, flags, *, depth=None, folder=None):
     return run
 
 
+def reserve_heavy_leaves(used, extra):
+    """Atomically reserve whole-tree budget for a candidate patch."""
+    exceeds = [op for op, cap in HEAVY_LEAF_LIMITS.items() if used.get(op, 0) + extra.get(op, 0) > cap]
+    if not exceeds:
+        for op in HEAVY_LEAF_LIMITS:
+            used[op] = used.get(op, 0) + extra.get(op, 0)
+    return exceeds
+
+
 def resume_case(name, seed, args, registry, flags):
     folder = args.output / name
     path = folder / "Tree.txt"
@@ -201,6 +218,8 @@ def resume_case(name, seed, args, registry, flags):
     old_digest = sha256(old.encode("ascii")).hexdigest()
     patches = {}
     runs = []
+    heavy_counts = {op: summary.operators.get(op, 0) for op in HEAVY_LEAF_LIMITS}
+    skipped = []
     selected = list(zip(summary.open_lines, summary.open_depths, summary.open_queries))
     if args.resume_order == "headroom":
         bound = 10**digits
@@ -213,11 +232,17 @@ def resume_case(name, seed, args, registry, flags):
     for line, depth, state in selected[:args.resume_leaves]:
         if args.resume_seconds and perf_counter() - resume_start >= args.resume_seconds:
             break
-        sub = folder / "Resume" / old_digest[:16] / str(line)
+        child_depth = min(args.depth, MAX_DEPTH - depth)
+        configuration = search_configuration(args, flags, child_depth)
+        variant = sha256(json.dumps(configuration, sort_keys=True).encode("ascii")).hexdigest()[:16]
+        sub = folder / "Resume" / old_digest[:16] / str(line) / variant
         text = seed_text(digits, state)
-        receipt = run_case(f"{name}:{line}", text, args, registry, flags,
-                           depth=min(args.depth, MAX_DEPTH - depth), folder=sub)
+        receipt = run_case(f"{name}:{line}", text, args, registry, flags, depth=child_depth, folder=sub)
         runs.append(receipt)
+        exceeds = reserve_heavy_leaves(heavy_counts, receipt["operators"])
+        if exceeds:
+            skipped.append({"line": line, "resource_limits": exceeds})
+            continue
         patches[line] = (sub / "Tree.txt").read_text(encoding="ascii").splitlines()[1:]
     tree_lines = old.splitlines()
     for line, repl in sorted(patches.items(), reverse=True):
@@ -231,7 +256,7 @@ def resume_case(name, seed, args, registry, flags):
         atomic(path, new)
     result = {"id": name, "previous": metrics(summary), "resumed": len(patches), "resume_order": args.resume_order,
               "resume_seconds_soft_cap": args.resume_seconds, "resume_wall_s": perf_counter() - resume_start,
-              "runs": runs, "certificate_bytes": len(new.encode("ascii")), **metrics(verified)}
+              "runs": runs, "skipped_patches": skipped, "certificate_bytes": len(new.encode("ascii")), **metrics(verified)}
     atomic(folder / "ResumeReceipt.json", json.dumps(result, indent=2, sort_keys=True) + "\n")
     return result
 
@@ -262,6 +287,8 @@ def main():
     parser.add_argument("--cyclo-quota-witness", type=int, nargs=3, metavar=("P", "NUM", "DEN"))
     parser.add_argument("--lte-supply", action="store_true", help="include ramified index valuations and exact linear Euler intervals")
     parser.add_argument("--lte-supply-witness", type=int, nargs=3, metavar=("P", "NUM", "DEN"))
+    parser.add_argument("--lte-reserve", action="store_true", help="price ordinary top-up after reserving anonymous mandatory mass")
+    parser.add_argument("--lte-reserve-witness", type=int, nargs=3, metavar=("P", "W", "F"))
     parser.add_argument("--joint-lte", action="store_true", help="ramified two-target valuation and Euler-return price")
     parser.add_argument("--joint-lte-witness", type=int, nargs=4, metavar=("P", "Q", "WP", "WQ"))
     parser.add_argument("--rough-blocks", type=int, metavar="R", help="also try cyclotomic block completion with 200000 < R <= 100000000")

@@ -7,6 +7,7 @@
 #include "V22Joint.hpp"
 #include "V22Knapsack.hpp"
 #include "V22LTEJoint.hpp"
+#include "V22LTEReserve.hpp"
 #include "V22LTESupply.hpp"
 #include "V22Pricing.hpp"
 #include "V22Supply.hpp"
@@ -286,7 +287,8 @@ struct Config {
     CycloReturnWitness cyclo_return_witness, cyclo_rebate_witness, cyclo_quota_witness, lte_supply_witness;
     bool baseline = false, price = false, supply = false, adaptive = false, propagate = false, blocks = false;
     bool cyclo_supply = false, joint_cyclo = false, cyclo_return = false, cyclo_rebate = false, cyclo_quota = false;
-    bool lte_supply = false, joint_lte = false;
+    struct ReserveWitness { U64 p = 0; unsigned w = 0, f = 0; } lte_reserve_witness;
+    bool lte_supply = false, joint_lte = false, lte_reserve = false;
     std::string hints, candidates;
 };
 
@@ -422,7 +424,7 @@ struct Stats {
     U64 cyclo_supply_trials = 0, cyclo_supply = 0, joint_cyclo_trials = 0, joint_cyclo = 0;
     U64 cyclo_return_trials = 0, cyclo_return = 0, cyclo_rebate_trials = 0, cyclo_rebate = 0;
     U64 cyclo_quota_trials = 0, cyclo_quota = 0, lte_supply_trials = 0, lte_supply = 0;
-    U64 joint_lte_trials = 0, joint_lte = 0;
+    U64 joint_lte_trials = 0, joint_lte = 0, lte_reserve_trials = 0, lte_reserve = 0;
     U64 blocks_trials = 0, blocks = 0, rough_blocks_trials = 0, rough_blocks = 0;
     U64 joint_trials = 0, joint = 0, joint_exact_trials = 0, joint_exact = 0;
     U64 euler_trials = 0, euler = 0;
@@ -475,6 +477,10 @@ public:
         if (!cfg_.baseline && stats.lte_supply_trials == 0 && !expired() &&
             ((explicit_lte && depth == 0) || (!explicit_lte && cfg_.lte_supply)) &&
             cyclo_return(st, a, CycloRule::LTE)) return;
+        const bool explicit_reserve = cfg_.lte_reserve_witness.p != 0;
+        if (!cfg_.baseline && stats.lte_reserve_trials == 0 && !expired() &&
+            ((explicit_reserve && depth == 0) || (!explicit_reserve && cfg_.lte_reserve)) &&
+            lte_reserve(st, a)) return;
         if (cfg_.cyclo_supply && !cfg_.baseline && st.euler && !expired() && cyclo_supply(st)) return;
 
         auto forced = a.known;
@@ -828,6 +834,51 @@ private:
         return false;
     }
 
+    bool lte_reserve(const State& st, const Analysis& a) {
+        using v22ltereserve::detail::bits;
+        auto witness = cfg_.lte_reserve_witness;
+        const bool automatic = witness.p == 0;
+        const mpz_class cap = bound_ / st.x;
+        if (a.d <= 1 || bits(cap) > v22ltereserve::max_cap_bits ||
+            (automatic && bits(a.d) <= bits(cap) / 4)) return false;
+        if (automatic) witness.w = witness.f = 9;
+        const mpz_class required = automatic ? mpz_class(0) : v22cyclosupply::detail::integer(witness.p);
+        unsigned best_gap = 0;
+        for (const auto& [p, e] : st.exact) {
+            if (expired()) return false;
+            if (!automatic && p != required) continue;
+            if (p > v22cyclosupply::max_joint_target || e < (automatic ? 24 : 1)) continue;
+            U64 target;
+            if (!fits_u64(p, target)) continue;
+            // Automatic probe is for genuine odd-order ordinary classes, not
+            // targets whose multiplicative group has only 2-power order.
+            if (automatic && ((target - 1) & (target - 2)) == 0) continue;
+            mpz_class unused = st.sx;
+            const Count used = remove_all(unused, p);
+            if (used >= e || e - used > v22ltesupply::max_gap || e - used <= best_gap) continue;
+            const unsigned gap = static_cast<unsigned>(e - used);
+            if (bits(p) * witness.w * witness.f * gap > v22ltereserve::max_price_bits) continue;
+            if (automatic && (gap < 24 || v22ltereserve::detail::affordable(p, witness.w * gap, cap))) continue;
+            // Ascending map order keeps the lower base at equal gap.
+            witness.p = target;
+            best_gap = gap;
+        }
+        if (!best_gap) return false;
+        const auto excluded = [&](const mpz_class& q) { return st.exact.count(q) || st.ban.count(q); };
+        std::size_t count = st.exact.size();
+        for (const auto& q : st.ban) if (!st.exact.count(q)) ++count;
+        if (count > v22ltesupply::max_excluded) return false;
+        ++stats.lte_reserve_trials;  // At most one partition/census per search.
+        std::vector<mpz_class> blocks;
+        const auto stop = [this] { return expired(); };
+        if (!v22blocks::partition(st.x, a.d, st.exact, blocks, stop) ||
+            !v22ltereserve::rejects_reserve(witness.p, best_gap, cap, bound_ / a.base, a.d, blocks,
+                                          excluded, count, witness.w, witness.f, st.euler, stop)) return false;
+        ++stats.lte_reserve;
+        out_ << "lte-reserve " << witness.p << ' ' << witness.w << ' ' << witness.f << '\n';
+        return true;
+    }
+
     bool cyclo_supply(const State& st) {
         const auto excluded = [&](const mpz_class& q) { return st.exact.count(q) || st.ban.count(q); };
         const mpz_class cap = bound_ / st.x;
@@ -1166,7 +1217,7 @@ int main(int argc, char** argv) {
     try {
         if (argc < 3) throw std::runtime_error(
             "usage: ProofTreeV22 seed.txt cert.txt [--baseline] [--adaptive] [--propagate] [--blocks] [--cyclo-supply] [--joint-cyclo] "
-            "[--joint-cyclo-witness P Q NUM DEN] [--cyclo-return] [--cyclo-return-witness P NUM DEN] [--cyclo-rebate] [--cyclo-rebate-witness P NUM DEN] [--cyclo-quota] [--cyclo-quota-witness P NUM DEN] [--lte-supply] [--lte-supply-witness P NUM DEN] [--joint-lte] [--joint-lte-witness P Q WP WQ] [--rough-blocks R] [--price] [--supply] [--euler T] [--nodes N] "
+            "[--joint-cyclo-witness P Q NUM DEN] [--cyclo-return] [--cyclo-return-witness P NUM DEN] [--cyclo-rebate] [--cyclo-rebate-witness P NUM DEN] [--cyclo-quota] [--cyclo-quota-witness P NUM DEN] [--lte-supply] [--lte-supply-witness P NUM DEN] [--lte-reserve] [--lte-reserve-witness P W F] [--joint-lte] [--joint-lte-witness P Q WP WQ] [--rough-blocks R] [--price] [--supply] [--euler T] [--nodes N] "
             "[--depth N] [--seconds N] [--trial R] [--road R] [--knapsack T] [--forest HEAD] "
             "[--joint T [--joint-witness B P MU ETA TAU | --joint-exact-witness B P MU SIGNED_ETA TAU]] "
             "[--factor-cache PATH] [--prime-candidates PATH]");
@@ -1196,6 +1247,17 @@ int main(int argc, char** argv) {
                 w.den = number(argv[++i], w.num, "cyclotomic witness denominator");
                 if (w.p < 3 || w.den == 0 || !prime64(w.p) || (finite && w.num > 4 * w.den))
                     throw std::runtime_error("invalid " + opt + " fields");
+                continue;
+            }
+            if (opt == "--lte-reserve") { cfg.lte_reserve = true; continue; }
+            if (opt == "--lte-reserve-witness") {
+                auto& w = cfg.lte_reserve_witness;
+                if (argc - i <= 3 || w.p != 0) throw std::runtime_error("missing or duplicate lte-reserve witness fields");
+                w.p = number(argv[++i], v22cyclosupply::max_joint_target, "lte-reserve target");
+                w.w = number(argv[++i], v22cyclosupply::max_weight, "lte-reserve weight");
+                w.f = number(argv[++i], v22ltereserve::max_scale, "lte-reserve scale");
+                if (w.p < 3 || !prime64(w.p) || w.w == 0 || w.f < 2)
+                    throw std::runtime_error("invalid lte-reserve witness fields");
                 continue;
             }
             if (opt == "--joint-lte") { cfg.joint_lte = true; continue; }
@@ -1296,6 +1358,7 @@ int main(int argc, char** argv) {
                   << " cyclo_rebate_trials=" << s.cyclo_rebate_trials << " cyclo_rebate=" << s.cyclo_rebate
                   << " cyclo_quota_trials=" << s.cyclo_quota_trials << " cyclo_quota=" << s.cyclo_quota
                   << " lte_supply_trials=" << s.lte_supply_trials << " lte_supply=" << s.lte_supply
+                  << " lte_reserve_trials=" << s.lte_reserve_trials << " lte_reserve=" << s.lte_reserve
                   << " joint_lte_trials=" << s.joint_lte_trials << " joint_lte=" << s.joint_lte
                   << " blocks_trials=" << s.blocks_trials << " blocks=" << s.blocks
                   << " rough_blocks_trials=" << s.rough_blocks_trials << " rough_blocks=" << s.rough_blocks
