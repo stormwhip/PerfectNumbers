@@ -130,6 +130,8 @@ EXTENDED = [
     (PREFIX+'HighBlocks/ExteriorLinear3/ResidueClosure5.py','--count'),
     (PREFIX+'HighBlocks/ExteriorLinear3/HeightSix.py',),
     (PREFIX+'HighBlocks/ExteriorLinear3/Band18.py',),
+    (PREFIX+'HighBlocks/ExteriorLinear3/Band16.py',),
+    ('Research/ProofDag2400/TestExportExact.py',),
     (PREFIX+'HighBlocks/ExteriorLinear3/CofactorPrice4.py','--prefix','997','--large'),
     (PREFIX+'LinearWide/Test.py',),
     (PREFIX+'NearOrigin31.py',PREFIX+'NearOrigin31.json.gz'),
