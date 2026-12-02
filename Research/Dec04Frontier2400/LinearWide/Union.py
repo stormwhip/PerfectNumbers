@@ -45,7 +45,15 @@ def main():
         lines.append({'band':k,'windows':n,'kmaxSum':sum(row['kmax'] for row in d['rows']),
                       'fermatSurvivors':sum(row['fermat_survivors'] for row in d['rows'])})
     union=short|wide
-    print(json.dumps(dict(short=len(short),wide=len(wide),overlap=len(short&wide),closedNew=len(union),
+    lower=set()
+    if args.short==550:
+        new=json.loads((HERE/'LowerShort550.json').read_bytes())
+        lower={tuple(t) for t in new['closed']}
+        assert new['strict_exp']==550 and len(lower)==len(new['closed'])==157 and not new['unresolved']
+        assert not lower&(old|union)
+        assert all(2*P**i*S**j-1<10**550 for i,j in lower)
+        union|=lower
+    print(json.dumps(dict(short=len(short),wide=len(wide),overlap=len(short&wide),lower=len(lower),closedNew=len(union),
                           open=23881-len(union),shortByThreshold=short_counts,bands=lines),sort_keys=True))
 
 
