@@ -10,6 +10,7 @@ from time import perf_counter
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from Frontier import BASE, open_queries
+from Overlap import overlaps
 from Verify import verify_summary
 
 
@@ -52,7 +53,10 @@ def main():
     if (fiber_remaining != data.get("first_fibers_remaining", {})
             or data["proved_first_fibers_against_pinned_frontier"] != len(fibers)):
         raise ValueError("first-fiber ledger mismatch")
-    print(f"PASS {len(items)} residual cells, {len(fibers)} complete first fibers; no whole key or shard claimed")
+    old, other = overlaps(fibers)
+    if len(old) != data["first_fibers_already_published"] or len(other) != data["first_fibers_novel_after_historical_overlap"]:
+        raise ValueError("later first-fiber overlap accounting mismatch")
+    print(f"PASS {len(items)} residual cells, {len(fibers)} complete first fibers ({len(old)} already in later historical ledger); no whole key or shard claimed")
 
 
 if __name__ == "__main__":

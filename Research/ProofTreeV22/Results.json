@@ -449,6 +449,8 @@
   "source_residual_cells_after": 662,
   "new_full_parents": 0,
   "proved_first_fibers_against_pinned_frontier": 37,
+  "first_fibers_already_published": 37,
+  "first_fibers_novel_after_historical_overlap": 0,
   "new_full_keys": 0,
   "new_closed_shards": 0,
   "proved_first_fibers": [
