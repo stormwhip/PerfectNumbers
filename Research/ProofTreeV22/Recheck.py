@@ -9,7 +9,7 @@ from time import perf_counter
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from BigPrime import _historical_q46
+from BigPrime import _historical_q46, load_registry
 from Frontier import BASE, REPO, open_queries
 from Overlap import overlaps
 from Verify import verify_summary
@@ -38,6 +38,7 @@ def main():
         raise ValueError("q46 residual-ledger mismatch")
     q46_registry = (_historical_q46(REPO / "Research/Night2400/C11/DeepLeaves.json.gz")[0]
                     if nineteen else None)
+    euler_registry = (load_registry(HERE / "Certificates/E36Primes.json") if euler_pairs else None)
     for height in (102, 108):
         prefix = f"3x6.B2-{height}."
         pairs = {name: q.rows[-1][1] for name, q in queries.items()
@@ -53,7 +54,7 @@ def main():
             [(x, "residual-cell", None, len(fresh)) for x in items]
             + [(x, "residual-cell", q46_registry, len(q46_base)) for x in nineteen]
             + [(x, "first-fiber", None, 0) for x in fibers]
-            + [(x, "euler-pair", None, 0) for x in euler_pairs]):
+            + [(x, "euler-pair", euler_registry, 0) for x in euler_pairs]):
         name = item["query"]
         query = queries[name]
         if query.scope != scope:

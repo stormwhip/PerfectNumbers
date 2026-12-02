@@ -27,6 +27,51 @@ def _object(pairs):
     return result
 
 
+def _near(improved, getk, net, facts, prime, value):
+    """Four witnesses in the old near verifier's unenumerated mod-3 class."""
+    X, Y, D, P, S, B = facts
+    expected = {"1289": (0, 0), "5153": (0, 0), "7001": (1, 0), "7757": (0, 0)}
+    raw = (HERE / "Certificates/Origin31Mod3.json").read_bytes().replace(b"\r\n", b"\n")
+    assert sha256(raw).hexdigest() == "b4eb851d61c3d442a3ecb22a62800e27bfa0669b19de6acf57d43f59adde269b"
+    rows = json.loads(raw, object_pairs_hook=_object)
+    assert rows.keys() == expected.keys()
+
+    def sig(r, h):
+        return (r**(h+1)-1)//(r-1)
+
+    for token, (i, j, forest) in rows.items():
+        q = int(token)
+        assert 1000 < q < 10**7 and q % 28 == 1 and q % 3 == 2 and prime(q)
+        assert gcd(q * (q+1), BAN*P*S) == 1 and gcd(q, X*D) == 1 and q not in REBATED
+        z = sig(q, 5)
+        assert gcd(z, BAN) == 1 and (value(z, P), value(z, S)) == (i, j) == expected[token]
+        seen = REBATED | {q}
+
+        def walk(z, trees):
+            result = Fraction(1)
+            assert z % prod(r for r, _, _ in trees) == 0
+            for r, tail, by in trees:
+                assert r not in seen and 2 < r < 2**64 and prime(r) and gcd(r, 2*X*D*BAN) == 1
+                seen.add(r)
+                assert 2 <= tail <= 8 and tail % 2 == 0
+                legal = {h for h in range(2, tail, 2) if gcd(sig(r, h), BAN) == 1}
+                assert len(by) == len(legal) and {h for h, _ in by} == legal
+                prices = [net(r, tail)[0]]
+                for h, children in by:
+                    zz = sig(r, h)
+                    flow = P**value(zz, P) * S**value(zz, S)
+                    prices.append(Fraction(r**(20*h), flow**39) * walk(zz, children))
+                result *= min(prices)
+            return result
+
+        w = walk(z, forest)
+        k = (getk(improved, 268-i, 101-j)+15)//16
+        m = P**i * S**j
+        assert Y % m == 0
+        assert X**40 * D**5 * (Y//m)**78 * q**200 * w.numerator**2 > B**40 * 2**(2*k) * w.denominator**2
+    print("PASS four exact Euler pairs in the omitted historical near mod-3 class")
+
+
 def main():
     if not __debug__:
         raise SystemExit("run with assertions enabled")
@@ -107,7 +152,8 @@ def main():
     census = Counter(qualified.values())
     assert {k: (v, visited[k]) for k, v in census.items()} == EXPECTED and sum(visited.values()) == 3068
     assert 10**(40*2400) * weakest[1] < weakest[0] < 10**(40*2401) * weakest[1]
-    print(f"PASS {sum(visited.values())}/{len(qualified)} exact Euler pairs, {splits} price splits; weakest {weakest[2]}")
+    print(f"PASS {sum(visited.values())}/{len(qualified)} exact Euler pairs, {splits} price splits; weakest {weakest[2]}", flush=True)
+    _near(bank, getk, net, (X, Y, D, P, S, B), prime, value)
 
 
 if __name__ == "__main__":

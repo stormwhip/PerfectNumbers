@@ -4,14 +4,14 @@ These results use disjoint, narrower scopes than the full-cell counts in [the ma
 
 ## `(3,6)`: two high-exponent slices
 
-The historical [high-layer proof](../DualKeyBreakthrough2400/B/36/ProofHighTwo.md) and the two final exact lists [102](../DualKeyBreakthrough2400/B/36/LateHeights-102.json), [108](../DualKeyBreakthrough2400/B/36/LateHeights-108.json) cover `α>225` for `3^6,1093^2,398581^h` under bans `7,11,13,19,31`. The later [Flash residual table](../FlashOvernight2400/Keys3/Residual36.json) explicitly left all 19 pairs open. V22 checks each delivered pair from its own `bound 2400` exact seed with those bans; the historical coverage is needed only to derive the resulting exponent ceilings. The duplicate historical first-fiber count is unrelated.
+The historical [high-layer proof](../DualKeyBreakthrough2400/B/36/ProofHighTwo.md) and the two final exact lists [102](../DualKeyBreakthrough2400/B/36/LateHeights-102.json), [108](../DualKeyBreakthrough2400/B/36/LateHeights-108.json) cover `α>225` for `3^6,1093^2,398581^h` under bans `7,11,13,19,31`. The later [Flash residual table](../FlashOvernight2400/Keys3/Residual36.json) explicitly left all 19 pairs open. V22 checks each delivered pair from its own `bound 2400` exact seed with those bans; the historical coverage is needed only to derive the resulting exponent ceilings. The last two `(102)` proofs use two [offline ECPP chains](Certificates/E36Primes.json) for certified divisors of the Euler sums. FactorDB supplied discovery hints, not trusted proof evidence. The duplicate historical first-fiber count is unrelated.
 
 | Exact ordinary row | Prior high pairs | New pair exclusions | Residual high pairs `(q,α)` | Consequent Euler ceiling |
 |---|---:|---:|---|---:|
-| `398581^102` | 13 | 11 | `(229,241)`, `(193,253)` | 253 |
+| `398581^102` | 13 | 13 | none | 225 |
 | `398581^108` | 6 | 6 | none | 225 |
 
-Replay all 17 trees with [Recheck](Recheck.py). Exact Euler exponent 1 and the remaining small nonlinear range are **not** eliminated.
+Replay all 19 trees with [Recheck](Recheck.py). Exact Euler exponent 1 and the remaining small nonlinear range are **not** eliminated.
 
 ## `(31,268):f102`: fifth-power Euler origin window
 
@@ -33,4 +33,6 @@ The [receipt](Certificates/Origin31Fifth.json) names distinct exterior ordinary 
 python3 -I -S -B -X int_max_str_digits=0 Research/ProofTreeV22/Origin31.py
 ```
 
-Counts here are exact Euler pairs, not complete fibers or full return classes. The remaining 827 bases in this interval and the rest of the origin require additional arguments.
+The same checker replays [four separate near-range witnesses](Certificates/Origin31Mod3.json), at `Q=1289,5153,7001,7757`, all `Q≡2 mod 3`, a class not enumerated by the cited historical near verifier. This is a concrete recovery of four pairs, not a claim about all omitted bases or proof that no other historical argument applies. The two packets have disjoint intervals.
+
+Counts here are exact Euler pairs, not complete fibers or full return classes. The remaining 827 bases in the 1.2-million-wide interval and unproved parts of the origin require additional arguments.

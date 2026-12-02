@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from BigPrime import _historical_q46
+from BigPrime import _historical_q46, load_registry
 from Frontier import REPO, open_queries
 from Verify import verify_summary
 
@@ -27,26 +27,37 @@ def main():
         p.error("--limit must be positive")
     ledger = json.loads((HERE / "Results.json").read_bytes())
     queries = open_queries()
-    rows = [v for k in ("proved_cells", "proved_q46_cells", "proved_first_fibers") for v in ledger.get(k, [])
+    keys = ("proved_cells", "proved_q46_cells", "proved_first_fibers", "proved_high_euler_pairs")
+    rows = [v for k in keys for v in ledger.get(k, [])
             if v["nodes"] == 1 and v["query"].startswith(a.prefix)][:a.limit]
+    if not rows:
+        p.error("no matching one-node certificates")
     engine = a.engine.resolve(strict=True)
     temp = HERE.parents[1] / ".v22-local"
     temp.mkdir(exist_ok=True)
     with TemporaryDirectory(prefix="v22-engine-", dir=temp) as folder:
         seedpath, out = Path(folder) / "Seed.txt", Path(folder) / "Proof.txt"
         primes = Path(folder) / "Primes.txt"
-        q46_registry = None
+        q46_registry = e36_registry = None
         if any(v["query"].startswith("19x46.q10.") for v in rows):
             q46_registry, _ = _historical_q46(REPO / "Research/Night2400/C11/DeepLeaves.json.gz")
-            primes.write_text("".join(f"{q}\n" for q in sorted(q46_registry.subjects)), encoding="ascii")
+        if any(queries[v["query"]].scope == "euler-pair" for v in rows):
+            e36_registry = load_registry(HERE / "Certificates/E36Primes.json")
         for row in rows:
             name = row["query"]
-            registry = q46_registry if name.startswith("19x46.q10.") else None
+            registry = (q46_registry if name.startswith("19x46.q10.") else
+                        e36_registry if queries[name].scope == "euler-pair" else None)
             seed = queries[name].seed(registry=registry)
             _, op = (HERE / "Certificates" / row["proof"]).read_text(encoding="ascii").splitlines()
             verb, *args = op.split()
-            flags = ["--" + verb] if a.auto else ["--" + verb + "-witness", *args]
+            if verb == "price":
+                hints = Path(folder) / "Hints.txt"
+                hints.write_text("".join(f"{q}\n" for q in args[1:]), encoding="ascii", newline="\n")
+                flags = ["--price", "--trial", args[0], "--hints", str(hints)]
+            else:
+                flags = ["--" + verb] if a.auto else ["--" + verb + "-witness", *args]
             if registry:
+                primes.write_text("".join(f"{q}\n" for q in sorted(registry.subjects)), encoding="ascii", newline="\n")
                 flags += ["--prime-candidates", str(primes)]
             seedpath.write_text(seed, encoding="ascii", newline="\n")
             t = perf_counter()

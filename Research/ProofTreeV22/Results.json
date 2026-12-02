@@ -1226,6 +1226,14 @@
       "nodes": 2
     },
     {
+      "query": "3x6.B2-102.q193.a253",
+      "seed": "E36H102Q193A253Seed.txt",
+      "proof": "E36H102Q193A253.txt",
+      "proof_sha256": "d4b2f089124b91b59cef5dfaae38f5cc571bfb38ce31d87f837b3dfd9c5b6439",
+      "leaves": 1,
+      "nodes": 1
+    },
+    {
       "query": "3x6.B2-102.q193.a261",
       "seed": "E36H102Q193A261Seed.txt",
       "proof": "E36H102Q193A261.txt",
@@ -1248,6 +1256,14 @@
       "proof_sha256": "3d429816fa968a3a6fa11ff4783c0b58fea0181dc6c87651618917719c65f26e",
       "leaves": 1,
       "nodes": 16
+    },
+    {
+      "query": "3x6.B2-102.q229.a241",
+      "seed": "E36H102Q229A241Seed.txt",
+      "proof": "E36H102Q229A241.txt",
+      "proof_sha256": "60f2e2815b6725170d3e8d927da6d15429c6ac7ec5a6e344a643ca6c9ca4f158",
+      "leaves": 1,
+      "nodes": 1
     },
     {
       "query": "3x6.B2-102.q229.a253",
@@ -1349,11 +1365,8 @@
   "high_euler_pair_summary": {
     "102": {
       "prior": 13,
-      "remaining": [
-        "3x6.B2-102.q193.a253",
-        "3x6.B2-102.q229.a241"
-      ],
-      "alpha_ceiling": 253
+      "remaining": [],
+      "alpha_ceiling": 225
     },
     "108": {
       "prior": 6,
