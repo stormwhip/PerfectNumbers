@@ -31,7 +31,7 @@ python -I -S -B Research/Dec04Frontier2400/Rough13x618.py
 
 ## 根 31 指数 268：补验五次 Euler 近程漏类
 
-`PROVED`（固定 Euler 底和指数）。在 $31^{268}\parallel N,\,3229^{102}\parallel N$、禁 $7,11,19$、$\alpha=5$、$\gcd(q+1,31\cdot3229)=1$ 下，[旧近程枚举](../Dec02Frontier2400/VerifyOrigin05Small.py#L30-L36)漏掉 $q\equiv2\pmod3$。本轮独立重建漏类 $1000<q\le10^7$ 的 17,372 个合格素底；相对于 [V22 已证的四个漏类见证](../ProofTreeV22/ResidualEuler.md#L46-L48)，[新证书](NearOrigin31.json.gz)首批严格排除 14,802 个不同 $(q,5)$，随后[多级互斥森林](NearOriginForest.py)再证其中余域的 144 个（零返流 122 个、$(1,0)$ 返流 22 个）。[第三批有限头与重数证书](NearOriginMultiplicity.py)再排余域的 1,365 个，三批互斥，累计新证 **16,311** 个，余 **1,057**。第三批使用每条实际父行的完全赋值，向下一允许偶指数进位；校验每个有限偶指数分支与单调上方的整段定价，严格防止不同祖先或备择分支重复购入者。[当前余域回执](NearOriginResidue.json)按真实返流分为 898、3、149、6、1 个，分别属于 $(0,0),(0,1),(1,0),(2,0),(3,0)$；另列出七个返流深度之和至少为二的具体底数，供下轮定向搜索。不能把这一结果加到一次 Euler 的 23,881 个坐标格上。下表只列首批，便于直接与首批证书比对。
+`PROVED`（固定 Euler 底和指数）。在 $31^{268}\parallel N,\,3229^{102}\parallel N$、禁 $7,11,19$、$\alpha=5$、$\gcd(q+1,31\cdot3229)=1$ 下，[旧近程枚举](../Dec02Frontier2400/VerifyOrigin05Small.py#L30-L36)漏掉 $q\equiv2\pmod3$。本轮独立重建漏类 $1000<q\le10^7$ 的 17,372 个合格素底；相对于 [V22 已证的四个漏类见证](../ProofTreeV22/ResidualEuler.md#L46-L48)，[新证书](NearOrigin31.json.gz)首批严格排除 14,802 个不同 $(q,5)$，随后[多级互斥森林](NearOriginForest.py)再证其中余域的 144 个（零返流 122 个、$(1,0)$ 返流 22 个）。[第三批有限头与重数证书](NearOriginMultiplicity.py)再排余域的 1,365 个，[第四批最小丰度](NearOriginAbundance.py)再排 97 个；四批互斥，累计新证 **16,408** 个，余 **960**。第四批只用固定素幂的丰度和不同强制输出因子的最低偶指数，现成一例 $q=2129$ 也经 V22 独立证实；不依赖历史尺寸保留量即可成立。第三批使用每条实际父行的完全赋值，向下一允许偶指数进位；校验每个有限偶指数分支与单调上方的整段定价，严格防止不同祖先或备择分支重复购入者。[当前余域回执](NearOriginResidue.json)按真实返流分为 820、3、130、6、1 个，分别属于 $(0,0),(0,1),(1,0),(2,0),(3,0)$；另列出七个返流深度之和至少为二的具体底数，供下轮定向搜索。不能把这一结果加到一次 Euler 的 23,881 个坐标格上。下表只列首批，便于直接与首批证书比对。
 
 | 真实返流 $(v_{31}(\sigma(q^5)),v_{3229}(\sigma(q^5)))$ | 合格 | V22 已证 | 本轮新证 | 保留 |
 |---|---:|---:|---:|---:|
@@ -48,6 +48,7 @@ python -I -S -B Research/Dec04Frontier2400/Rough13x618.py
 python -I -S -B Research/Dec04Frontier2400/NearOrigin31.py Research/Dec04Frontier2400/NearOrigin31.json.gz
 python -I -S -B Research/Dec04Frontier2400/NearOriginForest.py
 python -I -S -B Research/Dec04Frontier2400/NearOriginMultiplicity.py
+python -I -S -B Research/Dec04Frontier2400/NearOriginAbundance.py
 ```
 
 ## 根 7 指数 10：完整首纤维的条件增量
@@ -56,7 +57,7 @@ python -I -S -B Research/Dec04Frontier2400/NearOriginMultiplicity.py
 
 ## 根 7 指数 24：最弱分支驱动的森林
 
-`PROVED`（首纤维）。在 $(7,24)$ 的 43 个相容首纤维上，两套精确递推及 ECPP 独立证实 10 个新完全排除：38、44、50、54、62、64、68、70、74、80；与历史 76、84、86 合并为 13/43，余 30。浅层 V22 在历史余域未获新整首，这十项来自针对最弱分支增长的森林。[证明与复验](Root724/Readme.md) · [回执](Root724/Receipt.json)。
+`PROVED`（首纤维）。在 $(7,24)$ 的 43 个相容首纤维上，两套精确递推及 ECPP 独立证实 12 个新完全排除：38、44、48、50、54、56、62、64、68、70、74、80；与历史 76、84、86 合并为 15/43，余 28。浅层 V22 在历史余域未获新整首，这些排除来自针对最弱分支增长的森林。[证明与复验](Root724/Readme.md) · [回执](Root724/Receipt.json)。
 
 ## 根 19 指数 12：上端首纤维
 
@@ -69,6 +70,10 @@ python -I -S -B Research/Dec04Frontier2400/NearOriginMultiplicity.py
 ## 根 19 与根 7 指数 18：独立首纤维回执
 
 [低键复验入口](LowKeys/Replay.py)重建首枢轴素证、带精确整除预算的首纤维及单调尾。$(19,18)$ 的枢轴为 109912203092239643840221，精确相容首值 **38** 个，不采用筛查报告的 52；已独立排除 12 个完整首值（14、21、29、32、34、41、44、45、46、48、49、50），余 26。$(7,18)$ 的历史 32/44 重放保留 12 首值；对 $h=58$ 证明 Euler 指数只能为 1，余真实线性返流 51–57，并给出分域下界和未闭 V22 子树，不算整首排除。
+
+## 多目标精确定价
+
+`PROVED`（条件下界，不闭首纤维）。[独立精确原型](../ExactPricing2400/Proof.md)在 $(13,6)$ 同一组已证森林、同一固定行上，将三个 首值 $f=4,126,130$ 的 $\log_{10}N$ 下界分别抬高至少 **6.609244、2.814913、2.029383**。$f=4$ 的新界用七项精确赋值、Euler 感知的模 8/4 补全和四个二次特征。匿名产物先剥净固定和显式支撑；对剩余质量只分摊一次，未枚举素底和高指数用统一放松尾覆盖。Hensel/Nielsen 对 $f=130$ 的外位 Euler 子分支有小增益，但全状态最小值不动。见[对照复验与消融](../ExactPricing2400/Verify.py)。
 
 ## 文献审查与负结果
 

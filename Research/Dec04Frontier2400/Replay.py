@@ -37,6 +37,9 @@ EXTENDED = [
     (PREFIX+'NearOrigin31.py',PREFIX+'NearOrigin31.json.gz'),
     (PREFIX+'NearOriginForest.py',),
     (PREFIX+'NearOriginMultiplicity.py',),
+    (PREFIX+'NearOriginAbundance.py',),
+    ('Research/ExactPricing2400/TestCore.py',),
+    ('Research/ExactPricing2400/Verify.py',),
 ]
 
 

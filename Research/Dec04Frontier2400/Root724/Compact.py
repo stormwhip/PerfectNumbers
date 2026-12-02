@@ -7,14 +7,14 @@ import sys
 from Replay import C, Q, B, HERE
 
 
-def compact(f, obj):
+def compact(f, obj, rounds=80):
     st = C.State([(7,24),(Q,f)])
     roots, all_edges, head = obj['roots'], dict(obj['owners']), obj['head']
     children = defaultdict(list)
     for q, z in all_edges.items():
         children[z].append(q)
     chosen = set()
-    for i in range(18):
+    for i in range(rounds):
         edges = sorted((q, all_edges[q]) for q in chosen)
         forest = C.Forest(st, roots, edges if i else obj['owners'], head, record=True)
         value, mark = forest.lower()

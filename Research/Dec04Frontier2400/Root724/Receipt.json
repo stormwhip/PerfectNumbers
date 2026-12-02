@@ -128,6 +128,15 @@
       "sha256": "4efe222f2854a43984cbe1d80788eeb4bb6e4d0ea000e6bdf63b668058e64b2d"
     },
     {
+      "f": 48,
+      "floor": 2401,
+      "roots": 6,
+      "owner_edges": 203,
+      "head": 32,
+      "ecpp_subjects": 31,
+      "sha256": "ef8ff0e76e6c9a03255506ec6397ffea76a8cb46361bd30540b80cdfb0f51fd3"
+    },
+    {
       "f": 50,
       "floor": 2576,
       "roots": 3,
@@ -144,6 +153,15 @@
       "head": 20,
       "ecpp_subjects": 11,
       "sha256": "522c77f0b39c04c21d448a9a0913c83a84cd368014a587636243b4ffbe1c929a"
+    },
+    {
+      "f": 56,
+      "floor": 2412,
+      "roots": 6,
+      "owner_edges": 97,
+      "head": 32,
+      "ecpp_subjects": 19,
+      "sha256": "5114c3771f9ef01ea10574f61838017dd372c585611a8ce4a2efc32466c72ce7"
     },
     {
       "f": 62,
@@ -203,8 +221,10 @@
   "new_complete": [
     38,
     44,
+    48,
     50,
     54,
+    56,
     62,
     64,
     68,
@@ -236,9 +256,7 @@
     40,
     42,
     46,
-    48,
     52,
-    56,
     58,
     60,
     66,

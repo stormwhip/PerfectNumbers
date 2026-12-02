@@ -1,4 +1,4 @@
-# Ten new exact first fibers of canonical (7,24)
+# Twelve new exact first fibers of canonical (7,24)
 
 For an odd perfect `N ≤ 10^2400` with `7^24 || N` and `19 ∤ N`, put `t = 31280679788951`. The [offline verifier](Replay.py) checks the complete factorization `σ(7^24) = 2551·2801·t`, proves `t | N`, and independently constructs the 43 directly compatible exact values `f = v_t(N) ∈ {2,4,…,86}`. The bare size tail starts at 176; the checker evaluates the intervening legal exponents directly rather than using 86 as a bare tail. `t ≡ 3 mod 4` cannot be the Euler prime.
 
@@ -8,8 +8,10 @@ The [historical replay](../../UnifiedEvening2400/B/Cross.py) covers `{76,84,86}`
 |---:|---:|---:|---:|
 | [38](Forest38.json) | 10 | 52 | 2510 |
 | [44](Forest44.json) | 10 | 57 | 2407 |
+| [48](Forest48.json) | 6 | 203 | 2401 |
 | [50](Forest50.json) | 3 | 0 | 2576 |
 | [54](Forest54.json) | 13 | 35 | 2598 |
+| [56](Forest56.json) | 6 | 97 | 2412 |
 | [62](Forest62.json) | 11 | 16 | 2589 |
 | [64](Forest64.json) | 9 | 14 | 2606 |
 | [68](Forest68.json) | 6 | 12 | 2541 |
@@ -17,7 +19,7 @@ The [historical replay](../../UnifiedEvening2400/B/Cross.py) covers `{76,84,86}`
 | [74](Forest74.json) | 9 | 12 | 2423 |
 | [80](Forest80.json) | 9 | 0 | 2446 |
 
-Coverage is **13 of 43**, with **30 first values open**. No complete key or shard is claimed. In particular, the `(7,24)` key shares `P7_I00002` with `(7,4)`.
+Coverage is **15 of 43**, with **28 first values open**. No complete key or shard is claimed. In particular, the `(7,24)` key shares `P7_I00002` with `(7,4)`.
 
 ## Bounds and proof checks
 

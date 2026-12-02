@@ -6,16 +6,18 @@ import sys
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
-import NearOriginMultiplicity as m
+import NearOriginAbundance as last
+m=last.parent
 n=m.n
 
 
 def census():
     eligible = n.scope()
-    prev = m.previous(eligible)
-    # Reprice this small final packet to make the diagnostic boundary explicit.
-    verified=m.replay()
-    keys = {int(q) for q in m.baseline.data(m.FILE)}
+    prev = last.previous(eligible)
+    # Recheck this final packet to make the diagnostic boundary explicit.
+    path=HERE/'NearOriginAbundance.json'
+    verified=last.verify(path)
+    keys = {int(q) for q in json.loads(path.read_bytes(), object_pairs_hook=n.unique_object)}
     if len(keys)!=verified['new'] or keys & prev:
         raise ValueError('new packet did not identify exactly verified distinct bases')
     open_bases = {q: cs for q,cs in eligible.items() if q not in keys|prev}
