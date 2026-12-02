@@ -1,0 +1,68 @@
+{
+  "sha256": {
+    "Seventh.json": "bb40865eb0d4facd13e8fbaa3064ec87708c326747fee822322ea9839c177947",
+    "Supplement24.json": "2478055c77db701a3ea8eafcc42238ed4db8b470791317df06f017084c1d17c8",
+    "Supplement18.json": "7de1ab9fb2b978e0863e49ff59095bdf52d88b0d7a2210da300bd1c6f2f98967",
+    "Supplement22.json": "6593a5de090993639263a47ac03767211d2ba7839223ac51d82f4e3ea7c4fe71",
+    "Recovered18.json": "99246864a00ae56b042859782dcfb0e50255ce3cb1ce9fd882b681722c01e2d6",
+    "First66.json": "7ad6d5bf6426c4ed8e0e473b4ad532c0853cd3a0dcaa929373411aa62ebd447f",
+    "Upper172.json": "5dc80b0f986c3d11a33776b46e76e409b985faafbd3684c9c8fca8ab5db0a053",
+    "Upper178.json": "65efede53af3deb34103ed00ab4e8b5d347ad9826a5287438c1aeddccac122df"
+  },
+  "complete_firsts": [
+    18,
+    22,
+    24,
+    66,
+    172
+  ],
+  "remaining_firsts": [
+    2,
+    4,
+    10,
+    12,
+    16,
+    60,
+    78,
+    96,
+    106,
+    130,
+    148,
+    166,
+    178,
+    196
+  ],
+  "inner_residual": {
+    "172": [],
+    "178": [
+      4,
+      6,
+      10,
+      12,
+      16,
+      18,
+      22,
+      24,
+      28,
+      30,
+      34,
+      36,
+      40,
+      42,
+      46,
+      48,
+      52,
+      54,
+      58,
+      60,
+      64,
+      66,
+      70,
+      72,
+      76,
+      78,
+      82,
+      84
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+# Keep byte-hashed study inputs/receipts identical on Windows and Unix.
+*.json -text
+*.jsonl -text
+*.gz binary
+*.py text eol=lf
+*.md text eol=lf
+*.cpp text eol=lf

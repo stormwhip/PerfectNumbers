@@ -1,0 +1,27 @@
+﻿{
+  "key": [
+    11,
+    18
+  ],
+  "f": 30,
+  "second": 22,
+  "euler_alpha": ">=5",
+  "orders_and_lifts": "complete",
+  "supplies": [
+    29,
+    21
+  ],
+  "weights": [
+    2,
+    5
+  ],
+  "loss": [
+    1,
+    1
+  ],
+  "floor": 2500,
+  "candidates_tested": [
+    60,
+    640
+  ]
+}

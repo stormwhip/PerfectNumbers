@@ -1,0 +1,8 @@
+C141=(3349427^23-1)/((3349427-1)*461)
+gcd(C141,3349427*(3349427-1)*23*461)=1; C141 % 461 = 3
+GCC -O3 -std=c++17 (WSL Ubuntu); all command exit codes 0
+bound 10000000 prime_candidates 30164 last 9999481 removed461 1 CPU 0.001307 wall 0.00132339 new 0
+independent sympy.primerange(2,10000001) filtered by p%46==1: count=30164 last=9999481 and only ord23 candidate=461
+bound 100000000000 prime_candidates 187183678 last 99999999289 removed461 1 CPU 10.9255 wall 10.9257 new 0
+bound 1000000000000 prime_candidates 1709453873 last 999999999091 removed461 1 CPU 145.731 wall 145.735 new 0
+Conclusion: least prime divisor of C141 is greater than 1000000000000. No key, fibre, deep-cell or shard closure follows directly.

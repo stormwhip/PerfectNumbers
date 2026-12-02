@@ -1,0 +1,21 @@
+{
+  "results": {
+    "2/no5": {
+      "floor": 2405,
+      "strict": true,
+      "edges": 983
+    },
+    "2/has5": {
+      "floor": 2488,
+      "strict": true,
+      "edges": 633
+    }
+  },
+  "whole": [
+    2
+  ],
+  "sha256": "00ea765851774e869c230e04a26bb18f25fa95b0a5c48d396e93559db30ca2f5",
+  "ecpp": 231,
+  "cpu": 7.328125,
+  "wall": 11.327999999979511
+}
