@@ -49,6 +49,18 @@
         "size": 14,
         "split": 8
       }
+    },
+    "7x12.new7.42-6-16.h82": {
+      "closedLeaves": 531,
+      "operators": {
+        "ban-abund": 1306,
+        "conflict": 185,
+        "forest": 21,
+        "minover": 10,
+        "price": 90,
+        "size": 225,
+        "split": 31
+      }
     }
   }
 }

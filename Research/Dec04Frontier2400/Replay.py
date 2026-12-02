@@ -19,6 +19,8 @@ CORE = [
     ('Research/CHGN2400/EulerPilot/VerifyEuler.py',),
     ('Research/CHGN2400/EulerPilot/AuditNovelty.py',),
     ('Research/CHGN2400/EulerPilot/TestEuler.py',),
+    ('Research/CHGN2400/Followup/VerifySparse.py',),
+    ('Research/CHGN2400/Followup/TestRepeated.py',),
     (PREFIX+'Tests.py',),
     (PREFIX+'Root1908/Run.py',),
     (PREFIX+'Root1910/Run.py',),
@@ -36,6 +38,7 @@ CORE = [
 ]
 EXTENDED = [
     (PREFIX+'Root1916/Replay.py',),
+    (PREFIX+'Root1930/Replay.py',),
     (PREFIX+'Rough13x618.py',),
     (PREFIX+'HighBlocks/VerifyJoint.py',),
     (PREFIX+'HighBlocks/CompareReserve.py',),
