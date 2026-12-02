@@ -146,6 +146,7 @@ EXTENDED = [
     ('Research/ExactPricing2400/LinearPilot/Grid.py','--exponent','550','--compare','Research/ExactPricing2400/LinearPilot/GridQ550.json'),
     (PREFIX+'LinearWide/DirectProjection.py',),
     (PREFIX+'LinearWide/LowerShort.py',),
+    (PREFIX+'LinearWide/TestLower.py',),
     (PREFIX+'LinearWide/Union.py','--short','550'),
     ('Research/ExactPricing2400/TestCore.py',),
     ('Research/ExactPricing2400/Verify.py',),
