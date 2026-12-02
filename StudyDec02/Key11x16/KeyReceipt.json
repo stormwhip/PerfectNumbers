@@ -1,0 +1,179 @@
+{
+  "baseline": "6cd4e0b6abc2b6e7df8903be3205f310df7b7ab2",
+  "key": [
+    11,
+    16
+  ],
+  "pivot": 50544702849929377,
+  "first_domain": [
+    1,
+    2,
+    4,
+    6,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    16,
+    18,
+    20,
+    21,
+    22,
+    24,
+    25,
+    26,
+    28,
+    30,
+    32,
+    33,
+    34,
+    36,
+    37,
+    38,
+    40,
+    42,
+    44,
+    45,
+    46,
+    48,
+    49,
+    50,
+    52,
+    54,
+    56,
+    57,
+    58,
+    60,
+    61,
+    62,
+    64,
+    66,
+    68,
+    69,
+    70
+  ],
+  "tail": 143,
+  "baseline_firsts": 34,
+  "new_firsts": [
+    1,
+    2,
+    4,
+    6,
+    8,
+    12,
+    18,
+    22,
+    28,
+    30,
+    36,
+    40,
+    42
+  ],
+  "remaining": [],
+  "whole_key": true,
+  "closed_shard": "P11_I00005",
+  "root11_open_after": [
+    "P11_I00001",
+    "P11_I00002"
+  ],
+  "research_frontier": {
+    "closed": 3039,
+    "total": 3072,
+    "open": 33,
+    "distinct_keys": 40,
+    "singleton_shards": 27,
+    "shard_key_edges": 43
+  },
+  "artifacts": {
+    "PacketVerify.json.gz": {
+      "fibers": [
+        4,
+        6,
+        8,
+        12,
+        18,
+        30
+      ],
+      "sha256": "85a7fdccfaed4bf78c42666c0215daec1381e76dbb0c74bccb6832de40629754",
+      "ecpp": 719
+    },
+    "Fiber36x11x16.json.gz": {
+      "fibers": [
+        36
+      ],
+      "sha256": "a563fd79291ea77814d9dc8137d3a65742e90611aa89aca69576fcff0e4f3dbe",
+      "min_floor": 2403,
+      "labels": 928,
+      "ecpp": 228
+    },
+    "Fiber42x11x16.json.gz": {
+      "fibers": [
+        42
+      ],
+      "sha256": "84940e6de81330e8f6c453414ac28697cb0e45911e897f36b45f0999f31be6fd",
+      "min_floor": 2409,
+      "labels": 212,
+      "ecpp": 39
+    },
+    "Fiber2x11x16.json.gz": {
+      "fibers": [
+        2
+      ],
+      "sha256": "5b1ee710e3ee1a8ec769564e01e5cfc8b0d958b42c2866ba5c23d54ef99217f8",
+      "min_floor": 2415,
+      "edges": 1008,
+      "ecpp": 237
+    },
+    "Fiber1x11x16.json.gz": {
+      "fibers": [
+        1
+      ],
+      "sha256": "5ab79796ee08b79cad6d7804bd20edf198d7100c019d9f3c728c05a012db45af",
+      "pivot": 239337374873,
+      "domain_size": 34,
+      "tail": 208,
+      "min_floor": 2400,
+      "unique_edges": 3279,
+      "ecpp": 897
+    },
+    "Fiber28x11x16.json.gz": {
+      "fibers": [
+        28
+      ],
+      "sha256": "0d6bf4b3dcc6a9737d51f54ccbe1b650a53127b1a05f759a6f2866e327d626e7",
+      "pivot": 622558421755141,
+      "domain_size": 25,
+      "tail": 99,
+      "min_floor": 2400,
+      "unique_edges": 2063,
+      "ecpp": 635
+    },
+    "Fiber40x11x16.json.gz": {
+      "fibers": [
+        40
+      ],
+      "sha256": "3c895d4f6bc65e3dad62164820035fb45d31d9227e20c97c9e89249791f2b257",
+      "pivot": 5741,
+      "domain_size": 86,
+      "tail": 280,
+      "min_floor": 2400,
+      "unique_edges": 3306,
+      "ecpp": 1810
+    },
+    "Fiber22x11x16.json.gz": {
+      "fibers": [
+        22
+      ],
+      "sha256": "b7496481e02c2b9df0bad5ff7ed07e9d79d62cb8f5de6a0cd990eb892d1252f3",
+      "pivot": 828277,
+      "domain_size": 69,
+      "tail": 280,
+      "min_floor": 2400,
+      "unique_edges": 19190,
+      "ecpp": 4731
+    }
+  },
+  "wall": 407.625
+}
