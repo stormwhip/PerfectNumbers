@@ -67,6 +67,8 @@ CORE = [
     (PREFIX+'Scope31H192/Tests.py',),
     (PREFIX+'Scope31H192Owners/Replay.py',),
     (PREFIX+'Scope31H192Owners/Tests.py',),
+    (PREFIX+'Scope31H192Chains/Replay.py',),
+    (PREFIX+'Scope31H192Chains/Tests.py',),
     (PREFIX+'Root1304/F168/SecondPivot/Tests.py',),
     (PREFIX+'Euler36225/Replay.py',),
     (PREFIX+'Euler36217/Replay.py',),
