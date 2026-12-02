@@ -1,0 +1,12 @@
+{"cell": [102, 173, 1009], "closed_leaves": 1, "operators": {"joint-cyclo": 1}}
+{"cell": [102, 173, 1597], "closed_leaves": 1, "operators": {"joint-cyclo": 1}}
+{"cell": [102, 173, 2017], "closed_leaves": 1, "operators": {"joint-cyclo": 1}}
+{"cell": [102, 173, 2437], "closed_leaves": 1, "operators": {"joint-cyclo": 1}}
+{"cell": [102, 173, 2689], "closed_leaves": 1, "operators": {"joint-cyclo": 1}}
+{"cell": [102, 173, 421], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [108, 173, 1009], "closed_leaves": 1, "operators": {"joint-cyclo": 1}}
+{"cell": [108, 173, 1597], "closed_leaves": 1, "operators": {"joint-cyclo": 1}}
+{"cell": [108, 173, 2017], "closed_leaves": 1, "operators": {"joint-cyclo": 1}}
+{"cell": [108, 173, 2437], "closed_leaves": 1, "operators": {"joint-cyclo": 1}}
+{"cell": [108, 173, 421], "closed_leaves": 1, "operators": {"price": 1}}
+{"key": [3, 6], "terminal_prime": 398581, "new": [[102, 173, 421], [102, 173, 1009], [102, 173, 1597], [102, 173, 2017], [102, 173, 2437], [102, 173, 2689], [108, 173, 421], [108, 173, 1009], [108, 173, 1597], [108, 173, 2017], [108, 173, 2437]], "slices": [{"h": 102, "alpha": 173, "prior_residual": [421, 1009, 1597, 2017, 2437, 2689], "still_open": []}, {"h": 108, "alpha": 173, "prior_residual": [421, 1009, 1597, 2017, 2437], "still_open": []}]}
