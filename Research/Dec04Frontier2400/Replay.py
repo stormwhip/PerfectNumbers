@@ -72,6 +72,8 @@ CORE = [
     (PREFIX+'Root1304/F138/Tests.py',),
     (PREFIX+'Root1304/F136/Check.py',),
     (PREFIX+'Root1304/F136/Tests.py',),
+    (PREFIX+'Root1304/F136/Trailing10/Check.py',),
+    (PREFIX+'Root1304/F136/Trailing10/Tests.py',),
     (PREFIX+'Scope31H192/Replay.py',),
     (PREFIX+'Scope31H192/Tests.py',),
     (PREFIX+'Scope31H192Owners/Replay.py',),
