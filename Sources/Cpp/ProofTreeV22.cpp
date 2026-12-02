@@ -287,8 +287,13 @@ struct Config {
     CycloReturnWitness cyclo_return_witness, cyclo_rebate_witness, cyclo_quota_witness, lte_supply_witness;
     bool baseline = false, price = false, supply = false, adaptive = false, propagate = false, blocks = false;
     bool cyclo_supply = false, joint_cyclo = false, cyclo_return = false, cyclo_rebate = false, cyclo_quota = false;
-    struct ReserveWitness { U64 p = 0; unsigned w = 0, f = 0; bool full = false; } lte_reserve_witness;
-    bool lte_supply = false, joint_lte = false, lte_reserve = false, lte_reserve_full = false;
+    struct ReserveWitness {
+        U64 p = 0;
+        unsigned w = 0, f = 0;
+        v22ltereserve::Mode mode = v22ltereserve::Mode::basic;
+    } lte_reserve_witness;
+    bool lte_supply = false, joint_lte = false;
+    bool lte_reserve = false, lte_reserve_full = false, lte_reserve_affine = false;
     std::string hints, candidates;
 };
 
@@ -480,7 +485,7 @@ public:
         const bool explicit_reserve = cfg_.lte_reserve_witness.p != 0;
         if (!cfg_.baseline && stats.lte_reserve_trials == 0 && !expired() &&
             ((explicit_reserve && depth == 0) ||
-             (!explicit_reserve && (cfg_.lte_reserve || cfg_.lte_reserve_full))) &&
+             (!explicit_reserve && (cfg_.lte_reserve || cfg_.lte_reserve_full || cfg_.lte_reserve_affine))) &&
             lte_reserve(st, a)) return;
         if (cfg_.cyclo_supply && !cfg_.baseline && st.euler && !expired() && cyclo_supply(st)) return;
 
@@ -836,6 +841,7 @@ private:
     }
 
     bool lte_reserve(const State& st, const Analysis& a) {
+        using v22ltereserve::Mode;
         using v22ltereserve::detail::bits;
         auto witness = cfg_.lte_reserve_witness;
         const bool automatic = witness.p == 0;
@@ -844,7 +850,9 @@ private:
             (automatic && bits(a.d) <= bits(cap) / 4)) return false;
         if (automatic) {
             witness.w = witness.f = 9;
-            witness.full = cfg_.lte_reserve_full; // Full takes precedence when both automatic flags are set.
+            // Automatic flags choose the most capable mode without retrying the census.
+            witness.mode = cfg_.lte_reserve_affine ? Mode::affine :
+                           cfg_.lte_reserve_full ? Mode::full : Mode::basic;
         }
         const mpz_class required = automatic ? mpz_class(0) : v22cyclosupply::detail::integer(witness.p);
         unsigned best_gap = 0;
@@ -877,9 +885,10 @@ private:
         const auto stop = [this] { return expired(); };
         if (!v22blocks::partition(st.x, a.d, st.exact, blocks, stop) ||
             !v22ltereserve::rejects_reserve(witness.p, best_gap, cap, bound_ / a.base, a.d, blocks,
-                                          excluded, count, witness.w, witness.f, st.euler, witness.full, stop)) return false;
+                                          excluded, count, witness.w, witness.f, st.euler, witness.mode, stop)) return false;
         ++stats.lte_reserve;
-        out_ << (witness.full ? "lte-reserve-full " : "lte-reserve ")
+        out_ << (witness.mode == Mode::affine ? "lte-reserve-affine " :
+                 witness.mode == Mode::full ? "lte-reserve-full " : "lte-reserve ")
              << witness.p << ' ' << witness.w << ' ' << witness.f << '\n';
         return true;
     }
@@ -1223,7 +1232,7 @@ int main(int argc, char** argv) {
         if (argc < 3) throw std::runtime_error(
             "usage: ProofTreeV22 seed.txt cert.txt [--baseline] [--adaptive] [--propagate] [--blocks] [--cyclo-supply] [--joint-cyclo] "
             "[--joint-cyclo-witness P Q NUM DEN] [--cyclo-return] [--cyclo-return-witness P NUM DEN] [--cyclo-rebate] [--cyclo-rebate-witness P NUM DEN] [--cyclo-quota] [--cyclo-quota-witness P NUM DEN] [--lte-supply] [--lte-supply-witness P NUM DEN] [--lte-reserve] [--lte-reserve-witness P W F] "
-            "[--lte-reserve-full] [--lte-reserve-full-witness P W F] [--joint-lte] [--joint-lte-witness P Q WP WQ] [--rough-blocks R] [--price] [--supply] [--euler T] [--nodes N] "
+            "[--lte-reserve-full] [--lte-reserve-full-witness P W F] [--lte-reserve-affine] [--lte-reserve-affine-witness P W F] [--joint-lte] [--joint-lte-witness P Q WP WQ] [--rough-blocks R] [--price] [--supply] [--euler T] [--nodes N] "
             "[--depth N] [--seconds N] [--trial R] [--road R] [--knapsack T] [--forest HEAD] "
             "[--joint T [--joint-witness B P MU ETA TAU | --joint-exact-witness B P MU SIGNED_ETA TAU]] "
             "[--factor-cache PATH] [--prime-candidates PATH]");
@@ -1257,10 +1266,14 @@ int main(int argc, char** argv) {
             }
             if (opt == "--lte-reserve") { cfg.lte_reserve = true; continue; }
             if (opt == "--lte-reserve-full") { cfg.lte_reserve_full = true; continue; }
-            if (opt == "--lte-reserve-witness" || opt == "--lte-reserve-full-witness") {
+            if (opt == "--lte-reserve-affine") { cfg.lte_reserve_affine = true; continue; }
+            if (opt == "--lte-reserve-witness" || opt == "--lte-reserve-full-witness" ||
+                opt == "--lte-reserve-affine-witness") {
+                using v22ltereserve::Mode;
                 auto& w = cfg.lte_reserve_witness;
                 if (argc - i <= 3 || w.p != 0) throw std::runtime_error("missing or duplicate lte-reserve witness fields");
-                w.full = opt == "--lte-reserve-full-witness";
+                w.mode = opt == "--lte-reserve-affine-witness" ? Mode::affine :
+                         opt == "--lte-reserve-full-witness" ? Mode::full : Mode::basic;
                 w.p = number(argv[++i], v22cyclosupply::max_joint_target, "lte-reserve target");
                 w.w = number(argv[++i], v22cyclosupply::max_weight, "lte-reserve weight");
                 w.f = number(argv[++i], v22ltereserve::max_scale, "lte-reserve scale");

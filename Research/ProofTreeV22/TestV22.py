@@ -77,6 +77,10 @@ class VerifierTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             Verify.verify(full, cert("lte-reserve 23 9 9"), registry=registry)
         self.assertTrue(Verify.verify(full, cert("lte-reserve-full 23 9 9"), registry=registry))
+        ext = q["19x46.q10.f2.h298"].seed(registry=registry)
+        self.assertTrue(Verify.verify(ext, cert("lte-reserve-return 23 9 9"), registry=registry))
+        with self.assertRaises(ValueError):
+            Verify.verify(q["19x46.q10.f2.h294"].seed(registry=registry), cert("lte-reserve-return 23 9 9"), registry=registry)
 
     def test_resume_heavy_leaves_transaction(self):
         counts = {"lte-supply": 15, "rough-blocks": 16}

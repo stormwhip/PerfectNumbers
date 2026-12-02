@@ -36,7 +36,7 @@ MAX_SEED_ROWS = 2048
 MAX_SEED_EXACT = 64
 MAX_OPEN_STATE_MEMBERS = 2_000_000
 HEAVY_LEAF_LIMITS = dict.fromkeys(("cyclo-return", "cyclo-rebate", "cyclo-quota", "lte-supply",
-                                 "joint-lte", "joint-cyclo"), 16) | {"rough-blocks": MAX_ROUGH_LEAVES, "lte-reserve": 4, "lte-reserve-full": 4, "lte-reserve-affine": 2}
+                                 "joint-lte", "joint-cyclo"), 16) | {"rough-blocks": MAX_ROUGH_LEAVES, "lte-reserve": 4, "lte-reserve-full": 4, "lte-reserve-affine": 2, "lte-reserve-return": 2, "lte-reserve-parity": 2}
 MR64 = (2, 325, 9375, 28178, 450775, 9780504, 1795265022)
 SMALL = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)
 DECIMAL = re.compile(r"0|[1-9][0-9]*", re.ASCII)
@@ -1065,7 +1065,7 @@ def verify_summary(
             if not evaluate(p, deficit, bound // ar.x, state.ban | exact.keys(),
                             bound // (ar.x * ar.d), pieces, num, den, fixed=state.euler, **kwargs):
                 raise ValueError(f"{op}: insufficient returned valuation bound")
-        elif op in ("lte-reserve", "lte-reserve-full", "lte-reserve-affine") and len(row) == 4:
+        elif op in ("lte-reserve", "lte-reserve-full", "lte-reserve-affine", "lte-reserve-return", "lte-reserve-parity") and len(row) == 4:
             p = _number(row[1], 3, 20_000_000_000)
             w = _number(row[2], 1, 64)
             f = _number(row[3], 2, 32)
@@ -1073,9 +1073,12 @@ def verify_summary(
             if p not in exact:
                 raise ValueError("lte-reserve: target must be exact")
             g = exact[p] - _vp(ar.sigma, p)[0]
+            pieces = _block_partition(state, ar)
+            unit = ar.x // gcd(ar.x, ar.sigma) if op in ("lte-reserve-return", "lte-reserve-parity") else None
+            parity = prod(_completion(state, z, MAX_CUT, ordinary_block=True) for z in pieces) if op == "lte-reserve-parity" else 1
             if not _local_checker("LTEReserve").rejects_reserve(p, g, bound // ar.x, bound // (ar.x*ar.d),
-                    ar.d, _block_partition(state, ar), state.ban | exact.keys(), w, f,
-                    fixed=state.euler, full=op != "lte-reserve", affine=op == "lte-reserve-affine"):
+                    ar.d, pieces, state.ban | exact.keys(), w, f, fixed=state.euler,
+                    full=op != "lte-reserve", affine=op == "lte-reserve-affine", return_unit=unit, parity=parity):
                 raise ValueError("lte-reserve: insufficient certified ordinary reserve or Euler return")
         elif op == "joint-lte" and len(row) == 5:
             p = _number(row[1], 3, 2**64-2)

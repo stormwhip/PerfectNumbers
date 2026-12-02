@@ -1,5 +1,6 @@
 #pragma once
 
+#include "V22AffineDivisor.hpp"
 #include "V22LTESupply.hpp"
 
 #include <algorithm>
@@ -11,6 +12,7 @@
 namespace v22ltereserve {
 inline constexpr unsigned max_cap_bits = 8192, max_scale = 32;
 inline constexpr unsigned max_price_bits = 300000;
+enum class Mode { basic, full, affine };
 
 namespace detail {
 using v22ltesupply::detail::divisors;
@@ -341,7 +343,8 @@ bool excludes_scaled_nonlinear(std::uint64_t target, const mpz_class& p, unsigne
 template<class Excluded, class Stop>
 bool excludes_linear(const mpz_class& p, unsigned g, const mpz_class& H, const mpz_class& D,
                      const std::vector<mpz_class>& blocks, Excluded excluded, unsigned f,
-                     const mpz_class& qweight, mpz_class budget, Stop stop) {
+                     const mpz_class& qweight, mpz_class budget, Stop stop,
+                     v22affinedivisor::Work* affine_work = nullptr) {
     mpz_class m = power(p, g);
     unsigned work = 0;
     for (unsigned remaining = g + 1; remaining && budget > 0; --remaining) {
@@ -363,6 +366,16 @@ bool excludes_linear(const mpz_class& p, unsigned g, const mpz_class& H, const m
                 const auto c = progression((block + upper - 1) / upper, block / lo,
                                             block * residue % modulus, modulus);
                 const mpz_class count = std::min(r.count, c.count);
+                const auto ruled_out = [&](const mpz_class& q, const mpz_class& k) {
+                    return k % q == 0 || excluded(q) || v22cyclosupply::small_composite(q);
+                };
+                if (count > 500 && affine_work) {
+                    // scan checks the exact lift itself; the remaining linear
+                    // conditions are the same as for direct/complement probes.
+                    if (!v22affinedivisor::scan(block, modulus, residue, lo, upper, p, deep_res, *affine_work,
+                            [&](const mpz_class& q) { return ruled_out(q, block / q); }, stop)) return false;
+                    continue;
+                }
                 if (count > 500 || count > 150000 - work) return false;
                 work += count.get_ui();
                 const bool direct = r.count <= c.count;
@@ -373,8 +386,7 @@ bool excludes_linear(const mpz_class& p, unsigned g, const mpz_class& H, const m
                     const mpz_class other = block / test;
                     const auto& q = direct ? test : other;
                     const auto& k = direct ? other : test;
-                    if (q % deep_mod != deep_res && k % q != 0 && !excluded(q) &&
-                        !v22cyclosupply::small_composite(q)) return false;
+                    if (q % deep_mod != deep_res && !ruled_out(q, k)) return false;
                 }
             }
         }
@@ -392,7 +404,7 @@ template<class Excluded, class Stop>
 bool rejects_reserve(std::uint64_t target, unsigned g, const mpz_class& C, const mpz_class& H,
                      const mpz_class& D, const std::vector<mpz_class>& blocks,
                      Excluded excluded, std::size_t excluded_count, unsigned w, unsigned f,
-                     bool fixed, bool full, Stop stop) {
+                     bool fixed, Mode mode, Stop stop) {
     using namespace detail;
     const mpz_class p = integer(target);
     if (target < 3 || target % 2 == 0 || target > v22cyclosupply::max_joint_target ||
@@ -415,10 +427,12 @@ bool rejects_reserve(std::uint64_t target, unsigned g, const mpz_class& C, const
     if (budget < 1 || affordable(qweight, g, budget) || stop()) return false;
     if (fixed) return true;
     const unsigned required = g - floor_log(budget, qweight, g);
-    const bool nonlinear = full ?
+    const bool nonlinear = mode == Mode::basic ?
+        excludes_nonlinear(target, p, g, required, C, orders, lifts, stop) :
         excludes_scaled_nonlinear(target, p, g, required, C, H, blocks, orders, excluded, f,
-                                  numerator, denominator, qweight, lifts, stop) :
-        excludes_nonlinear(target, p, g, required, C, orders, lifts, stop);
-    return nonlinear && excludes_linear(p, g, H, D, blocks, excluded, f, qweight, budget, stop);
+                                  numerator, denominator, qweight, lifts, stop);
+    v22affinedivisor::Work affine_work;
+    return nonlinear && excludes_linear(p, g, H, D, blocks, excluded, f, qweight, budget, stop,
+                                       mode == Mode::affine ? &affine_work : nullptr);
 }
 } // namespace v22ltereserve

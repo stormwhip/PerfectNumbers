@@ -2,7 +2,7 @@
 from collections import Counter
 from fractions import Fraction
 from importlib.util import module_from_spec, spec_from_file_location
-from math import isqrt
+from math import gcd, isqrt
 from pathlib import Path
 
 # Explicit file location; the checker never loads an LTE module supplied by a receipt.
@@ -162,7 +162,7 @@ def owner_envelope(p, g, C, H, D, blocks, excluded, w, f):
                 hits=hits, excl=excluded, rebate=rebate)
 
 
-def measure(p, g, C, H, D, blocks, excluded, w, f, *, fixed, full=False, affine=False):
+def measure(p, g, C, H, D, blocks, excluded, w, f, *, fixed, full=False, affine=False, return_unit=None, parity=1):
     """Return a reconstruction receipt on proof; do not trust any input floor."""
     env = owner_envelope(p, g, C, H, D, blocks, excluded, w, f)
     C,H,g,D,blocks,excluded,R = (env[k] for k in ('C','H','g','D','blocks','excl','rebate'))
@@ -183,10 +183,11 @@ def measure(p, g, C, H, D, blocks, excluded, w, f, *, fixed, full=False, affine=
         if fixed:
             return env
         k = g-limit
-        if full or affine:
+        if full or affine or return_unit is not None:
             env['nonlinear_full'] = _scaled_nonlinear(env, p, w, f)
-            work = [0, 0, 0, 0] if affine else None
-            if _scaled_linear_possible(p, g, H, D, blocks, excluded, w, f, R, O, affine=work):
+            work = [0, 0, 0, 0] if affine or return_unit is not None else None
+            if _scaled_linear_possible(p, g, H, D, blocks, excluded, w, f, R, O,
+                                       affine=work, return_unit=return_unit, parity=parity):
                 raise NotProved('linear Euler case unresolved')
             env['linear'] = 'excluded'
             env['affine_work'] = work
@@ -223,7 +224,7 @@ def measure(p, g, C, H, D, blocks, excluded, w, f, *, fixed, full=False, affine=
     return env
 
 
-def _scaled_linear_possible(p, g, H, D, blocks, excluded, w, f, R, O, *, affine=None):
+def _scaled_linear_possible(p, g, H, D, blocks, excluded, w, f, R, O, *, affine=None, return_unit=None, parity=1):
     numerator = H**f * D**(f-1) * R.numerator * O.numerator**f
     denominator = R.denominator * O.denominator**f
     budget = numerator // denominator
@@ -231,7 +232,8 @@ def _scaled_linear_possible(p, g, H, D, blocks, excluded, w, f, R, O, *, affine=
     # Enumerate exact j=v_p(q+1), including j=0. Any viable relaxed base
     # means no proof, even if it might subsequently be known composite.
     m = p**g
-    work = 0
+    work = exterior_checks = fermat_work = 0
+    quad = (isqrt(1+8*H*return_unit)-1)//2 if return_unit is not None else H
     for j in range(g, -1, -1):
         if budget == 0:
             break
@@ -243,8 +245,33 @@ def _scaled_linear_possible(p, g, H, D, blocks, excluded, w, f, R, O, *, affine=
         first, _ = _progression(lo, lo+modulus, residue, modulus)
         if first % deep_mod == deep_res:
             first += modulus
-        if first <= H and first**f <= budget:
-            return True
+        if first <= H//parity and first**f <= budget:
+            if return_unit is None:
+                return True
+            upper = min(H//parity, H//(m//gcd(m,return_unit)), quad, iroot(budget,f))
+            r, n = _progression(lo,upper,residue,modulus)
+            exterior_checks += n
+            if n > 10_000 or exterior_checks > 40_000:
+                raise NotProved('exterior Euler return window cap')
+            for q in range(r,r+n*modulus,modulus):
+                if q in excluded or q % deep_mod == deep_res or D % q == 0 or _lte._small_composite(q):
+                    continue
+                t = (q+1)//2
+                if q*(t//gcd(t,return_unit)) > H:
+                    continue
+                bits = q.bit_length()
+                if bits > 2048:
+                    return True
+                for a in (2,3,5,7,11,13,17,19,23,29,31):
+                    if a >= q:
+                        continue
+                    fermat_work += bits**2
+                    if fermat_work > 160_000_000:
+                        raise NotProved('exterior Euler compositeness work cap')
+                    if pow(a,q-1,q) != 1:
+                        break
+                else:
+                    return True
         if (lo.bit_length()-1)*(f-1) < budget.bit_length() and lo**(f-1) <= budget:
             hi = min(D, iroot(budget, f-1))
             inv = pow(residue, -1, modulus)
@@ -371,9 +398,10 @@ def _scaled_nonlinear(env, p, w, f):
     return stats
 
 
-def rejects_reserve(p, g, C, H, D, blocks, excluded, w, f, *, fixed, full=False, affine=False):
+def rejects_reserve(p, g, C, H, D, blocks, excluded, w, f, *, fixed, full=False, affine=False, return_unit=None, parity=1):
     try:
-        measure(p, g, C, H, D, blocks, excluded, w, f, fixed=fixed, full=full, affine=affine)
+        measure(p, g, C, H, D, blocks, excluded, w, f, fixed=fixed,
+                full=full, affine=affine, return_unit=return_unit, parity=parity)
         return True
     except (NotProved, _Limit, _affine.Limit):
         return False

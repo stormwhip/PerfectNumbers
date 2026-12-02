@@ -50,7 +50,7 @@ def main():
             seed = queries[name].seed(registry=registry)
             _, op = (HERE / "Certificates" / row["proof"]).read_text(encoding="ascii").splitlines()
             verb, *args = op.split()
-            if verb == "lte-reserve-affine":
+            if verb in ("lte-reserve-return", "lte-reserve-parity"):
                 print(f"{name} skipped: independent Python-only witness; use Recheck.py", flush=True)
                 continue
             if verb == "price":

@@ -92,6 +92,10 @@ def config_flags(args):
         result += ["--lte-reserve-full"]
     if args.lte_reserve_full_witness:
         result += ["--lte-reserve-full-witness", *(str(v) for v in args.lte_reserve_full_witness)]
+    if args.lte_reserve_affine:
+        result += ["--lte-reserve-affine"]
+    if args.lte_reserve_affine_witness:
+        result += ["--lte-reserve-affine-witness", *(str(v) for v in args.lte_reserve_affine_witness)]
     if args.joint_lte:
         result += ["--joint-lte"]
     if args.joint_lte_witness:
@@ -295,6 +299,8 @@ def main():
     parser.add_argument("--lte-reserve-witness", type=int, nargs=3, metavar=("P", "W", "F"))
     parser.add_argument("--lte-reserve-full", action="store_true", help="price both nonlinear and linear Euler top-ups")
     parser.add_argument("--lte-reserve-full-witness", type=int, nargs=3, metavar=("P", "W", "F"))
+    parser.add_argument("--lte-reserve-affine", action="store_true", help="include exact affine sieve for long linear-return windows")
+    parser.add_argument("--lte-reserve-affine-witness", type=int, nargs=3, metavar=("P", "W", "F"))
     parser.add_argument("--joint-lte", action="store_true", help="ramified two-target valuation and Euler-return price")
     parser.add_argument("--joint-lte-witness", type=int, nargs=4, metavar=("P", "Q", "WP", "WQ"))
     parser.add_argument("--rough-blocks", type=int, metavar="R", help="also try cyclotomic block completion with 200000 < R <= 100000000")
