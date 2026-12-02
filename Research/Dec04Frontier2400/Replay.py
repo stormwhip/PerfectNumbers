@@ -46,6 +46,7 @@ EXTENDED = [
     (PREFIX+'HighBlocks/VerifyJoint.py',),
     (PREFIX+'HighBlocks/CompareReserve.py',),
     (PREFIX+'HighBlocks/VerifyMixedReserve.py',),
+    (PREFIX+'HighBlocks/InternalFifth/Verify.py',),
     (PREFIX+'NearOrigin31.py',PREFIX+'NearOrigin31.json.gz'),
     (PREFIX+'NearOriginForest.py',),
     (PREFIX+'NearOriginMultiplicity.py',),
@@ -56,6 +57,8 @@ EXTENDED = [
     ('Research/ExactPricing2400/NearPilot/Test.py',),
     ('Research/ExactPricing2400/OuterBand/Test.py',),
     ('Research/ExactPricing2400/OuterBand/CompareHistory.py',),
+    ('Research/ExactPricing2400/OuterPositive/Test.py',),
+    ('Research/ExactPricing2400/OuterPositive/Verify.py','--dual-tail'),
     ('Research/ExactPricing2400/TestCore.py',),
     ('Research/ExactPricing2400/Verify.py',),
 ]
