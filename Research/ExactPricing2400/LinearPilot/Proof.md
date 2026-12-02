@@ -1,6 +1,6 @@
 # Linear Euler upper cutoff via necessary small ordinary mass
 
-**Proved:** in the canonical `(31,268),3229^102` fiber with `N≤10^2400`, the Euler prime satisfies **`q<10^580`**, improving the prior [strict cutoff `13·10^580`](../../Dec02Frontier2400/Scaled31Factor013Proof.md). This is an exterior-tail exclusion: any `q≥10^580` is larger than each compulsory block and its fifth power would exceed the global bound, so it necessarily occupies the exterior with exponent 1. No Nielsen lift is applied to the linear return. The matched `4001` two-sided grid comparator produces **zero additional complete cells**, retaining 23,881; new wider bands are separate work.
+**Proved:** in the canonical `(31,268),3229^102` fiber with `N≤10^2400`, the Euler prime satisfies **`q<10^578`**, a factor 1300 below the prior [strict cutoff `13·10^580`](../../Dec02Frontier2400/Scaled31Factor013Proof.md). The intermediate `q<10^580` and `q<10^579` proofs serve as matched-budget controls. This is an exterior-tail exclusion: any `q≥10^578` is larger than each compulsory block and its fifth power would exceed the global bound, so it necessarily occupies the exterior with exponent 1. No Nielsen lift is applied to the linear return. The matched `4001` two-sided grid comparator finds **six additional complete cells** at `10^578` versus the frozen 23,881-open baseline; none were new at the two intermediate thresholds. New wider bands are separate work, and their overlap must be removed before combining counts.
 
 ## 1. Small ordinary support has mass `>10^72`
 
@@ -27,8 +27,22 @@ Each retained key `(ℓ,c,a)` asks whether `Z∈{A,C}` admits `Z=r^c y^a`, `r,y�
 The [matched grid test](Grid.py) keeps the frozen `4001` short-window policy at both cutoffs (and explicitly subtracts the 166 previously replayed wide coordinates). It evaluates every changed eligible old-or-new short interval, and mutually exclusive changed scopes are counted once. In the [receipt](GridQ580.json), 68 windows shorten but all 68 were already excluded; no formerly long window crosses the short threshold. The published 23,881 residual therefore remains unchanged under this matched test. It is not a claim about a deeper scan or remaining linear axes.
 
 ```sh
-python -I -S -B -X int_max_str_digits=0 Research/ExactPricing2400/LinearPilot/Cofactor.py
-python -I -S -B -X int_max_str_digits=0 Research/ExactPricing2400/LinearPilot/Grid.py
+python -I -S -B -X int_max_str_digits=0 Research/ExactPricing2400/LinearPilot/Cofactor.py --compare Research/ExactPricing2400/LinearPilot/Budget72Q580.json
+python -I -S -B -X int_max_str_digits=0 Research/ExactPricing2400/LinearPilot/Grid.py --compare Research/ExactPricing2400/LinearPilot/GridQ580.json
 ```
 
-Both are standard-library/no factor-bank exact replay. [FindBudget.py](FindBudget.py) is only a SymPy discovery aid for supplying factors when the proof hits an honest unknown. No result here closes `(31,268)`, another key, or any shard.
+For the stronger endpoint, the same two factor hints prove that the small-owner mass is strictly greater than `10^74` (124,458 nodes). At `Q=10^579` the same-threshold census shrinks **32→9**, all nine windows close, and the [matched grid](GridQ579.json) still changes zero complete coordinates. Replays:
+
+```sh
+python -I -S -B -X int_max_str_digits=0 Research/ExactPricing2400/LinearPilot/Cofactor.py --exponent 579 --budget 74 --compare Research/ExactPricing2400/LinearPilot/Budget74Q579.json
+python -I -S -B -X int_max_str_digits=0 Research/ExactPricing2400/LinearPilot/Grid.py --exponent 579 --compare Research/ExactPricing2400/LinearPilot/GridQ579.json
+```
+
+At `Q=10^578` the same budget proof has the same 124,458 reached nodes, the historical census shrinks **37→12**, and all 12 close. The largest exact CRT join is for `(269,11,2)`: 199,517,518 pairs in the primary interval and zero full-filter survivors, in 155 s for the window on the research host. The [complete certificate](Budget74Q578.json) and [matched grid](GridQ578.json) witness the sharper cutoff and six distinct closures (baseline residual 23,881→23,875 before merging another wide-band packet). Replays:
+
+```sh
+python -I -S -B -X int_max_str_digits=0 Research/ExactPricing2400/LinearPilot/Cofactor.py --exponent 578 --budget 74 --compare Research/ExactPricing2400/LinearPilot/Budget74Q578.json
+python -I -S -B -X int_max_str_digits=0 Research/ExactPricing2400/LinearPilot/Grid.py --exponent 578 --compare Research/ExactPricing2400/LinearPilot/GridQ578.json
+```
+
+These are standard-library/no factor-bank exact replay. [FindBudget.py](FindBudget.py) is only a SymPy discovery aid for supplying factors when the proof hits an honest unknown. No result here closes `(31,268)`, another key, or any shard.
