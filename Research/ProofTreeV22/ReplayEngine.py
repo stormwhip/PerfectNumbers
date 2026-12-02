@@ -51,10 +51,10 @@ def main():
             seed = queries[name].seed(registry=registry)
             _, op = (HERE / "Certificates" / row["proof"]).read_text(encoding="ascii").splitlines()
             verb, *args = op.split()
-            if verb == "lattice-212":
+            if verb in ("lattice-212", "fiber-214"):
                 if not verify_summary(seed, "V22CERT1\n" + op + "\n", registry=registry, collect_open=False).proved:
-                    raise SystemExit(f"{name}: archived lattice replay failed")
-                print(f"{name} PROVED by archived lattice rows; no C++ lattice discovery", flush=True)
+                    raise SystemExit(f"{name}: archived exact replay failed")
+                print(f"{name} PROVED by independent archived replay ({verb}); no C++ discovery", flush=True)
                 continue
             if verb == "price":
                 hints = Path(folder) / "Hints.txt"

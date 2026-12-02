@@ -1,10 +1,10 @@
 # Exact Euler subcases on additional live keys
 
-These results use disjoint, narrower scopes than the full-cell counts in [the main ledger](Results.json). They do not close a parent, first fiber, canonical key, or shard.
+[The main ledger](Results.json) keeps exact Euler pairs separate from full cells and one newly closed first fiber. No whole canonical key or shard is claimed.
 
-## `(11,4):f214`: exterior linear return only
+## `(11,4):f214`: complete first-fiber exclusion
 
-[Exact replay](Fiber214.py) proves that an Euler row on this still-open first fiber has exponent one, lies outside `D`, and returns `v_3221(σ(q))≥128`. A distinct-owner ordinary valuation bank excludes nonlinear returns below 94, and lifted order classes exclude all nonlinear returns at or above 94. The same bank excludes linear returns up to 126; complement congruences exclude internal linear at every remaining depth. At exact exterior depth 127 all 312 bases surviving the mass and parity caps have compositeness witnesses. This is a conditional return restriction, not a complete first fiber. The later ledger does not list `f214` as closed, but novelty against all historical partial leaves is not claimed.
+[Exact replay](Fiber214.py) first proves that any hypothetical Euler row on this first fiber has exponent one, lies outside `D`, and returns `v_3221(σ(q))≥141`. A distinct-owner ordinary valuation bank excludes nonlinear returns below 94, and lifted order classes exclude all nonlinear returns at or above 94. The same bank excludes linear returns up to 126; complement congruences exclude internal linear at every remaining depth. At exact exterior depth 127 all 312 bases surviving the mass and parity caps have compositeness witnesses. Four globally disjoint mandatory ordinary families have zero return here (checked order and index cost). Their naked input masses multiply with the positive-return bank, not with prepaid `D`. This removes exterior depths 128–140 exactly. For depth 141 or more, the exterior linear Euler prime has exactly one ordinary emitter. At zero emitter return, independent input mass or the exact [generalized back-edge inequality](../JointConservation2400/GeneralizedBackEdge.md#L7-L28) excludes it. At positive return, the corrected paid support and naked valuation budgets leave only `Φ215(3221)`: in all 757 surviving location cells, the lifted base and its cofactor cannot both fit. This closes the **entire** fiber with no factorization of that anonymous block or enumeration of millions of potential Euler primes. The pinned later ledger does not list this whole fiber as closed; some prior partial lemmas are reused.
 
 ## `(3,6)`: two high-exponent slices
 

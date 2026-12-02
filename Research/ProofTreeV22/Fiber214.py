@@ -1,9 +1,9 @@
-"""On pinned 11x4.f214 any Euler row is exterior linear and returns at least 128.
+"""Exact complete proof of the pinned (11,4) first fiber v_3221=214.
 
-Run from repository root: python -B Research/ProofTreeV22/Fiber214.py
-This excludes a return range, not a complete first fibre, key, or shard.
+Run from repository root: python -I -S -B Research/ProofTreeV22/Fiber214.py.
+The final single-emitter census follows the independent Euler restriction.
 """
-import json
+from collections import Counter
 from math import gcd, isqrt, lcm, prod
 from pathlib import Path
 import sys
@@ -82,19 +82,54 @@ def ordinary_bank(p, g, cap, X, S, exact, bans):
     return f
 
 
+def zero_return_families(p, C, D, state, minimum_euler):
+    # Each row is mandatory; affordable lower ordinary exponents either
+    # conflict with a ban or force the distinct named ordinary satellites.
+    families = (
+        (5, 2, 2, {}),
+        (18061, 1, 10, {4: (1385484666361,)}),
+        (49439681, 1, 6, {4: (1811, 672641, 162601, 23623121)}),
+        (1957650063931, 1, 6, {4: (41,)}),
+    )
+    assert 3**(3*p-1)>C and (p+1)**(p-1)>C
+    seen = set(dict(state.exact)) | state.ban
+    result = 1
+    for r, valuation, tail, branches in families:
+        assert _vp(D,r)[0] == valuation and r not in seen
+        seen.add(r)
+        options, legal = [r**tail], set()
+        for h in range(max(2,(valuation+1)//2*2),tail,2):
+            sig = (r**(h+1)-1)//(r-1)
+            if any(sig%b==0 for b in state.ban):
+                continue
+            legal.add(h)
+            children = branches[h]
+            for q in children:
+                assert q not in seen and sig%q==0
+                seen.add(q)
+            options.append(r**h * prod(q*q for q in children))
+        assert legal==branches.keys()
+        for q in (r, *(q for children in branches.values() for q in children)):
+            assert _prime(q) and q<minimum_euler and q%p
+            order = next(k for k in range(1,p) if pow(q,k,p)==1)
+            # Odd legal index cannot contain an even order; a positive odd
+            # order would require at least this unaffordable exponent.
+            assert order>1 and (order%2==0 or q**(order-1)>C)
+        result *= min(options)
+    named = prod(q**_vp(D,q)[0] for q in seen - set(dict(state.exact)))
+    return result, named
+
+
 def clr(t, m, s):
     return t + m * ((1 - t) * pow(m, -1, s) % s)
 
 
-def main():
+def certify(B, state, a):
     if not __debug__:
-        raise SystemExit("run with assertions enabled")
+        raise ValueError("run with assertions enabled")
+    if not (B==10**2400 and state.exact==((11,4),(3221,214)) and not state.present and state.ban=={7,19}):
+        raise ValueError('fiber-214 requires its exact pinned first-fiber seed')
     start = process_time()
-    query = Frontier.open_queries()['11x4.f214']
-    seed = query.seed()
-    assert seed == 'V22SEED1\nbound 2400\nexact 11 4\nexact 3221 214\nban 7\nban 19\n'
-    B,state = _seed(seed)
-    a = _arithmetic(state)
     X,D,S = a.x,a.d,a.sigma
     C,H,U = B//X,B//(X*D),X//gcd(X,S)
     p,i = 3221,127
@@ -175,14 +210,102 @@ def main():
         exact+=1
         assert proven_composite(q), ('uncertified exterior compositeness',q)
     assert exact==312
-    record = json.loads((HERE / "Results.json").read_bytes())["scoped_replays"]["11x4.f214"]
-    assert (record["replay"], record["euler_exponent"], record["exterior_to_D"], record["minimum_actual_return"]) == (
-        "Fiber214.py", 1, True, i+1)
-    print(f'11x4.f214: any Euler component is exterior linear and v_{p}(sigma(q))>{i}')
-    print('Nonlinear last lifted stages (order, minimum exponent, first unaffordable depth):',nonlinear)
-    print('Internal linear progression pairs (index, direct, complementary):',internal)
-    print('Exterior square premium:',P,'rigorous compositeness witnesses:',exact,'remaining W: 0')
-    print('CPU seconds:',process_time()-start)
+
+    # These mandatory inputs have zero return so the valuation bank did not
+    # already buy them. Multiply the two naked-input lower bounds, not D.
+    ordinary, named_support = zero_return_families(p,C,D,state,2*p**(i+1)-1)
+    def relaxed(k):
+        m=p**k
+        return max(0,(power_cap(k)//ordinary-(2*m-1))//(4*m)+1)
+    next_i=141
+    assert all(relaxed(k)==0 for k in range(i+1,next_i)) and relaxed(next_i)==5729286
+    cells = emitter_replay(p,g,C,D,ordinary,f,named_support)
+    return dict(minimum_euler_return=next_i, nonlinear=nonlinear, internal=internal,
+                fermat_composites=exact, emitter_location_cells=cells, cpu_seconds=process_time()-start)
+
+
+def emitter_replay(p,g,C,D,ordinary,bank,named):
+    """Exclude every possible emitter of a remaining exterior Euler prime."""
+    assert __debug__ and (p,g)==(3221,213) and ordinary%named==0
+    H=C//D
+    premium=ordinary//named  # Numerical lower bound; not a claim that this divides N.
+    w=p**215
+    phi5=(p**5-1)//(p-1)
+    phi43=(p**43-1)//(p-1)
+    phi215, rem=divmod(w-1,(p**43-1)*phi5)
+    assert rem==0
+    raw=((5,5*_vp(phi5,11)[1]), (43,_vp(phi43,11)[1]), (215,_vp(phi215,11)[1]))
+    blocks=tuple((n,z//gcd(z,named)) for n,z in raw if z//gcd(z,named)>1)
+    assert prod(z for _,z in raw)==D and prod(z for _,z in blocks)*named==D
+    assert all(gcd(z,y)==1 for i,(_,z) in enumerate(raw) for _,y in raw[:i])
+    # After peeling the named factor 5, all p-index exceptions are absent;
+    # remaining prime divisors of Phi_n(p) have exact order n modulo the base.
+    assert named%5==0 and all(gcd(z,named*n*p)==1 for n,z in blocks)
+    assert 3**(3*p-1)>C and (p+1)**(p-1)>C
+    lifts={d:{b:(m,rr) for b,m,rr in _root_ladder(p,d,g-141)}
+           for d in _orders(p-1) if d>1 and d%2 and 3**(d-1)<=C}
+    locations=Counter()
+    for i in range(141,g+1):
+        m=p**i
+        q0=2*m-1
+        j=g-i
+        if q0>H:
+            continue
+        # q is exterior and exponent one, so exactly one ordinary component
+        # emits q. For a zero-target emitter, do not charge the named families.
+        if 2*q0**2*p**(4*j)<=3*(C<<bank[j]):
+            v0=(2*q0**2+3*H-1)//(3*H)
+            assert v0>max(z for n,z in raw if n!=215)
+            # GeneralizedBackEdge (1): t > Z/[max(1,W/q)*(W/Z+4)].
+            # The lower bound on q*t is monotone in q; W satisfies all
+            # divisibilities for any paid support r^c in the one remaining block.
+            assert (w-1)%raw[-1][1]==0 and w%(m*p)==0
+            assert D*q0*m*min(w,q0)>=C*w*(w//m+4)
+        for b in range(1,j+1):
+            k=j-b
+            pb=p**b
+            # The emitter r^h, other positive-return inputs, Euler input,
+            # and chosen zero-return families have globally disjoint supports.
+            A=(C<<bank[k])//(q0*p**(4*k)*ordinary)
+            F=(2*q0*pb+2)//3
+            if A<F:
+                continue
+            # Here D/named may be combined with the named ordinary families;
+            # use the emitter's top-up r^(h-c) over its prepaid r^c, c=v_r(D).
+            V=(2*q0**2*pb*premium+3*H-1)//(3*H)
+            T=H//(q0*premium)
+            assert V>1, 'an exterior ordinary emitter is not excluded'
+            for n,block in blocks:
+                if block<V:
+                    continue
+                locations[n]+=1
+                for d,table in lifts.items():
+                    if (2*n+1)**(d-1)>A:
+                        continue
+                    mod,rr=table[b]
+                    M=2*n*mod
+                    rr=tuple(clr(r,mod,2*n) for r in rr)
+                    low=min(rr)
+                    assert low>=2*n+1
+                    h=d-1
+                    while low**h<=A:
+                        for c in range(1,h+1):
+                            l=max(iroot(V-1,c)+1,iroot(F-1,h)+1)
+                            u=min(iroot(block,c),iroot(A,h),iroot(T,h-c) if h!=c else block)
+                            if u<l:
+                                continue
+                            for r in rr:
+                                first=l+(r-l)%M
+                                if first>u:
+                                    continue
+                                complement=block*pow(r,-c,M)%M or M
+                                assert first**c*complement>block, ('unresolved progression',i,b,n,d,h,c)
+                        h+=2*d
+    assert locations=={215:757}
+    return locations[215]
+
 
 if __name__=='__main__':
-    main()
+    seed=Frontier.open_queries()['11x4.f214'].seed()
+    bound,state=_seed(seed)
+    print('PROVED 11x4.f214:',certify(bound,state,_arithmetic(state)))

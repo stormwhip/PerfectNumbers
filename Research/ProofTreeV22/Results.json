@@ -101,11 +101,12 @@
       }
     },
     "11x4.f214": {
-      "class": "conditional Euler restriction",
+      "class": "full first fiber; same closure as proved_first_fibers, not an additional count",
       "replay": "Fiber214.py",
-      "euler_exponent": 1,
-      "exterior_to_D": true,
-      "minimum_actual_return": 128
+      "intermediate_euler_exponent": 1,
+      "intermediate_exterior_to_D": true,
+      "intermediate_minimum_actual_return": 141,
+      "emitter_location_cells_checked": 757
     },
     "31x268.f102": {
       "class": "exact fifth-power Euler pairs; historical reserve",
@@ -670,12 +671,20 @@
   ],
   "source_residual_cells_after": 652,
   "new_full_parents": 0,
-  "proved_first_fibers_against_pinned_frontier": 37,
+  "proved_first_fibers_against_pinned_frontier": 38,
   "first_fibers_already_published": 37,
-  "first_fibers_novel_after_historical_overlap": 0,
+  "first_fibers_novel_after_historical_overlap": 1,
   "new_full_keys": 0,
   "new_closed_shards": 0,
   "proved_first_fibers": [
+    {
+      "query": "11x4.f214",
+      "seed": "Fiber11x4F214Seed.txt",
+      "proof": "Fiber11x4F214.txt",
+      "proof_sha256": "8ce13903332034aa9d4a612b887b0b6dd6191876b7f59a10b5c67df74e2f0a3b",
+      "nodes": 1,
+      "leaves": 1
+    },
     {
       "query": "11x4.f261",
       "seed": "Fiber11x4F261Seed.txt",
@@ -974,7 +983,7 @@
     }
   ],
   "first_fibers_remaining": {
-    "11x4": 110,
+    "11x4": 109,
     "13x4": 69
   },
   "proved_q46_cells": [
