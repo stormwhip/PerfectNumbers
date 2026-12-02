@@ -25,6 +25,8 @@ CORE = [
     ('Research/CHGN2400/Repeated612/VerifyPaydown.py',),
     ('Research/CHGN2400/Repeated612/TestLadder.py',),
     ('Research/CHGN2400/HighEuler13/Verify.py',),
+    ('Research/CHGN2400/Neighbor208/Replay.py',),
+    ('Research/CHGN2400/Neighbor208/Test.py',),
     (PREFIX+'Tests.py',),
     (PREFIX+'Root1304/Replay.py',),
     (PREFIX+'Root1902/Run.py',),
