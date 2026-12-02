@@ -63,7 +63,13 @@ def report(value,baseline):
 
 def verify(path):
     start = perf_counter()
-    d = json.loads(path.read_bytes())
+    raw = path.read_bytes().replace(b'\r\n', b'\n')
+    digest = sha256(raw).hexdigest()
+    # Differential attribution uses the exact published settings as well as
+    # the exact replayed scores; labels alone do not constrain an ablation.
+    need(digest == 'ea342753aa9b053ed513d53fc59d277ca7200b38a994e31cb8f2b52648321d01',
+         'published benchmark settings differ')
+    d = json.loads(raw)
     need(tuple(state['f'] for state in d['states']) == FIBERS, 'bench state list')
     for record in d['states']:
         f = record['f']
@@ -98,7 +104,7 @@ def verify(path):
             need(scores['split-multitarget-Hensel']>=scores['split-multitarget-coarse'], 'Hensel caused regression')
         s.options.cache_clear()
         s.tail_info.cache_clear()
-    print(f'PASS {path.name} sha256={sha256(path.read_bytes().replace(bytes([13,10]),bytes([10]))).hexdigest()} '
+    print(f'PASS {path.name} sha256={digest} '
           f'time={perf_counter()-start:.3f}s')
 
 
