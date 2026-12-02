@@ -75,8 +75,15 @@
           11400000,
           516,
           656
+        ],
+        [
+          11400000,
+          11800000,
+          1048,
+          1309
         ]
       ],
+      "third_window_additional_disjoint_pairs": 45,
       "separate_near_pairs": 4
     }
   },

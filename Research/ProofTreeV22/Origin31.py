@@ -23,6 +23,9 @@ WINDOWS = (
     (HI, 11_400_000, "Origin31FifthNext.json",
      "e25037198b98dfcea22049dba0323c2fb25f73b961ad4919dc4c15b72fb4db53",
      {(0, 0): (571, 455), (1, 0): (84, 60), (1, 1): (1, 1)}, 516, 74, 11336557, 267),
+    (11_400_000, 11_800_000, "Origin31FifthThird.json",
+     "7059b0658bc14b7e08e5736e4185f7a73db07e7d91f07240469a0fe5d919b866",
+     {(0, 0): (1126, 900), (0, 1): (1, 1), (1, 0): (175, 143), (2, 0): (7, 4)}, 1048, 163, 11468129, 529),
 )
 
 
@@ -88,7 +91,9 @@ def main():
     from FastOriginNet import net
     assert (P, S, B, X, Y) == (31, 3229, 10**2400, 31**268 * 3229**102, 31**268 * 3229**101)
     assert 3**5099 > B
-    assert 10**7 == WINDOWS[0][0] < WINDOWS[0][1] == WINDOWS[1][0] < WINDOWS[1][1] < 10**8
+    assert WINDOWS[0][0] == 10**7 and WINDOWS[-1][1] < 10**8
+    assert all(lo < hi for lo,hi,*_ in WINDOWS)
+    assert all(a[1] == b[0] for a,b in zip(WINDOWS,WINDOWS[1:]))
     record = json.loads((HERE / "Results.json").read_bytes())["scoped_replays"]["31x268.f102"]
     assert record["windows"] == [[lo, hi, closed, sum(n for n, _ in classes.values())]
                                  for lo, hi, _, _, classes, closed, *_ in WINDOWS]
@@ -96,7 +101,9 @@ def main():
     assert min(REBATED) > WINDOWS[-1][1] and gcd(D, X) == 1
     bank = improved()
     for window in WINDOWS:
-        _window(window, bank, getk, net, (X, Y, D, P, S, B), prime, value)
+        qualified, entries, bases = _window(window, bank, getk, net, (X, Y, D, P, S, B), prime, value)
+    assert record['third_window_additional_disjoint_pairs'] == 45
+    _multi(qualified, entries, bases, net, (X, D, P, S, B), prime, value)
     _near(bank, getk, net, (X, Y, D, P, S, B), prime, value)
 
 
@@ -172,6 +179,57 @@ def _window(window, bank, getk, net, facts, prime, value):
     assert {k: (v, visited[k]) for k, v in census.items()} == expected and sum(visited.values()) == proved
     assert B**40 * weakest[1] < weakest[0] < (10*B)**40 * weakest[1]
     print(f"PASS ({lo},{hi}] {proved}/{len(qualified)} exact Euler pairs, {splits} price splits; weakest {weakest_q}", flush=True)
+    return qualified, entries, bases
+
+
+def _multi(qualified, prior, bases, net, facts, prime, value):
+    """Multiply optional splits only across globally disjoint owner supports."""
+    X, D, P, S, B = facts
+    raw = (HERE / 'Certificates/Origin31Multi.json').read_bytes()
+    assert sha256(raw).hexdigest() == '115fdaaab18bf59d626cc9ba782843643f25c1e712f4ab82878302131b42ecfd'
+    entries = json.loads(raw, object_pairs_hook=_object)
+    assert len(entries) == 45 and entries.keys().isdisjoint(prior)
+    ct, depth, weakest = Counter(), Counter(), None
+    big = B**40
+    for token, (i, j, roots, selected) in entries.items():
+        q = int(token)
+        assert token == str(q) and qualified[q] == (i, j)
+        seen = REBATED | {q}
+
+        def owner(r):
+            assert 2 < r < 2**64 and r not in seen and gcd(r, D*X*BAN) == 1 and prime(r)
+            seen.add(r)
+
+        for r in roots:
+            owner(r)
+        assert ((q**6-1)//(q-1)) % prod(roots) == 0
+        w0 = prod(net(r, 2)[0] for r in roots)
+        chosen = set()
+        gains = []
+        assert 2 <= len(selected) <= 4
+        for r, children in selected:
+            assert r in roots and r not in chosen
+            chosen.add(r)
+            for s in children:
+                owner(s)
+            z = r*r+r+1
+            assert gcd(z, BAN) == 1 and z % prod(children) == 0
+            m = P**value(z, P) * S**value(z, S)
+            branch = min(net(r, 4)[0], Fraction(r**40, m**39)*prod(net(s, 2)[0] for s in children))
+            gains.append(branch / net(r, 2)[0])
+        n, d = bases[i, j]
+        n, d = n*q**200, d*big
+        assert all(g > 1 and n*(w0*g).numerator**2 <= d*(w0*g).denominator**2 for g in gains)
+        w = w0*prod(gains)
+        n, d = n*w.numerator**2, d*w.denominator**2
+        assert n > d
+        if weakest is None or n*weakest[1] < d*weakest[0]:
+            weakest = n,d,q
+        ct[i,j] += 1
+        depth[len(selected)] += 1
+    assert ct == {(0,0):35, (1,0):9, (2,0):1} and depth == {2:31,3:9,4:5}
+    assert weakest[2]==11_538_409 and weakest[1] < weakest[0] < 10**40*weakest[1]
+    print(f'PASS additional disjoint multi-splits: {len(entries)} pairs; third window 1093/1309', flush=True)
 
 
 if __name__ == "__main__":

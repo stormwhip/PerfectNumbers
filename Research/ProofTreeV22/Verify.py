@@ -76,6 +76,7 @@ class Summary:
     open_queries: tuple[State, ...]
     open_lines: tuple[int, ...]
     open_depths: tuple[int, ...]
+    open_members: int
 
     @property
     def proved(self) -> bool:
@@ -233,19 +234,37 @@ class Arithmetic:
     conflict: bool
 
 
-def _arithmetic(state: State) -> Arithmetic:
+def _exact_arithmetic(exact: tuple[tuple[int, int], ...]) -> Arithmetic:
+    """Reconstruct arithmetic shared by branches with the same exact rows."""
     x = sigma = 1
-    for p, e in state.exact:
+    for p, e in exact:
         power = p**e
         x *= power
         sigma *= (p * power - 1) // (p - 1)
     v2, d = _vp(sigma, 2)
-    conflict = v2 > 1 or bool(state.present & state.ban)
-    for p, e in state.exact:
+    conflict = v2 > 1
+    for p, e in exact:
         v, d = _vp(d, p)
-        conflict = conflict or v > e or p in state.ban
-    conflict = conflict or any(d % p == 0 for p in state.ban)
+        conflict = conflict or v > e
     return Arithmetic(x, sigma, d, conflict)
+
+
+@lru_cache(maxsize=256)
+def _cached_exact_arithmetic(exact):
+    return _exact_arithmetic(exact)
+
+
+def _arithmetic(state: State) -> Arithmetic:
+    # Limit cached objects to normal subtraction-free states near the 2400-digit
+    # horizon; adversarial giant seed products are reconstructed but not retained.
+    exact = state.exact
+    ar = (_cached_exact_arithmetic(exact) if sum(p.bit_length()*e for p,e in exact) <= 16_384
+          else _exact_arithmetic(exact))
+    if (ar.conflict or not state.ban
+            or not (state.present & state.ban or any(p in state.ban for p,e in state.exact)
+                    or any(ar.d % p == 0 for p in state.ban))):
+        return ar
+    return Arithmetic(ar.x, ar.sigma, ar.d, True)
 
 
 def _next(c: int, first: int, step: int) -> int:
@@ -1023,8 +1042,8 @@ def verify_summary(
             raise ValueError(f"too many {op} leaves")
         if op == "open" and len(row) == 1:
             open_count += 1
+            open_members += 1 + len(state.exact) + len(state.present) + len(state.ban)
             if collect_open:
-                open_members += 1 + len(state.exact) + len(state.present) + len(state.ban)
                 if open_members > MAX_OPEN_STATE_MEMBERS:
                     raise ValueError("open query listing exceeds resource cap; replay without collecting open states")
                 opens.append(state)
@@ -1241,7 +1260,7 @@ def verify_summary(
     visit(root, 0)
     if next_row != len(rows):
         raise ValueError("certificate contains trailing proof nodes")
-    return Summary(closed, open_count, dict(operators), tuple(opens), tuple(open_lines), tuple(open_depths))
+    return Summary(closed, open_count, dict(operators), tuple(opens), tuple(open_lines), tuple(open_depths), open_members)
 
 
 def verify(seed_text: str, cert_text: str, *, registry: PrimeRegistry | None = None) -> bool:

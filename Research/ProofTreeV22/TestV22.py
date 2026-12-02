@@ -140,6 +140,8 @@ class VerifierTests(unittest.TestCase):
         self.assertFalse(Verify.verify_summary(base, tree, depth_limit=1).proved)
         with self.assertRaises(ValueError):
             Verify.verify_summary(base, tree, depth_limit=0)
+        self.assertEqual(Run.without_lte_supply(["--adaptive", "--lte-supply", "--lte-supply-witness",
+                                                "23", "2", "1", "--joint-lte"]), ["--adaptive", "--joint-lte"])
 
     def test_resume_heavy_leaves_transaction(self):
         counts = {"lte-supply": 15, "rough-blocks": 16}

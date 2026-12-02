@@ -19,7 +19,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from BigPrime import load_registry
 from Frontier import BASE, open_queries
-from Verify import (HEAVY_LEAF_LIMITS, MAX_BYTES, MAX_DEPTH, MAX_SEED_EXACT, MAX_SEED_ROWS,
+from Verify import (HEAVY_LEAF_LIMITS, MAX_BYTES, MAX_DEPTH, MAX_OPEN_STATE_MEMBERS, MAX_SEED_EXACT, MAX_SEED_ROWS,
                     _arithmetic, _seed, verify_summary)
 
 
@@ -41,7 +41,7 @@ def seed_text(digits, state):
 
 def metrics(summary):
     return {"status": "PROVED" if summary.proved else "OPEN", "closed_leaves": summary.closed_leaves,
-            "open_leaves": summary.open_leaves, "operators": summary.operators}
+            "open_leaves": summary.open_leaves, "open_members": summary.open_members, "operators": summary.operators}
 
 
 def config_flags(args):
@@ -240,6 +240,22 @@ def reserve_heavy_leaves(used, extra):
     return exceeds
 
 
+def without_lte_supply(flags):
+    """Disable only standalone LTE supply; joint LTE remains available."""
+    out = []
+    i = 0
+    while i < len(flags):
+        flag = flags[i]
+        if flag == "--lte-supply-witness":
+            i += 4
+        elif flag == "--lte-supply":
+            i += 1
+        else:
+            out.append(flag)
+            i += 1
+    return out
+
+
 def splice_open_rows(old, rows, patches):
     if not patches:
         return old
@@ -276,6 +292,7 @@ def resume_case(name, seed, args, registry, flags):
     cache_bytes = 0
     old_lines = old.splitlines()
     tree_bytes = sum(len(row) + 1 for row in old_lines)
+    tree_members = summary.open_members
     ranking_started = perf_counter()
     selected = list(zip(summary.open_lines, summary.open_depths, summary.open_queries))
     if args.resume_order == "headroom":
@@ -294,7 +311,10 @@ def resume_case(name, seed, args, registry, flags):
         if len(state.exact) > MAX_SEED_EXACT or 1+len(state.exact)+len(state.present)+len(state.ban) > MAX_SEED_ROWS:
             skipped.append({"line": line, "resource_limits": ["standalone-seed-rows"]})
             continue
-        configuration = json.dumps(search_configuration(args, flags, child_depth), sort_keys=True)
+        effective_flags = flags
+        if args.resume_lte_fallback and heavy_counts["lte-supply"] >= HEAVY_LEAF_LIMITS["lte-supply"]:
+            effective_flags = without_lte_supply(flags)
+        configuration = json.dumps(search_configuration(args, effective_flags, child_depth), sort_keys=True)
         variant = sha256(configuration.encode("ascii")).hexdigest()[:16]
         sub = folder / "Resume" / old_digest[:16] / str(line) / variant
         text = seed_text(digits, state)
@@ -303,7 +323,7 @@ def resume_case(name, seed, args, registry, flags):
             continue
         key = (text, configuration)
         if key not in cached_leaves:
-            receipt = run_case(f"{name}:{line}", text, args, registry, flags, depth=child_depth, folder=sub)
+            receipt = run_case(f"{name}:{line}", text, args, registry, effective_flags, depth=child_depth, folder=sub)
             repl = (sub / "Tree.txt").read_text(encoding="ascii").splitlines()[1:]
             debit = len(text) + len(configuration) + 128*len(repl) + sum(map(len, repl))
             if cache_bytes + debit <= 4_000_000:
@@ -313,7 +333,8 @@ def resume_case(name, seed, args, registry, flags):
         else:
             source, original, repl = cached_leaves[key]
             receipt = {"id": f"{name}:{line}", "same_verified_state_as": source,
-                       "status": original["status"], "operators": original["operators"]}
+                       "status": original["status"], "operators": original["operators"],
+                       "open_members": original["open_members"]}
             runs.append(receipt)
         if len(repl) == 1 and repl[0].split() == ["open"]:
             continue
@@ -321,12 +342,17 @@ def resume_case(name, seed, args, registry, flags):
         if projected > MAX_BYTES:
             skipped.append({"line": line, "resource_limits": ["certificate-bytes"]})
             continue
+        projected_members = tree_members + receipt["open_members"] - (1+len(state.exact)+len(state.present)+len(state.ban))
+        if projected_members > MAX_OPEN_STATE_MEMBERS:
+            skipped.append({"line": line, "resource_limits": ["open-state-members"]})
+            continue
         exceeds = reserve_heavy_leaves(heavy_counts, receipt["operators"])
         if exceeds:
             skipped.append({"line": line, "resource_limits": exceeds})
             continue
         patches[line] = repl
         tree_bytes = projected
+        tree_members = projected_members
     searched_wall = perf_counter() - resume_start
     assembly_start = perf_counter()
     new = splice_open_rows(old, old_lines, patches)
@@ -335,6 +361,8 @@ def resume_case(name, seed, args, registry, flags):
     verified = verify_summary(seed, new, registry=registry) if patches else summary
     final_wall = perf_counter() - final_start
     if patches:
+        if verified.open_members != tree_members or len(new) != tree_bytes:
+            raise ValueError("resume resource accounting differs from independent replay")
         atomic(folder / f"Tree-{old_digest[:16]}.txt", old)
         atomic(path, new)
     result = {"id": name, "previous": metrics(summary), "previous_tree_sha256": old_digest,
@@ -401,6 +429,8 @@ def main():
     parser.add_argument("--registry", type=Path)
     parser.add_argument("--legacy", type=Path, help="also run diagnostic V21 with this prepared data directory")
     parser.add_argument("--resume-leaves", type=int, default=0)
+    parser.add_argument("--resume-lte-fallback", action="store_true",
+                        help="disable standalone LTE supply for new leaf search after its parent cap is full")
     parser.add_argument("--resume-seconds", type=int, default=0,
                         help="soft total wall budget for new leaf work per resumed query (0: unlimited)")
     parser.add_argument("--resume-order", choices=("dfs", "headroom"), default="dfs",
