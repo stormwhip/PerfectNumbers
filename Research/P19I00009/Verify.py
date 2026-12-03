@@ -21,6 +21,7 @@ def run(script,*args,show=True):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--cold-baseline',action='store_true',help='recompute original h6 stock cover and historical first arithmetic (long)')
+    p.add_argument('--cold-h48',action='store_true',help='recompute h48 side-cover (Linux/WSL g++ and GMP)')
     p.add_argument('--coverage',type=Path,help='optional JSON destination for the recomputed frontier')
     a=p.parse_args();assert __debug__
     sys.path.insert(0,str(H/'G'))
@@ -69,12 +70,22 @@ def main():
     new.append({'scope':[2,6,16,16,40], 'verifier':'F/Slice40.py',
                 'strict_integer_floor10':fort['independent_floor10'],'open':0})
     if not triples:second['seconds'][2].remove(6)
+    h48=json.loads((H/'C/Exterior48FiniteReceipt.json').read_bytes())
+    h48_base=json.loads((H/'D/Exterior48ExtraOwner.json').read_bytes())
+    ext={(j,v) for j,v,*_ in h48_base['windows']}
+    cut=set(map(tuple,h48['kernel']['exclusions'])); left=set(map(tuple,h48['kernel']['residual']))
+    assert len(ext)==h48_base['remaining'] and cut<=ext and left==ext-cut and len(left)==h48['kernel']['remaining']
+    if a.cold_h48:
+        run(H/'C/Linear.py','--check',48)
+        assert json.loads(run(H/'C/Exterior48Finite.py','--extra-owner','--max-width',h48['max_width']))==h48['kernel']
     secs={f:hs for f,hs in second['seconds'].items() if hs}
     assert secs, 'closed-frontier acceptance requires final global ledger audit'
     coverage={'schema':'P19I00009Coverage1','base':BASE,'status':'OPEN','key':[19,30],
               'first_domain':second['first_domain'],'firsts_remaining':sorted(secs),'seconds_remaining':secs,
               'h6_triples_remaining':sorted(triples),'h6_anchor16_v137_remaining':{b:sorted(v) for b,v in anchors.items()},
-              'new_exact_grafts':new,'cold_baseline':a.cold_baseline}
+              'new_exact_grafts':new,'cold_baseline':a.cold_baseline,
+              'f18_h48':{'exterior_linear_pairs_remaining':h48['kernel']['remaining'],
+                         'cold_replayed':a.cold_h48,'receipt':'C/Exterior48FiniteReceipt.json'}}
     out=json.dumps(coverage,sort_keys=True,indent=2)+'\n'
     if a.coverage:a.coverage.write_text(out,encoding='ascii')
     print(out,end='')
