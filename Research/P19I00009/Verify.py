@@ -108,18 +108,24 @@ def main():
     kept={(j,v) for j,v,*_ in reserve['windows']}; narrow=set(map(tuple,short['residual']))
     assert kept<=left and len(kept)==short['prior']==reserve['remaining']
     assert kept-set(map(tuple,short['exclusions']))==narrow and len(narrow)==short['remaining']
+    cyclo_path=H/'C/Exterior48CycloFiniteReceipt.json'
+    cyclo=json.loads(cyclo_path.read_bytes()); cyclo_dead=set(map(tuple,cyclo['exclusions']))
+    assert cyclo['prior']==len(narrow) and cyclo_dead<=narrow
+    narrow-=cyclo_dead
+    assert narrow==set(map(tuple,cyclo['residual']))
     if a.cold_h48:
         run(H/'C/Linear.py','--check',48)
         assert json.loads(run(H/'C/Exterior48Finite.py','--extra-owner','--max-width',h48['max_width']))==h48['kernel']
         run(H/'C/Exterior48ReserveFinite.py','--compare',H/'C/Exterior48ReserveFiniteReceipt.json')
+        run(H/'C/Exterior48CycloFinite.py','6:34','9:9','--compare',cyclo_path)
     secs={f:hs for f,hs in second['seconds'].items() if hs}
     assert secs, 'closed-frontier acceptance requires final global ledger audit'
     coverage={'schema':'P19I00009Coverage1','base':BASE,'status':'OPEN','key':[19,30],
               'first_domain':second['first_domain'],'firsts_remaining':sorted(secs),'seconds_remaining':secs,
               'h6_triples_remaining':sorted(triples),'h6_anchor16_v137_remaining':{b:sorted(v) for b,v in anchors.items()},
               'new_exact_grafts':new,'cold_baseline':a.cold_baseline,
-              'f18_h48':{'exterior_linear_pairs_remaining':short['remaining'],
-                         'cold_replayed':a.cold_h48,'receipt':'C/Exterior48ReserveFiniteReceipt.json'}}
+              'f18_h48':{'exterior_linear_pairs_remaining':len(narrow),
+                         'cold_replayed':a.cold_h48,'receipt':'C/Exterior48CycloFiniteReceipt.json'}}
     out=json.dumps(coverage,sort_keys=True,indent=2)+'\n'
     if a.coverage:a.coverage.write_text(out,encoding='ascii')
     print(out,end='')

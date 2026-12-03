@@ -3,8 +3,8 @@
   "cold_baseline": false,
   "f18_h48": {
     "cold_replayed": false,
-    "exterior_linear_pairs_remaining": 127,
-    "receipt": "C/Exterior48FiniteReceipt.json"
+    "exterior_linear_pairs_remaining": 12,
+    "receipt": "C/Exterior48CycloFiniteReceipt.json"
   },
   "first_domain": [
     1,
@@ -37,13 +37,8 @@
     18
   ],
   "h6_anchor16_v137_remaining": {
-    "16": [
-      6
-    ],
-    "18": [
-      4,
-      6
-    ]
+    "16": [],
+    "18": []
   },
   "h6_triples_remaining": [
     [
@@ -112,16 +107,6 @@
       42
     ],
     [
-      16,
-      187304926621,
-      16
-    ],
-    [
-      16,
-      187304926621,
-      18
-    ],
-    [
       22,
       47,
       2
@@ -150,11 +135,6 @@
       22,
       47,
       12
-    ],
-    [
-      22,
-      47,
-      16
     ]
   ],
   "key": [
@@ -264,13 +244,57 @@
         10
       ],
       "verifier": "F/Slice10.py"
+    },
+    {
+      "exterior_windows_examined": 37,
+      "open": 0,
+      "order_exclusions": 2,
+      "scope": [
+        2,
+        6,
+        16,
+        16,
+        6
+      ],
+      "verifier": "D/ExteriorH6.py --no-parity"
+    },
+    {
+      "exterior_windows_eliminated": 794,
+      "open": 0,
+      "scope": [
+        2,
+        6,
+        16,
+        18,
+        4
+      ],
+      "verifier": "D/ExteriorH6.py --ph 18"
+    },
+    {
+      "exterior_windows_eliminated": 636,
+      "open": 0,
+      "scope": [
+        2,
+        6,
+        16,
+        18,
+        6
+      ],
+      "verifier": "D/ExteriorH6.py --ph 18"
+    },
+    {
+      "open": 0,
+      "scope": [
+        2,
+        6,
+        22,
+        16
+      ],
+      "verifier": "A/Hybrid22.py"
     }
   ],
   "schema": "P19I00009Coverage1",
   "seconds_remaining": {
-    "2": [
-      6
-    ],
     "12": [
       2,
       4,
@@ -326,6 +350,9 @@
       32,
       34,
       48
+    ],
+    "2": [
+      6
     ]
   },
   "status": "OPEN"
