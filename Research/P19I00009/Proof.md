@@ -23,7 +23,7 @@ None of the nested slices is credited twice. Two original anchors (2 and 22) sti
 
 ## Related partial f12 and f18 results
 
-[The f12 certificates](B/README.md) fix small-prime absences on eight cells and bound `v854308671269≤12` in `h=78`; no whole f12 cell is excluded. [The f18 certificates](C/Readme.md) restrict the Euler position and support. In `h=48`, only exterior linear Euler remains, with [finite exact outer return windows](C/ReserveMethod.md). These are coordinate windows, not a purported list of feasible prime integers. Any candidate either violates a checked necessary predicate or is retained; no primality heuristic can close a window.
+[The f12 certificates](B/README.md) fix small-prime absences on eight cells and bound `v854308671269≤12` in `h=78`; no whole f12 cell is excluded. [The f18 certificates](C/Readme.md) restrict the Euler position and support. In `h=48`, only exterior linear Euler remains, in the six exact coordinates listed in [Coverage.json](Coverage.json). The [reserve proof](C/ReserveMethod.md) and [order masks](C/Emitter48Plan.md) constrain the ordinary emitter, while complete finite scans remove only the coordinates listed in their receipts. These are coordinate windows, not a purported list of feasible prime integers. Any candidate either violates a checked necessary predicate or is retained; no primality heuristic can close a window.
 
 ## Offline verification
 
