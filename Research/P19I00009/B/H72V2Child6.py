@@ -13,7 +13,8 @@ FACTORS=(29,36541,52067,306377,LARGE)
 WITNESSES=((2,1,2),(5,2,3),(7,1,2),(47,1,2),(99571,1,2),(16609217360135989,1,2))
 
 
-def run():
+def run(project=None):
+    assert __debug__
     parent,targets,hints,heights=prepare()
     assert 6 in heights
     old=O.owner_registry; reg=old()
@@ -26,6 +27,7 @@ def run():
         rows={**parent,Q:6};_,_,D=E.state(rows)
         owners=tuple(sorted(p for p in set(hints)|set(FACTORS) if D%p==0))
         assert LARGE in owners
+        if project is not None:return project((rows,targets,owners))
         z=reserve(rows,owners)
         if not z['closed']:
             ans=cost(rows,targets,owners)
