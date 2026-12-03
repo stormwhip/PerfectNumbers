@@ -34,6 +34,8 @@ def run(doc,limit):
 
 if __name__=='__main__':
     assert __debug__;sys.set_int_max_str_digits(0)
-    p=argparse.ArgumentParser();p.add_argument('--limit',type=int,default=100_000);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--limit',type=int,default=100_000);p.add_argument('--check',action='store_true');a=p.parse_args()
     assert 0<=a.limit<=1_000_000
-    print(json.dumps(run(json.loads(Path(__file__).with_name('Anchor22X12EmitterTightReceipt.json').read_bytes()),a.limit)))
+    z=run(json.loads(Path(__file__).with_name('Anchor22X12EmitterTightReceipt.json').read_bytes()),a.limit)
+    if a.check:assert z==json.loads(Path(__file__).with_name('Anchor22X12FiniteReceipt.json').read_bytes())
+    print(json.dumps(z))

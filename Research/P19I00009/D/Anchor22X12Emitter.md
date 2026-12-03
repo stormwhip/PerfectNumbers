@@ -12,5 +12,5 @@ The [exact projection receipt](Anchor22X12EmitterTightReceipt.json) reduces the 
 
 ```text
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/D/Anchor22X12Emitter.py --check --cold-input
-python -I -S -B -X int_max_str_digits=0 Research/P19I00009/D/Anchor22X12Finite.py
+python -I -S -B -X int_max_str_digits=0 Research/P19I00009/D/Anchor22X12Finite.py --check
 ```
