@@ -1,0 +1,229 @@
+{
+  "key": [
+    13,
+    4
+  ],
+  "first": 166,
+  "packet_sha256": "13a1d5490364ade10d82c299d99a39ccd791a53b69429a45ffa7b7659695909c",
+  "block_factors": [
+    2065517791,
+    17524520117257100848430454128587,
+    1401893420449242755720400276112069
+  ],
+  "unchecked_residual_digits": 672,
+  "result": {
+    "pivot": 17524520117257100848430454128587,
+    "prepaid": 1,
+    "domain": [
+      2,
+      6,
+      8,
+      10,
+      12
+    ],
+    "tail": 30,
+    "open": [
+      6
+    ],
+    "children": {
+      "2": {
+        "pivot": 1401893420449242755720400276112069,
+        "prepaid": 1,
+        "domain": [
+          1,
+          2,
+          5,
+          10,
+          12
+        ],
+        "tail": 26,
+        "open": [],
+        "children": {
+          "1": {
+            "floor": 2429,
+            "roots": 5,
+            "complete": true
+          },
+          "2": {
+            "floor": 2410,
+            "roots": 5,
+            "complete": true
+          },
+          "5": {
+            "floor": 2557,
+            "roots": 2,
+            "complete": true
+          },
+          "10": {
+            "floor": 2700,
+            "roots": 1,
+            "complete": true
+          },
+          "12": {
+            "floor": 2833,
+            "roots": 1,
+            "complete": true
+          }
+        },
+        "complete": true
+      },
+      "6": {
+        "pivot": 1401893420449242755720400276112069,
+        "prepaid": 1,
+        "domain": [
+          1,
+          2,
+          5
+        ],
+        "tail": 18,
+        "open": [
+          1,
+          2
+        ],
+        "children": {
+          "1": {
+            "pivot": 33549059558432987,
+            "prepaid": 1,
+            "domain": [
+              4,
+              6,
+              10,
+              12,
+              16
+            ],
+            "tail": 34,
+            "open": [
+              4,
+              6
+            ],
+            "children": {
+              "10": {
+                "floor": 2670,
+                "roots": 1,
+                "complete": true
+              },
+              "12": {
+                "floor": 2409,
+                "roots": 3,
+                "complete": true
+              },
+              "16": {
+                "floor": 2447,
+                "roots": 1,
+                "complete": true
+              }
+            },
+            "complete": false
+          },
+          "2": {
+            "pivot": 4172622425263009186106182733041711389110509850711870432006207161,
+            "prepaid": 1,
+            "domain": [
+              1,
+              2,
+              4
+            ],
+            "tail": 9,
+            "open": [
+              1,
+              2
+            ],
+            "children": {
+              "4": {
+                "floor": 2448,
+                "roots": 1,
+                "complete": true
+              }
+            },
+            "complete": false
+          },
+          "5": {
+            "floor": 2490,
+            "roots": 2,
+            "complete": true
+          }
+        },
+        "complete": false
+      },
+      "8": {
+        "floor": 2445,
+        "roots": 1,
+        "complete": true
+      },
+      "10": {
+        "pivot": 1401893420449242755720400276112069,
+        "prepaid": 1,
+        "domain": [
+          1,
+          2,
+          5
+        ],
+        "tail": 11,
+        "open": [],
+        "children": {
+          "1": {
+            "floor": 2417,
+            "roots": 5,
+            "complete": true
+          },
+          "2": {
+            "pivot": 2065517791,
+            "prepaid": 1,
+            "domain": [
+              4,
+              10
+            ],
+            "tail": 24,
+            "open": [],
+            "children": {
+              "4": {
+                "floor": 2426,
+                "roots": 2,
+                "complete": true
+              },
+              "10": {
+                "floor": 3007,
+                "roots": 1,
+                "complete": true
+              }
+            },
+            "complete": true
+          },
+          "5": {
+            "floor": 2575,
+            "roots": 1,
+            "complete": true
+          }
+        },
+        "complete": true
+      },
+      "12": {
+        "pivot": 1401893420449242755720400276112069,
+        "prepaid": 1,
+        "domain": [
+          1,
+          2
+        ],
+        "tail": 7,
+        "open": [],
+        "children": {
+          "1": {
+            "floor": 2425,
+            "roots": 2,
+            "complete": true
+          },
+          "2": {
+            "floor": 2441,
+            "roots": 2,
+            "complete": true
+          }
+        },
+        "complete": true
+      }
+    },
+    "complete": false
+  },
+  "new_complete": [],
+  "key_closed": false,
+  "shards_claimed": 0
+}

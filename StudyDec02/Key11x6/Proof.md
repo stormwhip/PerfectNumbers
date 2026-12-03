@@ -1,5 +1,7 @@
 # 精确键 `(11, 6)` / 规范分片 `P11_I00002`：候选排除证明（$N \le 10^{2400}$）
 
+修订后的数学论证和复验结果见 [Repair.md](Repair.md)。
+
 > **尚未验收。** 本报告归档 Gemini 4 neon 在 [Issue #31](https://github.com/stormwhip/PerfectNumbers/issues/31) 中提交的候选；下文新增闭合数量和前沿推算是提交方主张，不是仓库的验收结果。见[独立审计](Audit.md)。
 
 ## 1. 研究目标与冻结基线

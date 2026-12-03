@@ -1,0 +1,135 @@
+"""Cold exact q10 f12.h210 exclusion."""
+from importlib.util import module_from_spec,spec_from_file_location
+from math import gcd,isqrt,prod
+from pathlib import Path
+from functools import lru_cache
+from hashlib import sha256
+import json,sys
+HERE=Path(__file__).resolve().parent
+spec=spec_from_file_location('_alternate_base',HERE.parent/'Neighbor208'/'Replay.py')
+A=module_from_spec(spec);spec.loader.exec_module(A)
+V,R,Q46=A.V,A.R,A.Q46
+
+PINS={210:(12,1180,83,24,13972920116232954858193440743487510)}
+HIST={210:(733,174,8,389264,38)}
+GROUPS=((264811,5748025019218853644065599),(5874380610401,))
+
+
+@lru_cache(maxsize=1)
+def verified():
+    path=HERE/'Prime.json'
+    A.need(path.stat().st_size<=10000,'unexpected ECPP certificate size')
+    data=path.read_bytes().replace(b'\r\n',b'\n')
+    A.need(sha256(data).hexdigest()=='d903ee1993936d30fc39f165b7a25f75d3b2da8a925f6d498f10f612eca5eed0','ECPP certificate hash')
+    source=A.F.REPO/'Research/ProofTreeV22/BigPrime.py'
+    spec=spec_from_file_location('_exterior_bigprime',source)
+    checker=module_from_spec(spec);sys.modules[spec.name]=checker;spec.loader.exec_module(checker)
+    ecs=[json.loads(data)]
+    expected={p for fs in GROUPS for p in fs if p>=2**64}
+    A.need(len(ecs)==len(expected) and {rows[0][0] for rows in ecs}==expected and
+           all(checker.certify_ecpp(rows[0][0],rows) for rows in ecs),'unproved ECPP factor')
+    return expected
+
+
+def prime(n):
+    return n in verified() if n>=2**64 else V._prime(n)
+
+
+def divisor_tool(h):
+    path=HERE.parent/'Neighbor204'/'Replay.py'
+    spec=spec_from_file_location('_exterior_neighbor204',path)
+    M=module_from_spec(spec);spec.loader.exec_module(M)
+    tool=M.Neighbors()
+    for height in (204,198):
+        archive=M.HERE/f'H{height}.json.gz'
+        M.need(sha256(archive.read_bytes()).hexdigest()==M.DIGESTS[height][1],'inherited receipt hash')
+        for key,proof in M.parse_new(archive).items():
+            if key not in tool.prior:
+                tool.prior[key]=proof;tool.index[key[:3]].append(key)
+    for bands in tool.index.values():bands.sort(key=lambda key:key[3:])
+    return tool
+
+
+def replay(h):
+    A.need(h in PINS,'unsupported exact cell')
+    fval=PINS[h][0]
+    registry,_=A._historical_q46(A.F.REPO/'Research/Night2400/C11/DeepLeaves.json.gz')
+    text=f'V22SEED1\nbound 2400\nexact 19 46\nexact 23 {h}\nexact 4098026841288271 {fval}\nexact {Q46} 10\n'
+    B,st=V._seed(text,registry=registry)
+    A.need(B==10**2400 and st.exact==((19,46),(23,h),(4098026841288271,fval),(Q46,10)) and not (st.ban or st.present or st.euler),'changed exact seed')
+    ar=V._arithmetic(st);g=h-V._vp(ar.sigma,23)[0];C=B//ar.x;H=C//ar.d;U=ar.x//gcd(ar.x,ar.sigma)
+    blocks=V._block_partition(st,ar)
+    A.need(not ar.conflict and H>=1 and gcd(ar.x,ar.d)==1 and prod(blocks)==ar.d and
+           all(gcd(a,b)==1 for i,a in enumerate(blocks) for b in blocks[:i]),'changed disjoint blocks')
+    env=R.measure(23,g,C,H,ar.d,blocks,dict(st.exact),9,9,fixed=True)
+    nl=R._scaled_nonlinear(env,23,9,9)
+    A.need(nl['exterior']==0,'nonlinear exterior unresolved')
+    prices=[]; baseline=[]; splits=[];priced=0
+    for z in blocks:
+        rem=z; factors=[]
+        for p in V._sieve(10_000):
+            if rem%p==0:
+                v,rem=V._vp(rem,p);factors.append((p,v))
+        base=V._completion(st,z,V.MAX_CUT,ordinary_block=True)
+        if rem!=1 and rem.bit_length()<=64 and V._prime(rem):
+            factors.append((rem,1));rem=1
+        base_price=prod(p for p,v in factors if v%2)*V._completion(st,rem,V.MAX_CUT,ordinary_block=True)
+        baseline.append(max(base,base_price))
+        for ff in GROUPS:
+            if rem%prod(ff)==0:
+                priced+=1
+                for p in ff:
+                    e,rem=V._vp(rem,p)
+                    A.need(e==1 and prime(p),'unproved exact parity valuation')
+                    factors.append((p,e))
+        if rem!=1 and rem.bit_length()<=64 and V._prime(rem):
+            factors.append((rem,1));rem=1
+        A.need(prod(p**v for p,v in factors)*rem==z and all(prime(p) and rem%p for p,_ in factors),'unproved parity split')
+        c=prod(p for p,v in factors if v%2)*V._completion(st,rem,V.MAX_CUT,ordinary_block=True)
+        prices.append(max(c,base))
+        splits.extend(factors)
+    A.need(priced==2,'expected certified extra factors exactly once')
+    premium=prod(prices);old_premium=prod(baseline);old_raw=0
+    order={}
+    for z in blocks:
+        if gcd(z,11*(Q46-1))==1 and pow(Q46,11,z)==1:
+            A.need(V._prime(11),'order must be prime')
+            order[z]=11
+    A.need(order=={A.Z11:11},'changed cyclotomic order admission')
+    rb,o=env['rebate'],env['exterior_rebate'];K=H**9*ar.d**8*rb.numerator*o.numerator**9//(rb.denominator*o.denominator**9)
+    m=23**g;calls=probes=0
+    tool=divisor_tool(h)
+    for j in range(g,-1,-1):
+        if not K:break
+        M,d,deep=4*m,2*m-1,46*m-1;low=max(5,d)
+        W=m//gcd(m,U); hi=min(ar.d,R.iroot(K,8),2*H*U-1)
+        shared=min(H//W,(isqrt(1+8*H*U)-1)//2,R.iroot(K,9))
+        ext=min(H//premium,shared)
+        old_raw+=R._progression(low,min(H//old_premium,shared),d,M)[1]
+        A.need(R._progression(low,ext,d,M)[1]==0,f'unresolved linear exterior at depth {j}')
+        if W<=H:
+            for z in blocks:
+                upper=min(hi,z)
+                if upper<low:continue
+                q,n=R._progression(low,upper,d,M)
+                c,k=R._progression(A.ceildiv(z,upper),z//low,z*pow(d,-1,M)%M,M)
+                if min(n,k)<=500:
+                    probes+=min(n,k)
+                    candidates=(v for v in range(q,q+n*M,M) if z%v==0) if n<=k else (z//v for v in range(c,c+k*M,M) if z%v==0)
+                else:
+                    calls+=1;candidates=tool.divisors(z,M,d,low,upper,order.get(z,0))
+                for q in candidates:
+                    A.need(not (low<=q<=upper and q%M==d and q%(M*23)!=deep),'unresolved linear internal candidate')
+        m//=23;K//=23**81
+    result=(nl['roots'],calls,probes,old_raw)
+    hist=(len(tool.old.used),len(tool.used & tool.extra.keys()),len(tool.used & tool.direct),tool.total_direct,
+          len(getattr(tool,'reused_208',{})))
+    A.need((fval,*result)==PINS[h] and hist==HIST[h],f'exact coverage census changed: {h}, {result}, {hist}')
+    return dict(g=g,roots=result[0],calls=calls,total_probes=probes+tool.total_direct,
+                previous_exterior=old_raw,exterior=0,history=hist,parity_factors=splits, clipped=len(getattr(tool,'reused_208',{})))
+
+
+if __name__=='__main__':
+    sys.set_int_max_str_digits(0)
+    for h in map(int,sys.argv[1:] or ('210',)):
+        print(f'PROVED exact 19x46.q10.f{PINS[h][0]}.h{h}:',replay(h),flush=True)

@@ -1,0 +1,416 @@
+{
+  "states": [
+    {
+      "f": 4,
+      "small": 3,
+      "targets": [
+        13,
+        5229043,
+        3,
+        23,
+        41,
+        181,
+        313,
+        499,
+        859
+      ],
+      "cases": {
+        "forest-only": {
+          "theta": 65536,
+          "flow": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "alpha": 0,
+          "beta": [
+            0,
+            0,
+            0
+          ],
+          "value": 37507697104099822338048
+        },
+        "parity": {
+          "theta": 65536,
+          "flow": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "alpha": 0,
+          "beta": [
+            0,
+            0,
+            0
+          ],
+          "parity": true,
+          "value": 37578719791554574352384
+        },
+        "characters": {
+          "theta": 65536,
+          "flow": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "alpha": 0,
+          "beta": [
+            0,
+            0,
+            0
+          ],
+          "parity": true,
+          "characters": true,
+          "value": 37627090819750902759424
+        },
+        "capacity-3": {
+          "theta": 65536,
+          "flow": [
+            0,
+            0,
+            -71761,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "alpha": 0,
+          "beta": [
+            0,
+            0,
+            0
+          ],
+          "value": 37608691733118489264128
+        },
+        "capacity-3-parity": {
+          "theta": 65536,
+          "flow": [
+            0,
+            0,
+            -71761,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "alpha": 0,
+          "beta": [
+            0,
+            0,
+            0
+          ],
+          "parity": true,
+          "value": 37679714420573241278464
+        },
+        "capacity-3-characters": {
+          "theta": 65536,
+          "flow": [
+            0,
+            0,
+            -71761,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "alpha": 0,
+          "beta": [
+            0,
+            0,
+            0
+          ],
+          "parity": true,
+          "characters": true,
+          "value": 37728085448769569685504
+        },
+        "capacity-7-characters": {
+          "theta": 65536,
+          "flow": [
+            0,
+            0,
+            -71761,
+            -65536,
+            -65536,
+            -65536,
+            -65536,
+            -65536,
+            -65536
+          ],
+          "alpha": 0,
+          "beta": [
+            0,
+            0,
+            0
+          ],
+          "parity": true,
+          "characters": true,
+          "value": 37788426081430111387648
+        },
+        "split-control": {
+          "theta": 65024,
+          "flow": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "alpha": 0,
+          "beta": [
+            0,
+            0,
+            0
+          ],
+          "parity": true,
+          "characters": true,
+          "value": 37506734910202336186368
+        },
+        "split-multiplicity": {
+          "theta": 65024,
+          "flow": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "alpha": 0,
+          "beta": [
+            64,
+            0,
+            0
+          ],
+          "parity": true,
+          "characters": true,
+          "value": 37506626823811279294464
+        },
+        "split-abundance": {
+          "theta": 65024,
+          "flow": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "alpha": 128,
+          "beta": [
+            0,
+            0,
+            0
+          ],
+          "parity": true,
+          "characters": true,
+          "value": 37506742182662970788608
+        }
+      }
+    },
+    {
+      "f": 126,
+      "small": 3,
+      "targets": [
+        13,
+        5229043,
+        3
+      ],
+      "cases": {
+        "forest-only": {
+          "theta": 65536,
+          "flow": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0,
+          "beta": [
+            0,
+            0,
+            0
+          ],
+          "value": 88045133184592828432384
+        },
+        "parity": {
+          "theta": 65536,
+          "flow": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0,
+          "beta": [
+            0,
+            0,
+            0
+          ],
+          "parity": true,
+          "value": 88118372143420042969088
+        },
+        "characters": {
+          "theta": 65536,
+          "flow": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0,
+          "beta": [
+            0,
+            0,
+            0
+          ],
+          "parity": true,
+          "characters": true,
+          "value": 88164697179090599804928
+        }
+      }
+    },
+    {
+      "f": 130,
+      "small": 3,
+      "targets": [
+        13,
+        5229043,
+        3
+      ],
+      "cases": {
+        "forest-only": {
+          "theta": 65536,
+          "flow": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0,
+          "beta": [
+            0,
+            0,
+            0
+          ],
+          "value": 90311546432665283526656
+        },
+        "parity": {
+          "theta": 65536,
+          "flow": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0,
+          "beta": [
+            0,
+            0,
+            0
+          ],
+          "parity": true,
+          "value": 90354218125744378413056
+        },
+        "characters": {
+          "theta": 65536,
+          "flow": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0,
+          "beta": [
+            0,
+            0,
+            0
+          ],
+          "parity": true,
+          "characters": true,
+          "value": 90397744910274852749312
+        },
+        "split-control": {
+          "theta": 65024,
+          "flow": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0,
+          "beta": [
+            0,
+            0,
+            0
+          ],
+          "parity": true,
+          "characters": true,
+          "value": 90055473625604442217984
+        },
+        "split-multitarget-coarse": {
+          "theta": 65024,
+          "flow": [
+            1024,
+            256,
+            0
+          ],
+          "alpha": 0,
+          "beta": [
+            0,
+            0,
+            0
+          ],
+          "parity": true,
+          "characters": true,
+          "implicit": false,
+          "value": 90066498437492245192192
+        },
+        "split-multitarget-Hensel": {
+          "theta": 65024,
+          "flow": [
+            1024,
+            256,
+            0
+          ],
+          "alpha": 0,
+          "beta": [
+            0,
+            0,
+            0
+          ],
+          "parity": true,
+          "characters": true,
+          "implicit": true,
+          "value": 90066498437492245192192
+        }
+      }
+    }
+  ]
+}

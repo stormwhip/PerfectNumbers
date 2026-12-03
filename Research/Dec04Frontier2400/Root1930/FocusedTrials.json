@@ -1,0 +1,72 @@
+{
+  "scope": [
+    19,
+    30
+  ],
+  "status": "OPEN_DISCOVERY_ONLY",
+  "runs": {
+    "F1": {
+      "nodes": 5000,
+      "open": 1283,
+      "budget": 1283,
+      "elapsed_open": 0,
+      "unresolved": 0
+    },
+    "F2": {
+      "nodes": 5000,
+      "open": 1241,
+      "budget": 1241,
+      "elapsed_open": 0,
+      "unresolved": 0
+    },
+    "F12": {
+      "nodes": 5000,
+      "open": 798,
+      "budget": 797,
+      "elapsed_open": 0,
+      "unresolved": 1
+    },
+    "F18": {
+      "nodes": 5000,
+      "open": 498,
+      "budget": 498,
+      "elapsed_open": 0,
+      "unresolved": 0
+    },
+    "F1.donor": {
+      "nodes": 21377,
+      "open": 5835,
+      "budget": 5835,
+      "elapsed_open": 5814,
+      "unresolved": 0
+    },
+    "F2.donor": {
+      "nodes": 23000,
+      "open": 1267,
+      "budget": 1255,
+      "elapsed_open": 0,
+      "unresolved": 12
+    },
+    "F12.donor": {
+      "nodes": 14950,
+      "open": 3810,
+      "budget": 3810,
+      "elapsed_open": 3805,
+      "unresolved": 0
+    },
+    "F18.donor": {
+      "nodes": 23000,
+      "open": 506,
+      "budget": 506,
+      "elapsed_open": 0,
+      "unresolved": 0
+    },
+    "F2_8.rescue": {
+      "nodes": 85000,
+      "open": 148,
+      "budget": 148,
+      "elapsed_open": 0,
+      "unresolved": 0
+    }
+  }
+}

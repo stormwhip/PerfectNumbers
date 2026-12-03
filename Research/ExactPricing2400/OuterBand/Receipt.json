@@ -1,0 +1,138 @@
+{
+  "band": [
+    {
+      "file": "Band010000000.json.gz",
+      "sha256": "97f464e2a612153613d855c87968718cd04ed60fc3bc2a176d8cdd5d99fd1a61",
+      "lo": 10000000,
+      "hi": 15000000,
+      "cases": 16055
+    },
+    {
+      "file": "Band015000000.json.gz",
+      "sha256": "412daa2687799049c6b2661107280707fb995d92ab44bb0eb7907fffeb322fa5",
+      "lo": 15000000,
+      "hi": 20000000,
+      "cases": 15695
+    },
+    {
+      "file": "Band020000000.json.gz",
+      "sha256": "43675b72c12e5158c7ee468608a9c10b3903ecfd58c42d29858c4254f2900cb5",
+      "lo": 20000000,
+      "hi": 25000000,
+      "cases": 15459
+    },
+    {
+      "file": "Band025000000.json.gz",
+      "sha256": "4cc6c6c814ffe88f60191c9fe97703067269714f83cfeabaebd96d3c4eb24558",
+      "lo": 25000000,
+      "hi": 30000000,
+      "cases": 15324
+    },
+    {
+      "file": "Band030000000.json.gz",
+      "sha256": "27fc35c6f93e2ec50cdb7b071eb5b233b51b24b254b4fea6d40a00a4f8634610",
+      "lo": 30000000,
+      "hi": 35000000,
+      "cases": 15060
+    },
+    {
+      "file": "Band035000000.json.gz",
+      "sha256": "6a4f7dcb8f7476ff2380757631da26c89b3bd8132270550d20b32efd4fd4809a",
+      "lo": 35000000,
+      "hi": 40000000,
+      "cases": 15021
+    },
+    {
+      "file": "Band040000000.json.gz",
+      "sha256": "e4058071bf2f485699ef5467859b80835af41a746c975ca2327e48603e32a2ef",
+      "lo": 40000000,
+      "hi": 45000000,
+      "cases": 14905
+    },
+    {
+      "file": "Band045000000.json.gz",
+      "sha256": "78c816696b247a7e5f6dcaf45bbf8c7be46300e68f7521298cdfe5caacba5ab8",
+      "lo": 45000000,
+      "hi": 50000000,
+      "cases": 14858
+    },
+    {
+      "file": "Band050000000.json.gz",
+      "sha256": "8a08f20f722329e45b8f139df2cdb17855e42e4a10c0e2b2be5dda0230ba234d",
+      "lo": 50000000,
+      "hi": 55000000,
+      "cases": 14710
+    },
+    {
+      "file": "Band055000000.json.gz",
+      "sha256": "f1c9397161e2c37a66c6057f6723d642353d097d59de331f659011fb0514629a",
+      "lo": 55000000,
+      "hi": 60000000,
+      "cases": 14667
+    },
+    {
+      "file": "Band060000000.json.gz",
+      "sha256": "655964008b0cad67a745f9df6962384aadba5bbb1ce5a0294af4a6f953df748e",
+      "lo": 60000000,
+      "hi": 65000000,
+      "cases": 14595
+    },
+    {
+      "file": "Band065000000.json.gz",
+      "sha256": "262b68937709c34e9b90818c393f32c9a75260a72fa59b81bd4ce11b255f2aa7",
+      "lo": 65000000,
+      "hi": 70000000,
+      "cases": 14458
+    },
+    {
+      "file": "Band070000000.json.gz",
+      "sha256": "8b20816e3537cb3f1334473191e2d1499c6d08e97437c8e5e25f63426af475ed",
+      "lo": 70000000,
+      "hi": 75000000,
+      "cases": 14429
+    },
+    {
+      "file": "Band075000000.json.gz",
+      "sha256": "0c85ae46e92ed87a6f2c4727e14b8556168423e9b31cdc14052e720f451644da",
+      "lo": 75000000,
+      "hi": 80000000,
+      "cases": 14312
+    },
+    {
+      "file": "Band080000000.json.gz",
+      "sha256": "a5aa67c1c2f4cc220271110301de5f5118dfb8fe771abd05f1889d10a9c210aa",
+      "lo": 80000000,
+      "hi": 85000000,
+      "cases": 14369
+    },
+    {
+      "file": "Band085000000.json.gz",
+      "sha256": "cb48c97a09c56c841d1b9941aa3ca9f1d4728f8fd2623b753083c60414b759aa",
+      "lo": 85000000,
+      "hi": 90000000,
+      "cases": 14278
+    },
+    {
+      "file": "Band090000000.json.gz",
+      "sha256": "efb63298cef0bf2be12a68146971911c92d5356d490ace976582bdff04554139",
+      "lo": 90000000,
+      "hi": 95000000,
+      "cases": 14257
+    },
+    {
+      "file": "Band095000000.json.gz",
+      "sha256": "e152ca35ae1f47334bf4019defbe604d8e165bbabdb5d3d89cc7711347aabf89",
+      "lo": 95000000,
+      "hi": 100000000,
+      "cases": 14182
+    }
+  ],
+  "byMod3": {
+    "1": 133112,
+    "2": 133522
+  },
+  "total": 266634,
+  "historicalOverlap": 4677,
+  "newVersusV22": 261957,
+  "remaining": 0
+}

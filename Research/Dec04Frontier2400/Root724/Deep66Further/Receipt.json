@@ -1,0 +1,44 @@
+{
+  "prior_third_sha256": "03985f08a99d387ccadc2dad715d189bfad6af97d59546b16fbcaf71951a6020",
+  "prior_fourth_sha256": "5b6e0f2c7de81a25f0817073f7fc3221c9d5a0861e750a4a87af2e601ec3fe9f",
+  "packet_sha256": "9fb28a4ff7fd4a61a5819d3d9be3a539f787710936013d70bad0c82437456cf1",
+  "scope": [
+    66,
+    2,
+    1,
+    12
+  ],
+  "pivot": 2551,
+  "domain": [
+    2,
+    4,
+    6
+  ],
+  "bare_tail": 13,
+  "leaves": {
+    "2": {
+      "floor": 2409,
+      "roots": 5,
+      "owners": 4
+    },
+    "4": {
+      "floor": 2435,
+      "roots": 5,
+      "owners": 0
+    },
+    "6": {
+      "floor": 2471,
+      "roots": 5,
+      "owners": 0
+    }
+  },
+  "open": [],
+  "fourth_12_closed": true,
+  "remaining_third_exponents": [
+    2,
+    4,
+    6
+  ],
+  "new_complete": [],
+  "shards_claimed": 0
+}

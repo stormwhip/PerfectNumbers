@@ -1,0 +1,31 @@
+{
+  "key": [
+    13,
+    4
+  ],
+  "first": 168,
+  "pivot": 587062252516880486410662191647,
+  "strict_even_tail": 32,
+  "direct": [
+    2,
+    4,
+    8,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30
+  ],
+  "stock_verified": [
+    10,
+    12
+  ],
+  "remaining": [
+    6
+  ],
+  "whole_first_closed": false
+}

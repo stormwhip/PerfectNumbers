@@ -1,0 +1,92 @@
+[
+  {
+    "block": 269,
+    "multiplicity": 1,
+    "cap": "1596299602388909646932420041127916310395305754683084341454309",
+    "coordinates_before_CRT": 271,
+    "affordable_classes": 1,
+    "max_shorter_side": 1,
+    "direct_divisions": 1
+  },
+  {
+    "block": 269,
+    "multiplicity": 2,
+    "cap": "1138973403194309450863921042620588948849608778272962914107405412460562",
+    "coordinates_before_CRT": 318,
+    "affordable_classes": 9,
+    "max_shorter_side": 1,
+    "direct_divisions": 9
+  },
+  {
+    "block": 269,
+    "multiplicity": 3,
+    "cap": "917928867618176601086039243723858453149566712775170136276112551959042553184530320",
+    "coordinates_before_CRT": 385,
+    "affordable_classes": 29,
+    "max_shorter_side": 3,
+    "direct_divisions": 48
+  },
+  {
+    "block": 269,
+    "multiplicity": 4,
+    "cap": "1983931099840076268077393319988306094373438405104814693998902829037473312217857349474314252032969",
+    "coordinates_before_CRT": 482,
+    "affordable_classes": 40,
+    "max_shorter_side": 14,
+    "direct_divisions": 169
+  },
+  {
+    "block": 269,
+    "multiplicity": 5,
+    "cap": "109149378794026258823043993366117041504349775920873988695377317972366731173841",
+    "coordinates_before_CRT": 519,
+    "affordable_classes": 52,
+    "max_shorter_side": 72,
+    "direct_divisions": 1010
+  },
+  {
+    "block": 103,
+    "multiplicity": 1,
+    "cap": "1596299602388909646932420041127916310395305754683084341454309",
+    "coordinates_before_CRT": 271,
+    "affordable_classes": 9,
+    "max_shorter_side": 1,
+    "direct_divisions": 9
+  },
+  {
+    "block": 103,
+    "multiplicity": 2,
+    "cap": "1138973403194309450863921042620588948849608778272962914107405412460562",
+    "coordinates_before_CRT": 318,
+    "affordable_classes": 34,
+    "max_shorter_side": 2,
+    "direct_divisions": 37
+  },
+  {
+    "block": 103,
+    "multiplicity": 3,
+    "cap": "917928867618176601086039243723858453149566712775170136276112551959042553184530320",
+    "coordinates_before_CRT": 385,
+    "affordable_classes": 70,
+    "max_shorter_side": 7,
+    "direct_divisions": 217
+  },
+  {
+    "block": 103,
+    "multiplicity": 4,
+    "cap": "538603011894450084858441156943438985947164841891853026451553295987075004205855810563347",
+    "coordinates_before_CRT": 473,
+    "affordable_classes": 93,
+    "max_shorter_side": 37,
+    "direct_divisions": 819
+  },
+  {
+    "block": 103,
+    "multiplicity": 5,
+    "cap": "2426694032399120875957964539503378066853299004637714683362752286672248",
+    "coordinates_before_CRT": 485,
+    "affordable_classes": 120,
+    "max_shorter_side": 188,
+    "direct_divisions": 5158
+  }
+]

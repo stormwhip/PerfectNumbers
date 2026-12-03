@@ -1,0 +1,57 @@
+{
+  "key": [
+    13,
+    4
+  ],
+  "first": 136,
+  "packet_sha256": "fda0e4a578334d846d8c212771988e4962ec75a29b25d1444481656ecd51eb34",
+  "block_factors": [
+    1097,
+    3320566819,
+    92415556026500867,
+    130499706228654658170271427
+  ],
+  "unchecked_quotient_digits": 556,
+  "result": {
+    "pivot": 130499706228654658170271427,
+    "prepaid": 1,
+    "bare_tail": 46,
+    "domain": [
+      6,
+      10,
+      12,
+      16,
+      18,
+      22
+    ],
+    "remaining": [
+      6,
+      10,
+      12
+    ],
+    "children": {
+      "16": {
+        "floor": 3457,
+        "roots": 6,
+        "owners": 0,
+        "closed": true
+      },
+      "18": {
+        "floor": 2446,
+        "roots": 8,
+        "owners": 8,
+        "closed": true
+      },
+      "22": {
+        "floor": 2522,
+        "roots": 5,
+        "owners": 0,
+        "closed": true
+      }
+    },
+    "closed": false
+  },
+  "new_complete": [],
+  "key_closed": false,
+  "shards_claimed": 0
+}

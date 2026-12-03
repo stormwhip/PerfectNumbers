@@ -1,0 +1,98 @@
+{
+  "key": [
+    7,
+    18
+  ],
+  "direct": 44,
+  "remaining": [
+    2,
+    4,
+    6,
+    12,
+    22,
+    28,
+    30,
+    36,
+    40,
+    42,
+    46,
+    58
+  ],
+  "comparisons": {
+    "58": {
+      "floor": 1503,
+      "roots": 1,
+      "owners": 252,
+      "ecpp": 0,
+      "log10_forest_gain_millionths": [
+        1672097,
+        1672098
+      ],
+      "paired_flow_gain_millionths": [
+        [
+          251076,
+          251077
+        ],
+        [
+          3923,
+          3924
+        ]
+      ],
+      "log10_gap_to_cap_millionths": [
+        895273558,
+        895273559
+      ]
+    },
+    "46": {
+      "floor": 1240,
+      "roots": 2,
+      "owners": 252,
+      "ecpp": 0,
+      "log10_forest_gain_millionths": [
+        -1,
+        0
+      ],
+      "paired_flow_gain_millionths": [
+        [
+          210361,
+          210362
+        ],
+        [
+          3286,
+          3287
+        ]
+      ],
+      "log10_gap_to_cap_millionths": [
+        1159640131,
+        1159640132
+      ]
+    },
+    "42": {
+      "floor": 1151,
+      "roots": 2,
+      "owners": 252,
+      "ecpp": 0,
+      "log10_forest_gain_millionths": [
+        1770852,
+        1770853
+      ],
+      "paired_flow_gain_millionths": [
+        [
+          196789,
+          196790
+        ],
+        [
+          3074,
+          3075
+        ]
+      ],
+      "log10_gap_to_cap_millionths": [
+        1246850236,
+        1246850237
+      ]
+    }
+  },
+  "new_complete": [],
+  "key_closed": false,
+  "shards_claimed": 0
+}

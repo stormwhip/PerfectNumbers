@@ -1,0 +1,93 @@
+{
+  "f": 72,
+  "g": 4,
+  "third": 6,
+  "sha256": "2773dc08e0a0329228b3079680b12e8ff086727eb7429d1783af0b665e503db5",
+  "result": {
+    "pivot": 2551,
+    "tail": 54,
+    "open": [],
+    "children": {
+      "2": {
+        "abundance": [
+          3,
+          5,
+          11
+        ],
+        "min_exponents": {
+          "3": 1,
+          "5": 1,
+          "11": 1
+        },
+        "excess_floor_billionths": 37162211,
+        "leaf_count": 1
+      },
+      "4": {
+        "floor": 2403,
+        "leaf_count": 1
+      },
+      "6": {
+        "floor": 2400,
+        "leaf_count": 1
+      },
+      "10": {
+        "floor": 2448,
+        "leaf_count": 1
+      },
+      "12": {
+        "floor": 2454,
+        "leaf_count": 1
+      },
+      "14": {
+        "abundance": [
+          3,
+          5,
+          11
+        ],
+        "min_exponents": {
+          "3": 1,
+          "5": 2,
+          "11": 1
+        },
+        "excess_floor_billionths": 105067618,
+        "leaf_count": 1
+      },
+      "16": {
+        "floor": 2523,
+        "leaf_count": 1
+      },
+      "18": {
+        "floor": 2458,
+        "leaf_count": 1
+      },
+      "20": {
+        "abundance": [
+          3,
+          5,
+          11
+        ],
+        "min_exponents": {
+          "3": 1,
+          "5": 1,
+          "11": 1
+        },
+        "excess_floor_billionths": 37162211,
+        "leaf_count": 1
+      },
+      "22": {
+        "floor": 2625,
+        "leaf_count": 1
+      },
+      "24": {
+        "floor": 2440,
+        "leaf_count": 1
+      }
+    },
+    "leaf_count": 11
+  },
+  "new_complete": [
+    72
+  ],
+  "key_closed": false,
+  "shards_claimed": 0
+}

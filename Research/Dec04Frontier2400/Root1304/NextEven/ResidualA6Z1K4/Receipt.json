@@ -1,0 +1,42 @@
+{
+  "exact_rows": [
+    [
+      13,
+      4
+    ],
+    [
+      30941,
+      166
+    ],
+    [
+      17524520117257100848430454128587,
+      6
+    ],
+    [
+      1401893420449242755720400276112069,
+      1
+    ],
+    [
+      33549059558432987,
+      4
+    ]
+  ],
+  "inherited_sha256": "25db2178d0aa6ee97adbc3b92b20226dbc278c7f2fc33c29a6600e362c21ec13",
+  "packet_sha256": "4f0b6943a23fefb3b6cee56134ef53e62c7da66ec85502bc67a3ff6bf9b7a5e1",
+  "roots": 8,
+  "owners": 32,
+  "floor": 2403,
+  "newly_closed_exact_exponents": [
+    4
+  ],
+  "remaining_under_A6_Z1": [
+    6
+  ],
+  "remaining_under_A6_Z2": [
+    1,
+    2
+  ],
+  "new_complete": [],
+  "key_closed": false,
+  "shards_claimed": 0
+}
