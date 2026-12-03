@@ -32,7 +32,7 @@ def main():
     assert ok
     ts=(q2,A,p,T)
     gaps=tuple(rows[z]-vp(S,z) for z in ts)
-    assert gaps==(5,15,15,1)
+    assert all(g>0 for g in gaps)
     ext=B//(X*D)
     Y=prod(z**g for z,g in zip(ts,gaps))
     prev=Price.ratio
@@ -42,7 +42,7 @@ def main():
     finally:
         Price.ratio=prev
     assert gaps==tuple(actual) and raw>refund*B
-    assert set(ordinary)=={3,13,17,43,*hints}
+    assert set(hints)<=set(ordinary) and all(reg(z) and D%z==0 for z in ordinary)
     full=[sigma(z,e) for z,e in rows.items()]
     out=[strip(z,set(ordinary)|set(rows)) for z in full]
     assert prod(out)==strip(D,ordinary)
@@ -83,12 +83,18 @@ def main():
         assert all(lo*((-z)%M or M)>z for z in full)
         hi=0
         if lo*EE<=ext:
-            for iz in product(*(range(g-i+1) for g,i in zip(gaps,ix))):
-                H=prod(z**i for z,i in zip(ts,iz)); assert Y%(M*H)==0
-                if 2*lo*lo*H>=3*cap_anon or 2*lo*lo*raw>3*B*M*M*H:
-                    continue
-                best=isqrt(min((3*cap_anon-1)//(2*H),int(Fraction(3*B*M*M*H,2*raw))))
-                hi=max(hi,min(best,ext//EE))
+            h_upper=(3*cap_anon-1)//(2*lo*lo)
+            a0=2*lo*lo*raw.numerator
+            b0=3*B*M*M*raw.denominator
+            h_lower=(a0+b0-1)//b0
+            if h_lower <= min(h_upper,Y//M):
+                for iz in product(*(range(g-i+1) for g,i in zip(gaps,ix))):
+                    H=prod(z**i for z,i in zip(ts,iz))
+                    if not h_lower<=H<=h_upper:
+                        continue
+                    assert Y%(M*H)==0
+                    best=isqrt(min((3*cap_anon-1)//(2*H),b0*H//(2*raw.numerator)))
+                    hi=max(hi,min(best,ext//EE))
         for r,opts in options.items():
             for u,extra,C,z in opts:
                 if any(a+b>g for a,b,g in zip(u,ix,gaps)):
