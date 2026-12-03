@@ -15,14 +15,10 @@ from Verify import MAX_DEPTH, _arithmetic, _seed, _split, verify_summary
 PARENT = 'ab7ef1c06fdcb4b88df347445cc50193843ae6fff0df50662fe46616cf674649'
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--b-dir', type=Path, default=B)
-    p.add_argument('--frontier', type=Path, help='export exact open states after cold verification')
-    args = p.parse_args()
+def rebuild(b_dir):
     if not __debug__:
-        p.error('assertions must be enabled')
-    seed, parent, registry, receipt, (atomic, seed_text, splice) = replay(args.b_dir)
+        raise ValueError('assertions must be enabled')
+    seed, parent, registry, receipt, (atomic, seed_text, splice) = replay(b_dir)
     assert receipt['graft_sha256'] == PARENT and receipt['after'] == [26966, 539]
     with gzip.open(HERE / 'H38Breadth.json.gz', 'rt', encoding='ascii') as f:
         bundle = json.load(f)
@@ -71,6 +67,17 @@ def main():
                  parent_sha256=PARENT,graft_sha256=sha256(updated.encode('ascii')).hexdigest(),
                  before=[26966,539],after=bundle['after'],closed_whole_prefixes=len(grafts),
                  new_terminals=child_count,direct=sum('owner' not in x for x in by_row.values()))
+    frozen = json.dumps({**stats,'frontier':remainder},sort_keys=True)+'\n'
+    assert gzip.decompress((HERE / 'H38Open25.json.gz').read_bytes()) == frozen.encode('ascii')
+    return seed, updated, prime, stats, remainder, (atomic, seed_text, splice)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--b-dir', type=Path, default=B)
+    p.add_argument('--frontier', type=Path, help='export exact open states after cold verification')
+    args = p.parse_args()
+    _, _, _, stats, remainder, (atomic, _, _) = rebuild(args.b_dir)
     if args.frontier:
         if args.frontier.resolve().parent == HERE:
             p.error('export outside the certificate directory')
