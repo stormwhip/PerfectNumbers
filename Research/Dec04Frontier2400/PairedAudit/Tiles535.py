@@ -39,9 +39,9 @@ def audit(scope=535):
             if key not in ((269,7,1),(269,11,1)):continue
             e=key[1];fs=tuple(tuple((m,recheck(e,m)) for m in seq) for seq in (MOD if e==7 else C11));assert fs==filters(e)
             width=80_000_000*prod(m for f in fs[:2] for m,v in f)//prod(len(v) for f in fs[:2] for m,v in f)
-            tiles=[(lo+i*width,min(hi,lo+(i+1)*width-1)) for i in range((hi-lo)//width+1)];assert len(tiles)==6 and sum(h-l+1 for l,h in tiles)==hi-lo+1 and tiles[0][0]==lo and tiles[-1][1]==hi and all(x[1]+1==y[0] for x,y in zip(tiles,tiles[1:]))
+            tiles=[(lo+i*width,min(hi,lo+(i+1)*width-1)) for i in range((hi-lo)//width+1)];assert (scope!=535 or len(tiles)==6) and sum(h-l+1 for l,h in tiles)==hi-lo+1 and tiles[0][0]==lo and tiles[-1][1]==hi and all(x[1]+1==y[0] for x,y in zip(tiles,tiles[1:]))
             assert all(exactpow(x**e,e) and not exactpow(x**e+1,e) for x in (2,19,211))
             for l,h in tiles:
                 count,ns,nx,ny=run(exe,l,h,fs);assert all(A%n or not exactpow(A//n,e) for n in ns);res.append(dict(power=e,lo=l,hi=h,pairs=count,emissions=ns));print(e,l,h,count,len(ns),flush=True)
     print(json.dumps(res),flush=True);return res
-if __name__=='__main__':audit()
+if __name__=='__main__':audit(int(sys.argv[1]) if sys.argv[1:] else 535)

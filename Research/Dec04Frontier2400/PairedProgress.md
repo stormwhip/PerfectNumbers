@@ -1,5 +1,7 @@
 # Paired exact-key research (baseline ee73fc8c, draft PR #34)
 
+For the final run totals and replay links see [paired snapshot](PairedSnapshot.md); all dated figures below are historical checkpoints.
+
 Only the canonical singleton shards `(19,30): P19_I00009` and `(31,268): P31_I00055` are in scope. The [frozen starting counter](CheckBaseline.py) reports 3,039 closed / 33 open, 40 distinct open keys at `ee73fc8c`. Meanwhile upstream [PR #32](https://github.com/stormwhip/PerfectNumbers/pull/32) independently merged: the latest main dashboard at `b45cd16d` reports **3,040 closed / 32 open, 39 keys**. The additional closed shard belongs solely to that other workstream and is not credited here. Neither singleton is closed. No other key, global lower bound, or shard status changes here.
 
 ## Current certified checkpoints (12:19 UTC+8, December 3)

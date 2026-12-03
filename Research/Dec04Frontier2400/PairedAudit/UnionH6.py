@@ -19,7 +19,7 @@ def run(version=''):
     assert pairs-covered=={(int(a),p,e) for a,(p,es) in rec['remaining'].items() for e in es};price=set(map(tuple,json.loads((ROOT/'LeadCells/ManyH6Cases.json').read_bytes())));assert len(price)==44 and price<=pairs
     remaining=pairs-(price|covered);axes=[]
     if version=='2':
-        for a in (6,):
+        for a in (6,8):
             pkt=json.loads(gzip.decompress((D/f'H6E{a}.json.gz').read_bytes()));pool.update(pkt['ecpp']);prime.cache_clear();seed=f'V22SEED1\nbound 2400\nexact 19 30\nexact {T} 2\nexact {S[2]} 6\nexact 43534329360652033 {a}\n';v=verify_summary(seed,pkt['tree'],registry=prime,depth_limit=255,collect_open=False);assert v.proved and not v.open_leaves;axes.extend(t for t in remaining if t[0]==a)
     if version=='2':
         from PairPrice import vp,B,prod
@@ -34,6 +34,16 @@ def run(version=''):
         for name,tree in graft['trees'].items():
             a,e=map(int,re.fullmatch(r'KGe(\d+)x(\d+)',name).groups());p=old['remaining'][str(a)][0];ij=a,p,e;assert ij in pairs-covered;seed=f'V22SEED1\nbound 2400\nexact 19 30\nexact {T} 2\nexact {S[2]} 6\nexact 43534329360652033 {a}\nexact {p} {e}\n';v=verify_summary(seed,tree,registry=prime,depth_limit=254,collect_open=False);assert v.proved and not v.open_leaves;axes.append(ij)
         pair=json.loads(gzip.decompress((D/'H6E12S6.json.gz').read_bytes()));a,p,e=12,80636227929705821777,6;assert (a,p,e) in pairs;seed=f'V22SEED1\nbound 2400\nexact 19 30\nexact {T} 2\nexact {S[2]} 6\nexact 43534329360652033 {a}\nexact {p} {e}\n';assert pair['seed']==seed;pool.update(pair['ecpp']);prime.cache_clear();v=verify_summary(seed,pair['tree'],registry=prime,depth_limit=254,collect_open=False);assert v.proved and v.closed_leaves==3;axes.append((a,p,e))
+        pair=json.loads(gzip.decompress((D/'H6E18S12.json.gz').read_bytes()));a,p,e=18,8311788152537,12;assert (a,p,e) in pairs;seed=f'V22SEED1\nbound 2400\nexact 19 30\nexact {T} 2\nexact {S[2]} 6\nexact 43534329360652033 {a}\nexact {p} {e}\n';assert pair['seed']==seed;pool.update(pair['ecpp']);prime.cache_clear();v=verify_summary(seed,pair['tree'],registry=prime,depth_limit=254,collect_open=False);assert v.proved and v.closed_leaves==178;axes.append((a,p,e))
+        from Hybrid import run as hybrid
+        axes.extend(hybrid(a,e) for a,e in ((4,1),(18,1)))
+        axes.extend(hybrid(a,e,True) for a,e in ((4,6),(12,12),(12,1),(16,1),(10,6)))
+        a,p,e=2,719850697,1;fixed={19:30,T:2,S[2]:6,43534329360652033:a,p:e};out=prod((t**(b+1)-1)//(t-1) for t,b in fixed.items());ss=(3,7,13,43,139,369913,181,499,15901,38167,38239,418699);assert vp(out,3)==2 and all(prime(t) and out%t==0 and t not in fixed for t in ss);base={**fixed,**{t:2 for t in ss}}
+        for t in (3,7):
+            rr={**base,t:4};assert prod((t**(b+1)-1)//(t-1) for t,b in rr.items())>2*prod(t**b for t,b in rr.items())
+        assert vp(out*57,3)==3;axes.append((a,p,e))
+        for a,e in ((12,2),(12,4),(12,10)):
+            p=old['remaining'][str(a)][0];pkt=json.loads(gzip.decompress((D/f'KGe{a}x{e}Native.json.gz').read_bytes()));seed=f'V22SEED1\nbound 2400\nexact 19 30\nexact {T} 2\nexact {S[2]} 6\nexact 43534329360652033 {a}\nexact {p} {e}\n';assert pkt['seed']==seed;pool.update(pkt['ecpp']);prime.cache_clear();v=verify_summary(seed,pkt['tree'],registry=prime,depth_limit=254,collect_open=False);assert v.proved;axes.append((a,p,e))
         from Many import check as multi
         for c in json.loads((ROOT/'LeadCells/AllH6Cases.json').read_bytes()):
             a,p,e=int(c['a']),int(c['r']),int(c['e']);assert (a,p,e) in pairs;extras=list(map(int,c['hints']));ts=list(map(int,c['targets']));assert all(prime(q) for q in extras+ts);floor=multi(a,p,e,ts,extras);print('four-target',a,p,e,floor,flush=True);axes.append((a,p,e))

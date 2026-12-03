@@ -100,7 +100,9 @@
     "RecursivePartialBans.py": "eeb4ce67c941b63e36f3635af5eb7396e29ea418ee963f90dcee14af3b39cfd4",
     "RecursivePartialCore.py": "0aa1b9f5c7ab82194153ecd2addc5a273e2ea1a34225de751df345fecafe6867",
     "KGe16x16Partial.json.gz": "ef973ee4799f562cd8cfca524a7fb249ac600ce1c6077af984c890eefc68c0da",
-    "KGe16x18Partial.json.gz": "c9b4362ed692ced1174dd977432900a20710da10bee1c9fec7d4ea981c50d0af"
+    "KGe16x18Partial.json.gz": "c9b4362ed692ced1174dd977432900a20710da10bee1c9fec7d4ea981c50d0af",
+    "End16.py": "16eb1b4053ab51b2da62967d3687b8c33b2fe2b5551c53374a616e911bdd8281",
+    "End16.json.gz": "baa55099e93b11d564e185655a735a62010cac1d02e3b75ff7435b81f13d0713"
   },
   "recursive_pairs": {
     "inputs": [
@@ -162,5 +164,15 @@
       "same ManyH6/ManyTargets transitive imports as hybrid_pairs"
     ],
     "scope": "(16,2) is fully closed; x16 and x18 are not closed. Remaining v137 in (16,16): 4,6,10,12,16,18,36,40,42,46,48; in (16,18): 4,6,10,12,18."
+  },
+  "final_16": {
+    "inputs": [
+      "End16.py",
+      "End16.json.gz"
+    ],
+    "replays": [
+      "End16.py"
+    ],
+    "scope": "Replaces exactly 6 true open 137-children in prior profile; final (16,16): 6,10,36,40,42,46,48; (16,18): 4,6,10. Both original pairs remain OPEN."
   }
 }

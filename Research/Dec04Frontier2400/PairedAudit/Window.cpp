@@ -8,7 +8,7 @@
 using Z=mpz_class; using U=unsigned long;
 Z power(U p,U a){Z r;mpz_ui_pow_ui(r.get_mpz_t(),p,a);return r;}
 Z modpow(const Z& x,const Z& e,const Z& m){Z r;mpz_powm(r.get_mpz_t(),x.get_mpz_t(),e.get_mpz_t(),m.get_mpz_t());return r;}
-int main(int argc,char** argv){assert(argc==2);U exp=std::stoul(argv[1]);assert(exp>=535&&exp<=537);
+int main(int argc,char** argv){assert(argc==2);U exp=std::stoul(argv[1]);assert(exp>=518&&exp<=537);
  Z A=(power(31,269)-1)/(30*3229),C=(power(3229,103)-1)/3228,X=power(31,268)*power(3229,102),B=power(10,2400),limit=power(10,exp);
  U i,j;while(std::cin>>i>>j){assert(i>=1&&i<=268&&j>=1&&j<=101);Z step=2*power(31,i)*power(3229,j);Z lower=step-1,mx=limit/step;
  assert(mx>=1&&mx<=1500000&&lower>A&&lower>C&&lower>6001&&2*(X*A*C)*lower*lower>3*B);U K=mx.get_ui();

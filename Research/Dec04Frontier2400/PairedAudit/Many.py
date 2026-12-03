@@ -9,8 +9,8 @@ sys.path.insert(0,str(Path(__file__).resolve().parent));from PairPrice import B,
 H=Path(__file__).resolve().parent.parent/'Root1930';anchor=43534329360652033
 sm=[x for x in range(3,3001,2) if all(x%v for v in range(2,isqrt(x)+1))]
 
-def check(a,p,e,targets=None,extra=()):
-    rows={19:30,T:2,S[2]:6,anchor:a,p:e};X=prod(r**h for r,h in rows.items());cap=B//X;zlist=[(r**(h+1)-1)//(r-1) for r,h in rows.items()];out=prod(zlist);odd=out//(out&-out);D=odd//gcd(odd,X);ext=cap//D
+def check(a,p,e,targets=None,extra=(),add=(),override=None):
+    rows={19:30,T:2,S[2]:6,anchor:a,p:e,**dict(add)} if override is None else dict(override);X=prod(r**h for r,h in rows.items());cap=B//X;zlist=[(r**(h+1)-1)//(r-1) for r,h in rows.items()];out=prod(zlist);odd=out//(out&-out);D=odd//gcd(odd,X);ext=cap//D
     gap={r:h-vp(out,r) for r,h in rows.items()};ts=sorted((r for r,h in gap.items() if h and r>cap.bit_length()+1),key=lambda r:r**gap[r],reverse=True)[:3] if targets is None else list(targets);assert len(ts)==len(set(ts)) and all(t in gap and gap[t]>0 and t>cap.bit_length()+1 for t in ts);M=prod(r**gap[r] for r in ts);deg=2*len(ts);fixed=any(h%2 for h in rows.values())
     def net(r,h):
         z=(r**(h+1)-1)//(r-1);vv={q:vp(z,q) for q in rows}
