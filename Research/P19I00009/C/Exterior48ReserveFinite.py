@@ -22,14 +22,15 @@ def windows():
     return sorted((j,v,int(a),int(b)) for j,v,a,b in z['windows'])
 
 
-def run(max_width, min_width=0, *, exact_windows=None, only=None):
+def run(max_width, min_width=0, *, full=None, only=None):
     assert __debug__ and 0<=min_width<=max_width<=1_000_000_000
-    full=windows() if exact_windows is None else exact_windows
+    full=windows() if full is None else full
     assert len({z[:2] for z in full})==len(full)
     if only is not None:assert only<={z[:2] for z in full}
+    def selected(j,v,a,b):return min_width<=b-a<=max_width and (only is None or (j,v) in only)
     tasks=[]
     for j,v,a,b in full:
-        if min_width<=b-a<=max_width and (only is None or (j,v) in only):
+        if selected(j,v,a,b):
             # Tile inclusively in the odd multiplier lattice, no repeats or holes.
             tasks.extend((j,v,k,min(b,k+2_000_000)) for k in range(a,b+1,2_000_002))
     with TemporaryDirectory(prefix='h48-reserve-finite-') as tmp:
@@ -43,13 +44,13 @@ def run(max_width, min_width=0, *, exact_windows=None, only=None):
     for j,v,*vals in result:
         assert 0<=vals[1]<=vals[0] and 0<=vals[2]<=vals[1] and 0<=vals[3]+vals[4]<=vals[2]
         counts[j,v]=tuple(a+b for a,b in zip(vals,counts.get((j,v),[0]*5)))
-    chosen={(j,v):(b-a)//2+1 for j,v,a,b in full
-            if min_width<=b-a<=max_width and (only is None or (j,v) in only)}
+    chosen={(j,v):(b-a)//2+1 for j,v,a,b in full if selected(j,v,a,b)}
     if only is not None:assert chosen.keys()==only
     assert {k:v[0] for k,v in counts.items()}==chosen
     dead={k for k,v in counts.items() if v[-2:]==(0,0)}
     pairs={(j,v) for j,v,_,_ in full}
-    return {'min_width':min_width,'max_width':max_width,'prior':len(full),'tried':len(chosen),'tiles':len(tasks),
+    return {**({'chunks':result} if max_width>2_000_000 else {}),
+            'min_width':min_width,'max_width':max_width,'prior':len(full),'tried':len(chosen),'tiles':len(tasks),
             'exclusions':sorted(dead),'remaining':len(pairs-dead),'residual':sorted(pairs-dead),
             'results':[(*k,*vals) for k,vals in sorted(counts.items())]}
 

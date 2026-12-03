@@ -32,6 +32,12 @@ The peeled 685-digit-floor and 179-digit-floor nonsquares are divisors of `Φ19(
 python3 -I -S -B -X int_max_str_digits=0 Research/P19I00009/C/Exterior48CycloReserve.py --compare Research/P19I00009/C/Exterior48CycloReserveReceipt.json
 ```
 
+The [tiled finite checker](Exterior48CycloFinite.py) fully closes `(6,34)` and `(9,9)` using the `10^8` parity endpoints. Across seven tiles, it covers 6,131,474 odd multipliers and 13,296 Fermat passes, with zero emitter candidates or unresolved order paths, leaving **12** pairs before other independent finite batches. The [receipt](Exterior48CycloFiniteReceipt.json) records every tile and both aggregate counts.
+
+```text
+python3 -I -S -B -X int_max_str_digits=0 Research/P19I00009/C/Exterior48CycloFinite.py 6:34 9:9 --compare Research/P19I00009/C/Exterior48CycloFiniteReceipt.json
+```
+
 The same complete progression scan with [GMP](Exterior48Parity.cpp) raises both least odd-valuation prime bounds to `10000000001`; it leaves the 14 pairs but tightens 12 windows relative to the original post-finite reserve. In particular `(5,42),(6,34),(8,17),(9,9)` now have widths 2,084,294; 432,260; 11,532,886; and 2,391,802. [Exact endpoints](Exterior48Cyclo10BReceipt.json).
 
 ```text

@@ -23,6 +23,6 @@ if __name__=='__main__':
     full=[(j,v,int(lo),int(hi)) for j,v,lo,hi in doc['windows']]
     chosen={tuple(map(int,label.split(':'))) for label in a.coords}
     assert len(chosen)==len(a.coords) and all(len(k)==2 for k in chosen)
-    r=run(22_000_000,exact_windows=full,only=chosen)
+    r=run(22_000_000,full=full,only=chosen)
     if a.compare:assert json.loads(json.dumps(r))==json.loads(a.compare.read_bytes())
     print(json.dumps(r))
