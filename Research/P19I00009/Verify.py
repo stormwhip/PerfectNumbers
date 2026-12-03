@@ -97,6 +97,12 @@ def main():
     t22=tuple(h22['whole_original_triple']);assert t22==(22,47,16) and h22['closed'] and t22 in triples
     triples.remove(t22)
     new.append({'scope':[2,6,22,16],'open':0,'verifier':'A/Hybrid22.py'})
+    a40=json.loads(run(H/'A/Anchor2X40CRT.py','--check'))
+    t40=tuple(a40['scope']); assert t40==(2,719850697,40) and t40 in triples and a40['closed']
+    assert all(not (r['unresolved'] or r['open'] or r['guarded']) for r in a40['reports'])
+    triples.remove(t40)
+    new.append({'scope':[2,6,2,40],'open':0,'verifier':'A/Anchor2X40CRT.py --check',
+                'lifted_classes':sum(r['classes'] for r in a40['reports'])})
     if not triples:second['seconds'][2].remove(6)
     h48=json.loads((H/'C/Exterior48FiniteReceipt.json').read_bytes())
     h48_base=json.loads((H/'D/Exterior48ExtraOwner.json').read_bytes())

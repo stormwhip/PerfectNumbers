@@ -132,11 +132,6 @@
     [
       2,
       719850697,
-      40
-    ],
-    [
-      2,
-      719850697,
       42
     ],
     [
@@ -324,6 +319,17 @@
         16
       ],
       "verifier": "A/Hybrid22.py"
+    },
+    {
+      "lifted_classes": 2940490,
+      "open": 0,
+      "scope": [
+        2,
+        6,
+        2,
+        40
+      ],
+      "verifier": "A/Anchor2X40CRT.py --check"
     },
     {
       "direct_crt_classes": 8659916,
