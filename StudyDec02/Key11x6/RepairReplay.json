@@ -1,0 +1,202 @@
+{
+  "key": [
+    11,
+    6
+  ],
+  "shard": "P11_I00002",
+  "canonical_absent": [
+    19,
+    7
+  ],
+  "B_decimal_exponent": 2400,
+  "exact_first_domain": 98,
+  "strict_size_tail": 514,
+  "certificate_bundle_sha256": "1c494561eac0b3477ac71efed95b26ef84beadc05c64255aea84e787106cd505",
+  "repaired_verifier_sha256": "8335afbb106958a48ce2ba87758fa2125ac87eed575493f4f77a3d6bd74c2a80",
+  "repair_roots_sha256": "c9583c6b8b19c8fc6e4c64193094346dd188e547bd6dec78d33f3e8e9f4dbf40",
+  "status": "ALL_14_CANDIDATE_FIBERS_VERIFIED",
+  "base_replay": {
+    "complete_candidate_fibers": [
+      2,
+      4,
+      10,
+      12,
+      16,
+      60,
+      78,
+      96,
+      130,
+      166,
+      178,
+      196
+    ],
+    "statistics": {
+      "forest_leaves": 99687,
+      "rgp_leaves": 424,
+      "splits": 3403,
+      "ban5": 3601,
+      "split35": 795,
+      "conflicts": 833,
+      "ecpp_verified": 23889
+    },
+    "elapsed_seconds": 1053.53
+  },
+  "repaired_open_leaves": [
+    {
+      "rows": [
+        [
+          11,
+          6
+        ],
+        [
+          45319,
+          148
+        ],
+        [
+          1193,
+          66
+        ],
+        [
+          43,
+          4
+        ]
+      ],
+      "present": [],
+      "absent": [],
+      "bounds": [
+        [
+          "alpha=1,valuation=0",
+          2381,
+          3500201
+        ]
+      ],
+      "strict_repair_floor": 2401
+    },
+    {
+      "rows": [
+        [
+          11,
+          6
+        ],
+        [
+          45319,
+          106
+        ],
+        [
+          643,
+          2
+        ],
+        [
+          1423,
+          10
+        ],
+        [
+          777450291014102089187,
+          2
+        ]
+      ],
+      "present": [],
+      "absent": [
+        5
+      ],
+      "bounds": [
+        [
+          "alpha=1,valuation=0",
+          2351,
+          3500201
+        ]
+      ],
+      "strict_repair_floor": 2400
+    }
+  ],
+  "all_candidate_fibers": [
+    2,
+    4,
+    10,
+    12,
+    16,
+    60,
+    78,
+    96,
+    106,
+    130,
+    148,
+    166,
+    178,
+    196
+  ],
+  "historical_fiber_roster": 84,
+  "ledger_shards_delta": 0,
+  "final_arithmetic_replay": {
+    "implementation": "repaired verifier with exact GMP gcd and support stripping; ECPP replayed separately on the same bundle digest",
+    "statistics": {
+      "forest_leaves": 99687,
+      "rgp_leaves": 426,
+      "splits": 3403,
+      "ban5": 3601,
+      "split35": 795,
+      "conflicts": 833,
+      "ecpp_verified": 23889
+    },
+    "per_fiber_minimum_decimal_floor": {
+      "2": 2400,
+      "4": 2400,
+      "10": 2400,
+      "12": 2400,
+      "16": 2400,
+      "60": 2400,
+      "78": 2400,
+      "96": 2400,
+      "106": 2400,
+      "130": 2400,
+      "148": 2400,
+      "166": 2400,
+      "178": 2400,
+      "196": 2400
+    },
+    "elapsed_seconds": 833.0
+  },
+  "historical_replay": {
+    "fresh_count": 83,
+    "frozen_count": 21,
+    "gemini_morning_count": 36,
+    "stage1_fibers": [
+      32,
+      72,
+      88,
+      100,
+      108,
+      126
+    ],
+    "stage2_fibers": [
+      28,
+      30,
+      36,
+      40,
+      42,
+      46,
+      52,
+      58,
+      70,
+      82,
+      102,
+      112,
+      136,
+      156,
+      162
+    ],
+    "f24_fibers": [
+      18,
+      22,
+      24,
+      66,
+      172
+    ],
+    "f150": {
+      "fresh_replay_complete": false,
+      "archived_receipt": "Research/Key11x6/Stage2/F150CompleteReplay.json",
+      "compressed_sha256": "f4fcabd15f6e87cd66019aad360317c666a55dd8fe7b2e57f7c4fc8afaffff0c",
+      "uncompressed_sha256": "049c74b15bdfc583a09675445139770c66ae9478aacd2f74ad9e38b910942145"
+    }
+  }
+}

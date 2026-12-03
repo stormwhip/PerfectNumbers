@@ -1,5 +1,9 @@
 # One canonical shard closed: `P11_I00006` (research frontier, N ≤ 10^2400)
 
+## $(11,6)$ 修订复验
+
+14 个候选首纤维均通过复验，和历史 84 项一起覆盖完整有限域。对应分片 `P11_I00002` 已闭合。[研究账本](Key11x6/OpenFrontier.json)。[修订证明](Key11x6/Repair.md) · [验证器](Key11x6/Verify.py) · [复验回执](Key11x6/RepairReplay.json)
+
 Base `adbccdcd623613113c469da8b53f91bcd21f213a`, the merge of PR #26. The [research ledger](../Research/GeminiMorning2400/OpenFrontier.json) assigns this shard **only** `(11,18)`. This is not a proof that the whole frontier is closed. [Isolated union verifier](VerifyKey.py) · [union receipt](KeyReceipt.json) · [machine-readable research remainder](OpenFrontier.json).
 
 | Level | New compared with base | Accounting |

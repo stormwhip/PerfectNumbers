@@ -15,7 +15,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 STUDY_LEDGER = 'StudyDec02/OpenFrontier.json'
 NEW_STUDY_LEDGER = 'StudyDec02/Key11x16/OpenFrontier.json'
-LEDGERS = (':(glob)Research/*/OpenFrontier.json', STUDY_LEDGER, NEW_STUDY_LEDGER)
+KEY_11X6_LEDGER = 'StudyDec02/Key11x6/OpenFrontier.json'
+STUDY_LEDGERS = (STUDY_LEDGER, NEW_STUDY_LEDGER, KEY_11X6_LEDGER)
+LEDGERS = (':(glob)Research/*/OpenFrontier.json', *STUDY_LEDGERS)
 CENSUS = 'Research/FermatRootValuation/Results.csv'
 GITHUB = 'https://github.com/stormwhip/PerfectNumbers'
 
@@ -57,7 +59,7 @@ def require(condition, message):
 
 def read_ledger(commit, filename, catalog):
     ledger = json.loads(git('show', f'{commit}:{filename}'))
-    if filename in (STUDY_LEDGER, NEW_STUDY_LEDGER):
+    if filename in STUDY_LEDGERS:
         require(ledger['scope'] == 'RESEARCH_FRONTIER', 'Unexpected study ledger scope')
         require(ledger['closed'] + ledger['open'] == len(catalog), 'Study ledger total disagrees with census')
         ledger.update(TotalShards=len(catalog), ClosedShards=ledger['closed'],
@@ -96,9 +98,14 @@ def attribution(closed_ids, early_closed, first_closures):
     registry = json.loads((HERE / 'Attribution.json').read_text(encoding='utf-8'))
     entries = {}
     for event in registry['batches']:
-        commit, path = event['commit'], event['record']
-        sha = commit_info(commit)['sha']
-        record = document(commit, path)[event['field']]
+        path = event['record']
+        if 'at_closure_of' in event:
+            sha = first_closures.get(event['at_closure_of'])
+            if sha is None:
+                continue
+        else:
+            sha = commit_info(event['commit'])['sha']
+        record = document(sha, path)[event['field']]
         ids = [item['id'] if isinstance(item, dict) else item for item in record]
         require(len(ids) == event['count'] and len(set(ids)) == len(ids), f'Bad attribution batch {path}')
         if event['epoch'] == 'early':

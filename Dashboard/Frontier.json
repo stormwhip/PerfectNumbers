@@ -1,78 +1,245 @@
 [
   {
-    "key": [11, 6], "label": "首枢轴纤维", "unit": "条", "total": 98,
-    "scope": "强制素数 45319 的 98 个活纤维",
-    "method": "单纤维证书、分裂枢轴与素性证书",
-    "task": "逐条排除尚存的活纤维。",
-    "proof": "StudyDec02/Readme.md",
-    "samples": [
-      {"source": "Research/GeminiMorning2400/Results.json", "at": ["results", "(11,6)", "remaining_after"]},
-      {"source": "StudyDec02/F24/Manifest.json", "at": ["remaining_firsts"], "count_list": true}
-    ]
-  },
-  {
-    "key": [7, 12], "label": "父前缀", "unit": "条", "total": 514,
+    "key": [
+      7,
+      12
+    ],
+    "label": "父前缀",
+    "unit": "条",
+    "total": 514,
     "scope": "固定初始有限域的 514 个父前缀",
     "method": "共享子树、精确丰度矛盾和规模下界",
     "task": "逐条封闭剩余父前缀下的子格。",
     "proof": "Research/ClaudeOpus2400/Proof.md",
     "samples": [
-      {"source": "Research/FlashOvernight2400/Results.json", "at": ["Targets", "7,12", "after", "remaining"]},
-      {"source": "Research/ClaudeOpus2400/Results.json", "at": ["results", "(7,12)", "parents_after"]},
-      {"source": "Research/GeminiMorning2400/Results.json", "at": ["results", "(7,12)", "parents_after"]},
-      {"source": "Research/GeminiAppRevision20261201/Results.json", "at": ["key_7_12_delta", "parents_open_after"], "review": "Research/GeminiAppRevision20261201/IndependentReview.md"}
+      {
+        "source": "Research/FlashOvernight2400/Results.json",
+        "at": [
+          "Targets",
+          "7,12",
+          "after",
+          "remaining"
+        ]
+      },
+      {
+        "source": "Research/ClaudeOpus2400/Results.json",
+        "at": [
+          "results",
+          "(7,12)",
+          "parents_after"
+        ]
+      },
+      {
+        "source": "Research/GeminiMorning2400/Results.json",
+        "at": [
+          "results",
+          "(7,12)",
+          "parents_after"
+        ]
+      },
+      {
+        "source": "Research/GeminiAppRevision20261201/Results.json",
+        "at": [
+          "key_7_12_delta",
+          "parents_open_after"
+        ],
+        "review": "Research/GeminiAppRevision20261201/IndependentReview.md"
+      }
     ]
   },
   {
-    "key": [7, 12], "label": "活子格", "unit": "个",
+    "key": [
+      7,
+      12
+    ],
+    "label": "活子格",
+    "unit": "个",
     "scope": "登记在剩余父前缀下的精确子格",
     "method": "精确整数比较与分裂枢轴",
     "proof": "Research/ClaudeOpus2400/Proof.md",
     "samples": [
-      {"source": "Research/FlashOvernight2400/Results.json", "at": ["Targets", "7,12", "after", "cellResidual"]},
-      {"source": "Research/ClaudeOpus2400/Results.json", "at": ["results", "(7,12)", "cells_after"]},
-      {"source": "Research/GeminiMorning2400/Results.json", "at": ["results", "(7,12)", "cells_after"]},
-      {"source": "Research/GeminiAppRevision20261201/Results.json", "at": ["key_7_12_delta", "cells_open_after"], "review": "Research/GeminiAppRevision20261201/IndependentReview.md"}
+      {
+        "source": "Research/FlashOvernight2400/Results.json",
+        "at": [
+          "Targets",
+          "7,12",
+          "after",
+          "cellResidual"
+        ]
+      },
+      {
+        "source": "Research/ClaudeOpus2400/Results.json",
+        "at": [
+          "results",
+          "(7,12)",
+          "cells_after"
+        ]
+      },
+      {
+        "source": "Research/GeminiMorning2400/Results.json",
+        "at": [
+          "results",
+          "(7,12)",
+          "cells_after"
+        ]
+      },
+      {
+        "source": "Research/GeminiAppRevision20261201/Results.json",
+        "at": [
+          "key_7_12_delta",
+          "cells_open_after"
+        ],
+        "review": "Research/GeminiAppRevision20261201/IndependentReview.md"
+      }
     ]
   },
   {
-    "key": [31, 268], "label": "高次双正投影 · α=5", "unit": "个",
+    "key": [
+      31,
+      268
+    ],
+    "label": "高次双正投影 · α=5",
+    "unit": "个",
     "scope": "只计 α=5 双正投影；依次通过 1/10 与 1/9 筛层",
     "method": "仿射盒精确核验",
     "task": "处理双正投影余项及独立的单轴、原点域。",
     "proof": "Research/ClaudeOpus2400/Proof.md",
     "samples": [
-      {"source": "Research/ClaudeOpus2400/Results.json", "at": ["results", "(31,268)", "layers", "1/10", "high_dual_pos_remain", "5"]},
-      {"source": "Research/GeminiMorning2400/Results.json", "at": ["results", "(31,268)", "layer_1_9", "high_dual_pos_after_1_9", "5"]}
+      {
+        "source": "Research/ClaudeOpus2400/Results.json",
+        "at": [
+          "results",
+          "(31,268)",
+          "layers",
+          "1/10",
+          "high_dual_pos_remain",
+          "5"
+        ]
+      },
+      {
+        "source": "Research/GeminiMorning2400/Results.json",
+        "at": [
+          "results",
+          "(31,268)",
+          "layer_1_9",
+          "high_dual_pos_after_1_9",
+          "5"
+        ]
+      }
     ]
   },
   {
-    "key": [31, 268], "label": "一次 Euler 双正投影", "unit": "个",
+    "key": [
+      31,
+      268
+    ],
+    "label": "一次 Euler 双正投影",
+    "unit": "个",
     "scope": "α=1 双正投影；应用大 Euler 素数的新截断",
     "method": "互素余因子完备性引理",
     "proof": "Research/GeminiMorning2400/Proof.md",
     "samples": [
-      {"source": "Research/GeminiMorning2400/Results.json", "at": ["results", "(31,268)", "squarefree_cofactor_completion_lemma", "alpha1_positive_after"]}
+      {
+        "source": "Research/GeminiMorning2400/Results.json",
+        "at": [
+          "results",
+          "(31,268)",
+          "squarefree_cofactor_completion_lemma",
+          "alpha1_positive_after"
+        ]
+      }
     ]
   },
   {
-    "key": [19, 30], "label": "联合枢轴格", "unit": "格", "total": 214,
+    "key": [
+      19,
+      30
+    ],
+    "label": "联合枢轴格",
+    "unit": "格",
+    "total": 214,
     "scope": "由四个首枢轴值划分的 214 个精确格",
     "method": "精确整数价格与独立覆盖复算",
     "proof": "Research/FlashOvernight2400/V/Verification.md",
     "samples": [
-      {"source": "Research/FlashOvernight2400/Results.json", "at": ["Targets", "19,30", "after", "open"]}
+      {
+        "source": "Research/FlashOvernight2400/Results.json",
+        "at": [
+          "Targets",
+          "19,30",
+          "after",
+          "open"
+        ]
+      }
     ]
   },
   {
-    "key": [19, 46], "label": "q⁶ 纤维", "unit": "格", "total": 238,
+    "key": [
+      19,
+      46
+    ],
+    "label": "q⁶ 纤维",
+    "unit": "格",
+    "total": 238,
     "scope": "强制素数 q 的指数恰为 6 时的偶赋值对",
     "method": "加权价格和分支见证复算",
     "proof": "Research/FlashOvernight2400/V/Verification.md",
     "samples": [
-      {"source": "Research/FlashOvernight2400/Results.json", "at": ["Targets", "19,46", "after", "openCells"]}
+      {
+        "source": "Research/FlashOvernight2400/Results.json",
+        "at": [
+          "Targets",
+          "19,46",
+          "after",
+          "openCells"
+        ]
+      }
     ]
   },
-  {"key":[7,12],"label":"新展开域子格","unit":"格","total":711,"scope":"新展开的 18 个父前缀内，冻结时尚余的 711 格","method":"有序分支与整数量价复验","proof":"Research/ProofTreeV22/Acceptance.md","samples":[{"source":"Research/ProofTreeV22/Results.json","at":["source_residual_cells_after"]}]},
-  {"key":[19,46],"label":"q¹⁰ 子格","unit":"格","total":1534,"scope":"首枢轴赋值 10 的 1,534 个精确子格","method":"整数下界、联合赋值与独立复验","proof":"Research/ProofTreeV22/Acceptance.md","samples":[{"source":"Research/Dec02Frontier2400/NineteenDomains/Q10RowCoverage.json","at":["remaining_count"]},{"source":"Research/ProofTreeV22/Results.json","at":["q46_residual_cells_after"]}]}
+  {
+    "key": [
+      7,
+      12
+    ],
+    "label": "新展开域子格",
+    "unit": "格",
+    "total": 711,
+    "scope": "新展开的 18 个父前缀内，冻结时尚余的 711 格",
+    "method": "有序分支与整数量价复验",
+    "proof": "Research/ProofTreeV22/Acceptance.md",
+    "samples": [
+      {
+        "source": "Research/ProofTreeV22/Results.json",
+        "at": [
+          "source_residual_cells_after"
+        ]
+      }
+    ]
+  },
+  {
+    "key": [
+      19,
+      46
+    ],
+    "label": "q¹⁰ 子格",
+    "unit": "格",
+    "total": 1534,
+    "scope": "首枢轴赋值 10 的 1,534 个精确子格",
+    "method": "整数下界、联合赋值与独立复验",
+    "proof": "Research/ProofTreeV22/Acceptance.md",
+    "samples": [
+      {
+        "source": "Research/Dec02Frontier2400/NineteenDomains/Q10RowCoverage.json",
+        "at": [
+          "remaining_count"
+        ]
+      },
+      {
+        "source": "Research/ProofTreeV22/Results.json",
+        "at": [
+          "q46_residual_cells_after"
+        ]
+      }
+    ]
+  }
 ]

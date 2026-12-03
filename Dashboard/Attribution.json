@@ -1,22 +1,54 @@
 {
   "batches": [
     {
-      "commit": "af56fcd3", "record": "Research/IndicatorCapacity/Audit2400.json",
-      "before": ["7cceb374", "Research/SupplierBatch/BatchAudit2400.json", "open_manifest"],
-      "field": "additions", "epoch": "early", "count": 18, "model": null,
+      "commit": "af56fcd3",
+      "record": "Research/IndicatorCapacity/Audit2400.json",
+      "before": [
+        "7cceb374",
+        "Research/SupplierBatch/BatchAudit2400.json",
+        "open_manifest"
+      ],
+      "field": "additions",
+      "epoch": "early",
+      "count": 18,
+      "model": null,
       "reason": "Gemini certificates with substantive new branch bounds in the mainline audit"
     },
     {
-      "commit": "652c1f27", "record": "Research/TeichmullerValuation/GeminiBatchAudit2400.json",
-      "before": ["64e830c9", "Research/TeichmullerValuation/Audit2400.json", "open_manifest"],
-      "field": "additions", "epoch": "early", "count": 12, "model": "Gemini 4 Neon",
+      "commit": "652c1f27",
+      "record": "Research/TeichmullerValuation/GeminiBatchAudit2400.json",
+      "before": [
+        "64e830c9",
+        "Research/TeichmullerValuation/Audit2400.json",
+        "open_manifest"
+      ],
+      "field": "additions",
+      "epoch": "early",
+      "count": 12,
+      "model": "Gemini 4 Neon",
       "reason": "First independently verified Gemini shard closures"
     },
     {
-      "commit": "79781fc0", "record": "Research/GeminiFrontier/Delta.json",
-      "before": ["2d39840d", "Research/Night2400/ShardToKeys.json"],
-      "field": "new_closed", "epoch": "early", "count": 1, "model": null,
+      "commit": "79781fc0",
+      "record": "Research/GeminiFrontier/Delta.json",
+      "before": [
+        "2d39840d",
+        "Research/Night2400/ShardToKeys.json"
+      ],
+      "field": "new_closed",
+      "epoch": "early",
+      "count": 1,
+      "model": null,
       "reason": "Gemini proved the last branch; closure uses 45 already proved by the historical packet"
+    },
+    {
+      "at_closure_of": "P11_I00002",
+      "record": "StudyDec02/Key11x6/OpenFrontier.json",
+      "field": "newClosedShards",
+      "epoch": "mainline",
+      "count": 1,
+      "model": "Gemini 4 Neon",
+      "reason": "Gemini supplied the 14 complementary first-fiber certificates. The repaired verifier replayed all 14."
     }
   ]
 }
