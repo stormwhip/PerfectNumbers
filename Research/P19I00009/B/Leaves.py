@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from Abundance import guards
-from Domain import BASE, R, registry
+from Domain import BASE, R, heights, registry
 
 if __name__=='__main__':
     assert __debug__
@@ -15,6 +15,7 @@ if __name__=='__main__':
     cli.add_argument('tree',type=Path)
     cli.add_argument('--abundance-bans',action='store_true')
     args=cli.parse_args()
+    assert args.h in heights()
     seed=R.seed(12,args.h)
     if args.abundance_bans:
         seed+=''.join(f'ban {p}\n' for p in guards(args.h))

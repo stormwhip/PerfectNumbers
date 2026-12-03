@@ -1,7 +1,6 @@
 """Bounded exact owner search; output is evidence only after Check.py replay."""
 import argparse
 from functools import cache
-from itertools import combinations
 import json
 from math import prod
 from pathlib import Path
