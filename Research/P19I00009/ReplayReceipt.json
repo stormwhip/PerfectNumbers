@@ -17,6 +17,7 @@
     "h6_original_triple": {"entry": "Research/P19I00009/A/Replay.py", "exit": 0, "anchor": 2, "pivot": 719850697, "exponent": 10, "closed": 52210, "open": 0, "sha256": "727c5830baf949051a53eb33c323c6b1e93f442ac7f2f58a8ba177b91cc712b6"},
     "h34_owner_splits": {"entry": "Research/P19I00009/E/H34Owners.py", "exit": 0, "prior_open_prefixes_closed": 3, "closed": 13030, "open": 170, "open_seed_manifest": "E/H34Open170.json.gz"},
     "h34_graft": {"entry": "Research/P19I00009/E/Pilot34.py", "exit": 0, "closed": 13003, "open": 173},
+    "h18_named_exterior_only": {"entry":"Research/P19I00009/C/H18Named.py --full","exit":0,"scope":[18,18],"named_exterior_exact_divisions":107907510,"named_exterior_remaining":0,"other_roles_open":true},
     "h9_whole_second": {"entry": "Research/P19I00009/H9Closure.py --check", "exit": 0, "scope": [18,9], "split_owner": "3387025885365091", "exact_owner_heights_closed": [4,6,10], "strict_floors": [2530,2501,2995], "remaining": 0},
     "h13_whole_second": {"entry": "Research/P19I00009/C/H13Split.py --check", "exit": 0, "scope": [18,13], "split_owner": "108968620845142283", "exact_owner_heights_closed": [2,4], "strict_floors": [2479,2554], "remaining": 0},
     "h34_whole_second": {"entry": "Research/P19I00009/C/H34Closure.py", "exit": 0, "scope": [18,34], "named_nonlinear_floor": 2738, "exterior_windows": 8, "multipliers": 981, "fermat_passes": 4, "primitive_order_paths": 19, "remaining": 0},
