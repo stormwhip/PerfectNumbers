@@ -29,12 +29,12 @@ The [cold allowlist](ColdIndex.json) distinguishes acceptance inputs from discov
 
 ### Historical intermediate grids and remaining h6 cell
 
-For `h=4`, [H4Check.py](H4Check.py) and the immutable [root packet](H4Grid.json.gz) replay 124,775 closed / 21 open, with the complete coordinate list in [H4Receipt.json](H4Receipt.json). For `h=6`, [KCheck.py](KCheck.py) and the immutable [root packet](H6Grid.json.gz) replay 74,820 / 176. The [h6 overlay](H6Overlay.json.gz) deletes exactly 85 of these open pairs by checked subtrees, giving **104,351 / 91**. [H6OverlayReceipt.json](H6OverlayReceipt.json) lists deleted coordinate IDs with their tree hashes, and all residual `(anchor exponent, forced second prime, second exponent)` coordinates. The [v2 overlay](H6Overlay2.json.gz) deletes a further five original pairs: `(2,14),(22,20),(22,22),(22,26),(22,30)`. Its [v2 receipt](H6Overlay2Receipt.json) gives **118,744 / 86**. Use `Overlay.py 6 --v2`. No root from another agent's target-pricing proof is counted here.
+The [complete h4 checker](Complete4.py) replays its immutable [root packet](H4Grid.json.gz), with 124,775 closed and 21 open before applying the replacements. For `h=6`, [KCheck.py](KCheck.py) replays the [root packet](H6Grid.json.gz) with 74,820 closed and 176 open. The [published v2 overlay](H6Overlay2.json.gz) verifies 90 original open pairs and leaves 86. Its [v2 receipt](H6Overlay2Receipt.json) records 118,744 closed leaves, each graft digest and the exact residual triples. The [final paired snapshot](../../PairedSnapshot.md) combines the native and price exclusions at the original tuple level.
 
 ```text
-python -I -S -B -X int_max_str_digits=0 H4Check.py
+python -I -S -B -X int_max_str_digits=0 Complete4.py
 python -I -S -B -X int_max_str_digits=0 KCheck.py
-python -I -S -B -X int_max_str_digits=0 Overlay.py 6
+python -I -S -B -X int_max_str_digits=0 Overlay.py 6 --v2
 ```
 
 [Overlay.py](Overlay.py) first replays the original unrestricted root and collects its actual open states, checks equality of the complete exact/ban/present state and remaining depth budget at each graft, and requires a proof with zero open leaves there. All input trees and ECPP chains used by cold verification are immutable packet data; `Work/` is discovery scratch and **is not required** for these replay commands.
