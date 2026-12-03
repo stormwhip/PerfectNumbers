@@ -1,0 +1,7 @@
+# α165 proof manifest
+
+The 158 exact stock keys come from the `requested` fields of [batches 1](Receipts/Batch1.json), [2](Receipts/Batch2.json), [3](Receipts/Batch3.json), [4](Receipts/Batch4.json), [5](Receipts/Batch5.json), [6](Receipts/Batch6.json), [7](Receipts/Batch7.json), and [8](Receipts/Batch8.json). In each receipt the verified keys equal the requested keys. The union is 87 h102 and 71 h108 keys. For a key `[h,165,q]`, the certificate basename is `H{h}A165Q{q}.v22`, under `Certificates/`. The SHA-256 of the 158 sorted ASCII basenames, joined and terminated by LF, is `05525cbbb883fe15de49760fcbf8f589ccac80d963f9b63347343d55d31809ac`.
+
+These are disjoint from the [eight earlier stock cases](../Euler36165StockScout/ScoutReceipt.json) and the [two independent q5 cases](../Euler36165Scout/Q5Receipt.json). Discovery output lives under the ignored `Work/` directory and is not part of this proof packet.
+
+Top-level source and evidence paths: [ignore rules](.gitignore), [Accept.py](Accept.py), [CapIndependent161.json](CapIndependent161.json), [ComposeCap.py](ComposeCap.py), [Hints.py](Hints.py), this manifest, [Phase.ps1](Phase.ps1), [PhaseStatus.py](PhaseStatus.py), [Proof.md](Proof.md), [Registry.json](Registry.json), [Replay.py](Replay.py), [Search.sh](Search.sh). The [full stock receipt](Receipts/Full.json) independently replays all 158 coordinates at once. The frozen sister packets remain separate.

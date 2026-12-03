@@ -1,0 +1,5 @@
+# Exact α161 stock layer at canonical (3,6) heights 102 and 108
+
+The [earlier arithmetic census](../Euler36165Scout/Census.json) leaves exactly h102 q=1597/4789 and h108 q=1597. It also scalar-excludes one h102 base, and applies no historical q5 exclusion. At α161, the q5 odd output has banned factors 7, 19, and 31, so q5 is absent at both heights.
+
+The [strict replay](Replay.py) pins the census by normalized SHA-256 and requires the entire three-cell residual set. All three were found by one cheap sequential bare search and each passed stock V22 in one `joint-cyclo` terminal. The independently replayable [three-cell receipt](Receipt.json) has no residual and needs no ECPP registry. The [cap bridge](ComposeCap.py) cold-replays these exact certificates and pins the [incoming α161 cap](../Euler36165/CapIndependent161.json) by hash and scope; `--full` is available for recursive historical replay rather than duplicating it by default. The bridge passed in 25.300 seconds and published [conditional α≤157 at both heights](CapIndependent157.json). Closing this layer does not close either exact height branch or the key.
