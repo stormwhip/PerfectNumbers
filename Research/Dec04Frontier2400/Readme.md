@@ -6,7 +6,7 @@
 
 [独立计数器](CheckBaseline.py)验证[主线研究余集](../../StudyDec02/Key11x16/OpenFrontier.json)的 SHA-256、正反映射和逐根/逐片集合：3,039/3,072 片闭合、33 片开放、40 个键、27 个单键片、43 条边。研究前沿的历史验收边界不变；此统计不是全历史证明重放。
 
-统一入口：`python -I -S -B Research/Dec04Frontier2400/Replay.py`。加 `--extended` 复验长轴回执、大范围粗度、匿名块比较、五次 Euler 证书和精确定价；`--linear-wide` 加跑基于一致粗度阈值的前十四个宽带，`--lower-euler-cap CPP_JOIN` 用[从仓库源码编译的 CRT join](../ExactPricing2400/LinearPilot/Below575.md)加跑 $5\cdot10^{574}$ 的历史中间阈值；默认纯 Python 工具在两个大型窗口处超过定额，会拒绝而不是给出证明，`--compose-euler36` 逐项复验指定普通高度的 Euler 指数上限。统一入口不重跑引用的历史 $1/8$ 保留量容量证明。逐包命令如下。
+统一入口：`python -I -S -B Research/Dec04Frontier2400/Replay.py`。加 `--extended` 复验长轴回执、大范围粗度、匿名块比较、五次 Euler 证书和精确定价；`--linear-wide` 加跑基于一致粗度阈值的前十四个宽带，`--lower-euler-cap CPP_JOIN` 用[从仓库源码编译的 CRT join](../ExactPricing2400/LinearPilot/Below575.md)加跑 $5\cdot10^{574}$ 的历史中间阈值；默认纯 Python 工具在两个大型窗口处超过定额，会拒绝而不是给出证明，`--compose-euler36` 逐项复验指定普通高度的 Euler 指数上限。统一入口不重跑引用的历史 $1/8$ 保留量容量证明。逐包命令如下。整系数上界 $q<10^{537}$ 下，最近的 [650,001–1,000,000 宽带](LinearWide/Projected537Million.py)独立排除 8 个此前未覆盖的精确坐标，复核了 3,805 个 Fermat 幸存值，线性表余 **22,193** 个坐标。
 
 结果分别标为 `PROVED`（标明适用域）、`VERIFIED_EXPERIMENT`（有复验但非通用结论）、`DERIVED_UNTESTED`、`PROMISING` 或 `NO_GO`。首纤维、格证书参数窗口、具体反证叶以及覆盖整键是不同单位，禁止相加或互相投影。
 

@@ -243,6 +243,7 @@ EXTENDED = [
      'Research/ExactPricing2400/LinearPilot/Budget147Q537Delta.json'),
     (PREFIX+'LinearWide/Projected537.py',),
     (PREFIX+'LinearWide/Projected537Wide.py',),
+    (PREFIX+'LinearWide/Projected537Million.py',),
     ('Research/ExactPricing2400/TestCore.py',),
     ('Research/ExactPricing2400/Verify.py',),
 ]
