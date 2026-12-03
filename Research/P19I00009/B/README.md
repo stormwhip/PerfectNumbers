@@ -39,7 +39,7 @@ python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/Abundance.py
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/Check.py --stock-height 38 --abundance-bans Research/P19I00009/B/Packets/H38Initial.v22.gz Research/P19I00009/B/Packets/H38Resume.v22.gz
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/Check.py --stock-height 44 --abundance-bans Research/P19I00009/B/Packets/H44Stock.v22.gz
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/Check.py --stock-height 78 Research/P19I00009/B/Packets/H78Stock.v22.gz
-python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/Check.py Research/P19I00009/B/Packets/H78Owners.json
+python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/Check.py Research/P19I00009/B/Packets/H78Owners.json Research/P19I00009/B/Packets/H78OwnersHigh.json
 ```
 
 | Height | Verified packet | Closed terminals | Open terminals | Uncompressed SHA-256 |
@@ -49,6 +49,9 @@ python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/Check.py Research/P
 | 44 | [Stock V22 with implied bans](Packets/H44Stock.v22.gz) | 29,373 | 279 | `7c7343bbad8a7918f29271eef897efd1c66bdf11f6c12a16c7a6f0cfd2ddc4ab` |
 | 78 | [Stock V22](Packets/H78Stock.v22.gz) | 46,403 | 390 | `f3dd4dfaf702ea83b3e8c28efbc6d34957dccbe3777b6baa085e0a8898183a2e` |
 | 78 | [Separate owner-height packet](Packets/H78Owners.json) | 16 | 52 | `1fe6af18bb2a0d5095e5fba0f59d88a71835b07de9ecec795eb016c2da0046d5` |
+| 78 | [High-owner-first partition](Packets/H78OwnersHigh.json) | 73 | 16 | `ef05d3c5b4deeea973408485b094deb3c7a2b5d45c10190d3a551b60b26cdbf4` |
+
+The high-owner-first replay excludes every state of h78 with `v_854308671269 ≥ 13`. Its entire open prefix set is `v_854308671269∈{1,2,4,5,6,8,9,10}` without fixing the second owner, or `v_854308671269=12` and `v_17970716453∈{1,2,4,5,6,8,9,10}`. For other exact top-owner heights, the split either verifies individual children or the height is algebraically incompatible from the outset.
 
 Do not add leaf counts across alternative packets or interpret counts of open children as counts of candidate integers. The h38 resume updates all 88 initial open states and creates a finer partition, increasing the number of open leaves. [Leaves.py](Leaves.py) independently profiles the first h38 tree: all 88 open states have no assigned Euler owner and remaining size headroom is up to 794 decimal digits (line 35942, explicit `1922507159^8` and `323382274313407144048000796065811867181823^2` beyond the original seed). A concrete unresolved h78 owner state has both shared owners at exponent 2 plus `40043070799²`, with `X·D` floor 1850 and the original target gaps still `(11,77)`. Unbundled stock trials h72, h70, h66 replayed to 815, 864, 1451 open leaves, respectively.
 
