@@ -1,4 +1,4 @@
-"""Partial f2.h10 proof: twelve exact children of the certified factor 467187333647."""
+"""Partial f2.h10 proof: fourteen exact children of the certified factor 467187333647."""
 from hashlib import sha256
 import gzip,json,runpy,sys
 from pathlib import Path
@@ -87,8 +87,21 @@ def verify():
                            registry=lambda p:combined(p) or extra(p) or low(p) or six(p) or ten(p),collect_open=False)
     assert r.proved and not r.open_leaves
     checked[10]=r.closed_leaves
+    eight=load_registry(HERE/'H8Registry.json')
+    raw=gzip.decompress((HERE/'H8.tree.gz').read_bytes())
+    assert sha256(raw).hexdigest()=='5bc801fd40760ea8951db3566b457acd6ec6c2f6688ff9315b88e84195900653'
+    r=STOCK.verify_summary(SEED(2,10)+f'exact {P} 8\n',raw.decode('ascii'),
+                           registry=lambda p:combined(p) or extra(p) or low(p) or six(p) or ten(p) or eight(p),collect_open=False)
+    assert r.proved and not r.open_leaves
+    checked[8]=r.closed_leaves
+    raw=(HERE/'H16.v22').read_bytes().replace(b'\r\n',b'\n')
+    assert sha256(raw).hexdigest()=='d9b941bc1a58ac6cecb3fbbd646d11236ca61f61a0cb6a3c919cd04b10d849ca'
+    r=STOCK.verify_summary(SEED(2,10)+f'exact {P} 16\n',raw.decode('ascii'),
+                           registry=lambda p:combined(p) or extra(p) or low(p) or six(p) or ten(p) or eight(p),collect_open=False)
+    assert r.proved and not r.open_leaves
+    checked[16]=r.closed_leaves
     closed=checked.keys()|{32}
-    assert closed<=set(dom) and checked=={4:18353,6:18741,10:9278,14:32,18:25033,20:20647,22:90,24:385,26:15513,28:293,30:783}
+    assert closed<=set(dom) and checked=={4:18353,6:18741,8:17481,10:9278,14:32,16:1552,18:25033,20:20647,22:90,24:385,26:15513,28:293,30:783}
     return {'status':'OPEN','key':[19,30],'first':2,'second':10,'pivot':P,
             'bare_tail':tail,'closed':sorted(closed),'native_closed_leaves':checked,'remaining':sorted(set(dom)-closed),
             'strict_floor':len(str(v))-1,'bound_sha256':sha256(str(v).encode('ascii')).hexdigest()}
