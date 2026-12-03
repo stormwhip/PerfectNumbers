@@ -15,7 +15,7 @@ FAC=(11,181,241,1151,405041871821,2381199103376877204150795161)
 Q=FAC[-1]
 
 def run(child=10):
-    assert __debug__ and child in (9,10) and 4 in spectrum()
+    assert __debug__ and child in (8,9,10) and 4 in spectrum()
     reg=registry((HERE/'Packets/H72V4Primes.json',));O.owner_registry=lambda:reg
     assert len(set(FAC))==len(FAC) and all(reg(p) for p in FAC)
     assert prod(FAC)==R.C.sigma(P,4)

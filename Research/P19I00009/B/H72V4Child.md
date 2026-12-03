@@ -6,9 +6,12 @@ The separately tested exact height `v_Q=10` has a strictly over-budget three-tar
 
 The follow-up acts only on `v_Q=9`. In this case `Q≡9≡1 (mod 4)`, so the sole Euler row is already fixed; the new fixed-output capacities and all twelve named primes are determined independently on that exact child. The strict ordinary price has floor **2891**; no other Euler placement or search is needed. The two replays exclude distinct exact children, not a joint premise.
 
-**Exact secondary complement:** `v_Q∈{1,2,4,5,6,8}` under `v_854308671269=4`. The primary height 4 and h72 remain OPEN; the [primary-height complement](H72V12.md) remains `{2,4,6}`.
+An independent bounded follow-up acts only on `v_Q=8`. Ten named owners are authenticated from the new exact state. The named/nonlinear and remaining linear price floors are **2855** and **2652**; both strict exact prices exceed the cutoff.
+
+**Exact secondary complement:** `v_Q∈{1,2,4,5,6}` under `v_854308671269=4`. The primary height 4 and h72 remain OPEN; the [primary-height complement](H72V12.md) remains `{2,4,6}`.
 
 ```text
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/H72V4Child.py --check 10
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/H72V4Child.py --check 9
+python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/H72V4Child.py --check 8
 ```
