@@ -45,6 +45,8 @@ python -I -S -B -X int_max_str_digits=0 Research/P19I00009/C/Linear.py --check
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/C/Exterior48.py --check
 ```
 
+The [post-reserve finite scans](ReserveMethod.md) and two [selected 10B-parity scans](Exterior48SelectedReceipt.json) now leave exactly `(5,41),(6,33),(7,25),(8,16),(9,8),(10,0)`. The [ordinary emitter-order masks](Emitter48Plan.md) are a further exact necessary condition inside those six windows, not a completed scan. Both [unmasked](Exterior48Checkpoint.py) and [masked](Exterior48Masked.py) resumable drivers preserve bounded tiles without crediting unfinished windows.
+
 ## Producer searches (not new proof credit)
 
 [V22.tsv](V22.tsv) is a diagnostic snapshot: all 20 exact root seeds were tried locally via WSL/GMP V22. Common settings: `--adaptive --propagate --blocks --cyclo-supply --joint-cyclo --lte-supply --price --supply --forest 32 --knapsack 3000 --trial 75000 --nodes 100000 --depth 256`, respective historical local `--factor-cache` and `--prime-candidates`, and the per-row seconds budget. Every root produced an `OPEN` tree; timed budgets make node counts machine-dependent. Narrowest outputs were 174 leaves (h34), 373 (h48), 417 (h26), 419 (h13); counts are not comparable measures of closeness across different trees/budgets. Two longer reruns with the proved `ban 3` and a 35-second/200,000-node budget also stayed open: h13 793 leaves and h9 1,725. [OrderScout.py](OrderScout.py) separately found no mandatory receiver with an ordinary-emitter order obstruction using the tried hints and existing registries; this negative discovery does not constrain the mathematical scope. Local generated trees and producer hints are intentionally untracked.

@@ -21,6 +21,11 @@ def run(a):
     all_windows=json.loads(RECEIPT.read_bytes())['windows']
     by={(j,v):(int(lo),int(hi)) for j,v,lo,hi in all_windows}
     lo,hi=by[k]
+    previous=json.loads((H/'Exterior48ReserveReceipt.json').read_bytes())['with_parity']
+    assert json.loads(RECEIPT.read_bytes())['parity']==[10000000001,1,10000000001]
+    outer={(j,v):(int(lo),int(hi)) for j,v,lo,hi in previous['windows']}
+    a0,b0=outer[k]
+    assert a0<=lo<=hi<=b0
     if a.cold:
         subprocess.run([sys.executable,'-I','-S','-B','-X','int_max_str_digits=0',str(H/'Exterior48CycloReserve.py'),
                         '--gmp-bound','10000000001','--compare',str(RECEIPT)],stdout=subprocess.DEVNULL,check=True)
