@@ -17,11 +17,12 @@ for p in W.glob('Phi137-??.ecm'):
     vals = list(map(int,p.read_text().split()))
     n = int(p.with_suffix('.input').read_text())
     assert prod(vals)==n and (137**(e+1)-1)//136 % n==0
-    deep = p.with_suffix('.deep.ecm')
-    if deep.exists():
-        more = list(map(int, deep.read_text().split()))
-        if more and prod(more) == vals[-1]:
-            vals[-1:] = more
+    for suffix in ('.deep.ecm', '.tail1.ecm', '.tail2.ecm', '.deep.tail1.ecm', '.deep.tail2.ecm'):
+        deep = p.with_suffix(suffix)
+        if deep.exists():
+            more = list(map(int, deep.read_text().split()))
+            if len(more)>1 and prod(more) == vals[-1]:
+                vals[-1:] = more
     out=set()
     for v in vals:
         if sympy.isprime(v):out.add(v)

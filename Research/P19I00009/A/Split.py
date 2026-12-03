@@ -7,8 +7,6 @@ REPLAY = runpy.run_path(str(HERE/'Replay.py'))
 local_seed, registries = (REPLAY[k] for k in ('local_seed', 'registries'))
 
 W = HERE/'Work'
-pool = json.loads((W/'HistoricalRegistry.json').read_bytes())
-reg, _ = registries(pool)
 SPLITS = {'KGe16x16I36': 507937,
           'KGe16x16I40': 5830315664704917692891808685958383803911120941012580166269121276198468733,
           'KGe16x16I46': 174079991239209595272528083823426479263271712390458087394685989438884851872798143,
@@ -34,6 +32,8 @@ def children(name,s,reg):
 
 
 if __name__=='__main__':
+    pool = json.loads((W/'HistoricalRegistry.json').read_bytes())
+    reg, _ = registries(pool)
     wanted = set(sys.argv[1:]) or set(SPLITS)
     for name,s,_ in cases():
         if name not in wanted:continue
