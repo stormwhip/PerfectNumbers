@@ -107,7 +107,13 @@ def main():
     short=json.loads((H/'C/Exterior48ReserveFiniteReceipt.json').read_bytes())
     kept={(j,v) for j,v,*_ in reserve['windows']}; narrow=set(map(tuple,short['residual']))
     assert kept<=left and len(kept)==short['prior']==reserve['remaining']
-    assert kept-set(map(tuple,short['exclusions']))==narrow and len(narrow)==short['remaining']
+    short_dead=set(map(tuple,short['exclusions']))
+    assert short_dead<=kept and kept-short_dead==narrow and len(narrow)==short['remaining']
+    outer={(j,v):(int(lo),int(hi)) for j,v,lo,hi in reserve['windows']}
+    for receipt in ('Exterior48CycloReserveReceipt.json','Exterior48Cyclo10BReceipt.json'):
+        windows=json.loads((H/'C'/receipt).read_bytes())['windows']
+        assert len(windows)==len(narrow) and {(j,v) for j,v,*_ in windows}==narrow
+        assert all(outer[j,v][0]<=int(lo)<=int(hi)<=outer[j,v][1] for j,v,lo,hi in windows)
     cyclo_path=H/'C/Exterior48CycloFiniteReceipt.json'
     cyclo=json.loads(cyclo_path.read_bytes()); cyclo_dead=set(map(tuple,cyclo['exclusions']))
     assert cyclo['prior']==len(narrow) and cyclo_dead<=narrow
