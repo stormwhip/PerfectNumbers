@@ -1,5 +1,9 @@
 # PerfectNumbers 仓库目录与文件职责
 
+## 一般奇完全数的理论工具
+
+[联合对偶界与奇赋值核](GeneralTheory2400.md)集中说明适用前提、证明和现有计价器的衔接。[精确复算脚本](../Research/GeneralTheory2400/CheckBounds.py)检查特殊情形的尺寸、丰度和 Euler LTE 比较。
+
 ## $(11,6)$ 修订证明
 
 [证明](../StudyDec02/Key11x6/Repair.md) · [验证器](../StudyDec02/Key11x6/Verify.py) · [复验回执](../StudyDec02/Key11x6/RepairReplay.json) · [当前研究账本](../StudyDec02/Key11x6/OpenFrontier.json)。原候选和审计记录保存在同一目录。
