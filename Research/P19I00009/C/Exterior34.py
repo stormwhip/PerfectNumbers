@@ -15,12 +15,12 @@ def least(z):
     return next((p for p in range(3,10001,2) if R.C.valuation(z,p)%2),10001)
 
 
-def solve():
+def solve(extra=()):
     assert R.C.sigma(19,30)==T and all(O.owner_registry()(r) for r in FIX)
-    X,D,ext,g,k,ordinary,special,opts=ratio_data(FIX,HINTS)
-    assert all(D%r==0 for r in HINTS)
+    X,D,ext,g,k,ordinary,special,opts=ratio_data(FIX,HINTS+tuple(extra))
+    assert all(D%r==0 for r in HINTS+tuple(extra))
     blocks=[(i,z) for p,i,z in parts(ordinary,D) if z>1]
-    assert len(blocks)==3
+    assert [i for i,z in blocks]==([19,5] if extra else [19,5,35])
     lows={r:min(a[1] for a in rows) for r,rows in opts.items()}; E=prod(lows.values())
     odd_bounds={i:least(z) for i,z in blocks}
     A=prod(z for i,z in blocks); Epar=prod(odd_bounds.values()); cap=ext//E
@@ -93,6 +93,11 @@ def solve():
 if __name__=='__main__':
     assert __debug__
     sys.set_int_max_str_digits(0)
-    z=solve()
-    if '--check' in sys.argv:assert json.loads(json.dumps(z))==json.loads((C/'Exterior34Receipt.json').read_bytes())
+    if '--factored' in sys.argv:
+        from H34FactorScout import authenticate
+        factors,reg=authenticate(); inherited=O.owner_registry()
+        O.owner_registry=lambda: (lambda p: inherited(p) or reg(p))
+        z=solve(factors); receipt='Exterior34FactoredReceipt.json'
+    else:z=solve(); receipt='Exterior34Receipt.json'
+    if '--check' in sys.argv:assert json.loads(json.dumps(z))==json.loads((C/receipt).read_bytes())
     print(json.dumps(z,indent=2))

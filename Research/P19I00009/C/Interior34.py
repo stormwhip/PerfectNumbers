@@ -7,7 +7,7 @@ import json
 import sys
 
 C=Path(__file__).resolve().parent
-sys.path.insert(0,str(C.parent/'D'))
+sys.path[:0]=[str(C.parent/'D'),str(C)]
 from Linear import ratio_data, strip, losses
 from Survey import R,O
 
@@ -61,10 +61,11 @@ def parts(owners,D):
     return ans
 
 
-def run(limit=100000):
+def run(limit=100000, extra=()):
     assert __debug__ and 0<=limit<=100000
     assert R.C.sigma(19,30)==T and all(O.owner_registry()(z) for z in FIX)
-    X,D,_,g,k,owners,special,_=ratio_data(FIX,HINTS)
+    X,D,_,g,k,owners,special,_=ratio_data(FIX,HINTS+tuple(extra))
+    assert all(D%r==0 for r in HINTS+tuple(extra))
     L,nl,_,_=losses(T,S,g,k,R.B//X,tuple(set(FIX)|set(owners)),False)
     raw=Fraction(X*T**(2*g)*S**(2*k)*prod(owners.values()),L)
     high=raw/max([1,nl,*[owners[r]/q for r,q in special.items()]])
@@ -91,7 +92,12 @@ def run(limit=100000):
 
 if __name__=='__main__':
     sys.set_int_max_str_digits(0)
-    arg=argparse.ArgumentParser(description=__doc__);arg.add_argument('--limit',type=int,default=100000);arg.add_argument('--check',action='store_true');a=arg.parse_args()
-    z=run(a.limit)
-    if a.check:assert json.loads(json.dumps(z))==json.loads((C/'Interior34Receipt.json').read_bytes())
+    arg=argparse.ArgumentParser(description=__doc__);arg.add_argument('--limit',type=int,default=100000);arg.add_argument('--check',action='store_true');arg.add_argument('--factored',action='store_true');a=arg.parse_args()
+    if a.factored:
+        from H34FactorScout import authenticate
+        factors,reg=authenticate(); inherited=O.owner_registry()
+        O.owner_registry=lambda: (lambda p: inherited(p) or reg(p))
+        z=run(a.limit,factors); receipt='Interior34FactoredReceipt.json'
+    else:z=run(a.limit); receipt='Interior34Receipt.json'
+    if a.check:assert json.loads(json.dumps(z))==json.loads((C/receipt).read_bytes())
     print(json.dumps(z,indent=2))

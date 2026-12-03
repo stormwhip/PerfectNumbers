@@ -1,0 +1,13 @@
+# f18.h34: completed secondary-block factorization and exact Euler alternatives
+
+The bounded discovery targeted only the 112-digit peeled `Φ35(S)` factor, not the 686-digit large block. GMP-ECM used at most 24 curves at B1=100,000 with a hard 150-second timeout. Discovery output is not trusted: [the factor checker](H34FactorScout.py) reconstructs the exact local integer, verifies the product of its five stated factors, and certifies each prime by the stock deterministic 64-bit test or [offline ECPP](H34OwnerRegistry.json). It does not use GMP-ECM or PARI in replay. These are newly named owners, not a claim to factor every anonymous block.
+
+With the five factors added to the owner ledger, the [interior calculation](Interior34FactoredReceipt.json) gives zero unnamed interior linear Euler windows. Every nonlinear or named Euler has exact price floor above `10^2738`. The [exterior calculation](Exterior34FactoredReceipt.json) leaves only eight short windows, with no named emitter and no anonymous emitter except a divisor of the peeled `Φ19(T)` block. The matched earlier projection retained 350; the set difference is 342.
+
+The [finite verifier](Exterior34Finite.py) recomputes the complete eight-window projection. It tests every odd multiplier in each inclusive interval. A failed Fermat congruence excludes a composite, while a pass is never treated as a prime proof. For each remaining candidate `q`, use the same disjoint paid-input reserve as the large-block exterior branch. If the least feasible `H` forces `r^e` to exceed the entire large block, the input must pay at least one additional `r` on top of all prepaid mass. This gives a second upper bound on `r`. Every possible multiplicative order `d` is an odd divisor of `q−1` and satisfies `3^(d−1)≤cap`. For each such order, a verified primitive generator enumerates the complete primitive class set if `q` is prime; failure to find one would remain open. The checker combines each class with `1 mod 38` and scans every affordable positive lift for divisibility in the peeled large block. An interval above the explicit lift cap would stay open.
+
+```text
+python -I -S -B -X int_max_str_digits=0 Research/P19I00009/C/H34Closure.py
+```
+
+The [finite receipt](Exterior34FiniteReceipt.json) covers all **981** odd multipliers across the eight windows. Four pass the Fermat filters; their 19 searched order paths leave **zero** candidates or unknowns. [The cold entry point](H34Closure.py) replays factor verification and every Euler alternative. This whole-root verifier is independent of native V22 and does not count excluded stock leaves as further progress. It closes only the original exact `(f,h)=(18,34)` cell.
