@@ -81,6 +81,11 @@ def compute():
             iv=pow(target,-1,2*d)
             for e in range(2,bound.bit_length()+1,2):
                 if rough**e>bound:break
+                # Skip an exponent before root work when an active target
+                # has no possible nontrivial order for length e+1.
+                ds=divisors(e+1)[1:]
+                if (i and not any((T-1)%d==0 for d in ds)) or (u and not any((S-1)%d==0 for d in ds)):
+                    continue
                 lo=max(rough,root(2*q0*target//3,e)+1);hi=root(bound,e)
                 cmax=0;power=lo
                 while cmax<e and power<=W:cmax+=1;power*=lo
@@ -109,6 +114,7 @@ def compute():
                     for w in range(first,first+n*m,m):
                         out['divisions']+=1
                         if W%w==0:out['open'].append([i,u,e,str(w if direct else W//w)])
+        print(f'block {d}: classes={out["lifted_classes"]} unresolved={len(out["unresolved"])} open={len(out["open"])}',file=sys.stderr,flush=True)
         report.append(out)
     return {'scope':[12,78,854308671269,2],'closed':all(not (r['unresolved'] or r['open']) for r in report),'roles':report}
 
