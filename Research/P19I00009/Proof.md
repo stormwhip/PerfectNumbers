@@ -1,0 +1,34 @@
+# P19_I00009 — partial proof, not a shard closure
+
+**The implication remains unproved by this packet.** Work throughout with `σ(N)=2N`, `v19(N)=30`, `N≤10^2400`. An even perfect number cannot have `v19=30`; for odd `N`, Euler's form has exactly one prime and exponent both `1 mod 4`, and all other exponents are positive even. The [main ledger](../../StudyDec02/Key11x6/OpenFrontier.json) is unchanged.
+
+## Exact scope and partition
+
+The prime `T=(19^31−1)/18` is forced. For fixed rows write `X=∏p^e` and `D=odd(∏σ(p^e))/gcd(X,odd(∏σ(p^e)))` after testing fixed-base oversupply. Then `XD∣N`. Splitting a forced prime `r` starts from its prepaid exponent `c=v_r(D)`; the bare size cost at `e` is `XD·r^(e−c)`. All exact splits preserve the inclusive boundary and reject only verified Euler incompatibility, oversupply, strict size excess or strict abundance excess. Independent [partition reconstruction](G/Rebuild.py) verifies primes, integer tails and historical certificate sets. A canonical root 19 needs no earlier-root exclusions.
+
+The original 23 first values reduce to `f=v_T(N)∈{2,12,18}`. The remaining exact second rows have sizes `1/32/20`. The 53 second rows are still open at this level; all further results are inside those rows. See [Coverage.json](Coverage.json) for the precise parameters.
+
+## New complete original h6 triples
+
+Within `f=2,h=6` the historical proof leaves 23 exact triples `(anchor exponent, secondary prime, secondary exponent)`. The new proofs exclude precisely the following four at the original-triple level:
+
+| Original triple | Mathematical certificates |
+|---|---|
+| `(2,719850697,10)` | [Stock V22 replay](A/Replay.py) of all six forced-owner children, 52,210 closed leaves; [independent coverage](G/CheckX10.py) |
+| `(16,187304926621,16)` | Historical [137 exact domain](G/Anchor137.py), four new [native slices](A/Readme.md), [v137=40 joint prices](F/Slice40.py), [v137=10 hybrid](F/Slice10.py), and [v137=6 exact Euler balance](D/H6.md) |
+| `(16,187304926621,18)` | Same historical exact domain, [v137=10 hybrid](F/Slice10.py), [v137=4,6 outer/inner Euler exhaustion](D/H18.md) |
+| `(22,47,16)` | [Exact hybrid](A/Hybrid22.py) with 13 native children, 10 price children and [independent separation of the two difficult priced branches](F/Anchor22Audit.py) |
+
+None of the nested slices is credited twice. Two original anchors (2 and 22) still have 13 and six triples, respectively. [Independent audit](G/Report.md) describes the coverage provenance. [Checkpoint](Checkpoint.md) lists disjoint follow-up obligations and resumable artifacts.
+
+## Related partial f12 and f18 results
+
+[The f12 certificates](B/README.md) fix small-prime absences on eight cells and bound `v854308671269≤12` in `h=78`; no whole f12 cell is excluded. [The f18 certificates](C/Readme.md) restrict the Euler position and support. In `h=48`, only exterior linear Euler remains, with [finite exact outer return windows](C/ReserveMethod.md). These are coordinate windows, not a purported list of feasible prime integers. Any candidate either violates a checked necessary predicate or is retained; no primality heuristic can close a window.
+
+## Offline verification
+
+```sh
+python -I -S -B -X int_max_str_digits=0 Research/P19I00009/Verify.py
+```
+
+This replays the newest original-triple deductions and regenerates their exact set difference. `--cold-baseline` repeats the inherited stock cover; separately replayed historical price and tree evidence is itemized in the [audit](G/Report.md). WSL/Linux `--cold-h48` also invokes G++/GMP to rebuild and scan the latest short h48 windows. The [replay receipt](ReplayReceipt.json) distinguishes completed checks from open obligations. Neither exit zero nor a valid partial packet asserts the target theorem.
