@@ -172,7 +172,7 @@ def seconds(reg):
             'seconds': {f: sorted(h for g,h in rem if f == g) for f in sorted({f for f,h in rem})}}
 
 
-def h6_original():
+def h6_original(grid=None):
     packet = value(P/'H6Grid.json.gz')
     reg = registry(packet)
     rows = ((19, 30), (T, 2), (Q[2], 6))
@@ -198,8 +198,19 @@ def h6_original():
 
     tree = packet['tree']
     assert sha256(tree.encode()).hexdigest() == 'b0635a736f21a88ab42075156871a647f425f98cf22d3e132ee58646839f4dc2'
-    vr = verify_summary(seed(rows), tree, registry=reg, collect_open=False, open_selector=observe)
-    assert (vr.closed_leaves, vr.open_leaves, len(found)) == (74820, 176, 176)
+    if grid is None:
+        vr = verify_summary(seed(rows), tree, registry=reg, collect_open=False, open_selector=observe)
+        assert (vr.closed_leaves, vr.open_leaves) == (74820, 176)
+    else:
+        # Consume actual cold KCheck.py output to avoid verifying the same tree twice.
+        assert (grid['closed'], grid['open'], grid['sha256']) == (74820,176,sha256(tree.encode()).hexdigest())
+        assert (grid['first_domain'],grid['first_tail']) == (ah,tail)
+        for a,(p,hs) in grid['remaining'].items():
+            for e in hs:
+                ex = add(add(rows,A,int(a)),p,e)
+                from types import SimpleNamespace
+                observe(0,2,SimpleNamespace(exact=ex,ban=(),present=()))
+    assert len(found) == 176
     return found, {'anchor_domain': ah, 'anchor_tail': tail, 'pivots': pivots}
 
 
@@ -227,12 +238,14 @@ def main():
     assert __debug__
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--h6', type=Path, help='actual cold UnionH6.py 2 stdout; last line must be its JSON')
+    p.add_argument('--grid', type=Path, help='optional actual cold KCheck.py stdout to avoid a second grid replay')
     a = p.parse_args()
     result = seconds(registry())
     if a.h6:
-        old, details = h6_original()
+        last = lambda path: json.loads(path.read_text().splitlines()[-1])
+        old, details = h6_original(last(a.grid) if a.grid else None)
         result['h6_original'] = details
-        result['h6_triples'] = h6_union(old, json.loads(a.h6.read_text().splitlines()[-1]))
+        result['h6_triples'] = h6_union(old, last(a.h6))
     print(json.dumps(result, sort_keys=True))
 
 
