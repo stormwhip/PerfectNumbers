@@ -1,4 +1,4 @@
-# Exact h6 anchor 2 / secondary exponent 40 excluded
+# Exact h6 anchor 2 / secondary exponents 40 and 42 excluded
 
 The [cold replay](Anchor2X40CRT.py) starts from the original exact five-row state and reconstructs the paid emitter projection in [HighAnchor2.py](HighAnchor2.py). The nonlinear, named-Euler, internal-linear, named-emitter and fresh-emitter alternatives are empty. Thus any remaining linear Euler base must be supplied by an ordinary emitter dividing one of two disjoint peeled cyclotomic blocks.
 
@@ -9,8 +9,16 @@ For each block and exact ordinary-emitter return vector, merge the projection's 
 | `Φ7` | 516 | 10,245 | 1,912,498 | 7 | 0 / 0 / 0 |
 | `Φ41` | 303 | 5,142 | 1,027,992 | 15 | 0 / 0 / 0 |
 
-The [receipt](Anchor2X40CRT.json) records all residual arrays explicitly. The guard permits 4,000,000 classes per block and 64 divisions per class; hitting a guard or finding a divisor is not accepted as closure. The separate h6 anchor 2 / exponent 42 branch remains open.
+The [receipt](Anchor2X40CRT.json) records all residual arrays explicitly. The guard permits 4,000,000 classes per block and 64 divisions per class; hitting a guard or finding a divisor is not accepted as closure. The same bounded scan also excludes the separate exact h6 anchor 2 / exponent 42 branch, with the [independent scope receipt](Anchor2X42CRT.json):
+
+| Peeled block (x42) | Merged return vectors | Exponent boxes | Lifted CRT classes | Exact divisions | Unresolved / matching / guarded |
+|---|---:|---:|---:|---:|---|
+| `Φ7` | 516 | 10,183 | 1,925,200 | 0 | 0 / 0 / 0 |
+| `Φ43` | 393 | 6,875 | 1,354,082 | 0 | 0 / 0 / 0 |
+
+Neither accepted original triple implies complete closure of anchor 2 or of `f=2,h=6`.
 
 ```text
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/A/Anchor2X40CRT.py --check
+python -I -S -B -X int_max_str_digits=0 Research/P19I00009/A/Anchor2X40CRT.py --x42 --check
 ```

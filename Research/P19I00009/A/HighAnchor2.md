@@ -1,6 +1,6 @@
 # Anchor 2, secondary exponents 40 and 42: paid emitter projection
 
-Both original triples remain **open**. The [integer replay](HighAnchor2.py) reconstructs the exact h6 rows and uses only authenticated named factors and the existing unramified return-price relaxation. No new factor was found by bounded trial and Pollard p−1 (`B1=150000`); no ECM was run.
+This projection alone does not close either original triple. Both are subsequently closed by the separate [grouped CRT replay](Anchor2X40CRT.md). The [integer replay](HighAnchor2.py) reconstructs the exact h6 rows and uses only authenticated named factors and the existing unramified return-price relaxation. No new factor was found by bounded trial and Pollard p−1 (`B1=150000`); no ECM was run.
 
 | Secondary exponent | Named owners | Nonlinear floor | Exterior paid Euler cap floor | Internal positions / named Euler / named emitter / free emitter | Block-emitter envelopes | Single-residue subwindows |
 |---|---:|---:|---:|---|---|---|
