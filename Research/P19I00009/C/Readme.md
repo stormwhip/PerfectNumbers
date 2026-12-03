@@ -29,12 +29,20 @@ All floors below are floors of certified lower bounds, independently recomputed 
 | 22 | 2359 | 2017 | 1971 |
 | 18 | 2301 | 1962 | 1931 |
 
-At h48 only exterior `q ∥ N` remains. The conservative exterior search leaves 241 ordered demand pairs `(v_T((q+1)/2),v_S((q+1)/2))` (not 241 candidates for `q`). The inclusive `v_S` intervals for `v_T=4,…,14` are `[43,47]`, `[34,47]`, `[26,47]`, `[18,47]`, `[9,47]`, `[1,42]`, `[0,33]`, `[0,25]`, `[0,17]`, `[0,9]`, and `[0,0]`, respectively. `q` does not divide the product of the three fixed sigma outputs. In the other four linear-only cells, both interior and exterior positions remain to be considered; the pricing result does not certify existence of any such prime. At h48 both nonlinear and all linear-interior alternatives also exclude a named Euler because named alternatives were included in the nonlinear-or-named column.
+At h48 only exterior `q ∥ N` remains. The initial conservative exterior search leaves 241 ordered demand pairs `(v_T((q+1)/2),v_S((q+1)/2))` (not 241 candidates for `q`). The inclusive `v_S` intervals for `v_T=4,…,14` are `[43,47]`, `[34,47]`, `[26,47]`, `[18,47]`, `[9,47]`, `[1,42]`, `[0,33]`, `[0,25]`, `[0,17]`, `[0,9]`, and `[0,0]`, respectively. `q` does not divide the product of the three fixed sigma outputs. In the other four linear-only cells, both interior and exterior positions remain to be considered; the pricing result does not certify existence of any such prime. At h48 both nonlinear and all linear-interior alternatives also exclude a named Euler because named alternatives were included in the nonlinear-or-named column.
 
 ```text
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/C/Profile.py
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/C/FixedEuler.py
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/C/Linear.py --check
+```
+
+## h48: exact exterior multiplier windows
+
+[Exterior48.py](Exterior48.py) tightens the exterior alternative to **204** demand pairs and proves **`10^349 < q < 10^512`**. For each `M=T^j S^v`, simultaneously impose the ordinary top-up mass of the known owners (none can be Euler), the solo lower bill proportional to `q/M²`, and the emitter-joint lower bill proportional to `2q²/(3 M Y)`. The last bill removes only the actual emitter's prior generic or named charge as in [the two-row lemma](../../Dec04Frontier2400/Root1930/LeadCells/Proof.md#L13). Solving these inequalities for `q` by floor and integer square root gives the exact inclusive upper endpoint for each window. The representation `q=2M m−1` requires `m` odd and coprime to `TS` because these are the *exact* return valuations; the endpoints are moved inward to the first and last such multiplier. Interior values are not factored or scanned and the 204 windows are still necessary domains, not 204 prime candidates. Use the following cold check, with `--windows` to emit all intervals.
+
+```text
+python -I -S -B -X int_max_str_digits=0 Research/P19I00009/C/Exterior48.py --check
 ```
 
 ## Producer searches (not new proof credit)
