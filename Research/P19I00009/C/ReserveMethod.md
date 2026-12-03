@@ -11,3 +11,11 @@ python -I -S -B -X int_max_str_digits=0 Research/P19I00009/C/Exterior48Reserve.p
 ```
 
 The optional `--cold-input` uses C++/GMP (WSL on Windows) and independently regenerates the priced and finite predecessor before comparing the full [reserve receipt](Exterior48ReserveReceipt.json). Without that flag the checker takes those existing independently checked packets as inputs. No whole-cell closure is asserted.
+
+## Finite scan after reserve
+
+[Exterior48ReserveFinite.py](Exterior48ReserveFinite.py) rebuilds those 30 windows and scans the 16 of width at most 2,000,000 with the existing [GMP kernel](Exterior48Windows.cpp). All 605,180 odd multipliers in the selected windows are covered; 73,710 pass the small-factor/valuation/exterior filters, 1,338 pass Fermat, and every Fermat pass fails the kernel's confined emitter search. No unresolved generator or unconfined candidate is counted as closed. The [exact receipt](Exterior48ReserveFiniteReceipt.json) leaves **14** pairs. This is disjoint from both the earlier 23 whole-window exclusions and the new 97 reserve exclusions.
+
+```text
+python3 -I -S -B -X int_max_str_digits=0 Research/P19I00009/C/Exterior48ReserveFinite.py --compare Research/P19I00009/C/Exterior48ReserveFiniteReceipt.json
+```
