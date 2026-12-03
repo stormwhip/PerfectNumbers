@@ -12,14 +12,14 @@ from Emitter78 import parity_floor
 import ManyTargets as V
 
 
-def compute():
+def compute(*, carrier=False):
     rows,targets,names=child(2,authenticated_state=True)
     X,out,D=E.state(rows); cap=R.B//X
     raw,worst,ordinary,_,gaps=V.cost(rows,targets,names,details=True)
     assert raw>R.B*worst and set(ordinary)==set(names)
     D0=D//prod(p**R.C.valuation(D,p) for p in names)
-    blocks=[gcd(part(p,d),D0) for p,e in rows.items() for d in divisors(e+1)[1:]]
-    blocks=[z for z in blocks if z>1]
+    carriers=[(p,d,z) for p,e in rows.items() for d in divisors(e+1)[1:] if (z:=gcd(part(p,d),D0))>1]
+    blocks=[z for _,_,z in carriers]
     assert prod(blocks)==D0 and all(gcd(z,w)==1 for j,z in enumerate(blocks) for w in blocks[j+1:])
     topups=[]
     for p in names:
@@ -31,7 +31,9 @@ def compute():
             if all(R.C.valuation(z,t)+R.C.valuation(out,t)<=h for t,h in rows.items()):
                 topups.append(uplift);break
     assert len(topups)==len(names)
-    U=R.B//(X*D*prod(topups)*prod(parity_floor(z) for z in blocks))
+    parity=[parity_floor(z) for z in blocks]
+    U=R.B//(X*D*prod(topups)*prod(parity))
+    if carrier:return targets,gaps,raw,X*D*prod(topups)*prod(parity),tuple(zip(carriers,parity))
     powers=[[p**e for e in range(g+1)] for p,g in zip(targets,gaps)]
     checked=0;survivors=[]
     for js in product(*(range(g+1) for g in gaps)):
