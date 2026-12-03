@@ -16,7 +16,7 @@ def run():
     return project(12,FACTORS)
 
 
-def project(e,factors):
+def project(e,factors,*,roles=False,carrier_role=False):
     assert __debug__
     parent,targets,hints,spectrum=prepare(); assert e in spectrum
     v=registry((H/f'Packets/H72V2Child{e}Primes.json',)); old=O.owner_registry()
@@ -28,8 +28,23 @@ def project(e,factors):
         assert all(D%p==0 and p not in fixed for p in factors)
         owners=tuple(sorted({p for p in (*hints,*factors) if D%p==0}))
         bounds=cost(fixed,targets,owners); assert bounds is not None
-        return dict(scope=[12,72,2,Q,e],closed=min(bounds)>R.B,
-                    factors=list(map(str,factors)),floors=[len(str(int(n)))-1 for n in bounds])
+        z=dict(scope=[12,72,2,Q,e],closed=min(bounds)>R.B,
+               factors=list(map(str,factors)),floors=[len(str(int(n)))-1 for n in bounds])
+        if roles:
+            assert bounds[0]>R.B
+            from H72V4Named import compute as named
+            from H72V4Free import compute as free
+            from H72V4Interior import compute as interior
+            state=fixed,targets,owners
+            a=named(state=state); b=free(state=state); c=interior(state=state)
+            z.update(named_exterior=a['linear_named_exterior_open'],free_count=len(b['free_open']),
+                     interior_count=c['interior_open'],interior_digest=c['windows_sha256'])
+            if carrier_role:
+                from H72V4Carrier import compute as carrier
+                d=carrier(state=state)
+                z['carrier']=[(item['block'][1],item['pairs'],item['coords']) for item in d['carrier']]
+                z['closed']=not (z['named_exterior'] or z['free_count'] or z['interior_count']) and d['exterior_carrier_closed']
+        return z
     finally:
         O.owner_registry=lambda:old
 
