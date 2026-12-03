@@ -1,0 +1,36 @@
+{
+  "scope": [
+    2,
+    719850697,
+    40
+  ],
+  "closed": true,
+  "reports": [
+    {
+      "index": 7,
+      "rough": 1000001,
+      "merged": 516,
+      "classes": 1912498,
+      "boxes": 10245,
+      "divisions": 7,
+      "unresolved": [],
+      "open": [],
+      "guarded": []
+    },
+    {
+      "index": 41,
+      "rough": 1000001,
+      "merged": 303,
+      "classes": 1027992,
+      "boxes": 5142,
+      "divisions": 15,
+      "unresolved": [],
+      "open": [],
+      "guarded": []
+    }
+  ],
+  "limits": {
+    "divisions_per_class": 64,
+    "classes_per_block": 4000000
+  }
+}

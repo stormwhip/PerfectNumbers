@@ -18,7 +18,7 @@ H={40:(3527,15485783,5410588823502006961),42:(173,)}
 
 def floor(q):return len(str(int(q)))-1
 
-def solve(x):
+def solve(x, windows=False):
     b,st=V._seed(seed(2,x),BASE); ar=V._arithmetic(st)
     X,out,D=ar.x,ar.sigma,ar.d; cap=b//X; ext=cap//D; rows=dict(st.exact)
     targets=(P,A,T.R.T,S); gaps=tuple(rows[p]-C.valuation(out,p) for p in targets)
@@ -67,6 +67,7 @@ def solve(x):
     vecs=[(v,prod(t**j for t,j in zip(targets,v))) for v in product(*(range(g+1) for g in gaps))]
     ret=sorted((M,v) for v,M in vecs); masses=[M for M,_ in ret]
     rn,rd=raw.numerator,raw.denominator
+    merged=[{} for _ in blocks]
     for v,M in vecs:
         q0=max(5,2*M-1); hi=b*M*M*rd//rn
         if q0>hi:continue
@@ -93,12 +94,14 @@ def solve(x):
                 pair[i]+=1
                 if i:
                     Z=blocks[i-1][1]
+                    if windows:merged[i-1][w]=min(q0,merged[i-1].get(w,q0))
                     if 2*q0*L>3*Z and u//q0//Z<L:short[i-1]+=1
-    return dict(x=x,gaps=gaps,named_owners=len(owners),named_topup_floor=floor(E),
+    result=dict(x=x,gaps=gaps,named_owners=len(owners),named_topup_floor=floor(E),
                 paid_ext_floor=floor(ext//E//pc), nonlinear_floor=floor(raw/discount),
                 blocks=[(k,floor(Z)) for k,Z in blocks],parity=prefix,coordinates=coordinates,
                 possible_internal_block_positions=interior,exterior_coordinates=external,named_emitter_envelopes=named,named_euler=named_euler,
                 emitter_pairs=pair,single_residue_windows=short)
+    return (result,targets,blocks,U[1:],merged) if windows else result
 
 if __name__=='__main__':
     for x in map(int,sys.argv[1:] or ('40','42')):print(json.dumps(solve(x)),flush=True)
