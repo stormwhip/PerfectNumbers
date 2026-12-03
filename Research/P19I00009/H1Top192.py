@@ -14,11 +14,17 @@ def run():
     assert prior['scope']==orig['scope']==[18,1] and 192 in orig['v3_open'] and F[S]==1 and S%4==1
     rows=[live for e,dead,live in prior['complements'] if e==192]
     assert rows==[[[59,[2]],[71,[2]],[73,[2]],[97,[2]]]]
-    ps=sieve(CAP); root=tree(ps); bans=set(orig['conditional_bans']); bprod=prod(bans)
-    base={**F,3:192}; _,_,D0=state(base); original=set(divisors(D0,root))
+    outrows=project(192,rows[0],orig['conditional_bans'])
+    return dict(scope=[18,1,192],rows=outrows,remaining=[r['prime'] for r in outrows if not r['cut']])
+
+
+def project(height,rows,absent):
+    ps=sieve(CAP); root=tree(ps); bans=set(absent); bprod=prod(bans)
+    base={**F,3:height}; _,_,D0=state(base); original=set(divisors(D0,root))
     outrows=[]
-    for q,hs in rows[0]:
-        e,=hs; assert D0%q
+    for q,hs in rows:
+        assert D0%q and len(hs)==len(set(hs)) and all(e>=2 and e%2==0 for e in hs)
+    for q,e in ((q,e) for q,hs in rows for e in hs):
         fixed={**base,q:e}; X,out,D=state(fixed)
         named=tuple(divisors(D,root)); val={p:R.C.valuation(D,p) for p in named}
         assert len(val)==len(named) and set(val).isdisjoint({*fixed,2,*bans}) and original<=val.keys()
@@ -65,7 +71,7 @@ def run():
             if not tab or unit*min(tab.values())>R.B:rejects.append(L); break
             v=unit*min(tab.values()); floors.append([L,len(str(v.numerator//v.denominator))-1,len(tab)])
         outrows.append(dict(prime=q,exponent=e,owners=len(cols),cut=rejects,floors=floors))
-    return dict(scope=[18,1,192],rows=outrows,remaining=[r['prime'] for r in outrows if not r['cut']])
+    return outrows
 
 
 if __name__=='__main__':
