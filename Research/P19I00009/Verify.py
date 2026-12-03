@@ -20,7 +20,7 @@ def run(script,*args,show=True):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--cold-baseline',action='store_true',help='recompute original h6 stock cover and historical first arithmetic (long)')
+    p.add_argument('--cold-baseline',action='store_true',help='replay inherited h6 stock coverage and historical firsts (long; see separate historical checks in G/Report.md)')
     p.add_argument('--cold-h48',action='store_true',help='recompute h48 side-cover (Linux/WSL g++ and GMP)')
     p.add_argument('--coverage',type=Path,help='optional JSON destination for the recomputed frontier')
     a=p.parse_args();assert __debug__
@@ -29,6 +29,8 @@ def main():
     second=G.seconds(G.registry()); baseline=json.loads((H/'G/SecondBaseline.json').read_bytes())
     assert json.loads(json.dumps(second,sort_keys=True))==baseline
     historical=json.loads((H/'BaselineH6.json').read_bytes())
+    historic_audit=json.loads((H/'G/H6Baseline.json').read_bytes())
+    assert historical['h6_triples']==historic_audit['h6_triples']
     triples={tuple(v) for v in historical['h6_triples']}
     if a.cold_baseline:
         historical_firsts=run(R/'Root1930/Replay.py','--verify-historical-firsts')
@@ -41,8 +43,8 @@ def main():
         assert set(G.h6_union(old,union))==triples
     anchors={int(k):set(v) for k,v in historical['v137_open'].items()}
     if a.cold_baseline:
-        # This independent verifier asserts these exact lists and checks the six grafts.
-        run(H/'G/Anchor137.py')
+        anchor_cold=json.loads(run(H/'G/Anchor137.py'))['by_secondary_height']
+        assert {b:r['remaining'] for b,r in anchor_cold.items()}==historical['v137_open']
     new=[]
     raw=run(H/'A/Replay.py').splitlines()
     replay=[json.loads(s) for s in raw[:-1]]
@@ -76,23 +78,48 @@ def main():
         anchors[b].remove(10)
         if not anchors[b]:triples.remove((16,187304926621,b))
         new.append({'scope':ten['scope'],'open':0,'verifier':'F/Slice10.py'})
+    six=json.loads(run(H/'D/ExteriorH6.py','--no-parity'))
+    assert six['scope']==[2,6,16,187304926621,16,137,6] and six['closed'] and not six['surv']
+    assert len(six['order_excluded'])==2 and anchors[16]=={6}
+    anchors[16].remove(6);triples.remove((16,187304926621,16))
+    new.append({'scope':[2,6,16,16,6],'open':0,'verifier':'D/ExteriorH6.py --no-parity',
+                'order_exclusions':len(six['order_excluded']),'exterior_windows_examined':six['remaining']})
+    for i,old_matches in [(4,794),(6,636)]:
+        h18=json.loads(run(H/'D/ExteriorH6.py','--ph',18,'--i',i,'--windows'))
+        assert h18==json.loads((H/f'D/ExteriorH18I{i}Receipt.json').read_bytes())
+        assert h18['scope']==[2,6,16,187304926621,18,137,i] and h18['closed']
+        assert h18['old']==old_matches and h18['remaining']==h18['internals']==0 and i in anchors[18]
+        anchors[18].remove(i)
+        if not anchors[18]:triples.remove((16,187304926621,18))
+        new.append({'scope':[2,6,16,18,i],'open':0,'verifier':'D/ExteriorH6.py --ph 18',
+                    'exterior_windows_eliminated':old_matches})
+    h22=json.loads(run(H/'A/Hybrid22.py'))
+    t22=tuple(h22['whole_original_triple']);assert t22==(22,47,16) and h22['closed'] and t22 in triples
+    triples.remove(t22)
+    new.append({'scope':[2,6,22,16],'open':0,'verifier':'A/Hybrid22.py'})
     if not triples:second['seconds'][2].remove(6)
     h48=json.loads((H/'C/Exterior48FiniteReceipt.json').read_bytes())
     h48_base=json.loads((H/'D/Exterior48ExtraOwner.json').read_bytes())
     ext={(j,v) for j,v,*_ in h48_base['windows']}
     cut=set(map(tuple,h48['kernel']['exclusions'])); left=set(map(tuple,h48['kernel']['residual']))
     assert len(ext)==h48_base['remaining'] and cut<=ext and left==ext-cut and len(left)==h48['kernel']['remaining']
+    reserve=json.loads((H/'C/Exterior48ReserveReceipt.json').read_bytes())['with_parity']
+    short=json.loads((H/'C/Exterior48ReserveFiniteReceipt.json').read_bytes())
+    kept={(j,v) for j,v,*_ in reserve['windows']}; narrow=set(map(tuple,short['residual']))
+    assert kept<=left and len(kept)==short['prior']==reserve['remaining']
+    assert kept-set(map(tuple,short['exclusions']))==narrow and len(narrow)==short['remaining']
     if a.cold_h48:
         run(H/'C/Linear.py','--check',48)
         assert json.loads(run(H/'C/Exterior48Finite.py','--extra-owner','--max-width',h48['max_width']))==h48['kernel']
+        run(H/'C/Exterior48ReserveFinite.py','--compare',H/'C/Exterior48ReserveFiniteReceipt.json')
     secs={f:hs for f,hs in second['seconds'].items() if hs}
     assert secs, 'closed-frontier acceptance requires final global ledger audit'
     coverage={'schema':'P19I00009Coverage1','base':BASE,'status':'OPEN','key':[19,30],
               'first_domain':second['first_domain'],'firsts_remaining':sorted(secs),'seconds_remaining':secs,
               'h6_triples_remaining':sorted(triples),'h6_anchor16_v137_remaining':{b:sorted(v) for b,v in anchors.items()},
               'new_exact_grafts':new,'cold_baseline':a.cold_baseline,
-              'f18_h48':{'exterior_linear_pairs_remaining':h48['kernel']['remaining'],
-                         'cold_replayed':a.cold_h48,'receipt':'C/Exterior48FiniteReceipt.json'}}
+              'f18_h48':{'exterior_linear_pairs_remaining':short['remaining'],
+                         'cold_replayed':a.cold_h48,'receipt':'C/Exterior48ReserveFiniteReceipt.json'}}
     out=json.dumps(coverage,sort_keys=True,indent=2)+'\n'
     if a.coverage:a.coverage.write_text(out,encoding='ascii')
     print(out,end='')

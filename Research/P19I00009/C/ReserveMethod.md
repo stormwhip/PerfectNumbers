@@ -12,6 +12,10 @@ python -I -S -B -X int_max_str_digits=0 Research/P19I00009/C/Exterior48Reserve.p
 
 The optional `--cold-input` uses C++/GMP (WSL on Windows) and independently regenerates the priced and finite predecessor before comparing the full [reserve receipt](Exterior48ReserveReceipt.json). Without that flag the checker takes those existing independently checked packets as inputs. No whole-cell closure is asserted.
 
+## Emitter confinement across all surviving windows
+
+[EmitterBlock48.py](EmitterBlock48.py) verifies `2(XD/Zsmall)q0² ≥ 3B` in all 30 reserve windows. An emitter exterior to the large block would have its entire input outside `XD/Zsmall` (named emitters were already excluded), so `N ≥ (XD/Zsmall)qW > 2(XD/Zsmall)q²/3`, a contradiction. Thus the emitter base belongs to the 686-digit peeled `Φ19(T)` block. It is `1 mod 38`, because 19 does not divide the block and its exact order for T is 19. This conditional strengthening does not remove a coordinate by itself.
+
 ## Finite scan after reserve
 
 [Exterior48ReserveFinite.py](Exterior48ReserveFinite.py) rebuilds those 30 windows and scans the 16 of width at most 2,000,000 with the existing [GMP kernel](Exterior48Windows.cpp). All 605,180 odd multipliers in the selected windows are covered; 73,710 pass the small-factor/valuation/exterior filters, 1,338 pass Fermat, and every Fermat pass fails the kernel's confined emitter search. No unresolved generator or unconfined candidate is counted as closed. The [exact receipt](Exterior48ReserveFiniteReceipt.json) leaves **14** pairs. This is disjoint from both the earlier 23 whole-window exclusions and the new 97 reserve exclusions.
