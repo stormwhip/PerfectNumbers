@@ -79,7 +79,7 @@ def large_cost(r,minimum):
 @cache
 def cached_bank():return H.bank()
 
-def run(K,qmin=10**8+1,scan=300000,trial=150000,near=False,euler_flow=(0,0),initial=None,actual_q=None,rawcap=None,prior=None,internal=False,omit_emitter=False,omit_large=False,exterior=False,satellite_flow=False,dynamic_tail=False):
+def run(K,qmin=10**8+1,scan=300000,trial=150000,near=False,euler_flow=(0,0),initial=None,actual_q=None,rawcap=None,prior=None,internal=False,omit_emitter=False,omit_large=False,exterior=False,satellite_flow=False,dynamic_tail=False,stratify=False):
     sys.path.insert(0,str(HERE.parents[1]/'HighBlocks'))
     need(__debug__ and 10**8<qmin and 3<=scan<Z.T,'scope')
     def eligible(r):return near and r%4==1 and gcd((r+1)//2,7*11*19)==1 and tuple(valuation(r+1,t) for t in (P,S))==euler_flow
@@ -155,6 +155,18 @@ def run(K,qmin=10**8+1,scan=300000,trial=150000,near=False,euler_flow=(0,0),init
     sys.path.insert(0,str(HERE))
     from Rebates import FAMILY as REBATES
     pri=tuple(r for r in range(3,scan+1,2) if Z.sieve[r] and r not in Z.fixed|Z.forbid)
+    if stratify:
+        need(exterior and not (near or omit_large or omit_emitter),'stratified scope')
+        # At h=2, g=1 whenever BOTH target cubics are nonzero. Such a
+        # regular base costs r²; at h>=4 nonexceptional cost >=r^(h/2)
+        # also gives >=r². Only exceptional bases or Φ3-return classes can
+        # use a cheaper future slot. Enumerate all such nonexceptional prime
+        # bases <=scan exactly, and overestimate their tail above scan.
+        from heapq import merge
+        from itertools import islice
+        cube_roots=[(t,u) for t in (P,S) for u in range(t) if (u*u+u+1)%t==0]
+        extra_cubic=sorted(set(islice(merge(*(range(scan+1+(u-scan-1)%t,scan+100000+1,t) for t,u in cube_roots)),2000)))
+        cheap_cubic=tuple(t for t in pri if t not in exc and ((t*t+t+1)%P==0 or (t*t+t+1)%S==0))+tuple(extra_cubic)
     pi=sorted(exc);tails=[F(1)]*(len(pi)+1)
     for n in reversed(range(len(pi))):tails[n]=tails[n+1]*F(pi[n],pi[n]-1)
     @cache
@@ -176,6 +188,14 @@ def run(K,qmin=10**8+1,scan=300000,trial=150000,near=False,euler_flow=(0,0),init
         # its finite end relax to consecutive integers starting at scan+1.
         xs=list(pri[pos:pos+k]);xs.extend(range(scan+1,scan+1+k-len(xs)))
         return F(prod(xs),prod(x-1 for x in xs))
+    @cache
+    def two_tier_envelope(pos,ind,k):
+        cc=cheap_cubic[pos:pos+k];need(len(cc)==k,'insufficient cubic envelope')
+        pc=F(1);upper=pc
+        for j in range(k+1):
+            upper=max(upper,pc*distinct_upper(ind,(k-j)//2))
+            if j<k:pc*=F(cc[j],cc[j]-1)
+        return upper
     @cache
     def cheap(first):
         return tuple(sorted(min(exc[t].values()) for t in pi[first:]))
@@ -263,6 +283,13 @@ def run(K,qmin=10**8+1,scan=300000,trial=150000,near=False,euler_flow=(0,0),init
                 k+=int(omit_emitter and not free)
                 first=bisect_left(pi,r)
                 rhs=ab*branch_tail*(distinct_upper(bisect_left(pri,r),k) if K>120 else F(r,r-1)**k)
+                if stratify and k:
+                    # j inexpensive cubic slots also pay at least r each;
+                    # each of the k-j leftover log-r units buys at most
+                    # floor((k-j)/2) regular slots. The two prime lists may
+                    # overlap only in this relaxing abundance envelope.
+                    upper=two_tier_envelope(bisect_left(cheap_cubic,r),bisect_left(pri,r),k)
+                    rhs=min(rhs,ab*branch_tail*upper)
                 if rhs*tails[first]<2:return False
                 # Only exceptions affordable on their cheapest actual exponent
                 # can occur. Include them all free in the upper envelope. This
@@ -318,6 +345,7 @@ if __name__=='__main__':
     p.add_argument('--omit-emitter',action='store_true',help='remove one small actual supplier input and all its outputs')
     p.add_argument('--omit-large',action='store_true',help='omit one large exterior supplier plus the Euler row from all satellite charges')
     p.add_argument('--exterior',action='store_true',help='consume separately proved Euler exteriority for the unpriced abundance tail')
+    p.add_argument('--stratify',action='store_true',help='use r² base floor except in the true cubic return/exception classes')
     p.add_argument('--dynamic-tail',action='store_true',help='account named ordinary bases at their own abundance and deduct their bare size from the tail count')
     p.add_argument('--satellite-flow',action='store_true',help='enforce common children over every individually affordable ordinary satellite height')
-    a=p.parse_args();print('PASS net',run(a.K,a.minimum,a.scan,a.trial,a.near_origin,tuple(a.flow),prior=a.prior,internal=a.internal,omit_emitter=a.omit_emitter,omit_large=a.omit_large,exterior=a.exterior,satellite_flow=a.satellite_flow,dynamic_tail=a.dynamic_tail))
+    a=p.parse_args();print('PASS net',run(a.K,a.minimum,a.scan,a.trial,a.near_origin,tuple(a.flow),prior=a.prior,internal=a.internal,omit_emitter=a.omit_emitter,omit_large=a.omit_large,exterior=a.exterior,satellite_flow=a.satellite_flow,dynamic_tail=a.dynamic_tail,stratify=a.stratify))

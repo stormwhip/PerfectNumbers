@@ -1,0 +1,4483 @@
+{
+ "q": 518,
+ "direct": [
+  [
+   110,
+   101
+  ],
+  [
+   111,
+   101
+  ],
+  [
+   112,
+   100
+  ],
+  [
+   112,
+   101
+  ],
+  [
+   113,
+   100
+  ],
+  [
+   113,
+   101
+  ],
+  [
+   114,
+   100
+  ],
+  [
+   114,
+   101
+  ],
+  [
+   115,
+   99
+  ],
+  [
+   115,
+   100
+  ],
+  [
+   115,
+   101
+  ],
+  [
+   116,
+   99
+  ],
+  [
+   116,
+   100
+  ],
+  [
+   116,
+   101
+  ],
+  [
+   117,
+   98
+  ],
+  [
+   117,
+   99
+  ],
+  [
+   117,
+   100
+  ],
+  [
+   118,
+   98
+  ],
+  [
+   118,
+   99
+  ],
+  [
+   118,
+   100
+  ],
+  [
+   119,
+   97
+  ],
+  [
+   119,
+   98
+  ],
+  [
+   119,
+   99
+  ],
+  [
+   119,
+   100
+  ],
+  [
+   120,
+   97
+  ],
+  [
+   120,
+   98
+  ],
+  [
+   120,
+   99
+  ],
+  [
+   121,
+   97
+  ],
+  [
+   121,
+   98
+  ],
+  [
+   121,
+   99
+  ],
+  [
+   122,
+   96
+  ],
+  [
+   122,
+   97
+  ],
+  [
+   122,
+   98
+  ],
+  [
+   123,
+   96
+  ],
+  [
+   123,
+   97
+  ],
+  [
+   123,
+   98
+  ],
+  [
+   124,
+   95
+  ],
+  [
+   124,
+   96
+  ],
+  [
+   124,
+   97
+  ],
+  [
+   125,
+   95
+  ],
+  [
+   125,
+   96
+  ],
+  [
+   125,
+   97
+  ],
+  [
+   126,
+   94
+  ],
+  [
+   126,
+   95
+  ],
+  [
+   126,
+   96
+  ],
+  [
+   126,
+   97
+  ],
+  [
+   127,
+   94
+  ],
+  [
+   127,
+   95
+  ],
+  [
+   127,
+   96
+  ],
+  [
+   128,
+   94
+  ],
+  [
+   128,
+   95
+  ],
+  [
+   128,
+   96
+  ],
+  [
+   129,
+   93
+  ],
+  [
+   129,
+   94
+  ],
+  [
+   129,
+   95
+  ],
+  [
+   130,
+   93
+  ],
+  [
+   130,
+   94
+  ],
+  [
+   130,
+   95
+  ],
+  [
+   131,
+   92
+  ],
+  [
+   131,
+   93
+  ],
+  [
+   131,
+   94
+  ],
+  [
+   132,
+   92
+  ],
+  [
+   132,
+   93
+  ],
+  [
+   132,
+   94
+  ],
+  [
+   133,
+   92
+  ],
+  [
+   133,
+   93
+  ],
+  [
+   133,
+   94
+  ],
+  [
+   134,
+   91
+  ],
+  [
+   134,
+   92
+  ],
+  [
+   134,
+   93
+  ],
+  [
+   135,
+   91
+  ],
+  [
+   135,
+   92
+  ],
+  [
+   135,
+   93
+  ],
+  [
+   136,
+   90
+  ],
+  [
+   136,
+   91
+  ],
+  [
+   136,
+   92
+  ],
+  [
+   137,
+   90
+  ],
+  [
+   137,
+   91
+  ],
+  [
+   137,
+   92
+  ],
+  [
+   138,
+   89
+  ],
+  [
+   138,
+   90
+  ],
+  [
+   138,
+   91
+  ],
+  [
+   138,
+   92
+  ],
+  [
+   139,
+   89
+  ],
+  [
+   139,
+   90
+  ],
+  [
+   139,
+   91
+  ],
+  [
+   140,
+   89
+  ],
+  [
+   140,
+   90
+  ],
+  [
+   140,
+   91
+  ],
+  [
+   141,
+   88
+  ],
+  [
+   141,
+   89
+  ],
+  [
+   141,
+   90
+  ],
+  [
+   142,
+   88
+  ],
+  [
+   142,
+   89
+  ],
+  [
+   142,
+   90
+  ],
+  [
+   143,
+   87
+  ],
+  [
+   143,
+   88
+  ],
+  [
+   143,
+   89
+  ],
+  [
+   144,
+   87
+  ],
+  [
+   144,
+   88
+  ],
+  [
+   144,
+   89
+  ],
+  [
+   145,
+   86
+  ],
+  [
+   145,
+   87
+  ],
+  [
+   145,
+   88
+  ],
+  [
+   145,
+   89
+  ],
+  [
+   146,
+   86
+  ],
+  [
+   146,
+   87
+  ],
+  [
+   146,
+   88
+  ],
+  [
+   147,
+   86
+  ],
+  [
+   147,
+   87
+  ],
+  [
+   147,
+   88
+  ],
+  [
+   148,
+   85
+  ],
+  [
+   148,
+   86
+  ],
+  [
+   148,
+   87
+  ],
+  [
+   149,
+   85
+  ],
+  [
+   149,
+   86
+  ],
+  [
+   149,
+   87
+  ],
+  [
+   150,
+   84
+  ],
+  [
+   150,
+   85
+  ],
+  [
+   150,
+   86
+  ],
+  [
+   151,
+   84
+  ],
+  [
+   151,
+   85
+  ],
+  [
+   151,
+   86
+  ],
+  [
+   152,
+   83
+  ],
+  [
+   152,
+   84
+  ],
+  [
+   152,
+   85
+  ],
+  [
+   152,
+   86
+  ],
+  [
+   153,
+   83
+  ],
+  [
+   153,
+   84
+  ],
+  [
+   153,
+   85
+  ],
+  [
+   154,
+   83
+  ],
+  [
+   154,
+   84
+  ],
+  [
+   154,
+   85
+  ],
+  [
+   155,
+   82
+  ],
+  [
+   155,
+   83
+  ],
+  [
+   155,
+   84
+  ],
+  [
+   156,
+   82
+  ],
+  [
+   156,
+   83
+  ],
+  [
+   156,
+   84
+  ],
+  [
+   157,
+   81
+  ],
+  [
+   157,
+   82
+  ],
+  [
+   157,
+   83
+  ],
+  [
+   158,
+   81
+  ],
+  [
+   158,
+   82
+  ],
+  [
+   158,
+   83
+  ],
+  [
+   159,
+   80
+  ],
+  [
+   159,
+   81
+  ],
+  [
+   159,
+   82
+  ],
+  [
+   159,
+   83
+  ],
+  [
+   160,
+   80
+  ],
+  [
+   160,
+   81
+  ],
+  [
+   160,
+   82
+  ],
+  [
+   161,
+   80
+  ],
+  [
+   161,
+   81
+  ],
+  [
+   161,
+   82
+  ],
+  [
+   162,
+   79
+  ],
+  [
+   162,
+   80
+  ],
+  [
+   162,
+   81
+  ],
+  [
+   163,
+   79
+  ],
+  [
+   163,
+   80
+  ],
+  [
+   163,
+   81
+  ],
+  [
+   164,
+   78
+  ],
+  [
+   164,
+   79
+  ],
+  [
+   164,
+   80
+  ],
+  [
+   165,
+   78
+  ],
+  [
+   165,
+   79
+  ],
+  [
+   165,
+   80
+  ],
+  [
+   166,
+   77
+  ],
+  [
+   166,
+   78
+  ],
+  [
+   166,
+   79
+  ],
+  [
+   166,
+   80
+  ],
+  [
+   167,
+   77
+  ],
+  [
+   167,
+   78
+  ],
+  [
+   167,
+   79
+  ],
+  [
+   168,
+   77
+  ],
+  [
+   168,
+   78
+  ],
+  [
+   168,
+   79
+  ],
+  [
+   169,
+   76
+  ],
+  [
+   169,
+   77
+  ],
+  [
+   169,
+   78
+  ],
+  [
+   170,
+   76
+  ],
+  [
+   170,
+   77
+  ],
+  [
+   170,
+   78
+  ],
+  [
+   171,
+   75
+  ],
+  [
+   171,
+   76
+  ],
+  [
+   171,
+   77
+  ],
+  [
+   172,
+   75
+  ],
+  [
+   172,
+   76
+  ],
+  [
+   172,
+   77
+  ],
+  [
+   173,
+   75
+  ],
+  [
+   173,
+   76
+  ],
+  [
+   173,
+   77
+  ],
+  [
+   174,
+   74
+  ],
+  [
+   174,
+   75
+  ],
+  [
+   174,
+   76
+  ],
+  [
+   175,
+   74
+  ],
+  [
+   175,
+   75
+  ],
+  [
+   175,
+   76
+  ],
+  [
+   176,
+   73
+  ],
+  [
+   176,
+   74
+  ],
+  [
+   176,
+   75
+  ],
+  [
+   177,
+   73
+  ],
+  [
+   177,
+   74
+  ],
+  [
+   177,
+   75
+  ],
+  [
+   178,
+   72
+  ],
+  [
+   178,
+   73
+  ],
+  [
+   178,
+   74
+  ],
+  [
+   178,
+   75
+  ],
+  [
+   179,
+   72
+  ],
+  [
+   179,
+   73
+  ],
+  [
+   179,
+   74
+  ],
+  [
+   180,
+   72
+  ],
+  [
+   180,
+   73
+  ],
+  [
+   180,
+   74
+  ],
+  [
+   181,
+   71
+  ],
+  [
+   181,
+   72
+  ],
+  [
+   181,
+   73
+  ],
+  [
+   182,
+   71
+  ],
+  [
+   182,
+   72
+  ],
+  [
+   182,
+   73
+  ],
+  [
+   183,
+   70
+  ],
+  [
+   183,
+   71
+  ],
+  [
+   183,
+   72
+  ],
+  [
+   184,
+   70
+  ],
+  [
+   184,
+   71
+  ],
+  [
+   184,
+   72
+  ],
+  [
+   185,
+   69
+  ],
+  [
+   185,
+   70
+  ],
+  [
+   185,
+   71
+  ],
+  [
+   185,
+   72
+  ],
+  [
+   186,
+   69
+  ],
+  [
+   186,
+   70
+  ],
+  [
+   186,
+   71
+  ],
+  [
+   187,
+   69
+  ],
+  [
+   187,
+   70
+  ],
+  [
+   187,
+   71
+  ],
+  [
+   188,
+   68
+  ],
+  [
+   188,
+   69
+  ],
+  [
+   188,
+   70
+  ],
+  [
+   189,
+   68
+  ],
+  [
+   189,
+   69
+  ],
+  [
+   189,
+   70
+  ],
+  [
+   190,
+   67
+  ],
+  [
+   190,
+   68
+  ],
+  [
+   190,
+   69
+  ],
+  [
+   191,
+   67
+  ],
+  [
+   191,
+   68
+  ],
+  [
+   191,
+   69
+  ],
+  [
+   192,
+   66
+  ],
+  [
+   192,
+   67
+  ],
+  [
+   192,
+   68
+  ],
+  [
+   192,
+   69
+  ],
+  [
+   193,
+   66
+  ],
+  [
+   193,
+   67
+  ],
+  [
+   193,
+   68
+  ],
+  [
+   194,
+   66
+  ],
+  [
+   194,
+   67
+  ],
+  [
+   194,
+   68
+  ],
+  [
+   195,
+   65
+  ],
+  [
+   195,
+   66
+  ],
+  [
+   195,
+   67
+  ],
+  [
+   196,
+   65
+  ],
+  [
+   196,
+   66
+  ],
+  [
+   196,
+   67
+  ],
+  [
+   197,
+   64
+  ],
+  [
+   197,
+   65
+  ],
+  [
+   197,
+   66
+  ],
+  [
+   198,
+   64
+  ],
+  [
+   198,
+   65
+  ],
+  [
+   198,
+   66
+  ],
+  [
+   199,
+   63
+  ],
+  [
+   199,
+   64
+  ],
+  [
+   199,
+   65
+  ],
+  [
+   199,
+   66
+  ],
+  [
+   200,
+   63
+  ],
+  [
+   200,
+   64
+  ],
+  [
+   200,
+   65
+  ],
+  [
+   201,
+   63
+  ],
+  [
+   201,
+   64
+  ],
+  [
+   201,
+   65
+  ],
+  [
+   202,
+   62
+  ],
+  [
+   202,
+   63
+  ],
+  [
+   202,
+   64
+  ],
+  [
+   203,
+   62
+  ],
+  [
+   203,
+   63
+  ],
+  [
+   203,
+   64
+  ],
+  [
+   204,
+   61
+  ],
+  [
+   204,
+   62
+  ],
+  [
+   204,
+   63
+  ],
+  [
+   205,
+   61
+  ],
+  [
+   205,
+   62
+  ],
+  [
+   205,
+   63
+  ],
+  [
+   206,
+   60
+  ],
+  [
+   206,
+   61
+  ],
+  [
+   206,
+   62
+  ],
+  [
+   206,
+   63
+  ],
+  [
+   207,
+   60
+  ],
+  [
+   207,
+   61
+  ],
+  [
+   207,
+   62
+  ],
+  [
+   208,
+   60
+  ],
+  [
+   208,
+   61
+  ],
+  [
+   208,
+   62
+  ],
+  [
+   209,
+   59
+  ],
+  [
+   209,
+   60
+  ],
+  [
+   209,
+   61
+  ],
+  [
+   210,
+   59
+  ],
+  [
+   210,
+   60
+  ],
+  [
+   210,
+   61
+  ],
+  [
+   211,
+   58
+  ],
+  [
+   211,
+   59
+  ],
+  [
+   211,
+   60
+  ],
+  [
+   212,
+   58
+  ],
+  [
+   212,
+   59
+  ],
+  [
+   212,
+   60
+  ],
+  [
+   213,
+   58
+  ],
+  [
+   213,
+   59
+  ],
+  [
+   213,
+   60
+  ],
+  [
+   214,
+   57
+  ],
+  [
+   214,
+   58
+  ],
+  [
+   214,
+   59
+  ],
+  [
+   215,
+   57
+  ],
+  [
+   215,
+   58
+  ],
+  [
+   215,
+   59
+  ],
+  [
+   216,
+   56
+  ],
+  [
+   216,
+   57
+  ],
+  [
+   216,
+   58
+  ],
+  [
+   217,
+   56
+  ],
+  [
+   217,
+   57
+  ],
+  [
+   217,
+   58
+  ],
+  [
+   218,
+   55
+  ],
+  [
+   218,
+   56
+  ],
+  [
+   218,
+   57
+  ],
+  [
+   218,
+   58
+  ],
+  [
+   219,
+   55
+  ],
+  [
+   219,
+   56
+  ],
+  [
+   219,
+   57
+  ],
+  [
+   220,
+   55
+  ],
+  [
+   220,
+   56
+  ],
+  [
+   220,
+   57
+  ],
+  [
+   221,
+   54
+  ],
+  [
+   221,
+   55
+  ],
+  [
+   221,
+   56
+  ],
+  [
+   222,
+   54
+  ],
+  [
+   222,
+   55
+  ],
+  [
+   222,
+   56
+  ],
+  [
+   223,
+   53
+  ],
+  [
+   223,
+   54
+  ],
+  [
+   223,
+   55
+  ],
+  [
+   224,
+   53
+  ],
+  [
+   224,
+   54
+  ],
+  [
+   224,
+   55
+  ],
+  [
+   225,
+   52
+  ],
+  [
+   225,
+   53
+  ],
+  [
+   225,
+   54
+  ],
+  [
+   225,
+   55
+  ],
+  [
+   226,
+   52
+  ],
+  [
+   226,
+   53
+  ],
+  [
+   226,
+   54
+  ],
+  [
+   227,
+   52
+  ],
+  [
+   227,
+   53
+  ],
+  [
+   227,
+   54
+  ],
+  [
+   228,
+   51
+  ],
+  [
+   228,
+   52
+  ],
+  [
+   228,
+   53
+  ],
+  [
+   229,
+   51
+  ],
+  [
+   229,
+   52
+  ],
+  [
+   229,
+   53
+  ],
+  [
+   230,
+   50
+  ],
+  [
+   230,
+   51
+  ],
+  [
+   230,
+   52
+  ],
+  [
+   231,
+   50
+  ],
+  [
+   231,
+   51
+  ],
+  [
+   231,
+   52
+  ],
+  [
+   232,
+   49
+  ],
+  [
+   232,
+   50
+  ],
+  [
+   232,
+   51
+  ],
+  [
+   232,
+   52
+  ],
+  [
+   233,
+   49
+  ],
+  [
+   233,
+   50
+  ],
+  [
+   233,
+   51
+  ],
+  [
+   234,
+   49
+  ],
+  [
+   234,
+   50
+  ],
+  [
+   234,
+   51
+  ],
+  [
+   235,
+   48
+  ],
+  [
+   235,
+   49
+  ],
+  [
+   235,
+   50
+  ],
+  [
+   236,
+   48
+  ],
+  [
+   236,
+   49
+  ],
+  [
+   236,
+   50
+  ],
+  [
+   237,
+   47
+  ],
+  [
+   237,
+   48
+  ],
+  [
+   237,
+   49
+  ],
+  [
+   238,
+   47
+  ],
+  [
+   238,
+   48
+  ],
+  [
+   238,
+   49
+  ],
+  [
+   239,
+   46
+  ],
+  [
+   239,
+   47
+  ],
+  [
+   239,
+   48
+  ],
+  [
+   239,
+   49
+  ],
+  [
+   240,
+   46
+  ],
+  [
+   240,
+   47
+  ],
+  [
+   240,
+   48
+  ],
+  [
+   241,
+   46
+  ],
+  [
+   241,
+   47
+  ],
+  [
+   241,
+   48
+  ],
+  [
+   242,
+   45
+  ],
+  [
+   242,
+   46
+  ],
+  [
+   242,
+   47
+  ],
+  [
+   243,
+   45
+  ],
+  [
+   243,
+   46
+  ],
+  [
+   243,
+   47
+  ],
+  [
+   244,
+   44
+  ],
+  [
+   244,
+   45
+  ],
+  [
+   244,
+   46
+  ],
+  [
+   245,
+   44
+  ],
+  [
+   245,
+   45
+  ],
+  [
+   245,
+   46
+  ],
+  [
+   246,
+   43
+  ],
+  [
+   246,
+   44
+  ],
+  [
+   246,
+   45
+  ],
+  [
+   246,
+   46
+  ],
+  [
+   247,
+   43
+  ],
+  [
+   247,
+   44
+  ],
+  [
+   247,
+   45
+  ],
+  [
+   248,
+   43
+  ],
+  [
+   248,
+   44
+  ],
+  [
+   248,
+   45
+  ],
+  [
+   249,
+   42
+  ],
+  [
+   249,
+   43
+  ],
+  [
+   249,
+   44
+  ],
+  [
+   250,
+   42
+  ],
+  [
+   250,
+   43
+  ],
+  [
+   250,
+   44
+  ],
+  [
+   251,
+   41
+  ],
+  [
+   251,
+   42
+  ],
+  [
+   251,
+   43
+  ],
+  [
+   252,
+   41
+  ],
+  [
+   252,
+   42
+  ],
+  [
+   252,
+   43
+  ],
+  [
+   253,
+   41
+  ],
+  [
+   253,
+   42
+  ],
+  [
+   253,
+   43
+  ],
+  [
+   254,
+   40
+  ],
+  [
+   254,
+   41
+  ],
+  [
+   254,
+   42
+  ],
+  [
+   255,
+   40
+  ],
+  [
+   255,
+   41
+  ],
+  [
+   255,
+   42
+  ],
+  [
+   256,
+   39
+  ],
+  [
+   256,
+   40
+  ],
+  [
+   256,
+   41
+  ],
+  [
+   257,
+   39
+  ],
+  [
+   257,
+   40
+  ],
+  [
+   257,
+   41
+  ],
+  [
+   258,
+   38
+  ],
+  [
+   258,
+   39
+  ],
+  [
+   258,
+   40
+  ],
+  [
+   258,
+   41
+  ],
+  [
+   259,
+   38
+  ],
+  [
+   259,
+   39
+  ],
+  [
+   259,
+   40
+  ],
+  [
+   260,
+   38
+  ],
+  [
+   260,
+   39
+  ],
+  [
+   260,
+   40
+  ],
+  [
+   261,
+   37
+  ],
+  [
+   261,
+   38
+  ],
+  [
+   261,
+   39
+  ],
+  [
+   262,
+   37
+  ],
+  [
+   262,
+   38
+  ],
+  [
+   262,
+   39
+  ],
+  [
+   263,
+   36
+  ],
+  [
+   263,
+   37
+  ],
+  [
+   263,
+   38
+  ],
+  [
+   264,
+   36
+  ],
+  [
+   264,
+   37
+  ],
+  [
+   264,
+   38
+  ],
+  [
+   265,
+   35
+  ],
+  [
+   265,
+   36
+  ],
+  [
+   265,
+   37
+  ],
+  [
+   265,
+   38
+  ],
+  [
+   266,
+   35
+  ],
+  [
+   266,
+   36
+  ],
+  [
+   266,
+   37
+  ],
+  [
+   267,
+   35
+  ],
+  [
+   267,
+   36
+  ],
+  [
+   267,
+   37
+  ],
+  [
+   268,
+   34
+  ],
+  [
+   268,
+   35
+  ],
+  [
+   268,
+   36
+  ]
+ ],
+ "rows": [
+  {
+   "ij": [
+    106,
+    101
+   ],
+   "kmax": 158036,
+   "status": "excluded",
+   "fermat_survivors": 91
+  },
+  {
+   "ij": [
+    107,
+    101
+   ],
+   "kmax": 5097,
+   "status": "excluded",
+   "fermat_survivors": 2
+  },
+  {
+   "ij": [
+    108,
+    100
+   ],
+   "kmax": 531009,
+   "status": "excluded",
+   "fermat_survivors": 268
+  },
+  {
+   "ij": [
+    108,
+    101
+   ],
+   "kmax": 164,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    109,
+    100
+   ],
+   "kmax": 17129,
+   "status": "excluded",
+   "fermat_survivors": 6
+  },
+  {
+   "ij": [
+    109,
+    101
+   ],
+   "kmax": 5,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    110,
+    100
+   ],
+   "kmax": 552,
+   "status": "excluded",
+   "fermat_survivors": 1
+  },
+  {
+   "ij": [
+    111,
+    99
+   ],
+   "kmax": 57555,
+   "status": "excluded",
+   "fermat_survivors": 37
+  },
+  {
+   "ij": [
+    111,
+    100
+   ],
+   "kmax": 17,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    112,
+    99
+   ],
+   "kmax": 1856,
+   "status": "excluded",
+   "fermat_survivors": 1
+  },
+  {
+   "ij": [
+    113,
+    98
+   ],
+   "kmax": 193388,
+   "status": "excluded",
+   "fermat_survivors": 125
+  },
+  {
+   "ij": [
+    113,
+    99
+   ],
+   "kmax": 59,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    114,
+    98
+   ],
+   "kmax": 6238,
+   "status": "excluded",
+   "fermat_survivors": 2
+  },
+  {
+   "ij": [
+    114,
+    99
+   ],
+   "kmax": 1,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    115,
+    97
+   ],
+   "kmax": 649792,
+   "status": "excluded",
+   "fermat_survivors": 404
+  },
+  {
+   "ij": [
+    115,
+    98
+   ],
+   "kmax": 201,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    116,
+    97
+   ],
+   "kmax": 20961,
+   "status": "excluded",
+   "fermat_survivors": 7
+  },
+  {
+   "ij": [
+    116,
+    98
+   ],
+   "kmax": 6,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    117,
+    97
+   ],
+   "kmax": 676,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    118,
+    96
+   ],
+   "kmax": 70430,
+   "status": "excluded",
+   "fermat_survivors": 38
+  },
+  {
+   "ij": [
+    118,
+    97
+   ],
+   "kmax": 21,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    119,
+    96
+   ],
+   "kmax": 2271,
+   "status": "excluded",
+   "fermat_survivors": 1
+  },
+  {
+   "ij": [
+    120,
+    95
+   ],
+   "kmax": 236647,
+   "status": "excluded",
+   "fermat_survivors": 131
+  },
+  {
+   "ij": [
+    120,
+    96
+   ],
+   "kmax": 73,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    121,
+    95
+   ],
+   "kmax": 7633,
+   "status": "excluded",
+   "fermat_survivors": 4
+  },
+  {
+   "ij": [
+    121,
+    96
+   ],
+   "kmax": 2,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    122,
+    94
+   ],
+   "kmax": 795146,
+   "status": "excluded",
+   "fermat_survivors": 459
+  },
+  {
+   "ij": [
+    122,
+    95
+   ],
+   "kmax": 246,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    123,
+    94
+   ],
+   "kmax": 25649,
+   "status": "excluded",
+   "fermat_survivors": 16
+  },
+  {
+   "ij": [
+    123,
+    95
+   ],
+   "kmax": 7,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    124,
+    94
+   ],
+   "kmax": 827,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    125,
+    93
+   ],
+   "kmax": 86184,
+   "status": "excluded",
+   "fermat_survivors": 36
+  },
+  {
+   "ij": [
+    125,
+    94
+   ],
+   "kmax": 26,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    126,
+    93
+   ],
+   "kmax": 2780,
+   "status": "excluded",
+   "fermat_survivors": 6
+  },
+  {
+   "ij": [
+    127,
+    92
+   ],
+   "kmax": 289584,
+   "status": "excluded",
+   "fermat_survivors": 186
+  },
+  {
+   "ij": [
+    127,
+    93
+   ],
+   "kmax": 89,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    128,
+    92
+   ],
+   "kmax": 9341,
+   "status": "excluded",
+   "fermat_survivors": 4
+  },
+  {
+   "ij": [
+    128,
+    93
+   ],
+   "kmax": 2,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    129,
+    91
+   ],
+   "kmax": 973014,
+   "status": "excluded",
+   "fermat_survivors": 613
+  },
+  {
+   "ij": [
+    129,
+    92
+   ],
+   "kmax": 301,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    130,
+    91
+   ],
+   "kmax": 31387,
+   "status": "excluded",
+   "fermat_survivors": 23
+  },
+  {
+   "ij": [
+    130,
+    92
+   ],
+   "kmax": 9,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    131,
+    91
+   ],
+   "kmax": 1012,
+   "status": "excluded",
+   "fermat_survivors": 1
+  },
+  {
+   "ij": [
+    132,
+    90
+   ],
+   "kmax": 105463,
+   "status": "excluded",
+   "fermat_survivors": 63
+  },
+  {
+   "ij": [
+    132,
+    91
+   ],
+   "kmax": 32,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    133,
+    90
+   ],
+   "kmax": 3402,
+   "status": "excluded",
+   "fermat_survivors": 1
+  },
+  {
+   "ij": [
+    133,
+    91
+   ],
+   "kmax": 1,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    134,
+    89
+   ],
+   "kmax": 354361,
+   "status": "excluded",
+   "fermat_survivors": 220
+  },
+  {
+   "ij": [
+    134,
+    90
+   ],
+   "kmax": 109,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    135,
+    89
+   ],
+   "kmax": 11431,
+   "status": "excluded",
+   "fermat_survivors": 10
+  },
+  {
+   "ij": [
+    135,
+    90
+   ],
+   "kmax": 3,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    136,
+    89
+   ],
+   "kmax": 368,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    137,
+    88
+   ],
+   "kmax": 38408,
+   "status": "excluded",
+   "fermat_survivors": 20
+  },
+  {
+   "ij": [
+    137,
+    89
+   ],
+   "kmax": 11,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    138,
+    88
+   ],
+   "kmax": 1238,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    139,
+    87
+   ],
+   "kmax": 129054,
+   "status": "excluded",
+   "fermat_survivors": 76
+  },
+  {
+   "ij": [
+    139,
+    88
+   ],
+   "kmax": 39,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    140,
+    87
+   ],
+   "kmax": 4163,
+   "status": "excluded",
+   "fermat_survivors": 3
+  },
+  {
+   "ij": [
+    140,
+    88
+   ],
+   "kmax": 1,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    141,
+    86
+   ],
+   "kmax": 433629,
+   "status": "excluded",
+   "fermat_survivors": 239
+  },
+  {
+   "ij": [
+    141,
+    87
+   ],
+   "kmax": 134,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    142,
+    86
+   ],
+   "kmax": 13988,
+   "status": "excluded",
+   "fermat_survivors": 12
+  },
+  {
+   "ij": [
+    142,
+    87
+   ],
+   "kmax": 4,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    143,
+    86
+   ],
+   "kmax": 451,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    144,
+    85
+   ],
+   "kmax": 47000,
+   "status": "excluded",
+   "fermat_survivors": 31
+  },
+  {
+   "ij": [
+    144,
+    86
+   ],
+   "kmax": 14,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    145,
+    85
+   ],
+   "kmax": 1516,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    146,
+    84
+   ],
+   "kmax": 157923,
+   "status": "excluded",
+   "fermat_survivors": 85
+  },
+  {
+   "ij": [
+    146,
+    85
+   ],
+   "kmax": 48,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    147,
+    84
+   ],
+   "kmax": 5094,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    147,
+    85
+   ],
+   "kmax": 1,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    148,
+    83
+   ],
+   "kmax": 530629,
+   "status": "excluded",
+   "fermat_survivors": 304
+  },
+  {
+   "ij": [
+    148,
+    84
+   ],
+   "kmax": 164,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    149,
+    83
+   ],
+   "kmax": 17117,
+   "status": "excluded",
+   "fermat_survivors": 9
+  },
+  {
+   "ij": [
+    149,
+    84
+   ],
+   "kmax": 5,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    150,
+    83
+   ],
+   "kmax": 552,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    151,
+    82
+   ],
+   "kmax": 57514,
+   "status": "excluded",
+   "fermat_survivors": 42
+  },
+  {
+   "ij": [
+    151,
+    83
+   ],
+   "kmax": 17,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    152,
+    82
+   ],
+   "kmax": 1855,
+   "status": "excluded",
+   "fermat_survivors": 1
+  },
+  {
+   "ij": [
+    153,
+    81
+   ],
+   "kmax": 193249,
+   "status": "excluded",
+   "fermat_survivors": 123
+  },
+  {
+   "ij": [
+    153,
+    82
+   ],
+   "kmax": 59,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    154,
+    81
+   ],
+   "kmax": 6233,
+   "status": "excluded",
+   "fermat_survivors": 6
+  },
+  {
+   "ij": [
+    154,
+    82
+   ],
+   "kmax": 1,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    155,
+    80
+   ],
+   "kmax": 649327,
+   "status": "excluded",
+   "fermat_survivors": 352
+  },
+  {
+   "ij": [
+    155,
+    81
+   ],
+   "kmax": 201,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    156,
+    80
+   ],
+   "kmax": 20946,
+   "status": "excluded",
+   "fermat_survivors": 17
+  },
+  {
+   "ij": [
+    156,
+    81
+   ],
+   "kmax": 6,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    157,
+    80
+   ],
+   "kmax": 675,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    158,
+    79
+   ],
+   "kmax": 70379,
+   "status": "excluded",
+   "fermat_survivors": 38
+  },
+  {
+   "ij": [
+    158,
+    80
+   ],
+   "kmax": 21,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    159,
+    79
+   ],
+   "kmax": 2270,
+   "status": "excluded",
+   "fermat_survivors": 4
+  },
+  {
+   "ij": [
+    160,
+    78
+   ],
+   "kmax": 236478,
+   "status": "excluded",
+   "fermat_survivors": 166
+  },
+  {
+   "ij": [
+    160,
+    79
+   ],
+   "kmax": 73,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    161,
+    78
+   ],
+   "kmax": 7628,
+   "status": "excluded",
+   "fermat_survivors": 4
+  },
+  {
+   "ij": [
+    161,
+    79
+   ],
+   "kmax": 2,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    162,
+    77
+   ],
+   "kmax": 794577,
+   "status": "excluded",
+   "fermat_survivors": 465
+  },
+  {
+   "ij": [
+    162,
+    78
+   ],
+   "kmax": 246,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    163,
+    77
+   ],
+   "kmax": 25631,
+   "status": "excluded",
+   "fermat_survivors": 15
+  },
+  {
+   "ij": [
+    163,
+    78
+   ],
+   "kmax": 7,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    164,
+    77
+   ],
+   "kmax": 826,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    165,
+    76
+   ],
+   "kmax": 86122,
+   "status": "excluded",
+   "fermat_survivors": 56
+  },
+  {
+   "ij": [
+    165,
+    77
+   ],
+   "kmax": 26,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    166,
+    76
+   ],
+   "kmax": 2778,
+   "status": "excluded",
+   "fermat_survivors": 2
+  },
+  {
+   "ij": [
+    167,
+    75
+   ],
+   "kmax": 289376,
+   "status": "excluded",
+   "fermat_survivors": 175
+  },
+  {
+   "ij": [
+    167,
+    76
+   ],
+   "kmax": 89,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    168,
+    75
+   ],
+   "kmax": 9334,
+   "status": "excluded",
+   "fermat_survivors": 5
+  },
+  {
+   "ij": [
+    168,
+    76
+   ],
+   "kmax": 2,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    169,
+    74
+   ],
+   "kmax": 972318,
+   "status": "excluded",
+   "fermat_survivors": 578
+  },
+  {
+   "ij": [
+    169,
+    75
+   ],
+   "kmax": 301,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    170,
+    74
+   ],
+   "kmax": 31365,
+   "status": "excluded",
+   "fermat_survivors": 20
+  },
+  {
+   "ij": [
+    170,
+    75
+   ],
+   "kmax": 9,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    171,
+    74
+   ],
+   "kmax": 1011,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    172,
+    73
+   ],
+   "kmax": 105388,
+   "status": "excluded",
+   "fermat_survivors": 54
+  },
+  {
+   "ij": [
+    172,
+    74
+   ],
+   "kmax": 32,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    173,
+    73
+   ],
+   "kmax": 3399,
+   "status": "excluded",
+   "fermat_survivors": 2
+  },
+  {
+   "ij": [
+    173,
+    74
+   ],
+   "kmax": 1,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    174,
+    72
+   ],
+   "kmax": 354108,
+   "status": "excluded",
+   "fermat_survivors": 205
+  },
+  {
+   "ij": [
+    174,
+    73
+   ],
+   "kmax": 109,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    175,
+    72
+   ],
+   "kmax": 11422,
+   "status": "excluded",
+   "fermat_survivors": 6
+  },
+  {
+   "ij": [
+    175,
+    73
+   ],
+   "kmax": 3,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    176,
+    72
+   ],
+   "kmax": 368,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    177,
+    71
+   ],
+   "kmax": 38381,
+   "status": "excluded",
+   "fermat_survivors": 25
+  },
+  {
+   "ij": [
+    177,
+    72
+   ],
+   "kmax": 11,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    178,
+    71
+   ],
+   "kmax": 1238,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    179,
+    70
+   ],
+   "kmax": 128962,
+   "status": "excluded",
+   "fermat_survivors": 87
+  },
+  {
+   "ij": [
+    179,
+    71
+   ],
+   "kmax": 39,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    180,
+    70
+   ],
+   "kmax": 4160,
+   "status": "excluded",
+   "fermat_survivors": 2
+  },
+  {
+   "ij": [
+    180,
+    71
+   ],
+   "kmax": 1,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    181,
+    69
+   ],
+   "kmax": 433319,
+   "status": "excluded",
+   "fermat_survivors": 269
+  },
+  {
+   "ij": [
+    181,
+    70
+   ],
+   "kmax": 134,
+   "status": "excluded",
+   "fermat_survivors": 1
+  },
+  {
+   "ij": [
+    182,
+    69
+   ],
+   "kmax": 13978,
+   "status": "excluded",
+   "fermat_survivors": 10
+  },
+  {
+   "ij": [
+    182,
+    70
+   ],
+   "kmax": 4,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    183,
+    69
+   ],
+   "kmax": 450,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    184,
+    68
+   ],
+   "kmax": 46966,
+   "status": "excluded",
+   "fermat_survivors": 24
+  },
+  {
+   "ij": [
+    184,
+    69
+   ],
+   "kmax": 14,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    185,
+    68
+   ],
+   "kmax": 1515,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    186,
+    67
+   ],
+   "kmax": 157810,
+   "status": "excluded",
+   "fermat_survivors": 115
+  },
+  {
+   "ij": [
+    186,
+    68
+   ],
+   "kmax": 48,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    187,
+    67
+   ],
+   "kmax": 5090,
+   "status": "excluded",
+   "fermat_survivors": 4
+  },
+  {
+   "ij": [
+    187,
+    68
+   ],
+   "kmax": 1,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    188,
+    66
+   ],
+   "kmax": 530249,
+   "status": "excluded",
+   "fermat_survivors": 310
+  },
+  {
+   "ij": [
+    188,
+    67
+   ],
+   "kmax": 164,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    189,
+    66
+   ],
+   "kmax": 17104,
+   "status": "excluded",
+   "fermat_survivors": 6
+  },
+  {
+   "ij": [
+    189,
+    67
+   ],
+   "kmax": 5,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    190,
+    66
+   ],
+   "kmax": 551,
+   "status": "excluded",
+   "fermat_survivors": 1
+  },
+  {
+   "ij": [
+    191,
+    65
+   ],
+   "kmax": 57472,
+   "status": "excluded",
+   "fermat_survivors": 33
+  },
+  {
+   "ij": [
+    191,
+    66
+   ],
+   "kmax": 17,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    192,
+    65
+   ],
+   "kmax": 1853,
+   "status": "excluded",
+   "fermat_survivors": 2
+  },
+  {
+   "ij": [
+    193,
+    64
+   ],
+   "kmax": 193111,
+   "status": "excluded",
+   "fermat_survivors": 122
+  },
+  {
+   "ij": [
+    193,
+    65
+   ],
+   "kmax": 59,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    194,
+    64
+   ],
+   "kmax": 6229,
+   "status": "excluded",
+   "fermat_survivors": 3
+  },
+  {
+   "ij": [
+    194,
+    65
+   ],
+   "kmax": 1,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    195,
+    63
+   ],
+   "kmax": 648862,
+   "status": "excluded",
+   "fermat_survivors": 408
+  },
+  {
+   "ij": [
+    195,
+    64
+   ],
+   "kmax": 200,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    196,
+    63
+   ],
+   "kmax": 20931,
+   "status": "excluded",
+   "fermat_survivors": 10
+  },
+  {
+   "ij": [
+    196,
+    64
+   ],
+   "kmax": 6,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    197,
+    63
+   ],
+   "kmax": 675,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    198,
+    62
+   ],
+   "kmax": 70329,
+   "status": "excluded",
+   "fermat_survivors": 48
+  },
+  {
+   "ij": [
+    198,
+    63
+   ],
+   "kmax": 21,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    199,
+    62
+   ],
+   "kmax": 2268,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    200,
+    61
+   ],
+   "kmax": 236309,
+   "status": "excluded",
+   "fermat_survivors": 163
+  },
+  {
+   "ij": [
+    200,
+    62
+   ],
+   "kmax": 73,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    201,
+    61
+   ],
+   "kmax": 7622,
+   "status": "excluded",
+   "fermat_survivors": 7
+  },
+  {
+   "ij": [
+    201,
+    62
+   ],
+   "kmax": 2,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    202,
+    60
+   ],
+   "kmax": 794008,
+   "status": "excluded",
+   "fermat_survivors": 448
+  },
+  {
+   "ij": [
+    202,
+    61
+   ],
+   "kmax": 245,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    203,
+    60
+   ],
+   "kmax": 25613,
+   "status": "excluded",
+   "fermat_survivors": 13
+  },
+  {
+   "ij": [
+    203,
+    61
+   ],
+   "kmax": 7,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    204,
+    60
+   ],
+   "kmax": 826,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    205,
+    59
+   ],
+   "kmax": 86061,
+   "status": "excluded",
+   "fermat_survivors": 56
+  },
+  {
+   "ij": [
+    205,
+    60
+   ],
+   "kmax": 26,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    206,
+    59
+   ],
+   "kmax": 2776,
+   "status": "excluded",
+   "fermat_survivors": 4
+  },
+  {
+   "ij": [
+    207,
+    58
+   ],
+   "kmax": 289169,
+   "status": "excluded",
+   "fermat_survivors": 178
+  },
+  {
+   "ij": [
+    207,
+    59
+   ],
+   "kmax": 89,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    208,
+    58
+   ],
+   "kmax": 9328,
+   "status": "excluded",
+   "fermat_survivors": 11
+  },
+  {
+   "ij": [
+    208,
+    59
+   ],
+   "kmax": 2,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    209,
+    57
+   ],
+   "kmax": 971622,
+   "status": "excluded",
+   "fermat_survivors": 583
+  },
+  {
+   "ij": [
+    209,
+    58
+   ],
+   "kmax": 300,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    210,
+    57
+   ],
+   "kmax": 31342,
+   "status": "excluded",
+   "fermat_survivors": 23
+  },
+  {
+   "ij": [
+    210,
+    58
+   ],
+   "kmax": 9,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    211,
+    57
+   ],
+   "kmax": 1011,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    212,
+    56
+   ],
+   "kmax": 105312,
+   "status": "excluded",
+   "fermat_survivors": 57
+  },
+  {
+   "ij": [
+    212,
+    57
+   ],
+   "kmax": 32,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    213,
+    56
+   ],
+   "kmax": 3397,
+   "status": "excluded",
+   "fermat_survivors": 4
+  },
+  {
+   "ij": [
+    213,
+    57
+   ],
+   "kmax": 1,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    214,
+    55
+   ],
+   "kmax": 353854,
+   "status": "excluded",
+   "fermat_survivors": 215
+  },
+  {
+   "ij": [
+    214,
+    56
+   ],
+   "kmax": 109,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    215,
+    55
+   ],
+   "kmax": 11414,
+   "status": "excluded",
+   "fermat_survivors": 5
+  },
+  {
+   "ij": [
+    215,
+    56
+   ],
+   "kmax": 3,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    216,
+    55
+   ],
+   "kmax": 368,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    217,
+    54
+   ],
+   "kmax": 38353,
+   "status": "excluded",
+   "fermat_survivors": 21
+  },
+  {
+   "ij": [
+    217,
+    55
+   ],
+   "kmax": 11,
+   "status": "excluded",
+   "fermat_survivors": 1
+  },
+  {
+   "ij": [
+    218,
+    54
+   ],
+   "kmax": 1237,
+   "status": "excluded",
+   "fermat_survivors": 1
+  },
+  {
+   "ij": [
+    219,
+    53
+   ],
+   "kmax": 128870,
+   "status": "excluded",
+   "fermat_survivors": 84
+  },
+  {
+   "ij": [
+    219,
+    54
+   ],
+   "kmax": 39,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    220,
+    53
+   ],
+   "kmax": 4157,
+   "status": "excluded",
+   "fermat_survivors": 5
+  },
+  {
+   "ij": [
+    220,
+    54
+   ],
+   "kmax": 1,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    221,
+    52
+   ],
+   "kmax": 433009,
+   "status": "excluded",
+   "fermat_survivors": 261
+  },
+  {
+   "ij": [
+    221,
+    53
+   ],
+   "kmax": 134,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    222,
+    52
+   ],
+   "kmax": 13968,
+   "status": "excluded",
+   "fermat_survivors": 10
+  },
+  {
+   "ij": [
+    222,
+    53
+   ],
+   "kmax": 4,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    223,
+    52
+   ],
+   "kmax": 450,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    224,
+    51
+   ],
+   "kmax": 46933,
+   "status": "excluded",
+   "fermat_survivors": 17
+  },
+  {
+   "ij": [
+    224,
+    52
+   ],
+   "kmax": 14,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    225,
+    51
+   ],
+   "kmax": 1513,
+   "status": "excluded",
+   "fermat_survivors": 1
+  },
+  {
+   "ij": [
+    226,
+    50
+   ],
+   "kmax": 157697,
+   "status": "excluded",
+   "fermat_survivors": 86
+  },
+  {
+   "ij": [
+    226,
+    51
+   ],
+   "kmax": 48,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    227,
+    50
+   ],
+   "kmax": 5087,
+   "status": "excluded",
+   "fermat_survivors": 1
+  },
+  {
+   "ij": [
+    227,
+    51
+   ],
+   "kmax": 1,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    228,
+    49
+   ],
+   "kmax": 529870,
+   "status": "excluded",
+   "fermat_survivors": 324
+  },
+  {
+   "ij": [
+    228,
+    50
+   ],
+   "kmax": 164,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    229,
+    49
+   ],
+   "kmax": 17092,
+   "status": "excluded",
+   "fermat_survivors": 9
+  },
+  {
+   "ij": [
+    229,
+    50
+   ],
+   "kmax": 5,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    230,
+    49
+   ],
+   "kmax": 551,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    231,
+    48
+   ],
+   "kmax": 57431,
+   "status": "excluded",
+   "fermat_survivors": 43
+  },
+  {
+   "ij": [
+    231,
+    49
+   ],
+   "kmax": 17,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    232,
+    48
+   ],
+   "kmax": 1852,
+   "status": "excluded",
+   "fermat_survivors": 3
+  },
+  {
+   "ij": [
+    233,
+    47
+   ],
+   "kmax": 192973,
+   "status": "excluded",
+   "fermat_survivors": 116
+  },
+  {
+   "ij": [
+    233,
+    48
+   ],
+   "kmax": 59,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    234,
+    47
+   ],
+   "kmax": 6224,
+   "status": "excluded",
+   "fermat_survivors": 5
+  },
+  {
+   "ij": [
+    234,
+    48
+   ],
+   "kmax": 1,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    235,
+    46
+   ],
+   "kmax": 648398,
+   "status": "excluded",
+   "fermat_survivors": 386
+  },
+  {
+   "ij": [
+    235,
+    47
+   ],
+   "kmax": 200,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    236,
+    46
+   ],
+   "kmax": 20916,
+   "status": "excluded",
+   "fermat_survivors": 15
+  },
+  {
+   "ij": [
+    236,
+    47
+   ],
+   "kmax": 6,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    237,
+    46
+   ],
+   "kmax": 674,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    238,
+    45
+   ],
+   "kmax": 70278,
+   "status": "excluded",
+   "fermat_survivors": 46
+  },
+  {
+   "ij": [
+    238,
+    46
+   ],
+   "kmax": 21,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    239,
+    45
+   ],
+   "kmax": 2267,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    240,
+    44
+   ],
+   "kmax": 236139,
+   "status": "excluded",
+   "fermat_survivors": 147
+  },
+  {
+   "ij": [
+    240,
+    45
+   ],
+   "kmax": 73,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    241,
+    44
+   ],
+   "kmax": 7617,
+   "status": "excluded",
+   "fermat_survivors": 5
+  },
+  {
+   "ij": [
+    241,
+    45
+   ],
+   "kmax": 2,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    242,
+    43
+   ],
+   "kmax": 793440,
+   "status": "excluded",
+   "fermat_survivors": 465
+  },
+  {
+   "ij": [
+    242,
+    44
+   ],
+   "kmax": 245,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    243,
+    43
+   ],
+   "kmax": 25594,
+   "status": "excluded",
+   "fermat_survivors": 19
+  },
+  {
+   "ij": [
+    243,
+    44
+   ],
+   "kmax": 7,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    244,
+    43
+   ],
+   "kmax": 825,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    245,
+    42
+   ],
+   "kmax": 85999,
+   "status": "excluded",
+   "fermat_survivors": 46
+  },
+  {
+   "ij": [
+    245,
+    43
+   ],
+   "kmax": 26,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    246,
+    42
+   ],
+   "kmax": 2774,
+   "status": "excluded",
+   "fermat_survivors": 1
+  },
+  {
+   "ij": [
+    247,
+    41
+   ],
+   "kmax": 288962,
+   "status": "excluded",
+   "fermat_survivors": 176
+  },
+  {
+   "ij": [
+    247,
+    42
+   ],
+   "kmax": 89,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    248,
+    41
+   ],
+   "kmax": 9321,
+   "status": "excluded",
+   "fermat_survivors": 9
+  },
+  {
+   "ij": [
+    248,
+    42
+   ],
+   "kmax": 2,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    249,
+    40
+   ],
+   "kmax": 970926,
+   "status": "excluded",
+   "fermat_survivors": 558
+  },
+  {
+   "ij": [
+    249,
+    41
+   ],
+   "kmax": 300,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    250,
+    40
+   ],
+   "kmax": 31320,
+   "status": "excluded",
+   "fermat_survivors": 14
+  },
+  {
+   "ij": [
+    250,
+    41
+   ],
+   "kmax": 9,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    251,
+    40
+   ],
+   "kmax": 1010,
+   "status": "excluded",
+   "fermat_survivors": 2
+  },
+  {
+   "ij": [
+    252,
+    39
+   ],
+   "kmax": 105237,
+   "status": "excluded",
+   "fermat_survivors": 69
+  },
+  {
+   "ij": [
+    252,
+    40
+   ],
+   "kmax": 32,
+   "status": "excluded",
+   "fermat_survivors": 1
+  },
+  {
+   "ij": [
+    253,
+    39
+   ],
+   "kmax": 3394,
+   "status": "excluded",
+   "fermat_survivors": 1
+  },
+  {
+   "ij": [
+    253,
+    40
+   ],
+   "kmax": 1,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    254,
+    38
+   ],
+   "kmax": 353601,
+   "status": "excluded",
+   "fermat_survivors": 206
+  },
+  {
+   "ij": [
+    254,
+    39
+   ],
+   "kmax": 109,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    255,
+    38
+   ],
+   "kmax": 11406,
+   "status": "excluded",
+   "fermat_survivors": 10
+  },
+  {
+   "ij": [
+    255,
+    39
+   ],
+   "kmax": 3,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    256,
+    38
+   ],
+   "kmax": 367,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    257,
+    37
+   ],
+   "kmax": 38326,
+   "status": "excluded",
+   "fermat_survivors": 23
+  },
+  {
+   "ij": [
+    257,
+    38
+   ],
+   "kmax": 11,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    258,
+    37
+   ],
+   "kmax": 1236,
+   "status": "excluded",
+   "fermat_survivors": 1
+  },
+  {
+   "ij": [
+    259,
+    36
+   ],
+   "kmax": 128778,
+   "status": "excluded",
+   "fermat_survivors": 73
+  },
+  {
+   "ij": [
+    259,
+    37
+   ],
+   "kmax": 39,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    260,
+    36
+   ],
+   "kmax": 4154,
+   "status": "excluded",
+   "fermat_survivors": 2
+  },
+  {
+   "ij": [
+    260,
+    37
+   ],
+   "kmax": 1,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    261,
+    35
+   ],
+   "kmax": 432699,
+   "status": "excluded",
+   "fermat_survivors": 269
+  },
+  {
+   "ij": [
+    261,
+    36
+   ],
+   "kmax": 134,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    262,
+    35
+   ],
+   "kmax": 13958,
+   "status": "excluded",
+   "fermat_survivors": 9
+  },
+  {
+   "ij": [
+    262,
+    36
+   ],
+   "kmax": 4,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    263,
+    35
+   ],
+   "kmax": 450,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    264,
+    34
+   ],
+   "kmax": 46899,
+   "status": "excluded",
+   "fermat_survivors": 32
+  },
+  {
+   "ij": [
+    264,
+    35
+   ],
+   "kmax": 14,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    265,
+    34
+   ],
+   "kmax": 1512,
+   "status": "excluded",
+   "fermat_survivors": 1
+  },
+  {
+   "ij": [
+    266,
+    33
+   ],
+   "kmax": 157584,
+   "status": "excluded",
+   "fermat_survivors": 79
+  },
+  {
+   "ij": [
+    266,
+    34
+   ],
+   "kmax": 48,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    267,
+    33
+   ],
+   "kmax": 5083,
+   "status": "excluded",
+   "fermat_survivors": 1
+  },
+  {
+   "ij": [
+    267,
+    34
+   ],
+   "kmax": 1,
+   "status": "excluded",
+   "fermat_survivors": 0
+  },
+  {
+   "ij": [
+    268,
+    32
+   ],
+   "kmax": 529491,
+   "status": "excluded",
+   "fermat_survivors": 272
+  },
+  {
+   "ij": [
+    268,
+    33
+   ],
+   "kmax": 163,
+   "status": "excluded",
+   "fermat_survivors": 0
+  }
+ ]
+}

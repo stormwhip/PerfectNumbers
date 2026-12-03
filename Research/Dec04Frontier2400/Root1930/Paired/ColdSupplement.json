@@ -93,7 +93,14 @@
     "KGe12x1Recursive.json.gz": "8cc629668739074d52e89dc02097f0e99c9314afeb44c8fa9c7b70b993200887",
     "KGe16x1Recursive.json.gz": "0d4c68b3560f73b4ec5c59336abf269e393beab9d32647f4158232a20f37f17d",
     "RecursiveExtra.py": "2250deea280c5cd182a28877d689a2612b985d1b60015014282189ab0c7e2b35",
-    "KGe10x6Recursive.json.gz": "98d186bb7b313fd341c45761ff5a9084605caead599050c86e6bbb19dae3c483"
+    "KGe10x6Recursive.json.gz": "98d186bb7b313fd341c45761ff5a9084605caead599050c86e6bbb19dae3c483",
+    "BanCost.py": "f0422a44746bfc4c1edc49f4b44536ac29ce78ddbd17c29c447dcee365521841",
+    "RecursiveBans.py": "fd24cdc65ea54290c04330c2e9227aba2b060fda7d659f8854c7c30735d19420",
+    "KGe16x2Bans.json.gz": "472e79ff9b3e42d00a7aa7e232cc2f9e8d8dd30ac1be4e3d31c8e1ff34a42847",
+    "RecursivePartialBans.py": "eeb4ce67c941b63e36f3635af5eb7396e29ea418ee963f90dcee14af3b39cfd4",
+    "RecursivePartialCore.py": "0aa1b9f5c7ab82194153ecd2addc5a273e2ea1a34225de751df345fecafe6867",
+    "KGe16x16Partial.json.gz": "ef973ee4799f562cd8cfca524a7fb249ac600ce1c6077af984c890eefc68c0da",
+    "KGe16x18Partial.json.gz": "c9b4362ed692ced1174dd977432900a20710da10bee1c9fec7d4ea981c50d0af"
   },
   "recursive_pairs": {
     "inputs": [
@@ -134,5 +141,26 @@
       "RecursiveExtra.py KGe10x6"
     ],
     "scope": "Entire (10,6) disjoint secondary pair; no extra credit for inner nodes. Uses frozen Recursive6.py."
+  },
+  "local_bans_16": {
+    "inputs": [
+      "BanCost.py",
+      "RecursiveBans.py",
+      "KGe16x2Bans.json.gz",
+      "RecursivePartialBans.py",
+      "RecursivePartialCore.py",
+      "KGe16x16Partial.json.gz",
+      "KGe16x18Partial.json.gz"
+    ],
+    "replays": [
+      "RecursiveBans.py KGe16x2",
+      "RecursivePartialBans.py KGe16x16",
+      "RecursivePartialBans.py KGe16x18"
+    ],
+    "external_dependencies": [
+      "../LeadCells/H6LocalBans.py",
+      "same ManyH6/ManyTargets transitive imports as hybrid_pairs"
+    ],
+    "scope": "(16,2) is fully closed; x16 and x18 are not closed. Remaining v137 in (16,16): 4,6,10,12,16,18,36,40,42,46,48; in (16,18): 4,6,10,12,18."
   }
 }
