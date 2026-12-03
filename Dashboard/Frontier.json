@@ -135,9 +135,9 @@
     ],
     "label": "一次 Euler 双正投影",
     "unit": "个",
-    "scope": "α=1 双正投影；应用大 Euler 素数的新截断",
-    "method": "互素余因子完备性引理",
-    "proof": "Research/GeminiMorning2400/Proof.md",
+    "scope": "α=1 时的双正赋值坐标",
+    "method": "Euler 底数截断、内位排除与坐标并集复算",
+    "proof": "Research/Dec04Frontier2400/PairedSnapshot.md",
     "samples": [
       {
         "source": "Research/GeminiMorning2400/Results.json",
@@ -147,8 +147,17 @@
           "squarefree_cofactor_completion_lemma",
           "alpha1_positive_after"
         ]
+      },
+      {
+        "source": "Research/Dec04Frontier2400/PairedResults.json",
+        "at": [
+          "key31x268",
+          "remainingPositive"
+        ],
+        "review": "Research/Dec04Frontier2400/PairedSnapshot.md"
       }
-    ]
+    ],
+    "task": "按剩余的双正、单轴和原点坐标分别检查外位分支。"
   },
   {
     "key": [
@@ -160,7 +169,7 @@
     "total": 214,
     "scope": "由四个首枢轴值划分的 214 个精确格",
     "method": "精确整数价格与独立覆盖复算",
-    "proof": "Research/FlashOvernight2400/V/Verification.md",
+    "proof": "Research/Dec04Frontier2400/PairedSnapshot.md",
     "samples": [
       {
         "source": "Research/FlashOvernight2400/Results.json",
@@ -170,6 +179,14 @@
           "after",
           "open"
         ]
+      },
+      {
+        "source": "Research/Dec04Frontier2400/PairedResults.json",
+        "at": [
+          "key19x30",
+          "remainingSecondCells"
+        ],
+        "review": "Research/Dec04Frontier2400/PairedSnapshot.md"
       }
     ]
   },

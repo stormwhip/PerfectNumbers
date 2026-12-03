@@ -1,5 +1,11 @@
 # 下一步计划
 
+## 两个开放分片的续证
+
+- $(19,30)$ 的 $f=2$ 只余 $h=6$。从余下的 23 个原始三元组继续，分别处理锚指数 $2,16,22$ 的 14、2、7 项。另有 $f=12,18$ 的 32、20 个第二格。
+- $(31,268)$ 只余外位的一次 Euler 分支。以 $10^{149}<q<10^{518}$ 和 19,370 个双正、230 个单轴或原点坐标为续算输入。普通供给者仍可能位于内块。
+- [精确余域与复验入口](../Research/Dec04Frontier2400/PairedSnapshot.md)。
+
 ## 联合对偶界的开放状态试验
 
 依据[理论复审](GeneralTheory2400.md)，固定一个可重放的真实残余状态，以同一余块预算对照联合对偶界和既有精确计价。记录有限指数覆盖、Euler 供给上界以及是否产生新的严格越界证书。奇赋值核须与已有强制因子统一合并后计价。
@@ -14,19 +20,19 @@ $(11,6)$ 的证明修补与候选纤维复验均已完成。[修订证明](../St
 - 把新 CHGN 三阶深度上界与双目标内部普通行的上界接到同一份所有权账本；保留 Euler 的 $q+1$ 坐标和真实 $\sigma$ 返流两套坐标。
 - 对 $(13,618)$ 判定普通奇重见证与外部 Euler 或发射者成本是否互斥，仅在证明互斥时相乘。以[本轮复验索引](../Research/Dec04Frontier2400/Readme.md)为准。
 
-## PR #29 合并后的可续算范围
+## PR #29 后的历史计划
 
 - $(7,12)$ 的新展开域余 652 格，$(19,46)$ 的 $v_q=10$ 域余 805 格。按各自的种子和已证集合续算，入口见 [V22 运行说明](../Research/ProofTreeV22/Operations.md)。
 - $(3,12)$ 的 B 分支余 13 个有序子分支。$(3,6)$ 的 $\alpha=225$ 在 $h=102,108$ 两条路径上分别余 5、4 个 Euler 素数。[精确余集与前提](../Research/ProofTreeV22/ResidualEuler.md)
 - 单键分片 `P19_I00009` 的 $(19,30)$ 与 `P11_I00002` 的 $(11,6)$ 由独立研究路线继续推进。
 
-## PR #30 后的工作重点
+## PR #30 后的历史计划
 
 1. 复验 [$(11,16)$ 完整证书](../StudyDec02/Key11x16/Proof.md)及其历史覆盖；该键与分片 `P11_I00005` 已在 PR #30 中报告关闭。
 2. 继续研究 `P11_I00002` 的 $(11,6)$：剩余 14 个完整首纤维，结合 $f=178$ 已有分支证书推进。
 3. 研究 `P19_I00009` 的 $(19,30)$：复用已有 $f=2$ 子格证书并评估其他分支。
 
-[最新开放分片账本](../StudyDec02/Key11x16/OpenFrontier.json) · [$(11,6)$ 证书清单](../StudyDec02/F24/Manifest.json) · [$(19,30)$ 证书](../Research/Dec02Frontier2400/NineteenDomains/GrowthProof.md)
+[PR #30 的开放分片账本](../StudyDec02/Key11x16/OpenFrontier.json) · [$(11,6)$ 证书清单](../StudyDec02/F24/Manifest.json) · [$(19,30)$ 证书](../Research/Dec02Frontier2400/NineteenDomains/GrowthProof.md)
 
 
 ## PR #28 后的历史计划
@@ -35,7 +41,7 @@ $(11,6)$ 的证明修补与候选纤维复验均已完成。[修订证明](../St
 2. `P11_I00002` 即 $(11,6)$，余 14 个首纤维。优先处理 $f=178$ 的 359 轴，沿已证分支的共同因子和供给边重价剩余 28 格。
 3. `P19_I00009` 即 $(19,30)$。先处理 $f=2$ 行余下的 8 格，验证共享证书能否迁移到同键的另外三行。
 
-[最新开放账本](../StudyDec02/OpenFrontier.json) · [$(11,6)$ 精确余集](../StudyDec02/F24/Manifest.json) · [$(11,16)$ 复验合并回执](../Research/CrossKeys2400/ReplayExactUnion.json) · [$(19,30)$ 余集更新](../Research/Dec02Frontier2400/NineteenDomains/GrowthProof.md)
+[PR #28 的开放账本](../StudyDec02/OpenFrontier.json) · [$(11,6)$ 精确余集](../StudyDec02/F24/Manifest.json) · [$(11,16)$ 复验合并回执](../Research/CrossKeys2400/ReplayExactUnion.json) · [$(19,30)$ 余集更新](../Research/Dec02Frontier2400/NineteenDomains/GrowthProof.md)
 
 ## PR #26 后的历史任务
 

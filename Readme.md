@@ -11,6 +11,6 @@
 ## 项目文档
 
 - [证明思路与验证范围](Documentation/Proof2400.md)
-- [当前研究状态](Documentation/CurrentStatus2400.md)
-- [最新研究账本](StudyDec02/Key11x6/OpenFrontier.json)
+- [当前研究状态与最新的条件证明](Documentation/CurrentStatus2400.md)
+- [开放分片与精确键账本](StudyDec02/Key11x6/OpenFrontier.json)
 - [仓库目录与验证入口](Documentation/RepositoryMap.md)

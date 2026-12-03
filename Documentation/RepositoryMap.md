@@ -1,5 +1,9 @@
 # PerfectNumbers 仓库目录与文件职责
 
+## PR #34 条件证明与复验
+
+[最终剩余域](../Research/Dec04Frontier2400/PairedSnapshot.md) · [独立审计](../Research/Dec04Frontier2400/PairedAudit/Report.md) · [离线复验清单](../Research/Dec04Frontier2400/PairedAudit/Cold.md)。A 侧整数树和计价证书位于 `Root1930/`，B 侧区间和内位证书位于 `LinearWide/` 与 `Research/ExactPricing2400/LinearPilot/`。[冻结文件名清单](../Records/Dec04FrontierLegacyPaths.txt)保留验证器引用的精确路径。
+
 ## 一般奇完全数的理论工具
 
 [联合对偶界与奇赋值核](GeneralTheory2400.md)集中说明适用前提、证明和现有计价器的衔接。[精确复算脚本](../Research/GeneralTheory2400/CheckBounds.py)检查特殊情形的尺寸、丰度和 Euler LTE 比较。
@@ -20,13 +24,13 @@
 
 [ClaudeOpus2400](../Research/ClaudeOpus2400/Proof.md) · [机器结果](../Research/ClaudeOpus2400/Results.json) · [研究余集](../Research/ClaudeOpus2400/OpenFrontier.json) · [统一复验](../Research/ClaudeOpus2400/Verify.py)。PR #23 的五项 CI 重放已通过，包括 $(11,48)$、账本与结构检查；研究前沿为 3037/3072 闭合、35 个开放分片、42 个剩余精确键、29 个单键片及 45 条关联。 保留所有冻结依赖与原始证书。
 
-**更新于 2026-11-30。** 当前数学状态见 [CurrentStatus2400.md](CurrentStatus2400.md)。V21 为冻结搜索基线，V2 验证器与 Frontier 搜索器为候选系统。
+当前数学状态见 [CurrentStatus2400.md](CurrentStatus2400.md)。V21 为冻结搜索基线，V2 验证器与 Frontier 搜索器为候选系统。
 
 ## 主线证据与验收
 
 - [FlashOvernight2400](../Research/FlashOvernight2400/MergeReview.md) 收录 PR #22 条件域。[研究报告](../Research/FlashOvernight2400/Report.md) · [复验入口](../Research/FlashOvernight2400/Verify.py) · [独立审计](../Research/FlashOvernight2400/V/Verification.md)。
 
-- [Conserved2400](../Research/Conserved2400/Report.md)：PR #20 两个规范整键，当前 [双向余集](../Research/Conserved2400/OpenFrontier.json)、[统一入口](../Research/Conserved2400/Verify.py)、[独立算术回执](../Research/Conserved2400/V/Audit.md)。A/C 为整键证据，B/D/E/F 与 Lead 含条件证明和共享引理，V 为核验。冻结证书路径保留。
+- [Conserved2400](../Research/Conserved2400/Report.md)：PR #20 两个规范整键，[PR #20 冻结余集](../Research/Conserved2400/OpenFrontier.json)、[统一入口](../Research/Conserved2400/Verify.py)、[独立算术回执](../Research/Conserved2400/V/Audit.md)。A/C 为整键证据，B/D/E/F 与 Lead 含条件证明和共享引理，V 为核验。冻结证书路径保留。
 
 - [JointFrontier2400](../Research/JointFrontier2400/Report.md)：完整键 $(19,432)$、割势与匿名输出、Zhu–Li 文献和软件边界、根七 Euler 指数 $\le5$。[证明](../Research/JointFrontier2400/Proof.md) · [PR #19 冻结余集](../Research/JointFrontier2400/OpenFrontier.json) · [验证入口](../Research/JointFrontier2400/Verify.py)。
 

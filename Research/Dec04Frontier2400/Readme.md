@@ -1,10 +1,12 @@
 # 2026-12-03/04：奇完全数下界研究
 
-冻结主线 `d35ca7c7bdc27399138926c367ee94b59239d031`。这是研究增量；不声明已证明 $N>10^{2400}$。与根 $(11,6)$ 有关的 [草稿 PR #32](https://github.com/stormwhip/PerfectNumbers/pull/32) 单独跟踪，本工作树不改其证据或范围。
+[PR #34 的两个键最新余域与复验](PairedSnapshot.md)及[看板数据](PairedResults.json)接续下面的 PR #33 冻结研究。主线开放分片见[当前账本](../../StudyDec02/Key11x6/OpenFrontier.json)。
+
+冻结主线 `d35ca7c7bdc27399138926c367ee94b59239d031`。这是研究增量；不声明已证明 $N>10^{2400}$。与根 $(11,6)$ 有关的 [PR #32](https://github.com/stormwhip/PerfectNumbers/pull/32) 单独跟踪，本工作树不改其证据或范围。
 
 ## 账本与验收边界
 
-[独立计数器](CheckBaseline.py)验证[主线研究余集](../../StudyDec02/Key11x16/OpenFrontier.json)的 SHA-256、正反映射和逐根/逐片集合：3,039/3,072 片闭合、33 片开放、40 个键、27 个单键片、43 条边。研究前沿的历史验收边界不变；此统计不是全历史证明重放。
+[独立计数器](CheckBaseline.py)验证[PR #33 基线余集](../../StudyDec02/Key11x16/OpenFrontier.json)的 SHA-256、正反映射和逐根/逐片集合：3,039/3,072 片闭合、33 片开放、40 个键、27 个单键片、43 条边。研究前沿的历史验收边界不变；此统计不是全历史证明重放。
 
 统一入口：`python -I -S -B Research/Dec04Frontier2400/Replay.py`。加 `--extended` 复验长轴回执、大范围粗度、匿名块比较、五次 Euler 证书和精确定价；`--linear-wide` 加跑基于一致粗度阈值的前十四个宽带，`--lower-euler-cap CPP_JOIN` 用[从仓库源码编译的 CRT join](../ExactPricing2400/LinearPilot/Below575.md)加跑 $5\cdot10^{574}$ 的历史中间阈值；默认纯 Python 工具在两个大型窗口处超过定额，会拒绝而不是给出证明，`--compose-euler36` 逐项复验指定普通高度的 Euler 指数上限。统一入口不重跑引用的历史 $1/8$ 保留量容量证明。逐包命令如下。整系数上界 $q<10^{537}$ 下，最近的 [650,001–1,000,000 宽带](LinearWide/Projected537Million.py)独立排除 8 个此前未覆盖的精确坐标，复核了 3,805 个 Fermat 幸存值，线性表余 **22,193** 个坐标。
 

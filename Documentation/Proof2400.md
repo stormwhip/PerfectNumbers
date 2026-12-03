@@ -1,5 +1,7 @@
 # 奇完全数 $10^{2400}$ 项目总证明
 
+**开放键条件域。** [PR #34 的精确覆盖](../Research/Dec04Frontier2400/PairedSnapshot.md)排除了 $(19,30)$ 的整个首纤维 $f=1$，第二格余 53。对 $(31,268)$，在历史证书已将 Euler 指数限定为 $1$ 的剩余分支中，已排除所有内位 Euler。外位满足 $10^{149}<q<10^{518}$。两键仍在[正式开放账本](../StudyDec02/Key11x6/OpenFrontier.json)中。
+
 **理论补充。** 参见[联合对偶界与奇赋值核](GeneralTheory2400.md)。由 McDaniel 与 Ochem–Zelinsky 的结果，假设反例 $N\le10^{2400}$ 至少含两个实际指数不小于 $4$ 的非 Euler 成分。理论条目还给出对任意偶指数成立的联合尺寸下界及其有限截断条件。
 
 **新条件证明（不关闭整键）。** [有限格证书](../Research/CHGN2400/Readme.md)给出 $(31,268):f=102$ 的两块与 $(13,618)$ 的一块的内位三阶回流上界；[独立双目标重放](../Research/Dec04Frontier2400/HighBlocks/BaselineAndLTE.md)另给出前一键内部普通行对 $31,3229$ 的真实联合赋值上界。[Euler 位置先导](../Research/CHGN2400/EulerPilot/Readme.md)区分内外位，[精确多目标原型](../Research/ExactPricing2400/Proof.md)给出三条开放首纤维的更强条件下界。[首纤维及研究总账](../Research/Dec04Frontier2400/Readme.md)按各自前提登记，不投影为整键或分片闭合。
