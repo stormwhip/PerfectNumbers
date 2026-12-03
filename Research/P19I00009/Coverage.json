@@ -34,10 +34,7 @@
   "h6_anchor16_v137_remaining": {
     "16": [
       6,
-      10,
-      36,
-      40,
-      42
+      10
     ],
     "18": [
       4,
@@ -168,6 +165,34 @@
   ],
   "new_exact_grafts": [
     {
+      "case": "KGe16x16I36",
+      "closed": 8,
+      "open": 0,
+      "scope": [
+        2,
+        6,
+        16,
+        16,
+        36
+      ],
+      "sha256": "2966107b9e8c8c5ac54f29e571bf6323c72fd6648525943ea8e1383a9aaa6613",
+      "tag": "packet"
+    },
+    {
+      "case": "KGe16x16I42",
+      "closed": 1,
+      "open": 0,
+      "scope": [
+        2,
+        6,
+        16,
+        16,
+        42
+      ],
+      "sha256": "c4ffcd9771afd013eb19d96557a327c5708102f6bf6068d89317eba72947e610",
+      "tag": "packet"
+    },
+    {
       "case": "KGe16x16I46",
       "closed": 1,
       "open": 0,
@@ -194,6 +219,18 @@
       ],
       "sha256": "598d0975d7aa69c585800169bbaeb20b7a784681af2cb091ce23f8c6c63da419",
       "tag": "packet"
+    },
+    {
+      "open": 0,
+      "scope": [
+        2,
+        6,
+        16,
+        16,
+        40
+      ],
+      "strict_integer_floor10": 2422,
+      "verifier": "F/Slice40.py"
     }
   ],
   "schema": "P19I00009Coverage1",

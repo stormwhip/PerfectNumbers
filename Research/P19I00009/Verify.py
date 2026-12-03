@@ -61,6 +61,13 @@ def main():
             anchors[b].remove(i);coords=[2,6,anchor,b,i]
             if not anchors[b]:triples.remove(t)
         new.append({**payload,'scope':coords})
+    fort=json.loads(run(H/'F/Slice40.py'))
+    assert fort['scope']==[2,6,16,187304926621,16,137,40] and fort['closed']
+    if 40 in anchors[16]:
+        anchors[16].remove(40)
+        if not anchors[16]:triples.remove((16,187304926621,16))
+    new.append({'scope':[2,6,16,16,40], 'verifier':'F/Slice40.py',
+                'strict_integer_floor10':fort['independent_floor10'],'open':0})
     if not triples:second['seconds'][2].remove(6)
     secs={f:hs for f,hs in second['seconds'].items() if hs}
     assert secs, 'closed-frontier acceptance requires final global ledger audit'
