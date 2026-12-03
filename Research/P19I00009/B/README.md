@@ -37,6 +37,7 @@ python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/Test.py
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/Domain.py
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/Abundance.py
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/Check.py --stock-height 38 --abundance-bans Research/P19I00009/B/Packets/H38Initial.v22.gz Research/P19I00009/B/Packets/H38Resume.v22.gz
+python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/Check.py --stock-height 44 --abundance-bans Research/P19I00009/B/Packets/H44Stock.v22.gz
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/Check.py --stock-height 78 Research/P19I00009/B/Packets/H78Stock.v22.gz
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/Check.py Research/P19I00009/B/Packets/H78Owners.json
 ```
@@ -45,6 +46,7 @@ python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/Check.py Research/P
 |---:|---|---:|---:|---|
 | 38 | [Initial V22 with implied bans](Packets/H38Initial.v22.gz) | 23,507 | 88 | `083e08e0d0c306cc4e0f826a856fd507e1d023de0f35923dad6caec84fdbcaf8` |
 | 38 | [Resumed V22 with implied bans](Packets/H38Resume.v22.gz) | 26,915 | 590 | `37530fba7c1fc34fa294d5e5f115eb22e7092fe6726792bfe2eff3123a379612` |
+| 44 | [Stock V22 with implied bans](Packets/H44Stock.v22.gz) | 29,373 | 279 | `7c7343bbad8a7918f29271eef897efd1c66bdf11f6c12a16c7a6f0cfd2ddc4ab` |
 | 78 | [Stock V22](Packets/H78Stock.v22.gz) | 46,403 | 390 | `f3dd4dfaf702ea83b3e8c28efbc6d34957dccbe3777b6baa085e0a8898183a2e` |
 | 78 | [Separate owner-height packet](Packets/H78Owners.json) | 16 | 52 | `1fe6af18bb2a0d5095e5fba0f59d88a71835b07de9ecec795eb016c2da0046d5` |
 

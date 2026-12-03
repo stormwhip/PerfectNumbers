@@ -50,7 +50,9 @@ def run(h, hints, maxdepth, node_cap, seconds, extra=(), start_price_depth=2):
             p=BASE[1] if level==0 and BASE[1] in fact else BASE[0] if level==1 and BASE[0] in fact else min(fact, key=lambda p:(len(options(p,items)),-p))
             es=options(p,items)
             kids={}
-            for e in es:
+            # High heights generally leave less headroom and are the cheap
+            # terminals. Search them first; the checked cover is unchanged.
+            for e in reversed(es):
                 kids[str(e)]=solve({**rows,p:e},level+1)
                 if kids[str(e)]==['open'] and (nodes>node_cap or monotonic()-start>seconds):
                     kids.update((str(k),['open']) for k in es if str(k) not in kids)
