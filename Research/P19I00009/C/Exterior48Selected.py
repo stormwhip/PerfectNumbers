@@ -24,5 +24,10 @@ if __name__=='__main__':
     chosen={tuple(map(int,label.split(':'))) for label in a.coords}
     assert len(chosen)==len(a.coords) and all(len(k)==2 for k in chosen)
     r=run(22_000_000,full=full,only=chosen)
-    if a.compare:assert json.loads(json.dumps(r))==json.loads(a.compare.read_bytes())
+    if a.compare:
+        expected=json.loads(a.compare.read_bytes())
+        observed=json.loads(json.dumps(r))
+        # This receipt predates optional per-tile counter export.
+        if 'chunks' not in expected:observed.pop('chunks',None)
+        assert observed==expected
     print(json.dumps(r))

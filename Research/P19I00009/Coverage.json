@@ -3,8 +3,34 @@
   "cold_baseline": false,
   "f18_h48": {
     "cold_replayed": false,
-    "exterior_linear_pairs_remaining": 10,
-    "receipt": "C/Exterior48SelectedReceipt.json"
+    "exterior_linear_pairs_remaining": 6,
+    "receipt": "C/Exterior48SelectedReceipt.json",
+    "remaining_coordinates": [
+      [
+        5,
+        41
+      ],
+      [
+        6,
+        33
+      ],
+      [
+        7,
+        25
+      ],
+      [
+        8,
+        16
+      ],
+      [
+        9,
+        8
+      ],
+      [
+        10,
+        0
+      ]
+    ]
   },
   "first_domain": [
     1,

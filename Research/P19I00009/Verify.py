@@ -118,12 +118,18 @@ def main():
     assert selected['prior']==short['remaining'] and selected_dead<=narrow
     assert narrow-selected_dead==set(map(tuple,selected['residual']))-cyclo_dead
     narrow-=selected_dead
+    medium_path=H/'C/Exterior48ReserveFinite22M.json'
+    medium=json.loads(medium_path.read_bytes());medium_dead=set(map(tuple,medium['exclusions']))
+    assert medium_dead<=narrow and medium['prior']==len(kept)
+    assert set(map(tuple,medium['residual']))==kept-medium_dead
+    narrow-=medium_dead
     if a.cold_h48:
         run(H/'C/Linear.py','--check',48)
         assert json.loads(run(H/'C/Exterior48Finite.py','--extra-owner','--max-width',h48['max_width']))==h48['kernel']
         run(H/'C/Exterior48ReserveFinite.py','--compare',H/'C/Exterior48ReserveFiniteReceipt.json')
         run(H/'C/Exterior48CycloFinite.py','6:34','9:9','--compare',cyclo_path)
         run(H/'C/Exterior48Selected.py','5:42','8:17','--check-parity','--compare',selected_path)
+        run(H/'C/Exterior48ReserveFinite.py','--min-width',2000001,'--max-width',22000000,'--compare',medium_path)
     secs={f:hs for f,hs in second['seconds'].items() if hs}
     assert secs, 'closed-frontier acceptance requires final global ledger audit'
     coverage={'schema':'P19I00009Coverage1','base':BASE,'status':'OPEN','key':[19,30],
@@ -131,6 +137,7 @@ def main():
               'h6_triples_remaining':sorted(triples),'h6_anchor16_v137_remaining':{b:sorted(v) for b,v in anchors.items()},
               'new_exact_grafts':new,'cold_baseline':a.cold_baseline,
               'f18_h48':{'exterior_linear_pairs_remaining':len(narrow),
+                          'remaining_coordinates':sorted(narrow),
                          'cold_replayed':a.cold_h48,'receipt':'C/Exterior48CycloFiniteReceipt.json'}}
     out=json.dumps(coverage,sort_keys=True,indent=2)+'\n'
     if a.coverage:a.coverage.write_text(out,encoding='ascii')
