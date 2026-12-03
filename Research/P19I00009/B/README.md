@@ -26,7 +26,7 @@ All 32 heights have outstanding receiver capacities `(11,h−1)` at `(T,S)`, and
 
 ## Search and checking
 
-[Search.py](Search.py) emits an exact owner-height cover with odd-output completion, multi-receiver price, or explicit `open` leaves. [Check.py](Check.py) reconstructs the original seed; it does not read discovery hints. Every split enumerates all affordable exponents satisfying exact shape, size, and receiving-capacity constraints. It also replays native stock V22 trees.
+[Search.py](Search.py) emits an exact owner-height cover with odd-output completion, multi-receiver price, or explicit `open` leaves. [Check.py](Check.py) reconstructs the original seed; it does not read discovery hints. Every split enumerates all affordable exponents satisfying exact shape, size, and receiving-capacity constraints. The checker also replays native stock V22 trees. Discovery can use `--price-seconds` to give each attempted price a subprocess deadline; an expired attempt is never written as a closed leaf.
 
 The experimental [Linear.py](Linear.py) refines the price for an interior linear Euler prime `q`: strip fixed rows and priced owners from each individual cyclotomic block `Z`. A q in such a block satisfies `q≡1 (mod d)` at index `d` unless `q|d`; these exceptional prime divisors are tested separately. The odd linear Euler shape also fixes `q≡1 (mod 4)`. If the emitted target mass is `M`, combine `q≡−1 (mod M)` with `q≡1 (mod lcm(4,d))`, and put complementary divisor `c=Z/q` in its corresponding two classes. Positive least representatives give a necessary product bound. Exterior Euler is handled separately, reserving even top-up of priced owners and allowing its unique ordinary emitter once. Failure to close in a bounded search is not evidence of existence.
 

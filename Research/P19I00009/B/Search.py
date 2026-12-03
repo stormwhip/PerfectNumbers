@@ -4,6 +4,7 @@ from functools import cache
 import json
 from math import prod
 from pathlib import Path
+import subprocess
 from time import monotonic
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
@@ -11,7 +12,17 @@ from Domain import R, E, O, BASE, registry, seed
 from Linear import cost
 
 
-def run(h, hints, maxdepth, node_cap, seconds, extra=(), start_price_depth=2):
+def timed_cost(rows,ts,fact,extra,timeout):
+    try:
+        proc=subprocess.run([sys.executable,'-I','-S','-B','-X','int_max_str_digits=0',str(Path(__file__).resolve()),
+                             '--price-worker',json.dumps((list(rows.items()),ts,list(fact),list(map(str,extra))))],
+                            capture_output=True,check=True,timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return False
+    return proc.stdout.strip()==b'PROVED'
+
+
+def run(h, hints, maxdepth, node_cap, seconds, extra=(), start_price_depth=2, price_seconds=0):
     initial=seed(h)
     rg=registry(extra)
     O.owner_registry=lambda:rg
@@ -39,8 +50,15 @@ def run(h, hints, maxdepth, node_cap, seconds, extra=(), start_price_depth=2):
         ordered=sorted(targets,key=lambda p:p**(rows[p]-R.C.valuation(out,p)),reverse=True)
         if level>=start_price_depth:
             for ts in [tuple(ordered[:n]) for n in range(min(3,len(ordered)),0,-1)]:
-                z=cost(rows,ts,fact)
-                if z is not None and min(z[:2])>R.B:
+                if price_seconds:
+                    remaining=seconds-(monotonic()-start)
+                    if remaining<=0:
+                        return ['open']
+                    strict=timed_cost(rows,ts,fact,extra,min(remaining,price_seconds))
+                else:
+                    z=cost(rows,ts,fact)
+                    strict=z is not None and min(z[:2])>R.B
+                if strict:
                     return ['cost',list(ts),list(fact)]
         if level<maxdepth and fact:
             items=tuple(rows.items())
@@ -70,6 +88,13 @@ def run(h, hints, maxdepth, node_cap, seconds, extra=(), start_price_depth=2):
     return tree
 
 if __name__=='__main__':
+    if len(sys.argv)==3 and sys.argv[1]=='--price-worker':
+        row,ts,hs,extra=json.loads(sys.argv[2])
+        rg=registry(tuple(map(Path,extra)))
+        O.owner_registry=lambda:rg
+        z=cost(dict(row),tuple(ts),hs)
+        print('PROVED' if z is not None and min(z[:2])>R.B else 'OPEN')
+        raise SystemExit(0)
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('h',type=int)
     parser.add_argument('--hints',type=Path,action='append',default=[])
@@ -77,11 +102,14 @@ if __name__=='__main__':
     parser.add_argument('--depth',type=int,default=3)
     parser.add_argument('--nodes',type=int,default=1000)
     parser.add_argument('--seconds',type=int,default=90)
+    parser.add_argument('--price-seconds',type=float,default=0,help='hard deadline per pricing attempt (0: in-process caching)')
     parser.add_argument('--output',type=Path,required=True)
     args=parser.parse_args()
     hints=set()
     for p in args.hints:
         raw=p.read_text()
         hints.update(int(n) for n in (json.loads(raw) if p.suffix=='.json' else raw.split()) if str(n).isdecimal())
-    tree=run(args.h,hints,args.depth,args.nodes,args.seconds,tuple(args.registry))
+    if args.price_seconds<0:
+        parser.error('--price-seconds must be nonnegative')
+    tree=run(args.h,hints,args.depth,args.nodes,args.seconds,tuple(args.registry),price_seconds=args.price_seconds)
     args.output.write_text(json.dumps({'h':args.h,'tree':tree},separators=(',',':'))+'\n',encoding='ascii')
