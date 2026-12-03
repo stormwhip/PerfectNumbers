@@ -41,5 +41,6 @@ def verify_cell():
 
 if __name__=='__main__':
     result=verify_cell()
-    if '--check' in sys.argv:assert result==json.loads((C/'Close48Receipt.json').read_bytes())
+    if '--check' in sys.argv:
+        assert json.loads(json.dumps(result))==json.loads((C/'Close48Receipt.json').read_bytes())
     print(json.dumps(result,indent=2))

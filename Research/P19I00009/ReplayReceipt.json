@@ -16,6 +16,7 @@
     "h6_original_triple": {"entry": "Research/P19I00009/A/Replay.py", "exit": 0, "anchor": 2, "pivot": 719850697, "exponent": 10, "closed": 52210, "open": 0, "sha256": "727c5830baf949051a53eb33c323c6b1e93f442ac7f2f58a8ba177b91cc712b6"},
     "h34_owner_splits": {"entry": "Research/P19I00009/E/H34Owners.py", "exit": 0, "prior_open_prefixes_closed": 3, "closed": 13030, "open": 170, "open_seed_manifest": "E/H34Open170.json.gz"},
     "h34_graft": {"entry": "Research/P19I00009/E/Pilot34.py", "exit": 0, "closed": 13003, "open": 173},
+    "h78_height_six_eight": {"entries": ["Research/P19I00009/B/Check78V68.py", "Research/P19I00009/B/Emitter78V6.py --check"], "exit": 0, "removed_heights": [6,8], "v6_lifted_classes": 1287702, "remaining_exact_heights": [2,4]},
     "h78_height_ten": {"entry": "Research/P19I00009/B/Check78V10.py", "exit": 0, "removed_v854308671269": 10, "remaining_exact_heights": [2,4,6,8]},
     "h78_price_graft": {"entry": "Research/P19I00009/B/PriceGraft78.py Research/P19I00009/B/Packets/H78PriceGraft.json", "exit": 0, "closed_finer_prefixes": 30, "open_prefixes": [[854308671269,2],[854308671269,4],[854308671269,6],[854308671269,8],[854308671269,10]]},
     "h78_owner_grafts": {"entry": "Research/P19I00009/B/Prefix.py Research/P19I00009/B/Packets/H78Graft.json.gz", "exit": 0, "whole_old_prefixes_closed": 3, "finer_open_prefixes": 35, "top_owner_ceiling": 12, "sha256": "41fee418f4b6ba8a97580c7e2a42ddda7b5fa494b4a046d6f1fa39e3ccfe5919"},
