@@ -28,7 +28,7 @@ def run():
     return dict(scope=[18,1],fixed_v3=0,remaining_pairs=parent['remaining_pairs']-len(z['excluded']),**z)
 
 
-def project(pairs,labels,ps,reg,extra_reserve=None):
+def project(pairs,labels,ps,reg,extra_reserve=None,*,known_support=None):
     # Any callback must bound additional incremental mass on bases outside
     # the fixed and DP-owner sets; XD has already prepaid all of D.
     assert len({(p,e) for p,e,_ in pairs})==len(pairs)
@@ -40,7 +40,9 @@ def project(pairs,labels,ps,reg,extra_reserve=None):
         assert gcd(D,bans)==1 and all(reg(q) for q in fixed)
         debts=tuple(h-R.C.valuation(out,q) for q,h in fixed.items())
         guards=tuple(q**(b+1) for q,b in zip(fixed,debts))
-        owners={q:R.C.valuation(D,q) for q in ps if D%q==0}
+        support=tuple(q for q in ps if D%q==0) if known_support is None else tuple(known_support(D))
+        assert len(set(support))==len(support) and all(D%q==0 for q in support)
+        owners={q:R.C.valuation(D,q) for q in support}
         assert all(reg(q) for q in owners) and not set(owners)&set(fixed)
         reserve=prod(q for q,c in owners.items() if c%2)
         if extra_reserve is not None:reserve*=extra_reserve(fixed,D,owners)
