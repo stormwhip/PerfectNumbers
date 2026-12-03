@@ -14,7 +14,7 @@ P=BASE[1]
 FAC=(11,181,241,1151,405041871821,2381199103376877204150795161)
 Q=FAC[-1]
 
-def run(child=10):
+def run(child=10, *, authenticated_state=False):
     assert __debug__ and child in (1,2,4,5,6,8,9,10) and 4 in spectrum()
     files=(HERE/'Packets/H72V4Primes.json',)
     if child in (1,4):files=(*files,HERE/f'Packets/H72V4Child{child}Primes.json')
@@ -42,6 +42,7 @@ def run(child=10):
     assert all(reg(p) and D%p==0 for p in cached)
     owners=sorted(p for p in set(O.primes(3000))|set(HINTS)|set(FAC)|set(cached)|{4737847} if D%p==0)
     assert all(reg(p) for p in owners)
+    if authenticated_state:return rows,targets,owners
     z=cost(rows,targets,owners)
     closed=z is not None and min(z)>R.B
     if child%2:assert Q%4==child%4==1
