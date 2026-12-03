@@ -24,7 +24,7 @@ def registry():
     return cache(lambda p: proof(p) if p in (NEW,LARGE) else old(p))
 
 
-def verify(paid=False, *, fully=False):
+def verify(paid=False, *, fully=False, domains=False):
     rows={19:30,T:18,S:32}
     known=tuple(map(int,json.loads((H/'C/LinearOwners.json').read_bytes())['32']))
     if paid or fully:
@@ -48,7 +48,7 @@ def verify(paid=False, *, fully=False):
     raw=Fraction(X*T**(2*g)*S**(2*k)*prod(ordinary.values()),bank)
     minimum={r:min(a[1] for a in z) for r,z in opts.items()}; E=prod(minimum.values())
     outside=B//(X*(D//prod(parts))*E)
-    counts=[0,0]; ranges={}
+    counts=[0,0]; ranges={}; by_block=[{} for _ in parts]
     for j,v in product(range(g+1),range(k+1)):
         M=T**j*S**v; lo=max(3,2*M-1)
         solo=min(ext//E,int(B*M*M/raw))
@@ -71,10 +71,20 @@ def verify(paid=False, *, fully=False):
                 if not min_return<=H0<=max_return:continue
                 mid=ranges.setdefault(ix,{'coords':set(),'shapes':0,'requires_topup':0,'base_smaller_than_return':0})
                 mid['coords'].add((j,v)); mid['shapes']+=1
+                if ix<len(parts):
+                    key=(i,u); prev=by_block[ix].get(key,lo)
+                    by_block[ix][key]=min(prev,lo)
                 if 2*lo*H0<=3*Z:continue
                 mid['requires_topup']+=1
                 topup=(cap//Z)//lo
                 mid['base_smaller_than_return']+=topup<H0
+    if fully:
+        assert parts[1:]==[1,1,1]
+        assert 4 not in ranges
+    if domains:
+        assert fully and counts[1]==0
+        assert len(ranges)==1 and ranges[0]['shapes']==ranges[0]['base_smaller_than_return']
+        return parts[0],outside,by_block[0]
     return {'scope':[18,32],'block_decimal_floors':[len(str(z))-1 for z in parts],'parity_debt':debt,
             'unit_blocks':[i for i,z in enumerate(parts) if z==1],
             'solo_coordinates':counts[0],'named_emitter_coordinates':counts[1],
