@@ -18,7 +18,6 @@ Within `f=2,h=6` the historical proof leaves 23 exact triples `(anchor exponent,
 | `(16,187304926621,16)` | Historical [137 exact domain](G/Anchor137.py), four new [native slices](A/Readme.md), [v137=40 joint prices](F/Slice40.py), [v137=10 hybrid](F/Slice10.py), and [v137=6 exact Euler balance](D/H6.md) |
 | `(16,187304926621,18)` | Same historical exact domain, [v137=10 hybrid](F/Slice10.py), [v137=4,6 outer/inner Euler exhaustion](D/H18.md) |
 | `(22,47,16)` | [Exact hybrid](A/Hybrid22.py) with 13 native children, 10 price children and [independent separation of the two difficult priced branches](F/Anchor22Audit.py) |
-
 | `(2,719850697,40)` | [Complete prepaid direct/reciprocal CRT](A/Anchor2X40CRT.md), 2,940,490 classes and 22 exact divisions; all Euler alternatives excluded |
 | `(2,719850697,42)` | [Same exact CRT method, separate receipt](A/Anchor2X42CRT.json), 3,279,282 classes, all intervals empty |
 
@@ -27,6 +26,8 @@ None of the nested slices is credited twice. Two original anchors (2 and 22) sti
 ## Related partial f12 and f18 results
 
 [The f12 certificates](B/README.md) fix small-prime absences on eight cells and reduce `h=78` to five exact heights `v854308671269∈{2,4,6,8,10}`, each now excluded by its own replayed argument. The combined [whole-cell binder](Close78.py) checks the five exclusions against the stock owner cover; see the [checkpoint](Checkpoint.md) for the exact proof chain. [The f18 certificates](C/Readme.md) restrict the Euler position and support. In `h=48`, [strict Euler classification](C/Linear.py) excludes all but the exterior linear alternative. The inherited reserve and complete finite scans leave six exact coordinates. The [reciprocal CRT proof](C/Emitter48Reciprocal.md) excludes all six: 131,858 necessary emitter classes have an empty direct or complementary interval. Independently, [the compact proof](C/Close48.py) uses the additional prepaid-cost bound to restrict the emitter below its receiving modulus. It closes all 37 directly recalculated reserve windows without scanning Euler candidates, covering 8,659,916 lifted classes. The two arguments exclude the whole `(18,48)` second cell.
+
+In `(18,32)`, the [full secondary factorization](H32Paid.md) allows all prime factors of `σ(42409^32)` to be priced as named owners. This strictly excludes named or anonymous nonlinear Euler and leaves no interior linear position. No named or fresh emitter is affordable. For the sole anonymous carrier, the top-up bound forces an ordinary emitter prime below its return modulus. [The complete CRT check](H32Topup.py) excludes all 60 merged returns and their 2,164,340 classes.
 
 ## Offline verification
 
