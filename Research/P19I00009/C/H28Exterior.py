@@ -11,7 +11,7 @@ from Linear import ratio_data,strip,losses
 from PairedPrice import root
 
 
-def run(*, sharpen=False):
+def run(*, sharpen=False, reciprocal=False):
     assert __debug__
     T,S=R.T,R.SECOND[18]; rows={19:30,T:18,S:28}; B=R.B
     reg=PrimeRegistry(json.loads((C/'H28Registry.json').read_bytes())); inherited=O.owner_registry()
@@ -23,6 +23,8 @@ def run(*, sharpen=False):
     E=prod(min(x[1] for x in table) for table in columns.values())
     Z=strip(D,owners)
     assert Z>1 and Z%19 and R.C.sigma(T,18)%Z==0
+    rough=10_000_001
+    if reciprocal:assert sharpen and all(Z%c for c in range(39,rough,38))
     parity=1 if isqrt(Z)**2==Z else next((a for a in range(3,10001,2) if R.C.valuation(Z,a)%2),10001)
     loss,nl,_,_=losses(T,S,g,k,B//X,tuple(set(rows)|set(owners)),False)
     raw=Fraction(X*T**(2*g)*S**(2*k)*prod(owners.values()),loss)
@@ -88,10 +90,24 @@ def run(*, sharpen=False):
                             if gcd(i,d)>1:continue
                             x=pow(gen,i,q); r=x+q*((1-x)*inv%38)
                             if r<3:r+=38*q
-                            cnt=max(0,(hi-r)//(38*q)+1)
+                            mod=38*q
+                            lo=3
+                            if reciprocal and (j,v) in ((5,18),(6,10)):
+                                lo=rough
+                            r=lo+(r-lo)%mod
+                            cnt=max(0,(hi-r)//mod+1)
+                            direct=True
+                            if reciprocal and (j,v) in ((5,18),(6,10)) and cnt:
+                                assert gcd(r,mod)==1
+                                ca=(Z+hi-1)//hi; cb=Z//lo
+                                x=Z*pow(r,-1,mod)%mod
+                                cr=ca+(x-ca)%mod; nc=max(0,(cb-cr)//mod+1)
+                                if nc<cnt:r,cnt,direct=cr,nc,False
                             if cnt>512:
                                 unresolved=True;continue
-                            for z in range(r,r+cnt*38*q,38*q):
+                            for zz in range(r,r+cnt*mod,mod):
+                                if Z%zz:continue
+                                z=zz if direct else Z//zz
                                 if Z%z:continue
                                 if H is None:unresolved=True;continue
                                 alpha=R.C.valuation(Z,z)
@@ -112,8 +128,9 @@ def run(*, sharpen=False):
 if __name__=='__main__':
     sys.set_int_max_str_digits(0)
     sharpen='--sharpen' in sys.argv
-    z=run(sharpen=sharpen)
+    reciprocal='--reciprocal' in sys.argv
+    z=run(sharpen=sharpen or reciprocal,reciprocal=reciprocal)
     if '--check' in sys.argv:
-        receipt='H28ExteriorSharpenReceipt.json' if sharpen else 'H28ExteriorReceipt.json'
+        receipt='H28ExteriorReciprocalReceipt.json' if reciprocal else ('H28ExteriorSharpenReceipt.json' if sharpen else 'H28ExteriorReceipt.json')
         assert z==json.loads((C/receipt).read_bytes())
     print(json.dumps(z,indent=2))
