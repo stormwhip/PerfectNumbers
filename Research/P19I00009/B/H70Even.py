@@ -16,9 +16,9 @@ from LargeOrder import lift
 from PairedPrice import losses,root
 
 
-def evaluate(a, extra=(), exact=None):
+def evaluate(a, extra=(), exact=None, prime_files=()):
     assert __debug__ and a in (10,12,14,16)
-    rg=registry();rows={**seed(70),BASE[1]:a}
+    rg=registry(prime_files);rows={**seed(70),BASE[1]:a}
     if exact is not None:
         p,h=exact
         assert p not in rows
