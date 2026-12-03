@@ -91,7 +91,9 @@
     "KGe12x4Native.json.gz": "bfeebe19e2eed1d02e006ac153a8e8609a8f1ccf79d63b20527e7a783f894e1a",
     "KGe12x10Native.json.gz": "5515cb1e9fd89399d0dafc40d34b654ed587a948366f5a0045cd34e6c92351f4",
     "KGe12x1Recursive.json.gz": "8cc629668739074d52e89dc02097f0e99c9314afeb44c8fa9c7b70b993200887",
-    "KGe16x1Recursive.json.gz": "0d4c68b3560f73b4ec5c59336abf269e393beab9d32647f4158232a20f37f17d"
+    "KGe16x1Recursive.json.gz": "0d4c68b3560f73b4ec5c59336abf269e393beab9d32647f4158232a20f37f17d",
+    "RecursiveExtra.py": "2250deea280c5cd182a28877d689a2612b985d1b60015014282189ab0c7e2b35",
+    "KGe10x6Recursive.json.gz": "98d186bb7b313fd341c45761ff5a9084605caead599050c86e6bbb19dae3c483"
   },
   "recursive_pairs": {
     "inputs": [
@@ -122,5 +124,15 @@
       "NativePair.py 12 10"
     ],
     "scope": "18680/0,402/0,1003/0 from original exact secondary states."
+  },
+  "recursive_extra": {
+    "inputs": [
+      "RecursiveExtra.py",
+      "KGe10x6Recursive.json.gz"
+    ],
+    "replays": [
+      "RecursiveExtra.py KGe10x6"
+    ],
+    "scope": "Entire (10,6) disjoint secondary pair; no extra credit for inner nodes. Uses frozen Recursive6.py."
   }
 }

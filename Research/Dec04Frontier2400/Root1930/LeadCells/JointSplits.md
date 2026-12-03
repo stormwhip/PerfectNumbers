@@ -6,4 +6,6 @@ For an odd-valuation leaf let `X` be the assigned input, `D` the unabsorbed odd 
 
 * [12/80](JointSplits/F12_80.json) — 8 full splits, 12 odd-valuation and 123 multi-receiver terminals, no open child. The least price has decimal floor 2400: the verifier uses strict `>10^2400`, **not** a decimal-floor comparison.
 
+* [12/82](JointSplits/F12_82.json) — 9 full splits, 12 odd-valuation and 159 multi-receiver terminals; least decimal price floor 2404, no open child. Together these two distinct cells reduce the former 55 to 53 (`1+32+20`).
+
 Run from the root, Python stdlib only: `python -I -S -B -X int_max_str_digits=0 Research/Dec04Frontier2400/Root1930/LeadCells/JointSplits.py`.
