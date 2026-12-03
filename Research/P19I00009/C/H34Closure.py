@@ -13,7 +13,8 @@ from H34FactorScout import authenticate
 def verify():
     assert __debug__
     factors,reg=authenticate()
-    inherited=I.O.owner_registry()
+    original=I.O.owner_registry
+    inherited=original()
     try:
         I.O.owner_registry=lambda: (lambda p: inherited(p) or reg(p))
         interior=I.run(100000,factors)
@@ -23,7 +24,7 @@ def verify():
         assert exterior==json.loads((C/'Exterior34FiniteReceipt.json').read_bytes())
         assert len(exterior)==8 and all(not x[-1] for x in exterior)
     finally:
-        I.O.owner_registry=inherited
+        I.O.owner_registry=original
     return dict(cell=[18,34],named_nonlinear_floor=interior['named_nonlinear_floor'],
                 unnamed_interior=0, exterior_windows=len(exterior),
                 exterior_multipliers=sum(x[2] for x in exterior),

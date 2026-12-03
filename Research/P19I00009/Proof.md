@@ -6,7 +6,7 @@
 
 The prime `T=(19^31−1)/18` is forced. For fixed rows write `X=∏p^e` and `D=odd(∏σ(p^e))/gcd(X,odd(∏σ(p^e)))` after testing fixed-base oversupply. Then `XD∣N`. Splitting a forced prime `r` starts from its prepaid exponent `c=v_r(D)`; the bare size cost at `e` is `XD·r^(e−c)`. All exact splits preserve the inclusive boundary and reject only verified Euler incompatibility, oversupply, strict size excess or strict abundance excess. Independent [partition reconstruction](G/Rebuild.py) verifies primes, integer tails and historical certificate sets. A canonical root 19 needs no earlier-root exclusions.
 
-The original 23 first values reduce to `f=v_T(N)∈{2,12,18}`. The reconstructed second rows have sizes `1/32/20`. With the new whole-cell exclusions `(12,78)`, `(18,32)` and `(18,48)`, their complement is `1/31/18`, or **50 open second rows**. All other new exclusions are nested inside those rows. See [Coverage.json](Coverage.json) for the precise parameters.
+The original 23 first values reduce to `f=v_T(N)∈{2,12,18}`. The reconstructed second rows have sizes `1/32/20`. With the new whole-cell exclusions `(12,78)`, `(18,32)`, `(18,34)` and `(18,48)`, their complement is `1/31/17`, or **49 open second rows**. All other new exclusions are nested inside those rows. See [Coverage.json](Coverage.json) for the precise parameters.
 
 ## New complete original h6 triples
 
@@ -28,6 +28,8 @@ None of the nested slices is credited twice. Two original anchors (2 and 22) sti
 [The f12 certificates](B/README.md) fix small-prime absences on eight cells and reduce `h=78` to five exact heights `v854308671269∈{2,4,6,8,10}`, each now excluded by its own replayed argument. The combined [whole-cell binder](Close78.py) checks the five exclusions against the stock owner cover; see the [checkpoint](Checkpoint.md) for the exact proof chain. [The f18 certificates](C/Readme.md) restrict the Euler position and support. In `h=48`, [strict Euler classification](C/Linear.py) excludes all but the exterior linear alternative. The inherited reserve and complete finite scans leave six exact coordinates. The [reciprocal CRT proof](C/Emitter48Reciprocal.md) excludes all six: 131,858 necessary emitter classes have an empty direct or complementary interval. Independently, [the compact proof](C/Close48.py) uses the additional prepaid-cost bound to restrict the emitter below its receiving modulus. It closes all 37 directly recalculated reserve windows without scanning Euler candidates, covering 8,659,916 lifted classes. The two arguments exclude the whole `(18,48)` second cell.
 
 In `(18,32)`, the [full secondary factorization](H32Paid.md) allows all prime factors of `σ(42409^32)` to be priced as named owners. This strictly excludes named or anonymous nonlinear Euler and leaves no interior linear position. No named or fresh emitter is affordable. For the sole anonymous carrier, the top-up bound forces an ordinary emitter prime below its return modulus. [The complete CRT check](H32Topup.py) excludes all 60 merged returns and their 2,164,340 classes.
+
+In `(18,34)`, [five certified factors of the peeled `Φ35` output](C/H34Closure.md) give the strict named/nonlinear floor 2738 and no anonymous interior linear position. The exterior projection leaves eight windows, all for the `Φ19(T)` carrier. Exhausting their 981 odd multipliers and the 19 primitive-order paths for the four Fermat passes leaves no emitter or unknown class. [The stock binder](C/H34Closure.py) replays both parts.
 
 ## Offline verification
 

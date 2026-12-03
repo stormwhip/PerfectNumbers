@@ -169,6 +169,12 @@ def main():
     second['seconds'][18].remove(32)
     new.append({'scope':[18,32],'open':0,'verifier':'H32Topup.py --check',
                 'merged_returns':h32['merged_returns'],'direct_crt_classes':h32['classes']})
+    assert 34 in second['seconds'][18]
+    h34=json.loads(run(H/'C/H34Closure.py'))
+    assert h34['cell']==[18,34] and h34['closed'] and h34['unnamed_interior']==0
+    second['seconds'][18].remove(34)
+    new.append({'scope':[18,34],'open':0,'verifier':'C/H34Closure.py',
+                'exterior_multipliers':h34['exterior_multipliers'],'order_paths':h34['order_paths']})
     secs={f:hs for f,hs in second['seconds'].items() if hs}
     assert secs, 'closed-frontier acceptance requires final global ledger audit'
     coverage={'schema':'P19I00009Coverage1','base':BASE,'status':'OPEN','key':[19,30],
