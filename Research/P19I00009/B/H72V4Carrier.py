@@ -1,6 +1,7 @@
 """Exact return-size projection for compulsory anonymous exterior emitters."""
 from bisect import bisect_left,bisect_right
 from itertools import product
+from math import prod
 import json,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
@@ -8,9 +9,12 @@ from Domain import R
 from H72V4Free import compute as base
 
 
-def compute(*, state=None):
+def compute(*, state=None, block_count=2):
     targets,gaps,raw,F,blocks=base(carrier=True,state=state)
-    assert len(blocks)==2 and all(f>1 for (_,_,Z),f in blocks)
+    assert len(blocks)==block_count and all(f>=1 for (_,_,Z),f in blocks)
+    released=prod(Z*f for (_,_,Z),f in blocks)
+    assert F%released==0
+    hold_all=R.B//(F//released)
     # q and its emitter occupy different roles: q is exterior to all fixed
     # demand, while the emitter has exactly one possible carrier because the
     # peeled block products are pairwise coprime (checked in base).
@@ -20,7 +24,7 @@ def compute(*, state=None):
     for (p,d,Z),f in blocks:
         # Hold out only the emitter's own whole block and its parity top-up.
         U=R.B//(F//(Z*f))
-        coords=set();env={};pair_count=0;single=0;hold_both=R.B//(F//((blocks[0][0][2]*blocks[0][1])*(blocks[1][0][2]*blocks[1][1])));big_count=0
+        coords=set();env={};pair_count=0;single=0;big_count=0
         for js in product(*(range(g+1) for g in gaps)):
             M=powers[0][js[0]]*powers[1][js[1]]*powers[2][js[2]]
             q0=max(5,2*M-1)
@@ -29,7 +33,7 @@ def compute(*, state=None):
             threshold=raw*comp/(3*R.B*M*M)
             lo=threshold.numerator//threshold.denominator+1
             hi=(3*U-1)//comp
-            hi_hold_both=(3*hold_both-1)//comp
+            hi_hold_both=(3*hold_all-1)//comp
             if hi_hold_both<lo:continue
             e=gaps[1]-js[1]+1
             for i,w in product(range(gaps[0]-js[0]+1),range(gaps[2]-js[2]+1)):

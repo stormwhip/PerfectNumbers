@@ -11,7 +11,7 @@ from H72V4Free import compute as base
 from Linear import crt,divisors
 
 
-def compute(limit=300, *, state=None, tighten=False):
+def compute(limit=300, *, state=None, tighten=False, allow_phi9=False):
     assert __debug__ and 0<=limit<=(5000 if tighten else 300)
     targets,gaps,raw,F,blocks=base(carrier=True,state=state)
     pw=[[p**a for a in range(g+1)] for p,g in zip(targets,gaps)]
@@ -31,7 +31,7 @@ def compute(limit=300, *, state=None, tighten=False):
             def exact(q):
                 return not tighten or all((q+1)%(x**(e+1)) for x,e in zip(targets,ids))
             s=stats[b];s['raw_coordinates']+=1
-            assert d in (13,73)
+            assert d in (13,73) or (allow_phi9 and d==9)
             # No ordinary parity top-up from q's own block required; keep the
             # other block and named inputs. q is already paid once in D.
             # For q|Z at valuation 1 this does not add a q cap independent of Z.
