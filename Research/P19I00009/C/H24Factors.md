@@ -11,3 +11,9 @@ python -I -S -B -X int_max_str_digits=0 Research/P19I00009/C/H24Factors.py
 ```text
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/C/H24Price.py --check
 ```
+
+[The bounded no-scan projection](H24Windows.py) uses the only remaining anonymous output block, the peeled `Φ19(T)`. Interior divisors and their cofactors must be `1 mod 38`, combined with the exact Euler return class and `q=1 mod4`. Exterior emitters either touch that block or pay it in full as disjoint input. The projection uses the already verified impossibility of named exterior emitters. Its [exact receipt](H24WindowsReceipt.json) has **100 interior** and **248 exterior** coordinate pairs; 34 exterior pairs still permit a completely disjoint anonymous emitter. Some windows are short, but the largest interior and exterior trial counts have 105 and 132 decimal digits, respectively. It does not scan candidate primes or close either position.
+
+```text
+python -I -S -B -X int_max_str_digits=0 Research/P19I00009/C/H24Windows.py --check
+```
