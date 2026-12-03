@@ -22,6 +22,7 @@
     "h48_window_endpoints": {"entry": "Research/P19I00009/C/Exterior48.py --check", "exit": 0, "pairs": 204},
     "h6_final_anchor16": {"entry": "Research/P19I00009/D/ExteriorH6.py --no-parity; --ph 18 --i 4; --ph 18 --i 6", "exit": 0, "whole_original_triples_closed": 2},
     "h6_anchor22": {"entry": "Research/P19I00009/A/Hybrid22.py", "exit": 0, "native_closed": 37035, "verified_price_leaves": 10, "whole_original_triples_closed": 1},
+    "h48_whole_second": {"entry": "Research/P19I00009/C/Emitter48Reciprocal.py --check", "exit": 0, "scope": [18,48], "all_six_empty_classes": 131858, "remaining_coordinates": 0, "independent_topup": "C/Emitter48Topup.py --check"},
     "h48_reserve": {"entry": "Research/P19I00009/C/Exterior48ReserveFinite.py --compare Research/P19I00009/C/Exterior48ReserveFiniteReceipt.json", "exit": 0, "preceding": 127, "after_reserve": 30, "after_finite": 14},
     "h48_cyclotomic_short_scans": {"entry": "Research/P19I00009/C/Exterior48CycloFinite.py 6:34 9:9 --compare Research/P19I00009/C/Exterior48CycloFiniteReceipt.json", "exit": 0, "closed_windows": 2, "remaining": 12},
     "h6_anchor2_x12_partial": {"entry": "Research/P19I00009/A/Hybrid2x12.py", "exit": 0, "terminal_manifest": "A/Terminals2x12.json", "open": 2, "whole_original_triples_closed": 0},

@@ -130,20 +130,34 @@ def main():
     assert set(map(tuple,medium['residual']))==kept-medium_dead
     narrow-=medium_dead
     if a.cold_h48:
-        run(H/'C/Linear.py','--check',48)
         assert json.loads(run(H/'C/Exterior48Finite.py','--extra-owner','--max-width',h48['max_width']))==h48['kernel']
         run(H/'C/Exterior48ReserveFinite.py','--compare',H/'C/Exterior48ReserveFiniteReceipt.json')
         run(H/'C/Exterior48CycloFinite.py','6:34','9:9','--compare',cyclo_path)
         run(H/'C/Exterior48Selected.py','5:42','8:17','--check-parity','--compare',selected_path)
         run(H/'C/Exterior48ReserveFinite.py','--min-width',2000001,'--max-width',22000000,'--compare',medium_path)
+    assert narrow and 48 in second['seconds'][18]
+    classified=json.loads(run(H/'C/Linear.py','--check',48))
+    assert classified['h']==48 and classified['nonlinear_floor']>=2401
+    assert classified['linear_internal_floor']>=2401 and classified['internal_after']==0
+    rec=json.loads(run(H/'C/Emitter48Reciprocal.py','--check'))
+    assert len(rec)==len(narrow) and {tuple(s['cell']) for s in rec}==narrow
+    assert all(s['counters'][0]==s['counters'][1]>0 and not any(s['counters'][2:])
+               and not(s['remaining_shapes'] or s['witness'] or s['mask']) for s in rec)
+    chk=json.loads(run(H/'C/Emitter48Topup.py','--check'))
+    assert chk['closed'] and chk['checked']==len(narrow) and {tuple(s['scope']) for s in chk['cells']}==narrow
+    assert all(s['tested_crt_classes']>0 and s['inside']==0 and not s['open'] for s in chk['cells'])
+    second['seconds'][18].remove(48)
+    new.append({'scope':[18,48],'open':0,'verifier':'C/Emitter48Reciprocal.py --check',
+                'independent':'C/Emitter48Topup.py --check','exterior_windows_eliminated':len(narrow),
+                'reciprocal_crt_classes':sum(s['counters'][0] for s in rec)})
     secs={f:hs for f,hs in second['seconds'].items() if hs}
     assert secs, 'closed-frontier acceptance requires final global ledger audit'
     coverage={'schema':'P19I00009Coverage1','base':BASE,'status':'OPEN','key':[19,30],
               'first_domain':second['first_domain'],'firsts_remaining':sorted(secs),'seconds_remaining':secs,
               'h6_triples_remaining':sorted(triples),'h6_anchor16_v137_remaining':{b:sorted(v) for b,v in anchors.items()},
               'new_exact_grafts':new,'cold_baseline':a.cold_baseline,
-              'f18_h48':{'exterior_linear_pairs_remaining':len(narrow),
-                          'remaining_coordinates':sorted(narrow),
+              'f18_h48':{'closed':True,'exterior_linear_pairs_remaining':0,
+                          'remaining_coordinates':[],'last_six_closed':sorted(narrow),
                          'cold_replayed':a.cold_h48,
                           'receipts':[p.relative_to(H).as_posix() for p in (cyclo_path,selected_path,medium_path)]}}
     out=json.dumps(coverage,sort_keys=True,indent=2)+'\n'

@@ -1,6 +1,6 @@
 # P19_I00009 — exact first height 18
 
-**No new whole second cell or shard closure.** This packet starts from the pinned [`Root1930` residual](../../Dec04Frontier2400/Root1930/Proof.md) at main `52f4c867` and the audited [coverage set](../../Dec04Frontier2400/PairedAudit/Frontier.py). Put `T = σ(19^30) = 243270318891483838103593381595151809701`, `S = 42409`, and let `h = v_S(N)`. The original scope of every result is `19^30 ‖ N`, `T^18 ‖ N`, `S^h ‖ N`, `N ≤ 10^2400`.
+**The whole second cell h48 is excluded. The first height 18 and the shard remain open.** This packet starts from the pinned [`Root1930` residual](../../Dec04Frontier2400/Root1930/Proof.md) at main `52f4c867` and the audited [coverage set](../../Dec04Frontier2400/PairedAudit/Frontier.py). Put `T = σ(19^30) = 243270318891483838103593381595151809701`, `S = 42409`, and let `h = v_S(N)`. The original scope of every result is `19^30 ‖ N`, `T^18 ‖ N`, `S^h ‖ N`, `N ≤ 10^2400`.
 
 | Cluster | Original live h | Current deduction |
 |---|---|---|
@@ -45,7 +45,7 @@ python -I -S -B -X int_max_str_digits=0 Research/P19I00009/C/Linear.py --check
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/C/Exterior48.py --check
 ```
 
-The [post-reserve finite scans](ReserveMethod.md) and two [selected 10B-parity scans](Exterior48SelectedReceipt.json) now leave exactly `(5,41),(6,33),(7,25),(8,16),(9,8),(10,0)`. The [ordinary emitter-order masks](Emitter48Plan.md) are a further exact necessary condition inside those six windows, not a completed scan. Both [unmasked](Exterior48Checkpoint.py) and [masked](Exterior48Masked.py) resumable drivers preserve bounded tiles without crediting unfinished windows.
+The [post-reserve finite scans](ReserveMethod.md) and two [selected 10B-parity scans](Exterior48SelectedReceipt.json) left exactly `(5,41),(6,33),(7,25),(8,16),(9,8),(10,0)`. The [reciprocal emitter proof](Emitter48Reciprocal.md) empties all 131,858 needed CRT classes, excluding the whole exterior case. An [independent direct-only argument](Emitter48Topup.py) gives the same exclusion. The [ordinary emitter-order masks](Emitter48Plan.md) and any partial window scans are superseded for this cell. Both [unmasked](Exterior48Checkpoint.py) and [masked](Exterior48Masked.py) resumable drivers preserve bounded tiles without crediting unfinished windows.
 
 ## Producer searches (not new proof credit)
 

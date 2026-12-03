@@ -6,7 +6,7 @@
 
 The prime `T=(19^31−1)/18` is forced. For fixed rows write `X=∏p^e` and `D=odd(∏σ(p^e))/gcd(X,odd(∏σ(p^e)))` after testing fixed-base oversupply. Then `XD∣N`. Splitting a forced prime `r` starts from its prepaid exponent `c=v_r(D)`; the bare size cost at `e` is `XD·r^(e−c)`. All exact splits preserve the inclusive boundary and reject only verified Euler incompatibility, oversupply, strict size excess or strict abundance excess. Independent [partition reconstruction](G/Rebuild.py) verifies primes, integer tails and historical certificate sets. A canonical root 19 needs no earlier-root exclusions.
 
-The original 23 first values reduce to `f=v_T(N)∈{2,12,18}`. The remaining exact second rows have sizes `1/32/20`. The 53 second rows are still open at this level; all further results are inside those rows. See [Coverage.json](Coverage.json) for the precise parameters.
+The original 23 first values reduce to `f=v_T(N)∈{2,12,18}`. The reconstructed second rows have sizes `1/32/20`. With the new whole-cell exclusion `(18,48)`, their complement is `1/32/19`, or **52 open second rows**. All other new exclusions are nested inside those rows. See [Coverage.json](Coverage.json) for the precise parameters.
 
 ## New complete original h6 triples
 
@@ -23,7 +23,7 @@ None of the nested slices is credited twice. Two original anchors (2 and 22) sti
 
 ## Related partial f12 and f18 results
 
-[The f12 certificates](B/README.md) fix small-prime absences on eight cells and bound `v854308671269≤12` in `h=78`; no whole f12 cell is excluded. [The f18 certificates](C/Readme.md) restrict the Euler position and support. In `h=48`, only exterior linear Euler remains, in the six exact coordinates listed in [Coverage.json](Coverage.json). The [reserve proof](C/ReserveMethod.md) and [order masks](C/Emitter48Plan.md) constrain the ordinary emitter, while complete finite scans remove only the coordinates listed in their receipts. These are coordinate windows, not a purported list of feasible prime integers. Any candidate either violates a checked necessary predicate or is retained; no primality heuristic can close a window.
+[The f12 certificates](B/README.md) fix small-prime absences on eight cells and bound `v854308671269≤12` in `h=78`; no whole f12 cell is excluded. [The f18 certificates](C/Readme.md) restrict the Euler position and support. In `h=48`, [strict Euler classification](C/Linear.py) excludes all but the exterior linear alternative. The inherited reserve and complete finite scans leave six exact coordinates. The [reciprocal CRT proof](C/Emitter48Reciprocal.md) excludes all six: 131,858 necessary emitter classes have an empty direct or complementary interval. Independently, [the additional prepaid-cost bound](C/Emitter48Topup.py) restricts the emitter below its receiving modulus, and all tested lifted classes lie outside its affordable interval or required residue. The two arguments exclude the whole `(18,48)` second cell.
 
 ## Offline verification
 
