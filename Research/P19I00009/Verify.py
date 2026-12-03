@@ -163,6 +163,12 @@ def main():
     second['seconds'][12].remove(78)
     new.append({'scope':[12,78],'open':0,'verifier':'Close78.py','exact_owner_heights_closed':h78['height_certificates'],
                 'lifted_classes_by_height':h78['lifted_classes_by_height']})
+    assert 32 in second['seconds'][18]
+    h32=json.loads(run(H/'H32Topup.py','--check'))
+    assert h32['scope']==[18,32] and h32['closed'] and h32['open']==[]
+    second['seconds'][18].remove(32)
+    new.append({'scope':[18,32],'open':0,'verifier':'H32Topup.py --check',
+                'merged_returns':h32['merged_returns'],'direct_crt_classes':h32['classes']})
     secs={f:hs for f,hs in second['seconds'].items() if hs}
     assert secs, 'closed-frontier acceptance requires final global ledger audit'
     coverage={'schema':'P19I00009Coverage1','base':BASE,'status':'OPEN','key':[19,30],

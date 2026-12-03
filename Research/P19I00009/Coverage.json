@@ -367,6 +367,16 @@
         78
       ],
       "verifier": "Close78.py"
+    },
+    {
+      "direct_crt_classes": 2164340,
+      "merged_returns": 60,
+      "open": 0,
+      "scope": [
+        18,
+        32
+      ],
+      "verifier": "H32Topup.py --check"
     }
   ],
   "schema": "P19I00009Coverage1",
@@ -422,7 +432,6 @@
       24,
       26,
       28,
-      32,
       34
     ],
     "2": [

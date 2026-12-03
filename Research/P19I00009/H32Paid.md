@@ -6,6 +6,8 @@ The conservative solo exterior projection decreases from 465 to 376 coordinates,
 
 The full factorization of `Φ33(42409)` is `67 · 55639 · 3832039673364211 · 24789415294654435103032063407488683244488101847716996375664078980700207`. The last factor has an offline ECPP chain in the same registry; the other factors are certified by deterministic 64-bit testing. The checker verifies the product `Φ33(42409)·σ(42409^2)·σ(42409^10)=σ(42409^32)`. All secondary output factors can therefore be assigned to named roles in the `--fully-paid` variants. The named/nonlinear floor is then 2726 and **all interior linear positions disappear**. The fully paid exterior pass derives 149 solo coordinates, zero viable named or entirely fresh emitter, and only 56 carrier coordinates with 516 joint compatible returns, each with strict top-up and `r<H`.
 
+For each of the 60 merged returns, take the smallest possible `q0` among its original occurrences. From the strict abundance inequality, `r^e>2q0H/3>Z` where `r` is the ordinary emitter, `e` its even exponent, `H` its fixed return, and `Z` the sole anonymous carrier. Thus `r^e` owes an extra `r` beyond the prepaid carrier. Its inclusive upper bound is the smaller of the power cap and the top-up cap, and is strictly below `H`. Nonramified order lifting modulo the two authenticated return prime powers covers every residue. The stock [whole-cell CRT verifier](H32Topup.py) returned **2,164,340 lifted CRT classes, zero eligible integers and no open rows**, closing `(18,32)`. This logic and role cover were independently statically audited; see the [exact CRT receipt](H32TopupReceipt.json).
+
 ```text
-python -I -S -B -X int_max_str_digits=0 Research/P19I00009/H32Preflight.py --paid
+python -I -S -B -X int_max_str_digits=0 Research/P19I00009/H32Topup.py --check
 ```
