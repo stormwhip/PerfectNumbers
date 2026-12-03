@@ -24,6 +24,16 @@ python -I -S -B -X int_max_str_digits=0 Research/P19I00009/F/Slice10.py --pivot-
 
 Each command proves exactly one whole `v137` child and returns its full scope, with no deduction for the parent original tuple or sibling 137-heights. Timed cold replays: x16 **15.88 s**, four stock terminal counts `57/1/1/33`, analytic floors `2881/2879`; x18 **16.72 s**, stock `44/1/1/7`, analytic floors `2948/2946` (BanCost/independent). All stock trees had zero open leaves. `--d6` checks the analytic branch alone and requires no A stock packet.
 
+## Anchor 22 / pivot 47^16: independent recomputation of forced Q heights 4 and 6
+
+[Anchor22Audit.py](Anchor22Audit.py) independently checks the two late `Q=7550870927` heights for the exact `(2,6,22,47,16)` parent. It rebuilds the arithmetic domains **without** the h6 support bans used by A's discovery, validates five large subjects in [Anchor22Registry.json](Anchor22Registry.json), and uses the separately written PairedAudit `Many` routine for every live child. For `vQ=4` the additional forced prime has heights `{2,4,6}` and floors `2478,2707,2996`; for `vQ=6` its additional forced prime has heights `{1,2,4,5,6,8,9,10}` and floors `2773,2486,2631,3146,2859,3116,3338,3165`. Each underlying comparison is strict. The former `2396` obstruction is precisely `vQ=6` and secondary height `2`; the new verified owners raise the independent minimum to `2486`. This checker does **not** count A's stock complements or close the original tuple itself.
+
+```text
+python -I -S -B -X int_max_str_digits=0 Research/P19I00009/F/Anchor22Audit.py
+```
+
+Cold replay exited zero in **78.79 s**. The exact `vQ=4` domain contains one more value without the support bans (`4`, independently priced at 2707), so the check does not assume that restriction.
+
 ## Exponent 6: what still obstructs this approach
 
 The authenticated `v137=6` child has forced owners `8933·745603139=Φ7(137)`. The same BanCost ordinary/named Euler model reaches 2694 for the named/nonlinear cover and only 2273 for the generic linear side. [Linear6.py](Linear6.py) computes the exact dangerous return-window census of this relaxation. For each return mass `M`, enumerate internal block possibilities with the positive complementary class, and exterior `q=2Mk−1` with odd `k` and inclusive cap
