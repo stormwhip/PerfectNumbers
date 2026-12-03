@@ -14,22 +14,27 @@ from functools import cache
 
 
 NEW=139865333555215418414870895127016861
+LARGE=24789415294654435103032063407488683244488101847716996375664078980700207
+COMPLETE=(55639,3832039673364211,LARGE,NEW)
 
 def registry():
     old=O.owner_registry()
     proof=PrimeRegistry(json.loads((H/'H32OwnerRegistry.json').read_bytes())['ecpp'])
-    assert proof(NEW)
-    return cache(lambda p: proof(NEW) if p==NEW else old(p))
+    assert proof(NEW) and proof(LARGE)
+    return cache(lambda p: proof(p) if p in (NEW,LARGE) else old(p))
 
 
-def verify(paid=False):
+def verify(paid=False, *, fully=False):
     rows={19:30,T:18,S:32}
     known=tuple(map(int,json.loads((H/'C/LinearOwners.json').read_bytes())['32']))
-    if paid:
+    if paid or fully:
         checked=registry()
         O.owner_registry=lambda:checked
-        known+=(NEW,)
+        known+=COMPLETE if fully else (NEW,)
         assert R.C.sigma(S,10)%NEW==0
+        if fully:
+            sigma=lambda e:R.C.sigma(S,e)
+            assert 67*prod(COMPLETE[:3])*sigma(2)*sigma(10)==sigma(32)
     assert all(O.owner_registry()(p) for p in {*rows,*known})
     X,D,ext,g,k,ordinary,_,opts=ratio_data(rows,known)
     assert set(known)<=ordinary.keys() and all(D%p==0 for p in known)
@@ -77,4 +82,4 @@ def verify(paid=False):
 
 if __name__=='__main__':
     assert __debug__
-    print(json.dumps(verify('--paid' in sys.argv),indent=2))
+    print(json.dumps(verify('--paid' in sys.argv,fully='--fully-paid' in sys.argv),indent=2))

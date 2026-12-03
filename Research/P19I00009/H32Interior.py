@@ -8,7 +8,7 @@ import sys
 
 H=Path(__file__).resolve().parent
 sys.path.insert(0,str(H))
-from H32Preflight import T,S,R,O,ratio_data,losses,strip
+from H32Preflight import T,S,R,O,ratio_data,losses,strip,registry,NEW,COMPLETE
 
 
 def crt(a,b,c,d):
@@ -21,9 +21,12 @@ def prog(a,b,m,k):
     return first,max(0,(b-first)//m+1)
 
 
-def run(limit=50_000):
+def run(limit=50_000, *, paid=False, fully=False):
     assert __debug__ and 0<=limit<=100_000
     rows={19:30,T:18,S:32}; known=(206803,1511786519)
+    if paid or fully:
+        reg=registry();O.owner_registry=lambda:reg
+        known+=COMPLETE if fully else (55639,NEW)
     assert all(O.owner_registry()(p) for p in (*rows,*known)) and R.C.sigma(19,30)==T
     X,D,_,g,k,owners,special,_=ratio_data(rows,known)
     A={h:R.C.sigma(S,h) for h in (2,10,32)}
@@ -58,7 +61,10 @@ def run(limit=50_000):
             'remaining':[[*k,v] for k,v in sorted(keep.items())]}
 
 if __name__=='__main__':
-    z=run()
+    paid='--paid' in sys.argv
+    fully='--fully-paid' in sys.argv
+    z=run(paid=paid,fully=fully)
     if '--check' in sys.argv:
+        assert not (paid or fully)
         assert json.loads(json.dumps(z))==json.loads((H/'H32InteriorReceipt.json').read_bytes())
     print(json.dumps(z,indent=2))
