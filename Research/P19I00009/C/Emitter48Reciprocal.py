@@ -38,7 +38,15 @@ def run(*, upgrade=False):
     budget=B//(X*(D//Z)*E*10000000001)
     upgrade_budget=B//(X*D*E*10000000001)
     raw=Fraction(X*V.T**(2*g)*V.S**(2*k)*prod(owners.values()),V.losses(V.T,V.S,g,k,B//X,tuple(set(V.FIX)|set(owners)),False)[0])
-    W=V.cols(json.loads((C/'Exterior48Cyclo10BReceipt.json').read_bytes()))
+    reg=V.R.load_registry(V.R.HERE/'Registry.json')
+    assert reg(V.T) and reg(V.S) and V.R.C.sigma(19,30)==V.T
+    old=json.loads((C/'Exterior48ReserveReceipt.json').read_bytes())['with_parity']
+    receipt=json.loads((C/'Exterior48Cyclo10BReceipt.json').read_bytes())
+    assert receipt['parity']==[10000000001,1,10000000001]
+    assert old['named_coordinates']==receipt['named_coordinates']==0
+    W=V.cols(receipt); parent=V.cols(old)
+    assert len(W)==14 and CELLS<=W.keys()<=parent.keys()
+    assert all(parent[c][0]<=a<=b<=parent[c][1] and a%2==b%2==1 for c,(a,b) in W.items())
     outs=[]
     for j,v in sorted(CELLS):
         M=V.T**j*V.S**v; a,b=W[j,v]; q0=2*M*a-1
