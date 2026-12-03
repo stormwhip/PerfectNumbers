@@ -30,9 +30,11 @@ def nth(n,e):
 
 
 def compute(x=40,limit=64,class_cap=4000000):
-    assert x in (40,42)
+    assert x in (36,40,42)
     z,targets,blocks,budgets,merged=solve(x,windows=True)
-    assert z['nonlinear_floor']>2400 and not any(z[k] for k in ('possible_internal_block_positions','named_emitter_envelopes','named_euler')) and z['emitter_pairs'][0]==0
+    other_empty=(z['nonlinear_floor']>2400 and not any(z[k] for k in ('possible_internal_block_positions','named_emitter_envelopes','named_euler')) and z['emitter_pairs'][0]==0)
+    if not other_empty:
+        return dict(scope=[2,719850697,x],closed=False,projection=z,reports=[])
     reports=[]
     for (d,W),budget,windows in zip(blocks,budgets,merged):
         stride=2*d
@@ -90,7 +92,8 @@ def compute(x=40,limit=64,class_cap=4000000):
 
 if __name__=='__main__':
     assert __debug__
-    x=42 if '--x42' in sys.argv else 40
+    assert not ('--x36' in sys.argv and '--x42' in sys.argv)
+    x=36 if '--x36' in sys.argv else 42 if '--x42' in sys.argv else 40
     out=compute(x)
     if '--check' in sys.argv:
         assert out['closed'] and out==json.loads(Path(__file__).with_name(f'Anchor2X{x}CRT.json').read_bytes())

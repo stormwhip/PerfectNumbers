@@ -14,7 +14,7 @@ from BanCost import T,admissible_ratio,theorem
 C=T.R.C
 assert __debug__ and theorem()
 A=43534329360652033; S=T.R.SECOND[2]; P=719850697
-H={40:(3527,15485783,5410588823502006961),42:(173,)}
+H={36:(223,2887,12211,4178633),40:(3527,15485783,5410588823502006961),42:(173,)}
 
 def floor(q):return len(str(int(q)))-1
 
