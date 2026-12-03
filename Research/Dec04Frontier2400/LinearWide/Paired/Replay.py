@@ -6,9 +6,10 @@ import sys
 from pathlib import Path
 from time import perf_counter
 HERE=Path(__file__).resolve().parent
-CHAIN=(100,120,135,140)
-PREDECESSOR={120:100,135:120,140:135}
+CHAIN=(100,120,130,135,140,150)
+PREDECESSOR={120:100,130:120,135:120,140:135,150:130}
 INTERNAL_K=140
+RESERVE='five'
 BANDS=(1100000,2500000,5500000)
 ANCHORS=(('A',0,29),('C',0,27),('C',62,0),('C',0,26))
 
@@ -26,15 +27,23 @@ def main():
     if {int(f.stem[4:]) for f in HERE.glob('Band*.json')}!=set(BANDS):raise ValueError('wrong band inventory')
     start=perf_counter()
     if a.part in ('all','positions'):
-        for name in ('Test.py','Positions.py','Bounded.py','Sparse.py'):check([HERE/name])
+        for name in ('Test.py','Positions.py','Internal140.py','Sparse.py'):check([HERE/name])
     if a.part in ('all','net'):
-        check([HERE/'Rebates.py'])
+        check([HERE.parents[2]/'CHGN2400'/'Verify.py']);check([HERE.parents[1]/'HighBlocks'/'VerifyJoint.py']);check([HERE.parents[1]/'HighBlocks'/'FullReserve7.py']);check([HERE/'Rebates.py'])
+        if RESERVE!='seven':check([HERE.parents[1]/'HighBlocks'/'FullReserve5.py'])
         check([HERE/'NetGrid.py','--K',CHAIN[0],'--prove','--workers',a.workers,'--compare',HERE/'Net100.json'])
         for index,new in enumerate(CHAIN[1:],1):
             old=PREDECESSOR[new]
             if old not in CHAIN[:index] or old>=new:raise ValueError('unproved predecessor')
             check([HERE/'NetBudget.py',new,'--prior',old]);check([HERE/'NetGrid.py','--K',new])
         if INTERNAL_K>CHAIN[-1]:check([HERE/'NetBudget.py',INTERNAL_K,'--internal'])
+        check([HERE/'Bootstrap.py','--K',135]);check([HERE/'NetBudget.py',85,'--minimum',10**58+1,'--omit-large'])
+        check([HERE/'NetBudget.py',75,'--minimum',10**58+1,'--omit-emitter'])
+        if CHAIN[-1]>=150:
+            check([HERE/'Supplier.py',150,'--detailed','--compare',HERE/'Supplier150.json'])
+            check([HERE/'SourceCell.py','--compare',HERE/'SourceCells150.json']);check([HERE/'SourceCell.py','--seven','--compare',HERE/'SourceCells7.json']);check([HERE/'ExteriorFloor.py',93,'--prove'])
+            if RESERVE!='seven':check([HERE/'ExteriorFloor.py',113,'--mode','C5A7','--prove'])
+            if RESERVE=='five':check([HERE/'ExteriorFloor.py',139,'--mode','five','--prove'])
     if a.part in ('all','bands'):
         lo=1000000
         for hi in BANDS:

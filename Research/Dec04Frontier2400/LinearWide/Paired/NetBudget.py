@@ -69,7 +69,7 @@ def forbidden(r):return tuple(forbidden_lengths(r))
 @cache
 def large_cost(r,minimum):
     # Compare rational net_20 to an integer twentieth power, never round up.
-    from VerifyJoint import root
+    from ExactRoot import root
     v,_=net(r,minimum)
     n=root(v.numerator//v.denominator,20)
     need(n**20*v.denominator<=v.numerator<(n+1)**20*v.denominator,'bad lower net root')
@@ -79,11 +79,12 @@ def large_cost(r,minimum):
 @cache
 def cached_bank():return H.bank()
 
-def run(K,qmin=10**8+1,scan=300000,trial=150000,near=False,euler_flow=(0,0),initial=None,actual_q=None,rawcap=None,prior=None,internal=False,omit_emitter=False,omit_large=False):
+def run(K,qmin=10**8+1,scan=300000,trial=150000,near=False,euler_flow=(0,0),initial=None,actual_q=None,rawcap=None,prior=None,internal=False,omit_emitter=False,omit_large=False,exterior=False,satellite_flow=False,dynamic_tail=False):
     sys.path.insert(0,str(HERE.parents[1]/'HighBlocks'))
     need(__debug__ and 10**8<qmin and 3<=scan<Z.T,'scope')
     def eligible(r):return near and r%4==1 and gcd((r+1)//2,7*11*19)==1 and tuple(valuation(r+1,t) for t in (P,S))==euler_flow
     need(not internal or not near and actual_q is None,'internal far only')
+    need(not exterior or not near and not internal,'separate exterior Euler scope')
     need(not omit_large or not (near or internal or omit_emitter),'large-emitter scope')
     need(not omit_emitter or not near and not internal and actual_q is None,'omitted small supplier scope')
     cap=10**K if rawcap is None else rawcap
@@ -107,6 +108,25 @@ def run(K,qmin=10**8+1,scan=300000,trial=150000,near=False,euler_flow=(0,0),init
         mm=P**valuation(t+1,P)*S**valuation(t+1,S)
         return prev_left*t**40>=prev_right*mm**78
     @cache
+    def satellite_children(t,minimum):
+        # ORDINARY named t^h: if h does not equal its first feasible even
+        # exponent, residues can change, so only children shared by *every*
+        # individually affordable exponent may be demanded. Unaffordable
+        # lengths already violate this one row's threshold 10^K. No bank
+        # rebates or additional satellite net are being charged for its output.
+        # In this opt-in variant the theorem bounds the ACTUAL satellite
+        # weight, not the product of height-minimized weights by itself.
+        out=None;h=minimum;raw=10**2400
+        while t**h<=raw:
+            if not any((h+1)%d==0 for d in forbidden(t)):
+                z=sig(t,h);g=P**valuation(z,P)*S**valuation(z,S)
+                if (t**h)**20<=((cap+1)**20)*g**39:
+                    ds={u:v for u,v in dict(factors(t,h,trial,Z.T)).items() if u<=Z.T and u!=t}
+                    out=ds if out is None else {u:min(v,ds[u]) for u,v in out.items() if u in ds}
+                    if not out:break
+            h+=2
+        return {} if out is None else out
+    @cache
     def price(r,a):
         c=H.cost(r,a)
         if K<=120:return c  # immutable accepted baseline
@@ -115,7 +135,7 @@ def run(K,qmin=10**8+1,scan=300000,trial=150000,near=False,euler_flow=(0,0),init
         # Withdraw a row from the arbitrary-subset bank only when it can pay
         # a positive net. Its input over g^(39/20) is r^a/g² times g^(1/20).
         # Round the last factor DOWN with a checked binary rational denominator.
-        from VerifyJoint import root
+        from ExactRoot import root
         scale=256;lo=root(g*scale**20,20)
         need(lo**20<=g*scale**20<(lo+1)**20,'bad raw rounding')
         return max(c,F(r**a*lo,g*g*scale))
@@ -164,10 +184,11 @@ def run(K,qmin=10**8+1,scan=300000,trial=150000,near=False,euler_flow=(0,0),init
     # Count all D-owners with their roughness, other large slots by size;
     # in far mode allow an extra Euler abundance factor (even if internal).
     from VerifyJoint import X,A,C,R,B
+    if exterior:R=5*10**12  # certified both-block roughness, not a global prime floor
     n=0
     while R**(n+1)<=D:n+=1
     k=0
-    while (Z.T+1)**(2*(k+1))<=B//(X*D):k+=1
+    while (Z.T+1)**(2*(k+1))<=B//(X*D*(qmin if exterior else 1)):k+=1
     tail=F(R,R-n)*F(Z.T,Z.T-k)*(1 if near or internal else F(qmin,qmin-1))
     need(tail<=Z.tail,'weaker than historical abundance tail')
     stats=Counter()
@@ -178,6 +199,15 @@ def run(K,qmin=10**8+1,scan=300000,trial=150000,near=False,euler_flow=(0,0),init
         return F(r**(h+1)-1,r**(h+1))
     def dfs(known,demand,bill,ab,lower,euler=0,free=0):
         stats['nodes']+=1
+        if satellite_flow:
+            need(exterior and not (omit_emitter or omit_large),'recursive satellite scope')
+            inherited={}
+            for t,v in demand.items():
+                if t<=Z.T or not (v>1 or ordinary(t)):continue
+                for u,w in satellite_children(t,v+v%2).items():inherited[u]=inherited.get(u,0)+w
+            if inherited:
+                demand=demand.copy()
+                for u,w in inherited.items():demand[u]=max(w,demand.get(u,0)) # never add the same satellite output twice
         if (ab if not free else ab*source_lower(free))>=2 or any(t in Z.forbid for t in demand) or any(demand[t]>a for t,a in known.items() if t in demand and t!=free) or any(demand.get(t,0)>v for t,v in Z.caps.items()):return
         pending={t:(a+a%2) for t,a in demand.items() if t not in Z.fixed and t not in known}
         if any(t<lower for t in pending):return
@@ -199,6 +229,22 @@ def run(K,qmin=10**8+1,scan=300000,trial=150000,near=False,euler_flow=(0,0),init
             refund=prod(sorted((large_cost(t,a) for t,a in sat.items()),reverse=True)[:2])
         mult//=refund
         use=bill*mult
+        branch_tail=tail
+        if dynamic_tail:
+            need(exterior and not near,'dynamic tail scope')
+            # Pay bare known inputs for COUNTING ONLY; do not add them to
+            # the net price. Actual named ordinary satellites are disjoint
+            # from XD, q and all assigned small rows. For odd incoming v the
+            # true ordinary height is even >=v+1. Ambiguous t stay in tail.
+            paid={t:a for t,a in sat.items() if demand[t]>1 or ordinary(t)}
+            bare=prod(r**h for r,h in known.items())*prod(t**a for t,a in paid.items())
+            room=B//(X*D*qmin*bare)
+            if not room:return
+            nfree=0;unit=(Z.T+1)**2
+            while room>=unit:room//=unit;nfree+=1
+            nfree=min(nfree,k-len(paid))
+            if nfree<0:return
+            branch_tail=F(R,R-n)*F(qmin,qmin-1)*F(Z.T,Z.T-nfree)*F(prod(paid),prod(t-1 for t in paid))
         def mincharge(t,a):
             ordinary_cost=small_lower(t,a)
             return min(ordinary_cost,t) if not euler and demand[t]==1 and eligible(t) else ordinary_cost
@@ -207,7 +253,7 @@ def run(K,qmin=10**8+1,scan=300000,trial=150000,near=False,euler_flow=(0,0),init
         if small:
             forced=True;r=max(small,key=lambda t:small_lower(t,small[t]));rs=(r,)
         else:
-            if ab*tail>=2: raise ArithmeticError(('open',K,known,lower,stats))
+            if ab*branch_tail>=2: raise ArithmeticError(('open',K,known,lower,stats))
             forced=False
             def may(r):
                 # Nonexceptional owners each consume >=r; exceptional subset is
@@ -216,7 +262,7 @@ def run(K,qmin=10**8+1,scan=300000,trial=150000,near=False,euler_flow=(0,0),init
                 while w<=cap:k+=1;w*=r
                 k+=int(omit_emitter and not free)
                 first=bisect_left(pi,r)
-                rhs=ab*tail*(distinct_upper(bisect_left(pri,r),k) if K>120 else F(r,r-1)**k)
+                rhs=ab*branch_tail*(distinct_upper(bisect_left(pri,r),k) if K>120 else F(r,r-1)**k)
                 if rhs*tails[first]<2:return False
                 # Only exceptions affordable on their cheapest actual exponent
                 # can occur. Include them all free in the upper envelope. This
@@ -271,4 +317,7 @@ if __name__=='__main__':
     p.add_argument('--prior',type=int,help='previously proved uniform far net exponent');p.add_argument('--internal',action='store_true',help='conditional q|D: all named exterior satellites ordinary')
     p.add_argument('--omit-emitter',action='store_true',help='remove one small actual supplier input and all its outputs')
     p.add_argument('--omit-large',action='store_true',help='omit one large exterior supplier plus the Euler row from all satellite charges')
-    a=p.parse_args();print('PASS net',run(a.K,a.minimum,a.scan,a.trial,a.near_origin,tuple(a.flow),prior=a.prior,internal=a.internal,omit_emitter=a.omit_emitter,omit_large=a.omit_large))
+    p.add_argument('--exterior',action='store_true',help='consume separately proved Euler exteriority for the unpriced abundance tail')
+    p.add_argument('--dynamic-tail',action='store_true',help='account named ordinary bases at their own abundance and deduct their bare size from the tail count')
+    p.add_argument('--satellite-flow',action='store_true',help='enforce common children over every individually affordable ordinary satellite height')
+    a=p.parse_args();print('PASS net',run(a.K,a.minimum,a.scan,a.trial,a.near_origin,tuple(a.flow),prior=a.prior,internal=a.internal,omit_emitter=a.omit_emitter,omit_large=a.omit_large,exterior=a.exterior,satellite_flow=a.satellite_flow,dynamic_tail=a.dynamic_tail))

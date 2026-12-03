@@ -58,6 +58,23 @@ def ledger():
         require(f==bounded_path(*row[:4]),'wrong bounded filename');n=bounded_verify(row)
         take=(i,j) in internal[block];internal[block].discard((i,j));bounded.append([K,block,i,j,n,take])
     extremain=(live|all_axes)-{tuple(t) for t in price['large_exterior']}
+    suppliers=[]
+    if current>=150:
+        rs=json.loads((HERE/'Supplier150.json').read_bytes());require(len(rs)==5 and len({(i,j) for i,j,n,ks in rs})==5 and all(n==len(ks) and n>0 and ks==sorted(set(ks)) for i,j,n,ks in rs),'supplier inventory')
+        for i,j,n,ks in rs:
+            take=(i,j) in extremain;extremain.discard((i,j));suppliers.append([i,j,take])
+    from Grid7 import project as seven_project
+    require(not internal['A'] and not internal['C'],'1/7 requires full ordinary block support')
+    seven=set(map(tuple,seven_project(current)));old_low=(live|all_axes)-extremain
+    overlap=old_low&seven;added=extremain&seven;extremain-=seven
+    structured=[]
+    for file in ('SourceCells150.json','SourceCells7.json'):
+        for i,j,ks in json.loads((HERE/file).read_bytes()):
+            require(ks and ks==sorted(set(ks)),'source whole-cell inventory')
+            take=(i,j) in extremain;extremain.discard((i,j));structured.append([file,i,j,take])
+    from Replay import RESERVE
+    stronger=set(map(tuple,seven_project(current,RESERVE))) if RESERVE!='seven' else seven
+    fifth_delta=extremain&stronger;extremain-=stronger
     full_after=(live|all_axes)-(extremain|internal['A']|internal['C'])
     # Rebuild projected positive and axial residuals by union of locations, so a
     # bounded internal certificate can finish a coordinate already exterior-empty.
@@ -67,8 +84,8 @@ def ledger():
     floors.extend((internal_min(k,i,j),k,i,j) for k in internal for i,j in internal[k]);least=min(floors)
     require(len(base)==22193 and len(all_axes)==370 and len(universe)==27438 and len(m)==27068,'raw domain')
     return dict(strict_Q=str(Q),before_positive=len(base),after_positive=len(pos_after),bands=records,bounded=bounded,
-                price_K=current,internal_K=int_K,scalar_loss_at_scale20=237,whole_net=sorted(full),positive_net_delta=sorted(delta),whole_low=sorted(full_after),positive_low_delta=sorted(live&full_after),whole_axis_remaining=compact(axes),
-                remaining_positive=compact(pos_after),exterior_remaining=compact(extremain),near_q_exclusive=10**8,minimum_q_inclusive=least[0],weakest_location=least[1:],
+                price_K=current,internal_K=int_K,full_seventh_scalar=sorted(seven),seventh_old_overlap=sorted(overlap),seventh_new=sorted(added),whole_cell_sources=structured,reserve_mode=RESERVE,full_strongest_scalar=sorted(stronger),strongest_scalar_increment=sorted(fifth_delta),scalar_loss_at_scale20=237,exterior_supplier_delta=suppliers,whole_net=sorted(full),positive_net_delta=sorted(delta),whole_low=sorted(full_after),positive_low_delta=sorted(live&full_after),whole_axis_remaining=compact(axes),
+                remaining_positive=compact(pos_after),exterior_remaining=compact(extremain),near_q_exclusive=10**8,actual_q_floor_exclusive=10**({'seven':93,'C5A7':113,'five':139}[RESERVE]),minimum_q_inclusive=max(least[0],10**({'seven':93,'C5A7':113,'five':139}[RESERVE])+1),coordinate_q_minimum=least[0],weakest_location=least[1:],
                 prior_internal_counts={k:len(v) for k,v in old.items()}, anchors=anchors,
                 internal_after={k:compact(v) for k,v in internal.items()},internal_remaining_counts={k:len(v) for k,v in internal.items()})
 

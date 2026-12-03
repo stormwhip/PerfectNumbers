@@ -1,5 +1,5 @@
 """Small-multiplier lower frontier, using the unique EXTERIOR Euler supplier order and cost."""
-import argparse,sys
+import argparse,sys,json
 from pathlib import Path
 from math import gcd,isqrt
 from functools import cache
@@ -49,4 +49,6 @@ def check(K,limit=150001,detailed=False,Ksmall=None):
             rows.append([i,j,checks,flags]);tot+=len(flags)
     return rows
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('K',type=int,default=140,nargs='?');p.add_argument('--limit',type=int,default=150001);p.add_argument('--detailed',action='store_true');p.add_argument('--small',type=int);a=p.parse_args();print('PASS unique exterior Euler supplier lower frontier',check(a.K,a.limit,a.detailed,a.small),flush=True)
+    p=argparse.ArgumentParser();p.add_argument('K',type=int,default=140,nargs='?');p.add_argument('--limit',type=int,default=150001);p.add_argument('--detailed',action='store_true');p.add_argument('--small',type=int);p.add_argument('--compare',type=Path);a=p.parse_args();rows=check(a.K,a.limit,a.detailed,a.small)
+    if a.compare and rows!=json.loads(a.compare.read_bytes()):raise ValueError('supplier receipt mismatch')
+    print('PASS unique exterior Euler supplier lower frontier',rows,flush=True)

@@ -23,8 +23,9 @@ def main():
             if F*F>n:cert[str(n)]=rows;return True
         return False
     for spec in a.rows:
-        r,h=map(int,spec.split(':'));z=sig(r,h)
-        for t in factorint(z,limit=a.limit):
+        vs=list(map(int,spec.split(':')));r,h=vs[:2];z=sig(r,h)
+        if vs[2:]: assert all(t>1 and z%t==0 for t in vs[2:])
+        for t in (vs[2:] or factorint(z,limit=a.limit)):
             t=int(t)
             if t>Z0 and make(t):sources.setdefault((r,h),set()).add(t)
     f.write_text(json.dumps(cert,indent=1,sort_keys=True)+'\n',encoding='ascii',newline='\n');sf.write_text(json.dumps([[r,h,sorted(ss)]for (r,h),ss in sorted(sources.items())],indent=1)+'\n',encoding='ascii',newline='\n')
