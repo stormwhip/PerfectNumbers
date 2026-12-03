@@ -14,10 +14,12 @@ CHAIN=[[P,5689423691093801,3095577,0,[4551706417092402357530195457472,3867050376
 
 
 def run(factors_only=False, h=14):
-    assert __debug__ and h in (12,14)
-    factors=FACTORS if h==14 else (79,53717,204969389,189520712551,3360409849031,61098401334555443)
-    fixed={19:30,T:18,S:h}; base=O.owner_registry(); ecpp=PrimeRegistry({'%d'%P:CHAIN})
-    def prime(q):return ecpp(P) if q==P else base(q)
+    assert __debug__ and h in (12,14,18)
+    extra=json.loads((HERE/'H18F18Registry.json').read_bytes()) if h==18 else {}
+    factors={12:(79,53717,204969389,189520712551,3360409849031,61098401334555443),14:FACTORS,
+             18:(19,229,761,4000789151,*map(int,extra))}[h]
+    fixed={19:30,T:18,S:h}; base=O.owner_registry(); certs={str(P):CHAIN,**extra}; ecpp=PrimeRegistry(certs)
+    def prime(q):return ecpp(q) if str(q) in certs else base(q)
     assert all(prime(q) for q in (*fixed,*factors))
     assert prod(factors)==R.C.sigma(S,h) and len(set(factors))==len(factors)
     assert R.C.sigma(19,30)==T and R.C.sigma(T,18)%S==0
@@ -32,4 +34,5 @@ def run(factors_only=False, h=14):
     return z
 
 if __name__=='__main__':
-    print(json.dumps(run('--factors-only' in sys.argv,12 if '--h12' in sys.argv else 14),indent=2))
+    h=12 if '--h12' in sys.argv else 18 if '--h18' in sys.argv else 14
+    print(json.dumps(run('--factors-only' in sys.argv,h),indent=2))
