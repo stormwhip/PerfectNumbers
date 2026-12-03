@@ -1,0 +1,11 @@
+# h72 height 4: highest exact secondary-owner branch excluded
+
+Within the original h72 cell fix `v_854308671269=4`. [H72V4Child.py](H72V4Child.py) checks the complete six-prime factorization of `σ(854308671269^4)` using deterministic 64-bit checks and the reused [offline ECPP chain](Packets/H72V4Primes.json). It certifies `Q=2381199103376877204150795161` at valuation at least one, then regenerates all eight immediately compatible exact heights at `Q`: `1,2,4,5,6,8,9,10`.
+
+The separately tested exact height `v_Q=10` has a strictly over-budget three-target price. The target gaps are `(11,71,3)` at `(T,130027,854308671269)` and there are nine authenticated named owners. Named/nonlinear and remaining linear lower price floors are **2905** and **2701**, both strictly above the proof threshold. No additional factorization, native tree search or emitter CRT enumeration was used on the new row.
+
+**Exact secondary complement:** `v_Q∈{1,2,4,5,6,8,9}` under `v_854308671269=4`. The primary height 4 and h72 remain OPEN; the [primary-height complement](H72V12.md) remains `{2,4,6}`.
+
+```text
+python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/H72V4Child.py --check
+```
