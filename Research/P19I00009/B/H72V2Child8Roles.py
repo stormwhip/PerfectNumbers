@@ -34,6 +34,9 @@ def main():
         i=interior(state=state,tighten=True,allow_phi9=True,limit=5000)
         if '--windows' not in sys.argv:i.pop('rows')
         print(json.dumps(i),flush=True)
+        assert not n and not pairs and f['checked_euler_coordinates']==608
+        assert [(b['block'][1],b['pairs']) for b in c['carrier']]==[(13,2294),(73,0),(9,0)]
+        assert not i['interior_open'] and all(b['raw_coordinates']==1284 for b in i['blocks'])
         return dict(h=72,primary_height=2,secondary_height=8,closed=not(n or pairs or not c['exterior_carrier_closed'] or i['interior_open']))
     finally:
         V.cost=old
