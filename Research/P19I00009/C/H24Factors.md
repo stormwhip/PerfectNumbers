@@ -5,3 +5,9 @@ The only discovery input was the 84-digit composite remainder `47725146961985202
 ```text
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/C/H24Factors.py
 ```
+
+[Emitter-specific pricing](H24Price.py) then gives exact named/nonlinear and named exterior emitter floors of **2569** and **2529**, respectively; those branches are impossible. The unnamed interior and unnamed exterior branches remain, with floors **2241** and **2202**. The factorization does not close the original cell. The [receipt](H24PriceReceipt.json) is checked with:
+
+```text
+python -I -S -B -X int_max_str_digits=0 Research/P19I00009/C/H24Price.py --check
+```
