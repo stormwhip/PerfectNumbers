@@ -121,6 +121,12 @@ def analyse(B, heights, project_only=False):
         if height==4:
             result['internal_records']=internal
             result['free_records']=free_exact
+            assert all(int(v)<=7 for _,_,_,_,v in free_exact)
+            tests={(j,u,n) for j,u,_,_,v in free_exact for n in range(1,int(v)+1,2)}
+            assert len(tests)==12
+            result['free_fermat_tested']=len(tests)
+            result['free_fermat_survivors']=sorted((j,u,n) for j,u,n in tests
+                if (q:=2*tp[j]*sp[u]*n-1)==2 or pow(2,q-1,q)==1)
         if not project_only and high>R.B and not (named_hits or internal or named_ext or free) and counts==single:
             result['lifted']=lifted(T,S,(Z,W),caps,env,root,lift)
             result['closed']=not result['lifted']['pending']
