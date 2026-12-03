@@ -100,10 +100,10 @@
     ],
     "label": "高次双正投影 · α=5",
     "unit": "个",
-    "scope": "只计 α=5 双正投影；依次通过 1/10 与 1/9 筛层",
+    "scope": "α=5 时的双正投影",
     "method": "仿射盒精确核验",
-    "task": "处理双正投影余项及独立的单轴、原点域。",
-    "proof": "Research/ClaudeOpus2400/Proof.md",
+    "task": "五次 Euler 层已排除，续算范围见一次 Euler 投影。",
+    "proof": "Research/Dec04Frontier2400/FifthLayer.md",
     "samples": [
       {
         "source": "Research/ClaudeOpus2400/Results.json",
@@ -125,6 +125,14 @@
           "high_dual_pos_after_1_9",
           "5"
         ]
+      },
+      {
+        "source": "Research/Dec04Frontier2400/PairedResults.json",
+        "at": [
+          "key31x268",
+          "remainingFifthPowerPositive"
+        ],
+        "review": "Research/Dec04Frontier2400/FifthLayer.md"
       }
     ]
   },
