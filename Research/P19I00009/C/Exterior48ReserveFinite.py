@@ -58,5 +58,11 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__); p.add_argument('--max-width',type=int,default=2_000_000)
     p.add_argument('--min-width',type=int,default=0);p.add_argument('--compare',type=Path);a=p.parse_args()
     z=run(a.max_width,a.min_width)
-    if a.compare:assert json.loads(json.dumps(z))==json.loads(a.compare.read_bytes())
+    if a.compare:
+        expected=json.loads(a.compare.read_bytes())
+        observed=json.loads(json.dumps(z))
+        # The first 22M run predates recording per-tile counters in stdout.
+        # Its inclusive tiling and per-coordinate coverage are still replayed.
+        if 'chunks' not in expected:observed.pop('chunks',None)
+        assert observed==expected
     print(json.dumps(z,indent=2))
