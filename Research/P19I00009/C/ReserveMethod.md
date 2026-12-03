@@ -1,0 +1,13 @@
+# h48 anonymous emitter: disjoint compulsory blocks
+
+Following the [Euler-position proof](Readme.md), [emitter-specific pricing](../D/Proof.md), and [first finite scan](FiniteMethod.md), this calculation starts from the **127** surviving exterior linear return pairs for the original `f18.h48` cell. It never credits any of the 23 already excluded pairs again.
+
+Let `W=r^e` be the single ordinary input emitting the exterior Euler prime `q`. For an anonymous emitter, remove fixed and named-owner bases from the three blocks `Φ19(T)`, `Φ7(S)`, `Φ49(S)`. Their remaining factors respectively have decimal floors 685, 0 and 179. The middle block is 1. The checker proves that they are pairwise coprime and that their product equals the entire anonymous compulsory odd output. Since `W` is a power of one prime, it can share a prime with at most one block; `q` shares none, and all other primes are ordinary. The product of the other blocks must be paid separately, with one additional prime factor for each untouched nonsquare block. Exact division by every odd integer below 10001 certifies the lower bound 10001 for each such odd-valuation prime. Not identifying those primes or factoring the two large blocks does not weaken the validity. The minimum reserve over which block might overlap has decimal floor **183** (179 with no parity supplement). Named emitters are handled separately with exactly the previous per-owner test, not with this anonymous reserve.
+
+For each exact `M` (Euler return) and `H` (emitter return), the reduced input budget `U` gives `qW≤U` while `qH<3W/2`. Independently, the ordinary joint price with the emitter's booked refund erased gives `N>raw⋅2q²/(3M²H)`. Thus each anonymous input row yields two simultaneous ceilings for `q²`; enumerating the allowed divisors `H` of `Y/M` maximizes the safe ceiling. We also keep the old window, the solo cost, and exact multiplier congruences. With no parity supplement there are 31 pairs left; with parity there are **30**, and 26 of their surviving windows become strictly shorter. No named emitter survives. These **97** exclusions are verified on the named 127-pair input, not added to diagnostics or overlapping counts.
+
+```text
+python -I -S -B -X int_max_str_digits=0 Research/P19I00009/C/Exterior48Reserve.py --check
+```
+
+The optional `--cold-input` uses C++/GMP (WSL on Windows) and independently regenerates the priced and finite predecessor before comparing the full [reserve receipt](Exterior48ReserveReceipt.json). Without that flag the checker takes those existing independently checked packets as inputs. No whole-cell closure is asserted.
