@@ -1,0 +1,23 @@
+{
+  "base": "52f4c867ea2f031a85ccdab2b93a0feec6c8c0b0",
+  "scope": "conditional exclusions; full key and shard remain open",
+  "baseline": {
+    "first_and_earlier_second": {"entry": "Research/Dec04Frontier2400/Root1930/Replay.py --verify-historical-firsts", "exit": 0, "initial_first": 23, "remaining_second_at_this_layer": 118},
+    "second_domains": {"entry": "Research/P19I00009/G/Rebuild.py", "remaining": 53, "exit": 0},
+    "late_second_splits": {"entry": "Research/Dec04Frontier2400/Root1930/LeadCells/JointSplits.py", "cells": [[12,80],[12,82]], "exit": 0, "minimum_integer_floors": [2400,2404]},
+    "h6_mid_union": {"entry": "Research/Dec04Frontier2400/PairedAudit/UnionH6.py 2", "exit": 0, "initial_open": 176, "intermediate_open": 24},
+    "h6_last_inherited_triple": {"entry": "Research/Dec04Frontier2400/Root1930/Paired/RecursiveBans.py KGe16x2", "exit": 0, "remaining_original_triples_after_union": 23},
+    "anchor137": {"entry": "Research/P19I00009/G/Anchor137.py", "exit": 0, "native_closed": 38599, "strict_prices": 34}
+  },
+  "new": {
+    "h6_native": {"entry": "Research/P19I00009/A/Replay.py", "exit": 0, "details": "Coverage.json"},
+    "h6_v137_40": {"entry": "Research/P19I00009/F/Slice40.py", "exit": 0, "strict_integer_floor10": 2422},
+    "h6_dual_v137_10": {"entry": "Research/P19I00009/F/Slice10.py --pivot-height 16|18", "exit": 0, "closed_pivot_heights": [16,18]},
+    "h6_original_triple": {"entry": "Research/P19I00009/A/Replay.py", "exit": 0, "anchor": 2, "pivot": 719850697, "exponent": 10, "closed": 52210, "open": 0, "sha256": "727c5830baf949051a53eb33c323c6b1e93f442ac7f2f58a8ba177b91cc712b6"},
+    "h34_graft": {"entry": "Research/P19I00009/E/Pilot34.py", "exit": 0, "closed": 13003, "open": 173},
+    "h38_grafts": {"entry": "Research/P19I00009/E/H38Sizes.py", "exit": 0, "closed": 26966, "open": 539},
+    "h48_initial_branch_classification": {"entry": "Research/P19I00009/C/Linear.py --check 48", "exit": 0, "interior_excluded": true, "unnamed_exterior_linear_pairs": 241},
+    "h48_window_endpoints": {"entry": "Research/P19I00009/C/Exterior48.py --check", "exit": 0, "pairs": 204},
+    "h48_short_scans": {"entry": "Research/P19I00009/C/Exterior48Finite.py --extra-owner --max-width 2000000 --compare Research/P19I00009/C/Exterior48FiniteReceipt.json", "exit": 0, "closed_windows": 23, "remaining": 127, "details": "C/Exterior48FiniteReceipt.json"}
+  }
+}

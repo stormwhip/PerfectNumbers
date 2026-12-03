@@ -1,6 +1,11 @@
 {
   "base": "52f4c867ea2f031a85ccdab2b93a0feec6c8c0b0",
   "cold_baseline": false,
+  "f18_h48": {
+    "cold_replayed": false,
+    "exterior_linear_pairs_remaining": 127,
+    "receipt": "C/Exterior48FiniteReceipt.json"
+  },
   "first_domain": [
     1,
     2,
@@ -33,13 +38,11 @@
   ],
   "h6_anchor16_v137_remaining": {
     "16": [
-      6,
-      10
+      6
     ],
     "18": [
       4,
-      6,
-      10
+      6
     ]
   },
   "h6_triples_remaining": [
@@ -62,11 +65,6 @@
       2,
       719850697,
       8
-    ],
-    [
-      2,
-      719850697,
-      10
     ],
     [
       2,
@@ -221,6 +219,19 @@
       "tag": "packet"
     },
     {
+      "case": "KGe2x10",
+      "closed": 52210,
+      "open": 0,
+      "scope": [
+        2,
+        6,
+        2,
+        10
+      ],
+      "sha256": "727c5830baf949051a53eb33c323c6b1e93f442ac7f2f58a8ba177b91cc712b6",
+      "tag": "packet"
+    },
+    {
       "open": 0,
       "scope": [
         2,
@@ -231,6 +242,28 @@
       ],
       "strict_integer_floor10": 2422,
       "verifier": "F/Slice40.py"
+    },
+    {
+      "open": 0,
+      "scope": [
+        2,
+        6,
+        16,
+        16,
+        10
+      ],
+      "verifier": "F/Slice10.py"
+    },
+    {
+      "open": 0,
+      "scope": [
+        2,
+        6,
+        16,
+        18,
+        10
+      ],
+      "verifier": "F/Slice10.py"
     }
   ],
   "schema": "P19I00009Coverage1",

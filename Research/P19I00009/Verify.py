@@ -69,6 +69,13 @@ def main():
         if not anchors[16]:triples.remove((16,187304926621,16))
     new.append({'scope':[2,6,16,16,40], 'verifier':'F/Slice40.py',
                 'strict_integer_floor10':fort['independent_floor10'],'open':0})
+    for b in (16,18):
+        ten=json.loads(run(H/'F/Slice10.py','--pivot-height',b))
+        assert ten['scope']==[2,6,16,b,10] and ten['proven_children']==1
+        assert 10 in anchors[b]
+        anchors[b].remove(10)
+        if not anchors[b]:triples.remove((16,187304926621,b))
+        new.append({'scope':ten['scope'],'open':0,'verifier':'F/Slice10.py'})
     if not triples:second['seconds'][2].remove(6)
     h48=json.loads((H/'C/Exterior48FiniteReceipt.json').read_bytes())
     h48_base=json.loads((H/'D/Exterior48ExtraOwner.json').read_bytes())
