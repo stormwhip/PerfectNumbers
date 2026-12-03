@@ -4,8 +4,11 @@ Within the original h72 cell fix `v_854308671269=4`. [H72V4Child.py](H72V4Child.
 
 The separately tested exact height `v_Q=10` has a strictly over-budget three-target price. The target gaps are `(11,71,3)` at `(T,130027,854308671269)` and there are nine authenticated named owners. Named/nonlinear and remaining linear lower price floors are **2905** and **2701**, both strictly above the proof threshold. No additional factorization, native tree search or emitter CRT enumeration was used on the new row.
 
-**Exact secondary complement:** `v_Q∈{1,2,4,5,6,8,9}` under `v_854308671269=4`. The primary height 4 and h72 remain OPEN; the [primary-height complement](H72V12.md) remains `{2,4,6}`.
+The follow-up acts only on `v_Q=9`. In this case `Q≡9≡1 (mod 4)`, so the sole Euler row is already fixed; the new fixed-output capacities and all twelve named primes are determined independently on that exact child. The strict ordinary price has floor **2891**; no other Euler placement or search is needed. The two replays exclude distinct exact children, not a joint premise.
+
+**Exact secondary complement:** `v_Q∈{1,2,4,5,6,8}` under `v_854308671269=4`. The primary height 4 and h72 remain OPEN; the [primary-height complement](H72V12.md) remains `{2,4,6}`.
 
 ```text
-python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/H72V4Child.py --check
+python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/H72V4Child.py --check 10
+python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/H72V4Child.py --check 9
 ```
