@@ -13,21 +13,23 @@ FACTORS=(3,11,13,223,491,691,1741,3571,12611,206803,13299301,P)
 CHAIN=[[P,5689423691093801,3095577,0,[4551706417092402357530195457472,3867050376148587364710067304120]],[2809542365267937358611703,-1078955334025,17816547,0,[2763693865111572086764378,1349819995614009319074991]]]
 
 
-def run(factors_only=False):
-    assert __debug__
-    fixed={19:30,T:18,S:14}; base=O.owner_registry(); ecpp=PrimeRegistry({'%d'%P:CHAIN})
+def run(factors_only=False, h=14):
+    assert __debug__ and h in (12,14)
+    factors=FACTORS if h==14 else (79,53717,204969389,189520712551,3360409849031,61098401334555443)
+    fixed={19:30,T:18,S:h}; base=O.owner_registry(); ecpp=PrimeRegistry({'%d'%P:CHAIN})
     def prime(q):return ecpp(P) if q==P else base(q)
-    assert all(prime(q) for q in (*fixed,*FACTORS))
-    assert prod(FACTORS)==R.C.sigma(S,14) and len(set(FACTORS))==len(FACTORS)
+    assert all(prime(q) for q in (*fixed,*factors))
+    assert prod(factors)==R.C.sigma(S,h) and len(set(factors))==len(factors)
     assert R.C.sigma(19,30)==T and R.C.sigma(T,18)%S==0
-    z={'scope':[18,14],'secondary_factors':FACTORS}
+    z={'scope':[18,h],'secondary_factors':factors}
     if not factors_only:
         O.owner_registry=lambda:prime
-        a,b,hi,roles,peaks=price(fixed,FACTORS)
+        forced=tuple(p for p in factors if p not in fixed)
+        a,b,hi,roles,peaks=price(fixed,forced)
         z.update(old_floor=len(str(int(a)))-1,price_floor=len(str(int(b)))-1,
                  named_nonlinear_floor=len(str(int(hi)))-1, role_floors=roles, role_peaks=peaks,
                  closed=b>R.B)
     return z
 
 if __name__=='__main__':
-    print(json.dumps(run('--factors-only' in sys.argv),indent=2))
+    print(json.dumps(run('--factors-only' in sys.argv,12 if '--h12' in sys.argv else 14),indent=2))

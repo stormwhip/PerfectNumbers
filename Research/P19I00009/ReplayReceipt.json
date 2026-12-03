@@ -17,7 +17,7 @@
     "h34_owner_splits": {"entry": "Research/P19I00009/E/H34Owners.py", "exit": 0, "prior_open_prefixes_closed": 3, "closed": 13030, "open": 170, "open_seed_manifest": "E/H34Open170.json.gz"},
     "h34_graft": {"entry": "Research/P19I00009/E/Pilot34.py", "exit": 0, "closed": 13003, "open": 173},
     "h34_whole_second": {"entry": "Research/P19I00009/C/H34Closure.py", "exit": 0, "scope": [18,34], "named_nonlinear_floor": 2738, "exterior_windows": 8, "multipliers": 981, "fermat_passes": 4, "primitive_order_paths": 19, "remaining": 0},
-    "h32_whole_second": {"entry": "Research/P19I00009/H32Topup.py", "exit": 0, "scope": [18,32], "merged_returns": 60, "lifted_classes": 2164340, "divisions": 0, "remaining": 0},
+    "h32_whole_second": {"entry": "Research/P19I00009/H32Topup.py --check", "exit": 0, "scope": [18,32], "merged_returns": 60, "lifted_classes": 2164340, "divisions": 0, "remaining": 0},
     "h78_whole_second": {"entry": "Research/P19I00009/Close78.py", "exit": 0, "scope": [12,78], "exact_owner_heights_closed": [2,4,6,8,10], "lifted_classes_by_height": {"2":1217558,"4":668796,"6":1287702}, "remaining": 0},
     "h78_height_two": {"entry": "Research/P19I00009/H78V2.py --check", "arithmetic_exit": 0, "removed_v854308671269": 2, "crt_classes": 1217558, "exact_divisions": 5, "remaining": 0, "receipt": "H78V2Receipt.json"},
     "h78_height_four": {"entry": "Research/P19I00009/F/H78V4.py --check", "exit": 0, "removed_v854308671269": 4, "exponent_boxes": 35556, "crt_classes": 668796, "interval_candidates": 0},
