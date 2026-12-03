@@ -21,7 +21,7 @@ def verify():
     six=json.loads(run('B/Emitter78V6.py','--check')); assert six['closed'] and not six['survivors']
     four=json.loads(run('F/H78V4.py','--check'))
     assert four['scope']==[12,78,top,4] and four['closed'] and not four['pending']
-    two=json.loads(run('H78V2.py')); assert two['scope']==[12,78,top,2] and two['closed']
+    two=json.loads(run('H78V2.py','--check')); assert two['scope']==[12,78,top,2] and two['closed']
     assert all(not (r['unresolved'] or r['open']) for r in two['roles'])
     cuts={(top,h) for h in (2,4,6,8)}
     assert {tuple(row[0]) for row in old}==cuts

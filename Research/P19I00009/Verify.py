@@ -148,6 +148,13 @@ def main():
     new.append({'scope':[18,48],'open':0,'verifier':'C/Close48.py --check',
                 'independent':'C/Emitter48Reciprocal.py --check','exterior_windows_eliminated':proof['reduction'][-2],
                 'direct_crt_classes':proof['lifted_classes']})
+    assert 78 in second['seconds'][12]
+    h78=json.loads(run(H/'Close78.py'))
+    assert h78['scope']==[12,78] and h78['status']=='PROVED' and h78['open_prefixes']==[]
+    assert h78['height_certificates']==[2,4,6,8,10]
+    second['seconds'][12].remove(78)
+    new.append({'scope':[12,78],'open':0,'verifier':'Close78.py','exact_owner_heights_closed':h78['height_certificates'],
+                'lifted_classes_by_height':h78['lifted_classes_by_height']})
     secs={f:hs for f,hs in second['seconds'].items() if hs}
     assert secs, 'closed-frontier acceptance requires final global ledger audit'
     coverage={'schema':'P19I00009Coverage1','base':BASE,'status':'OPEN','key':[19,30],

@@ -119,4 +119,7 @@ def compute():
     return {'scope':[12,78,854308671269,2],'closed':all(not (r['unresolved'] or r['open']) for r in report),'roles':report}
 
 if __name__=='__main__':
-    print(json.dumps(compute()))
+    result=compute()
+    if '--check' in sys.argv:
+        assert result==json.loads((H/'H78V2Receipt.json').read_bytes()) and result['closed']
+    print(json.dumps(result))
