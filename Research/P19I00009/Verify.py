@@ -182,6 +182,12 @@ def main():
     second['seconds'][18].remove(13)
     new.append({'scope':[18,13],'open':0,'verifier':'C/H13Split.py --check',
                 'split_owner':h13['split'],'exact_owner_heights_closed':[2,4]})
+    assert 9 in second['seconds'][18]
+    h9=json.loads(run(H/'H9Closure.py','--check'))
+    assert h9['scope']==[18,9] and h9['closed'] and h9['open']==[] and h9['heights']==[4,6,10]
+    second['seconds'][18].remove(9)
+    new.append({'scope':[18,9],'open':0,'verifier':'H9Closure.py --check',
+                'split_owner':h9['owner'],'exact_owner_heights_closed':h9['heights']})
     secs={f:hs for f,hs in second['seconds'].items() if hs}
     assert secs, 'closed-frontier acceptance requires final global ledger audit'
     coverage={'schema':'P19I00009Coverage1','base':BASE,'status':'OPEN','key':[19,30],

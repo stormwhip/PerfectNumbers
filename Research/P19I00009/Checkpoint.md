@@ -1,6 +1,6 @@
 # Continuation checkpoint · P19_I00009
 
-Repository worktree: `E:\PerfectNumbers\.agents\worktrees\research-p19-i00009`, branch `research-p19-i00009`. Frozen upstream `52f4c867ea2f031a85ccdab2b93a0feec6c8c0b0`. The parent checkout had existing `(11,6)` changes; do not switch/reset it. No remote write or shard-ledger entry until all 53 original second cells are excluded. `(12,78)`, `(18,13)`, `(18,32)`, `(18,34)` and `(18,48)` have been excluded; 48 whole second cells remain.
+Repository worktree: `E:\PerfectNumbers\.agents\worktrees\research-p19-i00009`, branch `research-p19-i00009`. Frozen upstream `52f4c867ea2f031a85ccdab2b93a0feec6c8c0b0`. The parent checkout had existing `(11,6)` changes; do not switch/reset it. No remote write or shard-ledger entry until all 53 original second cells are excluded. `(12,78)`, `(18,9)`, `(18,13)`, `(18,32)`, `(18,34)` and `(18,48)` have been excluded; 47 whole second cells remain.
 
 ## Resume order
 
