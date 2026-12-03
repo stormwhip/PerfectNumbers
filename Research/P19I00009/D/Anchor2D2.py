@@ -16,7 +16,7 @@ P=Path(__file__).resolve().parent
 
 def main():
     assert __debug__;sys.set_int_max_str_digits(0)
-    p=argparse.ArgumentParser();p.add_argument('--flavor',choices=('baseline','paid','projection'),default='paid');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--flavor',choices=('factors','baseline','paid','projection'),default='factors');a=p.parse_args()
     base=V.K.T.O.owner_registry(); extra=load_registry(P/'Anchor2D2Registry.json'); reg=lambda r:base(r) or extra(r)
     V.K.T.O.owner_registry=lambda:reg
     V.ROWS.clear();V.ROWS.update({19:30,V.T:2,V.S:6,V.A:2,J:12,D:2,Q:2})
@@ -27,6 +27,18 @@ def main():
     paid=known+(12570529,15901,38167,38239)
     hs=known if a.flavor=='baseline' else paid
     assert all(d%r==0 and reg(r) for r in hs)
+    if a.flavor=='factors':
+        owners={r for r in tuple(V.K.T.O.primes(3000))+tuple(hs) if d%r==0}
+        assert all(reg(r) for r in owners)
+        parts=[(r,V.strip(V.R.C.sigma(r,e),V.ROWS.keys()|owners)) for r,e in V.ROWS.items()]
+        parts=[(r,w) for r,w in parts if w>1]
+        assert tuple(r for r,w in parts)==(V.S,Q)
+        assert gcd(parts[0][1],parts[1][1])==1 and prod(w for r,w in parts)==V.strip(d,owners)
+        anonymous=prod(w for r,w in parts)
+        old_owners={r for r in tuple(V.K.T.O.primes(3000))+known if d%r==0}
+        assert V.strip(d,old_owners)//anonymous==prod(set(paid)-set(known))
+        print(json.dumps(dict(flavor=a.flavor,known_owners=len(old_owners),paid_owners=len(owners),known_anonymous_digits=len(str(V.strip(d,old_owners))),paid_anonymous_digits=len(str(anonymous)),sizes=[len(str(w)) for r,w in parts],product_check=True)))
+        return
     t=V.K.T; prev=t.ratio;t.ratio=V.K.admissible_ratio
     targets=tuple(r for r,e in V.ROWS.items() if r>(V.B//X).bit_length()+1 and V.R.C.valuation(z,r)<e)
     if a.flavor=='projection':
