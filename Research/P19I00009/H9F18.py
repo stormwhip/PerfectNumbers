@@ -7,10 +7,11 @@ sys.path.insert(0,str(HERE))
 from H32Preflight import R,T,S,O
 from Survey import state,floor
 from ManyTargets import cost
+from ExactState import split
 
 FACTORS={2:1,5:2,11:1,191:1,491:1,3571:1,4241:1,12611:1,13299301:1,3387025885365091:1}
 
-def run():
+def run(high=False):
     assert __debug__
     fixed={19:30,T:18,S:9}; known=tuple(p for p in FACTORS if p!=2)
     reg=O.owner_registry(); assert all(reg(p) for p in (*fixed,*known))
@@ -18,8 +19,16 @@ def run():
     assert R.C.sigma(19,30)==T and R.C.sigma(T,18)%S==0
     X,output,D=state(fixed)
     assert all(D%p==0 for p in known)
+    if high:
+        p=3387025885365091; domain=split(fixed,p); cuts={}
+        assert set(domain)==set(range(2,29,2))
+        for e in (26,28):
+            c=cost({**fixed,p:e},(T,S),tuple(r for r in known if r!=p))
+            assert c is not None and c[0]>R.B
+            cuts[e]=floor(c[0])
+        return {'scope':[18,9], 'owner':p,'high_excluded':cuts,'remaining':sorted(set(domain)-cuts.keys())}
     pay=cost(fixed,(T,S),known)[0]
     return {'scope':[18,9], 'facts':FACTORS,'fixed_ordinary_lower_floor':floor(pay),'closed':pay>R.B}
 
 if __name__=='__main__':
-    print(json.dumps(run(),sort_keys=True))
+    print(json.dumps(run('--high' in sys.argv),sort_keys=True))

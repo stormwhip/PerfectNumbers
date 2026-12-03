@@ -387,6 +387,19 @@
         34
       ],
       "verifier": "C/H34Closure.py"
+    },
+    {
+      "exact_owner_heights_closed": [
+        2,
+        4
+      ],
+      "open": 0,
+      "scope": [
+        18,
+        13
+      ],
+      "split_owner": "108968620845142283",
+      "verifier": "C/H13Split.py --check"
     }
   ],
   "schema": "P19I00009Coverage1",
@@ -433,7 +446,6 @@
       9,
       10,
       12,
-      13,
       14,
       16,
       18,

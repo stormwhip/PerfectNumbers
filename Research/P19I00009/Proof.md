@@ -6,7 +6,7 @@
 
 The prime `T=(19^31−1)/18` is forced. For fixed rows write `X=∏p^e` and `D=odd(∏σ(p^e))/gcd(X,odd(∏σ(p^e)))` after testing fixed-base oversupply. Then `XD∣N`. Splitting a forced prime `r` starts from its prepaid exponent `c=v_r(D)`; the bare size cost at `e` is `XD·r^(e−c)`. All exact splits preserve the inclusive boundary and reject only verified Euler incompatibility, oversupply, strict size excess or strict abundance excess. Independent [partition reconstruction](G/Rebuild.py) verifies primes, integer tails and historical certificate sets. A canonical root 19 needs no earlier-root exclusions.
 
-The original 23 first values reduce to `f=v_T(N)∈{2,12,18}`. The reconstructed second rows have sizes `1/32/20`. With the new whole-cell exclusions `(12,78)`, `(18,32)`, `(18,34)` and `(18,48)`, their complement is `1/31/17`, or **49 open second rows**. All other new exclusions are nested inside those rows. See [Coverage.json](Coverage.json) for the precise parameters.
+The original 23 first values reduce to `f=v_T(N)∈{2,12,18}`. The reconstructed second rows have sizes `1/32/20`. With the new whole-cell exclusions `(12,78)`, `(18,13)`, `(18,32)`, `(18,34)` and `(18,48)`, their complement is `1/31/16`, or **48 open second rows**. All other new exclusions are nested inside those rows. See [Coverage.json](Coverage.json) for the precise parameters.
 
 ## New complete original h6 triples
 
@@ -30,6 +30,8 @@ None of the nested slices is credited twice. Two original anchors (2 and 22) sti
 In `(18,32)`, the [full secondary factorization](H32Paid.md) allows all prime factors of `σ(42409^32)` to be priced as named owners. This strictly excludes named or anonymous nonlinear Euler and leaves no interior linear position. No named or fresh emitter is affordable. For the sole anonymous carrier, the top-up bound forces an ordinary emitter prime below its return modulus. [The complete CRT check](H32Topup.py) excludes all 60 merged returns and their 2,164,340 classes.
 
 In `(18,34)`, [five certified factors of the peeled `Φ35` output](C/H34Closure.md) give the strict named/nonlinear floor 2738 and no anonymous interior linear position. The exterior projection leaves eight windows, all for the `Φ19(T)` carrier. Exhausting their 981 odd multipliers and the 19 primitive-order paths for the four Fermat passes leaves no emitter or unknown class. [The stock binder](C/H34Closure.py) replays both parts.
+
+In `(18,13)`, Euler is already fixed at `42409^13`. An exact abundance argument rules out 3; full factorization and ordinary-return prices constrain the mandatory `108968620845142283` to exponents `{2,4}`. The [cold two-height split](C/H13Split.py) then authenticates both new sigma products and excludes them at floors 2479 and 2554. This closes the original cell, not merely a surviving linear role.
 
 ## Offline verification
 

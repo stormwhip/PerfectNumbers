@@ -175,6 +175,13 @@ def main():
     second['seconds'][18].remove(34)
     new.append({'scope':[18,34],'open':0,'verifier':'C/H34Closure.py',
                 'exterior_multipliers':h34['exterior_multipliers'],'order_paths':h34['order_paths']})
+    assert 13 in second['seconds'][18]
+    h13=json.loads(run(H/'C/H13Split.py','--check'))
+    assert h13['cell']==[18,13] and h13['closed'] and [b[0] for b in h13['branches']]==[2,4]
+    assert all(z[-1] for z in h13['branches'])
+    second['seconds'][18].remove(13)
+    new.append({'scope':[18,13],'open':0,'verifier':'C/H13Split.py --check',
+                'split_owner':h13['split'],'exact_owner_heights_closed':[2,4]})
     secs={f:hs for f,hs in second['seconds'].items() if hs}
     assert secs, 'closed-frontier acceptance requires final global ledger audit'
     coverage={'schema':'P19I00009Coverage1','base':BASE,'status':'OPEN','key':[19,30],

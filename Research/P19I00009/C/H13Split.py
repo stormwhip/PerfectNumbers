@@ -17,7 +17,7 @@ def run():
     assert __debug__
     old=parent()
     assert old==json.loads((C/'H13OwnersReceipt.json').read_bytes())
-    assert old['heights'][str(Q)]==[2,4]
+    assert old['heights'][str(Q)]==[2,4] and set(HINTS)==set(old['heights'][str(Q)])
     primal=R.load_registry(C/'H13OwnerRegistry.json')
     prior=O.owner_registry(); out=[]
     for e,children in HINTS.items():
@@ -27,6 +27,7 @@ def run():
         assert all(D%r==0 and (prior(r) or primal(r)) for r in owners)
         g=18-R.C.valuation(Z,T);k=13-R.C.valuation(Z,S)
         c=R.B//X
+        assert min(T,S)>c.bit_length()+1
         lower={}
         for r in owners:
             v=R.C.valuation(D,r);cand=[]
