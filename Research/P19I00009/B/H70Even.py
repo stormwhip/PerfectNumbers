@@ -16,15 +16,21 @@ from LargeOrder import lift
 from PairedPrice import losses,root
 
 
-def evaluate(a, extra=()):
-    assert __debug__ and a in (14,16)
-    rg=registry();rows={**seed(70),BASE[1]:a};saved=O.owner_registry;O.owner_registry=lambda:rg
+def evaluate(a, extra=(), exact=None):
+    assert __debug__ and a in (10,12,14,16)
+    rg=registry();rows={**seed(70),BASE[1]:a}
+    if exact is not None:
+        p,h=exact
+        assert p not in rows
+        rows[p]=h
+    saved=O.owner_registry;O.owner_registry=lambda:rg
     try:
         X,out,D=E.state(rows)
     finally:
         O.owner_registry=saved
     Xcap=R.B//X
-    assert min(T,S)>Xcap.bit_length()+1 and not any(e%2 for e in rows.values())
+    assert min(T,S)>Xcap.bit_length()+1
+    fixed=any(e%2 for e in rows.values())
     refreshed=(3061,3691,367831) if a==14 else ()
     assert all(rg(p) and D%p==0 for p in refreshed)
     names={p:R.C.valuation(D,p) for p in set(O.primes(3000))|set(HINTS)|set(EXTRA)|set(refreshed)|set(extra) if D%p==0}
@@ -53,8 +59,10 @@ def evaluate(a, extra=()):
             if Z>1:blocks.append((p,d,Z,parity_floor(Z)))
     assert prod(Z for _,_,Z,_ in blocks)==unknown
     assert all(gcd(Z,W)==1 for i,(_,_,Z,_) in enumerate(blocks) for _,_,W,_ in blocks[i+1:])
-    rebates,valid_nonlinear,_,_=losses(T,S,g,k,Xcap,tuple(set(rows)|names.keys()),False)
+    rebates,valid_nonlinear,_,_=losses(T,S,g,k,Xcap,tuple(set(rows)|names.keys()),fixed)
     raw=Fraction(X*(tp[-1]*sp[-1])**2*prod(base_costs.values()),rebates)
+    if fixed:
+        return dict(height=a,exact=exact,gaps=[g,k],fixed_euler=True,closed=raw>R.B),(blocks,[],[])
     named_euler=sum(raw*recs[-1]<=R.B*base_costs[p] for p in names for recs in odd[p])
     topup=prod(extras.values());parity=prod(f for _,_,_,f in blocks)
     kept=X*(D//unknown)*topup;extcap=R.B//(kept*unknown*parity)
@@ -95,7 +103,7 @@ def evaluate(a, extra=()):
                     H=A*sp[u];Z=blocks[b][2];U=caps[b]
                     carrier[b]['single']+=2*q0*H>3*Z and U//q0//Z<H
                     envelopes[b][i,u]=min(q0,envelopes[b].get((i,u),q0))
-    result=dict(height=a,gaps=[g,k],block_floors=[len(str(Z))-1 for _,_,Z,_ in blocks],parity=[f for _,_,_,f in blocks],
+    result=dict(height=a,exact=exact,gaps=[g,k],block_floors=[len(str(Z))-1 for _,_,Z,_ in blocks],parity=[f for _,_,_,f in blocks],
                 nonlinear=raw>R.B*valid_nonlinear,named_euler=named_euler,interior=interior,counts=dict(counts),
                 carrier=[{**s,'merged':len(env)} for s,env in zip(carrier,envelopes)])
     result['closed']=result['nonlinear'] and not (named_euler or interior or counts['named_exterior'] or counts['free_pairs'] or any(envelopes))
