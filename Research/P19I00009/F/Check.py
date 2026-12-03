@@ -52,7 +52,7 @@ def prime_by_trial(p):
     return p >= 2 and all(p % k for k in range(2, isqrt(p) + 1))
 
 
-def anchor_packet():
+def anchor_packet(height=6):
     paired = R19 / 'Paired'
     expected = json.loads((paired / 'ColdSupplement.json').read_bytes())['sha256']
     partial, end = 'KGe16x16Partial.json.gz', 'End16.json.gz'
@@ -60,8 +60,8 @@ def anchor_packet():
     assert all(hashlib.sha256(v).hexdigest() == expected[n] for n, v in raw.items())
     prior = json.loads(gzip.decompress(raw[partial]))['proof']
     overlay = json.loads(gzip.decompress(raw[end]))['rows']
-    assert prior[:3] == ['s', 137, 'I'] and prior[3]['6'] == ['?']
-    assert 'KGe16x16I6' not in overlay
+    assert prior[:3] == ['s', 137, 'I'] and prior[3][str(height)] == ['?']
+    assert f'KGe16x16I{height}' not in overlay
 
 
 def a_profile():

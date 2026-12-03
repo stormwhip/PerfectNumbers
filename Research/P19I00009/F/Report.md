@@ -30,6 +30,10 @@ For the A parity bound, the ordinary base selected in a nonsquare residual block
 
 **Named-linear bookkeeping caution.** [ManyTargets](../../Dec04Frontier2400/Root1930/LeadCells/ManyTargets.py#L61-L94) and [OwnerReserve](../../Dec04Frontier2400/Root1930/LeadCells/OwnerReserve.py#L61-L86) read as two *overlapping cover components* when Euler is unfixed: the `worst`/`high` side includes the named Euler minima even for `e=1`, while the separate generic linear side does not explicitly replace the named ordinary charge in its internal test. The final minimum conservatively covers named linear via the first component; do not export the second component alone as a theorem for **all** linear placements. For a case-local linear certificate, replace that owner's ordinary price with `q/M²` once, rather than multiplying by a refund that covers only an unnamed base. [ExactState](../../Dec04Frontier2400/Root1930/LeadCells/ExactState.py#L40-L56) already tests explicit named Euler cases separately. This observation does not demonstrate an unsound published closure.
 
+## Follow-up
+
+See [Slices.md](Slices.md) for a later complete analytic exclusion of the `v137=40` child and a quantified obstruction at `v137=6`. Neither changes the whole-cell or original-tuple count.
+
 ## Local replay
 
 ```text
