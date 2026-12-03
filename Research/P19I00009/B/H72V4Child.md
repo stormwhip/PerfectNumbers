@@ -8,10 +8,13 @@ The follow-up acts only on `v_Q=9`. In this case `Q≡9≡1 (mod 4)`, so the sol
 
 An independent bounded follow-up acts only on `v_Q=8`. Ten named owners are authenticated from the new exact state. The named/nonlinear and remaining linear price floors are **2855** and **2652**; both strict exact prices exceed the cutoff.
 
-**Exact secondary complement:** `v_Q∈{1,2,4,5,6}` under `v_854308671269=4`. The primary height 4 and h72 remain OPEN; the [primary-height complement](H72V12.md) remains `{2,4,6}`.
+At `v_Q=6`, a [cache lookup](https://factordb.com/index.php?id=1100000004634713846) found candidate factors of the new sigma, but the proof does not use or need those factors. It recomputes the exact output and uses seven authenticated named owners. The exact named/nonlinear and remaining linear lower price floors are **2783** and **2508**, respectively, both strictly over the cutoff.
+
+**Exact secondary complement:** `v_Q∈{1,2,4,5}` under `v_854308671269=4`. The primary height 4 and h72 remain OPEN; the [primary-height complement](H72V12.md) remains `{2,4,6}`.
 
 ```text
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/H72V4Child.py --check 10
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/H72V4Child.py --check 9
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/H72V4Child.py --check 8
+python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/H72V4Child.py --check 6
 ```
