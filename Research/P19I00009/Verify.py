@@ -113,11 +113,17 @@ def main():
     assert cyclo['prior']==len(narrow) and cyclo_dead<=narrow
     narrow-=cyclo_dead
     assert narrow==set(map(tuple,cyclo['residual']))
+    selected_path=H/'C/Exterior48SelectedReceipt.json'
+    selected=json.loads(selected_path.read_bytes());selected_dead=set(map(tuple,selected['exclusions']))
+    assert selected['prior']==short['remaining'] and selected_dead<=narrow
+    assert narrow-selected_dead==set(map(tuple,selected['residual']))-cyclo_dead
+    narrow-=selected_dead
     if a.cold_h48:
         run(H/'C/Linear.py','--check',48)
         assert json.loads(run(H/'C/Exterior48Finite.py','--extra-owner','--max-width',h48['max_width']))==h48['kernel']
         run(H/'C/Exterior48ReserveFinite.py','--compare',H/'C/Exterior48ReserveFiniteReceipt.json')
         run(H/'C/Exterior48CycloFinite.py','6:34','9:9','--compare',cyclo_path)
+        run(H/'C/Exterior48Selected.py','5:42','8:17','--check-parity','--compare',selected_path)
     secs={f:hs for f,hs in second['seconds'].items() if hs}
     assert secs, 'closed-frontier acceptance requires final global ledger audit'
     coverage={'schema':'P19I00009Coverage1','base':BASE,'status':'OPEN','key':[19,30],
