@@ -24,8 +24,16 @@ def run():
     labels_parent=json.loads((H/'H1Support31Receipt.json').read_bytes())['least_extra_prime_labels']
     assert len(labels)==31 and labels==tuple(labels_parent)
     assert len({(p,e) for p,e,_ in parent['near_open']})==len(parent['near_open'])
+    z=project(parent['near_open'],labels,ps,reg)
+    return dict(scope=[18,1],fixed_v3=0,remaining_pairs=parent['remaining_pairs']-len(z['excluded']),**z)
+
+
+def project(pairs,labels,ps,reg,extra_reserve=None):
+    # Any callback must bound additional incremental mass on bases outside
+    # the fixed and DP-owner sets; XD has already prepaid all of D.
+    assert len({(p,e) for p,e,_ in pairs})==len(pairs)
     cuts=[]; survivors=[]; stats=dict(owner_columns=0,candidate_rows=0,transitions=0)
-    for p,e,_ in parent['near_open']:
+    for p,e,_ in pairs:
         assert p in labels
         fixed={**F,p:e}; X,out,D=state(fixed); room=R.B//(X*D)
         bans=prod((3,*(q for q in labels if q<p)))
@@ -35,6 +43,7 @@ def run():
         owners={q:R.C.valuation(D,q) for q in ps if D%q==0}
         assert all(reg(q) for q in owners) and not set(owners)&set(fixed)
         reserve=prod(q for q,c in owners.items() if c%2)
+        if extra_reserve is not None:reserve*=extra_reserve(fixed,D,owners)
         if reserve>room:cuts.append([p,e,'parity']);continue
         # Divide each payable upgrade by its own parity contribution.
         # The product of all such costs may not exceed this prepaid budget.
@@ -59,9 +68,8 @@ def run():
             if not table:break
         if not table:cuts.append([p,e,'joint_owner_capacity'])
         else:survivors.append([p,e,len(str(X*D*reserve*min(table.values())))-1,len(table)])
-    assert len(cuts)+len(survivors)==len(parent['near_open'])
-    return dict(scope=[18,1],fixed_v3=0,selected=len(parent['near_open']),excluded=cuts,survivors=survivors,
-                remaining_pairs=parent['remaining_pairs']-len(cuts),stats=stats)
+    assert len(cuts)+len(survivors)==len(pairs)
+    return dict(selected=len(pairs),excluded=cuts,survivors=survivors,stats=stats)
 
 
 if __name__=='__main__':
