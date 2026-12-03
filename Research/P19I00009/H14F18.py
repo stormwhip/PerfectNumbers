@@ -1,0 +1,33 @@
+"""Fully authenticated secondary output and exact Euler-position projection for (18,14)."""
+import json
+from math import prod
+from pathlib import Path
+import sys
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE))
+from H32Preflight import O,R,S,T,PrimeRegistry
+from Linear import price
+
+P=8697154726449031414182830831431
+FACTORS=(3,11,13,223,491,691,1741,3571,12611,206803,13299301,P)
+CHAIN=[[P,5689423691093801,3095577,0,[4551706417092402357530195457472,3867050376148587364710067304120]],[2809542365267937358611703,-1078955334025,17816547,0,[2763693865111572086764378,1349819995614009319074991]]]
+
+
+def run(factors_only=False):
+    assert __debug__
+    fixed={19:30,T:18,S:14}; base=O.owner_registry(); ecpp=PrimeRegistry({'%d'%P:CHAIN})
+    def prime(q):return ecpp(P) if q==P else base(q)
+    assert all(prime(q) for q in (*fixed,*FACTORS))
+    assert prod(FACTORS)==R.C.sigma(S,14) and len(set(FACTORS))==len(FACTORS)
+    assert R.C.sigma(19,30)==T and R.C.sigma(T,18)%S==0
+    z={'scope':[18,14],'secondary_factors':FACTORS}
+    if not factors_only:
+        O.owner_registry=lambda:prime
+        a,b,hi,roles,peaks=price(fixed,FACTORS)
+        z.update(old_floor=len(str(int(a)))-1,price_floor=len(str(int(b)))-1,
+                 named_nonlinear_floor=len(str(int(hi)))-1, role_floors=roles, role_peaks=peaks,
+                 closed=b>R.B)
+    return z
+
+if __name__=='__main__':
+    print(json.dumps(run('--factors-only' in sys.argv),indent=2))
