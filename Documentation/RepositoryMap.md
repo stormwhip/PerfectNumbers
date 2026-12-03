@@ -1,193 +1,193 @@
-# PerfectNumbers �ֿ�Ŀ¼���ļ�ְ��
+# PerfectNumbers 仓库目录与文件职责
 
-## $(11,6)$ �޶�֤��
+## $(11,6)$ 修订证明
 
-[֤��](../StudyDec02/Key11x6/Repair.md) �� [��֤��](../StudyDec02/Key11x6/Verify.py) �� [�����ִ](../StudyDec02/Key11x6/RepairReplay.json) �� [���պ��˱�Ԥ��](../StudyDec02/Key11x6/ProposedFrontier.json)��ԭ��ѡ����Ƽ�¼������ͬһĿ¼��
+[证明](../StudyDec02/Key11x6/Repair.md) · [验证器](../StudyDec02/Key11x6/Verify.py) · [复验回执](../StudyDec02/Key11x6/RepairReplay.json) · [当前研究账本](../StudyDec02/Key11x6/OpenFrontier.json)。原候选和审计记录保存在同一目录。
 
-## ProofTreeV22 �뵱ǰ��Ƭ�˱�
+## ProofTreeV22 与当前分片账本
 
-[ProofTreeV22](../Research/ProofTreeV22/Readme.md) �ṩ����������ִ��ʾ����[����˵��](../Research/ProofTreeV22/Acceptance.md) �������߸����������ʷȥ�����ݣ�[������](../Research/ProofTreeV22/Results.json) ��¼��������������������Ƭ��Ӧ��ϵ�� [PR #30 �������˱�](../StudyDec02/Key11x16/OpenFrontier.json)��
+[ProofTreeV22](../Research/ProofTreeV22/Readme.md) 提供搜索引擎与执行示例。[验收说明](../Research/ProofTreeV22/Acceptance.md) 给出离线复验命令和历史去重依据，[分项结果](../Research/ProofTreeV22/Results.json) 记录各条件域。PR #30 的检查点见[历史账本](../StudyDec02/Key11x16/OpenFrontier.json)。
 
-## PR #24 �о�֤��
+## PR #24 研究证据
 
-[�о�����](../Research/GeminiMorning2400/Proof.md) �� [���](../Research/GeminiMorning2400/Results.json) �� [ǰ��](../Research/GeminiMorning2400/OpenFrontier.json) �� [ͳһ����](../Research/GeminiMorning2400/Verify.py)��֤����ǰ���о�����������ԭ·����
+[研究报告](../Research/GeminiMorning2400/Proof.md) · [结果](../Research/GeminiMorning2400/Results.json) · [前沿](../Research/GeminiMorning2400/OpenFrontier.json) · [统一复验](../Research/GeminiMorning2400/Verify.py)。证书与前序研究依赖保留在原路径。
 
-## PR #23 �о�֤��
+## PR #23 研究证据
 
-[ClaudeOpus2400](../Research/ClaudeOpus2400/Proof.md) �� [�������](../Research/ClaudeOpus2400/Results.json) �� [�о��༯](../Research/ClaudeOpus2400/OpenFrontier.json) �� [ͳһ����](../Research/ClaudeOpus2400/Verify.py)��PR #23 ������ CI �ط���ͨ�������� $(11,48)$���˱���ṹ��飻�о�ǰ��Ϊ 3037/3072 �պϡ�35 �����ŷ�Ƭ��42 ��ʣ�ྫȷ����29 ������Ƭ�� 45 �������� �������ж���������ԭʼ֤�顣
+[ClaudeOpus2400](../Research/ClaudeOpus2400/Proof.md) · [机器结果](../Research/ClaudeOpus2400/Results.json) · [研究余集](../Research/ClaudeOpus2400/OpenFrontier.json) · [统一复验](../Research/ClaudeOpus2400/Verify.py)。PR #23 的五项 CI 重放已通过，包括 $(11,48)$、账本与结构检查；研究前沿为 3037/3072 闭合、35 个开放分片、42 个剩余精确键、29 个单键片及 45 条关联。 保留所有冻结依赖与原始证书。
 
-**������ 2026-11-30��** ��ǰ��ѧ״̬�� [CurrentStatus2400.md](CurrentStatus2400.md)��V21 Ϊ�����������ߣ�V2 ��֤���� Frontier ������Ϊ��ѡϵͳ��
+**更新于 2026-11-30。** 当前数学状态见 [CurrentStatus2400.md](CurrentStatus2400.md)。V21 为冻结搜索基线，V2 验证器与 Frontier 搜索器为候选系统。
 
-## ����֤��������
+## 主线证据与验收
 
-- [FlashOvernight2400](../Research/FlashOvernight2400/MergeReview.md) ��¼ PR #22 ������[�о�����](../Research/FlashOvernight2400/Report.md) �� [�������](../Research/FlashOvernight2400/Verify.py) �� [�������](../Research/FlashOvernight2400/V/Verification.md)��
+- [FlashOvernight2400](../Research/FlashOvernight2400/MergeReview.md) 收录 PR #22 条件域。[研究报告](../Research/FlashOvernight2400/Report.md) · [复验入口](../Research/FlashOvernight2400/Verify.py) · [独立审计](../Research/FlashOvernight2400/V/Verification.md)。
 
-- [Conserved2400](../Research/Conserved2400/Report.md)��PR #20 �����淶��������ǰ [˫���༯](../Research/Conserved2400/OpenFrontier.json)��[ͳһ���](../Research/Conserved2400/Verify.py)��[����������ִ](../Research/Conserved2400/V/Audit.md)��A/C Ϊ����֤�ݣ�B/D/E/F �� Lead ������֤���͹���������V Ϊ���顣����֤��·��������
+- [Conserved2400](../Research/Conserved2400/Report.md)：PR #20 两个规范整键，当前 [双向余集](../Research/Conserved2400/OpenFrontier.json)、[统一入口](../Research/Conserved2400/Verify.py)、[独立算术回执](../Research/Conserved2400/V/Audit.md)。A/C 为整键证据，B/D/E/F 与 Lead 含条件证明和共享引理，V 为核验。冻结证书路径保留。
 
-- [JointFrontier2400](../Research/JointFrontier2400/Report.md)�������� $(19,432)$�����������������Zhu�CLi ���׺������߽硢���� Euler ָ�� $\le5$��[֤��](../Research/JointFrontier2400/Proof.md) �� [PR #19 �����༯](../Research/JointFrontier2400/OpenFrontier.json) �� [��֤���](../Research/JointFrontier2400/Verify.py)��
+- [JointFrontier2400](../Research/JointFrontier2400/Report.md)：完整键 $(19,432)$、割势与匿名输出、Zhu–Li 文献和软件边界、根七 Euler 指数 $\le5$。[证明](../Research/JointFrontier2400/Proof.md) · [PR #19 冻结余集](../Research/JointFrontier2400/OpenFrontier.json) · [验证入口](../Research/JointFrontier2400/Verify.py)。
 
-- [2026-11-30 ���������׷�������](../Records/IntegrityAudit20261130.md)�������ύ���ؼ�֤�� blob ��ʶ����ƬͶӰ��鼰������߽硣
-- [PR #17 ������֤��](../Research/UnifiedEvening2400/Proof.md)��[�ϲ�����](../Research/UnifiedEvening2400/MergeReview.md)��[��������](../Research/UnifiedEvening2400/ReleaseTests.md)��[��ϸʣ������](../Research/UnifiedEvening2400/NextPlan.md)��ͬȷ�� PR #17 ��֤�ݷ�Χ��
-- [Astra ֤������](../Research/AstraFinalAfternoon2400/OvernightEvidenceAudit/Bank/READMEBank.md)��[��ʷ����](../Research/AstraFinalAfternoon2400/Overnight1116/RETRACTION.md)��[������ֽ�����](../Research/LiteratureBreakthrough2400/FinalAudit.md)��Ϊ�鵵֤�ݱ�����
+- [2026-11-30 完整性与可追溯性审计](../Records/IntegrityAudit20261130.md)：冻结提交、关键证据 blob 标识、分片投影检查及待复验边界。
+- [PR #17 完整键证明](../Research/UnifiedEvening2400/Proof.md)、[合并审阅](../Research/UnifiedEvening2400/MergeReview.md)、[发布测试](../Research/UnifiedEvening2400/ReleaseTests.md)与[详细剩余任务](../Research/UnifiedEvening2400/NextPlan.md)共同确定 PR #17 的证据范围。
+- [Astra 证据银行](../Research/AstraFinalAfternoon2400/OvernightEvidenceAudit/Bank/READMEBank.md)、[历史撤回](../Research/AstraFinalAfternoon2400/Overnight1116/RETRACTION.md)和[第三轮纸面审计](../Research/LiteratureBreakthrough2400/FinalAudit.md)作为归档证据保留。
 
-## �ϲ�֤�����ĵ��鵵
+## 合并证明与文档归档
 
-- [Root19x358](../Research/Root19x358/Proof.md)�������ų� $(19,358)$����[��������](../Research/Root19x358/Check.py)��[�����༯](../Research/Root19x358/OpenFrontier.json)��[ͶӰ���](../Research/Root19x358/CheckProjection.py)��
-- [UnifiedEvening2400](../Research/UnifiedEvening2400/Readme.md)��PR #17 ��������������[��ʷ�༯](../Research/UnifiedEvening2400/OpenFrontier.json)��[ͶӰ���](../Research/UnifiedEvening2400/CheckPublishedFrontier.py)��[�������](../Research/UnifiedEvening2400/Verify.py)����ʷ Astra �˱�����ԭʼ�ֽڣ������������ϣ�̶�����ݱ�����
+- [Root19x358](../Research/Root19x358/Proof.md)：完整排除 $(19,358)$，含[算术复验](../Research/Root19x358/Check.py)、[主线余集](../Research/Root19x358/OpenFrontier.json)和[投影检查](../Research/Root19x358/CheckProjection.py)。
+- [UnifiedEvening2400](../Research/UnifiedEvening2400/Readme.md)：PR #17 完整键、条件域、[历史余集](../Research/UnifiedEvening2400/OpenFrontier.json)、[投影检查](../Research/UnifiedEvening2400/CheckPublishedFrontier.py)与[复验入口](../Research/UnifiedEvening2400/Verify.py)。历史 Astra 账本保持原始字节，坐标命名与哈希固定封包暂保留。
 
-- [LiteratureBreakthrough2400](../Research/LiteratureBreakthrough2400/ResearchReport.md)��PR #15 �ĵ��������ۡ�ֽ����ƺʹ������嵥��
-- [��ҹ�ۺϱ���](../Research/AstraFinalAfternoon2400/Overnight2400/REPORT.md)��PR #16 �� 19 ��������¼����������ؼ��ϰ���[������ӳ��](../Research/AstraFinalAfternoon2400/Overnight2400/RenameMap.md)������ʷ·����Ӧ��[֤�����](../Research/AstraFinalAfternoon2400/OvernightEvidenceAudit/Report.md)����ȱʧĿ���嵥��������ʷ�˱�Ϊ 867 �������� 3 ����������¼��
+- [LiteratureBreakthrough2400](../Research/LiteratureBreakthrough2400/ResearchReport.md)：PR #15 的第三轮理论、纸面审计和待复验清单。
+- [过夜综合报告](../Research/AstraFinalAfternoon2400/Overnight2400/REPORT.md)：PR #16 的 19 条条件记录、封包、撤回及障碍；[重命名映射](../Research/AstraFinalAfternoon2400/Overnight2400/RenameMap.md)保存历史路径对应，[证据审计](../Research/AstraFinalAfternoon2400/OvernightEvidenceAudit/Report.md)保存缺失目标清单。冻结历史账本为 867 条条件和 3 条完整键记录。
 
-- [UnitBalance2400](../Research/UnitBalance2400/Readme.md) �� [JointConservation2400](../Research/JointConservation2400/ResearchReport.md) ���� PR #13��#14 �����۳ɹ���[�ϲ�����](../Research/JointConservation2400/MergeReview.md)��������ʽ�����˱���
+- [UnitBalance2400](../Research/UnitBalance2400/Readme.md) 与 [JointConservation2400](../Research/JointConservation2400/ResearchReport.md) 保存 PR #13、#14 纯理论成果及[合并审阅](../Research/JointConservation2400/MergeReview.md)，不改正式覆盖账本。
 
-- [AstraFinalAfternoon2400](../Research/AstraFinalAfternoon2400/Proof.md) ���� PR #12 ������������ȷ�������������˱�����ʷ��Ƭ�༯�Ͷ���������ڣ�[Kimi ���ؼ�¼](../Research/KimiFrontier/November28/Retraction.md) ���� PR #11 ��ѧ������ơ�
+- [AstraFinalAfternoon2400](../Research/AstraFinalAfternoon2400/Proof.md) 保存 PR #12 的三个完整精确键、冻结条件账本、历史逐片余集和独立核验入口；[Kimi 撤回记录](../Research/KimiFrontier/November28/Retraction.md) 保存 PR #11 数学覆盖审计。
 
-- [��֤��](Proof2400.md)������ѧ�Ƶ��͸�����ڡ�[FinalNight2400](../Research/FinalNight2400/Proof.md)��[��Ƭ�༯](../Research/FinalNight2400/OpenFrontier.json)��[�������](../Research/FinalNight2400/Verify.py)��¼ PR #10 ��ʷ����ǰ�أ�[Gemini ����](../Research/GeminiFrontier/Review.md)����������ߣ�[ҹ��֤������](../Research/Night2400/README.md)������ʷ���ա�[����֤��](../Research/FinalSprint/Proof.md)��[�����˱�](../Research/FinalSprint/Delta.json)�������������롣[Session20261126](../Research/Session20261126/Readme.md)��[Midday](../Research/Midday/README.md)��[EveningMerge](../Research/EveningMerge/VerifyFrontier.py)��[NightMerge](../Research/NightMerge/ParallelReplay.py)������ʷ���Ρ�
+- [总证明](Proof2400.md)汇总数学推导和复验入口。[FinalNight2400](../Research/FinalNight2400/Proof.md)、[逐片余集](../Research/FinalNight2400/OpenFrontier.json)及[复验入口](../Research/FinalNight2400/Verify.py)记录 PR #10 历史冻结前沿；[Gemini 增量](../Research/GeminiFrontier/Review.md)保留冻结基线；[夜间证书索引](../Research/Night2400/README.md)保留历史快照。[晚间证明](../Research/FinalSprint/Proof.md)和[冻结账本](../Research/FinalSprint/Delta.json)给出本批的输入。[Session20261126](../Research/Session20261126/Readme.md)、[Midday](../Research/Midday/README.md)、[EveningMerge](../Research/EveningMerge/VerifyFrontier.py)及[NightMerge](../Research/NightMerge/ParallelReplay.py)保存历史批次。
 
-- [EulerSourceIntervals](../Research/EulerSourceIntervals/VerifyEulerSourceIntervals2400.py) ����� 3��5 ����Դ����ʵ�鸴��������������ǩ�������ؽ���
+- [EulerSourceIntervals](../Research/EulerSourceIntervals/VerifyEulerSourceIntervals2400.py) 保存根 3、5 的来源区间实验复验器，输入由已签入的审计重建。
 
-- [TeichmullerValuation](../Research/TeichmullerValuation/Readme.md) ����� 19��7��11��31��13 �� Teichm��ller ��ֵ�Ƽ���֤�����ع������������嵥��[Gemini ���θ���](../Research/TeichmullerValuation/GeminiBatchProof2400.md) ���������պ�֤�ݺ����ʣ���Ƭ�����
-- [EulerOneSieve](../Research/EulerOneSieve/Readme.md) ���� Claude ���ε�ʵ��ָ��֤�顢���׻ط���ں��� Gemini ��Ƶ��ص������
-- [IndicatorCapacity](../Research/IndicatorCapacity/Readme.md) ����ָ��������ż֤�顢��ѡ�����������������뱾�ֲ��õĻ�������嵥��
-- [SupplierBatch](../Research/SupplierBatch/PerfectNumbers2400BatchReport.md)���д����һ����֤����֤������֤�顢����嵥��ɨ�蹤�ߡ�
-- �� 31 �Ĺ�ҹʵ��Ŀ¼���������ݵ���־��164 ������־�ɴ�[����ǰ����](https://github.com/stormwhip/PerfectNumbers/tree/3ad50fccfbde203c8b96aaf2007586482fcd8f85/Research/AstraFinalAfternoon2400/Overnight31Two/Logs)ȡ�أ�ԭ�ļ�����[��ʷ·��ӳ��](../Research/AstraFinalAfternoon2400/Overnight2400/RenameMap.md)��
-- [���ⲿ�������](../Records/ExternalReviews/GeminiProgressReviewV5.md)�鵵�� `Records/ExternalReviews/`��
+- [TeichmullerValuation](../Research/TeichmullerValuation/Readme.md) 保存根 19、7、11、31、13 的 Teichmüller 赋值计价验证器、回归检查与基线审计清单。[Gemini 批次复验](../Research/TeichmullerValuation/GeminiBatchProof2400.md) 给出增量闭合证据和输出剩余分片的命令。
+- [EulerOneSieve](../Research/EulerOneSieve/Readme.md) 保存 Claude 批次的实际指数证书、两套回放入口和与 Gemini 审计的重叠情况。
+- [IndicatorCapacity](../Research/IndicatorCapacity/Readme.md) 保存指标容量对偶证书、候选生成器、独立复验与本轮采用的基线审计清单。
+- [SupplierBatch](../Research/SupplierBatch/PerfectNumbers2400BatchReport.md)集中存放上一批验证器、证明程序、证书、审计清单和扫描工具。
+- 根 31 的过夜实验目录保留含内容的日志。164 个空日志可从[整理前快照](https://github.com/stormwhip/PerfectNumbers/tree/3ad50fccfbde203c8b96aaf2007586482fcd8f85/Research/AstraFinalAfternoon2400/Overnight31Two/Logs)取回，原文件名见[历史路径映射](../Research/AstraFinalAfternoon2400/Overnight2400/RenameMap.md)。
+- [旧外部结果评审](../Records/ExternalReviews/GeminiProgressReviewV5.md)归档于 `Records/ExternalReviews/`。
 
 
-- [P3I00193Review](../Research/P3I00193Review/Readme.md)����� 3 ʵ��ָ�� 1,162 �����ڲ���֤������ǰȫ��֤���[������Դ֤��](../Research/Session20261126/Joint/README.md)��
+- [P3I00193Review](../Research/P3I00193Review/Readme.md)保存根 3 实际指数 1,162 的早期部分证明。当前全域证书见[联合来源证明](../Research/Session20261126/Joint/README.md)。
 
-## Ŀ¼�ṹ
+## 目录结构
 
 ```text
 PerfectNumbers/
-������ .github/workflows/                  # GitHub ǿ��Լ��·��
-������ Documentation/                      # ��ǰ״̬����ѧ���ۡ��ֿ�ά���淶
-������ Records/                            # ��̱�����ʷʵ�顢�����嵥
-������ References/                         # ԭʼ���ļ��ο�����
-������ Research/
-��   ������ Conserved2400/                 # PR #20 �����������༯����������
-��   ������ JointFrontier2400/             # PR #19 ����ǰ��
-��   ������ Root19x358/                    # PR #18 ����������ʷ�༯��ͶӰ��֤
-��   ������ UnifiedEvening2400/            # PR #17 �����������������༯����������֤��
-��   ������ UnitBalance2400/               # ��һ�����ۣ���λ�غ㡢�ر���ƽ������
-��   ������ LiteratureBreakthrough2400/     # ���������ۡ����ס���֤�ƻ�
-��   ������ JointConservation2400/         # �ڶ������ۡ������ơ�������Դ����������
-��   ������ AstraFinalAfternoon2400/        # PR #12 ��ʷ�������������˱����༯������
-��   ������ KimiFrontier/                   # PR #11 ������Ƽ���ʷ��¼
-��   ������ FinalNight2400/                 # PR #10 ֤���������˱����༯������
-��   ������ GeminiFrontier/                 # ����������Ƭ�༯�����ļ�����
-��   ������ Night2400/                      # ����ҹ��֤�顢��ʷ�˱��븴��
-��   ������ FinalSprint/                    # ���������˱�������֤��
-��   ������ Session20261126/                 # ����ǰ�Ķ�����߼�������������
-��   ������ Midday/                          # �����ʷ������֤���˱�
-��   ������ SupportSplit/                   # ����֧���ų����׼�⸴��
-��   ������ P3I00193Review/                  # ���޲��ĺ�ѡ֤�����
-��   ������ Midday*/                        # ���塢��Դ������ɭ�ּ�֧��֤����
-��   ������ Nov25/��NightMerge/              # ���缰ҹ����ʷ����
-��   ������ EveningMerge/                   # ������ʷ����
-��   ������ EveningRoot3/��ThreeChainNext/   # �� 3 ֤��
-��   ������ GapSupply2400/��RootFiveNext/    # ��Դ��϶��� 5 ֤��
-��   ������ OrderSupplyNext/��EveningTree/   # ���֤��
-��   ������ FermatRootValuation/             # �� 3��5 ����֤���������
-��   ������ TeichmullerValuation/           # ��ʷ���ߣ��� 19��7��11��31��13 �ĸ�ֵ�оݣ�
-��   ������ EulerOneSieve/                  # Euler ɸ֤����ط�
-��   ������ EulerSourceIntervals/           # Euler ��Դ���临��
-��   ������ IndicatorCapacity/              # �� 3��5 ָ��������ż֤�������
-��   ������ SupplierBatch/                  # ��һ����Դ�о�֤�������
-��   ������ Session20261123/                 # ������Ƭ�о���ʵ�ⱨ��
-��   ������ Session20261122/
-��       ������ Certificates/               # ԭ�����滻��������֤�飨���ɸı��ֽڣ�
-��       ������ Cpp/                        # V21 profile �� V22�CV24 ��ʷԭ��
-��       ������ Python/                     # ������֤�����˱�������������
-��       ������ Reports/                    # ���׶���ѧ/����/���ɱ���
-��       ������ Readme.md
-������ Scripts/                             # �ֹ����е� WSL �ű�
-������ Sources/
-��   ������ Cpp/                            # V21 ���ߡ�Frontier C++��������뻺��
-��   ������ Python/                         # ��ʽ LP��ָ���嵥����������
-������ Readme.md
-������ Requirements.txt
+├── .github/workflows/                  # GitHub 强制约定路径
+├── Documentation/                      # 当前状态、数学理论、仓库维护规范
+├── Records/                            # 里程碑、历史实验、验收清单
+├── References/                         # 原始论文及参考资料
+├── Research/
+│   ├── Conserved2400/                 # PR #20 整键、现行余集及独立核验
+│   ├── JointFrontier2400/             # PR #19 冻结前沿
+│   ├── Root19x358/                    # PR #18 完整键、历史余集及投影验证
+│   ├── UnifiedEvening2400/            # PR #17 两个完整键、冻结余集及批量条件证书
+│   ├── UnitBalance2400/               # 第一轮理论：单位守恒、回边与平方余量
+│   ├── LiteratureBreakthrough2400/     # 第三轮理论、文献、验证计划
+│   ├── JointConservation2400/         # 第二轮理论、联合势、共享来源及独立审阅
+│   ├── AstraFinalAfternoon2400/        # PR #12 历史完整键、冻结账本、余集及复验
+│   ├── KimiFrontier/                   # PR #11 撤回审计及历史记录
+│   ├── FinalNight2400/                 # PR #10 证明、条件账本、余集及复验
+│   ├── GeminiFrontier/                 # 冻结主线逐片余集、审阅及复验
+│   ├── Night2400/                      # 冻结夜间证书、历史账本与复验
+│   ├── FinalSprint/                    # 冻结晚间账本及增量证书
+│   ├── Session20261126/                 # 晚间前的冻结基线及其独立复验入口
+│   ├── Midday/                          # 午间历史基线与证书账本
+│   ├── SupportSplit/                   # 条件支持排除与标准库复验
+│   ├── P3I00193Review/                  # 待修补的候选证书审计
+│   ├── Midday*/                        # 根五、来源供给、森林及支持证明包
+│   ├── Nov25/、NightMerge/              # 上午及夜间历史复验
+│   ├── EveningMerge/                   # 晚间历史复验
+│   ├── EveningRoot3/、ThreeChainNext/   # 根 3 证书
+│   ├── GapSupply2400/、RootFiveNext/    # 来源间隙与根 5 证书
+│   ├── OrderSupplyNext/、EveningTree/   # 五根证书
+│   ├── FermatRootValuation/             # 根 3、5 基础证书与核验器
+│   ├── TeichmullerValuation/           # 历史基线（根 19、7、11、31、13 的赋值判据）
+│   ├── EulerOneSieve/                  # Euler 筛证书与回放
+│   ├── EulerSourceIntervals/           # Euler 来源区间复验
+│   ├── IndicatorCapacity/              # 根 3、5 指标容量对偶证书与审计
+│   ├── SupplierBatch/                  # 上一批来源判据证书与基线
+│   ├── Session20261123/                 # 独立分片研究及实测报告
+│   └── Session20261122/
+│       ├── Certificates/               # 原根与替换根互素类证书（不可改变字节）
+│       ├── Cpp/                        # V21 profile 和 V22–V24 历史原型
+│       ├── Python/                     # 独立验证器、账本、审计器与测试
+│       ├── Reports/                    # 本阶段数学/性能/集成报告
+│       └── Readme.md
+├── Scripts/                             # 手工运行的 WSL 脚本
+├── Sources/
+│   ├── Cpp/                            # V21 主线、Frontier C++、编解码与缓存
+│   └── Python/                         # 正式 LP、指数清单与旧任务调度
+├── Readme.md
+└── Requirements.txt
 ```
 
-**�����淶��** ·�������ļ�����ͳһ���� PascalCase�����շ壩����չ������ `.cpp`��`.hpp`��`.py`��`.md`��`.yml`��`.json.gz` �ȹ���Сд�������� `SessionYYYYMMDD` ��ʾ��GitHub �̶����� `.github`��`workflows`��`.gitignore` ������ִ��֤�鸴���������ʷ·����[ԭ·���嵥](../Records/UnifiedEveningLegacyPaths.txt)���������ļ�ʹ��ͳһ������
+**命名规范：** 路径名和文件主名统一采用 PascalCase（大驼峰），扩展名保持 `.cpp`、`.hpp`、`.py`、`.md`、`.yml`、`.json.gz` 等惯用小写；日期以 `SessionYYYYMMDD` 表示。GitHub 固定名称 `.github`、`workflows`、`.gitignore` 保留。执行证书复验所需的历史路径按[原路径清单](../Records/UnifiedEveningLegacyPaths.txt)保留，新文件使用统一命名。
 
-## �����ĵ�
+## 核心文档
 
-| �ĵ� | ���� |
+| 文档 | 作用 |
 | --- | --- |
-| [CurrentStatus2400.md](CurrentStatus2400.md) | **Ψһ��ǰ״̬ժҪ**������ʣ������ |
-| [Proof2400.md](Proof2400.md) | ��֤�������Ƿ�Χ�븴�� |
-| [NextPlan2400.md](NextPlan2400.md) | ��һ���о�������˳�� |
-| [ResearchProblems2400.md](ResearchProblems2400.md) | ��ѧ���塢���д�֤����������ʡ�Ե�֤������ |
-| [ValidationChecklist.md](../Records/ValidationChecklist.md) | ����ǰ��������Ҫ�� |
-| [Milestones.md](../Records/Milestones.md) | ��ʷ֤��ʱ���ߡ��׶�֤�ݼ�����Ҫ�� |
-| [ExperimentLog.md](../Records/ExperimentLog.md) | ���ɴ۸ĵ���ʷʵ���¼ |
-| [������֤���ɱ���](../Research/Session20261122/Reports/IndependentProofIntegration2400.md) | V2 ���̹�񡢸������ȱ�� |
+| [CurrentStatus2400.md](CurrentStatus2400.md) | **唯一当前状态摘要**与完整剩余任务 |
+| [Proof2400.md](Proof2400.md) | 总证明、覆盖范围与复验 |
+| [NextPlan2400.md](NextPlan2400.md) | 下一步研究与验收顺序 |
+| [ResearchProblems2400.md](ResearchProblems2400.md) | 数学定义、所有待证条件及不可省略的证明义务 |
+| [ValidationChecklist.md](../Records/ValidationChecklist.md) | 发布前逐项验收要求 |
+| [Milestones.md](../Records/Milestones.md) | 历史证明时间线、阶段证据及验收要求 |
+| [ExperimentLog.md](../Records/ExperimentLog.md) | 不可篡改的历史实验记录 |
+| [独立验证集成报告](../Research/Session20261122/Reports/IndependentProofIntegration2400.md) | V2 工程规格、复现命令、缺口 |
 
-�����о����棺[ForcedPrimeExponentPilot2400.md](../Research/Session20261123/Reports/ForcedPrimeExponentPilot2400.md) ��¼��Բͬ���ѡɸѡ������������ʵ���Լ��û��豸��ʱ������ڡ�
+新增研究报告：[ForcedPrimeExponentPilot2400.md](../Research/Session20261123/Reports/ForcedPrimeExponentPilot2400.md) 记录分圆同余候选筛选、整数引理、实测以及用户设备长时续跑入口。
 
-## ��ʽ��ʵ�����
+## 正式与实验程序
 
-| �ļ� | ��; | ��ǰ��λ |
+| 文件 | 用途 | 当前地位 |
 | --- | --- | --- |
-| [ProofTreeV21.cpp](../Sources/Cpp/ProofTreeV21.cpp) | V21 ��������·��/LP ���� | ������������ |
-| [ProofCoreTestsV21.cpp](../Sources/Cpp/ProofCoreTestsV21.cpp) | V21 ��ֵ�ع� | ��ʷ������� |
-| [BuildIndex.cpp](../Sources/Cpp/BuildIndex.cpp) | ���ӱ��������� | ������������ |
-| [PrimeCutoffCert.cpp](../Sources/Cpp/PrimeCutoffCert.cpp) | ���������˻� | ������������ |
-| [ProofTreeV21Frontier.cpp](../Sources/Cpp/ProofTreeV21Frontier.cpp) | G1 ���á����з��������� | ʵ���ԡ�δ�γ�ȫ֤�� |
-| [V21FrontierCodec.hpp](../Sources/Cpp/V21FrontierCodec.hpp) | �ɻָ���״̬����� V2 | ʵ���� |
-| [SingleFlightFactCache.hpp](../Sources/Cpp/SingleFlightFactCache.hpp) | ͬ�����ɹ������� | �������ԣ�δ�������� |
-| [IndependentVerifierV2.py](../Research/Session20261122/Python/IndependentVerifierV2.py) | �̶�������֤���� | �ϳ�/�۸Ĳ��ԡ�δ����ȫ���� |
-| [DirectRootClosures2400.py](../Research/Session20261122/Python/DirectRootClosures2400.py) | һ�ڵ�����ì��֤�������� | ����ǿ��������ٺ� 1,448 ���ѡ����Ҷ |
-| [ForcedPrimeExponentClosure2400.py](../Research/Session20261122/Python/ForcedPrimeExponentClosure2400.py) | ͬ���൥����ɨ�� + ��ָ��ȷ��������֤ + �ϵ�ָ� | P3_I00368 ��֤�飻������֤����������� |
-| [AuditDirectRoot2400.py](../Research/Session20261122/Python/AuditDirectRoot2400.py) | 3,072 ��ȫ���嵥��ֱ��֤�������� | ��ǰԤ�ڽ��� 1,448��ʣ�� 1,624������ CI �д����� |
-| [RootOrderDirectClosureDP.py](../Research/Session20261122/Python/RootOrderDirectClosureDP.py) | 256 ״̬ DP �� 40,320 �����ж��� | ԭ�������� 1,397 ��ֱ�ӱպ� |
-| [SigmaPrecheck.hpp](../Sources/Cpp/SigmaPrecheck.hpp) | ��ȷ 64 λģ���Ӻ�Ԥɸ��G2�� | �ָ���ʧͷ�ļ������� GMP 36,100 ����� |
-| [SigmaPrecheckTests.cpp](../Sources/Cpp/SigmaPrecheckTests.cpp) | ��ȷԤɸ C++ ��ֻع� | �Ѽ����ֶ� CI |
-| [FrontierLedgerV2.py](../Research/Session20261122/Python/FrontierLedgerV2.py) | SQLite ������Լ�����֤�� | ����ע����� |
-| [FrontierWorkerDriver.py](../Research/Session20261122/Python/FrontierWorkerDriver.py) | C++ �� SQLite ���Ƚӿ� | �����Ž� |
-| [AuditRunner2400.py](../Research/Session20261122/Python/AuditRunner2400.py) | ԭ�� 3072 ��ֻ������ | ��ʵ֤����δ���� |
-| [Run2400Scheduler.py](../Sources/Python/Run2400Scheduler.py) | �� V21 ����������� | �������ڸ��� |
-| [Run72hWSL.sh](../Scripts/Run72hWSL.sh) | �ֹ���ͣ������׼�� | ֻ����ʽ `run` ������������ |
+| [ProofTreeV21.cpp](../Sources/Cpp/ProofTreeV21.cpp) | V21 因子链、路障/LP 搜索 | 冻结搜索基线 |
+| [ProofCoreTestsV21.cpp](../Sources/Cpp/ProofCoreTestsV21.cpp) | V21 数值回归 | 历史质量检查 |
+| [BuildIndex.cpp](../Sources/Cpp/BuildIndex.cpp) | 因子表索引构造 | 生产辅助工具 |
+| [PrimeCutoffCert.cpp](../Sources/Cpp/PrimeCutoffCert.cpp) | 有限素数乘积 | 生产辅助工具 |
+| [ProofTreeV21Frontier.cpp](../Sources/Cpp/ProofTreeV21Frontier.cpp) | G1 复用、可切分试验搜索 | 实验性、未形成全证书 |
+| [V21FrontierCodec.hpp](../Sources/Cpp/V21FrontierCodec.hpp) | 可恢复的状态编解码 V2 | 实验性 |
+| [SingleFlightFactCache.hpp](../Sources/Cpp/SingleFlightFactCache.hpp) | 同键单飞共享缓存 | 独立测试，未接入搜索 |
+| [IndependentVerifierV2.py](../Research/Session20261122/Python/IndependentVerifierV2.py) | 固定根独立证书检查 | 合成/篡改测试、未验完全部根 |
+| [DirectRootClosures2400.py](../Research/Session20261122/Python/DirectRootClosures2400.py) | 一节点整数矛盾证书生成器 | 新增强制素数穷举后共 1,448 项候选独立叶 |
+| [ForcedPrimeExponentClosure2400.py](../Research/Session20261122/Python/ForcedPrimeExponentClosure2400.py) | 同余类单素数扫描 + 逐指数确切整数验证 + 断点恢复 | P3_I00368 新证书；本地验证与搜索已完成 |
+| [AuditDirectRoot2400.py](../Research/Session20261122/Python/AuditDirectRoot2400.py) | 3,072 项全量清单的直接证书独立审计 | 当前预期接受 1,448，剩余 1,624；完整 CI 尚待运行 |
+| [RootOrderDirectClosureDP.py](../Research/Session20261122/Python/RootOrderDirectClosureDP.py) | 256 状态 DP 与 40,320 次排列对照 | 原根集最优 1,397 项直接闭合 |
+| [SigmaPrecheck.hpp](../Sources/Cpp/SigmaPrecheck.hpp) | 精确 64 位模因子和预筛（G2） | 恢复丢失头文件；本地 GMP 36,100 组对照 |
+| [SigmaPrecheckTests.cpp](../Sources/Cpp/SigmaPrecheckTests.cpp) | 精确预筛 C++ 差分回归 | 已加入手动 CI |
+| [FrontierLedgerV2.py](../Research/Session20261122/Python/FrontierLedgerV2.py) | SQLite 任务、租约与分裂证据 | 故障注入测试 |
+| [FrontierWorkerDriver.py](../Research/Session20261122/Python/FrontierWorkerDriver.py) | C++ 与 SQLite 调度接口 | 部分桥接 |
+| [AuditRunner2400.py](../Research/Session20261122/Python/AuditRunner2400.py) | 原根 3072 项只读验收 | 真实证书尚未填满 |
+| [Run2400Scheduler.py](../Sources/Python/Run2400Scheduler.py) | 旧 V21 顶层任务调度 | 保留用于复现 |
+| [Run72hWSL.sh](../Scripts/Run72hWSL.sh) | 手工启停与数据准备 | 只有显式 `run` 才启动长任务 |
 
-## �����鵵
+## 其他归档
 
-- [�о�����](../Research/Session20261122/Readme.md)��V22�CV24��·�ϡ���ֵ LP������֤�鼰��ģ�顣
-- `Research/Session20261122/Certificates/` ���� `.json.gz` Ϊ֤�鹤����Ǩ�Ʊ��� Git blob SHA ԭֵ��
-- ��Ծ C++ Ŀ¼���� V21��V16��V18�CV20 ��ʮ������̽��ɴ�[����ǰ����](https://github.com/stormwhip/PerfectNumbers/tree/26cb81d5c95a6d6505b54b3ef78fd52edf920f9d)���֡�V22�CV24 λ�� `Research/Session20261122/Cpp/`��
-- `.github/workflows/` �Ѱ�����Լ���������ֹ������������������Զ�������
-- `Build/`��`Run2400Results/` ����ͷֽ����ݿⲻ����Դ��汾�⡣
-- �� `Research/2026-11-22/` ��Ǩ��Ϊ `Research/Session20261122/`���ⲿ Gemini ��֧�ϲ�ǰ�밴���ļ��ض���·����
+- [研究索引](../Research/Session20261122/Readme.md)：V22–V24、路障、数值 LP、互素证书及新模块。
+- `Research/Session20261122/Certificates/` 两个 `.json.gz` 为证书工件，迁移保持 Git blob SHA 原值。
+- 活跃 C++ 目录保留 V21。V16、V18–V20 与十五素数探针可从[整理前快照](https://github.com/stormwhip/PerfectNumbers/tree/26cb81d5c95a6d6505b54b3ef78fd52edf920f9d)复现。V22–V24 位于 `Research/Session20261122/Cpp/`。
+- `.github/workflows/` 已按现有约定命名，手工大型任务不因整理而自动触发。
+- `Build/`、`Run2400Results/` 与大型分解数据库不纳入源码版本库。
+- 旧 `Research/2026-11-22/` 已迁移为 `Research/Session20261122/`。外部 Gemini 分支合并前须按本文件重定向路径。
 
-## ��������������
+## 运行依赖与输入
 
-| ��; | ���������� |
+| 用途 | 依赖与输入 |
 |---|---|
-| ��������ָ������ | Python 3.11+����׼�⼰֧�� `unsigned __int128` �� C++17 ������������[������֤��](../Research/FinalSprint/Verify.py)�ؽ�ɭ�֡���Χɸ����Դ��֧����ƬͶӰ�� |
-| V21 ԭ������ | C++17��GMP/GMPXX��OpenMP�������������� zlib�� |
-| ��ʷ LP ���ѡ���� | [Requirements.txt](../Requirements.txt) �г� NumPy��SciPy��SymPy��mpmath�������������� python-flint �� PARI�� |
-| ȫ�ⳤʱ���� | [data-v1](https://github.com/stormwhip/PerfectNumbers/releases/tag/data-v1) �ṩ��ʷ���ӿ⣻[���нű�](../Scripts/Run72hWSL.sh)У������ժҪ�� |
+| 晚间完整指数复验 | Python 3.11+、标准库及支持 `unsigned __int128` 的 C++17 编译器。运行[增量验证器](../Research/FinalSprint/Verify.py)重建森林、范围筛、来源分支与逐片投影。 |
+| V21 原生搜索 | C++17、GMP/GMPXX、OpenMP。索引构建另需 zlib。 |
+| 历史 LP 与候选搜索 | [Requirements.txt](../Requirements.txt) 列出 NumPy、SciPy、SymPy、mpmath；个别发现器另用 python-flint 或 PARI。 |
+| 全库长时搜索 | [data-v1](https://github.com/stormwhip/PerfectNumbers/releases/tag/data-v1) 提供历史因子库；[运行脚本](../Scripts/Run72hWSL.sh)校验输入摘要。 |
 
-��ʷ�������Ŀ�ѡ���������÷�֧���֡�`Midday/SeedScan.py`��`Nov25/Boost/Search.py` �� `Nov25/Seven/Search.py` ��ȡ���� `NightCache` �� `facts` ģ�顣`NightThree/Joint.py` �Ŀ�ѡ��֧���� `SourcePhi` �� `Finance`��`MiddaySupply/Joint.py` �Ŀ�ѡƽ���˷�֧���� `SquareWitness`��`IntervalCertificate61.py` ��ʵ���� `return_euler_options` ��֧���� `EulerDualBounds`����Щģ��δ�浱ǰ Git ���ַ����Ǽ�֤��ʹ�����ĵı�׼�⸴����ڡ�
+历史发现器的可选依赖按调用分支区分。`Midday/SeedScan.py`、`Nov25/Boost/Search.py` 与 `Nov25/Seven/Search.py` 读取本地 `NightCache` 的 `facts` 模块。`NightThree/Joint.py` 的可选分支调用 `SourcePhi` 与 `Finance`，`MiddaySupply/Joint.py` 的可选平方核分支调用 `SquareWitness`。`IntervalCertificate61.py` 的实验性 `return_euler_options` 分支调用 `EulerDualBounds`。这些模块未随当前 Git 树分发。登记证书使用下文的标准库复验入口。
 
-��ְ���ȡ��Ӧ��ڡ�[���֤��](../Research/Midday/README.md)˵��֤��Ǽǡ�����ͶӰ��ȫ���طš�[SupportSplit](../Research/SupportSplit/Readme.md)��ͬһ�˱���������֤����֤�ݡ�
+按职责读取对应入口。[午间证书](../Research/Midday/README.md)说明证书登记、独立投影及全量重放。[SupportSplit](../Research/SupportSplit/Readme.md)绑定同一账本，单独验证条件证据。
 
-## ���ظ����
+## 可重复检查
 
-- [RepositoryStructureChecks.py](../Sources/Python/RepositoryStructureChecks.py) �� Git ��׷���ļ��嵥���� PascalCase ��������Ŀ¼��ʧ�Լ� Markdown ����ļ����ӡ�
-- [.github/workflows/RepositoryIntegrity.yml](../.github/workflows/RepositoryIntegrity.yml) �����·������ʱ���ֶ����ж�����֤�����˱��� C++ �����/���������ع飻�޳�ʱ���ģ���㡣
+- [RepositoryStructureChecks.py](../Sources/Python/RepositoryStructureChecks.py) 用 Git 已追踪文件清单核验 PascalCase 命名、旧目录消失以及 Markdown 相对文件链接。
+- [.github/workflows/RepositoryIntegrity.yml](../.github/workflows/RepositoryIntegrity.yml) 在相关路径推送时或手动运行独立验证器、账本与 C++ 编解码/缓存轻量回归；无长时大规模计算。
 
-�ڲֿ��Ŀ¼���У�
+在仓库根目录运行：
 
 ```sh
 python3 Sources/Python/RepositoryStructureChecks.py
 ```
 
-## ά������
+## 维护规则
 
-1. ���µ�ǰ����״̬ʱ�޸� `CurrentStatus2400.md` ����֤����ʵ����ʵ��д�� `ExperimentLog.md` ���� commit����������־��
-2. �ɹ����롢��������� `PROVEN`��������֤������ `TREE_ACCEPTED` ������ `UNCONDITIONALLY_VERIFIED` ����ֿ���¼��
-3. ��ʷ���汣����ʱ���ݺͽ��ۣ��Ϸ�ͳһ���ӵ�ǰ״̬��ڡ�
-4. û����ʽ���ɲ����и��� API ��������ʱ�丶������Դ��
+1. 更新当前理论状态时修改 `CurrentStatus2400.md` 和总证明；实验事实仅写入 `ExperimentLog.md` 并附 commit、参数和日志。
+2. 成功编译、搜索器输出 `PROVEN`、独立验证器返回 `TREE_ACCEPTED` 和最终 `UNCONDITIONALLY_VERIFIED` 必须分开记录。
+3. 历史报告保留当时数据和结论，上方统一增加当前状态入口。
+4. 没有显式许可不运行付费 API 或启动长时间付费云资源。
 
-`Research/GeminiFrontier/` �ڵ� `FollowupProof.md`��`FollowupResults.json`��`FollowupSubmitted.py` �Ǻ���ԭ����`VerifyT10.py` �Ǿ����������֤�飬Ĭ�������� `Verify.py` ���ã�ԭ���е�ȫ��ͳ�ƽ�Ϊ��ʷ��ѡ�����ظ��Ǽǡ�
+`Research/GeminiFrontier/` 内的 `FollowupProof.md`、`FollowupResults.json`、`FollowupSubmitted.py` 是后续原件；`VerifyT10.py` 是经补齐的条件证书，默认由现行 `Verify.py` 调用，原件中的全键统计仅为历史候选，不重复登记。

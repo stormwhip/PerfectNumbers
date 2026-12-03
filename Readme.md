@@ -1,16 +1,16 @@
 # PerfectNumbers
 
-����Ŀ�о�����ȫ�����½磬Ŀ����֤��ÿ������ȫ�� $N$ ������ $N>10^{2400}$����Ŀ��Ŀǰ�����о��С�
+本项目研究奇完全数的下界，目标是证明每个奇完全数 $N$ 均满足 $N>10^{2400}$。该目标目前仍在研究中。
 
-## ֤������
+## 证明看板
 
-**[�鿴֤���������о�����](https://stormwhip.github.io/PerfectNumbers/)**
+**[查看证明进度与研究数据](https://stormwhip.github.io/PerfectNumbers/)**
 
-���� 2026 �� 12 �� 3 �գ������о��˱���¼ **3,039/3,072** ����Ƭ�պϡ�33 �����š�$(11,6)$ ��֤���޶��Ѹ���ȫ�� 98 ������ά����Ӧ��Ƭ `P11_I00002` ���Ǽǡ�[�޶�֤��](StudyDec02/Key11x6/Repair.md) �� [�����ִ](StudyDec02/Key11x6/RepairReplay.json)
+截至 2026 年 12 月 3 日，**3,040/3,072** 个规范分片已闭合，剩余 32 个分片、39 个精确键。最近闭合的是 $(11,6)$ 对应的 `P11_I00002`。[证明与复验](StudyDec02/Key11x6/Repair.md)
 
-## ��Ŀ�ĵ�
+## 项目文档
 
-- [֤��˼·����֤��Χ](Documentation/Proof2400.md)
-- [��ǰ�о�״̬](Documentation/CurrentStatus2400.md)
-- [�����о��˱�](StudyDec02/Key11x16/OpenFrontier.json)
-- [�ֿ�Ŀ¼����֤���](Documentation/RepositoryMap.md)
+- [证明思路与验证范围](Documentation/Proof2400.md)
+- [当前研究状态](Documentation/CurrentStatus2400.md)
+- [最新研究账本](StudyDec02/Key11x6/OpenFrontier.json)
+- [仓库目录与验证入口](Documentation/RepositoryMap.md)

@@ -1,45 +1,15 @@
 [
   {
     "key": [
-      11,
-      6
-    ],
-    "label": "��������ά",
-    "unit": "��",
-    "total": 98,
-    "scope": "ǿ������ 45319 �� 98 ������ά",
-    "method": "����ά֤�顢��������������֤��",
-    "task": "14 ����ѡ��ά��ͨ�����飬�����ȴ��˱��Ǽǡ�",
-    "proof": "StudyDec02/Key11x6/Repair.md",
-    "samples": [
-      {
-        "source": "Research/GeminiMorning2400/Results.json",
-        "at": [
-          "results",
-          "(11,6)",
-          "remaining_after"
-        ]
-      },
-      {
-        "source": "StudyDec02/F24/Manifest.json",
-        "at": [
-          "remaining_firsts"
-        ],
-        "count_list": true
-      }
-    ]
-  },
-  {
-    "key": [
       7,
       12
     ],
-    "label": "��ǰ׺",
-    "unit": "��",
+    "label": "父前缀",
+    "unit": "条",
     "total": 514,
-    "scope": "�̶���ʼ������� 514 ����ǰ׺",
-    "method": "������������ȷ���ì�ܺ͹�ģ�½�",
-    "task": "�������ʣ�ุǰ׺�µ��Ӹ�",
+    "scope": "固定初始有限域的 514 个父前缀",
+    "method": "共享子树、精确丰度矛盾和规模下界",
+    "task": "逐条封闭剩余父前缀下的子格。",
     "proof": "Research/ClaudeOpus2400/Proof.md",
     "samples": [
       {
@@ -82,10 +52,10 @@
       7,
       12
     ],
-    "label": "���Ӹ�",
-    "unit": "��",
-    "scope": "�Ǽ���ʣ�ุǰ׺�µľ�ȷ�Ӹ�",
-    "method": "��ȷ�����Ƚ����������",
+    "label": "活子格",
+    "unit": "个",
+    "scope": "登记在剩余父前缀下的精确子格",
+    "method": "精确整数比较与分裂枢轴",
     "proof": "Research/ClaudeOpus2400/Proof.md",
     "samples": [
       {
@@ -128,11 +98,11 @@
       31,
       268
     ],
-    "label": "�ߴ�˫��ͶӰ �� ��=5",
-    "unit": "��",
-    "scope": "ֻ�� ��=5 ˫��ͶӰ������ͨ�� 1/10 �� 1/9 ɸ��",
-    "method": "����о�ȷ����",
-    "task": "����˫��ͶӰ��������ĵ��ᡢԭ����",
+    "label": "高次双正投影 · α=5",
+    "unit": "个",
+    "scope": "只计 α=5 双正投影；依次通过 1/10 与 1/9 筛层",
+    "method": "仿射盒精确核验",
+    "task": "处理双正投影余项及独立的单轴、原点域。",
     "proof": "Research/ClaudeOpus2400/Proof.md",
     "samples": [
       {
@@ -163,10 +133,10 @@
       31,
       268
     ],
-    "label": "һ�� Euler ˫��ͶӰ",
-    "unit": "��",
-    "scope": "��=1 ˫��ͶӰ��Ӧ�ô� Euler �������½ض�",
-    "method": "�����������걸������",
+    "label": "一次 Euler 双正投影",
+    "unit": "个",
+    "scope": "α=1 双正投影；应用大 Euler 素数的新截断",
+    "method": "互素余因子完备性引理",
     "proof": "Research/GeminiMorning2400/Proof.md",
     "samples": [
       {
@@ -185,11 +155,11 @@
       19,
       30
     ],
-    "label": "���������",
-    "unit": "��",
+    "label": "联合枢轴格",
+    "unit": "格",
     "total": 214,
-    "scope": "���ĸ�������ֵ���ֵ� 214 ����ȷ��",
-    "method": "��ȷ�����۸���������Ǹ���",
+    "scope": "由四个首枢轴值划分的 214 个精确格",
+    "method": "精确整数价格与独立覆盖复算",
     "proof": "Research/FlashOvernight2400/V/Verification.md",
     "samples": [
       {
@@ -208,11 +178,11 @@
       19,
       46
     ],
-    "label": "q? ��ά",
-    "unit": "��",
+    "label": "q⁶ 纤维",
+    "unit": "格",
     "total": 238,
-    "scope": "ǿ������ q ��ָ��ǡΪ 6 ʱ��ż��ֵ��",
-    "method": "��Ȩ�۸�ͷ�֧��֤����",
+    "scope": "强制素数 q 的指数恰为 6 时的偶赋值对",
+    "method": "加权价格和分支见证复算",
     "proof": "Research/FlashOvernight2400/V/Verification.md",
     "samples": [
       {
@@ -231,11 +201,11 @@
       7,
       12
     ],
-    "label": "��չ�����Ӹ�",
-    "unit": "��",
+    "label": "新展开域子格",
+    "unit": "格",
     "total": 711,
-    "scope": "��չ���� 18 ����ǰ׺�ڣ�����ʱ����� 711 ��",
-    "method": "�����֧���������۸���",
+    "scope": "新展开的 18 个父前缀内，冻结时尚余的 711 格",
+    "method": "有序分支与整数量价复验",
     "proof": "Research/ProofTreeV22/Acceptance.md",
     "samples": [
       {
@@ -251,11 +221,11 @@
       19,
       46
     ],
-    "label": "q1? �Ӹ�",
-    "unit": "��",
+    "label": "q¹⁰ 子格",
+    "unit": "格",
     "total": 1534,
-    "scope": "�����ḳֵ 10 �� 1,534 ����ȷ�Ӹ�",
-    "method": "�����½硢���ϸ�ֵ���������",
+    "scope": "首枢轴赋值 10 的 1,534 个精确子格",
+    "method": "整数下界、联合赋值与独立复验",
     "proof": "Research/ProofTreeV22/Acceptance.md",
     "samples": [
       {

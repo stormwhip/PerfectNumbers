@@ -41,4 +41,4 @@ $$
 python -I -S -B -X int_max_str_digits=0 StudyDec02/Key11x6/Verify.py --workers 16 --report replay.json
 ```
 
-修订入口重新构造历史 84 项的集合覆盖，并重放本次 14 项的算术。历史算术的独立入口列于 [Audit.md](Audit.md)。`open_rgp` 记录待证叶的精确固定行和失败的 Euler 情形，退出码为 1 表示仍有待证叶。只有覆盖 98 项后才能登记 `P11_I00002` 闭合。
+修订入口重新构造历史 84 项的集合覆盖，并重放本次 14 项的算术。历史算术的独立入口列于 [Audit.md](Audit.md)。`open_rgp` 记录待证叶的精确固定行和失败的 Euler 情形，退出码为 1 表示仍有待证叶。[正式账本](OpenFrontier.json)登记 `P11_I00002` 闭合。
