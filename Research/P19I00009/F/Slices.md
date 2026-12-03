@@ -13,6 +13,17 @@ python -I -S -B -X int_max_str_digits=0 Research/P19I00009/F/Slice40.py
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/F/Linear6.py
 ```
 
+## Exponent 10: two complete hybrid slices (anchor 16, pivot heights 16 and 18)
+
+[Slice10.py](Slice10.py) validates the pinned prior open `v137=10` child for each of the two original tuples and rederives the exact domain `v_J∈{2,4,6,8,10}` at certified compulsory `J=2346320474383711003267` from `σ(137^10)`. For `v_J=2,4,8,10` it independently cold-replays the respective four stock trees of [A's stock packet](../A/I10Stock.json.gz), at inherited depth limit 252 using only rederived branch guards. The `v_J=6` child uses the same analytic calculation for both parents: `σ(J^6)=29 L` for the 127-digit certified prime `L` in the [minimal two-subject ECPP registry](D6Registry.json). Exact `XD` with the incoming L factor prepaid eliminates `v_L≥3` before splitting; the exact enlarged output at `v_L=2` then makes `XD>10^2400`. At the only surviving exponent, `v_L=1` fixes the unique Euler row. A three-receiver ordinary price on `(S,A,P)`, verified by both BanCost and the independent no-local-ban Many route, closes this last child. No unexplained stock holes are treated as exclusions.
+
+```text
+python -I -S -B -X int_max_str_digits=0 Research/P19I00009/F/Slice10.py --pivot-height 16
+python -I -S -B -X int_max_str_digits=0 Research/P19I00009/F/Slice10.py --pivot-height 18
+```
+
+Each command proves exactly one whole `v137` child and returns its full scope, with no deduction for the parent original tuple or sibling 137-heights. Timed cold replays: x16 **15.88 s**, four stock terminal counts `57/1/1/33`, analytic floors `2881/2879`; x18 **16.72 s**, stock `44/1/1/7`, analytic floors `2948/2946` (BanCost/independent). All stock trees had zero open leaves. `--d6` checks the analytic branch alone and requires no A stock packet.
+
 ## Exponent 6: what still obstructs this approach
 
 The authenticated `v137=6` child has forced owners `8933·745603139=Φ7(137)`. The same BanCost ordinary/named Euler model reaches 2694 for the named/nonlinear cover and only 2273 for the generic linear side. [Linear6.py](Linear6.py) computes the exact dangerous return-window census of this relaxation. For each return mass `M`, enumerate internal block possibilities with the positive complementary class, and exterior `q=2Mk−1` with odd `k` and inclusive cap
