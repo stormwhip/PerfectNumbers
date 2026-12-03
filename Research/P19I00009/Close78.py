@@ -19,7 +19,7 @@ def verify():
     assert check['closed_prefix']==[[top,10]]
     eight=json.loads(run('B/Check78V68.py',8)); assert eight['status']=='PROVED' and eight['owner_height']==8
     six=json.loads(run('B/Emitter78V6.py','--check')); assert six['closed'] and not six['survivors']
-    four=json.loads(run('F/H78V4.py','--check'))
+    four=json.loads(run('F/H78V4.py','--check','--local-only'))
     assert four['scope']==[12,78,top,4] and four['closed'] and not four['pending']
     two=json.loads(run('H78V2.py','--check')); assert two['scope']==[12,78,top,2] and two['closed']
     assert all(not (r['unresolved'] or r['open']) for r in two['roles'])

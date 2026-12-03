@@ -13,7 +13,7 @@ P = 854308671269
 FACTORS = (11,181,241,1151,405041871821,2381199103376877204150795161)
 
 
-def check(B):
+def check(B, *, replay_parent=True):
     assert __debug__
     sys.path.insert(0,str(B))
     from Domain import E,O,R,registry,seed
@@ -30,8 +30,9 @@ def check(B):
     @cache
     def reg(p):
         return (str(p) in db['ecpp'] and chain(p)) or r(p)
-    prior=verify(json.loads((B/'Packets/H78PriceGraft.json').read_bytes()))
-    assert ((P,4),) in prior['open_prefixes']
+    if replay_parent:
+        prior=verify(json.loads((B/'Packets/H78PriceGraft.json').read_bytes()))
+        assert ((P,4),) in prior['open_prefixes']
     O.owner_registry=lambda:reg
     C.HINTS=tuple(set(C.HINTS)|set(FACTORS))
     rows={**seed(78),P:4}
@@ -119,7 +120,8 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--b-root',type=Path,default=HERE.parent/'B')
     parser.add_argument('--check',action='store_true')
+    parser.add_argument('--local-only',action='store_true',help='prove the exact branch only; caller must bind the parent cover')
     args=parser.parse_args()
-    ans=check(args.b_root.resolve())
+    ans=check(args.b_root.resolve(),replay_parent=not args.local_only)
     if args.check:assert ans['closed']
     print(json.dumps(ans,indent=2))

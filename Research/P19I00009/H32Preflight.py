@@ -9,11 +9,27 @@ import sys
 H=Path(__file__).resolve().parent
 sys.path.insert(0,str(H/'D'))
 from Exterior48 import T,S,R,O,ratio_data,losses,strip
+from BigPrime import PrimeRegistry
+from functools import cache
 
 
-def verify():
+NEW=139865333555215418414870895127016861
+
+def registry():
+    old=O.owner_registry()
+    proof=PrimeRegistry(json.loads((H/'H32OwnerRegistry.json').read_bytes())['ecpp'])
+    assert proof(NEW)
+    return cache(lambda p: proof(NEW) if p==NEW else old(p))
+
+
+def verify(paid=False):
     rows={19:30,T:18,S:32}
     known=tuple(map(int,json.loads((H/'C/LinearOwners.json').read_bytes())['32']))
+    if paid:
+        checked=registry()
+        O.owner_registry=lambda:checked
+        known+=(NEW,)
+        assert R.C.sigma(S,10)%NEW==0
     assert all(O.owner_registry()(p) for p in {*rows,*known})
     X,D,ext,g,k,ordinary,_,opts=ratio_data(rows,known)
     assert set(known)<=ordinary.keys() and all(D%p==0 for p in known)
@@ -61,4 +77,4 @@ def verify():
 
 if __name__=='__main__':
     assert __debug__
-    print(json.dumps(verify(),indent=2))
+    print(json.dumps(verify('--paid' in sys.argv),indent=2))
