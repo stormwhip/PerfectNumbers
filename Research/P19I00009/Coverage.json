@@ -130,11 +130,6 @@
       36
     ],
     [
-      2,
-      719850697,
-      42
-    ],
-    [
       22,
       47,
       2
@@ -330,6 +325,17 @@
         40
       ],
       "verifier": "A/Anchor2X40CRT.py --check"
+    },
+    {
+      "lifted_classes": 3279282,
+      "open": 0,
+      "scope": [
+        2,
+        6,
+        2,
+        42
+      ],
+      "verifier": "A/Anchor2X40CRT.py --x42 --check"
     },
     {
       "direct_crt_classes": 8659916,

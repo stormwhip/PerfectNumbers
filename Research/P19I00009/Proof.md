@@ -10,7 +10,7 @@ The original 23 first values reduce to `f=v_T(N)∈{2,12,18}`. The reconstructed
 
 ## New complete original h6 triples
 
-Within `f=2,h=6` the historical proof leaves 23 exact triples `(anchor exponent, secondary prime, secondary exponent)`. The new proofs exclude precisely the following five at the original-triple level:
+Within `f=2,h=6` the historical proof leaves 23 exact triples `(anchor exponent, secondary prime, secondary exponent)`. The new proofs exclude precisely the following six at the original-triple level:
 
 | Original triple | Mathematical certificates |
 |---|---|
@@ -20,8 +20,9 @@ Within `f=2,h=6` the historical proof leaves 23 exact triples `(anchor exponent,
 | `(22,47,16)` | [Exact hybrid](A/Hybrid22.py) with 13 native children, 10 price children and [independent separation of the two difficult priced branches](F/Anchor22Audit.py) |
 
 | `(2,719850697,40)` | [Complete prepaid direct/reciprocal CRT](A/Anchor2X40CRT.md), 2,940,490 classes and 22 exact divisions; all Euler alternatives excluded |
+| `(2,719850697,42)` | [Same exact CRT method, separate receipt](A/Anchor2X42CRT.json), 3,279,282 classes, all intervals empty |
 
-None of the nested slices is credited twice. Two original anchors (2 and 22) still have 12 and six triples, respectively. [Independent audit](G/Report.md) describes the coverage provenance. [Checkpoint](Checkpoint.md) lists disjoint follow-up obligations and resumable artifacts.
+None of the nested slices is credited twice. Two original anchors (2 and 22) still have 11 and six triples, respectively. [Independent audit](G/Report.md) describes the coverage provenance. [Checkpoint](Checkpoint.md) lists disjoint follow-up obligations and resumable artifacts.
 
 ## Related partial f12 and f18 results
 

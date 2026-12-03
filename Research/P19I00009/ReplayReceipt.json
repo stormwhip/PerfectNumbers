@@ -32,6 +32,7 @@
     "h48_initial_branch_classification": {"entry": "Research/P19I00009/C/Linear.py --check 48", "exit": 0, "interior_excluded": true, "unnamed_exterior_linear_pairs": 241},
     "h48_window_endpoints": {"entry": "Research/P19I00009/C/Exterior48.py --check", "exit": 0, "pairs": 204},
     "h6_final_anchor16": {"entry": "Research/P19I00009/D/ExteriorH6.py --no-parity; --ph 18 --i 4; --ph 18 --i 6", "exit": 0, "whole_original_triples_closed": 2},
+    "h6_anchor2_x42": {"entry": "Research/P19I00009/A/Anchor2X40CRT.py --x42 --check", "exit": 0, "original_triple": [2,719850697,42], "merged_returns": 909, "crt_classes": 3279282, "exact_divisions": 0, "open": 0},
     "h6_anchor2_x40": {"entry": "Research/P19I00009/A/Anchor2X40CRT.py --check", "exit": 0, "original_triple": [2,719850697,40], "merged_returns": 819, "crt_classes": 2940490, "exact_divisions": 22, "open": 0},
     "h6_anchor22": {"entry": "Research/P19I00009/A/Hybrid22.py", "exit": 0, "native_closed": 37035, "verified_price_leaves": 10, "whole_original_triples_closed": 1},
     "h48_compact_whole": {"entry": "Research/P19I00009/C/Close48.py --check", "exit": 0, "scope": [18,48], "reduction": [241,204,150,37,0], "return_shapes": 573, "crt_classes": 8659916, "receipt": "C/Close48Receipt.json"},
