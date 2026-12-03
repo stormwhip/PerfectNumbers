@@ -17,6 +17,17 @@ def main():
     old,new,inter,gaps,costs,raw,ref,old_inter,tests=H.upper_windows(())
     z=dict(old=len(old),new=len(new),internals=sum(map(len,inter.values())),old_internals=old_inter,high_floor=len(str(int(raw/ref)))-1,owners=list(costs),gaps=list(gaps),largest=max((b for a,b in new.values()),default=0),windows=[[list(ix),str(lo),str(hi)] for ix,(lo,hi) in new.items()])
     if a.check:assert z==json.loads(Path(__file__).with_name('Anchor22Receipt.json').read_bytes())
+    # Tiny exact postpass: reject only if every possible odd multiplier fails
+    # a Fermat test. Other windows and any surviving candidate remain open.
+    finite=[]
+    for ix,(lo,hi) in new.items():
+        if hi-lo>5000:continue
+        M=prod(t**j for t,j in zip(H.TARGETS,ix))
+        if all(pow(2,2*M*k-2,2*M*k-1)!=1 for k in range(lo,hi+1,2)):
+            finite.append(list(ix))
+    assert finite==[[2,21,0],[4,12,0]]
+    z['finite_exterior_excluded']=finite
+    z['exterior_remaining_after_finite']=len(new)-len(finite)
     if not a.windows:z.pop('windows')
     print(json.dumps(z))
 
