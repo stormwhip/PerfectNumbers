@@ -17,6 +17,14 @@ When Euler is unknown, the [joint replay](Linear.py) covers the following altern
 
 For the matched comparator replace the exact premises of steps 3–4 by the prior generic bound `min(M²/q0, 3 M²(Y/M) max(1,max c_r)/(2q0²))`, without changing the fixed rows, certified owner set, nonlinear option or generic ordinary bank; use the original unstripped blocks in step 2. The replay requires the refined bound to be at least that comparator. [Linear receipt](LinearReceipt.jsonl) records integer decimal floors: use the rational comparisons, not the printed floors, to test `N>B`. Largest cross-cell gains are `18/28:2182→2271`, `18/22:2071→2131`, `12/50:1840→1898`, `12/64:2005→2047`, `18/32:2119→2154`. These are lower-bound gains, not exclusions of original second cells.
 
+## 54 exact exterior-linear allocations excluded at 18/48
+
+Assume the independently proved exterior-linear premise of C's `18/48` result (the [exterior replay](Exterior48.py) does not prove that premise). For every `(j,v)`, write `q=2M a−1` where `a` is odd and coprime to `TS`; the latter condition ensures `j,v` are exact. With the same three explicit additions as C, the reconstructed comparator has 204 windows. Replacing its generic emitter formula by §3–4 leaves 204 windows but **strictly shrinks 123**; see the [matched receipt](Exterior48Matched.json).
+
+Adding `1874905028963` as an actual distinct owner of `σ(42409^48)` gives 156 windows even with the old comparator. The new calculation leaves **150**, excluding six more with that same enhanced pool: `(8,41),(9,32),(9,33),(10,24),(11,16),(12,8)`. Exact set subtraction shows total `204−150=54`, and the full [extra-owner receipt](Exterior48ExtraOwner.json) verifies every surviving multiplier interval is contained in its matched predecessor. It also gives `10^373<q<10^494`. These are exclusions of complete exterior Euler allocation windows, not an exclusion of the entire `(18,48)` cell.
+
+For the anonymous emitter cap enumerate every divisor `H` of `Y/M` and impose both `q² < 3 floor(B/(X(D/A)E))/(2H)` and `q² ≤ 3 B M² H/(2 raw)`; maximize the resulting upper bound over `H`. The first is a necessary size budget, the second reuses the joint pricing inequality, and the minimum of justified upper bounds is safe. With a named emitter, cap `q` by the exact column’s positive cofactor and by `B M² c_r/(raw z)`, as well as its separate affordable top-up budget. The new owner is below `2^64` and verified by the offline deterministic registry together with its exact divisibility. The two receipts store integer endpoints, not rounded logarithms.
+
 ## Replay
 
 From the repository root, Python 3.11+, assertions enabled:
@@ -24,6 +32,6 @@ From the repository root, Python 3.11+, assertions enabled:
 ```text
 python -I -S -B Research/P19I00009/D/Capacity.py
 python -I -S -B Research/P19I00009/D/Linear.py 18:48 12:78 12:72 12:70 18:34 18:32 18:28 12:64 18:22 12:54 12:50
-python -I -S -B Research/P19I00009/D/Exterior48.py
-python -I -S -B Research/P19I00009/D/Exterior48.py --extra
+python -I -S -B Research/P19I00009/D/Exterior48.py --check
+python -I -S -B Research/P19I00009/D/Exterior48.py --extra --check
 ```

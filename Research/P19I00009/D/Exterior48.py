@@ -70,9 +70,18 @@ def summary(old,new):
 if __name__=='__main__':
     assert __debug__
     sys.set_int_max_str_digits(0)
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--extra',action='store_true');p.add_argument('--windows',action='store_true');args=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--extra',action='store_true');p.add_argument('--windows',action='store_true');p.add_argument('--check',action='store_true');args=p.parse_args()
     old,new,reason=solve(POOL+(EXTRA if args.extra else ()))
-    if not args.extra:assert len(old)==204
     z=summary(old,new);z['excluded'].sort()
-    if args.windows:z['windows']=[[j,v,str(a),str(b)] for (j,v),(a,b) in new.items()]
+    key='ExtraOwner' if args.extra else 'Matched'
+    z['windows']=[[j,v,str(a),str(b)] for (j,v),(a,b) in new.items()]
+    assert (len(old),len(new),z['strict_shrinks'])==((156,150,100) if args.extra else (204,204,123))
+    if args.check:
+        assert z==json.loads(Path(__file__).with_name(f'Exterior48{key}.json').read_bytes())
+        if args.extra:
+            matched=json.loads(Path(__file__).with_name('Exterior48Matched.json').read_bytes())
+            m={(j,v):(int(a),int(b)) for j,v,a,b in matched['windows']}
+            assert len(m.keys()-new.keys())==54 and all(m[k][0]<=a<=b<=m[k][1] for k,(a,b) in new.items())
+            assert 10**373<int(z['qlo'])<=int(z['qhi'])<10**494
+    if not args.windows:z.pop('windows')
     print(json.dumps(z,sort_keys=True))
