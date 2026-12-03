@@ -48,7 +48,7 @@ def column_data(costs, X, out, D):
 def internal_possible(Z,M,k,q0,hi,scan=512):
     # All prime factors of this peeled Phi_k block equal 1 mod 2*k:
     # k is prime, k does not divide Z, and each order is exactly k.
-    assert k in (7,17,19) and Z%k and gcd(2*k,M)==1
+    assert k in (7,17,19,23) and Z%k and gcd(2*k,M)==1
     mod=2*k*M
     # cofactor c=-Z mod M and c=1 mod 2*k (including c=1).
     z=(-Z)%M; residue=z+M*((1-z)*pow(M,-1,2*k)%(2*k))
@@ -77,7 +77,7 @@ def upper_windows(hints, *, parity_enabled=True):
     D0=strip(D,costs); E=prod(lows.values()); ext=B//(X*D)
     anonymous_budget=B//(X*(D//D0)*E)
     Y=prod(t**g for t,g in zip(TARGETS,gaps)); top=max([1,*costs.values()]); cutoff=raw/B
-    assert raw/ref>B and cutoff>1
+    assert cutoff>1
     opts=[tuple(t**j for j in range(g+1)) for t,g in zip(TARGETS,gaps)]
     old={};new={}; internal={}; old_internal=0; tests=0
     blocks=[strip(R.C.sigma(r,e),ROWS.keys()|costs.keys()) for r,e in ROWS.items()]
@@ -105,7 +105,7 @@ def upper_windows(hints, *, parity_enabled=True):
         old_internal+=sum(q0*((-Z)%M or M)<=Z for Z in (R.C.sigma(r,e) for r,e in ROWS.items()))
         for (r,e),Z in zip(ROWS.items(),blocks):
             if Z==1:continue
-            assert r in (S,A,P) and e+1 in (7,17,19)
+            assert e+1 in (7,17,19,23)
             yes,count=internal_possible(Z,M,e+1,q0,min(solo,Z)) if min(solo,Z)>=q0 else (False,0)
             tests+=count
             if yes:internal.setdefault(ix,[]).append(r)
@@ -173,7 +173,7 @@ def main():
     print(json.dumps(dict(scope=[2,6,16,P,args.ph,137,args.i],gaps=gaps,owners=list(costs), old=len(old), remaining=len(new),
                           shrinks=sum(new[z]!=old[z] for z in new), old_internals=old_inter, internals=sum(map(len,inter.values())), exact_tests_upper=tests,
                           high_floor=len(str(int(raw/ref)))-1, windows=[[list(z),str(a),str(b)] for z,(a,b) in new.items()] if args.windows else [],
-                          tested=tested,order_excluded=order_excluded,surv=surv,closed=not surv and not inter,
+                          tested=tested,order_excluded=order_excluded,surv=surv,closed=not surv and not inter and raw/ref>B,
                           internal_vectors=[[list(z),str(r)] for z,rs in inter.items() for r in rs] if args.windows else [])))
 
 if __name__=='__main__': main()
