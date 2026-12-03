@@ -15,7 +15,7 @@ FAC=(11,181,241,1151,405041871821,2381199103376877204150795161)
 Q=FAC[-1]
 
 def run(child=10):
-    assert __debug__ and child in (6,8,9,10) and 4 in spectrum()
+    assert __debug__ and child in (5,6,8,9,10) and 4 in spectrum()
     reg=registry((HERE/'Packets/H72V4Primes.json',));O.owner_registry=lambda:reg
     assert len(set(FAC))==len(FAC) and all(reg(p) for p in FAC)
     assert prod(FAC)==R.C.sigma(P,4)
@@ -26,11 +26,13 @@ def run(child=10):
     targets=(R.T,R.SECOND[12],P)
     gaps=[rows[p]-R.C.valuation(out,p) for p in targets]
     assert all(g>0 for g in gaps) and min(targets)>(R.B//X).bit_length()+1
-    owners=sorted(p for p in set(O.primes(3000))|set(HINTS)|set(FAC)|{4737847} if D%p==0)
+    cached=(34499,63455983,1639195603) if child==5 else ()
+    assert all(reg(p) and D%p==0 for p in cached)
+    owners=sorted(p for p in set(O.primes(3000))|set(HINTS)|set(FAC)|set(cached)|{4737847} if D%p==0)
     assert all(reg(p) for p in owners)
     z=cost(rows,targets,owners)
     closed=z is not None and min(z)>R.B
-    if child==9:assert Q%4==child%4==1
+    if child%2:assert Q%4==child%4==1
     return dict(scope=[72,P,4],owner=Q,child=child,gaps=gaps,spectrum=heights,
                 owners=owners,floors=None if z is None else [len(str(int(s)))-1 for s in z],proved=closed,
                 open=[a for a in heights if not closed or a!=child])

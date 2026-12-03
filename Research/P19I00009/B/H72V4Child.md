@@ -10,11 +10,14 @@ An independent bounded follow-up acts only on `v_Q=8`. Ten named owners are auth
 
 At `v_Q=6`, a [cache lookup](https://factordb.com/index.php?id=1100000004634713846) found candidate factors of the new sigma, but the proof does not use or need those factors. It recomputes the exact output and uses seven authenticated named owners. The exact named/nonlinear and remaining linear lower price floors are **2783** and **2508**, respectively, both strictly over the cutoff.
 
-**Exact secondary complement:** `v_Q∈{1,2,4,5}` under `v_854308671269=4`. The primary height 4 and h72 remain OPEN; the [primary-height complement](H72V12.md) remains `{2,4,6}`.
+At `v_Q=5`, `Q` is the fixed Euler prime. The [source cache](https://factordb.com/index.php?id=1100000015411836959) supplied three useful small primes `34499,63455983,1639195603`; the proof authenticates them and checks exact unmet-output divisibility. It makes no assumption about the composite residual of the new sigma. Fourteen named owners give a strict ordinary price with floor **2827**.
+
+**Exact secondary complement:** `v_Q∈{1,2,4}` under `v_854308671269=4`. The primary height 4 and h72 remain OPEN; the [primary-height complement](H72V12.md) remains `{2,4,6}`.
 
 ```text
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/H72V4Child.py --check 10
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/H72V4Child.py --check 9
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/H72V4Child.py --check 8
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/H72V4Child.py --check 6
+python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/H72V4Child.py --check 5
 ```
