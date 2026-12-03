@@ -11,7 +11,7 @@ from Linear import ratio_data,strip,losses
 from PairedPrice import root
 
 
-def run():
+def run(*, sharpen=False):
     assert __debug__
     T,S=R.T,R.SECOND[18]; rows={19:30,T:18,S:28}; B=R.B
     reg=PrimeRegistry(json.loads((C/'H28Registry.json').read_bytes())); inherited=O.owner_registry()
@@ -59,7 +59,7 @@ def run():
             if not endpoints:
                 dead.append([j,v]);continue
             b=max(endpoints.values()); tests=fermat=orders=0; unresolved=False
-            if b-a<=512:
+            if b-a<= (10_000 if sharpen else 512):
                 for m in range(a,b+1,2):
                     if gcd(m,T*S)>1:continue
                     q=2*M*m-1
@@ -68,6 +68,13 @@ def run():
                     if any(c<q and pow(c,q-1,q)!=1 for c in (2,3,5,7,11,13,17,19,23)):continue
                     fermat+=1
                     if 0 in endpoints and m<=endpoints[0]:unresolved=True;continue
+                    H=None
+                    if sharpen and (j,v)==(5,18):
+                        pmax=min(3000,q-1)
+                        if any(q%c==0 for c in range(3,pmax+1,2)):continue
+                        H=[tp[i]*sp[u] for i in range(g-j+1) for u in range(k-v+1)
+                           if 2*q*q*n<=hden*tp[i]*sp[u] and 2*q*q*tp[i]*sp[u]<3*unbooked]
+                        if not H:continue
                     wcap=unbooked//q
                     if q<=wcap.bit_length()+2:unresolved=True;continue
                     for d in range(3,wcap.bit_length()+2,2):
@@ -82,8 +89,21 @@ def run():
                             x=pow(gen,i,q); r=x+q*((1-x)*inv%38)
                             if r<3:r+=38*q
                             cnt=max(0,(hi-r)//(38*q)+1)
-                            if cnt>512 or any(Z%z==0 for z in range(r,r+cnt*38*q,38*q)):
-                                unresolved=True
+                            if cnt>512:
+                                unresolved=True;continue
+                            for z in range(r,r+cnt*38*q,38*q):
+                                if Z%z:continue
+                                if H is None:unresolved=True;continue
+                                alpha=R.C.valuation(Z,z)
+                                for e in range(d-1,wcap.bit_length()+1,d):
+                                    if z**e>wcap:break
+                                    if e%2 or e<alpha:continue
+                                    # Pay all of D, replacing just the exponent above v_z(D).
+                                    if X*D*E*q*z**(e-alpha)>B:continue
+                                    sig=R.C.sigma(z,e)
+                                    if sig%q:continue
+                                    h=T**R.C.valuation(sig,T)*S**R.C.valuation(sig,S)
+                                    if h in H:unresolved=True
                 scanned.append([j,v,(b-a)//2+1,tests,fermat,orders,unresolved])
                 if not unresolved:continue
             survivors.append([j,v,str(a),str(b),sorted(endpoints)])
@@ -91,6 +111,9 @@ def run():
 
 if __name__=='__main__':
     sys.set_int_max_str_digits(0)
-    z=run()
-    if '--check' in sys.argv:assert z==json.loads((C/'H28ExteriorReceipt.json').read_bytes())
+    sharpen='--sharpen' in sys.argv
+    z=run(sharpen=sharpen)
+    if '--check' in sys.argv:
+        receipt='H28ExteriorSharpenReceipt.json' if sharpen else 'H28ExteriorReceipt.json'
+        assert z==json.loads((C/receipt).read_bytes())
     print(json.dumps(z,indent=2))
