@@ -1,6 +1,6 @@
 # Paired exact-key research (baseline ee73fc8c, PR #33)
 
-Only the canonical singleton shards `(19,30): P19_I00009` and `(31,268): P31_I00055` are in scope. The [frozen baseline counter](CheckBaseline.py) reports 3,039 closed / 33 open, 40 distinct open keys. Neither singleton is closed. No other key, global lower bound, or shard status changes here.
+Only the canonical singleton shards `(19,30): P19_I00009` and `(31,268): P31_I00055` are in scope. The [frozen starting counter](CheckBaseline.py) reports 3,039 closed / 33 open, 40 distinct open keys at `ee73fc8c`. Meanwhile upstream [PR #32](https://github.com/stormwhip/PerfectNumbers/pull/32) independently merged: the latest main dashboard at `b45cd16d` reports **3,040 closed / 32 open, 39 keys**. The additional closed shard belongs solely to that other workstream and is not credited here. Neither singleton is closed. No other key, global lower bound, or shard status changes here.
 
 ## Complete second cells of the first key
 
@@ -9,6 +9,17 @@ Start with the [pinned 118-cell complement](Root1930/Proof.md). The [local cold 
 ```sh
 python -I -S -B -X int_max_str_digits=0 Research/Dec04Frontier2400/Root1930/LeadCells/Check.py
 ```
+
+## Integrated checkpoint (10:41 UTC+8, December 3)
+
+* `(19,30)` — the independently verified set union of [stock trees](Root1930/LeadCells/Check.py), [pair and named-owner costs](Root1930/LeadCells/VerifyPrice.py), [forced-owner splits](Root1930/LeadCells/CheckSplit.py) and [the f2 packet](Root1930/Paired/Frontier.py) excludes **34** of the original **118** second cells. Precisely **84** remain, distributed **27, 2, 34, 21** over `f=1,2,12,18`. This checkpoint includes the splits at `1/70`, `12/96`, and `18/{30,36,50,52,54}`. The residual f2 heights are 4 and 6. In h6, 85 stock grafts and 44 independently priced three-target cases both refer to the *same* frozen 176 open tuples. Their intersection contains 26: exactly 73 remain, not 47. See [independent residual reconstruction](PairedAudit/Frontier.py) and [h6 union](PairedAudit/UnionH6.py). No whole first fiber is implied.
+* `(31,268)` — in the surviving linear layer with compulsory `3229^102`, the corrected [536 supplier bound](../ExactPricing2400/LinearPilot/Integer536.md) and [42 full positive multiplier scans](LinearWide/Paired536.py) are distinct: the endpoint alone deletes **zero** of the original 22,193 coordinates. The K120 net-cost packet reports 192 low coordinates empty over exterior and both interior locations, 151 double-positive and 41 origin/axes. The 151 low points and 42 upper points give **22,000** residual double-positive coordinates, after independent coordinate-set reconstruction. The 537-scale bands through 5.5 million have 32 upper points, a subset of the 42, not a further decrement. Conditional CHGN exclusions of one interior location do not eliminate an exterior location.
+* Neither entire key nor either shard is closed. No shard or global ledger has changed. Pending experiments (including the 535 endpoint) do not enter these figures.
+
+## 11:07 UTC+8 update (supersedes the counts above)
+
+* On `(19,30)`, [the complete h4 verifier](Root1930/Paired/Complete4.py) reconstructs the actual seeds at depth 2 and proves all 21 replacements with the remaining native depth 254: **325,451 closed, zero open**. [Satellite premiums](Root1930/LeadCells/Satellite.md) close `1/68`; [disjoint recursive forests](Root1930/LeadCells/Forest.md) close `1/62` and `18/21`. The cumulative residual is **80 = 25 + 1 + 34 + 20**. Only `h=6` remains over `f=2`. Its version-2 grafts close 90 of 176 native open leaves. The 44 three-target exclusions overlap in 26, and the [entire anchor-height 6](Root1930/Paired/OneHeight.py) removes one more distinct live leaf: **67**, not a whole h6 proof.
+* On `(31,268)`, [the strict 535 endpoint](../ExactPricing2400/LinearPilot/Integer535.md) is now independently accepted: new mass and 839,997,132 real CRT primary candidates. The [new upper projection](LinearWide/Paired535.py) contains **46 new** complete windows (10,331 Fermat survivors all disqualified), distinct from the prior 42. Independent cold comparison is underway. K130 independently projects 280 low full coordinates, 231 positive; the producer's K135 projects 332 full, 278 positive. Do not add those two nested inventories. If the latter and the 46-window cold scan are accepted together, the remaining positive total is `22193−42−46−278 = 21827`. An upper bound on `q` still removes no coordinates by itself.
 
 ## Review note on the historical 536 candidate
 

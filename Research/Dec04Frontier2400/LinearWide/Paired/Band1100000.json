@@ -1,0 +1,43 @@
+{
+  "before": 22193,
+  "remaining": 22189,
+  "through": 1100000,
+  "rows": [
+    {
+      "ij": [
+        137,
+        93
+      ],
+      "kmax": 1094182,
+      "status": "excluded",
+      "fermat_survivors": 605
+    },
+    {
+      "ij": [
+        177,
+        76
+      ],
+      "kmax": 1093399,
+      "status": "excluded",
+      "fermat_survivors": 620
+    },
+    {
+      "ij": [
+        217,
+        59
+      ],
+      "kmax": 1092616,
+      "status": "excluded",
+      "fermat_survivors": 628
+    },
+    {
+      "ij": [
+        257,
+        42
+      ],
+      "kmax": 1091834,
+      "status": "excluded",
+      "fermat_survivors": 653
+    }
+  ]
+}

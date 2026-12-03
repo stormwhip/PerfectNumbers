@@ -1,0 +1,125 @@
+{
+  "before": 22174,
+  "remaining": 22161,
+  "through": 5500000,
+  "rows": [
+    {
+      "ij": [
+        132,
+        95
+      ],
+      "kmax": 3004430,
+      "status": "excluded",
+      "fermat_survivors": 1639
+    },
+    {
+      "ij": [
+        139,
+        92
+      ],
+      "kmax": 3676498,
+      "status": "excluded",
+      "fermat_survivors": 2103
+    },
+    {
+      "ij": [
+        146,
+        89
+      ],
+      "kmax": 4498903,
+      "status": "excluded",
+      "fermat_survivors": 2624
+    },
+    {
+      "ij": [
+        172,
+        78
+      ],
+      "kmax": 3002279,
+      "status": "excluded",
+      "fermat_survivors": 1740
+    },
+    {
+      "ij": [
+        179,
+        75
+      ],
+      "kmax": 3673867,
+      "status": "excluded",
+      "fermat_survivors": 1985
+    },
+    {
+      "ij": [
+        186,
+        72
+      ],
+      "kmax": 4495683,
+      "status": "excluded",
+      "fermat_survivors": 2674
+    },
+    {
+      "ij": [
+        212,
+        61
+      ],
+      "kmax": 3000130,
+      "status": "excluded",
+      "fermat_survivors": 1758
+    },
+    {
+      "ij": [
+        219,
+        58
+      ],
+      "kmax": 3671237,
+      "status": "excluded",
+      "fermat_survivors": 2110
+    },
+    {
+      "ij": [
+        226,
+        55
+      ],
+      "kmax": 4492465,
+      "status": "excluded",
+      "fermat_survivors": 2522
+    },
+    {
+      "ij": [
+        233,
+        52
+      ],
+      "kmax": 5497395,
+      "status": "excluded",
+      "fermat_survivors": 3117
+    },
+    {
+      "ij": [
+        252,
+        44
+      ],
+      "kmax": 2997983,
+      "status": "excluded",
+      "fermat_survivors": 1639
+    },
+    {
+      "ij": [
+        259,
+        41
+      ],
+      "kmax": 3668609,
+      "status": "excluded",
+      "fermat_survivors": 2071
+    },
+    {
+      "ij": [
+        266,
+        38
+      ],
+      "kmax": 4489249,
+      "status": "excluded",
+      "fermat_survivors": 2644
+    }
+  ],
+  "after": 2500000
+}
