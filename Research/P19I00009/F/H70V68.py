@@ -1,4 +1,4 @@
-"""Independent exact h70 owner-height 6/8 budget and disjoint emitter projection."""
+"""Independent exact h70 owner-height 4/6/8 budget and disjoint emitter projection."""
 import argparse
 from collections import Counter
 from fractions import Fraction
@@ -11,11 +11,12 @@ import sys
 
 HERE=Path(__file__).resolve().parent
 P=854308671269
-FACT={6:(127,18974257,185181981979,871207608053770672186963075373932247187645768110911),
+FACT={4:(11,181,241,1151,405041871821,2381199103376877204150795161),
+      6:(127,18974257,185181981979,871207608053770672186963075373932247187645768110911),
       8:(7,19,646981,4024507,40043070799,11149804207,40568503867246440231841,45235464401387197426890170664283552147)}
 
 
-def analyse(B, heights):
+def analyse(B, heights, project_only=False):
     assert __debug__
     sys.path.insert(0,str(B))
     from Domain import E,O,R,registry,seed
@@ -28,14 +29,16 @@ def analyse(B, heights):
     sys.path.insert(0,str(R.HERE.parent/'PairedAudit'))
     import Many
     T,S=R.T,R.SECOND[12]
-    db=json.loads((HERE/'H70Registry.json').read_bytes()); pool=db['ecpp']
-    assert db['schema']=='V22ECPP1' and set(map(int,pool))=={p for vals in FACT.values() for p in vals if p>=2**64}
+    db=json.loads((HERE/'H70Registry.json').read_bytes()); inherited=json.loads((HERE/'H78V4Registry.json').read_bytes())
+    assert db['schema']==inherited['schema']=='V22ECPP1' and not (db['ecpp'].keys() & inherited['ecpp'].keys())
+    pool=db['ecpp'] | inherited['ecpp']
+    assert set(map(int,pool))=={p for vals in FACT.values() for p in vals if p>=2**64}
     chain=PrimeRegistry(pool); frozen=registry()
     @cache
     def reg(q):return chain(q) if str(q) in pool else frozen(q)
     O.owner_registry=lambda:reg
     assert all(reg(q) for q in set((13,71,*[r for fs in FACT.values() for r in fs])))
-    base=seed(70); assert set(heights)<={6,8} and set(heights)<=set(E.split(base,P))
+    base=seed(70); assert set(heights)<={4,6,8} and set(heights)<=set(E.split(base,P))
     for height in heights:
         rows=base|{P:height}; X,out,D=E.state(rows); cap=R.B//X; ext=cap//D; v=R.C.valuation; sig=R.C.sigma
         assert prod(FACT[height])==sig(P,height) and all(out%p==0 for p in FACT[height])
@@ -79,7 +82,7 @@ def analyse(B, heights):
         raw=Fraction(X*(tp[-1]*sp[-1])**2*prod(mins.values()),rawloss)
         cut=raw/R.B
         high=raw/loss; named=[raw*col[-1]/mins[q] for q,ls in special.items() for col in ls]; named_hits=sum(x<=R.B for x in named)
-        internal=[]; named_ext=[]; free=0; counts=[0,0]; single=[0,0]; env=[{},{}]
+        internal=[]; named_ext=[]; free=0; free_exact=[]; counts=[0,0]; single=[0,0]; env=[{},{}]
         def crt(a,m,b,n):
             assert gcd(m,n)==1
             return (a+m*((b-a)*pow(m,-1,n)%n))%(m*n)
@@ -100,7 +103,12 @@ def analyse(B, heights):
             for a,b in product(range(g-j+1),range(k-u+1)):
                 H=tp[a]*sp[b]
                 if H<lower:continue
-                free+=H<=highs[0]
+                if H<=highs[0]:
+                    free+=1
+                    if height==4:
+                        upper=min(qmax,cash,isqrt(min((3*cash-1)//(2*H),int(3*M*M*H/(2*cut)))))
+                        bmax=(upper+1)//(2*M); bmax-=(bmax+1)%2
+                        if bmax>=1:free_exact.append([j,u,a,b,str(bmax)])
                 for i,(block,U) in enumerate(zip((Z,W),caps)):
                     if H>highs[i+1]:continue
                     counts[i]+=1
@@ -110,7 +118,10 @@ def analyse(B, heights):
                 'gaps':[g,k],'raw_floor10':len(str(int(raw)))-1,'anonymous_nonlinear_floor10':len(str(int(high)))-1,
                 'named_euler':named_hits,'internal':len(internal),'named_exterior':len(named_ext),'free_shapes':free,
                 'block_shapes':counts,'single_shapes':single,'envelopes':[len(x) for x in env]}
-        if high>R.B and not (named_hits or internal or named_ext or free) and counts==single:
+        if height==4:
+            result['internal_records']=internal
+            result['free_records']=free_exact
+        if not project_only and high>R.B and not (named_hits or internal or named_ext or free) and counts==single:
             result['lifted']=lifted(T,S,(Z,W),caps,env,root,lift)
             result['closed']=not result['lifted']['pending']
         else: result['closed']=False
@@ -151,7 +162,7 @@ def lifted(T,S,blocks,caps,env,root,lift):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('heights',type=int,nargs='*',default=(6,8)); p.add_argument('--b-root',type=Path,default=HERE.parent/'B')
-    p.add_argument('--check',action='store_true'); a=p.parse_args()
-    for z in analyse(a.b_root.resolve(),a.heights):
+    p.add_argument('--check',action='store_true'); p.add_argument('--project-only',action='store_true'); a=p.parse_args()
+    for z in analyse(a.b_root.resolve(),a.heights,a.project_only):
         print(json.dumps(z),flush=True)
         if a.check:assert z['closed']
