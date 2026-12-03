@@ -1,0 +1,11 @@
+{
+  "assertions_enabled": true,
+  "python_flags": ["-I", "-S", "-B", "-X", "int_max_str_digits=0"],
+  "checks": [
+    {"argv": ["Research/Night2400/VerifyFibers.py", "Research/Night2400/Fibers19x30.json.gz"], "exit": 0},
+    {"argv": ["Research/FlashOvernight2400/Keys1930/Verify1930.py"], "exit": 0},
+    {"argv": ["Research/Dec02Frontier2400/NineteenDomains/Verify.py"], "exit": 0},
+    {"argv": ["Research/Dec02Frontier2400/NineteenDomains/VerifyGrow.py", "GrowthCertsV2.json"], "exit": 0}
+  ],
+  "role": "Cold replay of inherited history only; none of its cells or fibers is counted as new Root1930 evidence."
+}

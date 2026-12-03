@@ -1,0 +1,79 @@
+{
+  "exponent": 540,
+  "maximum": 400000,
+  "minimum": 250001,
+  "rows": [
+    {
+      "fermat_survivors": 140,
+      "ij": [
+        130,
+        97
+      ],
+      "kmax": 276916,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 197,
+      "ij": [
+        137,
+        94
+      ],
+      "kmax": 338861,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 162,
+      "ij": [
+        170,
+        80
+      ],
+      "kmax": 276718,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 205,
+      "ij": [
+        177,
+        77
+      ],
+      "kmax": 338618,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 169,
+      "ij": [
+        210,
+        63
+      ],
+      "kmax": 276520,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 205,
+      "ij": [
+        217,
+        60
+      ],
+      "kmax": 338376,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 151,
+      "ij": [
+        250,
+        46
+      ],
+      "kmax": 276322,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 179,
+      "ij": [
+        257,
+        43
+      ],
+      "kmax": 338133,
+      "status": "excluded"
+    }
+  ]
+}

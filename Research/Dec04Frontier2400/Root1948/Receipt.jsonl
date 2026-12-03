@@ -1,0 +1,5 @@
+{"f": 26, "closed_leaves": 5816, "operators": {"split": 345, "ban-abund": 4080, "minover": 48, "conflict": 2031, "forest": 295, "price": 754, "size": 2688}}
+{"f": 29, "closed_leaves": 41, "operators": {"ban-abund": 2, "split": 3, "minover": 4, "conflict": 12, "price": 5, "size": 20}}
+{"f": 32, "closed_leaves": 1, "operators": {"price": 1}}
+{"f": 33, "closed_leaves": 1, "operators": {"size": 1}}
+{"key": [19, 48], "factorization": [701, 70841, 167291881, 51326794793, 59406262713432872236099181572519757], "pivot": 59406262713432872236099181572519757, "domain": [1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20, 21, 22, 24, 25, 26, 28, 29, 30, 32, 33], "tail": 67, "closed": [26, 29, 32, 33], "open": [1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20, 21, 22, 24, 25, 28, 30]}

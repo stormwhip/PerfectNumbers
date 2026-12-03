@@ -1,0 +1,65 @@
+V22CERT1
+split 17
+ban-abund 5 3
+knapsack 24 75000 3000
+ban-abund 11 3 7
+ban-abund 13 3 7
+split 7
+ban-abund 23 3
+ban-abund 29 3
+ban-abund 31 3
+blocks 75000
+blocks 75000
+ban-abund 23 3 29 4733
+ban-abund 31 3 29 4733
+ban-abund 37 3 29 4733
+blocks 75000
+minover 3 37
+blocks 75000
+size
+size
+size
+size
+size
+size
+split 11
+conflict
+conflict
+blocks 75000
+conflict
+size
+size
+conflict
+size
+size
+split 13
+blocks 75000
+blocks 75000
+blocks 75000
+blocks 75000
+size
+size
+size
+size
+size
+split 23
+conflict
+blocks 75000
+blocks 75000
+conflict
+conflict
+size
+conflict
+forest 32 75000 1 307 3 307 43 307
+blocks 75000
+minover 3 7 13
+blocks 75000
+blocks 75000
+size 3 11 71 101
+size
+size
+size
+size
+size
+size
+size

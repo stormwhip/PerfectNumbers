@@ -1,0 +1,20 @@
+# Exact Euler exponent 181: base census and low-base scout
+
+Scope: `N≤10^2400` and canonical exact rows `(3,6),(1093,2),(398581,h),(q,181)` at `h=102,108`, with bans `7,11,13,19,31`. The preceding [composed cap](../Euler36193/Cap181.json) establishes `α≤181` here. This packet targets only its exact boundary and does not claim either complete height branch or key.
+
+[Exact enumeration](Census.py) checks historical source hashes, reproduces empty `197` and `209` controls, and uses integer ordinary pricing and the inherited Hensel bound to derive finite cutoffs `q≤8009/2190`. Then deterministic primality, forbidden emission, fixed-row oversupply and strict size determine the admitted lists. Scalar supply tests and historical base-5 restrictions remove the following disjoint cases:
+
+| Height | Admitted named bases | Scalar exclusions | Inherited Fermat q=5 | Exact residual before stock trees |
+|---:|---:|---:|---:|---:|
+|102|90|53|0|37|
+|108|65|34|1|30|
+
+The [exact lists](Census.json) split admitted bases by disposition; the [full rank](Rank.csv) orders all 155 admitted height/base pairs by q within each height. In particular historical base-5 ceiling 193 at h102 does not remove `q=5,α=181`; at h108 the historical base-5 ceiling 165 does remove it. The independent order-one bound excludes `q=17` at both heights. Initial discovery prioritized low bases using ordinary, donor-enriched, and alternate stock pricing profiles. Producer trees and likely-prime hints do not count as proof. The [stock replay](Replay.py) independently validates the 66-cell core (`--except-q5`): 36 h102 cases and 30 h108 cases, with precisely `(102,181,5)` still open in stock. The isolated core cold run passed in 539.544 seconds. Its [offline registry](Registry.json) has 11 ECPP subjects up to 188 decimal digits.
+
+## Independent guard for the stock residual
+
+The two [offline-certified](Q5Registry.json) primes `9680647790568589086355559` and `17499733663152976533452519` divide the forced output and are ordinary (the Euler row is already fixed to base 5). Both are `4 mod 5` and quadratic nonresidues mod 398581. Their even-exponent divisor sums therefore emit neither target: their odd lengths are not multiples of their even multiplicative orders. Both squares must be charged at full size.
+
+Let `k=v5(σ(r^e))` and `u=v398581(σ(r^e))` on any other ordinary row. The [independent guard](GuardedQ5.py) checks `r^e≥5^(4k)·398581^(2u)`. When `u=0`, `k>0` requires `r≡1 mod 5` and `e+1≥5^k`, so `e≥4k`; the smallest eligible ordinary prime is 41. For `u>0`, no length shift is possible at 398581 due to the exact size bound. The script exhausts the odd orders and Hensel roots, all odd translates below the necessary price envelope, and the compatible exact exponents. For `e≥6`, a deficit `r^e<398581^(2u)·5^(4k)` implies `r^e<398581^(6u)` or `r^e<5^(6k)`, since the two contrary bounds can be combined with weights 1/3 and 2/3. The second alternative is impossible for `k>0` by `r≥41`, `e≥4k` and `41^4>5^6`, and impossible for `k=0` as well. This bounds the exponent search without assuming any undiscovered factors are prime. The script checked 3,030 root classes, with no translates below the necessary envelope. Thus the exact deficits `181,101` can be charged jointly in addition to both forced squares. The product `X·5^(4·181)·398581^(2·101)·r1²·r2²` has integer floor-log 2444, contradicting `N≤10^2400`. This is **not** a stock V22 certificate for q=5.
+
+The opt-in [composition](ComposeCap.py) retains inherited covers. Its default adds only this packet's stock core, giving h102 `α≤181`, h108 `α≤177`; `--independent-q5` separately adds the exact q5 guard and gives `α≤177` at both heights. Earlier independent q457 handling remains part of the inherited α181 cap in either mode. `--both` replays shared inputs once and checks both cap arms; `--both --write` passed cold in 1,317.400 seconds, publishing the [stock-core cap](Cap.json), [independent cap](CapIndependent177.json), and [66-cell stock receipt](ReceiptExceptQ5.jsonl) (565 closed terminal leaves).

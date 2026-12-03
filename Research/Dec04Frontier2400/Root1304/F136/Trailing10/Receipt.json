@@ -1,0 +1,36 @@
+{
+  "key": [
+    13,
+    4
+  ],
+  "first": 136,
+  "inherited_sha256": "128c35ebd7b7c76ca3ab2c1622a961ab517e7a77fa54ee7f1e8531fa60cc8491",
+  "packet_sha256": "e16649a3ce4a6d283c04034e3f3f443693b738700d70db9c1af0ddb30bbde207",
+  "excluded_exact_exponent": 10,
+  "sigma_factors": [
+    23,
+    605023,
+    355116037,
+    289884726704853236676839040377713835970161758649840999410754340035629172334175598998390816292567021844918810895886979676528259976034513178784464920309664069835932687023352009021605561641671211446202065317266488971468605544912199326683360257671889
+  ],
+  "large_prime_digits": 246,
+  "prepaid": 1,
+  "domain": [
+    1
+  ],
+  "bare_tail": 4,
+  "fixed_euler_exponent": 1,
+  "abundance_minima": {
+    "3": 2,
+    "5": 2,
+    "23": 2
+  },
+  "excess_floor_billionths": 28462392,
+  "remaining": [
+    6,
+    12
+  ],
+  "new_complete": [],
+  "key_closed": false,
+  "shards_claimed": 0
+}

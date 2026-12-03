@@ -1,0 +1,14 @@
+{"cell": [102, 185, 421], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [102, 189, 397], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [102, 225, 157], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [102, 225, 193], "closed_leaves": 22, "operators": {"split": 2, "conflict": 8, "ban-abund": 239, "price": 4, "minover": 1, "size": 8, "blocks": 1}}
+{"cell": [102, 225, 229], "closed_leaves": 1, "operators": {"size": 1}}
+{"cell": [102, 225, 313], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [102, 225, 73], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [108, 185, 421], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [108, 189, 397], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [108, 225, 157], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [108, 225, 193], "closed_leaves": 9, "operators": {"split": 1, "conflict": 3, "ban-abund": 1, "price": 2, "size": 4}}
+{"cell": [108, 225, 229], "closed_leaves": 1, "operators": {"size": 1}}
+{"cell": [108, 225, 73], "closed_leaves": 1, "operators": {"price": 1}}
+{"key": [3, 6], "terminal_prime": 398581, "new": [[102, 185, 421], [102, 189, 397], [102, 225, 73], [102, 225, 157], [102, 225, 193], [102, 225, 229], [102, 225, 313], [108, 185, 421], [108, 189, 397], [108, 225, 73], [108, 225, 157], [108, 225, 193], [108, 225, 229]], "slices": [{"h": 102, "alpha": 185, "prior_residual": [421], "still_open": []}, {"h": 102, "alpha": 189, "prior_residual": [397], "still_open": []}, {"h": 102, "alpha": 225, "prior_residual": [73, 157, 193, 229, 313], "still_open": []}, {"h": 108, "alpha": 185, "prior_residual": [421], "still_open": []}, {"h": 108, "alpha": 189, "prior_residual": [397], "still_open": []}, {"h": 108, "alpha": 225, "prior_residual": [73, 157, 193, 229], "still_open": []}]}

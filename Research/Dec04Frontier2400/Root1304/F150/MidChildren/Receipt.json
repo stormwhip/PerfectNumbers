@@ -1,0 +1,38 @@
+{
+  "key": [
+    13,
+    4
+  ],
+  "first": 150,
+  "inherited_sha256": "25505f62eb1acbfcc6027821c3429481e9266c70368e781d58cee09a38db633c",
+  "packet_sha256": "e1aa4e4f81ff7c522a19e18a3f51f2818e087fe2e29431432153c7b70f01c2bd",
+  "leaves": {
+    "24": {
+      "floor": 2410,
+      "roots": 6,
+      "owners": 98
+    }
+  },
+  "new_exact": [
+    24
+  ],
+  "remaining": [
+    4,
+    6,
+    12,
+    16,
+    22,
+    28,
+    30,
+    34,
+    36,
+    42,
+    46,
+    48,
+    52
+  ],
+  "complete_exact_count": 14,
+  "new_complete": [],
+  "key_closed": false,
+  "shards_claimed": 0
+}

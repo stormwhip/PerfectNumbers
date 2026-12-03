@@ -1,0 +1,21 @@
+{"cell": [102, 217, 157], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [102, 217, 193], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [102, 217, 229], "closed_leaves": 1, "operators": {"ban-abund": 5, "price": 1}}
+{"cell": [102, 217, 277], "closed_leaves": 1, "operators": {"size": 1}}
+{"cell": [102, 217, 313], "closed_leaves": 1, "operators": {"size": 1}}
+{"cell": [102, 217, 397], "closed_leaves": 1, "operators": {"size": 1}}
+{"cell": [102, 217, 409], "closed_leaves": 1, "operators": {"ban-abund": 1, "price": 1}}
+{"cell": [102, 217, 421], "closed_leaves": 1, "operators": {"size": 1}}
+{"cell": [102, 217, 457], "closed_leaves": 1, "operators": {"size": 1}}
+{"cell": [102, 217, 541], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [102, 217, 577], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [102, 217, 73], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [108, 217, 157], "closed_leaves": 1, "operators": {"size": 1}}
+{"cell": [108, 217, 193], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [108, 217, 229], "closed_leaves": 1, "operators": {"ban-abund": 5, "price": 1}}
+{"cell": [108, 217, 277], "closed_leaves": 1, "operators": {"size": 1}}
+{"cell": [108, 217, 313], "closed_leaves": 1, "operators": {"size": 1}}
+{"cell": [108, 217, 397], "closed_leaves": 15, "operators": {"split": 2, "price": 1, "forest": 1, "blocks": 2, "conflict": 5, "size": 6}}
+{"cell": [108, 217, 409], "closed_leaves": 82, "operators": {"ban-abund": 198, "split": 7, "conflict": 31, "blocks": 13, "size": 34, "price": 3, "forest": 1}}
+{"cell": [108, 217, 73], "closed_leaves": 1, "operators": {"size": 1}}
+{"key": [3, 6], "terminal_prime": 398581, "new": [[102, 217, 73], [102, 217, 157], [102, 217, 193], [102, 217, 229], [102, 217, 277], [102, 217, 313], [102, 217, 397], [102, 217, 409], [102, 217, 421], [102, 217, 457], [102, 217, 541], [102, 217, 577], [108, 217, 73], [108, 217, 157], [108, 217, 193], [108, 217, 229], [108, 217, 277], [108, 217, 313], [108, 217, 397], [108, 217, 409]], "slices": [{"h": 102, "alpha": 217, "prior_residual": [73, 157, 193, 229, 277, 313, 397, 409, 421, 457, 541, 577], "still_open": []}, {"h": 108, "alpha": 217, "prior_residual": [73, 157, 193, 229, 277, 313, 397, 409], "still_open": []}]}

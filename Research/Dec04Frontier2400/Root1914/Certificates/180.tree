@@ -1,0 +1,93 @@
+V22CERT1
+split 911
+split 211
+ban-abund 5 3 13 31 37 127 151
+ban-abund 7 3 13 31 37 127 151
+split 151
+conflict
+conflict
+split 1499
+price 45000 3 13 31 37 127 199 11299
+ban-abund 17 3 11 13 31 37 127 131
+ban-abund 23 3 11 13 31 37 127 131
+ban-abund 29 3 11 13 31 37 127 131
+ban-abund 41 3 11 13 31 37 127 131
+ban-abund 43 3 11 13 31 37 127 131
+ban-abund 47 3 11 13 31 37 127 131
+ban-abund 53 3 11 13 31 37 127 131
+ban-abund 59 3 11 13 31 37 127 131
+ban-abund 61 3 11 13 31 37 127 131
+ban-abund 67 3 11 13 31 37 127 131
+ban-abund 71 3 11 13 31 37 127 131
+blocks 45000
+conflict
+size
+size
+conflict
+ban-abund 11 3 13 23 31 37 127
+price 45000 3 13 23 31 37 127
+blocks 45000
+conflict
+size
+size
+conflict
+size
+conflict
+ban-abund 7 3 5 31 127 151 1361
+ban-abund 11 3 5 31 127 151 1361
+ban-abund 13 3 5 31 127 151 1361
+ban-abund 17 3 5 31 127 151 1361
+ban-abund 23 3 5 31 127 151 1361
+forest 12 45000 6 3 5 31 127 151 1361 29 5 37 127 43 127 53 1361 67 5 71 5 79 1361 227 1361 1093 3 19531 5 797161 3 12207031 5 262209281 127 305175781 5 917087137 31
+ban-abund 5 3 7 31 127 151
+ban-abund 11 3 7 31 127 151
+ban-abund 13 3 7 31 127 151
+split 151
+split 127
+ban-abund 17 3 7 31 1093 5419
+ban-abund 23 3 7 31 1093 5419
+ban-abund 29 3 7 31 1093 5419
+forest 12 45000 5 3 7 31 1093 5419 37 7 547 1093 2801 7 797161 3 917087137 31 16148168401 7
+blocks 45000
+ban-abund 17 3 7 31 43 1093
+ban-abund 23 3 7 31 43 1093
+blocks 45000
+size
+size
+size
+size
+conflict
+price 45000 3 7 31 127 1499
+size 3 7 31 127 1093
+size
+size
+conflict
+size
+ban-abund 5 3 13 31 37 127 151
+ban-abund 7 3 13 31 37 127 151
+ban-abund 11 3 13 31 37 127 151
+price 45000 3 13 31 37 127 151
+ban-abund 5 3 23 31 127 151 2069
+price 45000 3 23 31 127 151 2069
+size 3 31 127 131 151 37181
+size
+size
+size
+size
+size
+size
+size
+minover 3 5 11
+ban-abund 5 3 7 31 127 151 211
+ban-abund 11 3 7 31 127 151 211
+ban-abund 13 3 7 31 127 151 211
+price 45000 3 7 31 127 151 211
+price 45000 3 31 127 151 211 2683 3727
+price 45000 3 31 67 127 151 211
+size 3 13 31 53 127 151 211 937
+size
+size
+size
+size
+size
+size

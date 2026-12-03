@@ -1,0 +1,41 @@
+{"cell": [102, 201, 1009], "closed_leaves": 1, "operators": {"joint-cyclo": 1}}
+{"cell": [102, 201, 157], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [102, 201, 193], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [102, 201, 229], "closed_leaves": 1, "operators": {"ban-abund": 5, "price": 1}}
+{"cell": [102, 201, 277], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [102, 201, 313], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [102, 201, 397], "closed_leaves": 18, "operators": {"split": 3, "conflict": 10, "price": 3, "blocks": 1, "size": 4}}
+{"cell": [102, 201, 409], "closed_leaves": 1, "operators": {"size": 1}}
+{"cell": [102, 201, 421], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [102, 201, 541], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [102, 201, 577], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [102, 201, 613], "closed_leaves": 1, "operators": {"joint-cyclo": 1}}
+{"cell": [102, 201, 661], "closed_leaves": 1, "operators": {"joint-cyclo": 1}}
+{"cell": [102, 201, 673], "closed_leaves": 1, "operators": {"joint-cyclo": 1}}
+{"cell": [102, 201, 709], "closed_leaves": 1, "operators": {"joint-cyclo": 1}}
+{"cell": [102, 201, 73], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [102, 201, 733], "closed_leaves": 1, "operators": {"joint-cyclo": 1}}
+{"cell": [102, 201, 757], "closed_leaves": 1, "operators": {"joint-cyclo": 1}}
+{"cell": [102, 201, 829], "closed_leaves": 1, "operators": {"joint-cyclo": 1}}
+{"cell": [102, 201, 877], "closed_leaves": 1, "operators": {"joint-cyclo": 1}}
+{"cell": [102, 201, 997], "closed_leaves": 1, "operators": {"joint-cyclo": 1}}
+{"cell": [108, 201, 157], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [108, 201, 193], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [108, 201, 229], "closed_leaves": 1, "operators": {"size": 1}}
+{"cell": [108, 201, 277], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [108, 201, 313], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [108, 201, 397], "closed_leaves": 1, "operators": {"forest": 1}}
+{"cell": [108, 201, 409], "closed_leaves": 178, "operators": {"ban-abund": 431, "split": 13, "conflict": 84, "forest": 7, "minover": 1, "size": 64, "blocks": 19, "price": 3}}
+{"cell": [108, 201, 421], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [108, 201, 457], "closed_leaves": 12, "operators": {"split": 1, "price": 2, "conflict": 6, "size": 4}}
+{"cell": [108, 201, 541], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [108, 201, 577], "closed_leaves": 1, "operators": {"size": 1}}
+{"cell": [108, 201, 613], "closed_leaves": 1, "operators": {"joint-cyclo": 1}}
+{"cell": [108, 201, 661], "closed_leaves": 1, "operators": {"joint-cyclo": 1}}
+{"cell": [108, 201, 673], "closed_leaves": 1, "operators": {"joint-cyclo": 1}}
+{"cell": [108, 201, 709], "closed_leaves": 1, "operators": {"joint-cyclo": 1}}
+{"cell": [108, 201, 73], "closed_leaves": 1, "operators": {"price": 1}}
+{"cell": [108, 201, 733], "closed_leaves": 1, "operators": {"joint-cyclo": 1}}
+{"cell": [108, 201, 757], "closed_leaves": 1, "operators": {"joint-cyclo": 1}}
+{"cell": [108, 201, 829], "closed_leaves": 1, "operators": {"joint-cyclo": 1}}
+{"key": [3, 6], "terminal_prime": 398581, "new": [[102, 201, 73], [102, 201, 157], [102, 201, 193], [102, 201, 229], [102, 201, 277], [102, 201, 313], [102, 201, 397], [102, 201, 409], [102, 201, 421], [102, 201, 541], [102, 201, 577], [102, 201, 613], [102, 201, 661], [102, 201, 673], [102, 201, 709], [102, 201, 733], [102, 201, 757], [102, 201, 829], [102, 201, 877], [102, 201, 997], [102, 201, 1009], [108, 201, 73], [108, 201, 157], [108, 201, 193], [108, 201, 229], [108, 201, 277], [108, 201, 313], [108, 201, 397], [108, 201, 409], [108, 201, 421], [108, 201, 457], [108, 201, 541], [108, 201, 577], [108, 201, 613], [108, 201, 661], [108, 201, 673], [108, 201, 709], [108, 201, 733], [108, 201, 757], [108, 201, 829]], "slices": [{"h": 102, "alpha": 201, "prior_residual": [73, 157, 193, 229, 277, 313, 397, 409, 421, 457, 541, 577, 613, 661, 673, 709, 733, 757, 829, 877, 997, 1009], "still_open": [457]}, {"h": 108, "alpha": 201, "prior_residual": [73, 157, 193, 229, 277, 313, 397, 409, 421, 457, 541, 577, 613, 661, 673, 709, 733, 757, 829], "still_open": []}]}

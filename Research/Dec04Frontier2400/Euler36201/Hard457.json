@@ -1,0 +1,107 @@
+{
+  "status": "OPEN_DIAGNOSTIC_ONLY",
+  "asset": [
+    {
+      "exact": [
+        [
+          3,
+          6
+        ],
+        [
+          457,
+          201
+        ],
+        [
+          1093,
+          2
+        ],
+        [
+          398581,
+          102
+        ]
+      ],
+      "distinct_forced_ordinary": [
+        229,
+        1213
+      ],
+      "direct_floor10": 2220,
+      "ordinary_floor10": 2225
+    },
+    {
+      "exact": [
+        [
+          3,
+          6
+        ],
+        [
+          457,
+          201
+        ],
+        [
+          1093,
+          2
+        ],
+        [
+          46663,
+          2
+        ],
+        [
+          398581,
+          102
+        ]
+      ],
+      "distinct_forced_ordinary": [
+        229,
+        1213,
+        21163
+      ],
+      "direct_floor10": 2233,
+      "ordinary_floor10": 2243
+    },
+    {
+      "exact": [
+        [
+          3,
+          6
+        ],
+        [
+          457,
+          201
+        ],
+        [
+          1093,
+          2
+        ],
+        [
+          34297,
+          4
+        ],
+        [
+          46663,
+          2
+        ],
+        [
+          398581,
+          102
+        ]
+      ],
+      "distinct_forced_ordinary": [
+        229,
+        1213,
+        21163,
+        594641,
+        2326924790821
+      ],
+      "direct_floor10": 2265,
+      "ordinary_floor10": 2293
+    }
+  ],
+  "ramification_gate": {
+    "stock_order_gt1_surrogate": [
+      5,
+      1370
+    ],
+    "surrogate_affordable": true,
+    "genuine_ramification_affordable": false
+  }
+}

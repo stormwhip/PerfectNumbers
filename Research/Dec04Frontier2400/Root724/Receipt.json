@@ -1,0 +1,267 @@
+{
+  "key": [
+    7,
+    24
+  ],
+  "pivot": 31280679788951,
+  "domain": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70,
+    72,
+    74,
+    76,
+    78,
+    80,
+    82,
+    84,
+    86
+  ],
+  "bare_tail": 176,
+  "history": {
+    "source_sha256": "aaed0fcdc5b9b2be1f149a028caafeb7626fb2add6475a7e12ef54c5e64f86a9",
+    "replayed": {
+      "72": {
+        "floor": 2043,
+        "strict": false,
+        "roots": 1,
+        "edges": 1971
+      },
+      "74": {
+        "floor": 2244,
+        "strict": false,
+        "roots": 5,
+        "edges": 2094
+      },
+      "76": {
+        "floor": 2428,
+        "strict": true,
+        "roots": 5,
+        "edges": 2090
+      },
+      "78": {
+        "floor": 2205,
+        "strict": false,
+        "roots": 1,
+        "edges": 1971
+      },
+      "80": {
+        "floor": 2371,
+        "strict": false,
+        "roots": 4,
+        "edges": 2226
+      },
+      "82": {
+        "floor": 2312,
+        "strict": false,
+        "roots": 1,
+        "edges": 1971
+      },
+      "84": {
+        "floor": 2458,
+        "strict": true,
+        "roots": 6,
+        "edges": 1995
+      },
+      "86": {
+        "floor": 2455,
+        "strict": true,
+        "roots": 4,
+        "edges": 2019
+      }
+    }
+  },
+  "historical_complete": [
+    76,
+    84,
+    86
+  ],
+  "new_proofs": [
+    {
+      "f": 38,
+      "floor": 2510,
+      "roots": 10,
+      "owner_edges": 52,
+      "head": 20,
+      "ecpp_subjects": 19,
+      "sha256": "fe78cad707791a3f60cda81b56d85186c0c013121d13b5e5e09cd2e313dfc318"
+    },
+    {
+      "f": 44,
+      "floor": 2407,
+      "roots": 10,
+      "owner_edges": 57,
+      "head": 20,
+      "ecpp_subjects": 18,
+      "sha256": "4efe222f2854a43984cbe1d80788eeb4bb6e4d0ea000e6bdf63b668058e64b2d"
+    },
+    {
+      "f": 48,
+      "floor": 2401,
+      "roots": 6,
+      "owner_edges": 203,
+      "head": 32,
+      "ecpp_subjects": 31,
+      "sha256": "ef8ff0e76e6c9a03255506ec6397ffea76a8cb46361bd30540b80cdfb0f51fd3"
+    },
+    {
+      "f": 50,
+      "floor": 2576,
+      "roots": 3,
+      "owner_edges": 0,
+      "head": 12,
+      "ecpp_subjects": 3,
+      "sha256": "04b2e209bab5ddbbb07b5ba1d7ae289416cf05c942b2c1ba6d99e0703b4f2a73"
+    },
+    {
+      "f": 54,
+      "floor": 2598,
+      "roots": 13,
+      "owner_edges": 35,
+      "head": 20,
+      "ecpp_subjects": 11,
+      "sha256": "522c77f0b39c04c21d448a9a0913c83a84cd368014a587636243b4ffbe1c929a"
+    },
+    {
+      "f": 56,
+      "floor": 2412,
+      "roots": 6,
+      "owner_edges": 97,
+      "head": 32,
+      "ecpp_subjects": 19,
+      "sha256": "5114c3771f9ef01ea10574f61838017dd372c585611a8ce4a2efc32466c72ce7"
+    },
+    {
+      "f": 62,
+      "floor": 2589,
+      "roots": 11,
+      "owner_edges": 16,
+      "head": 20,
+      "ecpp_subjects": 6,
+      "sha256": "899d2e9a7c3162d0f2c6404511d8d1bc6a99c898cc3c4346f5daa10c73c93257"
+    },
+    {
+      "f": 64,
+      "floor": 2606,
+      "roots": 9,
+      "owner_edges": 14,
+      "head": 20,
+      "ecpp_subjects": 8,
+      "sha256": "350ca8196f64d9e3eec4719ce27230015fe963d0d02ade6e489889edc85b5ff5"
+    },
+    {
+      "f": 68,
+      "floor": 2541,
+      "roots": 6,
+      "owner_edges": 12,
+      "head": 20,
+      "ecpp_subjects": 4,
+      "sha256": "8a1915987d45f779f6398f34258182241a7c488a303ee553b03b8a7e3462a1f7"
+    },
+    {
+      "f": 70,
+      "floor": 2401,
+      "roots": 5,
+      "owner_edges": 52,
+      "head": 20,
+      "ecpp_subjects": 5,
+      "sha256": "5ba3ad7b70281444422847be66d6a4897a227ff790c759a6e668f6bb8579c222"
+    },
+    {
+      "f": 74,
+      "floor": 2423,
+      "roots": 9,
+      "owner_edges": 12,
+      "head": 20,
+      "ecpp_subjects": 4,
+      "sha256": "716a8a87bdbff618e8d9b40303a117d9ff47395bf3a888c471d077d120acbd2a"
+    },
+    {
+      "f": 80,
+      "floor": 2446,
+      "roots": 9,
+      "owner_edges": 0,
+      "head": 12,
+      "ecpp_subjects": 2,
+      "sha256": "361187a1ee2b719e55e4a37d4535b6dfd6de1430fc2b2449257221a596fc8ed7"
+    }
+  ],
+  "new_complete": [
+    38,
+    44,
+    48,
+    50,
+    54,
+    56,
+    62,
+    64,
+    68,
+    70,
+    74,
+    80
+  ],
+  "key_closed": false,
+  "shards_claimed": 0,
+  "remaining": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    40,
+    42,
+    46,
+    52,
+    58,
+    60,
+    66,
+    72,
+    78,
+    82
+  ]
+}

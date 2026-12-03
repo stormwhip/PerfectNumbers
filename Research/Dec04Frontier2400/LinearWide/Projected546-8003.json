@@ -1,0 +1,952 @@
+{
+  "exponent": 546,
+  "max": 8003,
+  "min": 1,
+  "rows": [
+    {
+      "fermat_survivors": 1,
+      "ij": [
+        126,
+        101
+      ],
+      "kmax": 2352,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        127,
+        101
+      ],
+      "kmax": 75,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 6,
+      "ij": [
+        128,
+        100
+      ],
+      "kmax": 7904,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        129,
+        100
+      ],
+      "kmax": 254,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 1,
+      "ij": [
+        131,
+        99
+      ],
+      "kmax": 856,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        132,
+        99
+      ],
+      "kmax": 27,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 1,
+      "ij": [
+        133,
+        98
+      ],
+      "kmax": 2878,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        134,
+        98
+      ],
+      "kmax": 92,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        136,
+        97
+      ],
+      "kmax": 312,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 1,
+      "ij": [
+        138,
+        96
+      ],
+      "kmax": 1048,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        139,
+        96
+      ],
+      "kmax": 33,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 2,
+      "ij": [
+        140,
+        95
+      ],
+      "kmax": 3522,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        141,
+        95
+      ],
+      "kmax": 113,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 1,
+      "ij": [
+        143,
+        94
+      ],
+      "kmax": 381,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        145,
+        93
+      ],
+      "kmax": 1282,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        146,
+        93
+      ],
+      "kmax": 41,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 3,
+      "ij": [
+        147,
+        92
+      ],
+      "kmax": 4310,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        148,
+        92
+      ],
+      "kmax": 139,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        150,
+        91
+      ],
+      "kmax": 467,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        152,
+        90
+      ],
+      "kmax": 1569,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        153,
+        90
+      ],
+      "kmax": 50,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 1,
+      "ij": [
+        154,
+        89
+      ],
+      "kmax": 5274,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        155,
+        89
+      ],
+      "kmax": 170,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        157,
+        88
+      ],
+      "kmax": 571,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        159,
+        87
+      ],
+      "kmax": 1921,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        160,
+        87
+      ],
+      "kmax": 61,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 1,
+      "ij": [
+        161,
+        86
+      ],
+      "kmax": 6454,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 1,
+      "ij": [
+        162,
+        86
+      ],
+      "kmax": 208,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        164,
+        85
+      ],
+      "kmax": 699,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 2,
+      "ij": [
+        166,
+        84
+      ],
+      "kmax": 2350,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        167,
+        84
+      ],
+      "kmax": 75,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 5,
+      "ij": [
+        168,
+        83
+      ],
+      "kmax": 7898,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        169,
+        83
+      ],
+      "kmax": 254,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        171,
+        82
+      ],
+      "kmax": 856,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        172,
+        82
+      ],
+      "kmax": 27,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 1,
+      "ij": [
+        173,
+        81
+      ],
+      "kmax": 2876,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        174,
+        81
+      ],
+      "kmax": 92,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        176,
+        80
+      ],
+      "kmax": 311,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 1,
+      "ij": [
+        178,
+        79
+      ],
+      "kmax": 1047,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        179,
+        79
+      ],
+      "kmax": 33,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 3,
+      "ij": [
+        180,
+        78
+      ],
+      "kmax": 3520,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 1,
+      "ij": [
+        181,
+        78
+      ],
+      "kmax": 113,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 1,
+      "ij": [
+        183,
+        77
+      ],
+      "kmax": 381,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 1,
+      "ij": [
+        185,
+        76
+      ],
+      "kmax": 1281,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        186,
+        76
+      ],
+      "kmax": 41,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 1,
+      "ij": [
+        187,
+        75
+      ],
+      "kmax": 4307,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        188,
+        75
+      ],
+      "kmax": 138,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        190,
+        74
+      ],
+      "kmax": 466,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 1,
+      "ij": [
+        192,
+        73
+      ],
+      "kmax": 1568,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        193,
+        73
+      ],
+      "kmax": 50,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 3,
+      "ij": [
+        194,
+        72
+      ],
+      "kmax": 5271,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        195,
+        72
+      ],
+      "kmax": 170,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        197,
+        71
+      ],
+      "kmax": 571,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 2,
+      "ij": [
+        199,
+        70
+      ],
+      "kmax": 1919,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        200,
+        70
+      ],
+      "kmax": 61,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 2,
+      "ij": [
+        201,
+        69
+      ],
+      "kmax": 6450,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        202,
+        69
+      ],
+      "kmax": 208,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        204,
+        68
+      ],
+      "kmax": 699,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 2,
+      "ij": [
+        206,
+        67
+      ],
+      "kmax": 2349,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        207,
+        67
+      ],
+      "kmax": 75,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 5,
+      "ij": [
+        208,
+        66
+      ],
+      "kmax": 7893,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        209,
+        66
+      ],
+      "kmax": 254,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        211,
+        65
+      ],
+      "kmax": 855,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        212,
+        65
+      ],
+      "kmax": 27,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 1,
+      "ij": [
+        213,
+        64
+      ],
+      "kmax": 2874,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        214,
+        64
+      ],
+      "kmax": 92,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        216,
+        63
+      ],
+      "kmax": 311,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        218,
+        62
+      ],
+      "kmax": 1046,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        219,
+        62
+      ],
+      "kmax": 33,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 2,
+      "ij": [
+        220,
+        61
+      ],
+      "kmax": 3517,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        221,
+        61
+      ],
+      "kmax": 113,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        223,
+        60
+      ],
+      "kmax": 381,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 1,
+      "ij": [
+        225,
+        59
+      ],
+      "kmax": 1281,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        226,
+        59
+      ],
+      "kmax": 41,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 1,
+      "ij": [
+        227,
+        58
+      ],
+      "kmax": 4304,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        228,
+        58
+      ],
+      "kmax": 138,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        230,
+        57
+      ],
+      "kmax": 466,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 1,
+      "ij": [
+        232,
+        56
+      ],
+      "kmax": 1567,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        233,
+        56
+      ],
+      "kmax": 50,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 2,
+      "ij": [
+        234,
+        55
+      ],
+      "kmax": 5267,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        235,
+        55
+      ],
+      "kmax": 169,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        237,
+        54
+      ],
+      "kmax": 570,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        239,
+        53
+      ],
+      "kmax": 1918,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        240,
+        53
+      ],
+      "kmax": 61,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 3,
+      "ij": [
+        241,
+        52
+      ],
+      "kmax": 6445,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        242,
+        52
+      ],
+      "kmax": 207,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        244,
+        51
+      ],
+      "kmax": 698,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        246,
+        50
+      ],
+      "kmax": 2347,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        247,
+        50
+      ],
+      "kmax": 75,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 4,
+      "ij": [
+        248,
+        49
+      ],
+      "kmax": 7887,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        249,
+        49
+      ],
+      "kmax": 254,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        251,
+        48
+      ],
+      "kmax": 854,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        252,
+        48
+      ],
+      "kmax": 27,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 1,
+      "ij": [
+        253,
+        47
+      ],
+      "kmax": 2872,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        254,
+        47
+      ],
+      "kmax": 92,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 1,
+      "ij": [
+        256,
+        46
+      ],
+      "kmax": 311,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        258,
+        45
+      ],
+      "kmax": 1046,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        259,
+        45
+      ],
+      "kmax": 33,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        260,
+        44
+      ],
+      "kmax": 3515,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        261,
+        44
+      ],
+      "kmax": 113,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        263,
+        43
+      ],
+      "kmax": 380,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        265,
+        42
+      ],
+      "kmax": 1280,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        266,
+        42
+      ],
+      "kmax": 41,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 2,
+      "ij": [
+        267,
+        41
+      ],
+      "kmax": 4301,
+      "status": "excluded"
+    },
+    {
+      "fermat_survivors": 0,
+      "ij": [
+        268,
+        41
+      ],
+      "kmax": 138,
+      "status": "excluded"
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+V22CERT1
+split 787
+split 263
+minover 3 7 13 37 109 151
+split 151
+ban-abund 5 3 7 37 1093
+ban-abund 11 3 7 37 1093
+split 1093
+ban-abund 13 3 7 37 547
+split 547
+ban-abund 17 3 7 37 163 613
+ban-abund 23 3 7 37 163 613
+forest 32 75000 5 3 7 37 163 613 29 7 31 163 41 37 43 613 67 37 71 37 73 37 127 37 131 613 2801 7 797161 3 16148168401 7 18871143464293 163 6765811783780036261 37
+blocks 75000
+ban-abund 17 3 7 29 37
+ban-abund 23 3 7 29 37
+blocks 75000
+size
+size
+conflict
+size
+ban-abund 13 3 7 37
+ban-abund 17 3 7 37
+split 37
+ban-abund 23 3 7 67
+ban-abund 29 3 7 67
+ban-abund 31 3 7 67
+split 67
+conflict
+blocks 75000
+blocks 75000
+conflict
+conflict
+size
+conflict
+size
+conflict
+minover 3 7 31 43
+ban-abund 23 3 7 71
+ban-abund 29 3 7 71
+ban-abund 31 3 7 71
+split 71
+blocks 75000
+conflict
+size
+size
+conflict
+ban-abund 23 3 7 67 73 127
+ban-abund 29 3 7 67 73 127
+ban-abund 31 3 7 67 73 127
+ban-abund 41 3 7 67 73 127
+ban-abund 43 3 7 67 73 127
+ban-abund 47 3 7 67 73 127
+ban-abund 53 3 7 67 73 127
+ban-abund 59 3 7 67 73 127
+ban-abund 61 3 7 67 73 127
+ban-abund 71 3 7 67 73 127
+ban-abund 79 3 7 67 73 127
+ban-abund 83 3 7 67 73 127
+ban-abund 89 3 7 67 73 127
+ban-abund 97 3 7 67 73 127
+ban-abund 101 3 7 67 73 127
+ban-abund 103 3 7 67 73 127
+ban-abund 107 3 7 67 73 127
+ban-abund 109 3 7 67 73 127
+ban-abund 113 3 7 67 73 127
+ban-abund 131 3 7 67 73 127
+ban-abund 137 3 7 67 73 127
+ban-abund 139 3 7 67 73 127
+ban-abund 149 3 7 67 73 127
+ban-abund 157 3 7 67 73 127
+ban-abund 163 3 7 67 73 127
+ban-abund 167 3 7 67 73 127
+ban-abund 173 3 7 67 73 127
+ban-abund 179 3 7 67 73 127
+ban-abund 181 3 7 67 73 127
+ban-abund 191 3 7 67 73 127
+ban-abund 193 3 7 67 73 127
+blocks 75000
+conflict
+blocks 75000
+size
+size
+conflict
+size
+size
+size
+size
+size
+size
+conflict
+ban-abund 13 3 7 37 547
+ban-abund 17 3 7 37 547
+ban-abund 23 3 7 37 547
+blocks 75000
+ban-abund 13 3 7 29 37 14939
+ban-abund 17 3 7 29 37 14939
+blocks 75000
+size
+conflict
+size
+size
+size
+conflict
+ban-abund 7 3 5 37
+ban-abund 11 3 5 37
+ban-abund 13 3 5 37
+ban-abund 17 3 5 37
+split 37
+conflict
+conflict
+conflict
+ban-abund 23 3 5 71
+ban-abund 29 3 5 71
+forest 32 75000 3 3 5 71 31 5 67 5 211 71 1093 3 5113 71 19531 5 797161 3 12207031 5 305175781 5
+conflict
+conflict
+blocks 75000
+size
+size
+conflict
+size
+conflict
+size
+conflict
+size
+size
+split 1499
+blocks 75000
+size 3 11 37 131
+size
+size
+ban-abund 5 3 7 37 1093
+ban-abund 11 3 7 37 1093
+ban-abund 13 3 7 37 1093
+ban-abund 17 3 7 37 1093
+forest 32 75000 4 3 7 37 1093 23 3 29 7 31 37 41 37 43 37 67 37 71 37 73 37 127 37 547 1093 2801 7 797161 3 16148168401 7 6765811783780036261 37
+blocks 75000
+size
+size
+size
+size
+size
+size
+split 7211
+ban-abund 5 3 13 37 61 151 239 65581
+ban-abund 7 3 13 37 61 151 239 65581
+price 75000 3 13 37 61 151 239 65581
+ban-abund 7 3 5 37 151 239
+ban-abund 11 3 5 37 151 239
+ban-abund 13 3 5 37 151 239
+ban-abund 17 3 5 37 151 239
+blocks 75000
+size
+size
+size
+minover 3 7 13 37 109 151
+price 75000 3 37 67 151 7591
+blocks 75000
+size
+size
+size
+size
+size
+size
+size
+split 263
+split 151
+ban-abund 5 3 7 13 109 1093
+ban-abund 11 3 7 13 109 1093
+ban-abund 17 3 7 13 109 1093
+ban-abund 23 3 7 13 109 1093
+ban-abund 29 3 7 13 109 1093
+ban-abund 31 3 7 13 109 1093
+ban-abund 37 3 7 13 109 1093
+ban-abund 41 3 7 13 109 1093
+ban-abund 43 3 7 13 109 1093
+ban-abund 47 3 7 13 109 1093
+split 1093
+ban-abund 53 3 7 13 109 547
+ban-abund 59 3 7 13 109 547
+ban-abund 61 3 7 13 109 547
+ban-abund 67 3 7 13 109 547
+ban-abund 71 3 7 13 109 547
+ban-abund 73 3 7 13 109 547
+forest 32 75000 5 3 7 13 109 547 113 109 163 547 191 109 2801 7 30941 13 797161 3 5229043 13 16148168401 7
+split 109
+conflict
+minover 3 7 13
+conflict
+conflict
+ban-abund 53 3 7 13 113 281
+ban-abund 59 3 7 13 113 281
+ban-abund 61 3 7 13 113 281
+ban-abund 67 3 7 13 113 281
+ban-abund 71 3 7 13 113 281
+ban-abund 73 3 7 13 113 281
+ban-abund 79 3 7 13 113 281
+ban-abund 83 3 7 13 113 281
+ban-abund 89 3 7 13 113 281
+ban-abund 97 3 7 13 113 281
+ban-abund 101 3 7 13 113 281
+ban-abund 103 3 7 13 113 281
+ban-abund 107 3 7 13 113 281
+ban-abund 127 3 7 13 113 281
+blocks 75000
+size
+conflict
+size
+size
+conflict
+conflict
+conflict
+ban-abund 53 3 7 13 109 547
+ban-abund 59 3 7 13 109 547
+ban-abund 61 3 7 13 109 547
+ban-abund 67 3 7 13 109 547
+ban-abund 71 3 7 13 109 547
+ban-abund 73 3 7 13 109 547
+blocks 75000
+conflict
+size
+conflict
+conflict
+size
+conflict
+ban-abund 3 5 7 13 109
+forest 32 75000 4 5 7 13 109 11 5 23 5 29 5 31 5 37 7 53 13 61 13 67 5 71 5 113 109 157 13 191 109 193 109 2801 7 19531 5 30941 13 5229043 13 12207031 5 305175781 5 16148168401 7
+forest 32 75000 4 7 13 109 1499 3 7 5 109 11 13 23 13 29 7 31 109 37 7 53 13 61 13 113 109 131 1499 157 13 191 109 193 109 199 1499 2801 7 30941 13 5229043 13 16148168401 7
+ban-abund 5 3 7 13 109 1093
+ban-abund 11 3 7 13 109 1093
+ban-abund 17 3 7 13 109 1093
+ban-abund 23 3 7 13 109 1093
+ban-abund 29 3 7 13 109 1093
+ban-abund 31 3 7 13 109 1093
+ban-abund 37 3 7 13 109 1093
+ban-abund 41 3 7 13 109 1093
+ban-abund 43 3 7 13 109 1093
+ban-abund 47 3 7 13 109 1093
+blocks 75000
+ban-abund 3 7 13 23 109
+blocks 75000
+size
+size
+size
+size
+size
+split 151
+ban-abund 5 3 7 1093
+split 1093
+blocks 75000
+blocks 75000
+minover 3 7 11 31
+size 3 7 547
+size
+size
+size
+size
+blocks 75000
+blocks 75000
+ban-abund 5 3 7 1093
+blocks 75000
+size
+size
+size
+size
+forest 32 75000 3 151 239 7211 3 151 5 151 7 151 13 7211 23 151 29 239 61 7211 3276517921 239
+blocks 75000
+size 67 151 7591
+size
+size
+size
+size
+size
+size
+split 263
+split 151
+ban-abund 5 3 7 13 109 113 1093
+ban-abund 11 3 7 13 109 113 1093
+ban-abund 17 3 7 13 109 113 1093
+ban-abund 23 3 7 13 109 113 1093
+ban-abund 29 3 7 13 109 113 1093
+ban-abund 31 3 7 13 109 113 1093
+ban-abund 37 3 7 13 109 113 1093
+ban-abund 41 3 7 13 109 113 1093
+ban-abund 43 3 7 13 109 113 1093
+ban-abund 47 3 7 13 109 113 1093
+ban-abund 53 3 7 13 109 113 1093
+ban-abund 59 3 7 13 109 113 1093
+ban-abund 61 3 7 13 109 113 1093
+ban-abund 67 3 7 13 109 113 1093
+ban-abund 71 3 7 13 109 113 1093
+ban-abund 73 3 7 13 109 113 1093
+ban-abund 79 3 7 13 109 113 1093
+ban-abund 83 3 7 13 109 113 1093
+forest 32 75000 6 3 7 13 109 113 1093 131 113 157 13 191 109 193 109 251 113 547 1093 2801 7 30941 13 797161 3 5229043 13 16148168401 7
+ban-abund 3 5 7 13 109 113
+price 75000 5 7 13 109 113
+blocks 75000
+size 3 7 13 109 113 1093
+size
+size
+size
+size
+split 151
+ban-abund 5 3 7 113 1093
+blocks 75000
+blocks 75000
+size
+size
+size
+blocks 75000
+blocks 75000
+size
+size
+size
+size
+split 11197
+ban-abund 5 3 11 37 151 263 509
+ban-abund 7 3 11 37 151 263 509
+price 75000 3 11 37 151 263 509
+ban-abund 5 3 7 37 151 211 263 28297
+ban-abund 11 3 7 37 151 211 263 28297
+ban-abund 13 3 7 37 151 211 263 28297
+ban-abund 17 3 7 37 151 211 263 28297
+ban-abund 23 3 7 37 151 211 263 28297
+price 75000 3 7 37 151 211 263 28297
+size 3 37 61 101 151 263 1361
+size
+size
+size
+split 263
+blocks 75000
+size 151
+size
+size
+blocks 75000
+size
+size
+size
+size
+size
+size
+size

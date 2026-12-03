@@ -1,0 +1,340 @@
+{
+  "source_sha256_lf": {
+    "NightUniform/UniformClasses.json": "923ffea49decf947509c7ab501d55ae1412aea1a186515b25c763f996ad46a84",
+    "NightUniform/TwoClasses.json": "d81288c5ec6a6ada1d59dab6a4e5c14fd2c88bacc05a558cef57f51c06c773f9",
+    "Midday/Delta.json": "39bf18fbe8650afa1f198f78fdcb1e5d6dbbb16c71a75f86e374b4800795a129",
+    "ClaudeOpus2400/OpenFrontier.json": "7397687d25a1b2bf480e2cc404275acda7916cf22eb5171888bf27b8036fb1d4"
+  },
+  "library": {
+    "support_class_records": 18,
+    "support_class_finite_and_tail_witnesses": 148,
+    "double_class_records": 247,
+    "double_class_unique_conjunctions": 246,
+    "unique_rules": 264,
+    "support_class_minimum_excess_floor_billionths": 101073,
+    "double_class_minimum_excess_floor_billionths": 203772
+  },
+  "midday": {
+    "keys": 244,
+    "pivot_alphabet": [
+      3,
+      5,
+      7,
+      11,
+      13,
+      19,
+      31
+    ],
+    "exponent_cap": 80,
+    "candidate_cells": 896,
+    "basic_control_survivors": 820,
+    "basic_control_hit_cells": 41,
+    "strong_control_survivors": 778,
+    "strong_control_hit_cells": 6,
+    "control_rejections": {
+      "canonical_ban": 76,
+      "small_forced_abundance": 42
+    },
+    "applications": [
+      {
+        "key": [
+          11,
+          24
+        ],
+        "rule": "11:e+1%25=0 & 3:present",
+        "basic_cells": [
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            5,
+            21
+          ],
+          [
+            5,
+            25
+          ],
+          [
+            5,
+            33
+          ],
+          [
+            5,
+            37
+          ],
+          [
+            5,
+            45
+          ],
+          [
+            5,
+            49
+          ],
+          [
+            5,
+            57
+          ],
+          [
+            5,
+            61
+          ],
+          [
+            5,
+            69
+          ],
+          [
+            5,
+            73
+          ]
+        ],
+        "strong_cells": [
+          [
+            5,
+            25
+          ],
+          [
+            5,
+            33
+          ],
+          [
+            5,
+            37
+          ],
+          [
+            5,
+            61
+          ],
+          [
+            5,
+            73
+          ]
+        ]
+      },
+      {
+        "key": [
+          11,
+          34
+        ],
+        "rule": "11:e+1%35=0 & 3:present",
+        "basic_cells": [
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            5,
+            21
+          ],
+          [
+            5,
+            25
+          ],
+          [
+            5,
+            33
+          ],
+          [
+            5,
+            37
+          ],
+          [
+            5,
+            45
+          ],
+          [
+            5,
+            49
+          ],
+          [
+            5,
+            57
+          ],
+          [
+            5,
+            61
+          ],
+          [
+            5,
+            69
+          ],
+          [
+            5,
+            73
+          ]
+        ],
+        "strong_cells": [
+          [
+            5,
+            1
+          ]
+        ]
+      },
+      {
+        "key": [
+          19,
+          14
+        ],
+        "rule": "31:e+1%5=0 & 3:present",
+        "basic_cells": [
+          [
+            31,
+            4
+          ],
+          [
+            31,
+            14
+          ],
+          [
+            31,
+            24
+          ],
+          [
+            31,
+            34
+          ],
+          [
+            31,
+            44
+          ],
+          [
+            31,
+            54
+          ],
+          [
+            31,
+            64
+          ],
+          [
+            31,
+            74
+          ]
+        ],
+        "strong_cells": []
+      },
+      {
+        "key": [
+          19,
+          44
+        ],
+        "rule": "31:e+1%5=0 & 3:present",
+        "basic_cells": [
+          [
+            31,
+            4
+          ],
+          [
+            31,
+            14
+          ],
+          [
+            31,
+            24
+          ],
+          [
+            31,
+            34
+          ],
+          [
+            31,
+            44
+          ],
+          [
+            31,
+            54
+          ],
+          [
+            31,
+            64
+          ],
+          [
+            31,
+            74
+          ]
+        ],
+        "strong_cells": []
+      }
+    ]
+  },
+  "claude": {
+    "keys": 42,
+    "pivot_alphabet": [
+      3,
+      5,
+      7,
+      11,
+      13,
+      19,
+      31
+    ],
+    "exponent_cap": 80,
+    "candidate_cells": 420,
+    "basic_control_survivors": 384,
+    "basic_control_hit_cells": 8,
+    "strong_control_survivors": 369,
+    "strong_control_hit_cells": 0,
+    "control_rejections": {
+      "canonical_ban": 36,
+      "small_forced_abundance": 15
+    },
+    "applications": [
+      {
+        "key": [
+          19,
+          14
+        ],
+        "rule": "31:e+1%5=0 & 3:present",
+        "basic_cells": [
+          [
+            31,
+            4
+          ],
+          [
+            31,
+            14
+          ],
+          [
+            31,
+            24
+          ],
+          [
+            31,
+            34
+          ],
+          [
+            31,
+            44
+          ],
+          [
+            31,
+            54
+          ],
+          [
+            31,
+            64
+          ],
+          [
+            31,
+            74
+          ]
+        ],
+        "strong_cells": []
+      }
+    ]
+  },
+  "complete_fibers_claimed": 0,
+  "complete_keys_claimed": 0,
+  "shards_claimed": 0
+}

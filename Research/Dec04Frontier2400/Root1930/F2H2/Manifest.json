@@ -1,0 +1,16 @@
+{
+  "kind": "EXACT_SECOND",
+  "key": [19, 30],
+  "bound": 2400,
+  "f": 2,
+  "h": 2,
+  "status": "OPEN",
+  "verify": "Check.py:verify",
+  "registries": ["../Registry.json", "../F2H8/Satellite/DonorRegistry.json", "../F2H8/Satellite/DaughterRegistry.json", "../F2H8/Satellite/U10Owners.json", "../F2H8/Satellite/P6Registry.json", "C6Registry.json", "C6TailRegistry.json"],
+  "residual_C_A": [[2, null], [4, null], [6, 4]],
+  "stages": [
+    {"tree": "Partial.tree.gz", "closed": 46, "open": 3, "sha256_uncompressed": "8567aaa1167ec0516964a4837bec45ecbbfb8b2c7a1816f97d1ea7997c349d98"},
+    {"tree": "Paired.tree.gz", "closed": 62, "open": 4, "sha256_uncompressed": "49bbca026b008cd68945d511f67510ab565b4f22e7f8cf7c001c3b17f8431ac1"},
+    {"tree": "C6Refined.tree.gz", "closed": 1690, "open": 3, "sha256_uncompressed": "8d03ef898d62f27583532e490284d2b21efaf820dea6fd5fc7156c545bb18598"}
+  ]
+}
