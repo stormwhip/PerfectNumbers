@@ -9,7 +9,7 @@ import sys
 
 H=Path(__file__).resolve().parent
 sys.path.insert(0,str(H/'B'))
-from Emitter78 import T,S,E,O,R,HINTS,divisors,part,parity_floor,profile,registry,seed,losses,crt
+from Emitter78 import T,S,E,O,R,HINTS,divisors,part,parity_floor,profile,registry,seed,losses
 from PairedPrice import root
 from LargeOrder import lift
 
@@ -35,7 +35,7 @@ def compute():
         for d in divisors(e+1)[1:]:
             w=gcd(part(p,d),unknown)
             if w>1:Z.append((p,d,w))
-    assert [s for s in [(p,d,len(str(w))-1) for p,d,w in Z]]==z['blocks']
+    assert [(p,d,len(str(w))-1) for p,d,w in Z]==z['blocks']
     assert [(p,d) for p,d,_ in Z]==[(T,13),(S,79)]
     assert all(w%d and gcd(w,2*T*S)==1 for _,d,w in Z)
     J=[parity_floor(w) for _,_,w in Z]
@@ -70,10 +70,15 @@ def compute():
     assert counts==list(z['block_pairs'].values())
     report=[]
     for (_,d,W),b,hh in zip(Z,budgets,all_h):
+        print(f'block {d}: {len(hh)} merged return envelopes',file=sys.stderr,flush=True)
         out=dict(index=d,return_shapes=len(hh),lifted_classes=0,divisions=0,unresolved=[],open=[])
         rough=next((p for p in range(2*d+1,1_000_001,2*d) if W%p==0),1_000_001)
         for (i,u),q0 in sorted(hh.items()):
-            target=ts[i]*ss[u]; bound=b//q0
+            A,B0=ts[i],ss[u];target=A*B0; bound=b//q0
+            m=2*d*target
+            assert gcd(target,2*d)==1
+            inv=pow(A,-1,B0) if B0>1 else 0
+            iv=pow(target,-1,2*d)
             for e in range(2,bound.bit_length()+1,2):
                 if rough**e>bound:break
                 lo=max(rough,root(2*q0*target//3,e)+1);hi=root(bound,e)
@@ -81,21 +86,27 @@ def compute():
                 while cmax<e and power<=W:cmax+=1;power*=lo
                 if cmax<e:hi=min(hi,root(bound//W,e-cmax))
                 if lo>hi:continue
-                xs=residues(T,i,e+1); ys=residues(S,u,e+1); m=2*d*target
-                assert gcd(target,2*d)==1
+                xs=residues(T,i,e+1); ys=residues(S,u,e+1)
                 a=(W+hi-1)//hi; zhi=W//lo
                 for x,y in product(xs,ys):
-                    r=crt(crt(x,ts[i],y,ss[u]),target,1,2*d)
-                    z=W*pow(r,-1,m)%m
-                    r0=lo+(r-lo)%m; z0=a+(z-a)%m
-                    n0=max(0,(hi-r0)//m+1); n1=max(0,(zhi-z0)//m+1)
+                    r=x+A*((y-x)*inv%B0) if B0>1 else x
+                    r+=target*((1-r)*iv%(2*d))
+                    r0=lo+(r-lo)%m
+                    n0=max(0,(hi-r0)//m+1)
                     out['lifted_classes']+=1
-                    n=min(n0,n1)
+                    if n0<=1:
+                        # Zero or one direct representative needs no inverse.
+                        n=n0; first=r0; direct=True
+                    else:
+                        z=W*pow(r,-1,m)%m
+                        z0=a+(z-a)%m
+                        n1=max(0,(zhi-z0)//m+1)
+                        direct=n0<=n1
+                        n=min(n0,n1); first=r0 if direct else z0
                     if n>256:
                         out['unresolved'].append([i,u,e,str(r),str(n)])
                         continue
-                    direct=n0<=n1
-                    for w in range(r0 if direct else z0,(r0 if direct else z0)+n*m,m):
+                    for w in range(first,first+n*m,m):
                         out['divisions']+=1
                         if W%w==0:out['open'].append([i,u,e,str(w if direct else W//w)])
         report.append(out)
