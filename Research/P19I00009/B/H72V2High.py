@@ -46,10 +46,11 @@ def reserve(rows, hints):
     return {'closed':best>R.B,'mass_floor':len(str(best))-1}
 
 
-def main(*, middle=False):
+def main(*, middle=False, lower=False):
+    assert not (middle and lower)
     parent,targets,owners,heights=prepare()
     cuts=[]
-    for h in ((22,20,18) if middle else (32,26,24)):
+    for h in ((16,14,12,10) if lower else (22,20,18) if middle else (32,26,24)):
         rows={**parent,Q:h};z=reserve(rows,owners)
         if not z['closed']:
             ans=cost(rows,targets,owners)
@@ -57,10 +58,10 @@ def main(*, middle=False):
                      price_floors=None if ans is None else [len(str(int(a)))-1 for a in ans])
         if z['closed']:cuts.append(h)
         print(json.dumps(dict(height=h,**z)),flush=True)
-    prior={24,26,28,30,32} if middle else {28,30}
-    assert sorted(cuts)==([18,20,22] if middle else [24,26,32])
+    prior={24,26,28,30,32} if middle else {18,20,22,24,26,28,30,32} if lower else {28,30}
+    assert sorted(cuts)==([16] if lower else [18,20,22] if middle else [24,26,32])
     print(json.dumps(dict(new_cuts=sorted(cuts),remaining_with_predecessor=sorted(set(heights)-prior-set(cuts)))),flush=True)
 
 if __name__=='__main__':
-    assert sys.argv[1:] in ([],['--middle'])
-    main(middle='--middle' in sys.argv)
+    assert sys.argv[1:] in ([],['--middle'],['--lower'])
+    main(middle='--middle' in sys.argv,lower='--lower' in sys.argv)

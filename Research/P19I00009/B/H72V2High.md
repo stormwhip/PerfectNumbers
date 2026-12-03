@@ -13,9 +13,12 @@ The separate bounded `--middle` pass applied the same exact reserve and pricing 
 | 20 | (2752, 2536) |
 | 18 | (2725, 2463) |
 
-Together with the separately replayed heights 28 and 30, the remaining exact secondary heights are `{2,4,6,8,10,12,14,16}`. Neither primary height 2 nor the complete h72 cell is closed.
+The bounded `--lower` pass also closes height **16**, with strict price floors `(2709,2408)`. The corresponding linear bounds at 14, 12 and 10 are only 2364, 2283 and 2248; these are not claimed as exclusions.
+
+Together with the separately replayed heights 28 and 30, the remaining exact secondary heights are `{2,4,6,8,10,12,14}`. Neither primary height 2 nor the complete h72 cell is closed.
 
 ```text
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/H72V2High.py
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/H72V2High.py --middle
+python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/H72V2High.py --lower
 ```
