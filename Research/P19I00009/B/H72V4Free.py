@@ -12,8 +12,8 @@ from Emitter78 import parity_floor
 import ManyTargets as V
 
 
-def compute(*, carrier=False):
-    rows,targets,names=child(2,authenticated_state=True)
+def compute(*, carrier=False, state=None):
+    rows,targets,names=child(2,authenticated_state=True) if state is None else state
     X,out,D=E.state(rows); cap=R.B//X
     raw,worst,ordinary,_,gaps=V.cost(rows,targets,names,details=True)
     assert raw>R.B*worst and set(ordinary)==set(names)

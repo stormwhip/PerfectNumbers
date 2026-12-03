@@ -8,8 +8,8 @@ from Domain import R
 from H72V4Free import compute as base
 
 
-def compute():
-    targets,gaps,raw,F,blocks=base(carrier=True)
+def compute(*, state=None):
+    targets,gaps,raw,F,blocks=base(carrier=True,state=state)
     assert len(blocks)==2 and all(f>1 for (_,_,Z),f in blocks)
     # q and its emitter occupy different roles: q is exterior to all fixed
     # demand, while the emitter has exactly one possible carrier because the

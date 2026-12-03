@@ -14,8 +14,9 @@ from Emitter78 import parity_floor
 import ManyTargets as V
 
 
-def compute():
-    rows,ts,owners=child(2,authenticated_state=True);X,out,D=E.state(rows);B=R.B
+def compute(*, state=None):
+    rows,ts,owners=child(2,authenticated_state=True) if state is None else state
+    X,out,D=E.state(rows);B=R.B
     raw,worst,prices,_,gaps=V.cost(rows,ts,owners,details=True)
     assert raw>B*worst and set(prices)==set(owners) and not any(e%2 for e in rows.values())
     Z=D//prod(p**R.C.valuation(D,p) for p in owners)

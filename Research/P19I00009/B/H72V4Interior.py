@@ -11,9 +11,9 @@ from H72V4Free import compute as base
 from Linear import crt,divisors
 
 
-def compute(limit=300):
+def compute(limit=300, *, state=None):
     assert __debug__ and 0<=limit<=300
-    targets,gaps,raw,F,blocks=base(carrier=True)
+    targets,gaps,raw,F,blocks=base(carrier=True,state=state)
     pw=[[p**a for a in range(g+1)] for p,g in zip(targets,gaps)]
     gp=[[(a,pw[b][a]) for a in range(g+1)] for b,g in enumerate(gaps)]
     raw_num,raw_den=raw.as_integer_ratio(); extrows=[]
