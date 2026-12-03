@@ -1,0 +1,15 @@
+{
+  "scope": "Optional h6 proof supplements to ColdIndex.json (do not add counts without intersecting original coordinates). Historical tracked checkout and ColdIndex shared inputs are required.",
+  "native": {
+    "inputs": ["Extra6.py", "H6Extra.json.gz", "H6Overlay2.json.gz", "H6Overlay2Receipt.json"],
+    "command": "python -I -S -B -X int_max_str_digits=0 Extra6.py",
+    "receipt": "H6ExtraReceipt.json",
+    "interpretation": "11 exact pairs among the verified v2 remainder of 86. Combined native remainder 75."
+  },
+  "parity": {
+    "inputs": ["OrderScan.py", "H6NoOrder.json.gz"],
+    "command": "python -I -S -B -X int_max_str_digits=0 OrderScan.py",
+    "receipt": "H6NoOrderReceipt.json",
+    "interpretation": "16 minimal discovered conditions, not 16 distinct unresolved original pairs. Includes complete anchor height 5 and pair (10,1). Anchor heights 13,21,25 were formerly closed. The whole height 1 belongs to LeadCells/NoOrder.py and was intentionally omitted."
+  }
+}
