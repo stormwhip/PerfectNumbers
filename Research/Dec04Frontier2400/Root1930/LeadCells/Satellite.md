@@ -1,0 +1,11 @@
+# Paying a compulsory owner's forced satellites without double counting
+
+In this lemma the Euler component is already fixed. Let `P,S` be the priced receivers and `m(r,e)` their joint contribution from `σ(r^e)`. Write `u(r,e)=r^e/m(r,e)^2`. The exact factorization identity is `N=X Y² ∏u(r,e)`, where `Y` is outstanding receiver demand. There is no extra factor of generic output mass. At an ordinary nonparent base `r` let `L(r)≥1` bound `1/u` on all affordable heights. For a required satellite, if `c(r)` is the minimum of `u` on the whole feasible height set, then **`u(r,e) L(r) ≥ max(1,c(r))`**. This works in both directions: the generic rebate is still paid even when the satellite earns a positive premium. One must not multiply a bare size bound by the same input's already paid cost.
+
+Certify distinct ordinary parent primes dividing the actual compulsory outside output `D`. Enumerate every affordable even height of each parent, starting at incoming multiplicity and checking fixed-row capacities. Charge the individual minimum at each parent, forming a bank together with the generic rebate for all **nonparents**. If raising just one parent's actual normalized price above its minimum would already force the bank past the global bound, that height is impossible. Otherwise, each certified prime `s` actually dividing that height's sigma is forced. Only count satellites from that parent's assigned set, and require all assigned sets mutually disjoint and apart from fixed rows and parents. At that height multiply the parent's normalized price by the forced satellite premiums; minimize within each parent and multiply across parents. A listed satellite not forced at that height earns no credit.
+
+[Verifier](Satellite.py), [witness](Satellite/F1_68.json): ten disjoint parents, fixed linear Euler `T`, `f=1,h=68`; the unaided bank has decimal exponent 2313 whereas the complete integer/rational comparison has exponent **2439**. This closes the whole second cell. No assumption is made that different parents' minimum-cost exponents can coexist: taking independent minima only weakens the result.
+
+```
+python -I -S -B -X int_max_str_digits=0 Research/Dec04Frontier2400/Root1930/LeadCells/Satellite.py
+```
