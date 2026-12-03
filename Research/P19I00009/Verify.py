@@ -188,6 +188,16 @@ def main():
     second['seconds'][18].remove(9)
     new.append({'scope':[18,9],'open':0,'verifier':'H9Closure.py --check',
                 'split_owner':h9['owner'],'exact_owner_heights_closed':h9['heights']})
+    assert 72 in second['seconds'][12]
+    h72=json.loads(run(H/'B/Close72.py').splitlines()[-1])
+    assert [h72['f'],h72['h']]==[12,72] and h72['closed'] is True
+    assert h72['primary_owner']==854308671269 and h72['secondary_owner']==40043070799
+    assert h72['secondary_spectrum']==list(range(2,33,2))
+    second['seconds'][12].remove(72)
+    new.append({'scope':[12,72],'open':0,'verifier':'B/Close72.py',
+                'primary_owner':h72['primary_owner'],'primary_spectrum':h72['primary_spectrum'],
+                'secondary_owner':h72['secondary_owner'],'secondary_spectrum':h72['secondary_spectrum'],
+                'independent':'B/H72V2Child2Phi13Square.py --check'})
     secs={f:hs for f,hs in second['seconds'].items() if hs}
     assert secs, 'closed-frontier acceptance requires final global ledger audit'
     coverage={'schema':'P19I00009Coverage1','base':BASE,'status':'OPEN','key':[19,30],

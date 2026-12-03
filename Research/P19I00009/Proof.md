@@ -6,7 +6,7 @@
 
 The prime `T=(19^31−1)/18` is forced. For fixed rows write `X=∏p^e` and `D=odd(∏σ(p^e))/gcd(X,odd(∏σ(p^e)))` after testing fixed-base oversupply. Then `XD∣N`. Splitting a forced prime `r` starts from its prepaid exponent `c=v_r(D)`; the bare size cost at `e` is `XD·r^(e−c)`. All exact splits preserve the inclusive boundary and reject only verified Euler incompatibility, oversupply, strict size excess or strict abundance excess. Independent [partition reconstruction](G/Rebuild.py) verifies primes, integer tails and historical certificate sets. A canonical root 19 needs no earlier-root exclusions.
 
-The original 23 first values reduce to `f=v_T(N)∈{2,12,18}`. The reconstructed second rows have sizes `1/32/20`. With the new whole-cell exclusions `(12,78)`, `(18,9)`, `(18,13)`, `(18,32)`, `(18,34)` and `(18,48)`, their complement is `1/31/15`, or **47 open second rows**. All other new exclusions are nested inside those rows. See [Coverage.json](Coverage.json) for the precise parameters.
+The original 23 first values reduce to `f=v_T(N)∈{2,12,18}`. The reconstructed second rows have sizes `1/32/20`. With the new whole-cell exclusions `(12,72)`, `(12,78)`, `(18,9)`, `(18,13)`, `(18,32)`, `(18,34)` and `(18,48)`, their complement is `1/30/15`, or **46 open second rows**. All other new exclusions are nested inside those rows. See [Coverage.json](Coverage.json) for the precise parameters.
 
 ## New complete original h6 triples
 
@@ -23,7 +23,9 @@ Within `f=2,h=6` the historical proof leaves 23 exact triples `(anchor exponent,
 
 None of the nested slices is credited twice. Two original anchors (2 and 22) still have 11 and six triples, respectively. [Independent audit](G/Report.md) describes the coverage provenance. [Checkpoint](Checkpoint.md) lists disjoint follow-up obligations and resumable artifacts.
 
-## Related partial f12 and f18 results
+## Whole-cell exclusions for f12 and f18
+
+For `(12,72)` the [whole-cell binder](B/Close72.md) independently enumerates the 23 possible primary heights of `854308671269`, then all 16 secondary heights of `40043070799` where the primary height is 2. In the last descendant, both exterior carriers are excluded. The last 22 windows satisfy no divisor-pair product even modulo the square of their common progression modulus; an [independent exact floor-sum replay](B/H72V2Child2Phi13Square.md) also gives zero in every window.
 
 [The f12 certificates](B/README.md) fix small-prime absences on eight cells and reduce `h=78` to five exact heights `v854308671269∈{2,4,6,8,10}`, each now excluded by its own replayed argument. The combined [whole-cell binder](Close78.py) checks the five exclusions against the stock owner cover; see the [checkpoint](Checkpoint.md) for the exact proof chain. [The f18 certificates](C/Readme.md) restrict the Euler position and support. In `h=48`, [strict Euler classification](C/Linear.py) excludes all but the exterior linear alternative. The inherited reserve and complete finite scans leave six exact coordinates. The [reciprocal CRT proof](C/Emitter48Reciprocal.md) excludes all six: 131,858 necessary emitter classes have an empty direct or complementary interval. Independently, [the compact proof](C/Close48.py) uses the additional prepaid-cost bound to restrict the emitter below its receiving modulus. It closes all 37 directly recalculated reserve windows without scanning Euler candidates, covering 8,659,916 lifted classes. The two arguments exclude the whole `(18,48)` second cell.
 

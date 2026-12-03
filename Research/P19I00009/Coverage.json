@@ -414,6 +414,60 @@
       ],
       "split_owner": "3387025885365091",
       "verifier": "H9Closure.py --check"
+    },
+    {
+      "independent": "B/H72V2Child2Phi13Square.py --check",
+      "open": 0,
+      "primary_owner": 854308671269,
+      "primary_spectrum": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        24,
+        25,
+        26,
+        28,
+        29,
+        30
+      ],
+      "scope": [
+        12,
+        72
+      ],
+      "secondary_owner": 40043070799,
+      "secondary_spectrum": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32
+      ],
+      "verifier": "B/Close72.py"
     }
   ],
   "schema": "P19I00009Coverage1",
@@ -448,8 +502,7 @@
       60,
       64,
       66,
-      70,
-      72
+      70
     ],
     "18": [
       1,

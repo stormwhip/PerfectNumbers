@@ -1,6 +1,7 @@
 {
   "base": "52f4c867ea2f031a85ccdab2b93a0feec6c8c0b0",
   "coverage_composition": {"cold_aggregate_exit":0,"cold_aggregate_seconds":51,"cold_aggregate_h6_triples":17,"separately_cold_verified_exact_cuts":[[18,32],[18,34],[18,13],[18,9]],"resulting_seconds":47,"sha256":"5733962369dcfe2893fceccee70bfa28962ffdb68395adcac560a94e31b8f349"},
+  "h72_composition": {"cold_binder_exit":0,"primary_heights":23,"secondary_heights":16,"independent_square_lift_exit":0,"exact_closed":[12,72],"resulting_seconds":46,"sha256":"392847a789bcb69256aebb795da4f2de1083fa740c1b1583e8af2eab7d0455ac"},
   "scope": "conditional exclusions; full key and shard remain open",
   "baseline": {
     "first_and_earlier_second": {"entry": "Research/Dec04Frontier2400/Root1930/Replay.py --verify-historical-firsts", "exit": 0, "initial_first": 23, "remaining_second_at_this_layer": 118},
