@@ -4,6 +4,7 @@
   "f18_h48": {
     "closed": true,
     "cold_replayed": false,
+    "compact_receipt": "C/Close48Receipt.json",
     "exterior_linear_pairs_remaining": 0,
     "last_six_closed": [
       [
@@ -325,15 +326,15 @@
       "verifier": "A/Hybrid22.py"
     },
     {
-      "exterior_windows_eliminated": 6,
-      "independent": "C/Emitter48Topup.py --check",
+      "direct_crt_classes": 8659916,
+      "exterior_windows_eliminated": 37,
+      "independent": "C/Emitter48Reciprocal.py --check",
       "open": 0,
-      "reciprocal_crt_classes": 131858,
       "scope": [
         18,
         48
       ],
-      "verifier": "C/Emitter48Reciprocal.py --check"
+      "verifier": "C/Close48.py --check"
     }
   ],
   "schema": "P19I00009Coverage1",

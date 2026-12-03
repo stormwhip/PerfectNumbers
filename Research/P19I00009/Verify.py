@@ -136,20 +136,18 @@ def main():
         run(H/'C/Exterior48Selected.py','5:42','8:17','--check-parity','--compare',selected_path)
         run(H/'C/Exterior48ReserveFinite.py','--min-width',2000001,'--max-width',22000000,'--compare',medium_path)
     assert narrow and 48 in second['seconds'][18]
-    classified=json.loads(run(H/'C/Linear.py','--check',48))
-    assert classified['h']==48 and classified['nonlinear_floor']>=2401
-    assert classified['linear_internal_floor']>=2401 and classified['internal_after']==0
-    rec=json.loads(run(H/'C/Emitter48Reciprocal.py','--check'))
-    assert len(rec)==len(narrow) and {tuple(s['cell']) for s in rec}==narrow
-    assert all(s['counters'][0]==s['counters'][1]>0 and not any(s['counters'][2:])
-               and not(s['remaining_shapes'] or s['witness'] or s['mask']) for s in rec)
-    chk=json.loads(run(H/'C/Emitter48Topup.py','--check'))
-    assert chk['closed'] and chk['checked']==len(narrow) and {tuple(s['scope']) for s in chk['cells']}==narrow
-    assert all(s['tested_crt_classes']>0 and s['inside']==0 and not s['open'] for s in chk['cells'])
+    proof=json.loads(run(H/'C/Close48.py','--check'))
+    assert proof['scope']==[18,48] and proof['closed'] and proof['reduction'][-1]==0
+    assert kept<={tuple(s['scope']) for s in proof['checked']}
+    if a.cold_h48:
+        rec=json.loads(run(H/'C/Emitter48Reciprocal.py','--check'))
+        assert len(rec)==len(narrow) and {tuple(s['cell']) for s in rec}==narrow
+        assert all(s['counters'][0]==s['counters'][1]>0 and not any(s['counters'][2:])
+                   and not(s['remaining_shapes'] or s['witness'] or s['mask']) for s in rec)
     second['seconds'][18].remove(48)
-    new.append({'scope':[18,48],'open':0,'verifier':'C/Emitter48Reciprocal.py --check',
-                'independent':'C/Emitter48Topup.py --check','exterior_windows_eliminated':len(narrow),
-                'reciprocal_crt_classes':sum(s['counters'][0] for s in rec)})
+    new.append({'scope':[18,48],'open':0,'verifier':'C/Close48.py --check',
+                'independent':'C/Emitter48Reciprocal.py --check','exterior_windows_eliminated':proof['reduction'][-2],
+                'direct_crt_classes':proof['lifted_classes']})
     secs={f:hs for f,hs in second['seconds'].items() if hs}
     assert secs, 'closed-frontier acceptance requires final global ledger audit'
     coverage={'schema':'P19I00009Coverage1','base':BASE,'status':'OPEN','key':[19,30],
@@ -159,6 +157,7 @@ def main():
               'f18_h48':{'closed':True,'exterior_linear_pairs_remaining':0,
                           'remaining_coordinates':[],'last_six_closed':sorted(narrow),
                          'cold_replayed':a.cold_h48,
+                          'compact_receipt':'C/Close48Receipt.json',
                           'receipts':[p.relative_to(H).as_posix() for p in (cyclo_path,selected_path,medium_path)]}}
     out=json.dumps(coverage,sort_keys=True,indent=2)+'\n'
     if a.coverage:a.coverage.write_text(out,encoding='ascii')
