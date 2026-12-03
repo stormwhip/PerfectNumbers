@@ -27,7 +27,7 @@ def authenticate():
     return fixed
 
 
-def column_data(costs, X, out, D):
+def column_data(costs, X, out, D, admissible):
     ext=B//(X*D); cols={}; lows={}
     for r in sorted(costs):
         v=R.C.valuation(D,r); assert v>0
@@ -35,7 +35,7 @@ def column_data(costs, X, out, D):
         for e in range(v+v%2,v+ext.bit_length()+1,2):
             extra=r**(e-v)
             if extra>ext:break
-            z=K.admissible_ratio(r,e,TARGETS,(),ROWS,out)
+            z=admissible(r,e,TARGETS,(),ROWS,out)
             if z is None:continue
             sig=R.C.sigma(r,e); u=tuple(R.C.valuation(sig,t) for t in TARGETS)
             C=strip(sig,ROWS.keys()|costs.keys()); C//=gcd(C,D)
@@ -68,12 +68,12 @@ def internal_possible(Z,M,k,q0,hi,scan=512):
     return False,min(nq,nc)
 
 
-def upper_windows(hints, *, parity_enabled=True):
+def upper_windows(hints, *, parity_enabled=True, admissible=K.admissible_ratio):
     X,out,D=state(ROWS); assert all(D%r==0 and K.T.O.owner_registry()(r) for r in hints)
-    prev=K.T.ratio; K.T.ratio=K.admissible_ratio
+    prev=K.T.ratio; K.T.ratio=admissible
     try: raw,ref,costs,_,gaps=K.T.cost(ROWS,TARGETS,hints=hints,details=True)
     finally: K.T.ratio=prev
-    lows_cols,lows=column_data(costs,X,out,D)
+    lows_cols,lows=column_data(costs,X,out,D,admissible)
     D0=strip(D,costs); E=prod(lows.values()); ext=B//(X*D)
     anonymous_budget=B//(X*(D//D0)*E)
     Y=prod(t**g for t,g in zip(TARGETS,gaps)); top=max([1,*costs.values()]); cutoff=raw/B
