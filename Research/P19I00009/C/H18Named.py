@@ -15,7 +15,8 @@ PEEL=(3,3067,6277,277863066643770241)
 REST=13767428837431400603416282999214374174988432488419664042718654313932411236492448457621901774865015486116132729
 
 
-def run():
+def run(limit=100000):
+    assert __debug__ and limit in (100000,100000000)
     assert prod(PEEL)*REST==R.C.sigma(RO,2)
     fixed={19:30,T:18,S:18}
     a=auth(True,18)
@@ -70,7 +71,7 @@ def run():
                     nc=max(0,(hi-cf)//(2*M)+1)
                     if not nq or not nc:continue
                     count=min(nq,nc);potential+=1
-                    if count>100000:
+                    if count>limit:
                         new.add((j,v));unsettled.append([j,v,str(r),str(extra),str(count)]);continue
                     tested+=count
                     qs=range(first,upper+1,L) if nq<=nc else (Zr//c for c in range(cf,hi+1,2*M) if Zr%c==0)
@@ -84,6 +85,9 @@ def run():
 
 if __name__=='__main__':
     sys.set_int_max_str_digits(0)
-    z=run()
-    if '--check' in sys.argv:assert z==json.loads((C/'H18NamedReceipt.json').read_bytes())
+    full='--full' in sys.argv
+    z=run(100000000 if full else 100000)
+    if '--check' in sys.argv:
+        receipt='H18NamedFullReceipt.json' if full else 'H18NamedReceipt.json'
+        assert z==json.loads((C/receipt).read_bytes())
     print(json.dumps(z,indent=2))
