@@ -1,0 +1,73 @@
+{
+  "schema": "PairedColdIndex1",
+  "scope": "Additional Paired inputs only; immutable historical files in the checkout remain required. No Work/, producer, database, or network.",
+  "shared": [
+    "Leaves.py",
+    "Registry.json",
+    "C2Registry.json",
+    "UsedOwners.json"
+  ],
+  "h4": {
+    "command": "python -I -S -B -X int_max_str_digits=0 Complete4.py",
+    "inputs": [
+      "Complete4.py",
+      "H4Grid.json.gz",
+      "H4Overlay.json.gz",
+      "H4Complete.json.gz"
+    ],
+    "receipt": "H4CompleteReceipt.json"
+  },
+  "h6": {
+    "command": "python -I -S -B -X int_max_str_digits=0 Overlay.py 6 --v2",
+    "inputs": [
+      "Overlay.py",
+      "H6Grid.json.gz",
+      "H6Overlay2.json.gz"
+    ],
+    "receipt": "H6Overlay2Receipt.json"
+  },
+  "sha256": {
+    "C2Registry.json": "1a3e47f0189c7d628023722ae2ea6cf896a1ff242296e6749e2a784c8e7ac6b5",
+    "Check.py": "9f0a5ba8b492345829271f4917994a259c7df7082196d55a1aebd1776d03a2c0",
+    "Complete4.py": "bfb6f9b95475444bcc134db96e760fff4ff97d07b2cca27aeb421da1b9e6dd1e",
+    "Frontier.py": "d5b5b9b9a0a321331e36b491bfb5fb2cffbcf81826d3f435daa5e37b6e543ed7",
+    "GridCheck.py": "64a308d02053e4a4a050578abfd3fb50e772bb650cf3ceca324e4822511d950a",
+    "H1Check.py": "2908f5521c582d6310ac2c6b7a6fdd602bfd95ba2a6be26daca4b49893c050eb",
+    "H1Full.tree.gz": "1402a79ae1f945ae0a41c1b819a0be12a73c309ae511700b1520474fbcfa16e5",
+    "H1Owners.json": "809c39e0f52700236938308e0734d9de8ec5deebcd044e020435b1dc51efc9b2",
+    "H2.tree.gz": "a3bb9384fa78e5edc7cbf0e8fee561175916049d82757649da7e50ca025329e0",
+    "H2Grid.json.gz": "ba463239e2a780d86e08976d2428c8c6a73c2cdbc16c68a0e4e709f6b7dea7bd",
+    "H4Complete.json.gz": "e7383c13b50a028d495d779f3d892d5330281dbf0319232eb1b65a394afe67b3",
+    "H4CompleteReceipt.json": "068cf4ab1d4facda9933381d91f72fd5e80451757ecf1dbc82afc0a4e7f050a2",
+    "H4Grid.json.gz": "c800ffb40ac8b03379d2c0555f670cc67c667d8a2ebc245b2abeaeed59618073",
+    "H4Overlay.json.gz": "e98588842d7749e99b95721bce55401896057a209d324a3a9bbeec2adcf79d4a",
+    "H6Grid.json.gz": "057111e68f2a31aac84916513f754c6f86fa6663eac86c57d194f8b11b2684cd",
+    "H6Overlay2.json.gz": "9bc515f7ae3b190fa3ab2743cbe2563f0e2d3ab09b06a5c4b987a6932e1db47a",
+    "H6Overlay2Receipt.json": "68950bddafbfdd946877f23f9181dba441086caa3b9cc7bbf5091a7620fda3e3",
+    "Leaves.py": "d44b500f989349d32930bfeda44757907cdd5584a947274f91cf471a875a2c3b",
+    "Overlay.py": "1d798f2e08210ad7992d4860124b3f6e8effbe73724e4c8b41b96a99c4756252",
+    "Readme.md": "ab57441de7af85c2e075aa147a5ba08fdde72a88a9d491d2b143728338de74df",
+    "Registry.json": "f6fb323454d8a6bacbc565ff52daf462e8c845522b13b701d2dc0dd42188c9a7",
+    "UsedOwners.json": "32e45920620b95a3fb93ceff4b9aca4cecd663650b56c102b983447e631233a3"
+  },
+  "prior_complete_inputs": [
+    "H1Check.py",
+    "H1Full.tree.gz",
+    "H1Owners.json",
+    "GridCheck.py",
+    "H2Grid.json.gz",
+    "Check.py",
+    "H2.tree.gz"
+  ],
+  "aggregate": {
+    "command": "python -I -S -B -X int_max_str_digits=0 Frontier.py",
+    "inputs": [
+      "Frontier.py"
+    ],
+    "expected_open_2": [
+      6
+    ],
+    "expected_count_A_only": 114
+  },
+  "readme": "Readme.md"
+}

@@ -1,0 +1,134 @@
+{
+  "before": 22161,
+  "remaining": 22147,
+  "through": 10100000,
+  "rows": [
+    {
+      "ij": [
+        120,
+        100
+      ],
+      "kmax": 6741588,
+      "status": "excluded",
+      "fermat_survivors": 3948
+    },
+    {
+      "ij": [
+        127,
+        97
+      ],
+      "kmax": 8249630,
+      "status": "excluded",
+      "fermat_survivors": 4633
+    },
+    {
+      "ij": [
+        134,
+        94
+      ],
+      "kmax": 10095011,
+      "status": "excluded",
+      "fermat_survivors": 5865
+    },
+    {
+      "ij": [
+        153,
+        86
+      ],
+      "kmax": 5505274,
+      "status": "excluded",
+      "fermat_survivors": 3207
+    },
+    {
+      "ij": [
+        160,
+        83
+      ],
+      "kmax": 6736762,
+      "status": "excluded",
+      "fermat_survivors": 3839
+    },
+    {
+      "ij": [
+        167,
+        80
+      ],
+      "kmax": 8243725,
+      "status": "excluded",
+      "fermat_survivors": 4763
+    },
+    {
+      "ij": [
+        174,
+        77
+      ],
+      "kmax": 10087784,
+      "status": "excluded",
+      "fermat_survivors": 5825
+    },
+    {
+      "ij": [
+        193,
+        69
+      ],
+      "kmax": 5501333,
+      "status": "excluded",
+      "fermat_survivors": 3160
+    },
+    {
+      "ij": [
+        200,
+        66
+      ],
+      "kmax": 6731940,
+      "status": "excluded",
+      "fermat_survivors": 3805
+    },
+    {
+      "ij": [
+        207,
+        63
+      ],
+      "kmax": 8237824,
+      "status": "excluded",
+      "fermat_survivors": 4763
+    },
+    {
+      "ij": [
+        214,
+        60
+      ],
+      "kmax": 10080563,
+      "status": "excluded",
+      "fermat_survivors": 5731
+    },
+    {
+      "ij": [
+        240,
+        49
+      ],
+      "kmax": 6727121,
+      "status": "excluded",
+      "fermat_survivors": 3855
+    },
+    {
+      "ij": [
+        247,
+        46
+      ],
+      "kmax": 8231927,
+      "status": "excluded",
+      "fermat_survivors": 4753
+    },
+    {
+      "ij": [
+        254,
+        43
+      ],
+      "kmax": 10073347,
+      "status": "excluded",
+      "fermat_survivors": 5757
+    }
+  ],
+  "after": 5500000
+}
