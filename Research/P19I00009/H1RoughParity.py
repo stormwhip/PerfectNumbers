@@ -21,10 +21,21 @@ def sieve(n):
     return tuple(p for p in range(2,n+1) if primes[p])
 
 
-def run(deeper=False):
+def run(deeper=False,finish=False):
     assert __debug__
     z=parent(); assert z==json.loads((H/'H1NearJointReceipt.json').read_bytes())
-    return project(z,deeper)
+    out=project(z,deeper or finish)
+    if not finish:return out
+    assert out==json.loads((H/'H1RoughParityDeepReceipt.json').read_bytes())
+    [(p,e,floor,debt,_,pairwise)]=out['open']
+    assert (p,e)==(13,430) and pairwise and debt==2
+    owner=1605907
+    fixed={**F,p:e}; _,_,D=state(fixed)
+    assert OWNER_CAP<owner<out['roughness'] and O.owner_registry()(owner) and R.C.valuation(D,owner)==1
+    lb=10**floor*out['roughness']**debt*owner
+    assert lb>R.B
+    return dict(scope=[18,1],fixed_v3=0,excluded=[p,e],new_owner=owner,
+                lower_floor=len(str(lb))-1,remaining_pairs=out['remaining_pairs']-1)
 
 
 def project(z,deeper):
@@ -63,8 +74,8 @@ def project(z,deeper):
 
 
 if __name__=='__main__':
-    deeper='--deeper' in sys.argv; z=run(deeper)
+    deeper='--deeper' in sys.argv; finish='--finish' in sys.argv; z=run(deeper,finish)
     if '--check' in sys.argv:
-        receipt='H1RoughParityDeepReceipt.json' if deeper else 'H1RoughParityReceipt.json'
+        receipt='H1RoughParityFinishReceipt.json' if finish else 'H1RoughParityDeepReceipt.json' if deeper else 'H1RoughParityReceipt.json'
         assert z==json.loads((H/receipt).read_bytes())
     print(json.dumps(z,sort_keys=True,separators=(',',':')))
