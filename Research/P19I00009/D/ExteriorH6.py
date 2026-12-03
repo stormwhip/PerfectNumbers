@@ -15,13 +15,16 @@ ROWS={19:30,T:2,S:6,A:16,P:16,137:6}; TARGETS=(S,A,P,T); HINTS=(8933,745603139)
 
 
 def authenticate():
+    pheight=ROWS[P]; i=ROWS[137]; assert (pheight,i) in {(16,6),(18,4),(18,6)}
     paired=R.HERE/'Paired'; expected=json.loads((paired/'ColdSupplement.json').read_bytes())['sha256']
-    a,b=('KGe16x16Partial.json.gz','End16.json.gz'); raw={p:(paired/p).read_bytes() for p in (a,b)}
+    a,b=(f'KGe16x{pheight}Partial.json.gz','End16.json.gz'); raw={p:(paired/p).read_bytes() for p in (a,b)}
     assert all(hashlib.sha256(z).hexdigest()==expected[p] for p,z in raw.items())
     prior=json.loads(gzip.decompress(raw[a]))['proof']; end=json.loads(gzip.decompress(raw[b]))['rows']
-    assert prior[:3]==['s',137,'I'] and prior[3]['6']==['?'] and 'KGe16x16I6' not in end
-    assert all(K.T.O.owner_registry()(r) for r in ROWS.keys()|set(HINTS))
-    assert prod(HINTS)==R.C.sigma(137,6)
+    assert prior[:3]==['s',137,'I'] and prior[3][str(i)]==['?'] and f'KGe16x{pheight}I{i}' not in end
+    fixed=(8933,745603139) if i==6 else (11,101,319411)
+    assert all(K.T.O.owner_registry()(r) for r in ROWS.keys()|set(fixed))
+    assert prod(fixed)==R.C.sigma(137,i)
+    return fixed
 
 
 def column_data(costs, X, out, D):
@@ -45,7 +48,7 @@ def column_data(costs, X, out, D):
 def internal_possible(Z,M,k,q0,hi,scan=512):
     # All prime factors of this peeled Phi_k block equal 1 mod 2*k:
     # k is prime, k does not divide Z, and each order is exactly k.
-    assert k in (7,17) and Z%k and gcd(2*k,M)==1
+    assert k in (7,17,19) and Z%k and gcd(2*k,M)==1
     mod=2*k*M
     # cofactor c=-Z mod M and c=1 mod 2*k (including c=1).
     z=(-Z)%M; residue=z+M*((1-z)*pow(M,-1,2*k)%(2*k))
@@ -81,9 +84,9 @@ def upper_windows(hints, *, parity_enabled=True):
     assert prod(blocks)==D0
     assert all(gcd(a,b)==1 for i,a in enumerate(blocks) for b in blocks[i+1:])
     # Emitter W is a power of one prime, so it overlaps at most one block;
-    # exterior q has no overlap. Retain all other blocks. Since all blocks
-    # are 1 mod 4, an anonymous block requires an odd-valuation ordinary
-    # factor only if it is nonsquare; all anonymous bases are ordinary here.
+    # exterior q has no overlap. Retain all other blocks. Each nonsquare
+    # anonymous block requires an odd-valuation ordinary factor because
+    # all these anonymous bases are ordinary here.
     # No parity top-up for the potential emitter's own block is pre-spent.
     nonsquare=[Z for Z in blocks if isqrt(Z)**2!=Z]
     def least_odd_factor(Z):
@@ -102,7 +105,7 @@ def upper_windows(hints, *, parity_enabled=True):
         old_internal+=sum(q0*((-Z)%M or M)<=Z for Z in (R.C.sigma(r,e) for r,e in ROWS.items()))
         for (r,e),Z in zip(ROWS.items(),blocks):
             if Z==1:continue
-            assert r in (S,A,P) and e+1 in (7,17)
+            assert r in (S,A,P) and e+1 in (7,17,19)
             yes,count=internal_possible(Z,M,e+1,q0,min(solo,Z)) if min(solo,Z)>=q0 else (False,0)
             tests+=count
             if yes:internal.setdefault(ix,[]).append(r)
@@ -141,10 +144,12 @@ def upper_windows(hints, *, parity_enabled=True):
 
 
 def main():
-    assert __debug__; sys.set_int_max_str_digits(0); authenticate()
-    p=argparse.ArgumentParser(description=__doc__); p.add_argument('--extra',nargs='*',type=int,default=[]);p.add_argument('--windows',action='store_true');p.add_argument('--no-parity',action='store_true'); args=p.parse_args()
-    old,new,inter,gaps,costs,raw,ref,old_inter,tests=upper_windows(tuple(HINTS)+tuple(args.extra),parity_enabled=not args.no_parity)
-    if not args.extra:assert len(old)==1288
+    assert __debug__; sys.set_int_max_str_digits(0)
+    p=argparse.ArgumentParser(description=__doc__); p.add_argument('--extra',nargs='*',type=int,default=[]);p.add_argument('--windows',action='store_true'); p.add_argument('--no-parity',action='store_true'); p.add_argument('--ph',type=int,default=16); p.add_argument('--i',type=int,default=6); args=p.parse_args()
+    ROWS[P]=args.ph; ROWS[137]=args.i
+    hs=authenticate(); old,new,inter,gaps,costs,raw,ref,old_inter,tests=upper_windows(hs+tuple(args.extra),parity_enabled=not args.no_parity)
+    primary=args.ph==16 and args.i==6 and not args.extra
+    if primary:assert len(old)==1288
     surv=[]; order_excluded=[]; tested=0
     fixed_X,_,fixed_D=state(ROWS)
     for ix,(a,b) in new.items():
@@ -160,10 +165,12 @@ def main():
             if q>L and all((q-1)%d!=0 for d in range(3,L,2)):
                 order_excluded.append([list(ix),k,str(q),L]); continue
             surv.append([list(ix),k,str(q)])
-    if not args.extra:
+    if primary:
         assert not inter and not surv and old_inter==0 and len(new)==(37 if args.no_parity else 20)
         assert len(order_excluded)==(2 if args.no_parity else 0)
-    print(json.dumps(dict(scope=[2,6,16,P,16,137,6],gaps=gaps,owners=list(costs), old=len(old), remaining=len(new),
+    if args.ph==18 and not args.extra and not args.no_parity:
+        assert len(old)=={4:794,6:636}[args.i] and not inter and not new
+    print(json.dumps(dict(scope=[2,6,16,P,args.ph,137,args.i],gaps=gaps,owners=list(costs), old=len(old), remaining=len(new),
                           shrinks=sum(new[z]!=old[z] for z in new), old_internals=old_inter, internals=sum(map(len,inter.values())), exact_tests_upper=tests,
                           high_floor=len(str(int(raw/ref)))-1, windows=[[list(z),str(a),str(b)] for z,(a,b) in new.items()] if args.windows else [],
                           tested=tested,order_excluded=order_excluded,surv=surv,closed=not surv and not inter,
