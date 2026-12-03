@@ -17,12 +17,9 @@ from Verify import MAX_DEPTH, verify_summary
 PARENT_SHA = '37530fba7c1fc34fa294d5e5f115eb22e7092fe6726792bfe2eff3123a379612'
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--b-dir', type=Path, default=B, help='B module and tracked packet directory')
-    parser.add_argument('--output', type=Path, help='optional path for the verified, uncompressed grafted tree')
-    opts = parser.parse_args()
-    sys.path.insert(0, str(opts.b_dir.resolve()))
+def replay(b_dir):
+    """Return the verified graft and the stock objects needed to extend it."""
+    sys.path.insert(0, str(b_dir.resolve()))
     from Abundance import guards
     from Domain import R, registry
     # B uses an unrelated PairedAudit module also named Frontier. Run imports
@@ -43,7 +40,7 @@ def main():
     packet = BUNDLE.read_bytes()
     data = json.loads(packet)
     assert data['parent_sha256'] == PARENT_SHA
-    parent = opts.b_dir / 'Packets/H38Resume.v22.gz'
+    parent = b_dir / 'Packets/H38Resume.v22.gz'
     with gzip.open(parent, 'rt', encoding='ascii') as f:
         tree = f.read()
     assert sha256(tree.encode('ascii')).hexdigest() == PARENT_SHA
@@ -74,11 +71,21 @@ def main():
     result = splice_open_rows(tree, tree.splitlines(), grafts)
     final = verify_summary(seed, result, registry=prime, collect_open=False)
     assert (final.closed_leaves, final.open_leaves) == (26966, 539)
-    print(json.dumps(dict(status='OPEN', scope=[19, 30, 12, 38], before=[26915, 590], after=[26966, 539],
-                          parent_sha256=PARENT_SHA, bundle_sha256=sha256(packet.replace(b'\r\n', b'\n')).hexdigest(),
-                          graft_sha256=sha256(result.encode('ascii')).hexdigest())))
+    receipt = dict(status='OPEN', scope=[19, 30, 12, 38], before=[26915, 590], after=[26966, 539],
+                   parent_sha256=PARENT_SHA, bundle_sha256=sha256(packet.replace(b'\r\n', b'\n')).hexdigest(),
+                   graft_sha256=sha256(result.encode('ascii')).hexdigest())
+    return seed, result, prime, receipt, (atomic, seed_text, splice_open_rows)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--b-dir', type=Path, default=B, help='B module and tracked packet directory')
+    parser.add_argument('--output', type=Path, help='optional path for the verified, uncompressed grafted tree')
+    opts = parser.parse_args()
+    _, result, _, receipt, (atomic, _, _) = replay(opts.b_dir)
+    print(json.dumps(receipt))
     if opts.output:
-        if opts.output.resolve() in {parent.resolve(), BUNDLE.resolve()}:
+        if opts.output.resolve() in {(opts.b_dir / 'Packets/H38Resume.v22.gz').resolve(), BUNDLE.resolve()}:
             parser.error('output must not overwrite a proof input')
         atomic(opts.output, result)
 
