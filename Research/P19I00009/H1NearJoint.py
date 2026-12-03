@@ -9,6 +9,8 @@ from H1Near import run as near
 from H1Roadblock import F,O,R,state
 from H1F18 import T,S
 
+OWNER_CAP=100000
+
 @cache
 def sigma(p,e):return R.C.sigma(p,e)
 
@@ -16,7 +18,8 @@ def sigma(p,e):return R.C.sigma(p,e)
 def run():
     assert __debug__
     parent=near(); assert parent==json.loads((H/'H1NearReceipt.json').read_bytes())
-    ps=tuple(sorted(set(O.primes(100000))|{4241})); reg=O.owner_registry()
+    ps=tuple(sorted(set(O.primes(OWNER_CAP))|{4241})); reg=O.owner_registry()
+    assert max(ps)<=OWNER_CAP
     labels=tuple(p for p in ps if 5<p<150 and p not in F)
     labels_parent=json.loads((H/'H1Support31Receipt.json').read_bytes())['least_extra_prime_labels']
     assert len(labels)==31 and labels==tuple(labels_parent)
