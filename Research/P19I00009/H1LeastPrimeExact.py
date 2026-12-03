@@ -9,10 +9,15 @@ from H1LeastPrimeReturns import CAP,F,S,R,state,load,discount,prepaid_ratio,tree
 
 
 def run():
+    return project((190,192))
+
+
+def project(heights,restriction=None):
     assert __debug__
     road,frac,ab,ret,orig=(load(n+'Receipt.json') for n in ('H1PositiveRoadblocks','H1FractionalCarrier','H1LeastPrimeAbundance','H1LeastPrimeReturns','H1F18'))
     assert all(z['scope']==[18,1] for z in (road,frac,ab,ret,orig)) and F[S]==1 and S%4==1
-    heights=tuple(sorted(frac['survivors'])[-2:]); assert heights==(190,192) and all(e in orig['v3_open'] for e in heights)
+    assert heights==tuple(sorted(set(heights))) and all(e>=6 and e%2==0 and e in orig['v3_open'] and e in frac['survivors'] for e in heights)
+    assert restriction is None or set(restriction)==set(heights)
     ps=sieve(CAP); root=tree(ps); bans=set(orig['conditional_bans']); banprod=prod(bans)
     old={e:set(qs) for e,qs in ab['excluded']}; earlier={e:set(qs) for e,qs in ret['excluded']}
     limits={e:(L,n) for e,L,n,*_ in road['bounds']}; counts={e:n for e,n,*_ in ret['heights']}
@@ -28,6 +33,12 @@ def run():
         opts=[q for q in ps if 2<q<L and q not in f and q not in named and q not in bans]
         skip=old.get(e,set()); skip2=earlier.get(e,set()); assert len(opts)==n and skip.isdisjoint(skip2) and skip|skip2<=set(opts)
         labels=[q for q in opts if q not in skip|skip2]; assert len(labels)==counts[e]
+        complete=True
+        if restriction is not None:
+            requested=restriction[e]; allowed=set(requested)
+            assert len(requested)==len(allowed) and allowed<=set(labels)
+            complete=len(allowed)==len(labels)
+            labels=[q for q in labels if q in allowed]
         leave=[]; dead=[]
         for q in labels:
             suffix={M:prod(v for p,v in ds[M].items() if p>q) for M in thresholds}
@@ -65,7 +76,7 @@ def run():
             if qlive:leave.append([q,qlive])
             else:dead.append(q)
             results.append([e,q,qstats,ex])
-        if not leave:cuts.append(e)
+        if complete and not leave:cuts.append(e)
         yield_row=[e,dead,leave]
         yield_rows.append(yield_row)
     return dict(scope=[18,1],selected=list(heights),closed_heights=cuts,records=results,complements=yield_rows,trials=trials)
