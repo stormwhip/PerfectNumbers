@@ -48,7 +48,7 @@ def column_data(costs, X, out, D, admissible):
 def internal_possible(Z,M,k,q0,hi,scan=512):
     # All prime factors of this peeled Phi_k block equal 1 mod 2*k:
     # k is prime, k does not divide Z, and each order is exactly k.
-    assert k in (7,17,19,23) and Z%k and gcd(2*k,M)==1
+    assert k in (3,7,17,19,23) and Z%k and gcd(2*k,M)==1
     mod=2*k*M
     # cofactor c=-Z mod M and c=1 mod 2*k (including c=1).
     z=(-Z)%M; residue=z+M*((1-z)*pow(M,-1,2*k)%(2*k))
@@ -105,7 +105,7 @@ def upper_windows(hints, *, parity_enabled=True, admissible=K.admissible_ratio):
         old_internal+=sum(q0*((-Z)%M or M)<=Z for Z in (R.C.sigma(r,e) for r,e in ROWS.items()))
         for (r,e),Z in zip(ROWS.items(),blocks):
             if Z==1:continue
-            assert e+1 in (7,17,19,23)
+            assert e+1 in (3,7,17,19,23)
             yes,count=internal_possible(Z,M,e+1,q0,min(solo,Z)) if min(solo,Z)>=q0 else (False,0)
             tests+=count
             if yes:internal.setdefault(ix,[]).append(r)
