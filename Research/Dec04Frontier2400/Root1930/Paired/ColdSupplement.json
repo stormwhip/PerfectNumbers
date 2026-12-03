@@ -1,15 +1,102 @@
 {
   "scope": "Optional h6 proof supplements to ColdIndex.json (do not add counts without intersecting original coordinates). Historical tracked checkout and ColdIndex shared inputs are required.",
   "native": {
-    "inputs": ["Extra6.py", "H6Extra.json.gz", "H6Overlay2.json.gz", "H6Overlay2Receipt.json"],
+    "inputs": [
+      "Extra6.py",
+      "H6Extra.json.gz",
+      "H6Overlay2.json.gz",
+      "H6Overlay2Receipt.json"
+    ],
     "command": "python -I -S -B -X int_max_str_digits=0 Extra6.py",
     "receipt": "H6ExtraReceipt.json",
     "interpretation": "11 exact pairs among the verified v2 remainder of 86. Combined native remainder 75."
   },
   "parity": {
-    "inputs": ["OrderScan.py", "H6NoOrder.json.gz"],
+    "inputs": [
+      "OrderScan.py",
+      "H6NoOrder.json.gz"
+    ],
     "command": "python -I -S -B -X int_max_str_digits=0 OrderScan.py",
     "receipt": "H6NoOrderReceipt.json",
     "interpretation": "16 minimal discovered conditions, not 16 distinct unresolved original pairs. Includes complete anchor height 5 and pair (10,1). Anchor heights 13,21,25 were formerly closed. The whole height 1 belongs to LeadCells/NoOrder.py and was intentionally omitted."
+  },
+  "native_whole_heights": {
+    "inputs": [
+      "OneHeight.py",
+      "H6E6.json.gz",
+      "H6E8.json.gz"
+    ],
+    "replays": [
+      "OneHeight.py 6",
+      "OneHeight.py 8"
+    ],
+    "scope": "Height 6 overlaps Extra6; height 8 eliminates exactly v2 pair (8,2)."
+  },
+  "direct_pairs": {
+    "inputs": [
+      "Pair12.py",
+      "H6E12S6.json.gz",
+      "H6E18S12.json.gz"
+    ],
+    "replays": [
+      "Pair12.py 12",
+      "Pair12.py 18"
+    ],
+    "scope": "Adds (12,6) and (18,12); indexed by the fixed v2 receipt."
+  },
+  "hybrid_pairs": {
+    "inputs": [
+      "Hybrid6.py",
+      "KGe4x1Hybrid.json.gz",
+      "KGe18x1Hybrid.json.gz"
+    ],
+    "replays": [
+      "Hybrid6.py KGe4x1",
+      "Hybrid6.py KGe18x1"
+    ],
+    "external_dependencies": [
+      "../LeadCells/ManyH6.py",
+      "../LeadCells/ManyTargets.py",
+      "../LeadCells/ExactState.py",
+      "../LeadCells/OwnerReserve.py",
+      "../LeadCells/PairedPrice.py",
+      "../LeadCells/LargeOrder.py",
+      "and their transitive tracked or LeadCells proof imports"
+    ],
+    "scope": "Adds (4,1) and (18,1); stock subtrees and fully priced children only, no bare opens."
+  },
+  "sha256": {
+    "Extra6.py": "a49202b44f4e36869d18b5daef934002d8935362b654494f7dfeedcf76fa5d5c",
+    "H6E12S6.json.gz": "0a4a8eb5d7ffd576c103eca8236fafb933b4ad4a4525f6184006bf63c31b9d5f",
+    "H6E18S12.json.gz": "0e4a3e31e9c7cb33afa5a866c211c5a534d198c1325b230a3650781c55e8bd96",
+    "H6E6.json.gz": "02e562b389284f45e9d041c96adb08fd8a6a1570f2683cd2615166fc96014dbd",
+    "H6E8.json.gz": "17d39852e9cfa260147b550812f7e3958953a7fb84c02e69d3403bd9d3ffdac1",
+    "H6Extra.json.gz": "fceb650fed0a7fc80d2bad6c8bed1171513c39e36c0b9c967aa9613e2db67bf1",
+    "H6ExtraReceipt.json": "dae01e7d60805776db2e40fe613c25a042a917e76534c763461f259c9877f981",
+    "H6NoOrder.json.gz": "69fd9de90fbea47bd3fe909fb08ad464060cfb28bb37f594ae70f0835cd20f12",
+    "H6NoOrderReceipt.json": "59f2524e88bd08940b98d6bee2f020d6302b48e73abab632242cf3a9438f9f79",
+    "H6Overlay2.json.gz": "9bc515f7ae3b190fa3ab2743cbe2563f0e2d3ab09b06a5c4b987a6932e1db47a",
+    "H6Overlay2Receipt.json": "68950bddafbfdd946877f23f9181dba441086caa3b9cc7bbf5091a7620fda3e3",
+    "Hybrid6.py": "0b04b72010d200fe60dc853ed9dfc1dad9bbdfa079d2eb140785273043cba06d",
+    "KGe18x1Hybrid.json.gz": "81cfa8d9b91ba1f6abbc0f146e58e3ab00e3bea2314a79f880f17f2f6c4429a8",
+    "KGe4x1Hybrid.json.gz": "81948556c00ad8a3e46aae3ad612293ed36ca2d731555ee91f05da362703f695",
+    "OneHeight.py": "1e481a024143c57b26f512e2dab5349da5da2f88745fbe26a90a5fede491cdf4",
+    "OrderScan.py": "dd37816f6bcf80982e67fbad99e9bb0776824c26bc0028f4e38b453d358e7a98",
+    "Pair12.py": "35f702c591674b41d2e6a0e7237016aedc261b1f084502ed5779736c9669553b",
+    "Recursive6.py": "62b11583407ddecc69df9862e15448877e8235e0f06ec679d41f1242622f15e4",
+    "KGe4x6Recursive.json.gz": "60e07a9a5c0ef78d0bfa3f2eec99fd0ae80789eafd58f01b653f75f7b480bf44",
+    "KGe12x12Recursive.json.gz": "e2e3803fa5825a0a76fe36b8ca85c87048e5a5f51fe328bb6462f12ce60de6d9"
+  },
+  "recursive_pairs": {
+    "inputs": [
+      "Recursive6.py",
+      "KGe4x6Recursive.json.gz",
+      "KGe12x12Recursive.json.gz"
+    ],
+    "replays": [
+      "Recursive6.py KGe4x6",
+      "Recursive6.py KGe12x12"
+    ],
+    "scope": "Two exact additional original pairs (4,6), (12,12). Independently priced children or native closures only."
   }
 }
