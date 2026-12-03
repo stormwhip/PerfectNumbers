@@ -23,3 +23,17 @@ The optional `--cold-input` uses C++/GMP (WSL on Windows) and independently rege
 ```text
 python3 -I -S -B -X int_max_str_digits=0 Research/P19I00009/C/Exterior48ReserveFinite.py --compare Research/P19I00009/C/Exterior48ReserveFiniteReceipt.json
 ```
+
+## Stronger parity via the cyclotomic residue class
+
+The peeled 685-digit-floor and 179-digit-floor nonsquares are divisors of `Φ19(T)` and `Φ49(S)` respectively. The checker verifies that neither corresponding index prime divides the peeled factor. A prime dividing either factor therefore has exact cyclotomic order 19 or 49, so it is 1 modulo 38 or 98 respectively. Searching only these residue classes certifies that the least odd-valuation prime of each block exceeds `10^8`. Testing composite integers in the classes can only weaken the certified minimum. [The exact projection](Exterior48CycloReserveReceipt.json) retains all 14 pairs from the preceding finite scan but tightens 11 of their windows, e.g. `(6,34)` from width 55,609,694 to 4,322,616 and `(9,9)` from 102,150,908 to 7,940,328.
+
+```text
+python3 -I -S -B -X int_max_str_digits=0 Research/P19I00009/C/Exterior48CycloReserve.py --compare Research/P19I00009/C/Exterior48CycloReserveReceipt.json
+```
+
+The same complete progression scan with [GMP](Exterior48Parity.cpp) raises both least odd-valuation prime bounds to `10000000001`; it leaves the 14 pairs but tightens 12 windows relative to the original post-finite reserve. In particular `(5,42),(6,34),(8,17),(9,9)` now have widths 2,084,294; 432,260; 11,532,886; and 2,391,802. [Exact endpoints](Exterior48Cyclo10BReceipt.json).
+
+```text
+python3 -I -S -B -X int_max_str_digits=0 Research/P19I00009/C/Exterior48CycloReserve.py --gmp-bound 10000000001 --compare Research/P19I00009/C/Exterior48Cyclo10BReceipt.json
+```

@@ -41,10 +41,10 @@ def data():
     return ratio_data(FIX, POOL+EXTRA)
 
 
-def project(prior, *, parity=True):
+def project(prior, *, parity=True, parity_bounds=None):
     X,D,ext,g,k,ordinary,_,opts=data()
     parts=blocks(ordinary,D)
-    factors=[lower_parity(z,10001) if parity else 1 for z in parts]
+    factors=parity_bounds if parity_bounds is not None else [lower_parity(z,10001) if parity else 1 for z in parts]
     lows={r:min(a[1] for a in recs) for r,recs in opts.items()}; E=prod(lows.values())
     D0=prod(parts); cap=ext//E
     Y=T**g*S**k; B=R.B
