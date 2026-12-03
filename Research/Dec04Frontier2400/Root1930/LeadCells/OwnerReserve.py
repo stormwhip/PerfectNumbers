@@ -10,8 +10,9 @@ sys.path.insert(0,str(Path(__file__).resolve().parent));from PairedPrice import 
 
 @cache
 def owner_registry():
-    ex=R.load_registry(Path(__file__).with_name('OwnerPrimes.json'))
-    return lambda n:registry()(n) or ex(n)
+    here=Path(__file__).resolve().parent
+    extra=[R.load_registry(p) for p in [here/'OwnerPrimes.json',*sorted(here.glob('SplitPrimes*.json'))]]
+    return lambda n:registry()(n) or any(reg(n) for reg in extra)
 
 @cache
 def primes(n):return tuple(i for i in range(3,n+1,2) if all(i%q for q in range(3,isqrt(i)+1,2)))
