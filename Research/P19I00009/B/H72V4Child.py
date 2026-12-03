@@ -15,7 +15,7 @@ FAC=(11,181,241,1151,405041871821,2381199103376877204150795161)
 Q=FAC[-1]
 
 def run(child=10):
-    assert __debug__ and child in (1,4,5,6,8,9,10) and 4 in spectrum()
+    assert __debug__ and child in (1,2,4,5,6,8,9,10) and 4 in spectrum()
     files=(HERE/'Packets/H72V4Primes.json',)
     if child in (1,4):files=(*files,HERE/f'Packets/H72V4Child{child}Primes.json')
     reg=registry(files);O.owner_registry=lambda:reg
@@ -36,6 +36,9 @@ def run(child=10):
     if child==1:
         cached=(34499,3834570250630255311991)
         assert 2*3**2*prod(cached)==R.C.sigma(Q,1) and reg(3)
+    if child==2:
+        cached=(1129,1597,63455983,1639195603,39565995230143,764129755702923013)
+        assert len(set(cached))==len(cached) and prod(cached)==R.C.sigma(Q,2)
     assert all(reg(p) and D%p==0 for p in cached)
     owners=sorted(p for p in set(O.primes(3000))|set(HINTS)|set(FAC)|set(cached)|{4737847} if D%p==0)
     assert all(reg(p) for p in owners)
@@ -51,3 +54,4 @@ if __name__=='__main__':
     assert len(args)<=1
     z=run(*args);print(json.dumps(z),flush=True)
     if '--check' in sys.argv:assert z['proved']
+    if z['child']==2:assert not z['proved'] and z['floors']==[2777,2367]

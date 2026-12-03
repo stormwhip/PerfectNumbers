@@ -16,6 +16,8 @@ At `v_Q=4`, the initial ordinary hint set was insufficient (linear floor 2346). 
 
 At `v_Q=1`, `Q≡1 (mod 4)` is the fixed Euler prime. The [source cache](https://factordb.com/index.php?id=1100000000492727952) supplied four factors of `Q+1`, including the square of 3. The replay checks `Q+1=2·3²·34499·3834570250630255311991`, authenticates the large prime with an [offline ECPP chain](Packets/H72V4Child1Primes.json), and recomputes the ten named owners. The strict ordinary price has floor **2711**.
 
+At the remaining `v_Q=2`, the [source cache](https://factordb.com/index.php?id=1100000000464160637) yielded six distinct factors of `σ(Q²)`. All fit in 64 bits; the replay verifies their deterministic primality and exact product. With 13 authenticated owners the named/nonlinear price floor is **2777**, excluding those Euler roles, but the remaining linear price floor is only **2367**. This is a partial Euler-role restriction, not a child exclusion. Run this diagnostic without `--check` so it does not assert a false closure.
+
 **Exact secondary complement:** `v_Q=2` under `v_854308671269=4`. The primary height 4 and h72 remain OPEN; the [primary-height complement](H72V12.md) remains `{2,4,6}`.
 
 ```text
@@ -26,4 +28,5 @@ python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/H72V4Child.py --che
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/H72V4Child.py --check 5
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/H72V4Child.py --check 4
 python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/H72V4Child.py --check 1
+python -I -S -B -X int_max_str_digits=0 Research/P19I00009/B/H72V4Child.py 2
 ```
