@@ -12,6 +12,10 @@ from Domain import E, O, R, heights, registry, seed
 from Linear import cost
 
 
+def native_seed(rows):
+    return 'V22SEED1\nbound 2400\n'+''.join(f'exact {p} {e}\n' for p,e in sorted(rows.items()))
+
+
 def owners(h, tree, prime):
     counts=Counter()
     def visit(rows,t):
@@ -28,6 +32,12 @@ def owners(h, tree, prime):
             assert children.keys()=={str(e) for e in es}
             for e in es:
                 visit({**rows,p:e},children[str(e)])
+        elif tag=='stock':
+            text,=args
+            assert type(text) is str and len(text)<=1_500_000
+            summary=R.Verify.verify_summary(native_seed(rows),text,registry=prime,collect_open=False)
+            assert summary.proved
+            counts['stock_closed_leaves']+=summary.closed_leaves
         elif tag=='odd':
             ps,=args
             assert len(set(ps))==len(ps) and all(type(p) is int and p not in rows and prime(p) and R.C.valuation(D,p)%2 for p in ps)

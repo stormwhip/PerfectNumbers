@@ -1,5 +1,6 @@
 """Recompute the live owner-height prefixes of a verified owner cover."""
 import argparse
+import gzip
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -24,7 +25,10 @@ if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('packet',type=Path)
     args=cli.parse_args()
-    raw=args.packet.read_bytes().replace(b'\r\n',b'\n')
+    raw=args.packet.read_bytes()
+    if args.packet.suffix=='.gz':
+        raw=gzip.decompress(raw)
+    raw=raw.replace(b'\r\n',b'\n')
     packet=json.loads(raw)
     h=packet['h']
     cert=packet['tree']
