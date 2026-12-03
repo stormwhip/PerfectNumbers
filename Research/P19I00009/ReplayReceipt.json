@@ -24,7 +24,7 @@
     "h48_cyclotomic_short_scans": {"entry": "Research/P19I00009/C/Exterior48CycloFinite.py 6:34 9:9 --compare Research/P19I00009/C/Exterior48CycloFiniteReceipt.json", "exit": 0, "closed_windows": 2, "remaining": 12},
     "h6_anchor2_x12_partial": {"entry": "Research/P19I00009/A/Hybrid2x12.py", "exit": 0, "terminal_manifest": "A/Terminals2x12.json", "open": 2, "whole_original_triples_closed": 0},
     "h48_medium_scans": {"entry": "Research/P19I00009/C/Exterior48ReserveFinite.py --min-width 2000001 --max-width 22000000 --compare Research/P19I00009/C/Exterior48ReserveFinite22M.json", "exit": 0, "closed_windows": 4},
-    "h48_selected_scans": {"entry": "Research/P19I00009/C/Exterior48Selected.py 5:42 8:17", "exit": 0, "closed_windows": 2, "remaining_after_union": 6},
+    "h48_selected_scans": {"entry": "Research/P19I00009/C/Exterior48Selected.py 5:42 8:17 --check-parity --compare Research/P19I00009/C/Exterior48SelectedReceipt.json", "exit": 0, "closed_windows": 2, "remaining_after_union": 6},
     "h48_short_scans": {"entry": "Research/P19I00009/C/Exterior48Finite.py --extra-owner --max-width 2000000 --compare Research/P19I00009/C/Exterior48FiniteReceipt.json", "exit": 0, "closed_windows": 23, "remaining": 127, "details": "C/Exterior48FiniteReceipt.json"}
   }
 }
