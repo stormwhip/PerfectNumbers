@@ -4,7 +4,11 @@
   "f18_h48": {
     "cold_replayed": false,
     "exterior_linear_pairs_remaining": 6,
-    "receipt": "C/Exterior48SelectedReceipt.json",
+    "receipts": [
+      "C/Exterior48CycloFiniteReceipt.json",
+      "C/Exterior48SelectedReceipt.json",
+      "C/Exterior48ReserveFinite22M.json"
+    ],
     "remaining_coordinates": [
       [
         5,

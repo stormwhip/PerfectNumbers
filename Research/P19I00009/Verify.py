@@ -144,7 +144,8 @@ def main():
               'new_exact_grafts':new,'cold_baseline':a.cold_baseline,
               'f18_h48':{'exterior_linear_pairs_remaining':len(narrow),
                           'remaining_coordinates':sorted(narrow),
-                         'cold_replayed':a.cold_h48,'receipt':'C/Exterior48CycloFiniteReceipt.json'}}
+                         'cold_replayed':a.cold_h48,
+                          'receipts':[p.relative_to(H).as_posix() for p in (cyclo_path,selected_path,medium_path)]}}
     out=json.dumps(coverage,sort_keys=True,indent=2)+'\n'
     if a.coverage:a.coverage.write_text(out,encoding='ascii')
     print(out,end='')
