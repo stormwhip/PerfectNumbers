@@ -11,17 +11,24 @@ from H1Top192 import CAP,F,S,R,state,load,discount,tree,divisors,sieve,strip,com
 
 def run():
     assert __debug__
-    e=180
+    z=project(180)
+    assert z['prior']==123
+    return z
+
+
+def project(e):
     orig,road,ab,ret=(load(n+'Receipt.json') for n in ('H1F18','H1PositiveRoadblocks','H1LeastPrimeAbundance','H1LeastPrimeReturns'))
     assert all(z['scope']==[18,1] for z in (orig,road,ab,ret)) and F[S]==1 and S%4==1 and e in orig['v3_open']
-    _,L,n,*_=next(a for a in road['bounds'] if a[0]==e); expected,=tuple(n for h,n,*_ in ret['heights'] if h==e)
+    assert e>=6 and e%2==0
+    bound,=(a for a in road['bounds'] if a[0]==e)
+    _,L,n,*_=bound; expected,=tuple(n for h,n,*_ in ret['heights'] if h==e)
     assert L<CAP
     Dps=sieve(CAP); root=tree(Dps); small=Dps[:bisect_left(Dps,L)]; bans=set(orig['conditional_bans']); bprod=prod(bans)
     fixed={**F,3:e}; X,out,D=state(fixed); named=tuple(divisors(D,root)); vals={p:R.C.valuation(D,p) for p in named}
     assert len(vals)==len(named) and set(vals).isdisjoint({*fixed,2,*bans})
     opts=[q for q in small if 2<q and q not in fixed and q not in vals and q not in bans]; assert len(opts)==n
     old=set(dict(ab['excluded']).get(e,())); dead=set(dict(ret['excluded']).get(e,()));assert old.isdisjoint(dead) and old|dead<=set(opts)
-    labels=[q for q in opts if q not in old|dead];assert len(labels)==expected==123
+    labels=[q for q in opts if q not in old|dead];assert len(labels)==expected
     rough=strip(D,named); assert gcd(rough,root[0])==1 and rough*prod(p**v for p,v in vals.items())==D
     blocks=components([strip(a,(*fixed,2,*named)) for p,h in fixed.items() for a in cyclo(p,h+1)])
     assert prod(blocks)==rough
@@ -65,7 +72,7 @@ def run():
                 result.append([q,M,len(dp)]);break
         else:result.append([q,-1,len(dp)])
     assert [q for q,*_ in result]==labels
-    return dict(scope=[18,1,180],prior=len(labels),results=result,remaining=[q for q,M,z in result if M<0])
+    return dict(scope=[18,1,e],prior=len(labels),results=result,remaining=[q for q,M,z in result if M<0])
 
 
 if __name__=='__main__':
