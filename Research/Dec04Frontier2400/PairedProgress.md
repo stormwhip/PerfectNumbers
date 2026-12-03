@@ -1,6 +1,12 @@
-# Paired exact-key research (baseline ee73fc8c, PR #33)
+# Paired exact-key research (baseline ee73fc8c, draft PR #34)
 
 Only the canonical singleton shards `(19,30): P19_I00009` and `(31,268): P31_I00055` are in scope. The [frozen starting counter](CheckBaseline.py) reports 3,039 closed / 33 open, 40 distinct open keys at `ee73fc8c`. Meanwhile upstream [PR #32](https://github.com/stormwhip/PerfectNumbers/pull/32) independently merged: the latest main dashboard at `b45cd16d` reports **3,040 closed / 32 open, 39 keys**. The additional closed shard belongs solely to that other workstream and is not credited here. Neither singleton is closed. No other key, global lower bound, or shard status changes here.
+
+## Current certified checkpoints (12:19 UTC+8, December 3)
+
+* **`(19,30)`: an entire first fiber excluded.** The [odd-order proof](Root1930/LeadCells/FirstOdd.md) forces `v_327689(N)=1` with the sole Euler prime already fixed at `T`. It eliminates `f=1` without any second-height hypothesis. Of the 23 original firsts only `2,12,18` remain; the original 118 second cells now have **55 open: `1+34+20`**. The sole f2 second is h6. The [h6 replay inventory](Root1930/Paired/ColdSupplement.json) now includes recursive closures of `(4,6)` and `(12,12)`. The statuses below are dated historical snapshots, not additions.
+* **`(31,268)`: no internal linear Euler prime survives** on any of the 30 A or 958 C positions in the original domains. See the [K140 independent-domain package](LinearWide/Paired/Internal140.py). An ordinary supplier of an exterior Euler prime can still lie in A or C. The [complete ordinary 1/7 reserve](HighBlocks/FullReserve7.md) now holds on every internal ordinary row, not merely at small return. Independent reversed-CRT replay accepted all 7,190 exact short-polynomial intervals and 146,736,836 short divisions.
+* **Large-Euler cutoff:** the [mass bridge](../ExactPricing2400/LinearPilot/PairedMass.md) verifies `q<10^525` by a direct transfer from 535, with a strict mass `>10^170` and all 11 new gaps on 15 supplier shapes. [Actual high projection](LinearWide/PairedUpper.py) at 525 gives 173 direct and 272 full finite windows on top of the 88 high positions already covered at 535: **533 distinct**, including all 308 at the independently replayed 530 level. Exterior linear K150 with the full 1/7 reserve excludes 804 low coordinates (`720` positive, `84` on axes/origin); before any additional supplier exclusions the remaining positive count is `22193−533−720=20940` when the two disjoint sets are combined. Neither the former 537 upper 32 nor subtests at 530 are added twice. Further individual supplier closures are being reconciled separately.
 
 ## Complete second cells of the first key
 

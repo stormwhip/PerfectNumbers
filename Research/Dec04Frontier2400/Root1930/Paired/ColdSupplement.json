@@ -85,18 +85,39 @@
     "Pair12.py": "35f702c591674b41d2e6a0e7237016aedc261b1f084502ed5779736c9669553b",
     "Recursive6.py": "62b11583407ddecc69df9862e15448877e8235e0f06ec679d41f1242622f15e4",
     "KGe4x6Recursive.json.gz": "60e07a9a5c0ef78d0bfa3f2eec99fd0ae80789eafd58f01b653f75f7b480bf44",
-    "KGe12x12Recursive.json.gz": "e2e3803fa5825a0a76fe36b8ca85c87048e5a5f51fe328bb6462f12ce60de6d9"
+    "KGe12x12Recursive.json.gz": "e2e3803fa5825a0a76fe36b8ca85c87048e5a5f51fe328bb6462f12ce60de6d9",
+    "NativePair.py": "7776c98dbe2e13fd9971c49f5b5d4e2d565ac7358bcf974af1aed5eb952d94bf",
+    "KGe12x2Native.json.gz": "0fcfdae999ca7bfa347004914039dc1bdc1682acce8b0a31368d233b2f2a928c",
+    "KGe12x4Native.json.gz": "bfeebe19e2eed1d02e006ac153a8e8609a8f1ccf79d63b20527e7a783f894e1a",
+    "KGe12x10Native.json.gz": "5515cb1e9fd89399d0dafc40d34b654ed587a948366f5a0045cd34e6c92351f4",
+    "KGe12x1Recursive.json.gz": "8cc629668739074d52e89dc02097f0e99c9314afeb44c8fa9c7b70b993200887"
   },
   "recursive_pairs": {
     "inputs": [
       "Recursive6.py",
       "KGe4x6Recursive.json.gz",
-      "KGe12x12Recursive.json.gz"
+      "KGe12x12Recursive.json.gz",
+      "KGe12x1Recursive.json.gz"
     ],
     "replays": [
       "Recursive6.py KGe4x6",
-      "Recursive6.py KGe12x12"
+      "Recursive6.py KGe12x12",
+      "Recursive6.py KGe12x1"
     ],
-    "scope": "Two exact additional original pairs (4,6), (12,12). Independently priced children or native closures only."
+    "scope": "Certifies three entire exact pairs (4,6), (12,1), (12,12) using native or strictly-priced daughters."
+  },
+  "native_pairs2": {
+    "inputs": [
+      "NativePair.py",
+      "KGe12x2Native.json.gz",
+      "KGe12x4Native.json.gz",
+      "KGe12x10Native.json.gz"
+    ],
+    "replays": [
+      "NativePair.py 12 2",
+      "NativePair.py 12 4",
+      "NativePair.py 12 10"
+    ],
+    "scope": "18680/0,402/0,1003/0 from original exact secondary states."
   }
 }
