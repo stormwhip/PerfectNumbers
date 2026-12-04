@@ -19,7 +19,8 @@ def run(path,*args):
 def verify():
     assert __debug__
     packets={1:('Low/JoinLow1.py',),2:('Low/JoinLow2.py',),4:('Low4/Replay.py',),
-             22:('High/Replay.py','--f','22'),30:('High/Replay.py','--f','30')}
+             22:('High/Replay.py','--f','22','--workers','8'),
+             30:('High/Replay.py','--f','30','--workers','4')}
     with ThreadPoolExecutor(max_workers=6) as pool:
         basejob=pool.submit(verify_join_base)
         jobs={f:pool.submit(run,*cmd) for f,cmd in packets.items()}

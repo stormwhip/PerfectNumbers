@@ -26,9 +26,10 @@ def main():
     p.add_argument('--partials', action='store_true', help='also cold-check known proper subdomains')
     p.add_argument('--workers',type=int,default=1,help='independent whole-packet subprocesses (default 1)')
     p.add_argument('--require-complete',action='store_true',help='fail if any theorem branch or the baseline replay is missing')
+    p.add_argument('--manifest',type=Path,default=H/'Frontier.json',help='alternate manifest for pre-publication cold review')
     opt = p.parse_args()
     assert 1<=opt.workers<=16
-    manifest = json.loads((H/'Frontier.json').read_bytes())
+    manifest = json.loads(opt.manifest.read_bytes())
     assert manifest['historical_covered']==HIST and manifest['initial_open']==D0
     work=[]
     if not opt.skip_baseline:work.append(('baseline','ReplayBaseline.py',()))
