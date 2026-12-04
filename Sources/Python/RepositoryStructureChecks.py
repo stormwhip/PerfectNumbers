@@ -23,6 +23,12 @@ ECPP_CERTIFICATE = re.compile(r"Research/(?:NightOrder|NightMerge)/ECPP/[0-9a-f]
 ASTRA = "Research/AstraFinalAfternoon2400"
 LEGACY_PACKET_PATHS = frozenset({
     f"{ASTRA}/Root808/Lattice1-227.json.gz",
+    # Numeric identifiers already frozen in the published (7,18) proof replay.
+    'Research/P7I00007/H12Next/scan.json',
+    'Research/P7I00007/Lattice/W-4-13.jsonl.gz',
+    *(f'Research/P7I00007/{family}/Tree-{support}.json'
+      for family in ('H30Mixed', 'H36Next') for support in (0, 3, 5)),
+    *(f'Research/P7I00007/H6Next/Trees-{support}.json' for support in ('3', '5', 'neither')),
     *(f"{ASTRA}/ElevenThirteen/Second-{key}-{first}.json.gz"
       for key, firsts in (("11-16", (10, 13, 25, 26)), ("11-18", (9,)),
                           ("11-48", (14, 24, 26, 32)), ("13-6", (124, 150)))
@@ -235,6 +241,9 @@ def main() -> int:
             ):
                 continue
             if idx == len(segments) - 1 and rel in unified_evening_legacy:
+                continue
+            # Mainline PR #36 uses this Git control file to preserve certificate bytes.
+            if segment == '.gitattributes' and rel == 'Research/P19I00009/A/.gitattributes':
                 continue
             if segment.startswith("."):
                 failures.append(f"noncanonical dot path: {rel}")

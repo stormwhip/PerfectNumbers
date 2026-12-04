@@ -1,0 +1,27 @@
+# Full h=42 first-fiber exclusion
+
+Under the canonical assumptions `7^18 || N`, `19 ∤ N`, `N` odd perfect, `N≤B=10^2400`, the prime `P=4534166740403` **cannot** have exact exponent 42. This removes one entire first fiber; it does not close the key.
+
+Write `X=7^18 P^42`, `T=864044859804315043`, `D=419σ(P^42)`. The [window lemma](../Windows.py) gives an exterior Euler prime `q` of exponent one, `i=v_P(q+1)=32,…,41`, `q≥Q_i=2P^i−1`; `q` does not divide the output of the two starting rows. `T` is a certified ordinary divisor of `D` with valuation one. The argument does not require a factorization of the opaque 514-digit cofactor of `σ(P^42)`.
+
+## Arithmetic certificate
+
+[Verify.py](Verify.py) uses [Solve.py](Solve.py) and [Packet.json](Packet.json). The packet contains 523 initial ownership edges and additional child hints grouped in 1,085 rows; these numbers are discovery aids only. A candidate is used only after deterministic 64-bit primality, ECPP or Pocklington verification; only exact divisibility forces a root or activates a child. Each subcase constructs an acyclic forest with unique ownership, promoting every named prime of the fixed output debt to a distinct root. Other named children are disjoint from the entire unpriced debt. The Euler prime exceeds every node.
+
+For additional exact rows `z^e`, multiply their inputs into `X_f` and their sigmas into `S`. The fixed odd output debt is `D S`, after the factor of `P` already paid by `X`. Exact-prefix oversupply and banned divisors eliminate inconsistent states. Divide out the fixed inputs and the incoming powers of every named root; call the resulting coprime remainder `A`. Each named root exponent must cover its actual incoming valuation rounded up to an even integer. With no further fixed rows this reduces to the usual initial debt.
+
+The mixed local cost at exact exponent `e` charges `z^e`, all owned children actually dividing `σ(z^e)`, and optionally the part `C` of `σ(z^e)` stripped **to exhaustion** of the fixed inputs, `2`, all of `A`, and all named primes. Charge `C` only when `q∤C` is proved: a positive quotient of any possible `q` divisor must equal `k=−C mod P^i` (least positive representative) modulo `P^i`. If `Q_i k>C` it cannot exist; when `C<Q_i P^i`, there is just the one possible quotient, tested for exact divisibility and Euler congruence. Including the stripped outputs is valid even if two outputs share prime factors: their input rows are distinct, hence their **product** divides `σ(N)=2N`. The remaining multiplier is `Q_i A` if `q∤S` is certified by the same test, and otherwise `max(Q_i,A)`. Local oversupply relative to the fixed prefix and banned sigma primes are impossible. Enumerate all ordinary even exponents from their minimum until the input alone reaches the current best bound; a capped node is only a lower bound and nothing is charged from its discarded tail.
+
+* **`i=32,33,34`:** the pure-input forest is verified disjoint from **all** `P` supply (`z^247≠1 mod P`; the only viable nontrivial odd orders are 13,19,247, and order one cannot supply since `e+1<P`). The residual `P` demand is `41−i`. The separately certified weight-12 window bound with its rational loss gives respective lower-bound logarithmic floors `2763,2624,2485`.
+* **`i=35,…,41`:** since `X Q_35 (D/T) T^50>B` and `T` occurs once in `D`, the first split is exactly the even exponents `2,…,48`, then the size tail. At each row try the unconditional mixed price and then the exhaustive cases `3∤N` or `5∤N`: they cannot both divide `N` since `I(7^18) I(3²) I(5²)>2`. Only `i=35`, `v_T(N)=10` needs a second split under either ban.
+* **Second split:** `Y=178531` is a prime of exact incoming valuation one in the remaining debt and `σ(T^10)<Q_35`. Writing `F=X T^10` and `L=Dσ(T^10)/gcd(Dσ(T^10),F)`, verify `F Q_35 (L/Y) Y^104>B`. Thus price every even exponent `2,…,102`; **only `v_Y(N)=16` remains** in each of the two bans. Both uncapped mixed bounds are about `10^2392.344`.
+* **Opaque parity surcharge:** `C=σ(Y^16)` is nonsquare and `<Q_35`. All its prime divisors have order 17 for `Y` (order 1 would give the absent divisor 17), so are `1 mod 34`. Every integer `34k+1≤10^8` is tested and none divides `C`. Take a prime `c` of odd valuation in `C`; then `c>10^8`. `C` divides the unpaid remainder `A` and is coprime to `A/C`, all named primes, and every fixed input. The stripped charitable outputs cannot pay any `c` since **all support of `A` was removed**. The one Euler prime is larger than `C`, so `v_c(N)` is even: the unpaid extra copy of `c` improves the mixed bound by a strict factor `>10^8`, crossing `B` in both final subcases. No factorization or primality assumption on `C` is used.
+
+## Replay
+
+```text
+python -I -S -B Research/P7I00007/H42Next/Verify.py
+python -I -S -B Research/P7I00007/H42Next/Cold.py
+```
+
+[Cold.py](Cold.py) reconstructs all states and custody independently from the packet, using `gcd` debt subtraction, a bottom-up iterative sigma recurrence, and independent exhaustive enumeration. It does not import the primary verifier or arithmetic, nor read [Result.json](Result.json). Both implementations share the existing [window lemma](../Windows.py), archived deterministic primality primitives, and the same input hints; neither requires network, third-party packages, PARI/WSL, or the discovery scripts. The external [FactorDB](https://factordb.com/) was used only to suggest candidate factors during discovery.

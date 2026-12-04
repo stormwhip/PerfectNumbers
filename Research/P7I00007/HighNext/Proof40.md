@@ -1,0 +1,24 @@
+# (7,18): exclusion of the full h=40 first fiber under N ≤ 10²⁴⁰⁰
+
+Reproduce with `python -I -S -B Research/P7I00007/HighNext/Verify40.py`. The [cold verifier](Verify40.py) checks the [case packet](Certificate40.json) with integer arithmetic and the repository's deterministic MR64/ECPP checker. Larger new prime labels without an ECPP chain use recursive Pocklington witnesses whose known factored part exceeds the square root of the candidate. The [negative tests](Negative40.py) bypass the packet digest to verify that six structural, arithmetic and primality corruptions are rejected.
+
+**Window premises.** Use the previously proved [exterior Euler windows](../Windows.py) for this exact first fiber: `X=7^18 P^40`, `P=4534166740403`, `D=419 σ(P^40)`, `gcd(X,D)=1`, `q∤XD` with Euler exponent one, and `q≡−1 mod P^30`, `q≥Q=2P^30−1`. These last two uniform conditions hold for all ten windows, including the capped final window. The verifier recalculates their enumeration rather than trusting a table. `D` divides `N` and the certified satellite `z=210745284901` has valuation exactly one in `D`. Since `z<Q`, its exact exponent `k` in `N` is even. For `k≥90`, `X·(D/z)·Q·z^k>B`, leaving exactly 44 values 2,4,…,88. No factorization of the 494-digit composite cofactor is assumed.
+
+**Fixing an exponent.** Put `x=X z^k`, `S=σ(z^k)`, `T=σ(x)=σ(7^18)σ(P^40)S`, `A=T/gcd(x,T)`. Exact rows are incompatible if some `v_p(T)>v_p(x)` for `p` in `{7,P,z}`, or if `19|T`. Also `15∤N`: since 3 and 5 would be ordinary here, multiplicativity gives `I(N)≥I(7^18)I(3²)I(5²)>2`. Thus `15|T` is a contradiction, and if `3|T` we additionally ban 5 (if `5|T`, ban 3). These contradictions alone settle `k=14,18,44,56,74`. Otherwise `A|N`, `gcd(x,A)=1`.
+
+**Conditional forest bound.** Each of the remaining 39 cases has roots dividing `A`. All forest labels are distinct certified odd primes `<Q`, not fixed rows, hence ordinary. Each nonroot has exactly one parent and does not divide `A`; reachability is checked. Define `E` to be what remains of `A` after removing *all* powers of its named roots. For a particular actual exponent `e` on vertex `p`, activate exactly the child labels dividing `s=σ(p^e)`. Their whole prime powers then divide `N`. Root exponent floors are the least even integer ≥`v_p(A)`, at least two; nonroot floors are two. If `s` contains a banned prime this exponent is impossible.
+
+Strip from `s` *all powers* of every prime dividing `x A ∏(forest labels)` by repeated gcd, calling the remainder `t`. It is safe to charge `t` if `q∤t`; otherwise charge 1. The sufficient Euler exclusion test used on any positive `w` is
+
+* `w<Q`, or
+* `Q·b>w`, with `b` the **least positive** residue of `−w mod P^30`.
+
+Indeed, if `q|w`, then `w/q≡−w mod P^30` and `q≥Q`, so `w≥Q b`. With `t_p` those retained cofactor charges, `∏t_p` divides the product of σ of the distinct realized ordinary prime powers, hence divides `σ(N)=2N`. It is odd, so it divides `N`, **even when different rows share the same unnamed prime**: the multiplicities add on the σ side. By construction it is coprime to the named powers, `x`, `E`, and `q`. This product multiplicity argument is essential; one does not naively multiply arbitrary divisors of `N`.
+
+Conditional prices minimize `p^e·t_p·∏child_price` over every even exponent at or above its floor. Children contribute only on their actual σ-divisibility. Stop only when `p^e` exceeds the best bound; cap at `B+1`. Disjoint ownership prevents any named power from being charged twice. With `M` the product of the root prices, the certified bound is `N ≥ x·M·L`. Here `L=QE` when the test above certifies `q∤S` (since `q∤D`, this implies `q∤E`); otherwise `L=max(E,Q)` safely counts their possibly overlapping parts. In particular only the original `D`, not the augmented forced part, is assumed automatically exterior.
+
+**Result.** Every one of the 39 case bounds exceeds `B=10^2400`. The smallest has `k=2`, `log10(lower)=2415.473618`. The `k=4` branch forces 5 and the 45-digit prime `394513130776728428884242654044016173895589801`; this bans 3 and eliminates that new prime's ordinarily cheapest exponent 2. All windows and the infinite exponent tail are accounted for. The bound is exact; decimals are display only.
+
+## Auxiliary multi-fiber results
+
+A standalone [common checker](Verify.py) checks simpler bank-grown [h28](F28.json), [h30](F30.json), [h36](F36.json), [h40](F40.json), and [h42](F42.json) pure/non-Euler net forests against their [primality book](Prime.json). Prior to applying the specialized h40 proof or other agents' exact splits, it excludes `h28:i15–18`, `h30:i18–19`, `h36:i25–26`, `h40:i30`, `h42:i32–33`. This partial result does not alone close the other first fibers. Discovery scripts, exploratory factor hints and intermediate ECPP chain exports are not required for the h40 acceptance.

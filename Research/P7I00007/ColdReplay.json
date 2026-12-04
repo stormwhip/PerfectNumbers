@@ -1,0 +1,10 @@
+{
+  "proofCommit": "5df0a8f0da63bbe27853a24f95ff5f6a7245de5f",
+  "environment": "Clean detached Git worktree, stock Python, no discovery directory, -I -S -B; subprocesses use unbounded integer-string conversion",
+  "command": "python -I -S -B -X int_max_str_digits=0 Research/P7I00007/Verify.py --jobs 6",
+  "exitCode": 0, "elapsedSeconds": 252.78, "cleanAfter": true,
+  "canonicalRootExponentsBeforeHistoricalExclusions": 37, "legacyRemainingKeys": [[7,18]],
+  "strictPivotExponentTail": 189, "arithmeticLive": 44, "historicalComplete": 32,
+  "newComplete": [2,4,6,12,22,28,30,36,40,42,46,58], "unresolved": [],
+  "shard": "P7_I00007", "closed": true
+}
