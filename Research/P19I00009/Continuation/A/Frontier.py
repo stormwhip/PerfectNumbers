@@ -29,7 +29,9 @@ def main():
     a.add_argument('--cold',action='store_true',help='cold-replay new D1 and anchor 22 proofs, not the default parent verifier')
     a.add_argument('--cold-x12-parent',action='store_true',help='also replay all original x12 sibling proofs')
     a.add_argument('--cold-x40-x42',action='store_true',help='also replay two historical proofs (no new closure)')
+    a.add_argument('--cold-x24',action='store_true',help='also bind, cold-replay and credit anchor-2 x24')
     a.add_argument('--cold-x26',action='store_true',help='also bind, cold-replay and credit x26')
+    a.add_argument('--cold-x36',action='store_true',help='also bind, cold-replay and credit anchor-2 x36')
     a.add_argument('--cold-anchor22-x10',action='store_true',help='also bind, cold-replay and credit (22,47,10)')
     a.add_argument('--cold-anchor22-x12',action='store_true',help='also bind, cold-replay and credit (22,47,12)')
     a.add_argument('--cold-anchor22-x4',action='store_true',help='also bind, cold-replay and credit (22,47,4)')
@@ -78,8 +80,33 @@ def main():
     assert [z['scope'] for z in interior]==[[2,6,22,47,h] for h in sorted(ANCHOR22)]
     assert all(not z['whole_triple_closed'] for z in interior)
     if opts.cold:assert cold(HERE/'Interior.py','--check')==interior
-    evidence={tuple(seeds['original_triple']),(2,719850697,26),(22,47,4),(22,47,6),(22,47,8),(22,47,10),(22,47,12)}
+    evidence={tuple(seeds['original_triple']),(2,719850697,24),(2,719850697,26),(2,719850697,36),
+              (22,47,4),(22,47,6),(22,47,8),(22,47,10),(22,47,12)}
     exclude={tuple(seeds['original_triple'])} if opts.cold and opts.cold_x12_parent else set()
+    if opts.cold_x24:
+        orig=[2,6,2,719850697,24];p=23280019128724694477380389391
+        q=1499871706587055654567639;r=2703064314151380546266527
+        def partition24(stem,cmd,scope,owner,live,rem):
+            z=frozen(HERE/f'{stem}SplitReceipt.json')
+            assert z['scope']==scope and z['owner']==owner and z['live']==live and z['open']==rem
+            assert set(z['results'])==set(map(str,live)) and all(v['closed']==(int(h) not in rem) for h,v in z['results'].items())
+            assert cold(HERE/cmd[0],*cmd[1:],'--check')==z
+        partition24('X24',['Scout.py','24'],orig,p,[2,6,8,10,12,16],[2,6])
+        six=frozen(HERE/'X24Carrier6ExactReceipt.json')
+        assert six['scope']==orig+[p,6] and six['ready'] and six['closed']
+        assert all(not (v['guarded'] or v['oversize'] or v['divisors']) for v in six['scans'])
+        assert cold(HERE/'Carrier.py','6','--exact-six','--check')==six
+        scope=orig+[p,2];path='X24Deep.py'
+        partition24('X24Deep',[path],scope,q,list(range(2,17,2)),[2,4])
+        for j,last in ((2,16),(4,14)):
+            stem=f'X24DeepSecond{j}';cmd=[path,'--second',str(j)];branch=scope+[q,j]
+            partition24(stem,cmd,branch,r,list(range(2,last+1,2)),[2,4])
+            for h in (2,4):
+                z=frozen(HERE/f'{stem}CRT{h}Receipt.json')
+                assert z['scope']==branch+[r,h] and z['closed'] and z['ready']
+                assert all(not (v['guarded'] or v['oversize'] or v['divisors']) for v in z['scans'])
+                assert cold(HERE/path,*cmd[1:],'--crt',str(h),'--check')==z
+        exclude.add((2,719850697,24))
     if opts.cold_x26:
         split26=frozen(HERE/'X26SplitReceipt.json'); last26=frozen(HERE/'X26LastReceipt.json')
         assert split26['scope']==[2,6,2,719850697,26] and split26['live']==[1,4,6,9,10] and split26['open']==[4]
@@ -89,6 +116,21 @@ def main():
         assert cold(HERE/'Scout.py','26','--check')==split26
         assert cold(HERE/'D2.py','--x26','--check')==last26
         exclude.add((2,719850697,26))
+    if opts.cold_x36:
+        orig=[2,6,2,719850697,36];p=4178633
+        parent=frozen(HERE/'X36SplitReceipt.json')
+        live=[1,2,4,5,6,8,9,10,12,13,14,16,17,18,20,21,22,24,25,26,28,29,30,32,33,34,36,37,38,40,41,42,44,45,46,48,49,50,52,53]
+        rem=[2,4,6,10,16]
+        assert parent['scope']==orig and parent['owner']==p and parent['live']==live and parent['open']==rem
+        assert set(parent['results'])==set(map(str,live))
+        assert all(v['closed']==(int(h) not in rem) for h,v in parent['results'].items())
+        assert cold(HERE/'Scout.py','36','--check')==parent
+        for h in rem:
+            z=frozen(HERE/f'X36CRT{h}Receipt.json')
+            assert z['scope']==orig+[p,h] and z['ready'] and z['closed']
+            assert all(not (v['guarded'] or v['oversize'] or v['divisors']) for v in z['scans'])
+            assert cold(HERE/'X36CRT.py',str(h),'--check')==z
+        exclude.add((2,719850697,36))
     if opts.cold_anchor22_x10:
         original=[2,6,22,47,10]
         path=HERE/'A22.py'
@@ -196,7 +238,8 @@ def main():
         exclude.add((22,47,4))
     assert exclude<=evidence<=OPEN
     receipt=dict(scope=[2,6],status='OPEN',cold_new=opts.cold,cold_parent_x12=opts.cold_x12_parent,cold_transfers=opts.cold_x40_x42,
-                 cold_x26=opts.cold_x26,cold_anchor22_x4=opts.cold_anchor22_x4,cold_anchor22_x6=opts.cold_anchor22_x6,
+                 cold_x24=opts.cold_x24,cold_x26=opts.cold_x26,cold_x36=opts.cold_x36,
+                 cold_anchor22_x4=opts.cold_anchor22_x4,cold_anchor22_x6=opts.cold_anchor22_x6,
                  cold_anchor22_x8=opts.cold_anchor22_x8,
                  cold_anchor22_x10=opts.cold_anchor22_x10,
                  cold_anchor22_x12=opts.cold_anchor22_x12,frozen_only_exclusions=sorted(evidence-exclude),

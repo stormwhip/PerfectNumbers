@@ -25,7 +25,7 @@ def crt(a,x,b,y):
     return a+x*((b-a)*pow(x,-1,y)%y)
 
 
-def mixed(h,rows,hints=(),*,lim=20000,windows=False,receivers=None):
+def mixed(h,rows,hints=(),*,lim=20000,windows=False,receivers=None,banned=(),lower=()):
     assert __debug__ and rows.items()>=scope(h).items() and all(prime(p) for p in rows)
     X,out,D=state(rows); cap=B//X
     eligible=tuple(p for p,e in rows.items() if p>cap.bit_length()+1 and VP(out,p)<e)
@@ -33,6 +33,10 @@ def mixed(h,rows,hints=(),*,lim=20000,windows=False,receivers=None):
     assert {T,S}<=set(targets) and len(targets)==len(set(targets))<=3
     own={p:VP(D,p) for p in set(factors(h))|set(hints)|set(O.primes(3000)) if D%p==0}
     assert all(prime(p) for p in own)
+    lower=dict(lower)
+    assert not set(banned)&(rows.keys()|own.keys()) and all(prime(p) for p in banned)
+    assert set(lower)<=set(own) and gcd(out,prod(banned))==1
+    ban=prod(banned)
     raw,nl,oc,bank,g=cost(rows,targets,own,details=True)
     assert set(oc)==set(own)
     G=tuple(tuple(p**j for j in range(a+1)) for p,a in zip(targets,g))
@@ -40,6 +44,7 @@ def mixed(h,rows,hints=(),*,lim=20000,windows=False,receivers=None):
     pg.sort(key=lambda a:a[1])
     assert len(pg)==prod(a+1 for a in g)
     E={}; named={}
+    growth={}
     ext=B//(X*D)
     for p,c in own.items():
         tab=[]
@@ -47,14 +52,23 @@ def mixed(h,rows,hints=(),*,lim=20000,windows=False,receivers=None):
             a=p**e; w=a//p**c
             if w>ext:break
             sig=SIG(p,e)
+            if e<lower.get(p,0) or gcd(sig,ban)>1:continue
             if any(VP(sig,r)+VP(out,r)>v for r,v in rows.items()):continue
             ex=tuple(VP(sig,r) for r in targets)
             H=prod(C[j] for C,j in zip(G,ex))
             z=strip(sig,rows.keys()|own.keys());z//=gcd(z,D)
             tab.append((w,ex,F(a,H*H),z))
-        assert tab and min(z[2] for z in tab)==oc[p]
+        assert tab  # unsupported if any ordinary comparator has empty domain
+        minimum=min(z[2] for z in tab)
+        assert minimum>=oc[p] and (banned or lower or minimum==oc[p])
+        growth[p]=minimum/oc[p]
+        oc[p]=minimum
         E[p]=min(z[0] for z in tab)
         named[p]=tab
+    # Keep the anonymous rebate overestimate. If named Euler is chosen,
+    # it can undo at most its own increase in the ordinary comparator.
+    raw*=prod(growth.values())
+    nl*=max([1,*growth.values()])
     J=prod(E.values()); carrier=parts(rows,own,D)
     # Most peeled blocks are recognized nonramified prime-index cyclotomics.
     # An unrecognized block uses modulus one, losing no feasible divisor.

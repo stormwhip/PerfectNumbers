@@ -35,16 +35,19 @@ def parity(z):
     return 1 if isqrt(z)**2==z else next((a for a in range(3,10001,2) if VP(z,a)%2),10001)
 
 
-def exact(h, extra=(), hints=()):
+def exact(h,extra=(),hints=(),*,banned=()):
     rows=scope(h)
     assert h%2==0 and not rows.keys()&dict(extra).keys() and len(dict(extra))==len(extra)
     rows.update(extra)
     loc=[[p,e] for p,e in rows.items()]
     assert all(prime(p) and e>0 for p,e in rows.items())
+    assert not set(banned)&rows.keys() and all(prime(p) for p in banned)
     data=state(rows)
     result=dict(scope=[18,h,*[x for row in extra for x in row]],rows=loc)
     if data is None:return result|dict(closed=True,reason='exact fixed state')
     X,out,D=data
+    ban=prod(banned)
+    if gcd(out,ban)>1:return result|dict(closed=True,reason='proved absent output prime')
     cap=B//X
     g,k=(rows[p]-VP(out,p) for p in (T,S)); assert min(T,S)>cap.bit_length()+1
     # Deterministically certify every small candidate only when it is compelled.
@@ -65,7 +68,7 @@ def exact(h, extra=(), hints=()):
             if v>ext:break
             if e%2 and (eu or p%4!=1 or e%4!=1):continue
             s=SIG(p,e)
-            if any(VP(s,q)+VP(out,q)>a for q,a in rows.items()):continue
+            if gcd(s,ban)>1 or any(VP(s,q)+VP(out,q)>a for q,a in rows.items()):continue
             i,u=VP(s,T),VP(s,S)
             a=F(w,T**(2*i)*S**(2*u))
             # Interior named q is covered by its full odd row (including e=1).
@@ -82,7 +85,7 @@ def exact(h, extra=(), hints=()):
     minima={p:min(o[4] for o in tab) for p,tab in opts.items()}
     mass={p:min(o[1] for o in tab) for p,tab in opts.items()}
     E=prod(mass.values()); Y=T**g*S**k
-    bank,nl,*_=losses(T,S,g,k,cap,tuple(sorted(rows.keys()|owners.keys())),eu)
+    bank,nl,*_=losses(T,S,g,k,cap,tuple(sorted(rows.keys()|owners.keys()|set(banned))),eu)
     raw=F(X*Y*Y*prod(minima.values()),bank)
     alt=max(1,nl,*(minima[p]/o[4] for p,tab in specials.items() for o in tab))
     # A necessary exact-height spectrum for each ordinary owner, taking the union
