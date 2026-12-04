@@ -6,13 +6,13 @@
   "canonical_bans": [19],
   "pivot": 4534166740403,
   "previous_open": [2,4,6,12,22,28,30,36,40,42,46,58],
-  "new_complete": [58],
-  "open": [2,4,6,12,22,28,30,36,40,42,46],
+  "new_complete": [12,46,58],
+  "open": [2,4,6,22,28,30,36,40,42],
   "key_closed": false,
   "shard_closed": false,
   "low_support_order": ["3 only", "5 only", "neither"],
-  "low_exact_complements": {"2":"Low/Certificate.json", "4":"Low/Certificate.json", "6":"Low/Prefix.json", "12":"Low/Prefix.json"},
+  "low_exact_complements": {"2":"Low/Certificate.json", "4":"Low/Certificate.json", "6":"Low/Prefix.json"},
   "high_euler_exponent": 1,
-  "high_i_inclusive": {"22":[11,21], "28":[17,27], "30":[19,29], "36":[26,35], "40":[31,39], "42":[33,41], "46":[39,45]},
-  "high_complements_are_intersections": {"22":["Transfer.json","H22"], "28":["Transfer.json"], "30":["Transfer.json"], "36":["Transfer.json"], "40":["Transfer.json"], "42":["Transfer.json"], "46":["Transfer.json","Joint/Cases46.json"]}
+  "high_i_inclusive": {"22":[11,21], "28":[17,27], "30":[19,29], "36":[26,35], "40":[31,39], "42":[33,41]},
+  "high_complements_are_intersections": {"22":["Transfer.json","H22"], "28":["Transfer.json"], "30":["Transfer.json"], "36":["Transfer.json"], "40":["Transfer.json"], "42":["Transfer.json"]}
 }

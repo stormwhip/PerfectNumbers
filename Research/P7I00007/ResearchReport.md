@@ -1,10 +1,10 @@
 # Canonical (7,18) / P7_I00007: partial research checkpoint
 
-**The full first fiber h=58 is excluded. The key and its singleton shard remain OPEN.** The first-axis complement is now **2, 4, 6, 12, 22, 28, 30, 36, 40, 42, 46**. This is an overlay, not a rewrite of the historical ledger or proof inputs.
+**Full first fibers h=12,46,58 are excluded. The key and its singleton shard remain OPEN.** The verified first-axis complement is **2, 4, 6, 22, 28, 30, 36, 40, 42**. At h=12 the [new exact tree](H12Next/Proof.md) covers all 142 previously retained triples. At h=46 the [three-root mixed input/output forest](H46Next/Proof.md) and its [standalone audit](H46Audit/Proof.md) cover all nine entering Euler windows. The tables below document the *earlier* partial cuts for those two fibers, superseded by their complete exclusions.
 
 ## Exactly what was fixed
 
-Main `36722a75b2e8566fa4fb1dd1658811d30315a7e8`, canonical order `(19,7,11,31,13,3,5,17)`, odd perfect N, `N ≤ 10^2400`, `7^18 || N` and `19∤N`. The [frontier](../../StudyDec02/Key11x6/OpenFrontier.json) maps this key to this one shard and back. At this baseline 3040 of 3072 shards were closed; **neither count changes**. The root has `σ(7^18)=419P`, `P=4534166740403`, both prime, and `h=v_P(N)` exact. [Historical replay](../Dec04Frontier2400/LowKeys/Replay.py) independently enumerates the arithmetic-live domain (44; first raw oversize exponent 189), replays 30 old forest exclusions plus h=8,66, and confirms the 12 initial survivors. This packet increases 32 complete exclusions to 33, not 33 closed shards.
+Main `36722a75b2e8566fa4fb1dd1658811d30315a7e8`, canonical order `(19,7,11,31,13,3,5,17)`, odd perfect N, `N ≤ 10^2400`, `7^18 || N` and `19∤N`. The [frontier](../../StudyDec02/Key11x6/OpenFrontier.json) maps this key to this one shard and back. At this baseline 3040 of 3072 shards were closed; **neither count changes**. The root has `σ(7^18)=419P`, `P=4534166740403`, both prime, and `h=v_P(N)` exact. [Historical replay](../Dec04Frontier2400/LowKeys/Replay.py) independently enumerates the arithmetic-live domain (44; first raw oversize exponent 189), replays 30 old forest exclusions plus h=8,66, and confirms the 12 initial survivors. This packet increases 32 complete first-fiber exclusions to 35, without any shard closure.
 
 ## Why h=58 closes
 

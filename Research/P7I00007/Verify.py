@@ -10,7 +10,8 @@ SCRIPTS=(R/'Dec04Frontier2400/LowKeys/Replay.py', H/'Windows.py', H/'CheckWindow
          H/'Leaves/Export.py', H/'Leaves/ReplayLeaves.py', H/'Leaves/TestLeaves.py',
          H/'CRT/Verify.py', H/'Lattice/Replay.py',H/'Forest/Replay.py',H/'Forest/Negative.py',
          H/'CheckForest.py', H/'Transfer.py', H/'CheckTransfer.py', H/'Low/Check.py',
-         H/'H22/Replay.py', H/'Check22.py', H/'Joint/Replay.py', H/'Joint/Cold38.py')
+         H/'H22/Replay.py', H/'Check22.py', H/'Joint/Replay.py', H/'Joint/Cold38.py', H/'H12Next/Check.py',
+         H/'H46Next/Verify.py', H/'H46Next/Cold.py', H/'H46Audit/Replay.py')
 
 
 def run(path,*args):
@@ -25,14 +26,14 @@ def main():
     frozen=json.loads((R/'FlashOvernight2400/Keys7low/718/Residual718.json').read_bytes())['open']
     ledger=json.loads((R.parent/'StudyDec02/Key11x6/OpenFrontier.json').read_bytes())
     assert ledger['KeyToShards']['7,18']==[residual['shard']] and ledger['ShardRemainders'][residual['shard']]==[residual['key']]
-    assert frozen==residual['previous_open'] and residual['new_complete']==[58]
-    assert sorted(set(frozen)-{58})==residual['open'] and not residual['key_closed'] and not residual['shard_closed']
+    proved=[12,46,58]
+    assert frozen==residual['previous_open'] and residual['new_complete']==proved
+    assert sorted(set(frozen)-set(proved))==residual['open'] and not residual['key_closed'] and not residual['shard_closed']
     w={k:r['windows'] for k,r in json.loads((H/'Transfer.json').read_bytes()).items()}
     w['22']={str(i):[1] for i in range(11,22)}  # asserted by both h=22 checkers
-    table=json.loads((H/'Joint/Cases46.json').read_bytes())['windows']
-    w['46']={str(r['i']):[1] for r in table if any(not k.startswith('closed') for _,k,_ in r['cases'])}
+    del w['46'] # Both complete-support h46 forest replays above cover these windows.
     assert residual['high_euler_exponent']==1 and set(w)==set(residual['high_i_inclusive'])
     for h,(lo,hi) in residual['high_i_inclusive'].items():assert w[h]=={str(i):[1] for i in range(lo,hi+1)}
-    print('VERIFIED first-axis subtraction:',frozen,'minus [58] =',residual['open'])
+    print('VERIFIED first-axis subtraction:',frozen,'minus',proved,'=',residual['open'])
 
 if __name__=='__main__':main()
