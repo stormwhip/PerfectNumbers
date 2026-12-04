@@ -20,6 +20,13 @@ def run(e=None):
     c,tail,axis=exponents(rows,R,auth=prime)
     print(json.dumps(dict(scope=[18,6,P,6,Q,1],owner=R,tail=tail,axis=axis)),flush=True,file=sys.stderr)
     if e is not None:assert e in axis; rows[R]=e
+    key=[18,6,P,6,Q,1,*(() if e is None else (R,e))]
+    return price(rows,hints,key,(T,S,P,R))
+
+
+def price(rows,hints,key,receivers):
+    assert __debug__ and sum(e%2 for e in rows.values())==1
+    Scope.O.owner_registry=lambda:prime
     X,Y,D=state(rows); named={p:VP(D,p) for p in set(hints)|set(M.O.primes(3000)) if D%p==0}
     assert all(prime(q) for q in named)
     U=D//prod(p**a for p,a in named.items())
@@ -29,9 +36,9 @@ def run(e=None):
     blocks=[gcd(U,sigma(q,k)) for q,k in rows.items()]
     base=B//(X*aa)
     cap=base//(D//max(blocks)) if prod(blocks)==U and all(gcd(a,b)==1 for i,a in enumerate(blocks) for b in blocks[:i]) else base
-    key=[18,6,P,6,Q,1,*(() if e is None else (R,e))]
     if X*D*aa>B:return dict(scope=key,closed=True,reason='parity mass')
-    ts=tuple(q for q in (T,S,P,R) if q in rows and rows[q]>VP(Y,q))
+    ts=tuple(q for q in receivers if q in rows and rows[q]>VP(Y,q))
+    assert {T,S}<=set(ts) and len(ts)==len(set(ts))
     old,small,high=M.ratio,M.small_rows,M.high
     def ratio(p,k,ts,gs,rs,out):
         if p not in named:

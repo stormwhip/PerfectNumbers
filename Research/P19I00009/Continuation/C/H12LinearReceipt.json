@@ -1,0 +1,96 @@
+{
+  "fibers": [
+    {
+      "scope": [
+        18,
+        12,
+        61098401334555443,
+        10
+      ],
+      "targets": [
+        243270318891483838103593381595151809701,
+        42409,
+        61098401334555443
+      ],
+      "raw_floor": 2770,
+      "support": {
+        "absent_bases": []
+      },
+      "interior": [
+        {
+          "index": 19,
+          "interior_boxes": 0
+        },
+        {
+          "index": 11,
+          "interior_boxes": 0
+        }
+      ],
+      "exterior": [
+        {
+          "source": 0,
+          "coordinates": 0,
+          "paths": 0
+        },
+        {
+          "source": 1,
+          "coordinates": 203,
+          "paths": 2709
+        },
+        {
+          "source": 2,
+          "coordinates": 0,
+          "paths": 0
+        }
+      ],
+      "closed_interior": true,
+      "closed_exterior": false
+    },
+    {
+      "scope": [
+        18,
+        12,
+        61098401334555443,
+        12
+      ],
+      "targets": [
+        243270318891483838103593381595151809701,
+        42409,
+        61098401334555443
+      ],
+      "raw_floor": 2848,
+      "support": {
+        "absent_bases": []
+      },
+      "interior": [
+        {
+          "index": 19,
+          "interior_boxes": 0
+        },
+        {
+          "index": 13,
+          "interior_boxes": 0
+        }
+      ],
+      "exterior": [
+        {
+          "source": 0,
+          "coordinates": 0,
+          "paths": 0
+        },
+        {
+          "source": 1,
+          "coordinates": 0,
+          "paths": 0
+        },
+        {
+          "source": 2,
+          "coordinates": 0,
+          "paths": 0
+        }
+      ],
+      "closed_interior": true,
+      "closed_exterior": true
+    }
+  ]
+}

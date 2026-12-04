@@ -1,0 +1,46 @@
+{
+  "scope": [
+    18,
+    12,
+    61098401334555443,
+    2,
+    3733014645638406399319031775481693,
+    2
+  ],
+  "axis": [
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "tail": 21,
+  "cold_stages": [
+    {
+      "receipt": "H12TripleReceipt.json",
+      "sha256": "9272c3357c4fd707fe250aef7d2de748019bc9bced7c755db92c68c1869b3dc2"
+    },
+    {
+      "receipt": "H12TripleCarrierReceipt.json",
+      "sha256": "9011a870c89dc74b96b852098da7b86316115a84ae3fcb5d641850b5fd83e495"
+    }
+  ],
+  "remaining": [],
+  "closed": true,
+  "last_scope": [
+    18,
+    12,
+    61098401334555443,
+    2,
+    3733014645638406399319031775481693,
+    2,
+    5278557920477881940793835367257995583,
+    2
+  ],
+  "last_closed_roles": [
+    "other",
+    "exterior_named",
+    "interior",
+    "exterior_unnamed"
+  ]
+}

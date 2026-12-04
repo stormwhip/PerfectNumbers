@@ -34,11 +34,11 @@ def exponents(rows,p,bans=(),*,auth=prime):
 
 PRIMES=tuple(p for p in range(3,1000,2) if prime64(p))
 
-def support(rows,extra):
+def support(rows,extra,*,auth=prime):
     state0=state(rows)
     if not state0:return {'closed':True,'why':'state'}
     X,Y,D=state0
-    owned={p:VP(D,p) for p in sorted(set(PRIMES)|set(extra)) if D%p==0};assert all(prime(p) and p not in rows for p in owned)
+    owned={p:VP(D,p) for p in sorted(set(PRIMES)|set(extra)) if D%p==0};assert all(auth(p) and p not in rows for p in owned)
     eu=any(e%2 for e in rows.values()); cases=[None,*[p for p in owned if p%4==1 and not eu]]
     lower=Fraction(Y,X);bans=set();mins={}; caps={p:e-VP(Y,p) for p,e in rows.items()}
     while True:

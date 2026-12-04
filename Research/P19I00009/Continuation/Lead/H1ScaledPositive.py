@@ -25,8 +25,13 @@ if __name__=='__main__':
                 16:(True,2448),22:(True,2461),30:(True,2477),40:(True,2526),42:(True,2535),
                 46:(True,2555),48:(True,2567),52:(True,2584),58:(True,2614),60:(True,2625),
                 72:(True,2682),76:(True,2704),78:(True,2712),82:(True,2731),90:(True,2772)})}
-        assert __debug__ and a.three in checks and (a.cutoff,a.five_scale)==(1801,125)
-        tail,expected=checks[a.three]
+        assert __debug__ and a.three in checks
+        if (a.cutoff,a.five_scale)==(1801,4096):
+            assert a.three==30
+            tail,expected=1354,{6:(False,2377),12:(True,2432)}
+        else:
+            assert (a.cutoff,a.five_scale)==(1801,125)
+            tail,expected=checks[a.three]
         assert out['scope']==[18,1,a.three] and out['tail']==tail and len(out['axis'])==172 and a.five==list(expected)
         assert [(r['v5'],r['closed'],r['lower_floor']) for r in out['results']]==[(e,*s) for e,s in expected.items()]
     print(json.dumps(dict(out,five_scale=a.five_scale),sort_keys=True,separators=(',',':')),flush=True)
