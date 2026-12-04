@@ -1,5 +1,9 @@
 # PerfectNumbers 仓库目录与文件职责
 
+## PR #38 求解器研究与条件证书
+
+[研究索引与复验入口](../Research/OpenSourceSolverResearch/Readme.md) · [(3,12):B 五个有序子支的证明](../Research/OpenSourceSolverResearch/Closure/Readme.md) · [ProofTreeV23 证明契约](../Research/OpenSourceSolverResearch/ProofTreeV23/Proof.md) · [测试对照](../Research/OpenSourceSolverResearch/ProofTreeV23/Benchmark.md)。该成果不改变完整键和分片计数。
+
 ## $(7,18)$ 与分片 P7_I00007
 
 [完整证明与运行命令](../Research/P7I00007/Closure.md) · [原始除数分片到单键余集](../Research/P7I00007/H718Audit/Proof.md) · [Gemini 报告审计](../Research/P7I00007/ResearchReport.md) · [新账本](../Research/P7I00007/OpenFrontier.json)。
