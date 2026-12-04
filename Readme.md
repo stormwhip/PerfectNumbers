@@ -6,11 +6,11 @@
 
 **[查看证明进度与研究数据](https://stormwhip.github.io/PerfectNumbers/)**
 
-截至 2026 年 12 月 3 日，**3,040/3,072** 个规范分片已闭合，剩余 32 个分片、39 个精确键。最近闭合的是 $(11,6)$ 对应的 `P11_I00002`。[证明与复验](StudyDec02/Key11x6/Repair.md)
+截至 2026 年 12 月 4 日，**3,041/3,072** 个规范分片已闭合，剩余 31 个分片、38 个不同的精确键。最新闭合的是 `P7_I00007`：它最后的键 $(7,18)$ 的 44 个可能首赋值已全部排除。[逐纤维证明与离线复验](Research/P7I00007/Closure.md)
 
 ## 项目文档
 
 - [证明思路与验证范围](Documentation/Proof2400.md)
 - [当前研究状态与最新的条件证明](Documentation/CurrentStatus2400.md)
-- [开放分片与精确键账本](StudyDec02/Key11x6/OpenFrontier.json)
+- [开放分片与精确键账本](Research/P7I00007/OpenFrontier.json)
 - [仓库目录与验证入口](Documentation/RepositoryMap.md)

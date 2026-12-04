@@ -49,6 +49,15 @@
       "count": 1,
       "model": "Gemini 4 Neon",
       "reason": "Gemini supplied the 14 complementary first-fiber certificates. The repaired verifier replayed all 14."
+    },
+    {
+      "at_closure_of": "P7_I00007",
+      "record": "Research/P7I00007/OpenFrontier.json",
+      "field": "NewShards",
+      "epoch": "mainline",
+      "count": 1,
+      "model": "GPT-6.2 Astra",
+      "reason": "DeepSeek Harness assembled and verified all 12 complementary first-fiber proofs; Gemini supplied strategy and earlier historical evidence, not the final full-key proof."
     }
   ]
 }

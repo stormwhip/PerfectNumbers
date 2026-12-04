@@ -1,5 +1,9 @@
 # PerfectNumbers 仓库目录与文件职责
 
+## $(7,18)$ 与分片 P7_I00007
+
+[完整证明与运行命令](../Research/P7I00007/Closure.md) · [原始除数分片到单键余集](../Research/P7I00007/H718Audit/Proof.md) · [Gemini 报告审计](../Research/P7I00007/ResearchReport.md) · [新账本](../Research/P7I00007/OpenFrontier.json)。
+
 ## PR #34 条件证明与复验
 
 [最终剩余域](../Research/Dec04Frontier2400/PairedSnapshot.md) · [独立审计](../Research/Dec04Frontier2400/PairedAudit/Report.md) · [离线复验清单](../Research/Dec04Frontier2400/PairedAudit/Cold.md)。A 侧整数树和计价证书位于 `Root1930/`，B 侧区间和内位证书位于 `LinearWide/` 与 `Research/ExactPricing2400/LinearPilot/`。[冻结文件名清单](../Records/Dec04FrontierLegacyPaths.txt)保留验证器引用的精确路径。
