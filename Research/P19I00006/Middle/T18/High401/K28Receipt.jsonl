@@ -1,0 +1,8 @@
+{"t": 18, "f": 22, "e": 4, "h": 1, "k": 28, "prime": 401, "j": 2, "sha256": "299751963901e76b74a2d9cbea212fbccc1cacbb8f8d8263dbfe0ad2d130aaf9", "status": "PROVED"}
+{"t": 18, "f": 22, "e": 4, "h": 1, "k": 28, "prime": 401, "j": 4, "sha256": "422eb57f1b0f4a49790e3777305dfde546456dacf0b2ccc22e414fdbb1918eef", "status": "PROVED"}
+{"t": 18, "f": 22, "e": 4, "h": 1, "k": 28, "prime": 401, "j": 6, "sha256": "1145aba4cc7e7d3335a2015bace89d9a731dbd2c5453fc15f2e337dea416e4f3", "status": "PROVED"}
+{"t": 18, "f": 22, "e": 4, "h": 1, "k": 28, "prime": 401, "j": 10, "sha256": "082c31be36bcb2f96a5dce0483750e44ed484cd6a29698460bfab2c8fc6b0186", "status": "PROVED"}
+{"t": 18, "f": 22, "e": 4, "h": 1, "k": 28, "prime": 401, "j": 12, "sha256": "e8e4b064f52ee541ccfa10f512cb883c223a651f9e626ba0e831e56b70642faa", "status": "PROVED"}
+{"t": 18, "f": 22, "e": 4, "h": 1, "k": 28, "prime": 401, "j": 22, "sha256": "954df93906c203c7433804ff8866b0664a7310dc928451b59279da5954c26c07", "status": "PROVED"}
+{"t": 18, "f": 22, "e": 4, "h": 1, "k": 28, "prime": 401, "j": 96, "sha256": "e4fc40d39501e421954abd6330ba9ee037bf51f96427a338274e5e7dcb6c6fbd", "status": "PROVED"}
+{"t": 18, "f": 22, "e": 4, "h": 1, "k": 28, "prime": 401, "strict_raw_tail": 212, "screen_sha256": "7d2a489965dc85ef3827d3519ad2423b816ace0e6595dd5b43c75f8db0de3a7e", "screen_remaining": [2, 4, 6, 10, 12, 22, 96], "closed_exact": [2, 4, 6, 10, 12, 22, 96], "remaining": [], "status": "PROVED", "whole_k": true}

@@ -1,0 +1,123 @@
+{
+  "key": [
+    19,
+    18
+  ],
+  "shard": "P19_I00006",
+  "key_status": "PROVED",
+  "shard_status": "PROVED",
+  "bound_decimal_exponent": 2400,
+  "historical_covered": [
+    14,
+    21,
+    29,
+    32,
+    34,
+    41,
+    44,
+    45,
+    46,
+    48,
+    49,
+    50
+  ],
+  "initial_open": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12,
+    13,
+    16,
+    17,
+    18,
+    20,
+    22,
+    24,
+    25,
+    26,
+    28,
+    30,
+    33,
+    36,
+    37,
+    38,
+    40,
+    42
+  ],
+  "packets": {
+    "small": {
+      "path": "Small/Replay.py",
+      "certified_t": [
+        2,
+        4,
+        5,
+        6,
+        8,
+        9
+      ],
+      "per_t": "--only"
+    },
+    "middle": {
+      "path": "Middle/Replay.py",
+      "certified_t": [
+        10,
+        13,
+        17,
+        20,
+        22,
+        24,
+        25,
+        26,
+        28
+      ],
+      "per_t": true
+    },
+    "large": {
+      "path": "Large/Replay.py",
+      "certified_t": [
+        30,
+        33,
+        36,
+        37,
+        38,
+        40,
+        42
+      ],
+      "per_t": "--only"
+    },
+    "t12": {
+      "path": "Middle/T12Replay.py",
+      "certified_t": [
+        12
+      ],
+      "per_t": false
+    },
+    "t1": {
+      "path": "T1Only3/Replay.py",
+      "certified_t": [
+        1
+      ],
+      "per_t": false
+    },
+    "t16": {
+      "path": "Large/T16/Replay.py",
+      "certified_t": [
+        16
+      ],
+      "per_t": false
+    },
+    "t18": {
+      "path": "Middle/T18/Join.py",
+      "certified_t": [
+        18
+      ],
+      "per_t": false
+    }
+  },
+  "open": []
+}

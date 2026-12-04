@@ -1,0 +1,302 @@
+{
+  "1": {
+    "status": "OPEN",
+    "closed_leaves": 0,
+    "open_leaves": 443,
+    "operators": {
+      "road": 3,
+      "ban-abund": 4,
+      "open": 443
+    }
+  },
+  "2": {
+    "status": "OPEN",
+    "closed_leaves": 0,
+    "open_leaves": 439,
+    "operators": {
+      "road": 2,
+      "ban-abund": 9,
+      "open": 439
+    }
+  },
+  "4": {
+    "status": "OPEN",
+    "closed_leaves": 0,
+    "open_leaves": 446,
+    "operators": {
+      "ban-abund": 1,
+      "road": 3,
+      "open": 446
+    }
+  },
+  "5": {
+    "status": "OPEN",
+    "closed_leaves": 0,
+    "open_leaves": 443,
+    "operators": {
+      "ban-abund": 5,
+      "road": 2,
+      "open": 443
+    }
+  },
+  "6": {
+    "status": "OPEN",
+    "closed_leaves": 0,
+    "open_leaves": 446,
+    "operators": {
+      "road": 3,
+      "ban-abund": 1,
+      "open": 446
+    }
+  },
+  "8": {
+    "status": "OPEN",
+    "closed_leaves": 0,
+    "open_leaves": 439,
+    "operators": {
+      "road": 2,
+      "ban-abund": 9,
+      "open": 439
+    }
+  },
+  "9": {
+    "status": "OPEN",
+    "closed_leaves": 0,
+    "open_leaves": 446,
+    "operators": {
+      "ban-abund": 1,
+      "road": 3,
+      "open": 446
+    }
+  },
+  "10": {
+    "status": "OPEN",
+    "closed_leaves": 0,
+    "open_leaves": 442,
+    "operators": {
+      "road": 3,
+      "ban-abund": 5,
+      "open": 442
+    }
+  },
+  "12": {
+    "status": "OPEN",
+    "closed_leaves": 0,
+    "open_leaves": 444,
+    "operators": {
+      "road": 3,
+      "ban-abund": 3,
+      "open": 444
+    }
+  },
+  "13": {
+    "status": "OPEN",
+    "closed_leaves": 0,
+    "open_leaves": 446,
+    "operators": {
+      "road": 3,
+      "ban-abund": 1,
+      "open": 446
+    }
+  },
+  "16": {
+    "status": "OPEN",
+    "closed_leaves": 0,
+    "open_leaves": 445,
+    "operators": {
+      "road": 3,
+      "ban-abund": 2,
+      "open": 445
+    }
+  },
+  "17": {
+    "status": "OPEN",
+    "closed_leaves": 0,
+    "open_leaves": 442,
+    "operators": {
+      "ban-abund": 6,
+      "road": 2,
+      "open": 442
+    }
+  },
+  "18": {
+    "status": "OPEN",
+    "closed_leaves": 0,
+    "open_leaves": 445,
+    "operators": {
+      "road": 3,
+      "ban-abund": 2,
+      "open": 445
+    }
+  },
+  "20": {
+    "status": "OPEN",
+    "closed_leaves": 0,
+    "open_leaves": 1,
+    "operators": {
+      "ban-abund": 4,
+      "open": 1
+    }
+  },
+  "22": {
+    "status": "OPEN",
+    "closed_leaves": 0,
+    "open_leaves": 443,
+    "operators": {
+      "road": 4,
+      "ban-abund": 3,
+      "open": 443
+    }
+  },
+  "24": {
+    "status": "OPEN",
+    "closed_leaves": 201,
+    "open_leaves": 244,
+    "operators": {
+      "ban-abund": 2,
+      "road": 1,
+      "split": 2,
+      "conflict": 64,
+      "open": 244,
+      "forest": 2,
+      "blocks": 2,
+      "size": 132,
+      "price": 1
+    }
+  },
+  "25": {
+    "status": "OPEN",
+    "closed_leaves": 0,
+    "open_leaves": 441,
+    "operators": {
+      "road": 4,
+      "ban-abund": 5,
+      "open": 441
+    }
+  },
+  "26": {
+    "status": "OPEN",
+    "closed_leaves": 0,
+    "open_leaves": 441,
+    "operators": {
+      "ban-abund": 6,
+      "road": 3,
+      "open": 441
+    }
+  },
+  "28": {
+    "status": "OPEN",
+    "closed_leaves": 165,
+    "open_leaves": 255,
+    "operators": {
+      "road": 2,
+      "ban-abund": 27,
+      "split": 1,
+      "open": 255,
+      "conflict": 102,
+      "minover": 2,
+      "price": 2,
+      "size": 59
+    }
+  },
+  "30": {
+    "status": "OPEN",
+    "closed_leaves": 63,
+    "open_leaves": 380,
+    "operators": {
+      "road": 4,
+      "split": 1,
+      "ban-abund": 2,
+      "open": 380,
+      "forest": 1,
+      "price": 1,
+      "size": 61
+    }
+  },
+  "33": {
+    "status": "OPEN",
+    "closed_leaves": 0,
+    "open_leaves": 442,
+    "operators": {
+      "road": 4,
+      "ban-abund": 4,
+      "open": 442
+    }
+  },
+  "36": {
+    "status": "OPEN",
+    "closed_leaves": 0,
+    "open_leaves": 439,
+    "operators": {
+      "road": 4,
+      "ban-abund": 7,
+      "open": 439
+    }
+  },
+  "37": {
+    "status": "OPEN",
+    "closed_leaves": 173,
+    "open_leaves": 265,
+    "operators": {
+      "road": 2,
+      "split": 2,
+      "ban-abund": 8,
+      "open": 265,
+      "conflict": 42,
+      "price": 1,
+      "blocks": 3,
+      "size": 126,
+      "forest": 1
+    }
+  },
+  "38": {
+    "status": "OPEN",
+    "closed_leaves": 159,
+    "open_leaves": 240,
+    "operators": {
+      "ban-abund": 48,
+      "road": 1,
+      "open": 240,
+      "split": 2,
+      "conflict": 55,
+      "minover": 1,
+      "forest": 3,
+      "price": 4,
+      "size": 96
+    }
+  },
+  "40": {
+    "status": "OPEN",
+    "closed_leaves": 197,
+    "open_leaves": 227,
+    "operators": {
+      "road": 2,
+      "ban-abund": 21,
+      "split": 3,
+      "conflict": 73,
+      "open": 227,
+      "price": 5,
+      "size": 115,
+      "blocks": 1,
+      "minover": 2,
+      "forest": 1
+    }
+  },
+  "42": {
+    "status": "OPEN",
+    "closed_leaves": 219,
+    "open_leaves": 198,
+    "operators": {
+      "road": 2,
+      "ban-abund": 26,
+      "split": 5,
+      "open": 198,
+      "conflict": 80,
+      "minover": 7,
+      "forest": 2,
+      "size": 122,
+      "price": 3,
+      "blocks": 5
+    }
+  }
+}
