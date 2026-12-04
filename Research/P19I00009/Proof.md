@@ -83,7 +83,9 @@ The [following scoped cover](Continuation/NarrowAgain.py) narrows the remaining 
 
 A [further binding](Continuation/CutAgain.py) closes [(12,24)](Continuation/B/Close24.md): the mandatory primary has only exponents 2, 4, 6, and the square forces a 145-digit prime that itself can only have exponent 2. This binding also removes 12 exact five-exponents in the fixed-Euler `(18,1),v3=18` scope, not the whole cell.
 
-The continuation from the 46-cell historical complement now excludes **22** whole cells and **11** of its 17 original h6 triples. The [exact local frontier](LocalFrontier.json) retains **24** second cells (`1/18/5`) and **6** original triples. The official ledger is unchanged.
+[FollowOn](Continuation/FollowOn.py) closes the entire [(18,16) cell](Continuation/C/H16Whole.py) by binding the successive compulsory-owner axes. It also narrows [(12,34)](Continuation/B/H34QuarticWhole.py) to the square of the next forced owner and refines [(12,16)](Continuation/F/H16SixQuadratic.py) and [(12,18)](Continuation/F/H18Q4Quadratic.py) by exact linear cofactor counts on the last wide free-emitter progressions of those subbranches.
+
+The continuation from the 46-cell historical complement now excludes **23** whole cells and **11** of its 17 original h6 triples. The [exact local frontier](LocalFrontier.json) retains **23** second cells (`1/18/4`) and **6** original triples. The official ledger is unchanged.
 
 ## Offline verification
 

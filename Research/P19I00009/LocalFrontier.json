@@ -43,6 +43,37 @@
   ],
   "official_source": "Research/P19I00006/OpenFrontier.json",
   "refined_cells": {
+    "12,16": {
+      "closed_paths": [
+        [
+          6
+        ]
+      ],
+      "coordinate": "forced_owner_path",
+      "open_paths": [
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4
+        ]
+      ],
+      "owners": [
+        "1424481794728630105583549126585295755595857197522049042671",
+        "2693336257469374652293371125512185900910138528129298310939102405235899841",
+        "1649538185421798288009894232979164334804118693205399319038979119831"
+      ],
+      "proofs": [
+        "Continuation/F/H16Partial.py",
+        "Continuation/F/H16SixQuadratic.py"
+      ]
+    },
     "12,18": {
       "closed": [
         8,
@@ -56,6 +87,24 @@
         6
       ],
       "owner": "67561226583057180995879464133960209712168459381527",
+      "owner=2": {
+        "closed": [
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "coordinate": "forced_owner_exponent",
+        "open": [
+          2
+        ],
+        "owner": "170016937907823465719610468590854349685011964511",
+        "proofs": [
+          "Continuation/F/H18NestedUpper.py",
+          "Continuation/F/H18Q4Quadratic.py"
+        ]
+      },
       "proof": "Continuation/F/H18Upper.py"
     },
     "12,22": {
@@ -171,6 +220,7 @@
       "owner=2": {
         "closed": [
           1,
+          4,
           5,
           6,
           8,
@@ -197,11 +247,13 @@
         ],
         "coordinate": "forced_owner_exponent",
         "open": [
-          2,
-          4
+          2
         ],
         "owner": "854308671269",
-        "proof": "Continuation/B/H34Square.py"
+        "proofs": [
+          "Continuation/B/H34Square.py",
+          "Continuation/B/H34QuarticWhole.py"
+        ]
       },
       "proof": "Continuation/B/H34Upper.py"
     },
@@ -694,238 +746,6 @@
         ],
         "tail": 1370
       }
-    },
-    "18,16": {
-      "coordinate": "forced_owner_exponent",
-      "open": [
-        2
-      ],
-      "owner": "899012007566468807002789285468572920085125513",
-      "owner=2": {
-        "closed": [
-          1,
-          4,
-          5,
-          6,
-          8,
-          9,
-          10,
-          12,
-          13,
-          14,
-          16,
-          17,
-          18,
-          20,
-          21,
-          22,
-          24,
-          25,
-          26,
-          28,
-          29,
-          30,
-          32,
-          33,
-          34,
-          36,
-          37,
-          38,
-          40,
-          41,
-          42,
-          44,
-          45,
-          46,
-          48,
-          49,
-          50,
-          52,
-          53,
-          54,
-          56,
-          57,
-          58,
-          60,
-          61,
-          62,
-          64,
-          65,
-          66,
-          68,
-          69,
-          70,
-          72,
-          73,
-          74,
-          76,
-          77,
-          78,
-          80,
-          81,
-          82
-        ],
-        "coordinate": "forced_owner_exponent",
-        "open": [
-          2
-        ],
-        "owner": "17569",
-        "owner=2": {
-          "closed": [
-            4,
-            6,
-            8,
-            10,
-            12,
-            14,
-            16,
-            18,
-            20,
-            22,
-            24,
-            26,
-            28,
-            30,
-            32,
-            34,
-            36,
-            38,
-            40,
-            42,
-            44,
-            46,
-            48,
-            50,
-            52,
-            54,
-            56,
-            58,
-            60,
-            62,
-            64,
-            66,
-            68,
-            70,
-            72,
-            74
-          ],
-          "coordinate": "forced_owner_exponent",
-          "open": [
-            2
-          ],
-          "owner": "38011",
-          "owner=2": {
-            "closed": [
-              1,
-              4,
-              5,
-              9,
-              13,
-              14,
-              17,
-              21,
-              24,
-              25,
-              28,
-              29,
-              30,
-              32,
-              33,
-              34,
-              37,
-              38,
-              41,
-              44,
-              45,
-              46,
-              49,
-              50,
-              52,
-              53,
-              54,
-              56,
-              57,
-              58,
-              60,
-              61,
-              62,
-              64,
-              65,
-              66,
-              68,
-              69,
-              70,
-              72,
-              73,
-              74,
-              76,
-              77,
-              78,
-              80,
-              81,
-              82,
-              84,
-              85,
-              86,
-              88,
-              89,
-              90,
-              92,
-              93,
-              94,
-              96,
-              97,
-              98,
-              100,
-              101,
-              102,
-              104,
-              105,
-              106,
-              108,
-              109
-            ],
-            "coordinate": "forced_owner_exponent",
-            "open": [
-              2,
-              6,
-              8,
-              10,
-              12,
-              16,
-              18,
-              20,
-              22,
-              26,
-              36,
-              40,
-              42,
-              48
-            ],
-            "owner": "1321",
-            "proof": "Continuation/C/H16Child2Fourth.py"
-          },
-          "proof": "Continuation/C/H16Child2Compose.py"
-        },
-        "proofs": [
-          "Continuation/C/H16Child.py",
-          "Continuation/C/H16ChildSupport.py",
-          "Continuation/C/H16Twenty.py",
-          "Continuation/C/H16HighChild.py",
-          "Continuation/C/H16MediumChild.py",
-          "Continuation/C/H16LargeChild.py",
-          "Continuation/C/H16MoreCarrier.py",
-          "Continuation/C/H16Extra.py",
-          "Continuation/C/H16Extra.py",
-          "Continuation/C/H16PostCompose.py",
-          "Continuation/C/H16PostLowCompose.py"
-        ],
-        "tail": 167
-      },
-      "proofs": [
-        "Continuation/C/H1416.py",
-        "Continuation/C/H16Euler.py"
-      ]
     },
     "18,2": {
       "closed": [
@@ -1676,8 +1496,7 @@
       1,
       2,
       4,
-      6,
-      16
+      6
     ],
     "2": [
       6

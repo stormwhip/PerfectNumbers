@@ -1,0 +1,67 @@
+{
+  "scope": [
+    18,
+    16
+  ],
+  "exact_fixed_rows": [
+    [
+      19,
+      30
+    ],
+    [
+      243270318891483838103593381595151809701,
+      18
+    ],
+    [
+      42409,
+      16
+    ]
+  ],
+  "closed_cells": [
+    [
+      18,
+      16
+    ]
+  ],
+  "primary": {
+    "owner": "899012007566468807002789285468572920085125513",
+    "axis": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      8,
+      9
+    ],
+    "tail": 20,
+    "remaining": []
+  },
+  "stages": [
+    {
+      "receipt": "H1416Receipt.json",
+      "sha256": "7630265b80a60ec33c11dd1d168a486f903639a07dc15e2c8dacfa4256381726"
+    },
+    {
+      "receipt": "H16EulerReceipt.json",
+      "sha256": "496c37a63d42c8b2b89772b1f88c59f014044a0d1fc6e0d03a3504bd54dcbe32"
+    },
+    {
+      "receipt": "H16PostLowComposeReceipt.json",
+      "sha256": "f43bd3beaf38743827e72a7d1f8b3301065a264206ee554bc46ba5a0dc8a5c2e"
+    },
+    {
+      "receipt": "H16Child2ComposeReceipt.json",
+      "sha256": "970ee22c91f49615be71ed1115b81a6ff0da7e1b42adb8b22982fe9c967e0019"
+    },
+    {
+      "receipt": "H16DeepComposeReceipt.json",
+      "sha256": "5f7f05538913acf42c4a8ccd54259f7660df1806269e1dc866fc7b1ce0ebda6d"
+    },
+    {
+      "receipt": "H16Child2Fifth2HighWholeReceipt.json",
+      "sha256": "2540365405299ecda9162a566c331a3fe3852c897f4f3b6c8204ce6f74c740e8"
+    }
+  ],
+  "closed": true
+}
