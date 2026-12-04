@@ -239,22 +239,14 @@ def build(ref):
     require(set(ratings) <= set(catalog), 'Difficulty reviews contain an unknown shard')
     def difficulty(shard):
         # Intervals represent unassessed ratings, never default unknowns to zero.
-        k = len(remainder.get(shard, []))
+        if shard not in remainder:
+            return None
+        k = len(remainder[shard])
         dimensions = {name: [0, 10] for name in ('B', 'M', 'G', 'E')}
         source = None
         status = 'unassessed'
-        if initial_result[shard] in ('BASE_SIZE', 'BASE_FORBIDDEN') and shard not in remainder:
-            dimensions = {name: [0, 0] for name in dimensions}
-            source = permalink(tip['sha'], CENSUS)
-            status = 'direct_size' if initial_result[shard] == 'BASE_SIZE' else 'direct_forbidden'
-        elif initial_result[shard] == 'VALUATION' and shard not in remainder:
-            require(int(census_rows[shard]['floor_log10_bound']) >= 2400,
-                    f'Uncertified size bound for {shard}')
-            dimensions['G'] = [0, 0]
-            source = permalink(tip['sha'], CENSUS)
-            status = 'partial_size'
         review = ratings.get(shard)
-        if review and review.get('keys') == [e for _, e in remainder.get(shard, [])]:
+        if review and review.get('keys') == [e for _, e in remainder[shard]]:
             require(review.get('reviewer') and review.get('evidence') and
                     all(review.get('reasons', {}).get(name) for name in dimensions),
                     f'Missing rating provenance for {shard}')
@@ -264,13 +256,16 @@ def build(ref):
                 dimensions[name] = [value, value]
             source = review['evidence']
             require(source.startswith(GITHUB + '/'), f'Unexpected rating evidence URL for {shard}')
+            require(all(url.startswith(GITHUB + '/') for url in review.get('additionalEvidence', [])),
+                    f'Unexpected additional evidence for {shard}')
             status = 'reviewed'
         weights = {'B': 3, 'M': 2.5, 'G': 2, 'E': 1.5}
         key_term = min(10, 2 * k)
-        lo = sum(weights[name] * bounds[0] for name, bounds in dimensions.items()) + key_term
-        hi = sum(weights[name] * bounds[1] for name, bounds in dimensions.items()) + key_term
+        lo = round(sum(weights[name] * bounds[0] for name, bounds in dimensions.items()) + key_term, 1)
+        hi = round(sum(weights[name] * bounds[1] for name, bounds in dimensions.items()) + key_term, 1)
         return dict(low=lo, high=hi, dimensions=dimensions, keys=k, keyTerm=key_term,
                     status=status, evidence=source, category=initial_result[shard],
+                    additionalEvidence=review.get('additionalEvidence', []) if status == 'reviewed' else [],
                     reviewer=review['reviewer'] if status == 'reviewed' else None,
                     reasons=review['reasons'] if status == 'reviewed' else None)
 
