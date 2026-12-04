@@ -77,6 +77,8 @@ The [next exact binding](Continuation/FurtherClosures.py) closes [(12,52)](Conti
 
 The [additional exact binding](Continuation/FinalNarrow.py) closes [(12,36)](Continuation/B/Close36.md) through a two-height compulsory owner, and [(12,38)](Continuation/B/Close38.md) through the complete cover of 22 historical rows. Other checked cuts narrow the compulsory-owner axes of `(12,42)`, `(12,48)`, `(18,6)`, and `(18,16)`; they also narrow the fixed-Euler `v3=18` case of `(18,1)` and descendants of the original h6 triples at heights 4 and 30. None of those scoped cuts excludes an original h6 triple or another whole secondary cell.
 
+The [following scoped cover](Continuation/NarrowAgain.py) narrows the remaining branches of `(12,22)`, `(12,26)`, `(12,28)`, `(12,32)`, `(12,34)`, `(12,42)`, `(12,48)`, `(18,1)`, `(18,6)`, and `(18,16)`. In particular, within `(18,6)` it exhausts the primary square and seven other exact primary exponents; within `(18,16)` the surviving path proceeds to a 14-height axis at the compulsory prime 1321. Under `(2,6)`, the original triples with heights 4 and 30 are narrowed, not closed.
+
 The continuation from the 46-cell historical complement now excludes **20** whole cells and **10** of its 17 original h6 triples. The [exact local frontier](LocalFrontier.json) retains **26** second cells (`1/20/5`) and **7** original triples. The official ledger is unchanged.
 
 ## Offline verification
