@@ -28,5 +28,5 @@ if __name__=='__main__':
     if a.check:
         name='H6W6Receipt.json' if a.e==6 else 'H6W4OtherReceipt.json'
         assert (a.e==6 and not a.price and z['closed'] and z['support']['closed']) or (a.e==4 and a.price and not z['closed'])
-        assert z==json.loads((HERE/name).read_bytes())
+        assert json.loads(json.dumps(z))==json.loads((HERE/name).read_bytes())
     print(json.dumps(z,sort_keys=True))

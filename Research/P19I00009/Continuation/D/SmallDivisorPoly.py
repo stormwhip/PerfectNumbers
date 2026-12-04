@@ -20,11 +20,27 @@ def negative_remainder(a,b):
     return primitive(-v for v in a)
 
 
-def squarefree(a):
+def negative_remainder_integer(a,b):
+    # Each elimination is a positive rescaling of rational long division;
+    # primitive normalization also divides by a positive integer.
+    a=[x.numerator for x in a];b=tuple(x.numerator for x in b)
+    lead=b[-1];scale=abs(lead);sg=1 if lead>0 else -1
+    while a and len(a)>=len(b):
+        k=len(a)-len(b);c=a[-1]*sg
+        a=[scale*x for x in a]
+        for i,v in enumerate(b):a[i+k]-=c*v
+        while a and not a[-1]:a.pop()
+        if a:
+            z=gcd(*a)
+            if z!=1:a=[x//z for x in a]
+    return tuple(Fraction(-x) for x in a)
+
+
+def squarefree(a,rem=negative_remainder):
     p=primitive(map(Fraction,a));q=primitive(i*x for i,x in enumerate(p) if i)
     if not q:return p
     u,v=p,q
-    while v:u,v=v,negative_remainder(u,v)
+    while v:u,v=v,rem(u,v)
     if len(u)==1:return p
     a=list(p);c=[Fraction(0)]*(len(p)-len(u)+1)
     while a and len(a)>=len(u):
@@ -44,12 +60,13 @@ def sign_half(poly,a):
     return (y>0)-(y<0)
 
 
-def integer_roots(coeff,width):
+def integer_roots(coeff,width,*,fast=False):
     """Find every integer root 0..width, using a square-free Sturm chain."""
-    p=squarefree(coeff);assert p
+    rem=negative_remainder_integer if fast else negative_remainder
+    p=squarefree(coeff,rem);assert p
     if len(p)==1:return []
     s=[p,primitive(i*x for i,x in enumerate(p) if i)]
-    while (r:=negative_remainder(s[-2],s[-1])):s.append(r)
+    while (r:=rem(s[-2],s[-1])):s.append(r)
     def changes(a):
         # If a noninteger endpoint is itself a rational root, take the
         # right-hand sign of every chain term. Any such root is irrelevant.
@@ -73,7 +90,7 @@ def integer_roots(coeff,width):
     return out
 
 
-def divided_poly_certificate(f,m,Z,g,M,X):
+def divided_poly_certificate(f,m,Z,g,M,X,*,residue_screen=False):
     """Check f(y) multiple of d^m whenever d=g+My divides Z."""
     assert 1<=m<=6 and f and len(f)<=20 and any(f) and all(type(a) is int for a in f)
     assert sum(abs(a)*X**i for i,a in enumerate(f))<g**m
@@ -83,4 +100,16 @@ def divided_poly_certificate(f,m,Z,g,M,X):
         b=[-g*a[0],*(a[j-1]-g*a[j] for j in range(1,len(a))),a[-1]]
         a=b;a[0]+=v*M**i
     assert all((a[i] if i<len(a) else 0)%Z**(m-i)==0 for i in range(m))
-    return integer_roots(f,X)
+    if residue_screen:
+        # Empty root set modulo any modulus rules out integer roots. Use
+        # small primes only as a shortcut; fallback exact Sturm is unchanged.
+        for q in (2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73):
+            a=tuple(x%q for x in f)
+            if not any(_mod_zero(a,r,q) for r in range(q)):return []
+    return integer_roots(f,X,fast=residue_screen)
+
+
+def _mod_zero(a,r,q):
+    v=0
+    for x in reversed(a):v=(v*r+x)%q
+    return not v

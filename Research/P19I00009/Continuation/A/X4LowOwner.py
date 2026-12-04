@@ -71,7 +71,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('height',type=int);p.add_argument('nested',type=int,nargs='*');p.add_argument('--check',action='store_true');a=p.parse_args();z=run(a.height,a.nested)
     if a.check:
         if a.nested:
-            suffix={(12,(4,6,8,10)):'Upper',(4,(12,)):'H12',(4,(10,)):'H10',(4,(8,13,16,18,20,21,22,25,26)):'Upper',(8,(10,13,16,18,21,22,25,28,30,33)):'Upper',(4,(8,13,16,18,20,21,22,25,26)):'Upper',(8,(10,)):'H10',(8,(13,16,18,21,22,25,28,30,33)):'Upper'}[a.height,tuple(a.nested)]
+            suffix={(12,(4,6,8,10)):'Upper',(4,(12,)):'H12',(4,(10,)):'H10',(4,(8,13,16,18,20,21,22,25,26)):'Upper',(8,(10,13,16,18,21,22,25,28,30,33)):'Upper',(8,(12,)):'H12',(4,(8,13,16,18,20,21,22,25,26)):'Upper',(8,(10,)):'H10',(8,(13,16,18,21,22,25,28,30,33)):'Upper'}[a.height,tuple(a.nested)]
         else:suffix='Strong' if a.height==18 else ''
         assert z==json.loads(Path(__file__).with_name(f'X4LowOwner{a.height}{suffix}Receipt.json').read_bytes())
     print(json.dumps(z,sort_keys=True))

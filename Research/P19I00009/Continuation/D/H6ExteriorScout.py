@@ -58,7 +58,7 @@ def check(wide,p):
     return dict(boxes=len(wide),verified=verified,pending=pending,roots=roots,closed_exterior=not pending)
 
 
-def discover(wide,command,cap):
+def discover(wide,command,cap,*,dest=CERT):
     p=dict(sha=digest(wide),classes=[]);lines=[];keys=[]
     for i,w in enumerate(wide):
         side,ss=best(w);p['classes'].append([side,[None]*len(ss)])
@@ -85,7 +85,7 @@ def discover(wide,command,cap):
             while f and not f[-1]:f.pop()
             opts.append((sum(map(abs,col)),f))
         if opts:p['classes'][i][1][j]=[m,min(opts)[1]]
-    z=check(wide,p);CERT.write_bytes(gzip.compress((json.dumps(p,separators=(',',':'))+'\n').encode(),compresslevel=9,mtime=0));return z
+    z=check(wide,p);dest.write_bytes(gzip.compress((json.dumps(p,separators=(',',':'))+'\n').encode(),compresslevel=9,mtime=0));return z
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('mode',choices=('stats','discover','check'));ap.add_argument('--bands',type=int,default=2000);a=ap.parse_args()

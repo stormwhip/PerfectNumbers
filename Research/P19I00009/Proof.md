@@ -75,7 +75,9 @@ The [current continuation binder](Continuation/MidClosures.py) closes three more
 
 The [next exact binding](Continuation/FurtherClosures.py) closes [(12,52)](Continuation/B/Close52.md) through six compulsory-owner axes, [(18,10)](Continuation/C/H10Whole.py) through its ten primary heights, and [(18,12)](Continuation/C/H12Whole.py) through its thirteen primary heights. It also narrows `(12,48)` to one primary height and eight secondary heights, `(12,42)` to nine primary heights, and `v3=0` in `(18,1)` to ten mandatory-five heights with the [disjoint support-pair checks](Continuation/E/H1ZeroSupportPairs.md).
 
-The continuation from the 46-cell historical complement now excludes **18** whole cells and **10** of its 17 original h6 triples. The [exact local frontier](LocalFrontier.json) retains **28** second cells (`1/22/5`) and **7** original triples. The official ledger is unchanged.
+The [additional exact binding](Continuation/FinalNarrow.py) closes [(12,36)](Continuation/B/Close36.md) through a two-height compulsory owner, and [(12,38)](Continuation/B/Close38.md) through the complete cover of 22 historical rows. Other checked cuts narrow the compulsory-owner axes of `(12,42)`, `(12,48)`, `(18,6)`, and `(18,16)`; they also narrow the fixed-Euler `v3=18` case of `(18,1)` and descendants of the original h6 triples at heights 4 and 30. None of those scoped cuts excludes an original h6 triple or another whole secondary cell.
+
+The continuation from the 46-cell historical complement now excludes **20** whole cells and **10** of its 17 original h6 triples. The [exact local frontier](LocalFrontier.json) retains **26** second cells (`1/20/5`) and **7** original triples. The official ledger is unchanged.
 
 ## Offline verification
 
