@@ -1,0 +1,26 @@
+name: ProofTreeV23 pilot replay
+on:
+  pull_request:
+    paths:
+      - 'Research/OpenSourceSolverResearch/**'
+      - '.github/workflows/ProofTreeV23.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check arithmetic and archived certificate independently
+        run: |
+          python3 -I -S -B Research/OpenSourceSolverResearch/ProofTreeV23/TestIndependent.py
+          python3 -I -S -B Research/OpenSourceSolverResearch/ProofTreeV23/Check.py \
+            Research/OpenSourceSolverResearch/ProofTreeV23/RegressionQuery.json \
+            Research/OpenSourceSolverResearch/ProofTreeV23/RegressionProof.json
+      - name: Rebuild and verify the five ordered support subproofs
+        run: |
+          python3 -I -S -B Research/OpenSourceSolverResearch/Closure/EdgePilot.py
+          python3 -I -S -B Research/OpenSourceSolverResearch/Closure/Tests.py -v
