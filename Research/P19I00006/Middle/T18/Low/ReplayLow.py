@@ -105,8 +105,10 @@ def verify(f,g,e,*,sub3=None,high7=False,third=None):
     a=C.Forest(s,roots,edges,head).lower()[0]
     b=Small['independent_forest'](s,roots,edges)
     assert a>B and b>B
+    joined=dict(pivot=third[0],h=third[1]) if third is not None else {}
     print(json.dumps(dict(t=18,f=f,axis=g,e=e,edges=len(edges),bits=a.bit_length(),
-                          sha256=sha256(raw).hexdigest(),status='PROVED',whole_fiber=False)),flush=True)
+                          sha256=sha256(raw).hexdigest(),status='PROVED',whole_fiber=False,
+                          **joined)),flush=True)
 
 
 def main():
@@ -167,7 +169,8 @@ def low2_third(e,only):
     from Third2 import domain as third_domain,U
     p,live,tail=third_domain(e)
     covered=set()
-    proofs={int(fn.name.split('-')[-1].split('.')[0]) for fn in H.glob(f'T2-{e}-*.json.gz')}
+    proofs={int(fn.name.split('-')[-1].split('.')[0]) for fn in H.glob(f'T2-{e}-*.json.gz')
+            if len(fn.name.split('-'))==3}
     assert proofs<=set(live)
     if only is None:
         selected=sorted(proofs)
