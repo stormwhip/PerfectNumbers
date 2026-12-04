@@ -1,0 +1,32 @@
+{
+  "2": {
+    "residual_roots": 272,
+    "guard_hits": [],
+    "direct_positive": [],
+    "arithmetic_conflicts": []
+  },
+  "8": {
+    "residual_roots": 154,
+    "guard_hits": [],
+    "direct_positive": [],
+    "arithmetic_conflicts": []
+  },
+  "14": {
+    "residual_roots": 92,
+    "guard_hits": [],
+    "direct_positive": [],
+    "arithmetic_conflicts": []
+  },
+  "20": {
+    "residual_roots": 74,
+    "guard_hits": [],
+    "direct_positive": [],
+    "arithmetic_conflicts": []
+  },
+  "32": {
+    "residual_roots": 38,
+    "guard_hits": [],
+    "direct_positive": [],
+    "arithmetic_conflicts": []
+  }
+}

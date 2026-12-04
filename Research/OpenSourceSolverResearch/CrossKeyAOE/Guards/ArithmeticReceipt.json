@@ -1,0 +1,132 @@
+{
+  "keys": [
+    [
+      19,
+      2
+    ],
+    [
+      19,
+      8
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      19,
+      20
+    ],
+    [
+      19,
+      32
+    ]
+  ],
+  "emissions": {
+    "2": [
+      1,
+      1
+    ],
+    "8": [
+      2,
+      1
+    ],
+    "14": [
+      1,
+      1
+    ],
+    "20": [
+      1,
+      1
+    ],
+    "32": [
+      1,
+      1
+    ]
+  },
+  "baseline": "70447/45847",
+  "examples": [
+    "1268046/591185",
+    "3186372/1459865",
+    "53257932/24817705",
+    "176709818376/76145682481",
+    "27186125904/11956760059",
+    "9748491647076/4304470639073"
+  ],
+  "pivots": {
+    "common_bans": [
+      7,
+      11,
+      13,
+      19,
+      31
+    ],
+    "exact_pivot": 398581,
+    "records": {
+      "102": {
+        "block_digits": 572,
+        "block_mod_8": 3,
+        "block_sha256": "46413164309f4f53e8686a6d10cd9d8f7b19343ab0ce7b4c45c05780eb8e7901",
+        "common_divisor_digits": 1146,
+        "prefixes": {
+          "B2-102": {
+            "demands": {
+              "3": 5,
+              "1093": 1,
+              "398581": 101
+            },
+            "exact_mass_digits": 581,
+            "euler_fixed": false
+          },
+          "A": {
+            "demands": {
+              "3": 12,
+              "797161": 0,
+              "398581": 101
+            },
+            "exact_mass_digits": 583,
+            "euler_fixed": true
+          }
+        }
+      },
+      "108": {
+        "block_digits": 605,
+        "block_mod_8": 5,
+        "block_sha256": "a284fcd212d590d19ef8b729f1686cf6675fafcf9e79bac7c00931162d69e7d9",
+        "common_divisor_digits": 1213,
+        "prefixes": {
+          "B2-108": {
+            "demands": {
+              "3": 5,
+              "1093": 1,
+              "398581": 107
+            },
+            "exact_mass_digits": 614,
+            "euler_fixed": false
+          },
+          "B": {
+            "demands": {
+              "3": 12,
+              "797161": 0,
+              "398581": 107
+            },
+            "exact_mass_digits": 617,
+            "euler_fixed": true
+          }
+        }
+      }
+    }
+  },
+  "generated_projections": {
+    "assignments": 1280,
+    "per_guard": [
+      320,
+      160,
+      160,
+      40,
+      40,
+      40
+    ],
+    "guard_union": 455,
+    "direct_lower_bound_positive": 865
+  }
+}
