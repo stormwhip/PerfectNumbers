@@ -1,4 +1,4 @@
-"""Cold replay for the t16 exact v_R=2 exclusion."""
+"""Cold replay of the t16 first fiber, including exhaustive owned-forest splits."""
 import argparse
 import gzip,json,sys
 from fractions import Fraction
@@ -18,9 +18,12 @@ from Exhaustive import replay as independent_forest
 B=10**2400
 Q=109912203092239643840221
 R=5521838991802805552462341
+U=34948348049384845268749
+P=16476979
 
-def verify_branch(e):
-    path=HERE/f'ExactR{e}.json.gz'
+def verify_branch(e,ue=None):
+    satellite=U if e==1 else P
+    path=HERE/(f'ExactR{e}.json.gz' if ue is None else f'ExactR{e}{"U" if e==1 else "P"}{ue}.json.gz')
     raw=path.read_bytes()
     d=json.loads(gzip.decompress(raw))
     assert set(d)=={'ec','pock','roots','edges','head','bad'} and not set(d['ec'])&set(d['pock'])
@@ -40,6 +43,13 @@ def verify_branch(e):
             T*=p**e
         return (n-1)%T==0 and T*T>n
     rows=[(19,18),(Q,16),(R,e)]
+    if ue is not None:
+        assert e in (1,16) and ue>=2 and ue%2==0
+        if e==1:
+            assert (R+1)//2%satellite==0
+        else:
+            assert satellite%4==3 and C.sigma(Q,16)%satellite==0
+        rows.append((satellite,ue))
     assert all(prime(p) for p,e in rows) and C.sigma(19,18)==Q
     D0=C.sigma(Q,16)
     assert D0%R==0 and D0%R**2!=0
@@ -75,7 +85,10 @@ def verify_branch(e):
     else:
         two=independent_forest(SimpleNamespace(rows=s.rows,X=s.X,D=s.D,bad=s.bad),roots,edges)
     assert one>B and two>B
-    print(json.dumps({'t':16,'scope':{'exact_r_valuation':e,'r':R},'PROVED':True,'whole_fiber':False,
+    scope={'exact_r_valuation':e,'r':R}
+    if ue is not None:
+        scope.update({'exact_u_valuation':ue,'u':satellite} if e==1 else {'exact_p_valuation':ue,'p':satellite})
+    print(json.dumps({'t':16,'scope':scope,'PROVED':True,'whole_fiber':False,
                       'roots':len(roots),'edges':len(edges),'bans':bad,'compose_bits':one.bit_length(),
                       'sha256':sha256(raw).hexdigest(),'independent_gt_B':True}),flush=True)
 
@@ -84,7 +97,10 @@ def main():
     assert __debug__
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--only',type=int)
-    only=parser.parse_args().only
+    parser.add_argument('--satellite', type=int, help='one exact U/P child, requires --only 1/16')
+    args=parser.parse_args()
+    only=args.only
+    assert args.satellite is None or only in (1,16)
     D0=C.sigma(Q,16)
     X0=19**18*Q**16
     live=[]
@@ -97,7 +113,71 @@ def main():
                 live.append(e)
         e+=1
     assert live==[a for a in range(1,34) if a%2==0 or a%4==1]
-    closed=[]
+    if only in (None,1) and not (HERE/'ExactR1.json.gz').exists():
+        SX=Q*D0*(R+1)//2
+        XX=X0*R
+        assert SX%U==0 and SX%U**2!=0 and (R+1)//2%U==0
+        sat=[]
+        v=2
+        while XX*U**v<=B:
+            x=XX*U**v
+            s=SX*C.sigma(U,v)
+            if x*(s//gcd(s,x))<=B and all(s%p**(a+1)!=0 for p,a in ((19,18),(Q,16),(R,1),(U,v))):
+                sat.append(v)
+            v+=2
+        assert sat==list(range(2,37,2)) and v==88
+        z=[]
+        for a in sat:
+            if args.satellite not in (None,a):continue
+            if (HERE/f'ExactR1U{a}.json.gz').exists():
+                verify_branch(1,a)
+                z.append(a)
+        if args.satellite is not None:
+            assert z==[args.satellite]
+            return
+        print(json.dumps({'t':16,'exact_r_valuation':1,'closed_u_valuations':z,
+                          'residual_u_valuations':sorted(set(sat)-set(z))}),flush=True)
+        if z==sat:
+            if only==1:
+                print(json.dumps({'t':16,'exact_r_valuation':1,'PROVED':True,'whole_fiber':False}))
+                return
+            closed=[1]
+        else:
+            assert only!=1
+            closed=[]
+    else:
+        closed=[]
+    if only in (None,16) and not (HERE/'ExactR16.json.gz').exists():
+        SX=Q*D0*C.sigma(R,16)
+        XX=X0*R**16
+        assert D0%P==0 and SX%P**2!=0 and P%4==3 and prime64(P)
+        sat=[]
+        v=2
+        while XX*P**v<=B:
+            x=XX*P**v
+            s=SX*C.sigma(P,v)
+            if x*(s//gcd(s,x))<=B and all(s%p**(a+1)!=0 for p,a in ((19,18),(Q,16),(R,16),(P,v))):
+                sat.append(v)
+            v+=2
+        assert sat==list(range(2,61,2))
+        z=[]
+        for a in sat:
+            if args.satellite not in (None,a):continue
+            if (HERE/f'ExactR16P{a}.json.gz').exists():
+                verify_branch(16,a)
+                z.append(a)
+        if args.satellite is not None:
+            assert z==[args.satellite]
+            return
+        print(json.dumps({'t':16,'exact_r_valuation':16,'closed_p_valuations':z,
+                          'residual_p_valuations':sorted(set(sat)-set(z))}),flush=True)
+        if z==sat:
+            if only==16:
+                print(json.dumps({'t':16,'exact_r_valuation':16,'PROVED':True,'whole_fiber':False}))
+                return
+            closed.append(16)
+        else:
+            assert only!=16
     for a in live:
         if only not in (None,a):continue
         if (HERE/f'ExactR{a}.json.gz').exists():
@@ -106,7 +186,9 @@ def main():
     if only is not None:
         assert closed==[only]
     else:
-        print(json.dumps({'t':16,'first_naked_tail':e,'closed_r_valuations':closed,
-                          'residual_exact_r_valuations':[a for a in live if a not in closed]}))
+        residual=sorted(set(live)-set(closed))
+        print(json.dumps({'t':16,'PROVED':not residual,'whole_fiber':not residual,
+                          'first_naked_tail':e,'closed_r_valuations':sorted(closed),
+                          'residual_exact_r_valuations':residual}))
 
 if __name__=='__main__':main()

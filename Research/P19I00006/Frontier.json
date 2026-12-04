@@ -11,11 +11,11 @@
     "middle": {"path": "Middle/Replay.py", "certified_t": [10, 13, 17, 20, 22, 24, 25, 26, 28], "per_t": true},
     "large": {"path": "Large/Replay.py", "certified_t": [30, 33, 36, 37, 38, 40, 42], "per_t": "--only"},
     "t12": {"path": "Middle/T12Replay.py", "certified_t": [12], "per_t": false},
-    "t1": {"path": "T1Only3/Replay.py", "certified_t": [1], "per_t": false}
+    "t1": {"path": "T1Only3/Replay.py", "certified_t": [1], "per_t": false},
+    "t16": {"path": "Large/T16/Replay.py", "certified_t": [16], "per_t": false}
   },
   "partial_packets": [
-    {"t": 16, "path": "Large/T16/Replay.py"},
     {"t": 18, "path": "Middle/T18/Join.py"}
   ],
-  "open": [16, 18]
+  "open": [18]
 }
