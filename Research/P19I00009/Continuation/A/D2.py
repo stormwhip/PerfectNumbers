@@ -18,7 +18,7 @@ sys.path.insert(0,str(H/'G'))
 from X36Interior import crt,rectangle,square_count
 
 
-def geometry(B,rows,ar,targets,named,blocks):
+def geometry(B,rows,ar,targets,named,blocks,eligible=None):
     V.ROWS.clear();V.ROWS.update(rows);V.TARGETS=targets
     t=V.K.T; old,reg,small,high=t.ratio,t.O.owner_registry,t.small_rows,t.high
     X,D=ar.x,ar.d
@@ -29,7 +29,7 @@ def geometry(B,rows,ar,targets,named,blocks):
             if e<c or X*(D//p**c)*p**e>B:return None
         return V.K.admissible_ratio(p,e,ts,gs,rows,out)
     t.ratio,t.O.owner_registry=actual_ratio,registry
-    t.small_rows=lambda ts,gs,e,C:small_rows(t,ts,gs,e,min(C,other_cap))
+    t.small_rows=lambda ts,gs,e,C:small_rows(t,ts,gs,e,min(C,other_cap),eligible)
     t.high=lambda p,g,C,d,eu:high(p,g,min(C,other_cap),d,eu)
     try:
         data=t.cost(rows,targets,hints=tuple(named),details=True)

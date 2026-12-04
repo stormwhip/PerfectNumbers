@@ -7,7 +7,7 @@ from math import gcd,prod
 def inverse(m,n):return pow(m,-1,n)
 
 
-def small_rows(T,targets,gaps,e,cap):
+def small_rows(T,targets,gaps,e,cap,allow=None):
     hi=T.root(cap,e)
     if hi<3:return set()
     opts=[]
@@ -29,7 +29,7 @@ def small_rows(T,targets,gaps,e,cap):
         if i==len(opts):
             if x in seen or x<3 or not x%2 or x**e>=m*m:return
             seen.add(x)
-            if (gcd(x,wheel)==1 or x in small) and T.fermat(x):hits.add(x)
+            if (gcd(x,wheel)==1 or x in small) and (allow is None or allow(x,e)) and T.fermat(x):hits.add(x)
             return
         go(i+1,x,m)
         for n,rs in opts[i][1:]:

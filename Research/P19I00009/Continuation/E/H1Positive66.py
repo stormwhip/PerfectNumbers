@@ -44,7 +44,7 @@ def prime(q):
             and pow(a,q-1,q)==1 and all(gcd(pow(a,(q-1)//r,q)-1,q)==1 for r in factors))
 
 
-def run(h=66, es=None, extra_by_e=None):
+def run(h=66, es=None, extra_by_e=None, *, cutoff=1601, combine=None):
     assert __debug__
     if es is None:
         from H1Ordinary5 import run as five
@@ -58,8 +58,8 @@ def run(h=66, es=None, extra_by_e=None):
     assert all(prime(q) for q in FACTORS[h])
     bans=tuple(par['conditional_bans'])
     assert bans==(7,11,13,31,43)
-    B=P.B; CAP=P.CAP; L=1601; T=P.T
-    assert L**4<=T
+    B=P.B; CAP=P.CAP; L=cutoff; T=P.T
+    assert 1<L<=CAP and L**4<=T
     ps,rt=small_data()
     results=[]
     for e in es:
@@ -98,11 +98,13 @@ def run(h=66, es=None, extra_by_e=None):
                     zz=tuple(sigmod(n) for n in ms)
                     if all(zz) and all(sigmod(n) for n in bans):
                         v=(j,a,*(P.val(z,p) for z,p in zip(zz,gaps)))
-                        col.setdefault(v,norm(m,j,a))
+                        col.setdefault(v,m)
                 u+=2;m*=q*q
             columns.append(col)
         caps=(J,A,*gaps.values())
-        dp={(0,)*len(caps):Fraction(1)}
+        # At a fixed vector every common denominator is identical, so
+        # compare exact positive integers in each state; normalize once.
+        dp={(0,)*len(caps):1}
         for col in columns:
             nex={}
             for v,w in dp.items():
@@ -115,7 +117,13 @@ def run(h=66, es=None, extra_by_e=None):
         if not dp:
             results.append(dict(v5=e,closed=True,reason='empty_dp'))
             continue
-        floor*=min(dp.values())
+        named={v:norm(z,v[0],v[1]) for v,z in dp.items()}
+        if combine is not None:
+            floor*=combine(P,fixed,bans,L,X,D,U,parity,gaps,J,A,ps,named)
+            results.append(dict(v5=e,closed=floor>B*B,lower_floor=(len(str(floor.numerator//floor.denominator))-1)//2,
+                                known=known,rough_debt=debt,dp=len(dp)))
+            continue
+        floor*=min(named.values())
         exceptions=(P.possible_t_bases(P.outer_capacity(),P.D0)|P.square_residues(L,P.outer_capacity(),P.D0)) - fixed.keys() - set(known) - set(bans)
         small=tuple(q for q in ps if q<L and q%3==1 and q not in fixed and q not in known and q not in bans)
         # Rejoin the discounts at a repeated base (only one row belongs to it).

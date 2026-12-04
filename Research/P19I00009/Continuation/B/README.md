@@ -33,7 +33,7 @@ python -I -S -B -X int_max_str_digits=0 Research/P19I00009/Continuation/B/Cut38.
 
 ## h52 and h60 exact primary-owner cuts
 
-[Mid.py](Mid.py) rederives each original cell and the complete affordable split on `P=854308671269`. The offline discovery factors `153717609251 | Φ53(S)` and `66491·192029·14687947 | Φ61(S)` are authenticated by deterministic primality and exact divisibility in replay; their large cofactors remain anonymous. The h58 hint `84017 | Φ59(S)` produced no claimed cut. The h52 and h60 reserve cuts have integer lower-bound floors 2429 and 2403, respectively. The three-target screen handles ten h60 heights; the cheaper pair `(T,S)` with full role bounds handles `26,28,30,32`, whose interior, named, free and compulsory-carrier alternatives are all empty.
+[Mid.py](Mid.py) rederives each original cell and the complete affordable split on `P=854308671269`. The offline discovery factors `153717609251 | Φ53(S)` and `66491·192029·14687947 | Φ61(S)` are authenticated by deterministic primality and exact divisibility in replay; their large cofactors remain anonymous. The mass-only h58 pass with `84017 | Φ59(S)` produced no cut; its separate owner-price continuation is below. The h52 and h60 reserve cuts have integer lower-bound floors 2429 and 2403, respectively. The three-target screen handles ten h60 heights; the cheaper pair `(T,S)` with full role bounds handles `26,28,30,32`, whose interior, named, free and compulsory-carrier alternatives are all empty.
 
 | Cell | New exact excluded `v_P` | Remaining |
 |---|---|---|
@@ -55,6 +55,22 @@ python -I -S -B -X int_max_str_digits=0 Research/P19I00009/Continuation/B/MidNex
 ```
 
 This checker assumes the separately replayed history `Mid.py --accepted`; it does not repeat it or claim the whole h60 cell.
+
+### First h58 batch
+
+[Cut58.py](Cut58.py) independently reconstructs the 27-height split on `P`, excluding **`17,21,25,26,28,29,30,32,33,34`**. The five odd heights have fixed Euler, with ordinary-price floors at least 2920. The five even heights use the cheaper `(T,S)` bank, with named/nonlinear floors at least 2580 and no feasible interior or exterior linear Euler. At height 28, all 24 reciprocal windows are cut by the modulus-squared count; the other even heights need no such cut. The exact remaining heights are `1,2,4,5,6,8,9,10,12,13,14,16,18,20,22,24,36`. The h58 cell is still open, and the old h52/h60 commands have not changed.
+
+```text
+python -I -S -B -X int_max_str_digits=0 Research/P19I00009/Continuation/B/Cut58.py --check
+```
+
+### Second h58 batch
+
+[Cut58Next.py](Cut58Next.py) adds disjoint exclusions **`22,24,36`**. For 22 and 24 the three-target named/nonlinear floors are 3009 and 3095; all 3,532 and 2,116 linear coordinates have empty interior and exterior projections. For 36, `17970716453` is compulsory and at most its first power is affordable under the old demand. Adding its exact height-one output then gives size floor 2404, strictly above `10^2400`, so its complete compatible height split is empty. No newly discovered sigma factor is needed. The exact remaining primary heights are **`{1,2,4,5,6,8,9,10,12,13,14,16,18,20}`**.
+
+```text
+python -I -S -B -X int_max_str_digits=0 Research/P19I00009/Continuation/B/Cut58Next.py --check
+```
 
 ## Verification boundary
 

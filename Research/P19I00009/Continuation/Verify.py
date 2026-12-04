@@ -244,7 +244,10 @@ def main():
     mode.add_argument('--write',action='store_true',help='regenerate the two local summaries; not the official ledger')
     p.add_argument('--workers',type=int,default=1,choices=range(1,7),help='independent replay processes; coverage is unchanged')
     args=p.parse_args()
+    sys.path.insert(0,str(HERE))
+    from Increment import apply, run_bundles as run_increment
     results,frontier=replay(args.cold_archive,args.workers)
+    results,frontier=apply(results,frontier,run_increment(args.workers))
     # Reserve Research/*/OpenFrontier.json for the dashboard's global ledgers.
     for name,doc in [('Results.json',results),('LocalFrontier.json',frontier)]:
         dest=H/name

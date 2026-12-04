@@ -13,11 +13,11 @@ python -I -S -B -X int_max_str_digits=0 Research/P19I00009/Continuation/Lead/H1P
 python -I -S -B Research/P19I00006/Ledger.py
 ```
 
-The continuation entry runs each [scoped checker](Certificates.md), regenerates its exact complement rather than trusting its receipt count, and takes typed set differences. An optional `--workers 4` replays independent scopes concurrently without changing those differences. `--cold-archive` additionally runs the immediate previous default verifier. See the [baseline audit](D/BaselineAudit.md) for older batches not re-executed by this option, and the [independent increment audit](D/IncrementAudit.md) for the separately checked mathematics and replays.
+The continuation entry runs each [scoped checker](Certificates.md), including the [later increment](Lead/H1PostR5.md), regenerates its exact complement rather than trusting its receipt count, and takes typed set differences. An optional `--workers 4` replays independent scopes concurrently without changing those differences. `--cold-archive` additionally runs the immediate previous default verifier. See the [baseline audit](D/BaselineAudit.md) for older batches not re-executed by this option, and the [independent increment audit](D/IncrementAudit.md) for the separately checked mathematics and replays.
 
 ## Certificate families
 
-- [A: h6](A/README.md) — bind five original triples in full; track separately the unnamed interior roles of other triples.
+- [A: h6](A/README.md) — bind seven original triples in full; track separately the unnamed interior roles of other triples.
 - [B: h70 and h38](B/README.md) — full overlapping-price role cover for h70 and the exact h38 prefix exclusion.
 - [C: f18](C/README.md) — multi-receiver prices and exhaustive forced-owner covers.
 - [Lead: fixed Euler h1](Lead/H1JointPrice.md) — exact two-target price, then complete mandatory-five splits for several residual heights.

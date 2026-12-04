@@ -28,7 +28,7 @@ def crtsetup(mods):
     return M,tuple((M//m)*pow(M//m,-1,m) for m in mods)
 
 
-def scan(targets,k,Z,U,windows,rough_limit,per_class,class_cap,order_pairs=None,detail=False,two_sided=False):
+def scan(targets,k,Z,U,windows,rough_limit,per_class,class_cap,order_pairs=None,detail=False,two_sided=False,fast=False):
     stride=2*k
     rough=next((r for r in range(stride+1,rough_limit,stride) if Z%r==0),rough_limit)
     stat=dict(index=k,rough=rough,coordinates=len(windows),shapes=0,classes=0,divisions=0,guarded=0,oversize=0,divisors=0)
@@ -83,11 +83,16 @@ def scan(targets,k,Z,U,windows,rough_limit,per_class,class_cap,order_pairs=None,
                 if detail:stat['open_shapes'].append([list(v),e,n,lo,hi])
                 continue
             a,b=(Z+hi-1)//hi,Z//lo
-            for values in product(*opts):
-                r=(coeff[-1]+sum(c*x for c,x in zip(coeff,values)))%cmod
+            if fast:
+                from CRTBranches import eligible
+                rr=eligible(coeff,opts,cmod,lo,hi)
+                stat['classes']+=n
+            else:
+                rr=((coeff[-1]+sum(c*x for c,x in zip(coeff,values)))%cmod for values in product(*opts))
+            for r in rr:
                 s=lo+(r-lo)%cmod
                 n0=max(0,(hi-s)//cmod+1)
-                stat['classes']+=1
+                if not fast:stat['classes']+=1
                 if n0==0:continue
                 if n0>1:
                     u=Z*pow(r,-1,cmod)%cmod
@@ -122,9 +127,9 @@ def scan(targets,k,Z,U,windows,rough_limit,per_class,class_cap,order_pairs=None,
     return stat
 
 
-def run(height,orders=False,two_sided=False,class_cap=6_000_000):
+def run(height,orders=False,two_sided=False,class_cap=6_000_000,extra=False,fast=False):
     assert __debug__
-    _,B,st,a,named,blocks=x24_data(height)
+    _,B,st,a,named,blocks=x24_data(height,extra)
     ts=tuple(p for p,e in st.exact if p>(B//a.x).bit_length()+1 and a.sigma%p**e)
     z,bounds=geometry(B,dict(st.exact),a,ts,named,blocks)
     ready=not (z['interior'] or z['counts']['named_placement'] or z['counts']['ordinary_placement'][0])
@@ -132,7 +137,7 @@ def run(height,orders=False,two_sided=False,class_cap=6_000_000):
     if ready:
         for idx,(k,Z) in enumerate(blocks):
             rec.append(scan(ts,k,Z,bounds[idx+1],z['merged'][idx],1_000_001,64,class_cap,
-                            z['geometry_order_pairs'][idx] if orders else None,False,two_sided))
+                            z['geometry_order_pairs'][idx] if orders else None,False,two_sided,fast))
     closed=ready and all(not (r['guarded'] or r['oversize'] or r['divisors']) for r in rec)
     return dict(scope=[2,6,2,719850697,24,OWNERS[24],height],geometry_counts=z['counts'],
                 ready=ready,closed=closed,scans=rec)
@@ -140,6 +145,14 @@ def run(height,orders=False,two_sided=False,class_cap=6_000_000):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('height',type=int,choices=(2,6));p.add_argument('--check',action='store_true')
     p.add_argument('--orders',action='store_true')
-    a=p.parse_args();r=run(a.height,a.orders)
-    if a.check:assert r==json.loads(Path(__file__).with_name(f'X24Carrier{a.height}{"Orders" if a.orders else ""}Receipt.json').read_bytes())
+    p.add_argument('--exact-six',action='store_true',help='full deterministic h6 proof with paid 25439 and interval CRT')
+    a=p.parse_args()
+    if a.exact_six:
+        assert a.height==6
+        r=run(6,True,True,48_000_000,True,True)
+        fn='X24Carrier6ExactReceipt.json'
+    else:
+        r=run(a.height,a.orders)
+        fn=f'X24Carrier{a.height}{"Orders" if a.orders else ""}Receipt.json'
+    if a.check:assert r==json.loads(Path(__file__).with_name(fn).read_bytes())
     print(json.dumps(r,sort_keys=True))
