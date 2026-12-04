@@ -16,9 +16,9 @@ from H1LocalSupport import tighten
 from H1Ordinary5 import run as mandatory_five
 
 
-def run(cutoff=1103, subset=()):
-    E.FACTORS[36]=FACTORS[36]
-    (axis,)=mandatory_five((36,)); assert axis['scope']==[18,1,36] and axis['owner']==5
+def run(cutoff=1103, subset=(), *, height=36, stronger=None):
+    E.FACTORS[height]=FACTORS[height]
+    (axis,)=mandatory_five((height,)); assert axis['scope']==[18,1,height] and axis['owner']==5
     es=list(subset or axis['open']); assert len(set(es))==len(es) and set(es)<=set(axis['open'])
     notes={}
     def joint(P,fixed,bans,L,X,D,U,parity,gaps,J,A,ps,named):
@@ -52,11 +52,16 @@ def run(cutoff=1103, subset=()):
             return Fraction((P.B+1)**2,X**2*P.T**(4*J)*L**(4*A))
         optimized={v:Fraction(w*w,P.T**(4*v[0])*L**(4*v[1])) for v,w in dp.items()}
         assert optimized.keys()<=named.keys() and all(w>=named[v] for v,w in optimized.items())
+        if stronger is not None:
+            return max(stronger(P,fixed,newb,L,X,D,U,mins,gaps,J,A,ps,optimized),
+                       abundance_with_guard(P,fixed,newb,L,X,D,U,mins,gaps,J,A,ps,optimized))
+        return abundance_with_guard(P,fixed,newb,L,X,D,U,mins,gaps,J,A,ps,optimized)
+    def abundance_with_guard(P,fixed,newb,L,X,D,U,mins,gaps,J,A,ps,optimized):
         cols=anonymous(P,fixed,newb,L,X,D,U,mins,gaps,J,A,ps,with_base=True,
                        extra_guard=forced_guard(P,fixed,mins,newb,ps))
         cap,charge=costs(P,fixed,mins)
         return combined(optimized,pareto(cols,J,A,cap,charge,P.T,L),J,A)
-    out=E.run(36,es,cutoff=cutoff,combine=joint)
+    out=E.run(height,es,cutoff=cutoff,combine=joint)
     assert out['scope']==axis['scope'] and [r['v5'] for r in out['results']]==es
     for r in out['results']:
         if r['v5'] in notes:
@@ -73,7 +78,8 @@ if __name__=='__main__':
     a=ap.parse_args(); out=run(a.cutoff,a.e)
     if a.check:
         expected={1103:{22:2402},1301:{10:2402,36:2483,48:2402,52:2403,58:2407,60:2410,
-                                      70:2433,72:2417,76:2422,78:2421,82:2424}}
+                                      70:2433,72:2417,76:2422,78:2421,82:2424},
+                  2401:{40:2405,42:2406,46:2409}}
         assert a.cutoff in expected and a.e and set(a.e)<=expected[a.cutoff].keys()
         assert [(r['v5'],r['lower_floor'],r['closed']) for r in out['results']]==[
             (e,expected[a.cutoff][e],True) for e in a.e]
