@@ -30,7 +30,7 @@
 | `2` | 新增整首关闭 | [完备支撑与指数析取](Small/Proof.md)：含 5、不含 5 但含 7、两者皆无 |
 | `12` | 新增整首关闭 | [强制卫星完整拆分](Middle/T12.md)：31 项精确指数已双重冷重放 |
 | `16` | 新增整首关闭 | [大卫星三层证书](Large/T16/Proof.md)：25 个活主指数全部闭合，71 项森林冷重放 |
-| `18` | OPEN | [强制卫星合并复验](Middle/T18/Join.py)已关闭 66 个活指数中的 64 个；余 `2,22`，各自的真子域不计为整首 |
+| `18` | OPEN | [强制卫星合并复验](Middle/T18/Join.py)已关闭 66 个活指数中的 65 个；仅余 `22`。`f=2` 的 36 个主指数已[冷重放通过](Middle/T18/Low/F2Receipt.jsonl) |
 
 ```text
 python -I -S -B -X int_max_str_digits=0 Research/P19I00006/Verify.py
