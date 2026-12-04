@@ -93,7 +93,7 @@ def permalink(commit, path):
     return f'{GITHUB}/blob/{commit}/{path}'
 
 
-def attribution(closed_ids, early_closed, first_closures):
+def attribution(closed_ids, early_closed, first_closures, human_ids):
     """Record exceptions by ID, then apply the owner's historical attribution."""
     registry = json.loads((HERE / 'Attribution.json').read_text(encoding='utf-8'))
     entries = {}
@@ -122,9 +122,9 @@ def attribution(closed_ids, early_closed, first_closures):
             entries[shard] = dict(model=event['model'], evidence=permalink(sha, path), reason=event['reason'])
     historical = set(git('rev-list', '--first-parent', HISTORICAL_ATTRIBUTION_TIP).splitlines())
     return {
-        shard: entries.get(shard, dict(model=DEFAULT_MODEL, reason='owner-historical-attribution')
+        shard: entries.get(shard, dict(model='Human', reason='baseline BASE_SIZE census') if shard in human_ids else dict(model=DEFAULT_MODEL, reason='owner-historical-attribution')
                            if shard in early_closed or first_closures.get(shard) in historical
-                           else dict(model=None, reason='awaiting-attribution'))
+                           else dict(model='待核实', reason='awaiting-attribution'))
         for shard in sorted(closed_ids)
     }
 
@@ -175,11 +175,13 @@ def build(ref):
     tip = commit_info(ref)
     rows = csv.DictReader(git('show', f'{ref}:{CENSUS}').splitlines())
     catalog = {}
+    initial_result = {}
     for row in rows:
         shard, prime = row['shard'], int(row['p'])
         require(re.fullmatch(rf'P{prime}_I\d{{5}}', shard) and shard not in catalog,
                 f'Invalid canonical shard {shard}')
         catalog[shard] = prime
+        initial_result[shard] = row['result']
     require(len(catalog) == 3072, 'The canonical census must contain 3,072 unique shards')
 
     # Read changes along main's first parents so branch experiments never enter the chart.
@@ -222,7 +224,8 @@ def build(ref):
         for p in sorted(totals)
     ]
     closed_ids = set(catalog) - remainder.keys()
-    credits = attribution(closed_ids, early_closed, first_closures)
+    human_ids = {s for s, result in initial_result.items() if result == 'BASE_SIZE'} & closed_ids
+    credits = attribution(closed_ids, early_closed, first_closures, human_ids)
     counts = Counter(row['model'] for row in credits.values())
     require(set(credits) == closed_ids and sum(counts.values()) == ledger['ClosedShards'], 'Invalid attribution coverage')
     require(history[-1]['closed'] == len(closed_ids), 'History and current ledger disagree')
@@ -230,6 +233,17 @@ def build(ref):
                 for a, b in zip(history, history[1:])), 'History must be ordered by publication time')
     frontier = [dict(root=p, exponent=e, shards=[s for s, pairs in remainder.items() if [p, e] in pairs])
                 for p, e in sorted(keys)]
+    def difficulty(shard):
+        # Heuristic retrospective evidence, not a calibrated probability or runtime.
+        baseline = {'BASE_SIZE': 10, 'BASE_FORBIDDEN': 18, 'ALL_EXPONENTS': 30,
+                    'VALUATION': 38, 'OPEN': 55}[initial_result[shard]]
+        n = len(early_remainder.get(shard, []))
+        breadth = min(25, 5 * n)
+        current = 10 if shard in remainder else 0
+        return dict(score=min(100, baseline + breadth + current), baseline=baseline,
+                    earlyKeys=n if shard in early_remainder else None, breadth=breadth,
+                    openAdjustment=current, category=initial_result[shard])
+
     return dict(
         series=research_series(ref, keys), frontier=frontier, latest=snapshot, source=tip,
         ledgerUrl=permalink(tip['sha'], filename),
@@ -237,7 +251,7 @@ def build(ref):
         keys=len(keys), singletons=ledger['SingletonShards'], roots=by_root, history=history,
         contributors=[dict(model=model, closed=count) for model, count in counts.most_common() if model],
         attribution=credits,
-        shards=[dict(id=shard, root=p, exponents=[e for _, e in remainder.get(shard, [])])
+        shards=[dict(id=shard, root=p, exponents=[e for _, e in remainder.get(shard, [])], difficulty=difficulty(shard))
                 for shard, p in sorted(catalog.items(), key=lambda item: (item[1], item[0]))],
     )
 
