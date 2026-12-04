@@ -1,10 +1,10 @@
-# Canonical (7,18) / P7_I00007: partial research checkpoint
+# Canonical (7,18) / P7_I00007: Gemini strategy audit and historical checkpoints
 
-**Ten full first fibers h=2,4,6,12,22,36,40,42,46,58 are excluded. The key and its singleton shard remain OPEN.** The verified first-axis complement is **28, 30**. The [h22 packet union](H22Audit/Union.py) eliminates its exact complement; [h36](H36Next/Proof.md) closes by a common mixed forest, and [h42](H42Next/Proof.md) by a mixed forest plus a parity surcharge. See the [live checkpoint](Frontier.json) for the next exact tasks. New whole-fiber endgames: [h2](H2Next/Proof.md), [h4](H4Next/Proof.md), [h6](H6Next/Proof.md), and [h40](HighNext/Proof40.md). The low-axis and Euler tables in the historical sections below are intermediate, not the final complement. At h=12 the [new exact tree](H12Next/Proof.md) covers all 142 previously retained triples. At h=46 the [three-root mixed input/output forest](H46Next/Proof.md) and its [standalone audit](H46Audit/Proof.md) cover all nine entering Euler windows. The tables below document the *earlier* partial cuts for those two fibers, superseded by their complete exclusions.
+**Final status: the key and shard are closed.** See the [full proof and table of all 12 first fibers](Closure.md) and [machine-readable empty complement](Frontier.json). This document preserves the earlier partial filters so the reported Gemini counts remain reproducible. In particular, the tables headed “remaining” below describe what survived those filters, not what survives the complete proof.
 
 ## Exactly what was fixed
 
-Main `36722a75b2e8566fa4fb1dd1658811d30315a7e8`, canonical order `(19,7,11,31,13,3,5,17)`, odd perfect N, `N ≤ 10^2400`, `7^18 || N` and `19∤N`. The [frontier](../../StudyDec02/Key11x6/OpenFrontier.json) maps this key to this one shard and back. At this baseline 3040 of 3072 shards were closed; **neither count changes**. The root has `σ(7^18)=419P`, `P=4534166740403`, both prime, and `h=v_P(N)` exact. [Historical replay](../Dec04Frontier2400/LowKeys/Replay.py) independently enumerates the arithmetic-live domain (44; first raw oversize exponent 189), replays 30 old forest exclusions plus h=8,66, and confirms the 12 initial survivors. This packet increases 32 complete first-fiber exclusions to 42, without any shard closure.
+Main `36722a75b2e8566fa4fb1dd1658811d30315a7e8`, canonical order `(19,7,11,31,13,3,5,17)`, odd perfect N, `N ≤ 10^2400`, `7^18 || N` and `19∤N`. The [frontier](../../StudyDec02/Key11x6/OpenFrontier.json) maps this key to this one shard and back. At this baseline 3040 of 3072 shards were closed. The new proof eliminates precisely one more shard. The root has `σ(7^18)=419P`, `P=4534166740403`, both prime, and `h=v_P(N)` exact. [Historical replay](../Dec04Frontier2400/LowKeys/Replay.py) independently enumerates the arithmetic-live domain (44; first raw oversize exponent 189), replays 30 old forest exclusions plus h=8,66, and confirms the 12 initial survivors. Final coverage: 32 historical + 12 new exclusions = 44/44. No other key or shard is promoted.
 
 ## Why h=58 closes
 
@@ -50,7 +50,7 @@ All seven open high fibers require an exterior Euler prime **of exponent exactly
 |42|33–41|Same.|
 |46|39–45|A separate [508-vertex forest and quotient test](Joint/Proof.md) eliminate 37 and 38. Every q-supplier r divides `A46=σ(P^46)/48658061674967`. Put `u=v_P(σ(r^g))`; `max(0,42−i) ≤ u ≤ 45−i`. If u>0, `r²|A46`. Use the [full triples](Joint/Cases46.json), not these projections alone.|
 
-**Where to resume.** At h=46, i=39 only order 13 and exponent g=12 remain. The u=6 case even has `v_r(A46)=7`, giving a concrete next test of the certified polynomial method rather than a new factorization assumption. Independently, h=12's 142 retained support/triples are a small exact queue for deeper conditional sigma factors and Euler placement. Neither is reduced to a generic scan of an unknown cofactor.
+**Historical handoff (both queues since closed; see [final table](Closure.md)).** At h=46, i=39 only order 13 and exponent g=12 remain. The u=6 case even has `v_r(A46)=7`, giving a concrete next test of the certified polynomial method rather than a new factorization assumption. Independently, h=12's 142 retained support/triples are a small exact queue for deeper conditional sigma factors and Euler placement. Neither is reduced to a generic scan of an unknown cofactor.
 
 ## Offline reproduction
 
@@ -64,4 +64,4 @@ python -I -S -B Research/P7I00007/CheckForest.py
 python -I -S -B Research/P7I00007/Verify.py
 ```
 
-The [machine-readable checkpoint](Frontier.json) combines the certified complements. A local replay pass is not peer review or acceptance into main. No shard count is incremented and no other PR is merged. Report audited: user-supplied markdown, SHA-256 `533757a6172aef77f22861f5df902bf3d3ab909da679673452e8c16857b92581` (exact attachment bytes).
+The [machine-readable checkpoint](Frontier.json) combines the certified complements. A local replay pass is not peer review or acceptance into main. Only the final assembled proof increments the shard count, by one; no other PR is merged. Report audited: user-supplied markdown, SHA-256 `533757a6172aef77f22861f5df902bf3d3ab909da679673452e8c16857b92581` (exact attachment bytes).

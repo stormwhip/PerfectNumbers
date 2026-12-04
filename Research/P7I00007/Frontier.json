@@ -1,11 +1,9 @@
 {
   "base": "36722a75b2e8566fa4fb1dd1658811d30315a7e8",
   "shard": "P7_I00007", "key": [7,18], "bound_power_of_ten": 2400, "canonical_bans": [19], "pivot": 4534166740403,
+  "raw_first_oversize_exponent": 189, "arithmetic_live_first_values": 44,
   "previous_open": [2,4,6,12,22,28,30,36,40,42,46,58],
-  "new_complete": [2,4,6,12,22,36,40,42,46,58],
-  "open": [28,30],
-  "key_closed": false, "shard_closed": false,
-  "high_euler_exponent": 1,
-  "high_i_inclusive": {"28":[19,27], "30":[20,29]},
-  "high_complements_are_intersections": {"28":["Transfer.json","HighNext/F28.json"], "30":["Transfer.json","HighNext/F30.json"]}
+  "new_complete": [2,4,6,12,22,28,30,36,40,42,46,58],
+  "open": [], "key_closed": true, "shard_closed": true,
+  "scope": "Only the canonical 7^18, 19-absent odd-perfect fiber up to and including 10^2400; not the global lower-bound theorem."
 }

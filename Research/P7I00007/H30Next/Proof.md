@@ -1,0 +1,21 @@
+# h=30: complete exclusion of the 3-present windows i=20,21,22
+
+**Result.** At `N≤10^2400`, `19∤N`, `7^18 || N` and `P^30 || N`, `P=4534166740403`, suppose `3|N`. None of `i=v_P(q+1)=20,21,22` is possible, where `q` is the Euler prime. This result is complete for these three windows, independent of any factorization of the 367-digit unresolved cofactor. It does not by itself close the entire h=30 fiber. Other supports/windows belong to separate certificates.
+
+The only local acceptance inputs are [Small.py](Small.py) and [SmallWindows2298.json](SmallWindows2298.json), which freezes 2,298 donor edges, supplementary ECPP rows and recursive Pocklington witnesses. The worktree's [independent window checker](../CheckWindows.py) and [primality/loss checker](../CheckForest.py) are called directly. No WSL bank, discovery scripts, residual-ledger trust, or decimal logarithm calculation is needed. Run:
+
+```
+python -I -S -B Research/P7I00007/H30Next/Small.py
+```
+
+Cold run: exit 0; respectively 16, 175 and 550 joint exponent rows passed the initial independent one-axis filters and the combined 7-supply precheck; every one failed at least one of the two final inequalities below. Thus each exact complement is empty.
+
+## Arithmetic
+
+* Upstream: write `X=7^18 P^30`, `q` exterior to `D=419σ(P^30)`, `q` exact exponent one, `q≥Q=2P^i−1`; the remaining ordinary P supply is `t=29−i`. Let `A=17878280079193`, `Y=419`, `Z=D/(AY)`. Both are compulsory primes, coprime to Z. The support prime 3 is compulsory and 5 is banned: `3²·5·7^18` would be abundant. Neither the presence of 3 nor the exponents of A and Y are presumed on other supports.
+* Test every forest prime: deterministic MR64, ECPP to MR64 or recursive Pocklington. The packed edges have topologically ordered unique children, introduce neither a D factor nor a fixed/banned component in the realized tree, and every possible realized base is too small to be Euler or fails `z≡−1 mod P`. Enforce `z^247 ≠ 1 mod P` at every vertex including roots: no ordinary row can emit P since the only feasible odd orders are 13,19,247. Thus forest powers are disjoint from all P-supplying components and also disjoint from the Euler base. The frozen divisor Z is disjoint from vertex bases by direct gcd/divisibility checks. No squarefreeness is needed.
+* Along an ordinary row `z^e` (e positive even), activate a child only when it divides its actual `σ`. Require no forbidden divisors 5 or 19 and no oversupply to 7. Net charge includes `z^e` and `R=σ(z^e)` with every prime shared with `X D ∏vertices` stripped. External residuals of distinct actual contributing rows multiply because their product divides `odd(σ(N))=N`. Even if these residuals share a prime, stripping **all** pool primes excludes overlap with the independent fixed/vertex mass. The Euler prime q may divide **at most one** such residual, since `v_q(N)=1`; a possible source is allowed the full discount R, which can only weaken the bound. If `q|R`, the cofactor `u=R/q` must satisfy `u≡−R mod P^i`, `u≡R mod 4`. A positive least CRT representative exceeding `R/Q` proves that row cannot emit q. Prices are `(no discount, at most one discount, pure vertex power)` with exact min/product recursions, overestimates impossible. The second and third coordinates are independent lower bounds; no product of them is used.
+* At each pair `a=v_A(N), f=v_Y(N)`, minimize conditioned forest sums on those exact exponents, preserving a single discount over all three roots A,Y,3. If the resulting lower bounds are `W_net,W_pure`, a solution must simultaneously satisfy
+  `X Q Z W_net ≤ B` and `X Q W_pure P^(12t) ≤ B U`, where `U` is the rational finite deficit independently recomputed (the full 29-unit loss is safe). The comparison uses exact integer division, not logs. In particular there is **no** simultaneous charge of Z and the unresolved P suppliers. Enumerate every possible positive even a,f through their bare-power cutoffs; descendants likewise stop only when their bare power already exceeds every active minimum. No joint pair remains.
+
+The other H30Next files are optional experiments and are not imported by this acceptance checker. In particular a partial `Block` checkpoint must **not** be treated as a complete proof. No git commit was made.
