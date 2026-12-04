@@ -49,6 +49,8 @@ LEGACY_PACKET_PATHS = frozenset({
 # the standard naming rules, and every Markdown link is still checked.
 UNIFIED_EVENING_LEGACY = ROOT / "Records/UnifiedEveningLegacyPaths.txt"
 DEC04_FRONTIER_LEGACY = ROOT / "Records/Dec04FrontierLegacyPaths.txt"
+# Exact paths already published in the December 4 proof and research packets.
+DEC04_PROOF_PACKET_PATHS = ROOT / "Records/Dec04ProofPacketFrozenPaths.txt"
 # Exact serialized numerical case identifiers addressed by the frozen proof packets.
 # No exemption for directories, Python programs, new unregistered files, or links.
 CONSERVED_PACKET_NAMES = ROOT / "Records/ConservedPacketPaths.txt"
@@ -229,8 +231,11 @@ def main() -> int:
     dec04_frontier_legacy = set(DEC04_FRONTIER_LEGACY.read_text(encoding="utf-8").splitlines())
     assert all(p.startswith("Research/Dec04Frontier2400/") and p in paths
                for p in dec04_frontier_legacy)
+    dec04_proof_packet = set(DEC04_PROOF_PACKET_PATHS.read_text(encoding="utf-8").splitlines())
+    assert all(p.startswith(("Research/P19I00006/", "Research/OpenSourceSolverResearch/")) and p in paths
+               for p in dec04_proof_packet)
     for rel in paths:
-        if rel in dec04_frontier_legacy or rel in flash_overnight_legacy or rel in STUDY_FROZEN_PATHS:
+        if rel in dec04_proof_packet or rel in dec04_frontier_legacy or rel in flash_overnight_legacy or rel in STUDY_FROZEN_PATHS:
             continue
         segments = rel.split("/")
         for idx, segment in enumerate(segments):
