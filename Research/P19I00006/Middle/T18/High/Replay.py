@@ -4,6 +4,7 @@ from functools import cache
 from hashlib import sha256
 from math import gcd,prod
 from pathlib import Path
+from runpy import run_path
 import argparse,gzip,json,sys
 
 HERE=Path(__file__).resolve().parent
@@ -66,23 +67,42 @@ def fourth(f,e,fdata):
     return out,h,r
 
 
-def fifth(fdata):
-    p,r,z=ROOTS[30],19841,30283471
-    X,_,T=fdata[30]
-    X*=p**16*r**2
-    T*=sigma(p,16)*sigma(r,2)
-    assert prime64(z) and z%4==3 and T%z==0
+FIFTH={(30,16,2):(30283471,tuple(range(2,49,2))),
+       (22,46,6):(276079,tuple(range(2,39,2))),
+       (22,66,6):(46633,tuple(k for k in range(1,50) if k%4!=3)),
+       (22,4,1):(27075685837,tuple(range(2,55,2))),
+       (22,4,22):(7551599034994919,tuple(range(2,15,2))),
+       (22,4,6):(4233228735909515725373968186625238925852060320735703157660978942801467283909,(1,2,4,5,6)),
+       (22,4,10):(263733434871348614012952300546120050092690132561264795208429219666133324230359065293871825882986606504622037,(1,2,4))}
+
+
+def fifth(f,e,h,fdata):
+    p,r=ROOTS[f],19841 if f==30 else MORE22[e]
+    z,expect=FIFTH[f,e,h]
+    X,_,T=fdata[f]
+    X*=p**e*r**h
+    T*=sigma(p,e)*sigma(r,h)
+    assert T&-T==1+h%2
+    T//=1+h%2
+    assert T%z==0 and z not in (P,Q,S,p,r)
+    if z<2**64:
+        assert prime64(z)
+    else:
+        chain=json.loads((HERE/'FifthPrimes22.json').read_bytes())[str(z)]
+        assert certify_ecpp(z,chain)
     out=[]
-    k=2
+    k=1
     while X*z**k<=B:
-        Y=X*z**k
-        odd=T*sigma(z,k)
-        assert odd%2
-        if Y*(odd//gcd(odd,Y))<=B and all(odd%q**(a+1) for q,a in ((P,18),(Q,18),(S,30),(p,16),(r,2),(z,k))):
-            out.append(k)
-        k+=2
-    assert out==list(range(2,49,2))
-    return out,k
+        if k%2==0 or (not h%2 and k%4==z%4==1):
+            Y=X*z**k
+            raw=T*sigma(z,k)
+            assert raw&-raw==1+k%2
+            odd=raw//(1+k%2)
+            if Y*(odd//gcd(odd,Y))<=B and all(odd%q**(a+1) for q,a in ((P,18),(Q,18),(S,f),(p,e),(r,h),(z,k))):
+                out.append(k)
+        k+=1
+    assert tuple(out)==expect
+    return out,k,z
 
 
 def verify(f,e,h=None,k=None):
@@ -112,9 +132,10 @@ def verify(f,e,h=None,k=None):
         prefix.append((r,h))
         leaf[f'exact_{r}_exponent']=h
     if k is not None:
-        assert (f,e,h)==(30,16,2) and k%2==0
-        prefix.append((30283471,k))
-        leaf['exact_30283471_exponent']=k
+        z,_=FIFTH[f,e,h]
+        assert k%2==0 or (not h%2 and k%4==z%4==1)
+        prefix.append((z,k))
+        leaf[f'exact_{z}_exponent']=k
     if 'abundance' in data:
         roots=data['abundance']; s=Compose.State(prefix)
         assert len(roots)==len(set(roots)) and set(roots).isdisjoint({2,*dict(prefix)})
@@ -133,7 +154,7 @@ def verify(f,e,h=None,k=None):
     roots,edges,head,bad=[data[k] for k in ('roots','edges','head','bad')]
     assert set(bad).isdisjoint({2,*dict(prefix),*roots}) and len(bad)==len(set(bad))
     s=Compose.State(prefix,absent=bad)
-    assert not s.conflict and s.bad==tuple(bad) and s.fixed_euler==bool((e+(h or 0))%2)
+    assert not s.conflict and s.bad==tuple(bad) and s.fixed_euler==bool((e+(h or 0)+(k or 0))%2)
     def mn(z,v):return min(v+v%2,v+(1-v)%4) if not s.fixed_euler and z%4==1 else v+v%2
     def A(z,v):return Fraction(sigma(z,v),z**v)
     abundance=prod(A(z,h) for z,h in prefix)*prod(A(z,mn(z,Compose.valuation(s.D,z))) for z in roots)
@@ -162,7 +183,7 @@ def main():
     args=parser.parse_args()
     assert args.e is None or args.f is not None
     assert args.h is None or (args.f==30 and args.e in (16,18,28)) or (args.f==22 and args.e in MORE22)
-    assert args.k is None or (args.f,args.e,args.h)==(30,16,2)
+    assert args.k is None or (args.f,args.e,args.h) in FIFTH
     fdata=axis(*base())
     for f in ROOTS:
         if args.f not in (None,f):continue
@@ -179,23 +200,42 @@ def main():
                     if args.h not in (None,h):continue
                     if args.k is None and (HERE/f'F{f}E{e}H{h}.json.gz').exists():
                         verify(f,e,h);done.append(h)
-                    elif (f,e,h)==(30,16,2):
-                        deeper,deep_tail=fifth(fdata)
+                    elif (f,e,h) in FIFTH:
+                        deeper,deep_tail,z=fifth(f,e,h,fdata)
                         passed=[]
                         for k in deeper:
                             if args.k not in (None,k):continue
                             if (HERE/f'F{f}E{e}H{h}K{k}.json.gz').exists():
                                 verify(f,e,h,k);passed.append(k)
+                            elif (f,e,h)==(22,4,1) and k in (16,28):
+                                donor=HERE.parent/'High401'
+                                if (donor/f'K{k}Parent.json.gz').is_file():
+                                    sub_k=run_path(str(donor/'Replay.py'))['verify'](k)
+                                    assert tuple(sub_k[q] for q in ('t','f','e','h','k','prime'))==(18,22,4,1,k,401)
+                                    print(json.dumps(sub_k),flush=True)
+                                    if sub_k['status']=='PROVED' and sub_k['whole_k'] is True and sub_k['remaining']==[]:
+                                        passed.append(k)
                         if args.k is not None:
                             assert passed==[args.k]
                             return
                         live=sorted(set(deeper)-set(passed))
-                        print(json.dumps({'t':18,'f':30,'exact_satellite_exponent':16,'exact_19841_exponent':2,
-                                          'fifth_prime':30283471,'first_naked_tail':deep_tail,
+                        print(json.dumps({'t':18,'f':f,'exact_satellite_exponent':e,f'exact_{r}_exponent':h,
+                                          'fifth_prime':z,'first_naked_tail':deep_tail,
                                           'closed':passed,'open':live,'PROVED':not live}),flush=True)
                         if not live:done.append(h)
+                    elif (f,e,h)==(22,4,2):
+                        donor=HERE.parent/'HighBackup/ReplayHighBackup.py'
+                        if donor.is_file():
+                            out2=run_path(str(donor))['replay']()
+                            assert (out2['f'],out2['e'],out2['h'],out2['pivot'],out2['strict_raw_tail'])==(22,4,2,76544487960776461,66)
+                            assert out2['live']==[1,2,4,5,6,8,9,10,12,13,14,16,17,18,20,21,22,24,25,26,28,29,30,32]
+                            assert out2['open']==sorted(set(out2['live'])-set(out2['closed']))
+                            print(json.dumps(out2),flush=True)
+                            if out2['complete_h2']:
+                                assert out2['closed']==out2['live'] and not out2['open']
+                                done.append(h)
                 if args.h is not None:
-                    assert args.h in sub and (done==[args.h] or (f,e,args.h)==(30,16,2))
+                    assert args.h in sub and (done==[args.h] or (f,e,args.h) in FIFTH or (f,e,args.h)==(22,4,2))
                     return
                 op=sorted(set(sub)-set(done))
                 print(json.dumps({'t':18,'f':f,'exact_satellite_exponent':e,'fourth_prime':r,

@@ -1,0 +1,25 @@
+﻿{"f": 22, "e": 4, "h": 2, "pivot": 76544487960776461, "k": 1, "floor_log10": 2407, "status": "PROVED"}
+{"f": 22, "e": 4, "h": 2, "pivot": 76544487960776461, "k": 2, "floor_log10": 2450, "status": "PROVED"}
+{"f": 22, "e": 4, "h": 2, "pivot": 76544487960776461, "k": 4, "floor_log10": 2666, "status": "PROVED"}
+{"f": 22, "e": 4, "h": 2, "pivot": 76544487960776461, "k": 5, "floor_log10": 3019, "status": "PROVED"}
+{"f": 22, "e": 4, "h": 2, "pivot": 76544487960776461, "k": 6, "floor_log10": 2413, "status": "PROVED"}
+{"f": 22, "e": 4, "h": 2, "pivot": 76544487960776461, "k": 8, "floor_log10": 2566, "status": "PROVED"}
+{"f": 22, "e": 4, "h": 2, "pivot": 76544487960776461, "k": 9, "floor_log10": 3112, "status": "PROVED"}
+{"f": 22, "e": 4, "h": 2, "pivot": 76544487960776461, "k": 10, "floor_log10": 2400, "status": "PROVED"}
+{"f": 22, "e": 4, "h": 2, "pivot": 76544487960776461, "k": 12, "floor_log10": 2400, "status": "PROVED"}
+{"f": 22, "e": 4, "h": 2, "pivot": 76544487960776461, "k": 13, "floor_log10": 3151, "status": "PROVED"}
+{"f": 22, "e": 4, "h": 2, "pivot": 76544487960776461, "k": 14, "floor_log10": 3238, "status": "PROVED"}
+{"f": 22, "e": 4, "h": 2, "pivot": 76544487960776461, "k": 16, "floor_log10": 2418, "status": "PROVED"}
+{"f": 22, "e": 4, "h": 2, "pivot": 76544487960776461, "k": 17, "floor_log10": 3441, "status": "PROVED"}
+{"f": 22, "e": 4, "h": 2, "pivot": 76544487960776461, "k": 18, "floor_log10": 2405, "status": "PROVED"}
+{"f": 22, "e": 4, "h": 2, "pivot": 76544487960776461, "k": 20, "floor_log10": 3485, "status": "PROVED"}
+{"f": 22, "e": 4, "h": 2, "pivot": 76544487960776461, "k": 21, "floor_log10": 3278, "status": "PROVED"}
+{"f": 22, "e": 4, "h": 2, "pivot": 76544487960776461, "k": 22, "floor_log10": 2481, "status": "PROVED"}
+{"f": 22, "e": 4, "h": 2, "pivot": 76544487960776461, "k": 24, "floor_log10": 3089, "status": "PROVED"}
+{"f": 22, "e": 4, "h": 2, "pivot": 76544487960776461, "k": 25, "floor_log10": 3348, "status": "PROVED"}
+{"f": 22, "e": 4, "h": 2, "pivot": 76544487960776461, "k": 26, "floor_log10": 3180, "status": "PROVED"}
+{"f": 22, "e": 4, "h": 2, "pivot": 76544487960776461, "k": 28, "floor_log10": 2678, "status": "PROVED"}
+{"f": 22, "e": 4, "h": 2, "pivot": 76544487960776461, "k": 29, "floor_log10": 4332, "status": "PROVED"}
+{"f": 22, "e": 4, "h": 2, "pivot": 76544487960776461, "k": 30, "floor_log10": 2742, "status": "PROVED"}
+{"f": 22, "e": 4, "h": 2, "pivot": 76544487960776461, "k": 32, "floor_log10": 3625, "status": "PROVED"}
+{"f": 22, "e": 4, "h": 2, "pivot": 76544487960776461, "strict_raw_tail": 66, "live": [1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20, 21, 22, 24, 25, 26, 28, 29, 30, 32], "closed": [1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20, 21, 22, 24, 25, 26, 28, 29, 30, 32], "open": [], "complete_h2": true}
