@@ -12,28 +12,29 @@ from H1ForcedGuard import guard
 
 
 
-def price(P,fixed,bans,L,X,D,U,mins,gaps,J,A,ps,known):
+def price(P,fixed,bans,L,X,D,U,mins,gaps,J,A,ps,known,*,five_scale=5):
     # T enumeration remains exhaustive under the additional charge (checked below).
-    # Pure 5 returns add only potential bases below L from the exact sieve.
-    assert 5<=L and 5 in gaps
+    # Pure 5 returns add only potential bases below max(L,K) from the exact sieve.
+    K=five_scale
+    assert 5<=L and 5<=K<=P.CAP and 5 in gaps
     H=gaps[5]; i5=2+tuple(gaps).index(5)
-    p5=[5**(4*b) for b in range(H+1)]
+    p5=[K**(4*b) for b in range(H+1)]
     jv=[P.T**(4*j) for j in range(J+1)]; av=[L**(4*a) for a in range(A+1)]
     D3=lambda v:jv[v[0]]*av[v[1]]*p5[v[2]]
     base=P.possible_t_bases(P.outer_capacity(),P.D0)|P.square_residues(L,P.outer_capacity(),P.D0)
     # At u>=4 and c>0, u+1 is a multiple of 5. For j>0 the order
     # d>=3; u>=d-1, and c<=u/4. Then p>=T^j implies strict
-    # p^(2u)>=T^(4j)L^(4a)5^(4c), proven by the product inequality below.
+    # p^(2u)>=T^(4j)L^(4a)K^(4c), proven by the product inequality below.
     for u in range(4,(P.B//X).bit_length()+1,2):
         a=P.val(u+1,3); c=P.val(u+1,5)
         if not c:continue
-        assert P.T**(2*u-4)>=L**(4*a)*5**(4*c)
-    # Pure returns: if p>=L then for u>=4, p^(2u) >= L^(4a)5^(4c)
-    # provided u>=2(a+c); distinct powers divide the same index.
+        assert P.T**(2*u-4)>=L**(4*a)*K**(4*c)
+    # Pure returns: if p>=max(L,K), then u>=2(a+c) suffices.
     for u in range(2,(P.B//X).bit_length()+1,2):
         a=P.val(u+1,3); c=P.val(u+1,5)
         assert u>=2*(a+c)
-    base|={p for p in ps if p<L and (p%3==1 or p%5==1)}
+    base|={p for p in ps if (p<L and p%3==1) or (K>5 and p<max(L,K) and p%5==1)
+           or (K==5 and p<L and p%5==1)}
     C,charge=costs(P,fixed,mins); ok=guard(P,fixed,mins,bans,ps)
     G={(0,0,0):[(0,1)]}
     for p in sorted(base-fixed.keys()-mins.keys()-set(bans)-{2}):

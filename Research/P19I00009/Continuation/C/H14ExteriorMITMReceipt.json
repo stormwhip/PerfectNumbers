@@ -1,0 +1,51 @@
+{
+  "scope": [
+    18,
+    14,
+    8697154726449031414182830831431,
+    2,
+    25213500111931575482722323466069664036697463763734644522779731,
+    2
+  ],
+  "role": "exterior_unnamed_linear_euler",
+  "class_cap": 2000000,
+  "sources": [
+    {
+      "source": 0,
+      "coordinates": 0,
+      "paths": 0,
+      "closed": true
+    },
+    {
+      "source": 1,
+      "coordinates": 227,
+      "paths": 8498,
+      "scan": {
+        "index": 19,
+        "coordinates": 227,
+        "shapes": 8347,
+        "order_eliminated": 71,
+        "classes": 28673950,
+        "work": 791703,
+        "guarded": 0,
+        "hit_guard": 0,
+        "oversize": 92,
+        "divisors": 0,
+        "divisions": 422,
+        "lift_zeros": 352,
+        "eligible": 456,
+        "rough": 100001,
+        "closed": false
+      },
+      "closed": false
+    },
+    {
+      "source": 2,
+      "coordinates": 0,
+      "paths": 0,
+      "closed": true
+    }
+  ],
+  "closed_exterior": false,
+  "whole_scope_closed": false
+}

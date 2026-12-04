@@ -84,6 +84,10 @@
     ],
     [
       18,
+      14
+    ],
+    [
+      18,
       20
     ],
     [
@@ -104,6 +108,7 @@
     ]
   ],
   "whole_seconds_proofs": {
+    "18,14": "Continuation/C/H14Whole.py",
     "18,20": "Continuation/C/H20Whole.py"
   }
 }

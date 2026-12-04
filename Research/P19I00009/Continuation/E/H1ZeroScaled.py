@@ -13,7 +13,7 @@ from H1ZeroMarketPositive import crt, floor_root, sieve_window, sieve_primes
 
 @cache
 def census(cap,J,H,C,L,terms=300000):
-    assert __debug__ and 5<=L<=16384 and 0<terms<=300000
+    assert __debug__ and 5<=L<=1_048_576 and 0<terms<=300000
     assert 0<=J<=17 and 0<=H<=29 and C>=0 and all(P.O.owner_registry()(q) for q in (T,Q,5))
     hmax=max_power(cap,3); assert hmax+1<T
     orders=[d for d in range(3,hmax+2,2) if (T-1)%d==0]

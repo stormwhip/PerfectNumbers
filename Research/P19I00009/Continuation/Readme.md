@@ -27,6 +27,7 @@ The continuation entry runs each [scoped checker](Certificates.md), including th
 - [Supplementary exact partitions](Scoped.py) — four incomplete h6 original triples, the [h32/h36 owner heights](B/Probe32x36.md), [more h66 cuts](F/H66Next.md), and the [positive-three height 36 budget](Lead/H1Budget36.py).
 - [Tightened partitions](Tightened.py) — [h60 at two primary heights](B/Close60V1.md), [h66 at one primary height](F/H66Middle.py), and additional exact positive-three and [no-three](E/H1ZeroExtend.py) price cuts.
 
-- [Latest binding](Latest.py) — full `(18,20)` [composition](C/H20Whole.py), exact nested `(12,60)` and `(12,66)` complements, and further [no-three](E/H1Zero19.py) and [positive-three](Lead/H1GenericVectors.md) exclusions. The exact current count is 38 second cells, split `1/27/10`; the eight unresolved original h6 triples are counted separately.
+- [Latest binding](Latest.py) — full `(18,20)` [composition](C/H20Whole.py), exact nested `(12,60)` and `(12,66)` complements, and further [no-three](E/H1Zero19.py) and [positive-three](Lead/H1GenericVectors.md) exclusions.
+- [Fourth binding](Advance.py) — full `(18,14)` [composition](C/H14Whole.py) and [exact mandatory-owner masks](D/LowF18.md) in `(18,2)`, `(18,4)`, `(18,6)`. The exact current count is 37 second cells, split `1/27/9`; the eight unresolved original h6 triples are counted separately.
 
 Each certificate is stored beside the checker consuming it (or reproduced deterministically by its checker). No remote factor database or discovery program is an acceptance dependency. Floor labels are for reporting only; the decisive comparisons are exact and strict.
