@@ -5,7 +5,8 @@ from hashlib import sha256
 from math import gcd,prod
 from pathlib import Path
 from runpy import run_path
-import argparse,gzip,json,sys
+from concurrent.futures import ThreadPoolExecutor
+import argparse,gzip,json,subprocess,sys
 
 HERE=Path(__file__).resolve().parent
 R=HERE.parents[3]
@@ -173,6 +174,26 @@ def verify(f,e,h=None,k=None):
                       **leaf}),flush=True)
 
 
+def parallel_e(f,domain,workers):
+    def run(e):
+        cmd=[sys.executable,'-I','-S','-B','-X','int_max_str_digits=0',str(HERE/'Replay.py'),
+             '--f',str(f),'--e',str(e),'--child-summary']
+        proc=subprocess.run(cmd,check=True,capture_output=True,text=True,encoding='utf-8')
+        lines=proc.stdout.splitlines()
+        assert lines
+        result=json.loads(lines[-1])
+        assert set(result)=={'t','f','exact_satellite_exponent','whole_e'}
+        assert (result['t'],result['f'],result['exact_satellite_exponent'])==(18,f,e)
+        assert type(result['whole_e']) is bool
+        return proc.stdout,result['whole_e']
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        closed=[]
+        for e,(text,proved) in zip(domain,pool.map(run,domain),strict=True):
+            print(text,end='',flush=True)
+            if proved:closed.append(e)
+        return closed
+
+
 def main():
     assert __debug__
     parser=argparse.ArgumentParser(description=__doc__)
@@ -180,7 +201,11 @@ def main():
     parser.add_argument('--e',type=int)
     parser.add_argument('--h',type=int)
     parser.add_argument('--k',type=int)
+    parser.add_argument('--workers',type=int,default=1,help='number of independent exact-e subprocesses')
+    parser.add_argument('--child-summary',action='store_true',help=argparse.SUPPRESS)
     args=parser.parse_args()
+    assert 1<=args.workers<=64 and (args.workers==1 or args.e is None)
+    assert not args.child_summary or (args.e is not None and args.h is None and args.k is None)
     assert args.e is None or args.f is not None
     assert args.h is None or (args.f==30 and args.e in (16,18,28)) or (args.f==22 and args.e in MORE22)
     assert args.k is None or (args.f,args.e,args.h) in FIFTH
@@ -188,6 +213,11 @@ def main():
     for f in ROOTS:
         if args.f not in (None,f):continue
         out,tail=branches(f,fdata)
+        if args.workers>1:
+            closed=parallel_e(f,out,args.workers)
+            opened=sorted(set(out)-set(closed))
+            print(json.dumps({'t':18,'f':f,'first_naked_tail':tail,'closed':closed,'open':opened,'PROVED':not opened}),flush=True)
+            continue
         closed=[]
         for e in out:
             if args.e not in (None,e):continue
@@ -243,6 +273,8 @@ def main():
                 if not op:closed.append(e)
         if args.e is not None:
             assert args.e in out and (closed==[args.e] or (f==30 and args.e in (16,18,28)) or (f==22 and args.e in MORE22))
+            if args.child_summary:
+                print(json.dumps({'t':18,'f':f,'exact_satellite_exponent':args.e,'whole_e':closed==[args.e]}),flush=True)
         else:
             opened=sorted(set(out)-set(closed))
             print(json.dumps({'t':18,'f':f,'first_naked_tail':tail,'closed':closed,'open':opened,'PROVED':not opened}),flush=True)
