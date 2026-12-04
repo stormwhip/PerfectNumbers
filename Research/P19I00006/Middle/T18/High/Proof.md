@@ -1,0 +1,13 @@
+# Nested exact branches for t=18, f=22 and f=30
+
+Scope: canonical `(19,18)`, `N ≤ 10^2400`, `Q=σ(19^18)`, exact `v_Q(N)=18`, and `S=682621057` with exact exponent `f=22` or `30`. The [parent replay](../Replay.py) proves the fixed divisibility, including the necessity of the `S` split. Under `f=22`, the next compelled prime is `28843`, necessarily ordinary; under `f=30`, the next compelled prime is `1304323637`, which may occupy the Euler slot. Both occur exactly once in the fixed sigma product.
+
+The [nested replay](Replay.py) independently enumerates the exact exponent of the named prime to the first naked monotone size tail, checks Euler parity and prefix supplier overshoot, and requires that the exact prefix union with its forced sigma divide `N` within the bound. This leaves 65 legal rows for `f=22` and 42 for `f=30`. Every retained certificate is a conditional owned forest checked by two integer recurrences; optional exclusions of small primes require exact abundancy witnesses. A conditional leaf never counts as a parent closure.
+
+```text
+python -I -S -B -X int_max_str_digits=0 Research/P19I00006/Middle/T18/High/Replay.py
+```
+
+Use `--f 30 --e 1` to replay the [f30 exponent-one certificate](F30E1.json.gz) in isolation, or just `--f 30` to replay the entire current subpartition. The final summary line for each parent lists accepted leaves and their exact open complement; it only reports `PROVED:true` if there are no open child valuations.
+
+For the remaining difficult f30 secondary exponents, prime `19841` also divides the fixed sigma, so the verifier optionally partitions the exact `19841` exponent `h` in the same manner. Files named `F30E<e>H<h>.json.gz` are valid only for that exact fourth-axis leaf. They contain either a forest, or certified compulsory prime roots whose exact product of minimal abundancy ratios already exceeds 2. `--f 30 --e 28` replays the full e28 partition (46 leaves, complete); `--f 30 --e 28 --h 1` replays just [one fourth-axis leaf](F30E28H1.json.gz). Under e16, h2 is further split on compelled ordinary `30283471`, with exactly 24 arithmetic-live even exponents `k=2,4,...,48`. `--f 30 --e 16 --h 2` replays this entire fifth-axis subpartition, while `--k 2` selects [one exact leaf](F30E16H2K2.json.gz). The full f30 proof uses 40 direct e-leaf forests, 46 e28 fourth-axis leaves, 65 e16 fourth-axis leaves (one replaced by 24 fifth-axis leaves), for 174 terminal certificates. The [cold receipt index](Receipt.jsonl) records these and the redundant independently accepted e18,h60 certificate, with artifact hashes and verifier outcomes.

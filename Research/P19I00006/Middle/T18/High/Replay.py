@@ -1,0 +1,210 @@
+"""Cold replay of nested exact satellite leaves under t=18, f=22/30."""
+from fractions import Fraction
+from functools import cache
+from hashlib import sha256
+from math import gcd,prod
+from pathlib import Path
+import argparse,gzip,json,sys
+
+HERE=Path(__file__).resolve().parent
+R=HERE.parents[3]
+sys.path[:0]=[str(HERE.parent),str(R/'Nov25/Compose'),str(R/'P7I00007/H2Next')]
+from Replay import B,Q,P,S,base,axis,sigma
+import Compose
+from BigPrime import certify_ecpp,prime64
+from Exhaustive import replay as exhaustive
+from types import SimpleNamespace
+
+ROOTS={22:28843,30:1304323637}
+MORE22={2:4003,4:1725966669365401,6:23953942037109970033,10:337331670086433680681,
+        46:4207861496878286317663009423031,66:659206591451,70:38081987,78:9738373451,
+        82:27851198178481,100:160591,106:857}
+MORE22_COUNTS={2:80,4:28,6:22,10:20,46:6,66:12,70:18,78:12,82:12,100:13,106:29}
+
+def branches(f,fdata):
+    p=ROOTS[f]
+    x0,d,s0=fdata[f]
+    assert prime64(p) and d%p==0 and d%p**2!=0
+    out=[]
+    h=1
+    while x0*p**h<=B:
+        if h%2==0 or h%4==p%4==1:
+            x=x0*p**h
+            odd=s0*sigma(p,h)//(1+h%2)
+            if x*(odd//gcd(odd,x))<=B and all(odd%z**(e+1) for z,e in ((P,18),(Q,18),(S,f),(p,h))):
+                out.append(h)
+        h+=1
+    assert len(out)=={22:65,30:42}[f]
+    return out,h
+
+
+def fourth(f,e,fdata):
+    r=MORE22[e] if f==22 else 19841
+    v={16:65,18:62,28:46}[e] if f==30 else MORE22_COUNTS[e]
+    p=ROOTS[f]
+    X,D,T=fdata[f]
+    X*=p**e
+    T*=sigma(p,e)
+    assert T%r==0 and r not in (P,Q,S,p) and e%2==0
+    if r<2**64:
+        assert prime64(r)
+    else:
+        chain=json.loads((HERE/'FourthPrimes22.json').read_bytes())[str(r)]
+        assert certify_ecpp(r,chain)
+    out=[]
+    h=1
+    while X*r**h<=B:
+        if h%2==0 or h%4==r%4==1:
+            Y=X*r**h
+            raw=T*sigma(r,h)
+            assert raw&-raw==1+h%2
+            odd=raw//(1+h%2)
+            if Y*(odd//gcd(odd,Y))<=B and all(odd%z**(a+1) for z,a in ((P,18),(Q,18),(S,f),(p,e),(r,h))):
+                out.append(h)
+        h+=1
+    assert len(out)==v
+    return out,h,r
+
+
+def fifth(fdata):
+    p,r,z=ROOTS[30],19841,30283471
+    X,_,T=fdata[30]
+    X*=p**16*r**2
+    T*=sigma(p,16)*sigma(r,2)
+    assert prime64(z) and z%4==3 and T%z==0
+    out=[]
+    k=2
+    while X*z**k<=B:
+        Y=X*z**k
+        odd=T*sigma(z,k)
+        assert odd%2
+        if Y*(odd//gcd(odd,Y))<=B and all(odd%q**(a+1) for q,a in ((P,18),(Q,18),(S,30),(p,16),(r,2),(z,k))):
+            out.append(k)
+        k+=2
+    assert out==list(range(2,49,2))
+    return out,k
+
+
+def verify(f,e,h=None,k=None):
+    p=ROOTS[f]
+    name=f'F{f}E{e}'+(f'H{h}' if h is not None else '')+(f'K{k}' if k is not None else '')
+    raw=(HERE/(name+'.json.gz')).read_bytes()
+    data=json.loads(gzip.decompress(raw))
+    assert set(data) in ({'ec','pock','roots','edges','head','bad'},{'abundance','ec','pock'})
+    assert not set(data['ec'])&set(data['pock'])
+    @cache
+    def prime(z):
+        if z<2**64:return prime64(z)
+        k=str(z)
+        if k in data['ec']:return certify_ecpp(z,data['ec'][k])
+        F=1; seen=set()
+        for r,h,a in data['pock'][k]:
+            assert r not in seen and 1<r<z and 1<=h<=z.bit_length() and 1<a<z
+            assert prime(r) and pow(a,z-1,z)==1 and gcd(pow(a,(z-1)//r,z)-1,z)==1
+            seen.add(r);F*=r**h
+        return (z-1)%F==0 and F*F>z
+    prefix=[(P,18),(Q,18),(S,f),(p,e)]
+    assert e%2==0 or e%4==p%4==1
+    leaf={}
+    if h is not None:
+        r=MORE22[e] if f==22 else 19841
+        assert e%2==0 and (h%2==0 or h%4==r%4==1)
+        prefix.append((r,h))
+        leaf[f'exact_{r}_exponent']=h
+    if k is not None:
+        assert (f,e,h)==(30,16,2) and k%2==0
+        prefix.append((30283471,k))
+        leaf['exact_30283471_exponent']=k
+    if 'abundance' in data:
+        roots=data['abundance']; s=Compose.State(prefix)
+        assert len(roots)==len(set(roots)) and set(roots).isdisjoint({2,*dict(prefix)})
+        assert all(prime(z) and s.D%z==0 for z in roots)
+        value=Fraction(s.S*(2 if s.fixed_euler else 1),s.X)
+        for z in roots:
+            a=Compose.valuation(s.D,z)
+            k=a+a%2
+            if not s.fixed_euler and z%4==1:k=min(k,a+(1-a)%4)
+            value*=Fraction(sigma(z,k),z**k)
+        assert value>2
+        print(json.dumps({'t':18,'f':f,'satellite_prime':p,'exact_satellite_exponent':e,'PROVED':True,
+                          'method':'exact abundance','roots':len(roots),'sha256':sha256(raw).hexdigest(),
+                          **leaf}),flush=True)
+        return
+    roots,edges,head,bad=[data[k] for k in ('roots','edges','head','bad')]
+    assert set(bad).isdisjoint({2,*dict(prefix),*roots}) and len(bad)==len(set(bad))
+    s=Compose.State(prefix,absent=bad)
+    assert not s.conflict and s.bad==tuple(bad) and s.fixed_euler==bool((e+(h or 0))%2)
+    def mn(z,v):return min(v+v%2,v+(1-v)%4) if not s.fixed_euler and z%4==1 else v+v%2
+    def A(z,v):return Fraction(sigma(z,v),z**v)
+    abundance=prod(A(z,h) for z,h in prefix)*prod(A(z,mn(z,Compose.valuation(s.D,z))) for z in roots)
+    assert all(prime(z) and abundance*A(z,mn(z,1))>2 for z in bad)
+    Compose.validate_forest(s,roots,edges,head,prime)
+    one,_=Compose.Forest(s,roots,edges,head).lower()
+    if s.fixed_euler:
+        from runpy import run_path
+        two=run_path(str(HERE.parents[2]/'Small/Replay.py'))['independent_forest'](s,roots,edges)
+    else:
+        two=exhaustive(SimpleNamespace(rows=s.rows,X=s.X,D=s.D,bad=s.bad),roots,edges)
+    assert one>B and two>B, ('Compose floor bits',one.bit_length(),'independent floor bits',two.bit_length())
+    print(json.dumps({'t':18,'f':f,'satellite_prime':p,'exact_satellite_exponent':e,'PROVED':True,
+                      'forest_edges':len(edges),'compose_bits':one.bit_length(),
+                      'sha256':sha256(raw).hexdigest(),'independent_gt_B':True,
+                      **leaf}),flush=True)
+
+
+def main():
+    assert __debug__
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--f',type=int,choices=ROOTS)
+    parser.add_argument('--e',type=int)
+    parser.add_argument('--h',type=int)
+    parser.add_argument('--k',type=int)
+    args=parser.parse_args()
+    assert args.e is None or args.f is not None
+    assert args.h is None or (args.f==30 and args.e in (16,18,28)) or (args.f==22 and args.e in MORE22)
+    assert args.k is None or (args.f,args.e,args.h)==(30,16,2)
+    fdata=axis(*base())
+    for f in ROOTS:
+        if args.f not in (None,f):continue
+        out,tail=branches(f,fdata)
+        closed=[]
+        for e in out:
+            if args.e not in (None,e):continue
+            if args.h is None and (HERE/f'F{f}E{e}.json.gz').exists():
+                verify(f,e);closed.append(e)
+            elif (f==30 and e in (16,18,28)) or (f==22 and e in MORE22):
+                sub,subtail,r=fourth(f,e,fdata)
+                done=[]
+                for h in sub:
+                    if args.h not in (None,h):continue
+                    if args.k is None and (HERE/f'F{f}E{e}H{h}.json.gz').exists():
+                        verify(f,e,h);done.append(h)
+                    elif (f,e,h)==(30,16,2):
+                        deeper,deep_tail=fifth(fdata)
+                        passed=[]
+                        for k in deeper:
+                            if args.k not in (None,k):continue
+                            if (HERE/f'F{f}E{e}H{h}K{k}.json.gz').exists():
+                                verify(f,e,h,k);passed.append(k)
+                        if args.k is not None:
+                            assert passed==[args.k]
+                            return
+                        live=sorted(set(deeper)-set(passed))
+                        print(json.dumps({'t':18,'f':30,'exact_satellite_exponent':16,'exact_19841_exponent':2,
+                                          'fifth_prime':30283471,'first_naked_tail':deep_tail,
+                                          'closed':passed,'open':live,'PROVED':not live}),flush=True)
+                        if not live:done.append(h)
+                if args.h is not None:
+                    assert args.h in sub and (done==[args.h] or (f,e,args.h)==(30,16,2))
+                    return
+                op=sorted(set(sub)-set(done))
+                print(json.dumps({'t':18,'f':f,'exact_satellite_exponent':e,'fourth_prime':r,
+                                  'first_naked_tail':subtail,'closed':done,'open':op,'PROVED':not op}),flush=True)
+                if not op:closed.append(e)
+        if args.e is not None:
+            assert args.e in out and (closed==[args.e] or (f==30 and args.e in (16,18,28)) or (f==22 and args.e in MORE22))
+        else:
+            opened=sorted(set(out)-set(closed))
+            print(json.dumps({'t':18,'f':f,'first_naked_tail':tail,'closed':closed,'open':opened,'PROVED':not opened}),flush=True)
+
+if __name__=='__main__':main()

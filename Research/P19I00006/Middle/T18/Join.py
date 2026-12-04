@@ -25,6 +25,12 @@ def verify():
     assert (f4['key'],f4['t'],f4['f'])==([19,18],18,4)
     assert f4['status']=='PROVED' and f4['whole_satellite_fiber'] is True and f4['remaining']==[]
     covered.add(4)
+    job=subprocess.run([sys.executable,'-I','-S','-B','-X','int_max_str_digits=0',
+                        str(H/'High'/'Replay.py'),'--f','30'],check=True,stdout=subprocess.PIPE)
+    f30=json.loads(job.stdout.splitlines()[-1])
+    assert (f30['t'],f30['f'])==(18,30)
+    assert f30['PROVED'] is True and f30['open']==[] and len(f30['closed'])==42
+    covered.add(30)
     # No optional partial packet is accepted as whole-satellite evidence.
     remaining=sorted(live-covered)
     return {**base,'status':'OPEN' if remaining else 'PROVED','whole_fiber':not remaining,
