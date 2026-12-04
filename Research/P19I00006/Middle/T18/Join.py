@@ -5,6 +5,7 @@ Low, Low4, or High never changes this receipt.
 """
 import json
 from pathlib import Path
+import subprocess
 import sys
 
 H=Path(__file__).resolve().parent
@@ -18,11 +19,15 @@ def verify():
     live=set(base['closed_exact_satellite_union'])|set(base['remaining_exact_satellite'])
     covered=set(base['closed_exact_satellite_union'])
     assert len(live)==66 and len(covered)==61 and live-covered=={1,2,4,22,30}
-    # Future adapters belong here. Each must independently prove its entire
-    # f-scoped exact exponent domain (not merely finish some descendants).
-    # No optional partial packet is accepted as whole-f evidence here.
+    job=subprocess.run([sys.executable,'-I','-S','-B','-X','int_max_str_digits=0',
+                        str(H/'Low4'/'Replay.py')],check=True,stdout=subprocess.PIPE)
+    f4=json.loads(job.stdout.splitlines()[-1])
+    assert (f4['key'],f4['t'],f4['f'])==([19,18],18,4)
+    assert f4['status']=='PROVED' and f4['whole_satellite_fiber'] is True and f4['remaining']==[]
+    covered.add(4)
+    # No optional partial packet is accepted as whole-satellite evidence.
     remaining=sorted(live-covered)
-    return {**base,'status':'OPEN' if remaining else 'PROVED',
+    return {**base,'status':'OPEN' if remaining else 'PROVED','whole_fiber':not remaining,
             'whole_t_fiber_closed':not remaining,'arithmetic_live_exact_satellites':sorted(live),
             'closed_exact_satellite_union':sorted(covered),'remaining_exact_satellite':remaining}
 
