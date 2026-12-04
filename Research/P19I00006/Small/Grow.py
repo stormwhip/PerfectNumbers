@@ -29,12 +29,15 @@ Q = 109912203092239643840221
 MASK = (1 << 64)-1
 ENTRY = struct.Struct('<QQQI4x')
 BRANCHES = {
+    't18f4': ([(682621057,4)], [], [], {}),
     'whole': ([], [], [], {}),
     'E5': ([(5,1),(3,2)], [], [], {}),
     'not5': ([], [], [5], {}),
     'no5ex3': ([(3,2)], [], [5], {}),
     'no5hi3': ([], [], [5], {3:4}),
     'not5not7': ([], [], [5,7], {}),
+    'not5not7ex3': ([(3,2)], [], [5,7], {}),
+    'not5not7hi3': ([], [], [5,7], {3:4}),
     'yes7': ([], [7], [5], {}),
     'yes7ex3': ([(3,2)], [7], [5], {}),
     'yes7hi3': ([], [7], [5], {3:4}),
@@ -110,31 +113,47 @@ def main():
     cli.add_argument('--bank', type=Path, default=Path('/home/storm/opn'))
     cli.add_argument('--gp', default=shutil.which('gp') or str(WORK/'pari/usr/bin/gp'))
     cli.add_argument('--revisit', action='store_true', help='ignore cached tried row set, retaining owned edges')
+    cli.add_argument('--saturated', action='store_true', help='filter additional outputs into fully supplied exact rows')
+    cli.add_argument('--t1-caps', action='store_true', help='use the checkable t1 receiver maximum exponents')
     cli.add_argument('--exact', type=int, nargs=2, metavar=('PRIME','EXP'), action='append', default=[],
                      help='experimental additional exact row; creates a distinct Work checkpoint')
+    cli.add_argument('--min', type=int, nargs=2, metavar=('PRIME','EXP'), action='append', default=[],
+                     help='experimental lower exponent at an already forced root')
     args = cli.parse_args()
     if not (1 <= args.head <= 1024 and args.rounds >= 1):
         cli.error('use head 1..1024 and a positive rounds count')
     t, branch, head = args.t, args.branch, args.head
-    if ((branch in {'E5','not5','no5ex3','no5hi3','not5not7','yes7','yes7ex3','yes7hi3','yes7ex3ex7','yes7ex3hi7'} and t != 2) or
+    if args.t1_caps:
+        if t != 1:
+            cli.error('t1 receiver caps require t=1')
+        sys.path.insert(0,str(HERE.parent/'T1Only3'))
+        from Capped import install
+        install(C)
+        sys.path.pop(0)
+    if ((branch=='t18f4' and t!=18) or
+            (branch in {'E5','not5','no5ex3','no5hi3','not5not7','not5not7ex3','not5not7hi3',
+                    'yes7','yes7ex3','yes7hi3','yes7ex3ex7','yes7ex3hi7'} and t != 2) or
             (branch in {'yes3','yes5','yes35','not35','yes3not5','yes5not3'} and t != 1)):
         cli.error('support branch and first valuation do not match')
     WORK.mkdir(exist_ok=True)
     stem = f'{t}{"-"+branch if branch != "whole" else ""}'
-    if any(p < 3 or e < 1 or e > 6000 for p,e in args.exact):
-        cli.error('exact row requires prime >=3 and exponent 1..6000')
-    tag = ''.join(f'-x{p}e{e}' for p,e in sorted(args.exact))
+    if any(p < 3 or e < 1 or e > 6000 for p,e in args.exact+args.min):
+        cli.error('rows require prime >=3 and exponent 1..6000')
+    tag = ''.join(f'-x{p}e{e}' for p,e in sorted(args.exact)) + ''.join(f'-m{p}e{e}' for p,e in sorted(args.min))
     if len(tag) > 90:
         tag = '-x'+sha256(tag.encode('ascii')).hexdigest()[:24]
-    path = WORK/f'{stem}{tag}.grow.json'
+    ordinary_path = WORK/f'{stem}{tag}.grow.json'
+    path = WORK/f'{stem}{tag}{"-sat" if args.saturated else ""}{"-capped" if args.t1_caps else ""}.grow.json'
     if branch in ('yes7ex3ex7','yes7ex3hi7'):
         fallback = f'{t}-yes7ex3'
+    elif branch in ('not5not7ex3','not5not7hi3'):
+        fallback = f'{t}-no5'+('ex3' if branch.endswith('ex3') else 'hi3')
     elif branch in ('no5ex3','no5hi3','yes7','yes7ex3','yes7hi3','not5not7'):
         fallback = f'{t}-not5'
     else:
         fallback = str(t)
     bpath = WORK/f'{stem}.grow.json'
-    source = path if path.exists() else bpath if bpath.exists() else WORK/f'{fallback}.grow.json'
+    source = path if path.exists() else ordinary_path if ordinary_path.exists() else bpath if bpath.exists() else WORK/f'{fallback}.grow.json'
     book = json.loads(source.read_bytes()) if source.exists() else dict(ec={}, pock={}, edges=[], seen=[])
     ec, pk = book['ec'], book['pock']
     old_ec = json.loads((R/'Dec04Frontier2400/LowKeys/Registry.json').read_bytes())['ecpp']
@@ -210,13 +229,19 @@ def main():
         cli.error('exact exponent contradicts branch lower bound')
     present = [p for p in present if p not in rowset]
     low = {p:e for p,e in low.items() if p not in rowset}
+    for p,e in args.min:
+        if p in rowset or not prime(p):
+            cli.error('minimum must name a certified, non-exact root')
+        low[p] = max(low.get(p,1),e)
     seed = C.State(rows,present=present,absent=absent)
     d = seed.D
-    candidates = hints(WORK/f'{t}.allow') | hints(WORK/f'{t}.hints')
+    candidates = hints(WORK/f'{t}.allow') | hints(WORK/f'{t}.hints') | set(book.get('roots',()))
     candidates.update(factors(Q,t,d))
     for p,e in append:
         candidates.update(q for q in factors(p,e,sigma(p,e)) if d%q==0)
-    roots = sorted({p for p in candidates if d%p == 0 and p not in absent and prime(p)} | set(present))
+    roots = sorted({p for p in candidates|set(low) if d%p == 0 and p not in absent and prime(p)} | set(present))
+    if not set(low) <= set(roots):
+        cli.error('every minimum exponent must be rooted in known forced support')
     min_i = prod(abundancy(p,e) for p,e in rows)
     min_i *= prod(abundancy(p,minimum(p,max(1,C.valuation(d,p),low.get(p,0)),seed.fixed_euler)) for p in roots)
     bad = sorted(set(absent) | {p for p in trial[:120] if p not in seed.rows and p not in roots and
@@ -226,6 +251,12 @@ def main():
     if state.conflict or min_i > 2:
         print('discovery conflict; needs independent proof', flush=True)
         return
+    # If an exact row is fully supplied by other fixed rows, no unknown
+    # component may emit its base. Compose's row filters can price that
+    # condition without a structural support ban in the original state.
+    saturated = tuple(sorted(p for p,e in rows if C.valuation(state.S,p) == e)) if args.saturated else ()
+    state.bad = (*state.bad,*saturated)
+    print('saturated fixed outputs',saturated,flush=True)
     pending = {p:z for p,z in book['edges'] if p not in bad and p not in state.rows and p not in roots and d%p}
     owners = {}
     reached = set(roots)

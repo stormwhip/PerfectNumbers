@@ -8,26 +8,35 @@ from math import gcd, prod
 from fractions import Fraction
 from pathlib import Path
 import sys
-from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
 RESEARCH = HERE.parents[1]
 sys.path[:0] = [str(RESEARCH / sub) for sub in (
-    'ProofTreeV22', 'Nov25/Compose', 'Dec04Frontier2400/LowKeys',
-    'P7I00007/H2Next')]
+    'ProofTreeV22', 'Nov25/Compose', 'Dec04Frontier2400/LowKeys')]
 import Compose
 from BigPrime import certify_ecpp, load_registry, prime64
-from Exhaustive import replay as exhaustive_forest
 from Prepare import domain
 
 B = 10**2400
 Q = 109912203092239643840221
+S2 = 10760206295810970254814774980512127221
 OPEN_BEFORE = (1, 2, 4, 5, 6, 8, 9)
-CERTIFIED = (4, 5, 6, 8, 9)
+DIRECT = (4, 5, 6, 8, 9)
+CERTIFIED = (2, *DIRECT)
 DIGESTS = {
     '1-P35': 'c686cb860f21927ace0be928e62e228f632e9d6519b05c18655445b909aa3fdb',
+    '1-N35S22': '8f6887aff3f24a8cc092884ed7b0faff4da0b49bd8467e90ba589d71bb6426f6',
     '2-E5': '67afc4334f623293f53e88811d35e36b7a95abd56207e1dd25e8d337bf16b6f4',
     '2-P7H3': 'ef7d9754b132d9bcd319f0bd1e8419869b28206a412b79b831bce98c0ab1f24c',
+    '2-P7V157': '0522902bbee69c07ae7997fedb340e46c5491a51dd0ae0c1094a6565bed8d9e0',
+    '2-P7VS2': '5df0d49af0d6a2953bfe47d00b7a4fdc04a8bb1d3e5ec76f7aad2a726d469ce3',
+    '2-E7S26': '427d0ee26b3971f51f92cd25c9847599a159a1ab219f7bd379f627930b39df7e',
+    '2-E7SAT3': '94c96536eff2b770bfaeff78148c970fee6ee4159670b2fafe859f31ff71fa22',
+    '2-H7S26': '6d33cf0945d02c39c87e99b281374778612479d17c3b328d5ad2e430bf0ee1e1',
+    '2-H7S22': '5733b85b8de34b5279652028fc246ab50b736fe8af805f6f13e8c46bd688b9f4',
+    '2-H7H8': '9dbcd480c63ba32c6a8d27438662ca9f42b97ec24b9e8576e3f53e7bf3142e93',
+    '2-N57E3': 'ebec1790cd18fe4de2289da0b3ae06488e4dfce1cbaebebf4c39b84fe89a0282',
+    '2-N57H3': '982e3abc87bc6022ae069dc16db5cd04a7a358572f062be74874c98a7d23227b',
     '4': '4faf9cd1cfc3518a6a97ee64ca35265f89912b07e52677930f37c6c90316d3db',
     '5': '608799968c9ced568258f54d07619cd7047b50d82da5b83bf63ce59a0b7dd4e7',
     '6': 'ebeb8061a26ba0a50fa6f5983ab133f3bb0a6b968ac8c4776db2a8751f9eb2e7',
@@ -52,7 +61,13 @@ def minexp(z, c, fixed_euler):
 def verify_forest(path, t, branch='whole_fiber'):
     raw = path.read_bytes()
     digest = sha256(raw).hexdigest()
-    tag = {'5_present':'2-E5','3_and_5_present':'1-P35','7_present_v3_ge_4':'2-P7H3'}.get(branch,str(t))
+    tag = {'5_present':'2-E5','3_and_5_present':'1-P35','7_present_v3_ge_4':'2-P7H3',
+           '7_present_v3_2_v157_1':'2-P7V157', '7_present_v3_2_vS2_1':'2-P7VS2',
+           'v7_2_v3_2_vS2_6':'2-E7S26','v7_ge_4_v3_2_vS2_6':'2-H7S26',
+           'v7_2_v3_2_saturated3':'2-E7SAT3','v7_ge_4_v3_2_vS2_2':'2-H7S22',
+           'v7_ge_4_v3_2_vS2_ge_8':'2-H7H8',
+           'not5not7_v3_2':'2-N57E3','not5not7_v3_ge_4':'2-N57H3',
+           'neither_3_nor_5_vsat_22':'1-N35S22'}.get(branch,str(t))
     if path.resolve().parent == HERE:
         assert digest == DIGESTS[tag]
     else:
@@ -92,7 +107,7 @@ def verify_forest(path, t, branch='whole_fiber'):
     assert prime(19) and prime(Q) and sigma(19, 18) == Q
     roots, edges, bad, head = (book[k] for k in ('roots', 'edges', 'bad', 'head'))
     rows = [(19,18),(Q,t)]
-    present, low, assumed_absent = [], {}, set()
+    present, low, assumed_absent, saturated = [], {}, set(), ()
     if branch == '5_present':
         # Cover the entire 5-present branch; derive the extra exact rows.
         assert t == 2
@@ -117,6 +132,45 @@ def verify_forest(path, t, branch='whole_fiber'):
         assert t == 2 and prime(3) and prime(7)
         assert sigma(Q,t)%3 == 0
         present, low, assumed_absent = [7], {3:4}, {5}
+    elif branch in ('7_present_v3_2_v157_1','7_present_v3_2_vS2_1'):
+        sat = 157 if branch == '7_present_v3_2_v157_1' else S2
+        assert t == 2 and all(prime(z) for z in (3,7,sat)) and sigma(Q,t)%(3*sat) == 0
+        rows += [(3,2),(sat,1)]
+        present, assumed_absent = [7], {5}
+    elif branch in ('v7_2_v3_2_vS2_6','v7_ge_4_v3_2_vS2_6'):
+        assert t == 2 and all(prime(z) for z in (3,7,157,S2)) and sigma(Q,t)%(3*157*S2) == 0
+        # Subcells after v157=1 is separately excluded under the same parents.
+        rows += [(3,2),(S2,6)]
+        low, assumed_absent = {157:2}, {5}
+        if branch == 'v7_2_v3_2_vS2_6':
+            rows += [(7,2)]
+        else:
+            present = [7]
+            low[7] = 4
+    elif branch == 'v7_ge_4_v3_2_vS2_2':
+        assert t == 2 and all(prime(z) for z in (3,7,157,S2)) and sigma(Q,t)%(3*157*S2) == 0
+        rows += [(3,2),(S2,2)]
+        present, low, assumed_absent, saturated = [7], {7:4,157:2}, {5}, (3,)
+    elif branch == 'v7_ge_4_v3_2_vS2_ge_8':
+        assert t == 2 and all(prime(z) for z in (3,7,157,S2)) and sigma(Q,t)%(3*157*S2) == 0
+        rows += [(3,2)]
+        present, low, assumed_absent = [7], {7:4,157:2,S2:8}, {5}
+    elif branch == 'v7_2_v3_2_saturated3':
+        assert t == 2 and all(prime(z) for z in (3,7,157,S2)) and sigma(Q,t)%(3*157*S2) == 0
+        rows += [(3,2),(7,2)]
+        low, assumed_absent, saturated = {157:2,S2:2}, {5}, (3,)
+    elif branch in ('not5not7_v3_2','not5not7_v3_ge_4'):
+        assert t == 2 and prime(3) and sigma(Q,t)%3 == 0
+        assumed_absent = {5,7}
+        if branch.endswith('_ge_4'):
+            low = {3:4}
+        else:
+            rows += [(3,2)]
+    elif branch == 'neither_3_nor_5_vsat_22':
+        sat = 16842464147039939
+        assert t == 1 and prime(sat) and sigma(Q,1)%sat == 0
+        rows += [(sat,22)]
+        assumed_absent = {3,5}
     else:
         assert branch == 'whole_fiber'
     x = prod(z**e for z,e in rows)
@@ -150,6 +204,11 @@ def verify_forest(path, t, branch='whole_fiber'):
             assert z not in seen
             seen.add(z)
             z = parent[z]
+    for z in saturated:
+        assert z in s.rows and odd%z**s.rows[z] == 0 and odd%z**(s.rows[z]+1) != 0
+    # Supply equality at exact bases prohibits later sigma contributions;
+    # the new moduli are output constraints, not absence of those bases.
+    s.bad = (*s.bad,*saturated)
     one, _ = Compose.Forest(s, roots, edges, head).lower()
     # The frozen exhaustive checker treats Euler as optional across the forest;
     # when the Euler component is fixed, an optional Euler here is a relaxation.
@@ -165,8 +224,6 @@ def verify_forest(path, t, branch='whole_fiber'):
 
 
 def independent_forest(s, roots, edges):
-    if not s.fixed_euler and not s.lo and not s.present:
-        return exhaustive_forest(SimpleNamespace(rows=s.rows, X=s.X, D=s.D, bad=s.bad), roots, edges)
     # An all-even state is enough after the Euler slot is fixed; otherwise
     # carry an independent two-way parity-budget recurrence, with no head cap.
     U = prod(s.rows)*prod(roots)*prod(p for p, _ in edges)*s.D
@@ -182,7 +239,15 @@ def independent_forest(s, roots, edges):
             k += 1
         return k
 
-    cap = B+1
+    # The fixed exact prefix and residual output are already paid. Saturate
+    # individual subtree values once this remaining multiplicative budget
+    # is exhausted: all other subtree prices are positive integers.
+    d = s.D
+    for z in roots:
+        d //= z**valuation(s.D,z)
+    fixed = s.X*d
+    cap = B//fixed+1
+    children_product = {z:prod(kids[z]) for z in kids}
 
     @cache
     def can_euler(z):
@@ -208,20 +273,19 @@ def independent_forest(s, roots, edges):
                         unpaid //= g
                     value = min(cap,p*unpaid)
                     options = (cap,value) if mode else (value,cap)
-                    for q in kids[z]:
-                        if (v := valuation(out,q)):
-                            options = join(options,price(q,v))
+                    if value < cap and gcd(out,children_product[z]) > 1:
+                        for q in kids[z]:
+                            if (v := valuation(out,q)):
+                                options = join(options,price(q,v))
                     best = min(best[0],options[0]), min(best[1],options[1])
                 p *= ratio
         return best
 
-    x = (s.X,cap)
-    d = s.D
+    x = (1,cap)
     for z in roots:
         c = valuation(s.D,z)
-        d //= z**c
         x = join(x,price(z,max(1,c,s.lo.get(z,0))))
-    return min(cap,min(x)*d)
+    return fixed*min(x)
 
 
 def main():
@@ -238,21 +302,56 @@ def main():
             independent.append(t)
     assert tail == 104 and tuple(t for t in live if t <= 9) == tuple(independent) == OPEN_BEFORE
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('--only', choices=[*map(str,CERTIFIED),'2-E5','1-P35','2-P7H3'], nargs='+')
+    cli.add_argument('--only', choices=[*map(str,CERTIFIED),*(x for x in DIGESTS if '-' in x)], nargs='+')
     opts = cli.parse_args()
-    if opts.only is None or '1-P35' in opts.only:
+    def want(tag):
+        return opts.only is None or tag in opts.only or ('2' in opts.only and tag.startswith('2-'))
+
+    if want('1-P35'):
         verify_forest(HERE / 'P19f1-P35.forest.json.gz', 1, branch='3_and_5_present')
-    if opts.only is None or '2-E5' in opts.only:
+    if want('2-E5'):
         verify_forest(HERE / 'P19f2-E5.forest.json.gz', 2, branch='5_present')
-    if opts.only is None or '2-P7H3' in opts.only:
+    if want('2-P7H3'):
         verify_forest(HERE / 'P19f2-P7H3.forest.json.gz', 2, branch='7_present_v3_ge_4')
-    for t in CERTIFIED:
-        if opts.only is None or str(t) in opts.only:
+    if want('2-P7V157'):
+        verify_forest(HERE / 'P19f2-P7V157.forest.json.gz', 2, branch='7_present_v3_2_v157_1')
+    if want('2-P7VS2'):
+        verify_forest(HERE / 'P19f2-P7VS2.forest.json.gz', 2, branch='7_present_v3_2_vS2_1')
+    if want('1-N35S22'):
+        verify_forest(HERE / 'P19f1-N35S22.forest.json.gz', 1, branch='neither_3_nor_5_vsat_22')
+    daughter = {'2-E7S26':'v7_2_v3_2_vS2_6','2-H7S26':'v7_ge_4_v3_2_vS2_6',
+                '2-H7S22':'v7_ge_4_v3_2_vS2_2','2-H7H8':'v7_ge_4_v3_2_vS2_ge_8',
+                '2-N57E3':'not5not7_v3_2','2-N57H3':'not5not7_v3_ge_4'}
+    if any(want(tag) for tag in ('2-E7S26','2-H7S26','2-H7S22','2-H7H8','2-E7SAT3')) and not want('2-P7V157'):
+        verify_forest(HERE / 'P19f2-P7V157.forest.json.gz', 2, branch='7_present_v3_2_v157_1')
+    if want('2-E7SAT3'):
+        if not want('2-P7VS2'):
+            verify_forest(HERE / 'P19f2-P7VS2.forest.json.gz', 2, branch='7_present_v3_2_vS2_1')
+        verify_forest(HERE / 'P19f2-E7SAT3.forest.json.gz', 2, branch='v7_2_v3_2_saturated3')
+    for tag, branch in daughter.items():
+        if want(tag):
+            verify_forest(HERE / f'P19f{tag}.forest.json.gz', 2, branch=branch)
+    for t in DIRECT:
+        if want(str(t)):
             verify_forest(HERE / f'P19f{t}.forest.json.gz', t)
+    if want('2'):
+        # In the final high-7 residual, e=4 feeds banned 5. For e=5,
+        # Euler is fixed at S2 and the following forced even roots
+        # already force overabundance, allowing the monotone jump to 8.
+        compuls = (13,37,103,157,211,183361)
+        assert all(prime64(p) for p in compuls) and sigma(Q,2)*sigma(S2,5)%prod(compuls)==0
+        assert sigma(S2,4)%5 == 0
+        assert (abundancy(19,18)*abundancy(Q,2)*abundancy(3,2)*abundancy(S2,5)*abundancy(7,4)
+                *prod(abundancy(p,2) for p in compuls) > 2)
+        assert sigma(Q,2)%(3*157*S2) == 0 and all(prime64(p) and p%4==3 for p in (3,7))
+        assert tuple(e for e in range(1,8) if (e%2==0 or e%4==1)) == (1,2,4,5,6)
+        print(json.dumps({'t':2,'scope':'whole_fiber_join','PROVED':True,'whole_fiber':True,
+                          'cover':['5 present','5 absent and 7 present','5 and 7 absent'],
+                          'odd_S2_small_allowed':[1,5],'low_S2_removed':[1,2,4,5,6],
+                          'S2':str(S2)}),flush=True)
     if opts.only is None:
         print(json.dumps({'newly_closed': CERTIFIED, 'OPEN_t_le_9': sorted(set(OPEN_BEFORE)-set(CERTIFIED)),
-                          'necessary_in_open_t1': '3 and 5 cannot both divide N',
-                          'necessary_in_open_t2': '5 absent, and 7 present implies v3=2'}))
+                          'necessary_in_open_t1': '3 and 5 cannot both divide N; if both absent, v16842464147039939!=22'}))
 
 
 if __name__ == '__main__':

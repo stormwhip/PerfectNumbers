@@ -69,6 +69,17 @@ def main():
         high_e13 = i(19,18)*i(Q,t)*i(3,6)*i(7,2)*i(13,1)*prod(i(p,2) for p in roots if p not in (3,13))
         assert high_e13*i(7,4)/i(7,2) > 2
         assert high_e13 < 2
+        if t == 2:
+            S2 = 10760206295810970254814774980512127221
+            # The S2 base is certified in the frozen 2-P7VS2 forest packet.
+            # This independent arithmetic implication is conditional on that
+            # prime base, so no probable-prime test is substituted here.
+            roots5 = (13,37,103,157,211,183361)
+            assert all(prime64(p) for p in roots5)
+            assert (sigma(Q,2)*sigma(S2,5))%prod(roots5) == 0
+            assert i(19,18)*i(Q,2)*i(3,2)*i(S2,5)*i(7,4)*prod(i(p,2) for p in roots5) > 2
+            assert sigma(S2,4)%5 == 0
+            print(json.dumps({'t':2, '5_absent_7_high_v3_2_implies_vS2_not': [4,5]}),flush=True)
         print(json.dumps({'t':t, 'whole_fiber_closed':False,
             '5_present_implies':{'v5':1, 'v3':2, 'absent':ban5},
             'v3_2_implies_v13_min':2,

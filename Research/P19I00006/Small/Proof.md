@@ -6,6 +6,7 @@ Scope: odd perfect `N ≤ B = 10^2400`, `19^18 ∥ N`, `Q = σ(19^18) = 10991220
 
 | `t` | Forest packet | Roots | Edges | Excluded support |
 |---:|---|---:|---:|---|
+| 2 | [Exhaustive assembly below](#whole-t2-assembly) | — | — | none |
 | 4 | [P19f4](P19f4.forest.json.gz) | 7 | 279 | `3` |
 | 5 | [P19f5](P19f5.forest.json.gz) | 7 | 310 | `5` |
 | 6 | [P19f6](P19f6.forest.json.gz) | 5 | 791 | none |
@@ -23,7 +24,7 @@ python -I -S -B -X int_max_str_digits=0 Research/P19I00006/Small/Replay.py
 python -I -S -B Research/P19I00006/Small/Necessary.py
 ```
 
-[Cold replay receipt](Receipt.jsonl) records individual SHA-256s, forest sizes and strict results. Use `--only 1-P35 2-E5 2-P7H3` or `--only 4 5 6 8 9` for selected packets.
+[Cold replay receipt](Receipt.jsonl) records individual SHA-256s, forest sizes and strict results. Use `--only 2` for the complete `t=2` join, `--only 1-P35 1-N35S22` for the conditional `t=1` packets, or `--only 4 5 6 8 9` for the other whole fibers.
 
 ## Optional discovery
 
@@ -34,8 +35,33 @@ bash Research/P19I00006/Small/Grow.sh 2 --branch E5 --head 220 --rounds 4
 bash Research/P19I00006/Small/Grow.sh 8 --head 180 --rounds 20
 ```
 
-[Grow.py](Grow.py) saves conditional forest candidates only in `Work/`, using current minimizers to choose rows for factoring. It can use the read-only bank under `/home/storm/opn` (override `--bank`) and optional PARI `gp` for ECPP discovery (override `--gp`). It also accepts one integer per line in `Work/<t>.allow` or `Work/<t>.hints` and ECM factor hints in `Work/ecm.<p>.<e>`; `--revisit` retries previously exhausted minimizing rows. Search and primality discovery can return incomplete results, growth is heuristic, and cached outputs are not evidence until checked by the cold replay. Staged tooling and factor/candidate caches are not part of this packet.
+[Grow.py](Grow.py) saves conditional forest candidates only in `Work/`, using current minimizers to choose rows for factoring. It can use the read-only bank under `/home/storm/opn` (override `--bank`) and optional PARI `gp` for ECPP discovery (override `--gp`). It also accepts one integer per line in `Work/<t>.allow` or `Work/<t>.hints` and ECM factor hints in `Work/ecm.<p>.<e>`; `--revisit` retries previously exhausted minimizing rows. The optional `--exact PRIME EXP` and `--min PRIME EXP` arguments are discovery-only refinements with separate checkpoints. `--saturated` incorporates justified output bans at fixed bases whose valuations are already fully supplied by the fixed prefix. Search and primality discovery can return incomplete results, growth is heuristic, and cached outputs are not evidence until checked by the cold replay. Staged tooling and factor/candidate caches are not part of this packet.
 
-## Remaining scope
+## Whole t=2 assembly
 
-The common V22 initial screen used `4 s / 600 nodes / depth 8 / trial 75000`, the same options and only `Q` on the large-prime allowlist for all seven fibers. Independent replay leaves every screen open (open leaf counts respectively `593,588,596,593,595,588,596`). These reconnaissance trees are not relied on by the complete forests. The remaining **whole fibers** in this scope are `t=1,2`. For `t=1`, the [four-root forest with 1,757 edges](P19f1-P35.forest.json.gz) excludes simultaneous presence of `3` and `5`. Since `Q` occupies the Euler slot, both valuations are even. Minimum abundancy excludes `13` and `11` when both primes are present, so `σ(3²)=13` and `11|σ(3⁴)` force `v₃ ≥ 6`. The increased abundancy then excludes `31`; `σ(5²)=31` and `11|σ(5⁴)` force `v₅ ≥ 6`. These exact lower valuations imply 20 explicit small-prime exclusions and the forest closes the whole joint-support branch. For `t=2`, `5|N` forces exact `5^1` (Euler) and exact `3^2` by minimum abundancy. Under those exact rows, the [four-root forest with 1,896 edges](P19f2-E5.forest.json.gz) independently exceeds `B` in both recurrences; its extra support exclusions are derived by the same minimum-abundancy test. In the `5∤N` branch, a [six-root forest with 2,904 edges](P19f2-P7H3.forest.json.gz) excludes `7|N` together with `v₃ ≥ 4`. Hence the precise uncovered part of `t=2` is `5∤N` and either `7∤N` or `7|N, v₃=2` (the compelled base `3` cannot be Euler). The [necessary-support checker](Necessary.py) separately reconstructs the conditional exact rows and verifies that if `7|N`, then `11,17,23` are absent; if `v₃=2`, two fixed sigma rows each supply 13, so `v₁₃≥2` (in particular, 13 cannot be Euler at exponent 1). The prefix-only forests stayed well below `B` on the remaining branches, even with all certified fixed-row prime factors; further progress needs stronger branch-local abundance, return or forced-row bounds.
+Write `S₂=10760206295810970254814774980512127221`. The compelled prime `3` cannot be Euler. We partition first by support of `5` and `7`, then assign only exact valuations or explicit lower tails:
+
+| Parent branch | Exhaustive closure |
+|---|---|
+| `5` present | Minimum abundancy forces Euler `5¹` and exact `3²`; the [four-root, 1,896-edge forest](P19f2-E5.forest.json.gz) closes that entire branch, with its additional bans derived by replay. |
+| `5` absent, `7` present, `v₃≥4` | [Six-root, 2,904-edge forest](P19f2-P7H3.forest.json.gz). |
+| `5` absent, `7` present, `v₃=2` | Exclude the exact Euler rows [157¹](P19f2-P7V157.forest.json.gz) and [S₂¹](P19f2-P7VS2.forest.json.gz). Both primes are compulsory, so `v₁₅₇,v_{S₂}≥2`. If `v₇=2`, the fixed output already exhausts `3²` and the [saturated forest](P19f2-E7SAT3.forest.json.gz) closes the entire branch. If `v₇≥4`, exclude `v_{S₂}=2` by [this saturated forest](P19f2-H7S22.forest.json.gz), `4` by banned `5` output, `5` by minimum abundancy, `6` by [this forest](P19f2-H7S26.forest.json.gz), and `≥8` by [this forest](P19f2-H7H8.forest.json.gz). Values `3,7` violate Euler parity. |
+| `5,7` both absent | The [exact `v₃=2` forest](P19f2-N57E3.forest.json.gz) closes with 4,702 edges; the [entire `v₃≥4` forest](P19f2-N57H3.forest.json.gz) closes with 4,679 edges. |
+
+The arithmetic `v_{S₂}=5` uses Euler at `S₂` and the compulsory ordinary roots `13,37,103,157,211,183361` from the fixed outputs; accounting their squares with the exact prefix and minimum `7⁴` already gives abundancy greater than 2. Output saturation forbids only new contributions to a fully supplied exact base; it does not ban the base from support. The [smaller exact-7 check](P19f2-E7S26.forest.json.gz) duplicates part of the saturated `v₇=2` branch and does not add coverage. `--only 2` replays the complete join.
+
+## t=1 with 5 present and 3 absent
+
+The separate [receiver-price proof](../T1Only3/ReceiverPrice.py) covers all `t=1` support branches and proves `v(3262949)≤28` and `v(16842464147039939)≤14`. Both bases are compulsory from `σ(Q)=2·3262949·16842464147039939`; the fixed Euler row `Q¹` makes both exponents positive and even. For `3∤N,5|N`, all seven exponents `2,4,6,8,10,12,14` of the second receiver are independently checked by [the capped proof replayer](../T1Only3/Replay.py) against [2](only5-2.json.gz), [4](only5-4.json.gz), [6](only5-6.json.gz), [8](only5-8.json.gz), [10](only5-10.json.gz), [12](only5-12.json.gz), and [14](only5-14.json.gz). The row cap is checked by receiver pricing before it enters either integer forest recurrence; it is not a search-budget truncation. This exhausts the whole `3∤N,5|N` support branch, not the other `t=1` support branches.
+
+```sh
+python -I -S -B -X int_max_str_digits=0 Research/P19I00006/T1Only3/Replay.py --branch only5
+```
+
+## Remaining `t=1` support and initial screen
+
+The common V22 initial screen used `4 s / 600 nodes / depth 8 / trial 75000`, the same options and only `Q` on the large-prime allowlist for all seven fibers. Independent replay leaves every screen open (open leaf counts respectively `593,588,596,593,595,588,596`); the proof packets do not rely on those trees.
+
+The [four-root, 1,757-edge forest](P19f1-P35.forest.json.gz) excludes simultaneous presence of `3` and `5` in `t=1`. Since `Q` occupies the Euler slot, both valuations are even. Minimum abundancy excludes `13` and `11`, so `σ(3²)=13` and `11|σ(3⁴)` force `v₃≥6`. The increased abundancy then excludes `31`; `σ(5²)=31` and `11|σ(5⁴)` force `v₅≥6`. The lower valuations imply 20 explicit small-prime bans and the forest closes the whole joint-support branch.
+
+The [three-root, 1,680-edge forest](P19f1-N35S22.forest.json.gz) independently excludes exact exponent 22 of the larger receiver when neither `3` nor `5` occurs. This later became redundant with the universal receiver cap 14; it is retained as an independently checkable regression. The complete `t=1` cover additionally needs the only-3 and neither-3-nor-5 branches from the separate [capped replay campaign](../T1Only3/Replay.py). The [necessary-support checker](Necessary.py) records supplementary exact arithmetic; no threshold from it substitutes for forest replay.
