@@ -231,6 +231,7 @@ def main() -> int:
     dec04_frontier_legacy = set(DEC04_FRONTIER_LEGACY.read_text(encoding="utf-8").splitlines())
     assert all(p.startswith("Research/Dec04Frontier2400/") and p in paths
                for p in dec04_frontier_legacy)
+    # Keep exceptions restricted to the exact tracked packet files; links are still checked.
     dec04_proof_packet = set(DEC04_PROOF_PACKET_PATHS.read_text(encoding="utf-8").splitlines())
     assert all(p.startswith(("Research/P19I00006/", "Research/OpenSourceSolverResearch/")) and p in paths
                for p in dec04_proof_packet)
