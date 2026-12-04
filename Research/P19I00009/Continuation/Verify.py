@@ -28,6 +28,11 @@ def command(path,*args,lines=False):
     return value
 
 
+def json_shape(value):
+    """Normalize tuples and integer dict keys exactly as the published JSON does."""
+    return json.loads(json.dumps(value,sort_keys=True))
+
+
 def snapshot(cold_baseline):
     raw=(H/'Coverage.json').read_bytes().replace(b'\r\n',b'\n')
     assert sha256(raw).hexdigest()==PIN
@@ -224,7 +229,7 @@ def replay(cold_baseline,workers=1):
     remaining={str(f):sorted(h for i,h in seconds if i==f) for f in sorted({f for f,_ in seconds})}
     assert remaining, 'a full-key result requires a separate global acceptance audit'
     results=dict(schema='P19I00009Continuation1',base=BASE,shard=SHARD,key=KEY,status='OPEN',
-                 whole_seconds_closed=closed_seconds,whole_h6_triples_closed=closed_h6,
+                 whole_seconds_closed=list(map(list,closed_seconds)),whole_h6_triples_closed=list(map(list,closed_h6)),
                  full_keys_closed=0,shards_closed=0,
                  official=dict(closed=3042,open=30,keys=37,singletons=24,edges=40),
                  continuation_proofs={'h1':{'initial':len(h1['initial']),'remaining':len(rest_h1)}})
@@ -245,14 +250,19 @@ def main():
     p.add_argument('--workers',type=int,default=1,choices=range(1,7),help='independent replay processes; coverage is unchanged')
     args=p.parse_args()
     sys.path.insert(0,str(HERE))
-    import Increment,Next
+    import Increment,Next,Scoped
     results,frontier=replay(args.cold_archive,args.workers)
     results,frontier=Increment.apply(results,frontier,Increment.run_bundles(args.workers))
     results,frontier=Next.apply(results,frontier,Next.run_bundles(args.workers))
+    results,frontier=Scoped.apply(results,frontier,Scoped.run_bundles(args.workers))
     # Reserve Research/*/OpenFrontier.json for the dashboard's global ledgers.
     for name,doc in [('Results.json',results),('LocalFrontier.json',frontier)]:
         dest=H/name
-        if args.check:assert json.loads(dest.read_bytes())==doc, name
+        if args.check:
+            expected=json.loads(dest.read_bytes())
+            actual=json_shape(doc)
+            mismatch=sorted(k for k in expected.keys()|actual.keys() if expected.get(k)!=actual.get(k))
+            assert expected==actual, (name,mismatch)
         if args.write:dest.write_text(json.dumps(doc,sort_keys=True,indent=2)+'\n',encoding='ascii')
     print(json.dumps(dict(results=results,frontier=frontier),sort_keys=True))
 

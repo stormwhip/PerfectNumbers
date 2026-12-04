@@ -24,5 +24,6 @@ The continuation entry runs each [scoped checker](Certificates.md), including th
 - [E: v3=0](E/H1Five.md) and [positive v3](E/H1Positive66.md) — separate mandatory-height partitions, anonymous carrier bounds and a joint named-owner DP.
 - [F: h50 and h64](F/README.md) — authenticated two-level exact owner covers, plus [h54](F/H54.md) and [h66](F/H66High.md) partial cuts.
 - [Further exact bindings](Next.py) — two original h6 triples, complete `v3=42` and `46` layers, and smaller h8, h66 and no-three masks.
+- [Supplementary exact partitions](Scoped.py) — four incomplete h6 original triples, the [h32/h36 owner heights](B/Probe32x36.md), [more h66 cuts](F/H66Next.md), and the [positive-three height 36 budget](Lead/H1Budget36.py).
 
 Each certificate is stored beside the checker consuming it (or reproduced deterministically by its checker). No remote factor database or discovery program is an acceptance dependency. Floor labels are for reporting only; the decisive comparisons are exact and strict.

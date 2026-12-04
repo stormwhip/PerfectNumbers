@@ -26,14 +26,14 @@ def optional_cap(rows, caps, T, L):
     return {(j,a):Fraction(c,tj[j]*la[a]) for (j,a),c in best.items()}
 
 
-def anonymous(P, fixed, bans, L, X, D, U, parity, gaps, J, A, ps, with_base=False):
+def anonymous(P, fixed, bans, L, X, D, U, parity, gaps, J, A, ps, with_base=False, extra_guard=None):
     """Only negative-cost rows must be included; omit positive-cost rows."""
     m=tuple(q**(h+1) for q,h in gaps.items())
     ts=P.possible_t_bases(P.outer_capacity(),P.D0)
     if A:ts|=P.square_residues(L,P.outer_capacity(),P.D0)
     small={q for q in ps if q<L and q%3==1}
     norm=lambda c,j,a: Fraction(c*c,P.T**(4*j)*L**(4*a))
-    ok=guard(P,fixed,parity)
+    ok=guard(P,fixed,parity) if extra_guard is None else extra_guard
     for p in sorted((ts|small) - fixed.keys() - parity.keys() - set(bans)):
         cap=U if gcd(p,D)==1 else P.B//X
         z={}

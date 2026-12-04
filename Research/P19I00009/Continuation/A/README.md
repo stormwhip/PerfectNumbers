@@ -40,8 +40,21 @@ See [the receipt](InteriorReceipt.json); use `--windows` without `--check` to re
 | Original triple | Mandatory owner | Entire live spectrum | Remaining spectrum |
 |---|---:|---|---|
 | `(2,719850697,8)` | `1314825435597615274913540679176170005577` | `1,4,6,9,10,12,13` | `1,4,6` ([receipt](X8SplitReceipt.json)) |
-| `(2,719850697,4)` | `23280019128724694477380389391` | `2,6,8,10,12,16,18,20,22` | `2,6,8,10,12` ([primary split](X4SplitReceipt.json)) |
+| `(2,719850697,4)` | `23280019128724694477380389391` | `2,6,8,10,12,16,18,20,22` | `2,6,8,10` ([primary split](X4SplitReceipt.json), [height-12 terminal](X4Upper12Receipt.json)) |
+| `(2,719850697,30)` | `54251` | 33 exact heights | `2,6,8,10,12,16,18,22,26,28,30,36` ([receipt](X30SplitReceipt.json)) |
 | `(22,47,2)` | `61` | 98 exact heights with the local ban on 7 | 43 even heights ([receipt](Anchor22X2SplitReceipt.json)) |
+
+The x4 height-12 proof verifies the additional paid factors and exhausts 250,264 `Φ13` classes and 7,491,008 `Φ7(S)` classes without a divisor, guard, or oversized box. The x30 height-32 exact price has decimal floor 2575; neither x4 nor x30 has a whole-original exclusion here.
+
+In x8, primary height 1 fixes the Euler prime. The [first further split](X8EulerLevel1Receipt.json) on compulsory `802916437042261` leaves `2,6,8,10,12`; [a second owner split](X8Upper.py) on `43182706001` closes all subheights of `8,10,12` ([h8](X8Upper8Receipt.json), [h10](X8Upper10Receipt.json), [h12](X8Upper12Receipt.json)). The remaining heights `2,6` leave companion subheights `2,8,10,12` and `2,8`, respectively ([h2](X8Upper2Receipt.json), [h6](X8Upper6Receipt.json)); under height 2 the independent [split on `151652506439106063280719133`](X8EulerLevel2Receipt.json) also restricts its height to `2,4,6`.
+
+In x8 primary height 4 (Euler not fixed), the [local abundance proof](X8Abundance.py) computes independent exact height minima over all placements of the Euler prime in the 15 named mandatory owners or outside them. Each candidate prime is absent from the fixed and named banks, and its smallest possible abundance factor is added separately for each surviving placement. Exact strict comparisons exclude 51 primes in addition to 5 and 7 and leave only Euler placements outside the bank, at 37, or at 15901. Conditioning the 3-height on the additional compulsory valuations emitted by its own sigma leaves `v3(N)=4` in every remaining placement ([receipt](X8AbundanceReceipt.json)). This is a necessary condition, not an exclusion of height 4.
+
+The [partial binder](Partial.py) replays these four original scopes without changing coverage. It always emits `new_original_exclusions=[]`.
+
+```text
+python -I -S -B -X int_max_str_digits=0 Research/P19I00009/Continuation/A/Partial.py --cold a2x4 a2x8 a2x30 a22x2
+```
 
 ## Anchor 22 / x10: all compulsory owner heights excluded
 

@@ -4,12 +4,16 @@ import sys
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from Verify import subtract
+from Verify import json_shape,subtract
 
 
 class CoverageControls(unittest.TestCase):
     def test_positive_difference(self):
         self.assertEqual(subtract({(18,1),(2,6),(12,70)},[(12,70)]),{(18,1),(2,6)})
+
+    def test_json_replay_compares_canonical_shape(self):
+        self.assertEqual(json_shape({'seconds':[(12,70)],'partial':{6:([2,4],)}}),
+                         {'seconds':[[12,70]],'partial':{'6':[[2,4]]}})
 
     def test_repeated_or_wrong_level_claim(self):
         base={(18,1),(12,70)}
