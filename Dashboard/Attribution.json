@@ -58,6 +58,15 @@
       "count": 1,
       "model": "GPT 6.2 Astra",
       "reason": "DeepSeek Harness assembled and verified all 12 complementary first-fiber proofs; Gemini supplied strategy and earlier historical evidence, not the final full-key proof."
+    },
+    {
+      "at_closure_of": "P19_I00006",
+      "record": "Research/P19I00006/OpenFrontier.json",
+      "field": "NewShards",
+      "epoch": "mainline",
+      "count": 1,
+      "model": "GPT 6.2 Astra",
+      "reason": "DeepSeek Harness completed and cold-replayed the 26 complementary first-fiber proofs for (19,18), building on 12 historical first fibers and the frozen divisor-shard audit."
     }
   ]
 }

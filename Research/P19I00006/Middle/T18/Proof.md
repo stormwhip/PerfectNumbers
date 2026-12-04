@@ -1,6 +1,6 @@
-# (19,18), t=18: partial exact satellite coverage
+# (19,18), t=18: complete exact satellite coverage
 
-**The first fiber `t=v_Q(N)=18` remains OPEN.** Assume `N≤10^2400`, `19^18 || N`, and `Q^18 || N`, with `Q=σ(19^18)` certified prime. There are no canonical bans. Set `S=682621057`, `A=σ(Q^18)=19·S·C`. The first valuation of each scope below is always `t=18`; the secondary valuation is `f=v_S(N)`. No result applies to another first fiber or to an exact key without its stated hypotheses.
+**The first fiber `t=v_Q(N)=18` is excluded under the size bound.** Assume `N≤10^2400`, `19^18 || N`, and `Q^18 || N`, with `Q=σ(19^18)` certified prime. There are no canonical bans. Set `S=682621057`, `A=σ(Q^18)=19·S·C`. The first valuation of each scope below is always `t=18`; the secondary valuation is `f=v_S(N)`. No result applies to another first fiber or to an exact key without its stated hypotheses.
 
 ## Satellite domain and arithmetic exclusions
 
@@ -34,6 +34,8 @@ The union has **61** exact secondary scopes (54 forest + 4 arithmetic − the ov
 
 `1,2,4,22,30`.
 
+All five are closed by supplementary packets: [1 and 2](Low/Proof.md), [4](Low4/Proof.md), and [22 and 30](High/Proof.md). The [join](Join.py) reruns these scopes separately and takes their exact union with the original 61, without double-counting any leaf. Its result has 66 closed satellite exponents and an empty complement.
+
 ## An independent restriction on the internal Euler position
 
 If the Euler prime `r` divides `σ(Q^18)` and `v_Q(r+1)≥9`, then it is neither 19 nor `S`, so it divides `C`. With `M=Q^9`, we have `r≥2M−1` and `C/r≡−C mod M`. The least positive residue yields `(2M−1)·(−C mod M)>C`, impossible. Thus the internal-to-`σ(Q^18)` Euler position has `v_Q(r+1)≤8`. This does not assume anything about Euler primes dividing only the satellite output or lying outside both outputs, and it is not a complete secondary-scope exclusion. [Windows.py](Windows.py) treats those positions separately for the remaining even `f`: it proves `D=C·Y` with `gcd(C,Y)=1` for the exact residual, hence internal Euler overlap lies entirely in one block. The corresponding least-residue check excludes every positive `Q`-return from `Y` for `f=2,4`, and returns at least 2 from `Y` for `f=6,8,10`. For an exterior Euler prime, a supplying ordinary row outside the prefix must contribute its prime; low `D`-overlap incurs a strict additional size cost. In particular for `f=58`, capped return `16,17` requires a repeated-prime factor of `D` on that supplier. Windows are necessary only; no squarefree claim is made.
@@ -42,9 +44,9 @@ If the Euler prime `r` divides `σ(Q^18)` and `v_Q(r+1)≥9`, then it is neither
 
 ```text
 python -I -S -B -X int_max_str_digits=0 Research/P19I00006/Middle/T18/Replay.py
-python -I -S -B -X int_max_str_digits=0 Research/P19I00006/Middle/T18/ReplayForests.py
+python -I -S -B -X int_max_str_digits=0 Research/P19I00006/Middle/T18/Join.py
 python -I -S -B -X int_max_str_digits=0 Research/P19I00006/Middle/T18/Windows.py
 python -I -S -B -X int_max_str_digits=0 Research/P19I00006/Middle/T18/TertiaryReplay.py
 ```
 
-The second command emits the exact union and complement; the fourth emits the complete and partial tertiary coverage separately. The local factor bank and FactorDB GET were used only as discovery hints for satellite output divisors; the final recurrence checks divisibility and bundled MR64/Pocklington/ECPP arithmetic without consulting those services. In particular `f=52` uses a locally certified 460-digit root and a strict forest floor of 2401. The deeper scratch ECM attempt on `C` (stage-one bound `10^6`, 360-second cap) expired without a reported factor; this is discovery only. The unsplit `C` and weaker forests on lower satellite powers remain obstructions. Neither the pricing needed for the remaining low-mass branches nor the existence of any completion is inferred from the OPEN labels.
+The second command emits the exact union and complement; the fourth emits the complete and partial tertiary coverage separately. The local factor bank and FactorDB GET were used only as discovery hints for satellite output divisors; the final recurrence checks divisibility and bundled MR64/Pocklington/ECPP arithmetic without consulting those services. In particular `f=52` uses a locally certified 460-digit root and a strict forest floor of 2401. The deeper scratch ECM attempt on `C` (stage-one bound `10^6`, 360-second cap) expired without a reported factor; this is discovery only. The proof does not require splitting `C`: the final nested certificates retain its anonymous mass and price additional named outputs separately.
