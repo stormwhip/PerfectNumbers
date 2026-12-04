@@ -80,7 +80,7 @@ def interior(X,D,raw,J,ts,g,blocks,limit,*,boxes=False):
     summary={d:sum(k==d for k,_,_ in res) for d,_,_ in blocks}
     return dict(tested=tested,remaining_count=len(res),by_block=summary,remaining=res,closed=not res,**({'boxes':wide} if boxes else {}))
 
-def exterior(X,D,raw,J,ts,g,blocks,limit,only=None):
+def exterior(X,D,raw,J,ts,g,blocks,limit,only=None,carrier_tail=None,details=False,per_class=64,exploratory_range=None,split_by_return=False):
     U,paths=windows(X,D,raw,J,ts,g,blocks);sources=[]
     assert only is None or set(only)<=set(range(len(U)))
     for i,(u,ss) in enumerate(zip(U,paths)):
@@ -89,11 +89,28 @@ def exterior(X,D,raw,J,ts,g,blocks,limit,only=None):
         if not ss:sources.append(x|dict(closed=True));continue
         if i==0:sources.append(x|dict(closed=False,guard='disjoint'));continue
         k,Z,_=blocks[i-1]; b=(B//X).bit_length()+1
+        if k==19 and carrier_tail is not None:
+            # The exact H1 carrier bound applies to this same Z and any
+            # ordinary row under the relaxed H1 cap (h6 X is larger).
+            cz, jmax=carrier_tail;assert Z==cz and ts[0]==T
+            gone={v for v in ss if v[0]>jmax};ss={v:w for v,w in ss.items() if v not in gone}
+            x.update(tail_filtered=len(gone),tail_retained=len(ss))
+            if not ss:sources.append(x|dict(closed=True));continue
+        if exploratory_range is not None:
+            lo,hi=exploratory_range
+            omitted=sum(not lo<=v[0]<=hi for v in ss)
+            ss={v:w for v,w in ss.items() if lo<=v[0]<=hi}
+            x.update(exploratory_range=[lo,hi],omitted_coordinates=omitted)
+            if not ss:sources.append(x|dict(closed=not omitted));continue
         if k==1 or gcd(Z,prod(ts)*2*k)>1 or min(ts)<=b or min(a for w in ss.values() for _,a,_ in w)<=b:
             sources.append(x|dict(closed=False,guard='carrier assumptions'));continue
         cmd=[sys.executable,'-I','-S','-B','-X','int_max_str_digits=0',str(HERE.parent/'C'/'CarrierMITM.py')]
-        z=json.loads(child(cmd,check=True,text=True,input=json.dumps([ts,k,Z,u,list(ss.items()),limit]),stdout=-1).stdout)
-        sources.append(x|dict(closed=z['closed'],scan=z))
+        groups=[{v:w for v,w in ss.items() if v[0]==j} for j in sorted({v[0] for v in ss})] if split_by_return else [ss]
+        scans=[]
+        for group in groups:
+            z=json.loads(child(cmd,check=True,text=True,input=json.dumps([ts,k,Z,u,list(group.items()),limit,per_class,details]),stdout=-1).stdout)
+            scans.append(z)
+        sources.append(x|dict(closed=all(z['closed'] for z in scans) and not x.get('omitted_coordinates',0),**({'scans':scans} if split_by_return else {'scan':scans[0]})))
     return dict(sources=sources,closed=len(sources)==len(U) and all(r['closed'] for r in sources))
 
 if __name__=='__main__':

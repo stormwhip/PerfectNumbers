@@ -1,0 +1,159 @@
+{
+  "scope": [
+    18,
+    18
+  ],
+  "exact_fixed_rows": [
+    [
+      19,
+      30
+    ],
+    [
+      243270318891483838103593381595151809701,
+      18
+    ],
+    [
+      42409,
+      18
+    ]
+  ],
+  "closed_cells": [
+    [
+      18,
+      18
+    ]
+  ],
+  "axes": [
+    {
+      "owner": "14863990260970928454597793518456513408240824053498335813959323819651",
+      "axis": [
+        2,
+        4,
+        6
+      ],
+      "tail": 14,
+      "remaining": []
+    },
+    {
+      "owner": "277863066643770241",
+      "axis": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18
+      ],
+      "tail": 37,
+      "remaining": []
+    },
+    {
+      "owner": "193503468182156146917145368022477",
+      "axis": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        8,
+        9
+      ],
+      "tail": 19,
+      "remaining": []
+    }
+  ],
+  "terminal_roles": [
+    {
+      "scope": [
+        18,
+        18,
+        14863990260970928454597793518456513408240824053498335813959323819651,
+        2,
+        277863066643770241,
+        2,
+        193503468182156146917145368022477,
+        2
+      ],
+      "closed_roles": [
+        "other",
+        "exterior_named",
+        "interior",
+        "exterior_unnamed"
+      ]
+    },
+    {
+      "scope": [
+        18,
+        18,
+        14863990260970928454597793518456513408240824053498335813959323819651,
+        2,
+        277863066643770241,
+        4
+      ],
+      "closed_roles": [
+        "other",
+        "exterior_named",
+        "interior",
+        "exterior_unnamed"
+      ]
+    },
+    {
+      "scope": [
+        18,
+        18,
+        14863990260970928454597793518456513408240824053498335813959323819651,
+        2,
+        277863066643770241,
+        6
+      ],
+      "closed_roles": [
+        "other",
+        "exterior_named",
+        "interior",
+        "exterior_unnamed"
+      ]
+    }
+  ],
+  "cold_stages": [
+    {
+      "receipt": "Receipt.json",
+      "sha256": "3e8051cb3a088c14e0e0c1bfea48e13a8cc2d1c5cba5faed5b10a617a8af1a23"
+    },
+    {
+      "receipt": "H18Receipt.json",
+      "sha256": "979f31f8f5985458dc3b4520603f8ff3e00d16d47a3c1458d3544ff329e25281"
+    },
+    {
+      "receipt": "H18FinerReceipt.json",
+      "sha256": "18aad02e1f3442ec8744a9aa9a077d70c2d61683047d0e06518ee3a4f29841cb"
+    },
+    {
+      "receipt": "H18ThirdReceipt.json",
+      "sha256": "fccf44e5a551839cac5009220f7f851be7f05d97857641f17fa5aad878746c7e"
+    },
+    {
+      "receipt": "H18LinearReceipt.json",
+      "sha256": "8571e93484b58c40fb6266c64b95c84b08e6d2aa0f8494cdf5b5fecd37e25d40"
+    },
+    {
+      "receipt": "H18CarrierReceipt.json",
+      "sha256": "07081894c72fdc66accfc8619fe52b955b0d1e29cd61629b665e820b87f2b7e7"
+    },
+    {
+      "receipt": "H18LinearReceipt.json",
+      "sha256": "8571e93484b58c40fb6266c64b95c84b08e6d2aa0f8494cdf5b5fecd37e25d40"
+    },
+    {
+      "receipt": "H18LinearReceipt.json",
+      "sha256": "8571e93484b58c40fb6266c64b95c84b08e6d2aa0f8494cdf5b5fecd37e25d40"
+    }
+  ]
+}
