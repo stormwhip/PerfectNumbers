@@ -6,7 +6,7 @@ At exact `7^18 P^22`, `P=4534166740403`, let `Z=13431083821702154964023120700049
 python -I -S -B Research/P7I00007/H22Audit/Overlay.py Research/P7I00007/H22Support/Minimal.json.gz
 ```
 
-The [independent verifier](../H22Audit/Overlay.py) must report no remaining baseline paths and no open overlay leaves. Paired baseline SHA-256: `581b3d54ec03bef15dc403d1162c3a32181ba80750168289d5d42de78f810791`. Minimal packet SHA-256: `4ddb9214b42cd7fa0722912e6924be0b6d66b9448e289fd942a2e186c79078b2`. It contains 672 ECPP chains and no commands or discovery dependencies. A broader [eight-root overlay](Overlay.json.gz) also covers three-present `Z` exponents 2,4,10,16; it is unnecessary with the stronger baseline.
+The [independent verifier](../H22Audit/Overlay.py) must report no remaining baseline paths and no open overlay leaves. Paired baseline SHA-256: `581b3d54ec03bef15dc403d1162c3a32181ba80750168289d5d42de78f810791`. Minimal packet SHA-256: `4ddb9214b42cd7fa0722912e6924be0b6d66b9448e289fd942a2e186c79078b2`. It contains 672 ECPP chains and no commands or discovery dependencies. A broader, unpublished eight-root overlay also covers three-present `Z` exponents 2,4,10,16; it is unnecessary with the stronger baseline.
 
 |`v_Z`|Additional support hypothesis|New absent primes checked|Edges|`log10` lower bound|
 |---:|---|---|---:|---:|
