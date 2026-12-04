@@ -87,11 +87,11 @@
         <div id="atlas-grid" class="atlas-grid"></div>
         <details id="shard-details">
           <summary>搜索分片台账与难度评分</summary>
-          <p class="note">难度为可复现的启发式指数，并非证明耗时或成功概率。初始分类得分：规模 10、禁素 18、全指数 30、赋值 38、初始开放 55；在历史快照仍开放时，每个剩余键加 5 分，最多 25 分；当前仍开放加 10 分。缺少历史逐片余键数据时该项记 0，分数可能低估；鼠标悬停分数可查看拆分。</p>
+          <p class="note">只对当前开放分片评分。D = 3B + 2.5M + 2G + 1.5E + min(10, 2k)，展开分数查看各项估计和证据。B、M、E 为单次判断；G 由最弱裸前缀到 2400 的对数差归一化估计，未计后续强化下界。分数仅用于研究排序，尚无独立评审或工作量校准。<a href="https://github.com/stormwhip/PerfectNumbers/blob/main/Dashboard/DifficultyMethod.md">评分细则</a></p>
           <div class="filters">
             <label>分片或开放键 <input id="query" type="search" placeholder="P31_I00055 或 31:268"></label>
             <label>规范根 <select id="root"><option value="">全部</option></select></label>
-            <label>难度排序 <select id="difficulty-sort"><option value="">按编号</option><option value="high">由高到低</option><option value="low">由低到高</option></select></label><label>状态 <select id="state"><option value="">全部</option><option value="open">开放</option><option value="closed">闭合</option></select></label>
+            <label>难度排序 <select id="difficulty-sort"><option value="">按编号</option><option value="high">下界由高到低</option><option value="low">下界由低到高</option></select></label><label>状态 <select id="state"><option value="">全部</option><option value="open" selected>开放</option><option value="closed">闭合</option></select></label>
           </div>
           <div class="table-wrap">
             <table><thead><tr><th scope="col">分片</th><th scope="col">根</th><th scope="col">状态</th><th scope="col">开放指数</th><th scope="col">难度 / 100</th></tr></thead><tbody id="shard-rows"></tbody></table>

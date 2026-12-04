@@ -391,8 +391,8 @@ function renderTable() {
     if (key) return shard.root === Number(key[1]) && shard.exponents.includes(Number(key[2]));
     return shard.id.includes(query) || shard.exponents.some(e => String(e) === query);
   });
-  if ($("difficulty-sort").value === "high") filtered.sort((a,b) => b.difficulty.score - a.difficulty.score || a.id.localeCompare(b.id));
-  if ($("difficulty-sort").value === "low") filtered.sort((a,b) => a.difficulty.score - b.difficulty.score || a.id.localeCompare(b.id));
+  if ($("difficulty-sort").value === "high") filtered.sort((a,b) => (b.difficulty?.low ?? -1) - (a.difficulty?.low ?? -1) || a.id.localeCompare(b.id));
+  if ($("difficulty-sort").value === "low") filtered.sort((a,b) => (a.difficulty?.low ?? 101) - (b.difficulty?.low ?? 101) || a.id.localeCompare(b.id));
   const last = Math.max(0, Math.ceil(filtered.length / pageSize) - 1);
   page = Math.max(0, Math.min(page, last));
   const rows = filtered.slice(page * pageSize, (page + 1) * pageSize).map(shard => {
@@ -400,9 +400,19 @@ function renderTable() {
     row.append(el("td", shard.id), el("td", shard.root),
       el("td", shard.exponents.length ? "开放" : "闭合"), el("td", shard.exponents.join(" · ") || "—"));
     const d = shard.difficulty;
-    const score = el("td", d.score + " / 100", "difficulty-score");
-    score.title = "初始分类 " + d.category + "：" + d.baseline + " 分；历史余键 " +
-      (d.earlyKeys === null ? "无逐片记录" : d.earlyKeys) + "：" + d.breadth + " 分；当前开放：" + d.openAdjustment + " 分";
+    if (!d) { row.append(el("td", "—")); return row; }
+    const display = ([lo, hi]) => lo === hi ? String(lo) : lo + "–" + hi;
+    const score = el("td", "", "difficulty-score");
+    const label = d.low === d.high ? String(d.low) : d.low + "–" + d.high;
+    const info = el("details", "", "rating-detail");
+    info.append(el("summary", label));
+    for (const [key, name] of [["B", "分支复杂度"], ["M", "方法缺口"], ["G", "尺寸差距"], ["E", "Euler 与供给难度"]])
+      info.append(el("div", name + " " + display(d.dimensions[key]) + " / 10" + (d.reasons ? " · " + d.reasons[key] : "")));
+    info.append(el("div", "剩余键 " + d.keys + " · 附加 " + d.keyTerm));
+    info.append(el("div", d.status === "direct_size" ? "依据：直接尺寸矛盾" : d.status === "direct_forbidden" ? "依据：直接禁素矛盾" : d.status === "partial_size" ? "尺寸下界已验证，其余维度待评" : d.status === "reviewed" ? "单次估计 · " + d.reviewer : "尚待逐项评审"));
+    if (d.evidence) info.append(link("评分依据", d.evidence));
+    for (const url of d.additionalEvidence || []) info.append(el("span", " · "), link("补充依据", url));
+    score.append(info);
     row.append(score);
     return row;
   });

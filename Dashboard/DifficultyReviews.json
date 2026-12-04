@@ -1,0 +1,600 @@
+{
+  "P3_I00005": {
+    "keys": [
+      6
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/FlashOvernight2400/Keys3/Proof.md",
+    "ratings": {
+      "B": 9,
+      "M": 9,
+      "G": 10.0,
+      "E": 9
+    },
+    "reasons": {
+      "B": "(3,6) 首值 2、156、256 均未闭合；部分 Euler 条件格仍开放。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 9/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=6，log10(p^e σ(p^e))≈5.9；以 2400 为目标归一化，约 10.0/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 9/10；相关条件支的进展不外推至整键。"
+    }
+  },
+  "P3_I00007": {
+    "keys": [
+      12
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/OpenSourceSolverResearch/CrossKeyAOE/Readme.md",
+    "ratings": {
+      "B": 9,
+      "M": 9,
+      "G": 10.0,
+      "E": 9
+    },
+    "reasons": {
+      "B": "(3,12) A/B/C 均开放；B 的一条条件支已排 14/22。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 9/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=12，log10(p^e σ(p^e))≈11.6；以 2400 为目标归一化，约 10.0/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 9/10；相关条件支的进展不外推至整键。"
+    }
+  },
+  "P3_I00149": {
+    "keys": [
+      856
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/FlashOvernight2400/Keys3/Proof.md",
+    "ratings": {
+      "B": 8,
+      "M": 9,
+      "G": 6.6,
+      "E": 9
+    },
+    "reasons": {
+      "B": "(3,856) 为匿名余块；m≤1001 外 Euler 子域另有条件排除。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 9/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=856，log10(p^e σ(p^e))≈817.0；以 2400 为目标归一化，约 6.6/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 9/10；相关条件支的进展不外推至整键。"
+    }
+  },
+  "P7_I00002": {
+    "keys": [
+      4,
+      24
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/Dec04Frontier2400/Root724/Novel/Readme.md",
+    "ratings": {
+      "B": 9,
+      "M": 8,
+      "G": 10.0,
+      "E": 8
+    },
+    "reasons": {
+      "B": "(7,4) 首域余 218；(7,24) 的首值余 25；两键共享一片。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 8/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=4，log10(p^e σ(p^e))≈6.8；以 2400 为目标归一化，约 10.0/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 8/10；相关条件支的进展不外推至整键。"
+    },
+    "additionalEvidence": [
+      "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/FlashOvernight2400/Keys7low/Proof.md"
+    ]
+  },
+  "P7_I00003": {
+    "keys": [
+      6
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/FlashOvernight2400/Keys7low/Proof.md",
+    "ratings": {
+      "B": 8,
+      "M": 8,
+      "G": 10.0,
+      "E": 8
+    },
+    "reasons": {
+      "B": "(7,6) 记录余 208 个首值，难端裸尺寸缺口较大。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 8/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=6，log10(p^e σ(p^e))≈10.2；以 2400 为目标归一化，约 10.0/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 8/10；相关条件支的进展不外推至整键。"
+    }
+  },
+  "P7_I00004": {
+    "keys": [
+      10
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/FlashOvernight2400/Keys7low/Proof.md",
+    "ratings": {
+      "B": 7,
+      "M": 7,
+      "G": 9.9,
+      "E": 7
+    },
+    "reasons": {
+      "B": "(7,10) 记录余 90 首值；后续快照还有条件纤维推进。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 7/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=10，log10(p^e σ(p^e))≈17.0；以 2400 为目标归一化，约 9.9/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 7/10；相关条件支的进展不外推至整键。"
+    }
+  },
+  "P7_I00005": {
+    "keys": [
+      12
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/GeminiAppRevision20261201/IndependentReview.md",
+    "ratings": {
+      "B": 9,
+      "M": 8,
+      "G": 9.9,
+      "E": 8
+    },
+    "reasons": {
+      "B": "(7,12) 固定域 514 个父前缀中余 53；另一个扩展域独立登记。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 8/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=12，log10(p^e σ(p^e))≈20.3；以 2400 为目标归一化，约 9.9/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 8/10；相关条件支的进展不外推至整键。"
+    },
+    "additionalEvidence": [
+      "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/ProofTreeV22/Acceptance.md"
+    ]
+  },
+  "P7_I00006": {
+    "keys": [
+      16
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/FlashOvernight2400/Keys7low/Proof.md",
+    "ratings": {
+      "B": 7,
+      "M": 8,
+      "G": 9.9,
+      "E": 7
+    },
+    "reasons": {
+      "B": "(7,16) 直接首域 91、历史余 44；已尝试森林，最易裸前缀仍有缺口。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 8/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=16，log10(p^e σ(p^e))≈27.1；以 2400 为目标归一化，约 9.9/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 7/10；相关条件支的进展不外推至整键。"
+    }
+  },
+  "P7_I00087": {
+    "keys": [
+      456
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/FlashOvernight2400/Keys7low/Proof.md",
+    "ratings": {
+      "B": 8,
+      "M": 9,
+      "G": 6.8,
+      "E": 9
+    },
+    "reasons": {
+      "B": "(7,456) 根圆分块尚未提供可用的完整素因子分解与有限首值域。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 9/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=456，log10(p^e σ(p^e))≈770.8；以 2400 为目标归一化，约 6.8/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 9/10；相关条件支的进展不外推至整键。"
+    }
+  },
+  "P7_I00109": {
+    "keys": [
+      600
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/FlashOvernight2400/Keys7low/Proof.md",
+    "ratings": {
+      "B": 8,
+      "M": 9,
+      "G": 5.8,
+      "E": 9
+    },
+    "reasons": {
+      "B": "(7,600) 根圆分块为匿名块，有限首值域尚未建立。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 9/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=600，log10(p^e σ(p^e))≈1014.2；以 2400 为目标归一化，约 5.8/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 9/10；相关条件支的进展不外推至整键。"
+    }
+  },
+  "P7_I00130": {
+    "keys": [
+      738
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/FlashOvernight2400/Keys7low/Proof.md",
+    "ratings": {
+      "B": 8,
+      "M": 9,
+      "G": 4.8,
+      "E": 9
+    },
+    "reasons": {
+      "B": "(7,738) 根圆分块为匿名块；已有条件供给窗口。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 9/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=738，log10(p^e σ(p^e))≈1247.4；以 2400 为目标归一化，约 4.8/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 9/10；相关条件支的进展不外推至整键。"
+    }
+  },
+  "P7_I00139": {
+    "keys": [
+      808
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/FlashOvernight2400/Keys7low/Proof.md",
+    "ratings": {
+      "B": 8,
+      "M": 9,
+      "G": 4.3,
+      "E": 9
+    },
+    "reasons": {
+      "B": "(7,808) 根圆分块为匿名块；已有线性 Euler 条件窗口。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 9/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=808，log10(p^e σ(p^e))≈1365.7；以 2400 为目标归一化，约 4.3/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 9/10；相关条件支的进展不外推至整键。"
+    }
+  },
+  "P11_I00001": {
+    "keys": [
+      4
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/ProofTreeV22/Acceptance.md",
+    "ratings": {
+      "B": 8,
+      "M": 7,
+      "G": 10.0,
+      "E": 7
+    },
+    "reasons": {
+      "B": "(11,4) 初始 211 首值、历史余 169；V22 另排三个首值。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 7/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=4，log10(p^e σ(p^e))≈8.4；以 2400 为目标归一化，约 10.0/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 7/10；相关条件支的进展不外推至整键。"
+    },
+    "additionalEvidence": [
+      "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/AstraFinalAfternoon2400/ElevenThirteen/README.md"
+    ]
+  },
+  "P13_I00001": {
+    "keys": [
+      2,
+      8
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/FlashOvernight2400/Keys13/Progress.md",
+    "ratings": {
+      "B": 9,
+      "M": 8,
+      "G": 10.0,
+      "E": 8
+    },
+    "reasons": {
+      "B": "(13,2) 与 (13,8) 共片；冻结资料分别余 246 和 56 首值。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 8/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=2，log10(p^e σ(p^e))≈4.5；以 2400 为目标归一化，约 10.0/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 8/10；相关条件支的进展不外推至整键。"
+    }
+  },
+  "P13_I00002": {
+    "keys": [
+      4
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/Dec04Frontier2400/Root1304/Proof.md",
+    "ratings": {
+      "B": 7,
+      "M": 6,
+      "G": 10.0,
+      "E": 7
+    },
+    "reasons": {
+      "B": "(13,4) 的 122 首值中已闭 71，余 51。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 6/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=4，log10(p^e σ(p^e))≈8.9；以 2400 为目标归一化，约 10.0/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 7/10；相关条件支的进展不外推至整键。"
+    }
+  },
+  "P13_I00003": {
+    "keys": [
+      6
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/FlashOvernight2400/Keys13/Progress.md",
+    "ratings": {
+      "B": 7,
+      "M": 7,
+      "G": 9.9,
+      "E": 7
+    },
+    "reasons": {
+      "B": "(13,6) 的 50 首值中余 30，已有逐纤维森林证书。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 7/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=6，log10(p^e σ(p^e))≈13.4；以 2400 为目标归一化，约 9.9/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 7/10；相关条件支的进展不外推至整键。"
+    }
+  },
+  "P13_I00111": {
+    "keys": [
+      612
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/FlashOvernight2400/Keys13/Progress.md",
+    "ratings": {
+      "B": 8,
+      "M": 9,
+      "G": 4.3,
+      "E": 9
+    },
+    "reasons": {
+      "B": "(13,612) 包含匿名圆分块；线性 Euler 供给有条件上界。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 9/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=612，log10(p^e σ(p^e))≈1363.5；以 2400 为目标归一化，约 4.3/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 9/10；相关条件支的进展不外推至整键。"
+    }
+  },
+  "P13_I00113": {
+    "keys": [
+      618
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/FlashOvernight2400/Keys13/Progress.md",
+    "ratings": {
+      "B": 8,
+      "M": 9,
+      "G": 4.3,
+      "E": 9
+    },
+    "reasons": {
+      "B": "(13,618) 包含匿名圆分块；线性 Euler 供给有条件上界。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 9/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=618，log10(p^e σ(p^e))≈1376.9；以 2400 为目标归一化，约 4.3/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 9/10；相关条件支的进展不外推至整键。"
+    }
+  },
+  "P19_I00000": {
+    "keys": [
+      2,
+      8,
+      14,
+      20,
+      32
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/Dec04Frontier2400/Root1902/Proof.md",
+    "ratings": {
+      "B": 10,
+      "M": 9,
+      "G": 10.0,
+      "E": 8
+    },
+    "reasons": {
+      "B": "五个开放键；其中 (19,2) 轴有 284 算术活首值，已闭 12。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 9/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=2，log10(p^e σ(p^e))≈5.1；以 2400 为目标归一化，约 10.0/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 8/10；相关条件支的进展不外推至整键。"
+    },
+    "additionalEvidence": [
+      "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/GeminiMorning2400/Proof.md"
+    ]
+  },
+  "P19_I00001": {
+    "keys": [
+      4,
+      14
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/Dec04Frontier2400/Root1904/Proof.md",
+    "ratings": {
+      "B": 9,
+      "M": 8,
+      "G": 10.0,
+      "E": 8
+    },
+    "reasons": {
+      "B": "(19,4) 轴有 202 与 274 个活首值，分别余 173 与 222；两轴重叠。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 8/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=4，log10(p^e σ(p^e))≈10.3；以 2400 为目标归一化，约 10.0/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 8/10；相关条件支的进展不外推至整键。"
+    }
+  },
+  "P19_I00002": {
+    "keys": [
+      6,
+      20,
+      48
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/Dec04Frontier2400/Root1948/Proof.md",
+    "ratings": {
+      "B": 9,
+      "M": 8,
+      "G": 9.9,
+      "E": 8
+    },
+    "reasons": {
+      "B": "三个开放键；(19,48) 首域 25、已闭 4、余 21。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 8/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=6，log10(p^e σ(p^e))≈15.4；以 2400 为目标归一化，约 9.9/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 8/10；相关条件支的进展不外推至整键。"
+    },
+    "additionalEvidence": [
+      "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/GeminiMorning2400/Proof.md"
+    ]
+  },
+  "P19_I00003": {
+    "keys": [
+      10,
+      32
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/GeminiMorning2400/Proof.md",
+    "ratings": {
+      "B": 9,
+      "M": 8,
+      "G": 9.9,
+      "E": 8
+    },
+    "reasons": {
+      "B": "(19,10) 与 (19,32) 共片；共享圆分因子，可复用跨键材料。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 8/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=10，log10(p^e σ(p^e))≈25.6；以 2400 为目标归一化，约 9.9/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 8/10；相关条件支的进展不外推至整键。"
+    }
+  },
+  "P19_I00004": {
+    "keys": [
+      12
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/Dec04Frontier2400/Readme.md",
+    "ratings": {
+      "B": 8,
+      "M": 8,
+      "G": 9.9,
+      "E": 8
+    },
+    "reasons": {
+      "B": "(19,12) 为单键；历史记录含支持集筛选，另有条件首纤维推进。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 8/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=12，log10(p^e σ(p^e))≈30.7；以 2400 为目标归一化，约 9.9/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 8/10；相关条件支的进展不外推至整键。"
+    }
+  },
+  "P19_I00005": {
+    "keys": [
+      16
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/Dec04Frontier2400/Root1916/Proof.md",
+    "ratings": {
+      "B": 9,
+      "M": 8,
+      "G": 9.8,
+      "E": 8
+    },
+    "reasons": {
+      "B": "(19,16) 双轴 1884 格中余 1536 格；两轴纤维计数有重叠。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 8/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=16，log10(p^e σ(p^e))≈40.9；以 2400 为目标归一化，约 9.8/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 8/10；相关条件支的进展不外推至整键。"
+    }
+  },
+  "P19_I00009": {
+    "keys": [
+      30
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/Dec04Frontier2400/PairedSnapshot.md",
+    "ratings": {
+      "B": 7,
+      "M": 7,
+      "G": 9.7,
+      "E": 7
+    },
+    "reasons": {
+      "B": "(19,30) 三首值下分别余 1、32、20 格，合计 53 个第二格。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 7/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=30，log10(p^e σ(p^e))≈76.7；以 2400 为目标归一化，约 9.7/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 7/10；相关条件支的进展不外推至整键。"
+    },
+    "additionalEvidence": [
+      "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/P19I00009/Proof.md"
+    ]
+  },
+  "P19_I00013": {
+    "keys": [
+      46
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/ProofTreeV22/Acceptance.md",
+    "ratings": {
+      "B": 9,
+      "M": 8,
+      "G": 9.5,
+      "E": 8
+    },
+    "reasons": {
+      "B": "(19,46) 在 q^6 及 q^10 等不同条件域仍有余格，不能合并计数。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 8/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=46，log10(p^e σ(p^e))≈117.7；以 2400 为目标归一化，约 9.5/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 8/10；相关条件支的进展不外推至整键。"
+    }
+  },
+  "P31_I00000": {
+    "keys": [
+      2
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/AstraFinalAfternoon2400/Overnight31Two/REPORT.md",
+    "ratings": {
+      "B": 7,
+      "M": 8,
+      "G": 10.0,
+      "E": 8
+    },
+    "reasons": {
+      "B": "(31,2) 历史余 12 首纤维；其中 192 轴受未分解余块阻碍。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 8/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=2，log10(p^e σ(p^e))≈6.0；以 2400 为目标归一化，约 10.0/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 8/10；相关条件支的进展不外推至整键。"
+    }
+  },
+  "P31_I00055": {
+    "keys": [
+      268
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/Dec04Frontier2400/PairedSnapshot.md",
+    "ratings": {
+      "B": 10,
+      "M": 9,
+      "G": 6.7,
+      "E": 10
+    },
+    "reasons": {
+      "B": "(31,268) 一次外 Euler 条件域余 19370 个双正坐标及 230 个轴或原点。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 9/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=268，log10(p^e σ(p^e))≈799.4；以 2400 为目标归一化，约 6.7/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 10/10；相关条件支的进展不外推至整键。"
+    }
+  },
+  "P31_I00086": {
+    "keys": [
+      456
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/AstraFinalAfternoon2400/ThirtyOne/Proof.md",
+    "ratings": {
+      "B": 8,
+      "M": 9,
+      "G": 4.3,
+      "E": 9
+    },
+    "reasons": {
+      "B": "(31,456) 匿名块尚缺完整素因子；已有高次 Euler 条件排除。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 9/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=456，log10(p^e σ(p^e))≈1360.1；以 2400 为目标归一化，约 4.3/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 9/10；相关条件支的进展不外推至整键。"
+    }
+  },
+  "P31_I00089": {
+    "keys": [
+      466
+    ],
+    "reviewer": "AI 单次研究记录评估",
+    "evidence": "https://github.com/stormwhip/PerfectNumbers/blob/18eececb249bbd6ecc31f5e493714d765d6ad57a/Research/AstraFinalAfternoon2400/ThirtyOne/Proof.md",
+    "ratings": {
+      "B": 8,
+      "M": 9,
+      "G": 4.2,
+      "E": 9
+    },
+    "reasons": {
+      "B": "(31,466) 匿名块尚缺完整素因子；已有高次 Euler 条件排除。 此项为按层次与覆盖范围作出的等级判断，不以不同条件域数量相加。",
+      "M": "结合上述记录中剩余义务与已有可复验方法，估计方法缺口为 9/10；并非已证最低工作量。",
+      "G": "最弱裸前缀键 e=466，log10(p^e σ(p^e))≈1390.0；以 2400 为目标归一化，约 4.2/10。该值不纳入后续更强下界。",
+      "E": "结合现有位置分类、供给限制和剩余义务作等级判断 9/10；相关条件支的进展不外推至整键。"
+    }
+  }
+}

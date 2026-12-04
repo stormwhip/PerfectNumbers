@@ -176,12 +176,14 @@ def build(ref):
     rows = csv.DictReader(git('show', f'{ref}:{CENSUS}').splitlines())
     catalog = {}
     initial_result = {}
+    census_rows = {}
     for row in rows:
         shard, prime = row['shard'], int(row['p'])
         require(re.fullmatch(rf'P{prime}_I\d{{5}}', shard) and shard not in catalog,
                 f'Invalid canonical shard {shard}')
         catalog[shard] = prime
         initial_result[shard] = row['result']
+        census_rows[shard] = row
     require(len(catalog) == 3072, 'The canonical census must contain 3,072 unique shards')
 
     # Read changes along main's first parents so branch experiments never enter the chart.
@@ -233,16 +235,39 @@ def build(ref):
                 for a, b in zip(history, history[1:])), 'History must be ordered by publication time')
     frontier = [dict(root=p, exponent=e, shards=[s for s, pairs in remainder.items() if [p, e] in pairs])
                 for p, e in sorted(keys)]
+    ratings = json.loads((HERE / 'DifficultyReviews.json').read_text(encoding='utf-8'))
+    require(set(ratings) <= set(catalog), 'Difficulty reviews contain an unknown shard')
     def difficulty(shard):
-        # Heuristic retrospective evidence, not a calibrated probability or runtime.
-        baseline = {'BASE_SIZE': 10, 'BASE_FORBIDDEN': 18, 'ALL_EXPONENTS': 30,
-                    'VALUATION': 38, 'OPEN': 55}[initial_result[shard]]
-        n = len(early_remainder.get(shard, []))
-        breadth = min(25, 5 * n)
-        current = 10 if shard in remainder else 0
-        return dict(score=min(100, baseline + breadth + current), baseline=baseline,
-                    earlyKeys=n if shard in early_remainder else None, breadth=breadth,
-                    openAdjustment=current, category=initial_result[shard])
+        # Intervals represent unassessed ratings, never default unknowns to zero.
+        if shard not in remainder:
+            return None
+        k = len(remainder[shard])
+        dimensions = {name: [0, 10] for name in ('B', 'M', 'G', 'E')}
+        source = None
+        status = 'unassessed'
+        review = ratings.get(shard)
+        if review and review.get('keys') == [e for _, e in remainder[shard]]:
+            require(review.get('reviewer') and review.get('evidence') and
+                    all(review.get('reasons', {}).get(name) for name in dimensions),
+                    f'Missing rating provenance for {shard}')
+            for name in dimensions:
+                value = review['ratings'][name]
+                require(type(value) in (int, float) and 0 <= value <= 10, f'Invalid {name} for {shard}')
+                dimensions[name] = [value, value]
+            source = review['evidence']
+            require(source.startswith(GITHUB + '/'), f'Unexpected rating evidence URL for {shard}')
+            require(all(url.startswith(GITHUB + '/') for url in review.get('additionalEvidence', [])),
+                    f'Unexpected additional evidence for {shard}')
+            status = 'reviewed'
+        weights = {'B': 3, 'M': 2.5, 'G': 2, 'E': 1.5}
+        key_term = min(10, 2 * k)
+        lo = round(sum(weights[name] * bounds[0] for name, bounds in dimensions.items()) + key_term, 1)
+        hi = round(sum(weights[name] * bounds[1] for name, bounds in dimensions.items()) + key_term, 1)
+        return dict(low=lo, high=hi, dimensions=dimensions, keys=k, keyTerm=key_term,
+                    status=status, evidence=source, category=initial_result[shard],
+                    additionalEvidence=review.get('additionalEvidence', []) if status == 'reviewed' else [],
+                    reviewer=review['reviewer'] if status == 'reviewed' else None,
+                    reasons=review['reasons'] if status == 'reviewed' else None)
 
     return dict(
         series=research_series(ref, keys), frontier=frontier, latest=snapshot, source=tip,
