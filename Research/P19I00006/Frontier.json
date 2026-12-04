@@ -15,8 +15,7 @@
   },
   "partial_packets": [
     {"t": 16, "path": "Large/T16/Replay.py"},
-    {"t": 18, "path": "Middle/T18/Replay.py"},
-    {"t": 18, "path": "Middle/T18/ReplayForests.py"}
+    {"t": 18, "path": "Middle/T18/Join.py"}
   ],
   "open": [16, 18]
 }

@@ -13,23 +13,38 @@
 - `f=84`: three distinct primes certified by [Satellite84.json](Satellite84.json) divide the output residual exactly once, and all are 3 modulo 4, so each requires at least one further copy. The resulting strict lower bound has floor `log10` 2427. This is also covered by the forest replay and counts only once.
 - `f=88`: the sigma output of the satellite is the disjoint block `W=Φ_89(S)`. It has exact valuation 1 at 179, and `W/179` is 3 modulo 4, so another prime 3 modulo 4 has odd valuation there. Since `89∤W`, every prime factor of `W` is 1 modulo 178, hence at least 179. Both top-ups are mandatory (neither can be Euler), and their product exceeds the available integer budget 634.
 
-## Forest certificates (19 closed secondary scopes)
+## Forest certificates (54 closed secondary scopes)
 
-[ReplayForests.py](ReplayForests.py) binds each leaf of [SatelliteForests.json.gz](SatelliteForests.json.gz) to the complete three-row exact prefix `[(19,18),(Q,18),(S,f)]`. It checks primality, edge disjointness and compulsion against that prefix, then requires both the bounded-head Compose lower bound and a separate exhaustive parity-budget recurrence to be strictly over `10^2400`. For odd `f`, `S` occupies the unique Euler slot; the independent recurrence uses all-even exponents. Relaxing this to an optional second Euler slot would fail to confirm `f=49,73`; it is unnecessary. All-even and open-Euler forest algorithms are loaded from the existing repository validators, with no dependency on the factor bank or scratch discovery data. Forest scope: `41,49,50,53,54,62,64,65,68,69,73,74,76,77,80,81,84,85,86`.
+[ReplayForests.py](ReplayForests.py) binds each leaf of [SatelliteForests.json.gz](SatelliteForests.json.gz) to the complete three-row exact prefix `[(19,18),(Q,18),(S,f)]`. It checks primality, edge disjointness and compulsion against that prefix, then requires both the bounded-head Compose lower bound and a separate exhaustive parity-budget recurrence to be strictly over `10^2400`. For odd `f`, `S` occupies the unique Euler slot; the independent recurrence uses all-even exponents. Relaxing this to an optional second Euler slot would fail to confirm `f=49,73`; it is unnecessary. All-even and open-Euler forest algorithms are loaded from the existing repository validators, with no dependency on the factor bank or scratch discovery data. Forest scope: `5,6,8,9,12,13,14,16,17,18,20,21,25,26,28,32,33,34,36,37,38,40,41,44,45,46,48,49,50,52,53,54,56,57,60,61,62,64,65,68,69,70,72,73,74,76,77,78,80,81,82,84,85,86`. The verifier permits an induced ban only when the exact prefix and already forced roots yield a rational abundancy lower bound that becomes strictly above 2 upon adjoining that prime. These scoped bans are not canonical bans.
 
-The union of arithmetic and forest certificates has **21** exact secondary scopes. The exact uncovered complement has **45** values:
+## Tertiary axis replay
 
-`1,2,4,5,6,8,9,10,12,13,14,16,17,18,20,21,22,24,25,26,28,30,32,33,34,36,37,38,40,42,44,45,46,48,52,56,57,58,60,61,66,70,72,78,82`.
+[TertiaryReplay.py](TertiaryReplay.py) proves the prime pivot, its compulsion, the strict size tail and the exact arithmetic-live axis independently of the forest payload. For every packed `e=v_r(N)` it checks the four-row prefix and both forest recurrences, including the Euler-slot restriction.
+
+| Secondary `f` | Forced pivot `r` | Arithmetic-live count | Covered count | Remaining `e` |
+|---:|---:|---:|---:|---|
+| 10 | 955144268840958380555523412852166018719676227099087415065969996808437926007869738945709 | 6 | 6 | none |
+| 24 | 217129446082437846693443687448458501 | 12 | 12 | none |
+| 42 | 937381704425261181562002546529 | 11 | 11 | none |
+| 58 | 3251862577704370802925211 | 5 | 5 | none |
+
+[NestedReplay.py](NestedReplay.py) covers the exceptional tertiary exponents `(f,e)=(10,1)` and `(42,6)` using one further forced prime each. These nested axes have respectively 7 and 17 arithmetic-live exact exponents; every one of the 24 leaves closes, one by strict abundancy and 23 by strict size floors.
+
+The union has **61** exact secondary scopes (54 forest + 4 arithmetic − the overlap at 84 + four complete tertiary covers). Its exact uncovered complement has **5** values, before any separate packets developed for those scopes:
+
+`1,2,4,22,30`.
 
 ## An independent restriction on the internal Euler position
 
-If the Euler prime `r` divides `σ(Q^18)` and `v_Q(r+1)≥9`, then it is neither 19 nor `S`, so it divides `C`. With `M=Q^9`, we have `r≥2M−1` and `C/r≡−C mod M`. The least positive residue yields `(2M−1)·(−C mod M)>C`, impossible. Thus the internal-to-`σ(Q^18)` Euler position has `v_Q(r+1)≤8`. This does not assume anything about Euler primes dividing only the satellite output or lying outside both outputs, and it is not a complete secondary-scope exclusion.
+If the Euler prime `r` divides `σ(Q^18)` and `v_Q(r+1)≥9`, then it is neither 19 nor `S`, so it divides `C`. With `M=Q^9`, we have `r≥2M−1` and `C/r≡−C mod M`. The least positive residue yields `(2M−1)·(−C mod M)>C`, impossible. Thus the internal-to-`σ(Q^18)` Euler position has `v_Q(r+1)≤8`. This does not assume anything about Euler primes dividing only the satellite output or lying outside both outputs, and it is not a complete secondary-scope exclusion. [Windows.py](Windows.py) treats those positions separately for the remaining even `f`: it proves `D=C·Y` with `gcd(C,Y)=1` for the exact residual, hence internal Euler overlap lies entirely in one block. The corresponding least-residue check excludes every positive `Q`-return from `Y` for `f=2,4`, and returns at least 2 from `Y` for `f=6,8,10`. For an exterior Euler prime, a supplying ordinary row outside the prefix must contribute its prime; low `D`-overlap incurs a strict additional size cost. In particular for `f=58`, capped return `16,17` requires a repeated-prime factor of `D` on that supplier. Windows are necessary only; no squarefree claim is made.
 
 ## Cold replay and discovery boundary
 
 ```text
 python -I -S -B -X int_max_str_digits=0 Research/P19I00006/Middle/T18/Replay.py
 python -I -S -B -X int_max_str_digits=0 Research/P19I00006/Middle/T18/ReplayForests.py
+python -I -S -B -X int_max_str_digits=0 Research/P19I00006/Middle/T18/Windows.py
+python -I -S -B -X int_max_str_digits=0 Research/P19I00006/Middle/T18/TertiaryReplay.py
 ```
 
-Both commands completed with exit 0. The deeper scratch ECM attempt on `C` (stage-one bound `10^6`, 360-second cap) expired without a reported factor; this is discovery only. Neither the pricing needed for the remaining low-mass branches nor the existence of any completion is inferred from the OPEN labels.
+The second command emits the exact union and complement; the fourth emits the complete and partial tertiary coverage separately. The local factor bank and FactorDB GET were used only as discovery hints for satellite output divisors; the final recurrence checks divisibility and bundled MR64/Pocklington/ECPP arithmetic without consulting those services. In particular `f=52` uses a locally certified 460-digit root and a strict forest floor of 2401. The deeper scratch ECM attempt on `C` (stage-one bound `10^6`, 360-second cap) expired without a reported factor; this is discovery only. The unsplit `C` and weaker forests on lower satellite powers remain obstructions. Neither the pricing needed for the remaining low-mass branches nor the existence of any completion is inferred from the OPEN labels.
