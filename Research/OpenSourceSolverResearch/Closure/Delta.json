@@ -1,0 +1,19 @@
+{
+  "base": "36722a75b2e8566fa4fb1dd1658811d30315a7e8",
+  "digits": 2400,
+  "key": [3, 12],
+  "shard": "P3_I00007",
+  "scope": "B",
+  "exact": [[3, 12], [398581, 108], [797161, 1]],
+  "canonical_bans": [7, 11, 13, 19, 31],
+  "partition": "V22 ordered least-present candidates",
+  "historical_closed": [73, 79, 83, 89, 97, 101, 103, 107, 109],
+  "verified_new_closed": [53, 59, 61, 67, 71],
+  "open": [5, 17, 23, 29, 37, 41, 43, 47],
+  "complete_first_fibers": 0,
+  "complete_keys": 0,
+  "complete_shards": 0,
+  "proof": "Readme.md",
+  "replay": "EdgePilot.py",
+  "independent_audit": "../BaselineAudit.md#6-工作树增量审计312b-的有序支"
+}

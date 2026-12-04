@@ -4,7 +4,7 @@ Base: `36722a75b2e8566fa4fb1dd1658811d30315a7e8` (merged PR #36). This work does
 
 ## Verified frontier increment
 
-For `(3,12):B`, five ordered least-present support children **53, 59, 61, 67, 71** are newly excluded. The coverage is **14/22** including nine V22 children; the eight still open are `5,17,23,29,37,41,43,47`. These are entire ordered support children, not entire first fibers. New complete fibers, keys and shards: **0 / 0 / 0**. See the [directed receiver-cost proof and witnesses](Closure/Readme.md) and [independent scope audit](BaselineAudit.md).
+For `(3,12):B`, five ordered least-present support children **53, 59, 61, 67, 71** are newly excluded. The coverage is **14/22** including nine V22 children; the eight still open are `5,17,23,29,37,41,43,47`. These are entire ordered support children, not entire first fibers. New complete fibers, keys and shards: **0 / 0 / 0**. See the [directed receiver-cost proof and witnesses](Closure/Readme.md), [conditional ledger delta](Closure/Delta.json), and [independent scope audit](BaselineAudit.md).
 
 ## What to replay
 
