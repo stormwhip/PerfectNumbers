@@ -1,0 +1,8 @@
+{
+  "inputs": {
+    "H22Next/Packet.json.gz": "581b3d54ec03bef15dc403d1162c3a32181ba80750168289d5d42de78f810791",
+    "H22Support/Minimal.json.gz": "4ddb9214b42cd7fa0722912e6924be0b6d66b9448e289fd942a2e186c79078b2"
+  },
+  "baseline_open": 17,
+  "overlay_nodes": {"support":1,"banforest":5,"forest":5}
+}

@@ -1,4 +1,14 @@
-# Independent audit of the h=22 exact-prefix trees
+# Independent audit: h=22 closed by the exact-prefix and support union
+
+**Canonical closure command (stdlib, no search or network):**
+
+```text
+python -I -S -B -X int_max_str_digits=0 Research/P7I00007/H22Audit/Union.py
+```
+
+[Union.py](Union.py) pins the two input hashes from the [receipt](Receipt.json), replays the upstream window reduction and every [baseline](../H22Next/Packet.json.gz) node, checks each [minimal support overlay](../H22Support/Minimal.json.gz) scope, then asserts the set difference is empty. The 87 baseline domains contain 94 exact splits, 747 forest terminals, 76 conflict terminals and 17 unresolved paths. All 17 have `3|N`; the only initial `Z` exponents are 6, 12, 18 and 22, with respectively 10, 1, 5 and 1 open descendants. Each of these four entire exponent scopes closes independently. The minimal overlay has five terminal forest comparisons and one two-child split on the support of 13. **No h=22 window remains.**
+
+The [support verifier](Overlay.py) recomputes every offered prime ban. Its [lookahead](Lookahead.py) independently uses a Cartesian grid for 3 and 13: absent where optional, every allowable exact even exponent up to six, and the full even tail above that head. For a lower-bound tail it uses only monotonicity of abundancy, never σ-divisibility at the lower endpoint. Exact cells test the joint product of all exact σ, mandatory small ordinary output primes, absent/forced conflicts, and an exact rational lower abundancy bound. A new ban can be used only if every possible cell assuming that prime present is contradictory. Each forest then undergoes the same ownership, parity, disjointness, and exact price checks as below. A `support` node checks both present and absent children; [negative tests](TestOverlay.py) include a forged exclusion of 13 and an omitted support branch. The baseline alone remains independently replayable as a partial certificate.
 
 Run from the repository root (standard library only):
 
