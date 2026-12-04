@@ -1,18 +1,11 @@
 {
   "base": "36722a75b2e8566fa4fb1dd1658811d30315a7e8",
-  "shard": "P7_I00007",
-  "key": [7, 18],
-  "bound_power_of_ten": 2400,
-  "canonical_bans": [19],
-  "pivot": 4534166740403,
+  "shard": "P7_I00007", "key": [7,18], "bound_power_of_ten": 2400, "canonical_bans": [19], "pivot": 4534166740403,
   "previous_open": [2,4,6,12,22,28,30,36,40,42,46,58],
-  "new_complete": [12,46,58],
-  "open": [2,4,6,22,28,30,36,40,42],
-  "key_closed": false,
-  "shard_closed": false,
-  "low_support_order": ["3 only", "5 only", "neither"],
-  "low_exact_complements": {"2":"Low/Certificate.json", "4":"Low/Certificate.json", "6":"Low/Prefix.json"},
+  "new_complete": [2,4,6,12,40,46,58],
+  "open": [22,28,30,36,42],
+  "key_closed": false, "shard_closed": false,
   "high_euler_exponent": 1,
-  "high_i_inclusive": {"22":[11,21], "28":[17,27], "30":[19,29], "36":[26,35], "40":[31,39], "42":[33,41]},
-  "high_complements_are_intersections": {"22":["Transfer.json","H22"], "28":["Transfer.json"], "30":["Transfer.json"], "36":["Transfer.json"], "40":["Transfer.json"], "42":["Transfer.json"]}
+  "high_i_inclusive": {"22":[11,21], "28":[19,27], "30":[20,29], "36":[27,35], "42":[34,41]},
+  "high_complements_are_intersections": {"22":["Transfer.json","H22/Packet.json","H22Next/Packet.json.gz"], "28":["Transfer.json","HighNext/F28.json"], "30":["Transfer.json","HighNext/F30.json"], "36":["Transfer.json","HighNext/F36.json"], "42":["Transfer.json","HighNext/F42.json"]}
 }
