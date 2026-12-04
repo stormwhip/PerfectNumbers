@@ -1,0 +1,138 @@
+{
+  "scope": [
+    18,
+    8
+  ],
+  "exact_fixed_rows": [
+    [
+      19,
+      30
+    ],
+    [
+      243270318891483838103593381595151809701,
+      18
+    ],
+    [
+      42409,
+      8
+    ]
+  ],
+  "closed_cells": [
+    [
+      18,
+      8
+    ]
+  ],
+  "primary": {
+    "owner": "52411333908778589270872261",
+    "axis": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      16,
+      17,
+      18
+    ],
+    "tail": 37,
+    "remaining": []
+  },
+  "final_primary_height": 6,
+  "split_prime": 3,
+  "excluded_exact": [
+    4
+  ],
+  "terminal_roles": [
+    {
+      "scope": [
+        18,
+        8,
+        52411333908778589270872261,
+        6,
+        3,
+        2
+      ],
+      "three_exact": 2,
+      "three_at_least": 2,
+      "closed_roles": [
+        "other",
+        "exterior_named",
+        "interior",
+        "exterior_unnamed"
+      ]
+    },
+    {
+      "scope": [
+        18,
+        8,
+        52411333908778589270872261,
+        6
+      ],
+      "three_exact": null,
+      "three_at_least": 6,
+      "closed_roles": [
+        "other",
+        "exterior_named",
+        "interior",
+        "exterior_unnamed"
+      ]
+    }
+  ],
+  "cold_stages": [
+    {
+      "receipt": "H8Receipt.json",
+      "sha256": "afdf52dccbafe613ef5049b26d16d0722d89b0927e2e8f9fed0ece78f444c642"
+    },
+    {
+      "receipt": "H8EulerOneReceipt.json",
+      "sha256": "76b26a3302358a30ed683e8f0535455504dcff8f8f0ca737ac5aa1b19c10fa08"
+    },
+    {
+      "receipt": "H8EulerAxisReceipt.json",
+      "sha256": "59d4337321646e0bbaaaa572eef411b0538ce16e4ba76b897191530abfc14abf"
+    },
+    {
+      "receipt": "H8SquareReceipt.json",
+      "sha256": "b462e8f5ff407f47b64449bab49782fd9ea21b2d7e35e19998d812d7c8551699"
+    },
+    {
+      "receipt": "H8JointSupportReceipt.json",
+      "sha256": "b992351871d4394c98db54017f2846b2ac202ff2793699e19733771edb271e61"
+    },
+    {
+      "receipt": "H8LowReceipt.json",
+      "sha256": "e8d897636b3d297766312a3e58ee860bffa46d0840d8516c22fc9f412bc44815"
+    },
+    {
+      "receipt": "H8SixOtherReceipt.json",
+      "sha256": "3e4d974a3056662ebd096635283c011a998b94307d5f666460595aa9638e3cc2"
+    },
+    {
+      "receipt": "H8SixLinearReceipt.json",
+      "sha256": "9923af4379ce474f65b816c84b7bb3cfb29e947096d682fd546bc61d9c73e76c"
+    },
+    {
+      "receipt": "H8SixCarrierReceipt.json",
+      "sha256": "f7cac5a2a23d8b3cc027f0a5f5e2e1f9b1fdd06004a24c01fea622c0b190350e"
+    },
+    {
+      "receipt": "H8SixOtherReceipt.json",
+      "sha256": "3e4d974a3056662ebd096635283c011a998b94307d5f666460595aa9638e3cc2"
+    },
+    {
+      "receipt": "H8SixLinearReceipt.json",
+      "sha256": "9923af4379ce474f65b816c84b7bb3cfb29e947096d682fd546bc61d9c73e76c"
+    },
+    {
+      "receipt": "H8SixLatticeReceipt.json",
+      "sha256": "a34f615205f6f1423aac2b788d826606ec9ece1ca124998806678f86035166e3"
+    }
+  ]
+}

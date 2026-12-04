@@ -1,0 +1,119 @@
+{
+  "fibers": [
+    {
+      "scope": [
+        18,
+        8,
+        52411333908778589270872261,
+        6,
+        3,
+        2
+      ],
+      "targets": [
+        243270318891483838103593381595151809701,
+        42409,
+        52411333908778589270872261
+      ],
+      "raw_floor": 2661,
+      "support": {
+        "absent_bases": [
+          5,
+          7
+        ]
+      },
+      "interior": [
+        {
+          "index": 19,
+          "interior_boxes": 0
+        },
+        {
+          "index": 7,
+          "interior_boxes": 0
+        }
+      ],
+      "exterior": [
+        {
+          "source": 0,
+          "coordinates": 0,
+          "paths": 0
+        },
+        {
+          "source": 1,
+          "coordinates": 360,
+          "paths": 15484
+        },
+        {
+          "source": 2,
+          "coordinates": 0,
+          "paths": 0
+        }
+      ],
+      "closed_interior": true,
+      "closed_exterior": false,
+      "three_exact": 2,
+      "three_at_least": 2
+    },
+    {
+      "scope": [
+        18,
+        8,
+        52411333908778589270872261,
+        6
+      ],
+      "targets": [
+        243270318891483838103593381595151809701,
+        42409,
+        52411333908778589270872261
+      ],
+      "raw_floor": 2628,
+      "support": {
+        "absent_bases": [
+          5,
+          7,
+          11
+        ],
+        "height_lower_bounds": [
+          [
+            3,
+            6
+          ],
+          [
+            206803,
+            6
+          ]
+        ]
+      },
+      "interior": [
+        {
+          "index": 19,
+          "interior_boxes": 0
+        },
+        {
+          "index": 7,
+          "interior_boxes": 0
+        }
+      ],
+      "exterior": [
+        {
+          "source": 0,
+          "coordinates": 0,
+          "paths": 0
+        },
+        {
+          "source": 1,
+          "coordinates": 444,
+          "paths": 25815
+        },
+        {
+          "source": 2,
+          "coordinates": 22,
+          "paths": 79
+        }
+      ],
+      "closed_interior": true,
+      "closed_exterior": false,
+      "three_exact": null,
+      "three_at_least": 6
+    }
+  ]
+}

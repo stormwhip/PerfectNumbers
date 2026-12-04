@@ -29,6 +29,7 @@ The continuation entry runs each [scoped checker](Certificates.md), including th
 
 - [Latest binding](Latest.py) — full `(18,20)` [composition](C/H20Whole.py), exact nested `(12,60)` and `(12,66)` complements, and further [no-three](E/H1Zero19.py) and [positive-three](Lead/H1GenericVectors.md) exclusions.
 - [Fourth binding](Advance.py) — full `(18,14)` [composition](C/H14Whole.py) and [exact mandatory-owner masks](D/LowF18.md) in `(18,2)`, `(18,4)`, `(18,6)`.
-- [Further whole-cell binding](Expand.py) — full `(18,18)` and `(12,54)`, plus the h60 secondary-height-8 and h6 interior-role certificates. The exact current count is 35 second cells, split `1/26/8`; the eight unresolved original h6 triples are counted separately.
+- [Further whole-cell binding](Expand.py) — full `(18,18)` and `(12,54)`, plus the h60 secondary-height-8 and h6 interior-role certificates.
+- [Subsequent exact refinements](Refinements.py) — whole `(18,8)`, closure of the exact `v_P=6` h6 child, and tighter h60, h66 and fixed-Euler h1 scopes. The exact current count is 34 second cells, split `1/26/7`; the eight unresolved original h6 triples are counted separately.
 
 Each certificate is stored beside the checker consuming it (or reproduced deterministically by its checker). No remote factor database or discovery program is an acceptance dependency. Floor labels are for reporting only; the decisive comparisons are exact and strict.

@@ -21,7 +21,12 @@ if __name__=='__main__':
     ap.add_argument('--check',action='store_true'); a=ap.parse_args()
     out=run(a.cutoff,a.five,height=a.three,stronger=weighted(a.five_scale))
     if a.check:
-        assert __debug__ and (a.three,a.five,a.cutoff,a.five_scale)==(36,[6],1801,125)
-        assert out['scope']==[18,1,36] and out['tail']==1350 and len(out['axis'])==172
-        assert [(r['v5'],r['closed'],r['lower_floor']) for r in out['results']]==[(6,True,2400)]
+        checks={36:(1350,{6:(True,2400)}),30:(1354,{6:(False,2361),10:(True,2403),12:(False,2399),
+                16:(True,2448),22:(True,2461),30:(True,2477),40:(True,2526),42:(True,2535),
+                46:(True,2555),48:(True,2567),52:(True,2584),58:(True,2614),60:(True,2625),
+                72:(True,2682),76:(True,2704),78:(True,2712),82:(True,2731),90:(True,2772)})}
+        assert __debug__ and a.three in checks and (a.cutoff,a.five_scale)==(1801,125)
+        tail,expected=checks[a.three]
+        assert out['scope']==[18,1,a.three] and out['tail']==tail and len(out['axis'])==172 and a.five==list(expected)
+        assert [(r['v5'],r['closed'],r['lower_floor']) for r in out['results']]==[(e,*s) for e,s in expected.items()]
     print(json.dumps(dict(out,five_scale=a.five_scale),sort_keys=True,separators=(',',':')),flush=True)

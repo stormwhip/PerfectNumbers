@@ -1,0 +1,92 @@
+{
+  "scope": [
+    18,
+    8,
+    52411333908778589270872261,
+    6
+  ],
+  "role": "exterior_unnamed_linear_euler",
+  "three_at_least": 6,
+  "guarded_scan": {
+    "scope": [
+      18,
+      8,
+      52411333908778589270872261,
+      6
+    ],
+    "targets": [
+      243270318891483838103593381595151809701,
+      42409,
+      52411333908778589270872261
+    ],
+    "role": "exterior_unnamed_linear_euler",
+    "cap": 2000000,
+    "sources": [
+      {
+        "source": 0,
+        "coordinates": 0,
+        "paths": 0,
+        "closed": true
+      },
+      {
+        "source": 1,
+        "coordinates": 444,
+        "paths": 25815,
+        "scan": {
+          "index": 19,
+          "coordinates": 444,
+          "shapes": 16778,
+          "order_eliminated": 42,
+          "classes": 51588686,
+          "work": 1531267,
+          "guarded": 0,
+          "hit_guard": 0,
+          "oversize": 218,
+          "divisors": 0,
+          "divisions": 211,
+          "lift_zeros": 728,
+          "eligible": 959,
+          "rough": 100001,
+          "closed": false
+        },
+        "closed": false
+      },
+      {
+        "source": 2,
+        "coordinates": 22,
+        "paths": 79,
+        "scan": {
+          "index": 7,
+          "coordinates": 22,
+          "shapes": 197,
+          "order_eliminated": 33,
+          "classes": 489548,
+          "work": 15433,
+          "guarded": 0,
+          "hit_guard": 0,
+          "oversize": 0,
+          "divisors": 0,
+          "divisions": 0,
+          "lift_zeros": 0,
+          "eligible": 0,
+          "wide": [],
+          "rough": 100001,
+          "closed": true
+        },
+        "closed": true
+      }
+    ],
+    "closed_exterior": false
+  },
+  "wide_classes": 218,
+  "wide_sha256": "20ea7bc666c8c0beb80bdfb84baaa0f04810f406ba1e56628e10345704b909f5",
+  "checked": {
+    "bands": 7242,
+    "polynomials": 7242,
+    "trivial": 0,
+    "root_candidates": 0,
+    "divisors": 0
+  },
+  "remaining": [],
+  "closed_exterior": true
+}
