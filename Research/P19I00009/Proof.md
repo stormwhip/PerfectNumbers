@@ -79,7 +79,9 @@ The [additional exact binding](Continuation/FinalNarrow.py) closes [(12,36)](Con
 
 The [following scoped cover](Continuation/NarrowAgain.py) narrows the remaining branches of `(12,22)`, `(12,26)`, `(12,28)`, `(12,32)`, `(12,34)`, `(12,42)`, `(12,48)`, `(18,1)`, `(18,6)`, and `(18,16)`. In particular, within `(18,6)` it exhausts the primary square and seven other exact primary exponents; within `(18,16)` the surviving path proceeds to a 14-height axis at the compulsory prime 1321. Under `(2,6)`, the original triples with heights 4 and 30 are narrowed, not closed.
 
-The continuation from the 46-cell historical complement now excludes **20** whole cells and **10** of its 17 original h6 triples. The [exact local frontier](LocalFrontier.json) retains **26** second cells (`1/20/5`) and **7** original triples. The official ledger is unchanged.
+[The next exact closure](Continuation/SealNext.py) exhausts the last compulsory-owner axis of [(12,32)](Continuation/B/Close32.md). Its hardest ordinary square leaf checks 258 CRT classes with zero survivors. It separately exhausts the [original `(2,719850697,30)` triple](Continuation/A/OriginalX30Closure.py) within `(2,6)`, with exact 33- and 44-height compulsory-owner covers. No other original triple or whole cell is credited by these descendant cuts.
+
+The continuation from the 46-cell historical complement now excludes **21** whole cells and **11** of its 17 original h6 triples. The [exact local frontier](LocalFrontier.json) retains **25** second cells (`1/19/5`) and **6** original triples. The official ledger is unchanged.
 
 ## Offline verification
 

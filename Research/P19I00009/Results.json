@@ -23,6 +23,7 @@
   "shards_closed": 0,
   "status": "OPEN",
   "whole_h6_triple_proofs": {
+    "2,719850697,30": "Continuation/A/OriginalX30Closure.py",
     "2,719850697,8": "Continuation/A/OriginalX8Closure.py"
   },
   "whole_h6_triples_closed": [
@@ -45,6 +46,11 @@
       2,
       719850697,
       26
+    ],
+    [
+      2,
+      719850697,
+      30
     ],
     [
       2,
@@ -78,6 +84,10 @@
     ]
   ],
   "whole_seconds_closed": [
+    [
+      12,
+      32
+    ],
     [
       12,
       36
@@ -160,6 +170,7 @@
     ]
   ],
   "whole_seconds_proofs": {
+    "12,32": "Continuation/B/Close32.py",
     "12,36": "Continuation/B/Close36.py",
     "12,38": "Continuation/B/Close38.py",
     "12,44": "Continuation/F/Close44.py",

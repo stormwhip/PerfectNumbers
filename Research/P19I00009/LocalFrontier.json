@@ -32,11 +32,6 @@
       28
     ],
     [
-      2,
-      719850697,
-      30
-    ],
-    [
       22,
       47,
       2
@@ -48,6 +43,21 @@
   ],
   "official_source": "Research/P19I00006/OpenFrontier.json",
   "refined_cells": {
+    "12,18": {
+      "closed": [
+        8,
+        10,
+        12
+      ],
+      "coordinate": "forced_owner_exponent",
+      "open": [
+        2,
+        4,
+        6
+      ],
+      "owner": "67561226583057180995879464133960209712168459381527",
+      "proof": "Continuation/F/H18Upper.py"
+    },
     "12,22": {
       "closed": [
         6,
@@ -147,136 +157,6 @@
         "proof": "Continuation/F/H28OneCheck.py"
       },
       "proof": "Continuation/F/H28Upper.py"
-    },
-    "12,32": {
-      "alternate_owner": {
-        "closed": [
-          1,
-          2,
-          5,
-          6,
-          8,
-          9,
-          10,
-          12,
-          13,
-          14,
-          16,
-          17,
-          18
-        ],
-        "coordinate": "forced_owner_exponent",
-        "open": [
-          4
-        ],
-        "owner": "1533581097468486062252155831669",
-        "owner=4": {
-          "closed": [
-            2,
-            4,
-            8,
-            10,
-            12,
-            14,
-            16,
-            18,
-            20,
-            22
-          ],
-          "coordinate": "forced_owner_exponent",
-          "open": [
-            6
-          ],
-          "owner": "39165545768153953831",
-          "owner=6": {
-            "closed": [
-              1,
-              4,
-              5,
-              6,
-              8,
-              9,
-              10,
-              12,
-              13,
-              14,
-              16,
-              17,
-              18,
-              20,
-              21,
-              22,
-              24,
-              25,
-              26,
-              28,
-              29
-            ],
-            "coordinate": "forced_owner_exponent",
-            "open": [
-              2
-            ],
-            "owner": "854308671269",
-            "proof": "Continuation/B/Part32Q4G6.py"
-          },
-          "proofs": [
-            "Continuation/B/Part32Sides.py",
-            "Continuation/B/Cut32Q4G8.py",
-            "Continuation/B/Cut32Q4H6.py"
-          ]
-        },
-        "proofs": [
-          "Continuation/B/Part32Upper.py",
-          "Continuation/B/Part32V.py",
-          "Continuation/B/Part32W1.py",
-          "Continuation/B/Close32W2.py",
-          "Continuation/B/Close32V2.py",
-          "Continuation/B/Close32Q2.py",
-          "Continuation/B/Close32Q6.py"
-        ]
-      },
-      "closed": [
-        25,
-        29,
-        33,
-        37,
-        41,
-        45
-      ],
-      "coordinate": "forced_owner_exponent",
-      "open": [
-        1,
-        2,
-        4,
-        5,
-        6,
-        8,
-        9,
-        10,
-        12,
-        13,
-        14,
-        16,
-        17,
-        18,
-        20,
-        21,
-        22,
-        24,
-        26,
-        28,
-        30,
-        32,
-        34,
-        36,
-        38,
-        40,
-        42,
-        44,
-        46
-      ],
-      "owner": "854308671269",
-      "proof": "Continuation/B/Probe32x36.py"
     },
     "12,34": {
       "closed": [
@@ -1397,134 +1277,6 @@
         "coordinate": "original_triple",
         "proof": "Continuation/A/Partial.py",
         "scopes": {
-          "2,719850697,30": {
-            "owner=2": {
-              "closed": [
-                2,
-                4,
-                8,
-                10,
-                12,
-                14,
-                16,
-                18,
-                20,
-                22,
-                24,
-                26,
-                28,
-                32,
-                34,
-                38,
-                40,
-                42,
-                44,
-                46,
-                48,
-                50,
-                52,
-                54,
-                56,
-                58,
-                60,
-                62,
-                64,
-                66,
-                68,
-                70,
-                72,
-                74,
-                76,
-                78,
-                80,
-                82,
-                84,
-                86,
-                88
-              ],
-              "coordinate": "forced_owner_exponent",
-              "open": [
-                6,
-                30,
-                36
-              ],
-              "owner": "32587",
-              "proofs": [
-                "Continuation/A/X30TwoNine.py",
-                "Continuation/A/X30TwoEight.py",
-                "Continuation/A/X30TwoSeven.py",
-                "Continuation/A/X30TwoFive.py",
-                "Continuation/A/X30TwoThree.py"
-              ]
-            },
-            "partitions": [
-              {
-                "live": [
-                  2,
-                  6,
-                  8,
-                  10,
-                  12,
-                  16,
-                  18,
-                  20,
-                  22,
-                  26,
-                  28,
-                  30,
-                  32,
-                  36,
-                  38,
-                  40,
-                  42,
-                  46,
-                  48,
-                  50,
-                  52,
-                  56,
-                  58,
-                  60,
-                  62,
-                  66,
-                  68,
-                  70,
-                  72,
-                  76,
-                  78,
-                  80,
-                  82
-                ],
-                "open": [
-                  2,
-                  6,
-                  8,
-                  10,
-                  12,
-                  16,
-                  18,
-                  22,
-                  26,
-                  28,
-                  30,
-                  36
-                ],
-                "owner": 54251,
-                "scope": [
-                  2,
-                  6,
-                  2,
-                  719850697,
-                  30
-                ]
-              },
-              "Continuation/A/X30LowerFive.py",
-              "Continuation/A/X30LowerTwo.py",
-              "Continuation/A/X30LowerOne.py"
-            ],
-            "remaining": [
-              2
-            ]
-          },
           "2,719850697,4": {
             "closed_descendants": [
               [
@@ -1914,7 +1666,6 @@
       26,
       28,
       30,
-      32,
       34,
       40,
       42,

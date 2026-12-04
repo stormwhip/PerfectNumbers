@@ -250,7 +250,7 @@ def main():
     p.add_argument('--workers',type=int,default=1,choices=range(1,7),help='independent replay processes; coverage is unchanged')
     args=p.parse_args()
     sys.path.insert(0,str(HERE))
-    import Increment,Next,Scoped,Tightened,Latest,Advance,Expand,Refinements,Progress,MidClosures,FurtherClosures,FinalNarrow,NarrowAgain
+    import Increment,Next,Scoped,Tightened,Latest,Advance,Expand,Refinements,Progress,MidClosures,FurtherClosures,FinalNarrow,NarrowAgain,SealNext
     results,frontier=replay(args.cold_archive,args.workers)
     results,frontier=Increment.apply(results,frontier,Increment.run_bundles(args.workers))
     results,frontier=Next.apply(results,frontier,Next.run_bundles(args.workers))
@@ -265,6 +265,7 @@ def main():
     results,frontier=FurtherClosures.apply(results,frontier,FurtherClosures.run_bundles(args.workers))
     results,frontier=FinalNarrow.apply(results,frontier,FinalNarrow.run_bundles(args.workers))
     results,frontier=NarrowAgain.apply(results,frontier,NarrowAgain.run_bundles(args.workers))
+    results,frontier=SealNext.apply(results,frontier,SealNext.run_bundles(args.workers))
     # Reserve Research/*/OpenFrontier.json for the dashboard's global ledgers.
     for name,doc in [('Results.json',results),('LocalFrontier.json',frontier)]:
         dest=H/name
