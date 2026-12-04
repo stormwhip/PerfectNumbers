@@ -72,6 +72,9 @@ if __name__=='__main__':
     ap.add_argument('--check',action='store_true')
     a=ap.parse_args(); out=run(a.cutoff,a.e)
     if a.check:
-        assert a.cutoff==1103 and a.e==[22]
-        assert [(r['v5'],r['lower_floor'],r['closed']) for r in out['results']]==[(22,2402,True)]
+        expected={1103:{22:2402},1301:{10:2402,36:2483,48:2402,52:2403,58:2407,60:2410,
+                                      70:2433,72:2417,76:2422,78:2421,82:2424}}
+        assert a.cutoff in expected and a.e and set(a.e)<=expected[a.cutoff].keys()
+        assert [(r['v5'],r['lower_floor'],r['closed']) for r in out['results']]==[
+            (e,expected[a.cutoff][e],True) for e in a.e]
     print(json.dumps(out,sort_keys=True,separators=(',',':')))
