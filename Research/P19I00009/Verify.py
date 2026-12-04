@@ -19,6 +19,9 @@ def run(script,*args,show=True):
 
 
 def main():
+    if sys.argv[1:2]==['--continuation']:
+        return subprocess.run([sys.executable,'-I','-S','-B','-X','int_max_str_digits=0',
+                              str(H/'Continuation/Verify.py'),*sys.argv[2:]],check=True)
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--cold-baseline',action='store_true',help='replay inherited h6 stock coverage and historical firsts (long; see separate historical checks in G/Report.md)')
     p.add_argument('--cold-h48',action='store_true',help='recompute h48 side-cover (Linux/WSL g++ and GMP)')

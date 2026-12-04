@@ -1,0 +1,18 @@
+{
+  "live": [2, 6, 8, 10, 12, 16, 18, 20, 22, 26],
+  "open": [2, 6, 8],
+  "owner": 398959160491,
+  "results": {
+    "2": {"closed": false, "floors": [2580, 2176]},
+    "6": {"closed": false, "floors": [2677, 2263]},
+    "8": {"closed": false, "floors": [2751, 2328]},
+    "10": {"closed": true, "floors": [2822, 2410]},
+    "12": {"closed": true, "floors": [2894, 2528]},
+    "16": {"closed": true, "floors": [3024, 2751]},
+    "18": {"closed": true, "floors": [3095, 2869]},
+    "20": {"closed": true, "floors": [3172, 2952]},
+    "22": {"closed": true, "floors": [3234, 3010]},
+    "26": {"closed": true, "floors": [3390, 3170]}
+  },
+  "scope": [2, 6, 22, 47, 10]
+}

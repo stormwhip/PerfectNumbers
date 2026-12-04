@@ -1,0 +1,27 @@
+# P19_I00009 continuation
+
+The target is the exact key `(19,30)` and hence the remaining actual exponent of the original divisor shard. This packet is **partial**. The [proof](../Proof.md), [local results](../Results.json) and [local open frontier](../LocalFrontier.json) distinguish whole second cells, complete original h6 triples and smaller guarded branches. The [official ledger](../../P19I00006/OpenFrontier.json) is unchanged.
+
+## Replaying
+
+From the repository root (standard library only, assertions enabled):
+
+```text
+python -I -S -B -X int_max_str_digits=0 Research/P19I00009/Verify.py --continuation --check
+python -I -S -B Research/P19I00009/Continuation/Tests.py
+python -I -S -B -X int_max_str_digits=0 Research/P19I00009/Continuation/Lead/H1PriceTests.py
+python -I -S -B Research/P19I00006/Ledger.py
+```
+
+The continuation entry runs each [scoped checker](Certificates.md), regenerates its exact complement rather than trusting its receipt count, and takes typed set differences. An optional `--workers 4` replays independent scopes concurrently without changing those differences. `--cold-archive` additionally runs the immediate previous default verifier. See the [baseline audit](D/BaselineAudit.md) for older batches not re-executed by this option, and the [independent increment audit](D/IncrementAudit.md) for the separately checked mathematics and replays.
+
+## Certificate families
+
+- [A: h6](A/README.md) — fully bind original triples x12 and x26; track separately the unnamed interior roles of other triples.
+- [B: h70 and h38](B/README.md) — full overlapping-price role cover for h70 and the exact h38 prefix exclusion.
+- [C: f18](C/README.md) — multi-receiver prices and exhaustive forced-owner covers.
+- [Lead: fixed Euler h1](Lead/H1JointPrice.md) — exact two-target price, then a complete mandatory-5 split for two residual heights.
+- [E: conditional v3=0](E/H1Five.md) — an independent mandatory-height partition and factorization-free anonymous carrier bounds.
+- [F: h64](F/README.md) — authenticated two-level exact owner cover.
+
+Each certificate is stored beside the checker consuming it (or reproduced deterministically by its checker). No remote factor database or discovery program is an acceptance dependency. Floor labels are for reporting only; the decisive comparisons are exact and strict.

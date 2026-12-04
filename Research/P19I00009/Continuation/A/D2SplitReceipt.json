@@ -1,0 +1,14 @@
+{
+  "live": [2, 4, 6, 8, 10, 12, 14],
+  "open": [2],
+  "owner": 1478243295823077539672966479,
+  "records": {
+    "4": {"closed": true, "floors": [2854, 2467], "meta": {"position": "ext", "worst": [7, 0, 3, 0, 1, 1, 2]}},
+    "6": {"closed": true, "floors": [2888, 2497], "meta": {"position": "ext", "worst": [9, 1, 2, 1, 0, 0, 3]}},
+    "8": {"closed": true, "floors": [3070, 2723], "meta": {"position": "ext", "worst": [3, 0, 5, 0, 1, 0, 2]}},
+    "10": {"closed": true, "floors": [3244, 3007], "meta": {"position": "ext", "worst": [2, 0, 2, 1, 0, 0, 2]}},
+    "12": {"closed": true, "floors": [3400, 3198], "meta": {"position": "int", "worst": [9, 1, 2, 0, 0, 0, 1]}},
+    "14": {"closed": true, "floors": [3571, 3369], "meta": {"position": "int", "worst": [9, 1, 2, 0, 0, 0, 1]}}
+  },
+  "scope": [2, 6, 2, 719850697, 12, 2, 2]
+}

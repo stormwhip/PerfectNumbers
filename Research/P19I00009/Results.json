@@ -1,0 +1,72 @@
+{
+  "base": "18eececb249bbd6ecc31f5e493714d765d6ad57a",
+  "continuation_proofs": {
+    "h1": {
+      "initial": 236,
+      "remaining": 14
+    }
+  },
+  "full_keys_closed": 0,
+  "key": [
+    19,
+    30
+  ],
+  "official": {
+    "closed": 3042,
+    "edges": 40,
+    "keys": 37,
+    "open": 30,
+    "singletons": 24
+  },
+  "schema": "P19I00009Continuation1",
+  "shard": "P19_I00009",
+  "shards_closed": 0,
+  "status": "OPEN",
+  "whole_h6_triples_closed": [
+    [
+      2,
+      719850697,
+      12
+    ],
+    [
+      2,
+      719850697,
+      26
+    ],
+    [
+      22,
+      47,
+      10
+    ]
+  ],
+  "whole_seconds_closed": [
+    [
+      12,
+      50
+    ],
+    [
+      12,
+      64
+    ],
+    [
+      12,
+      70
+    ],
+    [
+      18,
+      22
+    ],
+    [
+      18,
+      24
+    ],
+    [
+      18,
+      26
+    ],
+    [
+      18,
+      28
+    ]
+  ]
+}
