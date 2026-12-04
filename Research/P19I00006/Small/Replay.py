@@ -25,7 +25,9 @@ Q = 109912203092239643840221
 OPEN_BEFORE = (1, 2, 4, 5, 6, 8, 9)
 CERTIFIED = (4, 5, 6, 8, 9)
 DIGESTS = {
+    '1-P35': 'c686cb860f21927ace0be928e62e228f632e9d6519b05c18655445b909aa3fdb',
     '2-E5': '67afc4334f623293f53e88811d35e36b7a95abd56207e1dd25e8d337bf16b6f4',
+    '2-P7H3': 'ef7d9754b132d9bcd319f0bd1e8419869b28206a412b79b831bce98c0ab1f24c',
     '4': '4faf9cd1cfc3518a6a97ee64ca35265f89912b07e52677930f37c6c90316d3db',
     '5': '608799968c9ced568258f54d07619cd7047b50d82da5b83bf63ce59a0b7dd4e7',
     '6': 'ebeb8061a26ba0a50fa6f5983ab133f3bb0a6b968ac8c4776db2a8751f9eb2e7',
@@ -47,10 +49,14 @@ def minexp(z, c, fixed_euler):
     return even if fixed_euler or z%4 != 1 else min(even, c+(1-c)%4)
 
 
-def verify_forest(path, t, euler5=False):
+def verify_forest(path, t, branch='whole_fiber'):
     raw = path.read_bytes()
     digest = sha256(raw).hexdigest()
-    assert digest == DIGESTS['2-E5' if euler5 else str(t)]
+    tag = {'5_present':'2-E5','3_and_5_present':'1-P35','7_present_v3_ge_4':'2-P7H3'}.get(branch,str(t))
+    if path.resolve().parent == HERE:
+        assert digest == DIGESTS[tag]
+    else:
+        assert branch == 'whole_fiber'
     book = json.loads(gzip.decompress(raw))
     assert set(book) == {'ec', 'pock', 'edges', 'roots', 'bad', 't', 'head'}
     assert book['t'] == t
@@ -86,7 +92,8 @@ def verify_forest(path, t, euler5=False):
     assert prime(19) and prime(Q) and sigma(19, 18) == Q
     roots, edges, bad, head = (book[k] for k in ('roots', 'edges', 'bad', 'head'))
     rows = [(19,18),(Q,t)]
-    if euler5:
+    present, low, assumed_absent = [], {}, set()
+    if branch == '5_present':
         # Cover the entire 5-present branch; derive the extra exact rows.
         assert t == 2
         compulsory = (3,13,157,183361)
@@ -95,6 +102,23 @@ def verify_forest(path, t, euler5=False):
         assert j*abundancy(5,2)*prod(abundancy(z,minexp(z,1,False)) for z in compulsory) > 2
         assert j*abundancy(5,1)*abundancy(3,4)*prod(abundancy(z,2) for z in compulsory[1:]) > 2
         rows += [(5,1),(3,2)]
+    elif branch == '3_and_5_present':
+        assert t == 1
+        r, v = 3262949, 16842464147039939
+        assert all(prime(z) for z in (3,5,11,13,31,r,v)) and sigma(Q,1) == 2*r*v
+        present = [3,5]
+        low = {3:6,5:6}
+        j = prod(abundancy(z,e) for z,e in rows) * abundancy(r,2)*abundancy(v,2)
+        k = j*abundancy(3,2)*abundancy(5,2)
+        assert k*abundancy(13,2) > 2 and sigma(3,2) == 13
+        assert k*abundancy(11,2) > 2 and sigma(3,4)%11 == 0 and sigma(5,4)%11 == 0
+        assert j*abundancy(3,6)*abundancy(5,2)*abundancy(31,2) > 2 and sigma(5,2) == 31
+    elif branch == '7_present_v3_ge_4':
+        assert t == 2 and prime(3) and prime(7)
+        assert sigma(Q,t)%3 == 0
+        present, low, assumed_absent = [7], {3:4}, {5}
+    else:
+        assert branch == 'whole_fiber'
     x = prod(z**e for z,e in rows)
     odd = prod(sigma(z,e)//(1+e%2) for z,e in rows)
     d = odd
@@ -102,16 +126,18 @@ def verify_forest(path, t, euler5=False):
         assert d%z**(e+1) != 0
         d //= gcd(d,z**e)
     assert list(Compose.ORDER[:Compose.ORDER.index(19)]) == []
-    s = Compose.State(rows, absent=bad)
+    s = Compose.State(rows, absent=bad, present=present, lo=low)
     assert not s.conflict and s.X == x and s.D == d and tuple(bad) == s.bad
-    assert all(d%z == 0 and prime(z) for z in roots)
+    assert set(present) <= set(roots) and all((d%z == 0 or z in present) and prime(z) for z in roots)
     lower = prod(abundancy(z,e) for z,e in rows)
-    lower *= prod(abundancy(z, minexp(z, Compose.valuation(d, z), s.fixed_euler)) for z in roots)
+    lower *= prod(abundancy(z, minexp(z, max(1, low.get(z,0), Compose.valuation(d,z)), s.fixed_euler)) for z in roots)
     assert lower <= 2
     # Every banned prime separately gives strict overabundance with just the
     # fixed prefix and forced roots; no conditional bans go unchecked.
-    assert len(bad) == len(set(bad)) and all(z not in (set(s.rows)|set(roots)) and prime(z) and
-        lower*abundancy(z, minexp(z, 1, s.fixed_euler)) > 2 for z in bad)
+    assert assumed_absent <= set(bad) and len(bad) == len(set(bad))
+    assert all(z not in (set(s.rows)|set(roots)) and prime(z) for z in bad)
+    assert all(lower*abundancy(z, minexp(z, 1, s.fixed_euler)) > 2
+               for z in set(bad)-assumed_absent)
     Compose.validate_forest(s, roots, edges, head, prime)
     parent = dict(edges)
     assert len(parent) == len(edges) and len(set(roots)) == len(roots)
@@ -130,7 +156,7 @@ def verify_forest(path, t, euler5=False):
     # Supply the fixed-Euler adaptation instead, for a matching parity budget.
     two = independent_forest(s, roots, edges)
     assert one > B and two > B
-    print(json.dumps({'t': t, 'scope': '5_present' if euler5 else 'whole_fiber',
+    print(json.dumps({'t': t, 'scope': branch,
                       'PROVED': True, 'sha256': digest,
                       'roots': len(roots), 'edges': len(edges),
                       'bans': bad, 'compose_bits': one.bit_length(),
@@ -139,9 +165,10 @@ def verify_forest(path, t, euler5=False):
 
 
 def independent_forest(s, roots, edges):
-    if not s.fixed_euler:
+    if not s.fixed_euler and not s.lo and not s.present:
         return exhaustive_forest(SimpleNamespace(rows=s.rows, X=s.X, D=s.D, bad=s.bad), roots, edges)
-    # For an occupied Euler slot only the all-even exact recurrence is needed.
+    # An all-even state is enough after the Euler slot is fixed; otherwise
+    # carry an independent two-way parity-budget recurrence, with no head cap.
     U = prod(s.rows)*prod(roots)*prod(p for p, _ in edges)*s.D
     kids = {z: [] for z in set(roots) | {p for p, _ in edges}}
     for p, z in edges:
@@ -155,33 +182,46 @@ def independent_forest(s, roots, edges):
             k += 1
         return k
 
+    cap = B+1
+
+    @cache
+    def can_euler(z):
+        return not s.fixed_euler and (z%4 == 1 or any(can_euler(q) for q in kids[z]))
+
+    def join(a,b):
+        return min(cap,a[0]*b[0]), min(cap,a[0]*b[1],a[1]*b[0])
+
     @cache
     def price(z, need):
-        p = z**(need+need%2)
-        best = B+1
-        while p < best:
-            out = (z*p-1)//(z-1)
-            if gcd(out, banned) == 1:
-                unpaid = out
-                while (g := gcd(unpaid, U)) > 1:
-                    unpaid //= g
-                value = p*unpaid
-                for q in kids[z]:
-                    if (v := valuation(out, q)):
-                        value *= price(q, v)
-                    if value >= best:
-                        break
-                best = min(best, value)
-            p *= z*z
+        best = (cap,cap)
+        for mode, step in ((0,2),(1,4)):
+            if mode and (s.fixed_euler or z%4 != 1):
+                continue
+            p = z**(need+(mode-need)%step)
+            ratio = z**step
+            can_child_euler = any(can_euler(q) for q in kids[z])
+            while p < (best[1] if mode else max(best) if can_child_euler else best[0]):
+                out = (z*p-1)//(z-1)
+                if gcd(out,banned) == 1:
+                    unpaid = out//(1+mode)
+                    while (g := gcd(unpaid,U)) > 1:
+                        unpaid //= g
+                    value = min(cap,p*unpaid)
+                    options = (cap,value) if mode else (value,cap)
+                    for q in kids[z]:
+                        if (v := valuation(out,q)):
+                            options = join(options,price(q,v))
+                    best = min(best[0],options[0]), min(best[1],options[1])
+                p *= ratio
         return best
 
-    x = s.X
+    x = (s.X,cap)
     d = s.D
     for z in roots:
-        c = valuation(s.D, z)
+        c = valuation(s.D,z)
         d //= z**c
-        x = min(B+1, x*price(z, c))
-    return min(B+1, x*d)
+        x = join(x,price(z,max(1,c,s.lo.get(z,0))))
+    return min(cap,min(x)*d)
 
 
 def main():
@@ -198,16 +238,21 @@ def main():
             independent.append(t)
     assert tail == 104 and tuple(t for t in live if t <= 9) == tuple(independent) == OPEN_BEFORE
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('--only', choices=[*map(str,CERTIFIED),'2-E5'], nargs='+')
+    cli.add_argument('--only', choices=[*map(str,CERTIFIED),'2-E5','1-P35','2-P7H3'], nargs='+')
     opts = cli.parse_args()
+    if opts.only is None or '1-P35' in opts.only:
+        verify_forest(HERE / 'P19f1-P35.forest.json.gz', 1, branch='3_and_5_present')
     if opts.only is None or '2-E5' in opts.only:
-        verify_forest(HERE / 'P19f2-E5.forest.json.gz', 2, euler5=True)
+        verify_forest(HERE / 'P19f2-E5.forest.json.gz', 2, branch='5_present')
+    if opts.only is None or '2-P7H3' in opts.only:
+        verify_forest(HERE / 'P19f2-P7H3.forest.json.gz', 2, branch='7_present_v3_ge_4')
     for t in CERTIFIED:
         if opts.only is None or str(t) in opts.only:
             verify_forest(HERE / f'P19f{t}.forest.json.gz', t)
     if opts.only is None:
         print(json.dumps({'newly_closed': CERTIFIED, 'OPEN_t_le_9': sorted(set(OPEN_BEFORE)-set(CERTIFIED)),
-                          'necessary_in_open_t2': '5 absent'}))
+                          'necessary_in_open_t1': '3 and 5 cannot both divide N',
+                          'necessary_in_open_t2': '5 absent, and 7 present implies v3=2'}))
 
 
 if __name__ == '__main__':

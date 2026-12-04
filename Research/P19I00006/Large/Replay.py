@@ -104,7 +104,7 @@ def zero_forest_36(D):
         return best
 
     K=prod(price(p,1) for p in roots)
-    assert 10**232<=K<10**233 and K%prod(roots)==0
+    assert 10**336<=K<10**337 and K%prod(roots)==0
     return K, K//prod(roots), len(parent)
 
 
@@ -142,28 +142,25 @@ def windows_36():
             a+=4
     assert inner=={1:list(range(5,18)),5:list(range(5,14)),9:list(range(5,8)),13:[5]}
     assert outer=={1:list(range(5,31)),5:[5,6]}
-    # For exterior alpha=1, some ordinary exterior-to-X row u^h must
-    # supply r_E; its size is greater than 2*r_E/3. The LCM of X*D*r_E
-    # with u^h divides N, so gcd(D,u^h) exceeds 2*X*D*r_E^2/(3*B).
-    overlap={}
-    repeated=[]
-    for i in outer[1]:
-        R=2*Q**i-1
-        num,den=2*X*D*R*R,3*B
-        if num<=den:
-            continue
-        f=len(str(num//den))-1
-        assert num>=den*10**f
-        overlap[i]=f
-        # If v_u(D)=1 then gcd(D,u^h)=u and u^h contributes at
-        # least another u beyond D, already unaffordable in these windows.
-        if X*D*R*num>=B*den:
-            repeated.append(i)
-    assert list(overlap)==list(range(16,31)) and repeated==list(range(21,31))
-    print(json.dumps({'t':t,'status':'OPEN','necessary_internal_euler_windows':inner,
+    # We already excluded i<5 without the forest: all named forest
+    # vertices are strictly smaller than r_E and hence ordinary.
+    K,F,edges=zero_forest_36(D)
+    def R(i):
+        return 2*Q**i-1
+    def affordable(i,a):
+        return X*K*R(i)**a*Q**(2*(cap-i))<=B
+    inner={a:[i for i in js if affordable(i,a) and X*D*F*R(i)**(a-1)<=B]
+           for a,js in inner.items()}
+    outer={a:[i for i in js if affordable(i,a) and X*D*F*R(i)**a<=B]
+           for a,js in outer.items()}
+    inner={a:js for a,js in inner.items() if js}
+    outer={a:js for a,js in outer.items() if js}
+    assert not inner and not outer
+    print(json.dumps({'t':t,'status':'PROVED','whole_fiber':True,
+                      'necessary_internal_euler_windows':inner,
                       'necessary_exterior_euler_windows':outer,
-                      'exterior_linear_supplier_overlap_strict_floor10':overlap,
-                      'exterior_linear_supplier_needs_square_divisor_in_D':repeated}))
+                      'zero_supply_forest_edges':edges,
+                      'zero_supply_forest_mass_floor10':len(str(K))-1}))
 
 
 def prove_40(data):
@@ -284,7 +281,7 @@ def main():
     if only in (None,36):
         windows_36()
     if only is None:
-        print(json.dumps({'newly_closed':[30,33,37,38,40,42], 'OPEN_t_ge_30':[36]}))
+        print(json.dumps({'newly_closed':[30,33,36,37,38,40,42], 'OPEN_t_ge_30':[]}))
 
 
 if __name__=='__main__':

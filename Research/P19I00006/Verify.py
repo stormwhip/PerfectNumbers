@@ -22,6 +22,7 @@ def main():
     assert __debug__
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--skip-baseline', action='store_true', help='only for iterating over new certificates')
+    p.add_argument('--partials', action='store_true', help='also cold-check known proper subdomains')
     opt = p.parse_args()
     if not opt.skip_baseline:
         baseline, = run('ReplayBaseline.py')
@@ -48,6 +49,10 @@ def main():
     assert set(closed)<=set(D0) and open_t == manifest['open'], open_t
     assert manifest['key']==[19,18] and manifest['shard']=='P19_I00006'
     assert manifest['key_status']==manifest['shard_status']==('OPEN' if open_t else 'PROVED')
+    if opt.partials:
+        for info in manifest.get('partial_packets',[]):
+            assert info['t'] in open_t
+            run(info['path'],*info.get('args',[]))
     print(json.dumps({'key':manifest['key'],'shard':manifest['shard'],'new_whole_fibers':sorted(closed),
                       'historical_whole_fibers':HIST, 'open':open_t}, separators=(',',':')))
 

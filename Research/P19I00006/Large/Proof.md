@@ -1,6 +1,6 @@
 # Canonical `(19,18)`: first fibers at `t ≥ 30`
 
-**New whole-fiber exclusions:** `30, 33, 37, 38, 40, 42`; **OPEN:** `36`. The bound is `N ≤ 10^2400`; `Q = σ(19^18) = 109912203092239643840221` and `t = v_Q(N)` is exact. There are no canonical smaller-prime bans for this key. The starting live residual in scope is `[30,33,36,37,38,40,42]` in the [LowKeys proof](../../Dec04Frontier2400/LowKeys/Proof.md). Values outside that list are already excluded or outside the arithmetic-live domain; none are new claims here.
+**New whole-fiber exclusions:** `30, 33, 36, 37, 38, 40, 42`; **OPEN in this scope:** none. The bound is `N ≤ 10^2400`; `Q = σ(19^18) = 109912203092239643840221` and `t = v_Q(N)` is exact. There are no canonical smaller-prime bans for this key. The starting live residual in scope is `[30,33,36,37,38,40,42]` in the [LowKeys proof](../../Dec04Frontier2400/LowKeys/Proof.md). Values outside that list are already excluded or outside the arithmetic-live domain; none are new claims here.
 
 ## Uniform screen and proof selection
 
@@ -30,16 +30,11 @@ All constants and divisibilities are in the [arithmetic certificate](Certificate
 
 The [t30 forest](P19f30.forest.json.gz) has five roots and 833 edges, with no added bans. The [t38 forest](P19f38.forest.json.gz) has ten roots, 61 edges, and the abundance-derived ban `5`. Cold replay invokes the scope-independent [forest checker](../Small/Replay.py) to verify the root and prime evidence, unique parent ownership, any abundance bans, and both exact integer forest recurrences. No search-side hints or large-prime oracle are used on replay.
 
-## Remaining t36
+## Zero-supply forest closes t36
 
-With `D=σ(Q^36)`, the known roots `57584685673,3247740871027` divide `D` exactly once and cannot supply `Q` as ordinary primes. Starting with the bare price (which removes `i=0`), any `i≥1` makes these roots ordinary, so their squares multiply the price bound. For internal Euler, their factors also divide the complement, allowing the affine residue test on `D/(57584685673·3247740871027)`; exterior Euler counts the extra squares' factor beyond `D`. The exact replay gives the following **necessary** windows for the Euler exponent `α` and `i=min(35,v_Q(r_E+1))`:
+With `D=σ(Q^36)`, the known roots `57584685673,3247740871027` divide `D` exactly once and cannot supply `Q` as ordinary primes. Their squares multiply the price bound for `i≥1`, which first restricts `i=min(35,v_Q(r_E+1))` to `i≥5`. The [zero-supply forest](P19f36.zero-forest.json.gz) then supplies 484 owned edges. Every named vertex is proved prime, smaller than `2Q^5−1` (hence ordinary), unable to supply `Q` as an ordinary prime, and outside `D` except the two roots. The recurrence charges **only named prime powers**, assigning each child to a unique parent output and never charging an anonymous sigma factor. The resulting minimum `K` exceeds `10^336`; dividing out the two exact occurrences in `D` gives the extra beyond-`D` lower bound `F`. Thus `K` can multiply the weight-two price (disjoint ordinary support) and `F` can multiply a bound already including `D`, but these two combined tests are separate, not stacked.
 
-| Euler location | `α=1` | `α=5` | `α=9` | `α=13` |
-|---|---:|---:|---:|---:|
-| Internal (`r_E ∣ D`) | `5…17` | `5…13` | `5…7` | `5` |
-| Exterior (`r_E ∤ D`) | `5…30` | `5…6` | none | none |
-
-All larger legal exponents fail the corresponding monotone size bound. For exterior `α=1`, some ordinary power `u^h` must supply `r_E` because the fixed sigma outputs do not. As `σ(u^h)<3u^h/2`, applying the size bound to `lcm(XDr_E,u^h)` forces `gcd(D,u^h)>2XD(2Q^i−1)^2/(3B)`. For `i=21…30` this is too expensive if `u` occurs only once in `D`, since at least another `u` must be paid beyond `D`. A completion in these windows therefore needs an as-yet-unexcluded square divisor of `D`. These windows do not establish that any candidate exists. Forest growth for `t=36` remains below the bound and is not used as a proof.
+For internal Euler the two named roots divide the complement, allowing the affine residue test on `D/(57584685673·3247740871027)`. If the Euler exponent is `α`, the combined tests use `X K (2Q^i−1)^α Q^(2(35−i))` and `X D F (2Q^i−1)^(α−1)` for internal Euler (or `X D F (2Q^i−1)^α` for exterior). The combined price rejects every `i≤17`. The internal complement excludes all `i≥18`, and the exterior bound `X D F (2 Q^18−1)>B` excludes every `i≥18` outside `D`. Every larger legal Euler exponent only raises these costs. Thus both Euler locations have no surviving windows.
 
 ```text
 python -I -S -B -X int_max_str_digits=0 Research/P19I00006/Large/Replay.py
