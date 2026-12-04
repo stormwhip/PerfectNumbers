@@ -85,7 +85,13 @@ A [further binding](Continuation/CutAgain.py) closes [(12,24)](Continuation/B/Cl
 
 [FollowOn](Continuation/FollowOn.py) closes the entire [(18,16) cell](Continuation/C/H16Whole.py) by binding the successive compulsory-owner axes. It also narrows [(12,34)](Continuation/B/H34QuarticWhole.py) to the square of the next forced owner and refines [(12,16)](Continuation/F/H16SixQuadratic.py) and [(12,18)](Continuation/F/H18Q4Quadratic.py) by exact linear cofactor counts on the last wide free-emitter progressions of those subbranches.
 
-The continuation from the 46-cell historical complement now excludes **23** whole cells and **11** of its 17 original h6 triples. The [exact local frontier](LocalFrontier.json) retains **23** second cells (`1/18/4`) and **6** original triples. The official ledger is unchanged.
+[ThinAgain](Continuation/ThinAgain.py) leaves only primary heights 10 and 12 in `(18,6)` and only secondary heights 2 and 4 in the sextic branch of original x4. The two compulsory-owner axes under its height 2 are kept separately, not counted as disjoint outer cases. The [geometry regression](Continuation/A/X4GeometryReductionTest.py) checks the factored GCD change against the legacy exact reduced fraction.
+
+[ResidualCuts](Continuation/ResidualCuts.py) further reduces the fixed-Euler `(18,1),v3=18` complement to five-exponents `6,10,12,16`, and binds continued exact refinements of `(18,4)`, `(12,14)`, and the x4 sextic.
+
+[CloseMore](Continuation/CloseMore.py) exhausts the [last captive-owner axes of `(12,12)`](Continuation/B/Close12.md), including the nontrivial degree-13 carrier checked over 27,504 CRT classes with zero surviving divisors. It also records separate scoped cuts in `(12,10)`, `(12,34)`, and `(18,2)`, and leaves only primary height 10 in `(18,6)` after the [complete height-12 cover](Continuation/D/H6P12Inventory.md).
+
+The continuation from the 46-cell historical complement now excludes **24** whole cells and **11** of its 17 original h6 triples. The [exact local frontier](LocalFrontier.json) retains **22** second cells (`1/17/4`) and **6** original triples. The official ledger is unchanged.
 
 ## Offline verification
 

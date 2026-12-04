@@ -5,6 +5,14 @@ from math import gcd,isqrt,lcm,prod
 import D2 as D
 
 
+def _reduce_square(a,d,m):
+    """Return the reduced ratio a*m*m/d for coprime positive a,d."""
+    # gcd(a,d)=1, so remove from d only the factors it shares with each
+    # copy of m in turn; u*v = gcd(m*m,d), including repeated factors.
+    u=gcd(m,d);v=gcd(m,d//u)
+    return a*(m//u)*(m//v),d//(u*v)
+
+
 def geometry(B,rows,ar,targets,named,blocks,eligible=None):
     V=D.V;crt,rectangle,square_count=D.crt,D.rectangle,D.square_count
     V.ROWS.clear();V.ROWS.update(rows);V.TARGETS=targets
@@ -44,7 +52,8 @@ def geometry(B,rows,ar,targets,named,blocks,eligible=None):
          'owners':len(owners),'interior':[],'exterior':[],'merged':[{} for _ in blocks],
          'geometry_order_pairs':[{} for _ in blocks],'fresh_order_pairs':{},
          'counts':dict(interior_block=[0]*len(blocks),ordinary_placement=[0]*len(bounds),named_placement=0,coordinates=0,direct_products=0)}
-    ct=ans['counts'];largest=max(bounds);roots={}
+    ct=ans['counts'];largest=max(bounds);roots={};R2=2*rn
+    pr3=3*B*rd;gd=gcd(pr3,R2);pr3//=gd;dr2=R2//gd
     for M,ix in vectors:
         lo=max(5,2*M-1);M2=B*M*M*rd;hi=M2//rn
         if lo>hi:continue
@@ -72,9 +81,11 @@ def geometry(B,rows,ar,targets,named,blocks,eligible=None):
             q=min(qhi,M2*n//(rn*d0),Z//((-Z)%M or M))
             if q>=lo:named_max=max(named_max,q)
         ct['named_placement']+=named_max>=lo
-        P3=3*M2;R2=2*rn;L2=lo*lo
+        P3=3*M2;L2=lo*lo
+        # Reduce the fixed ratio 3*B*rd/R2 once; the helper supplies exactly
+        # the same reduced (P3,R2) as the old gcd(3*B*M*M*rd,2*rn) per M.
         Hmin=(L2*R2+P3-1)//P3;Hmax=(3*largest-1)//(2*L2);limits=[0]*len(bounds)
-        g0=gcd(P3,R2);P3//=g0;R2//=g0
+        P3,den=_reduce_square(pr3,dr2,M)
         a0,b0=bisect_left(masses,Hmin),bisect_right(masses,Hmax)
         if prod(j+1 for j in room)<b0-a0:
             subset=[]
@@ -85,7 +96,7 @@ def geometry(B,rows,ar,targets,named,blocks,eligible=None):
         else:subset=((H,w) for H,w in vectors[a0:b0] if all(i<=j for i,j in zip(w,room)))
         for H,w in subset:
             if H not in roots:roots[H]=tuple(isqrt((3*U-1)//(2*H)) for U in bounds)
-            highs=roots[H];cap=min(high,isqrt(P3*H//R2))
+            highs=roots[H];cap=min(high,isqrt(P3*H//den))
             for i,h0 in enumerate(highs):
                 if h0<lo:continue
                 h=min(cap,h0);assert h>=lo;limits[i]=max(h,limits[i]);ct['ordinary_placement'][i]+=1
