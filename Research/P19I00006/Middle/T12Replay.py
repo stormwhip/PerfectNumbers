@@ -1,4 +1,5 @@
 """Cold replay exact satellite exclusions within the still-open t=12 fiber."""
+import argparse
 import gzip
 import json
 from fractions import Fraction
@@ -108,10 +109,24 @@ def main():
     top={p:domain(X,D,p) for p in ROOTS}
     print(json.dumps(dict(t=12, whole_fiber=False, exact_axis_domains=top)),flush=True)
     checker=SimpleNamespace(**runpy.run_path(str(H.parent/'Small/Replay.py')))
-    expected={(53,5),(1536238159,18),(240943431511667,40)}
-    for p,e in sorted(expected):
+    a=argparse.ArgumentParser(description=__doc__)
+    a.add_argument('--only', nargs=2, type=int, metavar=('P','E'))
+    opts=a.parse_args()
+    axis=240943431511667
+    assert top[axis][0]==list(range(2,63,2))
+    expected={(53,5),(1536238159,18)} | {(axis,e) for e in top[axis][0]}
+    if opts.only:
+        chosen={tuple(opts.only)}
+        assert chosen<=expected
+    else:
+        chosen=expected
+    for p,e in sorted(chosen):
         one(H/f'T12-{p}-{e}.json.gz',X,D,p,e,checker)
-    print(json.dumps(dict(t=12,status='OPEN', excluded_axis_values=sorted(expected))),flush=True)
+    if not opts.only:
+        checked={e for r,e in chosen if r==axis}
+        assert checked==set(top[axis][0])
+        print(json.dumps(dict(t=12,status='PROVED',whole_fiber=True,exact_axis=axis,
+                              covered_exponents=sorted(checked),open_exponents=[])),flush=True)
 
 
 if __name__=='__main__':
