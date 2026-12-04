@@ -1,0 +1,15 @@
+{
+  "key": [19, 18],
+  "shard": "P19_I00006",
+  "key_status": "OPEN",
+  "shard_status": "OPEN",
+  "bound_decimal_exponent": 2400,
+  "historical_covered": [14, 21, 29, 32, 34, 41, 44, 45, 46, 48, 49, 50],
+  "initial_open": [1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 16, 17, 18, 20, 22, 24, 25, 26, 28, 30, 33, 36, 37, 38, 40, 42],
+  "packets": {
+    "small": {"path": "Small/Replay.py", "certified_t": [4, 5, 6, 8, 9], "per_t": "--only"},
+    "middle": {"path": "Middle/Replay.py", "certified_t": [10, 13, 17, 20, 22, 24, 25, 26, 28], "per_t": true},
+    "large": {"path": "Large/Replay.py", "certified_t": [30, 33, 37, 38, 40, 42], "per_t": "--only"}
+  },
+  "open": [1, 2, 12, 16, 18, 36]
+}
