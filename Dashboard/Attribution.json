@@ -11,7 +11,7 @@
       "field": "additions",
       "epoch": "early",
       "count": 18,
-      "model": null,
+      "model": "多个模型共同证明",
       "reason": "Gemini certificates with substantive new branch bounds in the mainline audit"
     },
     {
@@ -38,7 +38,7 @@
       "field": "new_closed",
       "epoch": "early",
       "count": 1,
-      "model": null,
+      "model": "多个模型共同证明",
       "reason": "Gemini proved the last branch; closure uses 45 already proved by the historical packet"
     },
     {

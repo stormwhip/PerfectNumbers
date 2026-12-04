@@ -58,7 +58,7 @@
           <figcaption><h3>闭合节奏</h3><span>相邻主线里程碑的净增量 · UTC+8</span></figcaption>
           <div id="rhythm-plot" class="plot pulse-plot"></div>
         </figure>
-        <p class="note">实点为主线里程碑。平滑线用于连接实点，时间以入账记录为准。历程始于最早有记录的快照。</p>
+        <p class="note">全周期累计闭合图在 3000 片以上将纵轴放大 20 倍，刻度为实际片数；其他时间范围使用线性纵轴。实点为主线里程碑。平滑线用于连接实点，时间以入账记录为准。历程始于最早有记录的快照。</p>
         <details><summary>里程碑与原始计数</summary><ol class="milestones" id="milestones"></ol></details>
       </section>
       <section id="frontier" class="section" aria-labelledby="frontier-title">
@@ -74,8 +74,8 @@
         <details id="scale-details"><summary>剩余路径规模</summary><div id="scope-scale" class="scope-scale"></div></details>
       </section>
       <section id="contributors" class="section" aria-labelledby="contributors-title">
-        <header class="section-head"><div><p class="kicker">Contributors</p><h2 id="contributors-title">独立证明贡献</h2></div></header>
-        <div id="contribution-strip" class="contribution-strip" aria-hidden="true"></div>
+        <header class="section-head"><div><p class="kicker">Contributors</p><h2 id="contributors-title">分片证明贡献</h2></div></header>
+        <p class="note">初始规模条件排除的分片归为 Human；共同完成的证明归入共同证明；证据尚不足以确定归属的单独列出。</p><div id="contribution-strip" class="contribution-strip" aria-hidden="true"></div>
         <div id="model-list" class="model-list"></div>
       </section>
       <section id="atlas" class="section" aria-labelledby="atlas-title">
@@ -86,14 +86,15 @@
         <p class="note">一格对应一个规范分片。选择规范根查看该组台账。</p>
         <div id="atlas-grid" class="atlas-grid"></div>
         <details id="shard-details">
-          <summary>搜索分片台账</summary>
+          <summary>搜索分片台账与难度评分</summary>
+          <p class="note">难度为可复现的启发式指数，并非证明耗时或成功概率。初始分类得分：规模 10、禁素 18、全指数 30、赋值 38、初始开放 55；在历史快照仍开放时，每个剩余键加 5 分，最多 25 分；当前仍开放加 10 分。缺少历史逐片余键数据时该项记 0，分数可能低估；鼠标悬停分数可查看拆分。</p>
           <div class="filters">
             <label>分片或开放键 <input id="query" type="search" placeholder="P31_I00055 或 31:268"></label>
             <label>规范根 <select id="root"><option value="">全部</option></select></label>
-            <label>状态 <select id="state"><option value="">全部</option><option value="open">开放</option><option value="closed">闭合</option></select></label>
+            <label>难度排序 <select id="difficulty-sort"><option value="">按编号</option><option value="high">由高到低</option><option value="low">由低到高</option></select></label><label>状态 <select id="state"><option value="">全部</option><option value="open">开放</option><option value="closed">闭合</option></select></label>
           </div>
           <div class="table-wrap">
-            <table><thead><tr><th scope="col">分片</th><th scope="col">根</th><th scope="col">状态</th><th scope="col">开放指数</th></tr></thead><tbody id="shard-rows"></tbody></table>
+            <table><thead><tr><th scope="col">分片</th><th scope="col">根</th><th scope="col">状态</th><th scope="col">开放指数</th><th scope="col">难度 / 100</th></tr></thead><tbody id="shard-rows"></tbody></table>
           </div>
           <div class="paging"><span id="table-count" aria-live="polite"></span><div><button type="button" id="prev">上一页</button><button type="button" id="next">下一页</button></div></div>
         </details>

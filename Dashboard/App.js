@@ -10,7 +10,7 @@ const dayDate = new Intl.DateTimeFormat("zh-CN", {timeZone, month: "2-digit", da
 const timeDate = new Intl.DateTimeFormat("zh-CN", {
   timeZone, hour: "2-digit", minute: "2-digit", hourCycle: "h23"
 }).format;
-const modelColors = {"GPT 6.2 Astra": "#2947a9", "Gemini 4 Neon": "#396954", Claude: "#a85236"};
+const modelColors = {"GPT 6.2 Astra": "#2947a9", "Gemini 4 Neon": "#396954", Claude: "#a85236", Human: "#946c3c", "多个模型共同证明": "#765681", "待核实": "#858780"};
 const day = 86_400_000;
 const pageSize = 15;
 let data, selectedKey, days = 0, page = 0;
@@ -159,13 +159,18 @@ function trajectory(id, limits, remaining) {
   graph.chart.style.color = remaining ? "var(--open)" : "var(--closed)";
   const count = row => remaining ? data.total - row.closed : row.closed;
   const vals = limits.points.map(count);
-  const transform = remaining ? Math.log1p : value => value;
+  const transform = remaining ? Math.log1p : (!days ? value => value <= 3000 ? value : 3000 + 20 * (value - 3000) : value => value);
   const tickSet = remaining ? [0, 3, 10, 30, 100, 300, 1000, 3000] : [];
   const minimum = Math.min(...vals), maximum = Math.max(...vals);
   let low, high;
   if (remaining) {
     low = days ? (tickSet.findLast(v => v <= minimum) ?? 0) : 0;
     high = tickSet.find(v => v >= maximum && v > low) ?? Math.max(maximum, low + 1);
+  } else if (!days && maximum > 3000) {
+    low = Math.floor(minimum / 500) * 500;
+    high = data.total;
+    for (const value of [1500, 2000, 2500, 3000, 3020, 3040, 3060, 3072])
+      if (value >= low && value <= high) tickSet.push(value);
   } else {
     const step = (maximum - minimum > 100) ? 400 : (maximum - minimum > 15 ? 10 : 5);
     low = Math.floor(minimum / step) * step;
@@ -386,17 +391,24 @@ function renderTable() {
     if (key) return shard.root === Number(key[1]) && shard.exponents.includes(Number(key[2]));
     return shard.id.includes(query) || shard.exponents.some(e => String(e) === query);
   });
+  if ($("difficulty-sort").value === "high") filtered.sort((a,b) => b.difficulty.score - a.difficulty.score || a.id.localeCompare(b.id));
+  if ($("difficulty-sort").value === "low") filtered.sort((a,b) => a.difficulty.score - b.difficulty.score || a.id.localeCompare(b.id));
   const last = Math.max(0, Math.ceil(filtered.length / pageSize) - 1);
   page = Math.max(0, Math.min(page, last));
   const rows = filtered.slice(page * pageSize, (page + 1) * pageSize).map(shard => {
     const row = el("tr");
     row.append(el("td", shard.id), el("td", shard.root),
       el("td", shard.exponents.length ? "开放" : "闭合"), el("td", shard.exponents.join(" · ") || "—"));
+    const d = shard.difficulty;
+    const score = el("td", d.score + " / 100", "difficulty-score");
+    score.title = "初始分类 " + d.category + "：" + d.baseline + " 分；历史余键 " +
+      (d.earlyKeys === null ? "无逐片记录" : d.earlyKeys) + "：" + d.breadth + " 分；当前开放：" + d.openAdjustment + " 分";
+    row.append(score);
     return row;
   });
   if (!rows.length) {
     const row = el("tr"), cell = el("td", "没有符合条件的分片");
-    cell.colSpan = 4;
+    cell.colSpan = 5;
     row.append(cell);
     rows.push(row);
   }
@@ -438,7 +450,7 @@ async function refresh() {
   }
 }
 
-for (const id of ["query", "root", "state"]) $(id).addEventListener("input", () => { page = 0; renderTable(); });
+for (const id of ["query", "root", "state", "difficulty-sort"]) $(id).addEventListener("input", () => { page = 0; renderTable(); });
 $("prev").addEventListener("click", () => { page--; renderTable(); });
 $("next").addEventListener("click", () => { page++; renderTable(); });
 $("ranges").addEventListener("click", event => {
