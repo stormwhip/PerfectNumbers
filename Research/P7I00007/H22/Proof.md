@@ -1,0 +1,11 @@
+# h = 22: the remaining fifth powers are excluded by price alone
+
+Under the [exterior window lemma](../Windows.md), put `P=4534166740403`, `X=7^18 P^22`, `c=21−i`, `Q=2P^i−1`, and use its verified ordinary supplier deficit `U`. The only entering windows have `i≥8`; the Euler prime is `q≥Q` and is not in `σ(X)`. All `c` remaining units of P are supplied by ordinary prime powers outside X.
+
+The four distinct roots `419,47,15227,134310838217021549640231207000497` divide `σ(X)=T`, hence divide `N` by perfectness and oddness of each root. Every [packet](Packet.json) node z is a certified prime outside {2,7,19,P}, is less than `2P^8−1` (hence unequal to q), and satisfies `z^247≠1 mod P`. None can supply P at any admissible exponent: a supplying ordinary atom would have order 13, 19 or 247 by the window lemma. **It is not necessary to rule out supplying q.** No payment for supply of q is made here.
+
+Use the product of the *actual* prime powers of N whose bases lie in each tree. These four products have disjoint support; none shares support with a P supplier, X, or q. Conditional on z being present, its exact exponent k is positive even. Skip k forcing the banned 19 in `σ(z^k)`; every listed child dividing `σ(z^k)` is present by perfectness. Multiply their conditional bounds and `z^k`, then minimize across k. Start with the finite lower-bound cap `10^215` and stop when `z^k` reaches the current minimum (so the entire even tail is covered). Induction gives valid conditional subtree bounds without requiring the edges to be a complete factorization of any sigma. The lower bound M for the four-root product has `log10 M=336.023654…`. The necessary exact inequality is
+
+`X M Q^α P^(12c) ≤ 10^2400 U`.
+
+[Replay.py](Replay.py) checks primes via deterministic MR64, existing ECPP chains or recursive Pocklington; checks ownership, reachability, and the P exclusion at every node; recomputes the upstream windows, M and every integer comparison. For all four fifth powers the inequality fails, including i=16 (required log mass about 335.43). For α=1 it also fails at i=8,9,10. **Surviving exactly this filter: α=1 and 11≤i≤21.** This is a necessary condition, not an exclusion of the fiber. Run from the repository root: `python -I -S -B Research/P7I00007/H22/Replay.py`.

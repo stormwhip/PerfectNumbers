@@ -1,6 +1,6 @@
 # What survives the h=58 leaf/window intersection
 
-**62 of the 667 open V22 leaf scopes remain anywhere in the seven windows.** This is a refinement, not a proof that any of those 62 contains a solution and not a closure of h=58. At `i = 51,...,57`, respectively, **62, 59, 53, 51, 48, 43, 40** leaf scopes survive (356 pairs out of 4,669).
+**62 of the 667 open V22 leaf scopes remain anywhere in the seven windows.** This is the complement of the leaf/window and roadblock filters alone, not a proof that any of the 62 contains a solution. The separate [forest argument](../Forest/Proof.md) excludes the entire fiber. At `i = 51,...,57`, respectively, **62, 59, 53, 51, 48, 43, 40** leaf scopes survive (356 pairs out of 4,669).
 
 ## Inputs and scope
 
