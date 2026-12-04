@@ -10,14 +10,14 @@
     "small": {"path": "Small/Replay.py", "certified_t": [4, 5, 6, 8, 9], "per_t": "--only"},
     "middle": {"path": "Middle/Replay.py", "certified_t": [10, 13, 17, 20, 22, 24, 25, 26, 28], "per_t": true},
     "large": {"path": "Large/Replay.py", "certified_t": [30, 33, 36, 37, 38, 40, 42], "per_t": "--only"},
-    "t12": {"path": "Middle/T12Replay.py", "certified_t": [12], "per_t": false}
+    "t12": {"path": "Middle/T12Replay.py", "certified_t": [12], "per_t": false},
+    "t1": {"path": "T1Only3/Replay.py", "certified_t": [1], "per_t": false}
   },
   "partial_packets": [
-    {"t": 1, "path": "Small/Replay.py", "args": ["--only", "1-P35"]},
     {"t": 2, "path": "Small/Replay.py", "args": ["--only", "2-E5", "2-P7H3"]},
     {"t": 16, "path": "Large/T16/Replay.py"},
     {"t": 18, "path": "Middle/T18/Replay.py"},
     {"t": 18, "path": "Middle/T18/ReplayForests.py"}
   ],
-  "open": [1, 2, 16, 18]
+  "open": [2, 16, 18]
 }

@@ -1,0 +1,10 @@
+{"t": 1, "receiver": 3262949, "other_receiver": 16842464147039939, "weight": 12, "proven_strict_exponents_start": 30, "exceptions": 6, "other_receiver_no_supply": true, "raw_tail": 360}
+{"t": 1, "receiver": 16842464147039939, "other_receiver": 3262949, "weight": 10, "proven_strict_exponents_start": 16, "exceptions": 1, "other_receiver_no_supply": true, "raw_tail": 146}
+{"t": 1, "status": "PROVED", "whole_fiber": false, "branch": "only5", "exponent": 2, "roots": 7, "edges": 789, "compose_bits": 8114, "digest": "819490dccd850b3a0bf4ac45df5d1dbc50e9df17cb026959e9255824cd638786"}
+{"t": 1, "status": "PROVED", "whole_fiber": false, "branch": "only5", "exponent": 4, "roots": 4, "edges": 309, "compose_bits": 8058, "digest": "2cde15466c360eb5a7efc61beab346c3547cf9404037b2d6eb604c96e514d07a"}
+{"t": 1, "status": "PROVED", "whole_fiber": false, "branch": "only5", "exponent": 6, "roots": 4, "edges": 246, "compose_bits": 8079, "digest": "4b872d4350d0bb2fe786fb1981810187c2c6ee3865cf209892128ba1253ec1b0"}
+{"t": 1, "status": "PROVED", "whole_fiber": false, "branch": "only5", "exponent": 8, "roots": 8, "edges": 434, "compose_bits": 8792, "digest": "e2f22154bdcce320bd2e00e43b30c3173feef9b04a512217d807394955174620"}
+{"t": 1, "status": "PROVED", "whole_fiber": false, "branch": "only5", "exponent": 10, "roots": 8, "edges": 289, "compose_bits": 8256, "digest": "bb10344ff9aaa759dfae27e2e585e6bd64d864c6deafd5cb0c7e707e4d9d81e5"}
+{"t": 1, "status": "PROVED", "whole_fiber": false, "branch": "only5", "exponent": 12, "roots": 5, "edges": 225, "compose_bits": 8210, "digest": "2b50e6a1db326f80d860e7e20b81a5e8cd76a634f1190e206e2a2235f8c2c858"}
+{"t": 1, "status": "PROVED", "whole_fiber": false, "branch": "only5", "exponent": 14, "roots": 10, "edges": 462, "compose_bits": 11278, "digest": "16af5e843bddeddfa7b71dbea2b07830ccfda1740a9b95af9d324dcead3521d4"}
+{"t": 1, "status": "PROVED", "whole_fiber": false, "proved_support": "only5", "axis": 16842464147039939, "exact_exponents": [2, 4, 6, 8, 10, 12, 14]}

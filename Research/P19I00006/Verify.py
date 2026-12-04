@@ -41,8 +41,10 @@ def main():
             results = [row for f in fs for row in run(path, *flag, f)]
         else:
             results = run(path)
-        got = {x['t'] for x in results if ((x.get('PROVED') is True and x.get('scope', 'whole_fiber')=='whole_fiber')
-                                          or (x.get('status')=='PROVED' and x.get('whole_fiber') is True))}
+        got = {x['t'] for x in results if (
+            (x.get('whole_fiber') is True and (x.get('status')=='PROVED' or x.get('PROVED') is True))
+            or ('whole_fiber' not in x and x.get('PROVED') is True and x.get('scope', 'whole_fiber')=='whole_fiber')
+        )}
         assert got==set(fs) and not (got & closed.keys()), (name, got, fs)
         closed.update({f:name for f in got})
     open_t = sorted(set(D0)-closed.keys())
