@@ -20,11 +20,12 @@ SCRIPTS=(R/'Dec04Frontier2400/LowKeys/Replay.py', H/'Windows.py', H/'CheckWindow
          H/'H2Next/Whole.py', H/'H4Next/CheckDeep.py', H/'H6Next/CheckH6.py', H/'H6Next/TestH6.py',
          H/'HighNext/Verify40.py', H/'HighNext/Negative40.py', H/'H22Audit/Union.py', H/'H36Next/Verify.py',
          H/'H42Next/Verify.py', H/'H42Next/Cold.py', H/'H28Next/Replay.py', H/'H28Audit/Check.py',
-         H/'H28Audit/Tests.py', H/'H30Next/Small.py', H/'H30Mixed/Verify.py')
+         H/'H28Audit/Tests.py', H/'H30Next/Small.py', H/'H30Mixed/Verify.py', H/'H30Parity/Verify.py',
+         H/'H718Audit/Check.py', H/'H718Audit/Tests.py')
 
 
 def run(path):
-    args=['--check'] if path.name=='Export.py' else []
+    args=['--check'] if path.name=='Export.py' else ['--history'] if path==H/'H718Audit/Check.py' else []
     command=[sys.executable,'-I','-S','-B','-X','int_max_str_digits=0',str(path),*args]
     # Every subprocess must exit successfully. Keep all errors visible.
     p=subprocess.run(command,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
