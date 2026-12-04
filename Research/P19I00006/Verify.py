@@ -25,6 +25,7 @@ def main():
     p.add_argument('--skip-baseline', action='store_true', help='only for iterating over new certificates')
     p.add_argument('--partials', action='store_true', help='also cold-check known proper subdomains')
     p.add_argument('--workers',type=int,default=1,help='independent whole-packet subprocesses (default 1)')
+    p.add_argument('--require-complete',action='store_true',help='fail if any theorem branch or the baseline replay is missing')
     opt = p.parse_args()
     assert 1<=opt.workers<=16
     manifest = json.loads((H/'Frontier.json').read_bytes())
@@ -67,6 +68,8 @@ def main():
     assert manifest['key']==[19,18] and manifest['shard']=='P19_I00006'
     assert manifest['key_status']==manifest['shard_status']==('OPEN' if open_t else 'PROVED')
     assert all(info['t'] in open_t for info in manifest.get('partial_packets',[]))
+    if opt.require_complete:
+        assert not opt.skip_baseline and not open_t
     print(json.dumps({'key':manifest['key'],'shard':manifest['shard'],'new_whole_fibers':sorted(closed),
                       'historical_whole_fibers':HIST, 'open':open_t}, separators=(',',':')))
 
