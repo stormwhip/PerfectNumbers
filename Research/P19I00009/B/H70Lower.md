@@ -9,6 +9,8 @@ Both unsplit analytic preflights exceeded the 85-second exploratory limit. Inste
 | 12 | 25745632823 | 16, 18, 20, 22 | **2, 4, 6, 8, 10, 12, 14** |
 | 10 | 17970716453 | 13, 17, 18, 20, 21, 22, 24, 25 | **1, 2, 4, 5, 6, 8, 9, 10, 12, 14, 16** |
 
+The table is the original split packet's complement. The subsequent [exact height 14 packet](H70Child14.md) and [three-target height 12 binder](H70Child12Roles.md) reduce primary height 12 to **2, 4, 6, 8, 10**. Neither the primary height 12 nor h70 is closed.
+
 Replay:
 
 ```text
