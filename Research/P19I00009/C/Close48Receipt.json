@@ -1,0 +1,392 @@
+{
+  "scope": [
+    18,
+    48
+  ],
+  "reduction": [
+    241,
+    204,
+    150,
+    37,
+    0
+  ],
+  "interior_and_nonlinear_floors": [
+    2405,
+    2735
+  ],
+  "shapes": 573,
+  "lifted_classes": 8659916,
+  "checked": [
+    {
+      "scope": [
+        5,
+        40
+      ],
+      "shapes": 11,
+      "tested_crt_classes": 142280,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        5,
+        41
+      ],
+      "shapes": 8,
+      "tested_crt_classes": 110140,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        5,
+        42
+      ],
+      "shapes": 6,
+      "tested_crt_classes": 78936,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        5,
+        43
+      ],
+      "shapes": 4,
+      "tested_crt_classes": 47736,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        5,
+        44
+      ],
+      "shapes": 2,
+      "tested_crt_classes": 16536,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        6,
+        31
+      ],
+      "shapes": 27,
+      "tested_crt_classes": 391880,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        6,
+        32
+      ],
+      "shapes": 21,
+      "tested_crt_classes": 298280,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        6,
+        33
+      ],
+      "shapes": 16,
+      "tested_crt_classes": 234936,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        6,
+        34
+      ],
+      "shapes": 12,
+      "tested_crt_classes": 172536,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        6,
+        35
+      ],
+      "shapes": 8,
+      "tested_crt_classes": 110136,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        6,
+        36
+      ],
+      "shapes": 4,
+      "tested_crt_classes": 47736,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        6,
+        37
+      ],
+      "shapes": 1,
+      "tested_crt_classes": 15584,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        7,
+        23
+      ],
+      "shapes": 35,
+      "tested_crt_classes": 531340,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        7,
+        24
+      ],
+      "shapes": 29,
+      "tested_crt_classes": 437740,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        7,
+        25
+      ],
+      "shapes": 23,
+      "tested_crt_classes": 344136,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        7,
+        26
+      ],
+      "shapes": 17,
+      "tested_crt_classes": 250536,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        7,
+        27
+      ],
+      "shapes": 11,
+      "tested_crt_classes": 156936,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        7,
+        28
+      ],
+      "shapes": 5,
+      "tested_crt_classes": 77936,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        7,
+        29
+      ],
+      "shapes": 1,
+      "tested_crt_classes": 15584,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        8,
+        15
+      ],
+      "shapes": 35,
+      "tested_crt_classes": 546000,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        8,
+        16
+      ],
+      "shapes": 29,
+      "tested_crt_classes": 452400,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        8,
+        17
+      ],
+      "shapes": 23,
+      "tested_crt_classes": 358800,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        8,
+        18
+      ],
+      "shapes": 17,
+      "tested_crt_classes": 265200,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        8,
+        19
+      ],
+      "shapes": 11,
+      "tested_crt_classes": 171600,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        8,
+        20
+      ],
+      "shapes": 5,
+      "tested_crt_classes": 77920,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        9,
+        6
+      ],
+      "shapes": 39,
+      "tested_crt_classes": 608400,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        9,
+        7
+      ],
+      "shapes": 33,
+      "tested_crt_classes": 514800,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        9,
+        8
+      ],
+      "shapes": 27,
+      "tested_crt_classes": 421200,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        9,
+        9
+      ],
+      "shapes": 21,
+      "tested_crt_classes": 327600,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        9,
+        10
+      ],
+      "shapes": 15,
+      "tested_crt_classes": 234000,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        9,
+        11
+      ],
+      "shapes": 9,
+      "tested_crt_classes": 140400,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        9,
+        12
+      ],
+      "shapes": 3,
+      "tested_crt_classes": 46752,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        10,
+        0
+      ],
+      "shapes": 25,
+      "tested_crt_classes": 390000,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        10,
+        1
+      ],
+      "shapes": 19,
+      "tested_crt_classes": 296400,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        10,
+        2
+      ],
+      "shapes": 13,
+      "tested_crt_classes": 202800,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        10,
+        3
+      ],
+      "shapes": 7,
+      "tested_crt_classes": 109136,
+      "inside": 0,
+      "open": []
+    },
+    {
+      "scope": [
+        10,
+        4
+      ],
+      "shapes": 1,
+      "tested_crt_classes": 15584,
+      "inside": 0,
+      "open": []
+    }
+  ],
+  "closed": true
+}

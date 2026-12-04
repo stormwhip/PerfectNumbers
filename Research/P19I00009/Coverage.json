@@ -1,0 +1,529 @@
+{
+  "base": "52f4c867ea2f031a85ccdab2b93a0feec6c8c0b0",
+  "cold_baseline": false,
+  "f18_h48": {
+    "closed": true,
+    "cold_replayed": false,
+    "compact_receipt": "C/Close48Receipt.json",
+    "exterior_linear_pairs_remaining": 0,
+    "last_six_closed": [
+      [
+        5,
+        41
+      ],
+      [
+        6,
+        33
+      ],
+      [
+        7,
+        25
+      ],
+      [
+        8,
+        16
+      ],
+      [
+        9,
+        8
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "receipts": [
+      "C/Exterior48CycloFiniteReceipt.json",
+      "C/Exterior48SelectedReceipt.json",
+      "C/Exterior48ReserveFinite22M.json"
+    ],
+    "remaining_coordinates": []
+  },
+  "first_domain": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    20,
+    21,
+    22,
+    24,
+    25,
+    26,
+    28,
+    29,
+    30
+  ],
+  "firsts_remaining": [
+    2,
+    12,
+    18
+  ],
+  "h6_anchor16_v137_remaining": {
+    "16": [],
+    "18": []
+  },
+  "h6_triples_remaining": [
+    [
+      2,
+      719850697,
+      2
+    ],
+    [
+      2,
+      719850697,
+      4
+    ],
+    [
+      2,
+      719850697,
+      6
+    ],
+    [
+      2,
+      719850697,
+      8
+    ],
+    [
+      2,
+      719850697,
+      12
+    ],
+    [
+      2,
+      719850697,
+      20
+    ],
+    [
+      2,
+      719850697,
+      24
+    ],
+    [
+      2,
+      719850697,
+      26
+    ],
+    [
+      2,
+      719850697,
+      28
+    ],
+    [
+      2,
+      719850697,
+      30
+    ],
+    [
+      2,
+      719850697,
+      36
+    ],
+    [
+      22,
+      47,
+      2
+    ],
+    [
+      22,
+      47,
+      4
+    ],
+    [
+      22,
+      47,
+      6
+    ],
+    [
+      22,
+      47,
+      8
+    ],
+    [
+      22,
+      47,
+      10
+    ],
+    [
+      22,
+      47,
+      12
+    ]
+  ],
+  "key": [
+    19,
+    30
+  ],
+  "new_exact_grafts": [
+    {
+      "case": "KGe16x16I36",
+      "closed": 8,
+      "open": 0,
+      "scope": [
+        2,
+        6,
+        16,
+        16,
+        36
+      ],
+      "sha256": "2966107b9e8c8c5ac54f29e571bf6323c72fd6648525943ea8e1383a9aaa6613",
+      "tag": "packet"
+    },
+    {
+      "case": "KGe16x16I42",
+      "closed": 1,
+      "open": 0,
+      "scope": [
+        2,
+        6,
+        16,
+        16,
+        42
+      ],
+      "sha256": "c4ffcd9771afd013eb19d96557a327c5708102f6bf6068d89317eba72947e610",
+      "tag": "packet"
+    },
+    {
+      "case": "KGe16x16I46",
+      "closed": 1,
+      "open": 0,
+      "scope": [
+        2,
+        6,
+        16,
+        16,
+        46
+      ],
+      "sha256": "132e2c253977a011dcf5d65cdcf7961c476eb3aa3badbe23e162e635afcbd82e",
+      "tag": "packet"
+    },
+    {
+      "case": "KGe16x16I48",
+      "closed": 56,
+      "open": 0,
+      "scope": [
+        2,
+        6,
+        16,
+        16,
+        48
+      ],
+      "sha256": "598d0975d7aa69c585800169bbaeb20b7a784681af2cb091ce23f8c6c63da419",
+      "tag": "packet"
+    },
+    {
+      "case": "KGe2x10",
+      "closed": 52210,
+      "open": 0,
+      "scope": [
+        2,
+        6,
+        2,
+        10
+      ],
+      "sha256": "727c5830baf949051a53eb33c323c6b1e93f442ac7f2f58a8ba177b91cc712b6",
+      "tag": "packet"
+    },
+    {
+      "open": 0,
+      "scope": [
+        2,
+        6,
+        16,
+        16,
+        40
+      ],
+      "strict_integer_floor10": 2422,
+      "verifier": "F/Slice40.py"
+    },
+    {
+      "open": 0,
+      "scope": [
+        2,
+        6,
+        16,
+        16,
+        10
+      ],
+      "verifier": "F/Slice10.py"
+    },
+    {
+      "open": 0,
+      "scope": [
+        2,
+        6,
+        16,
+        18,
+        10
+      ],
+      "verifier": "F/Slice10.py"
+    },
+    {
+      "exterior_windows_examined": 37,
+      "open": 0,
+      "order_exclusions": 2,
+      "scope": [
+        2,
+        6,
+        16,
+        16,
+        6
+      ],
+      "verifier": "D/ExteriorH6.py --no-parity"
+    },
+    {
+      "exterior_windows_eliminated": 794,
+      "open": 0,
+      "scope": [
+        2,
+        6,
+        16,
+        18,
+        4
+      ],
+      "verifier": "D/ExteriorH6.py --ph 18"
+    },
+    {
+      "exterior_windows_eliminated": 636,
+      "open": 0,
+      "scope": [
+        2,
+        6,
+        16,
+        18,
+        6
+      ],
+      "verifier": "D/ExteriorH6.py --ph 18"
+    },
+    {
+      "open": 0,
+      "scope": [
+        2,
+        6,
+        22,
+        16
+      ],
+      "verifier": "A/Hybrid22.py"
+    },
+    {
+      "lifted_classes": 2940490,
+      "open": 0,
+      "scope": [
+        2,
+        6,
+        2,
+        40
+      ],
+      "verifier": "A/Anchor2X40CRT.py --check"
+    },
+    {
+      "lifted_classes": 3279282,
+      "open": 0,
+      "scope": [
+        2,
+        6,
+        2,
+        42
+      ],
+      "verifier": "A/Anchor2X40CRT.py --x42 --check"
+    },
+    {
+      "direct_crt_classes": 8659916,
+      "exterior_windows_eliminated": 37,
+      "independent": "C/Emitter48Reciprocal.py --check",
+      "open": 0,
+      "scope": [
+        18,
+        48
+      ],
+      "verifier": "C/Close48.py --check"
+    },
+    {
+      "exact_owner_heights_closed": [
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "lifted_classes_by_height": {
+        "2": 1217558,
+        "4": 668796,
+        "6": 1287702
+      },
+      "open": 0,
+      "scope": [
+        12,
+        78
+      ],
+      "verifier": "Close78.py"
+    },
+    {
+      "direct_crt_classes": 2164340,
+      "merged_returns": 60,
+      "open": 0,
+      "scope": [
+        18,
+        32
+      ],
+      "verifier": "H32Topup.py --check"
+    },
+    {
+      "exterior_multipliers": 981,
+      "open": 0,
+      "order_paths": 19,
+      "scope": [
+        18,
+        34
+      ],
+      "verifier": "C/H34Closure.py"
+    },
+    {
+      "exact_owner_heights_closed": [
+        2,
+        4
+      ],
+      "open": 0,
+      "scope": [
+        18,
+        13
+      ],
+      "split_owner": "108968620845142283",
+      "verifier": "C/H13Split.py --check"
+    },
+    {
+      "exact_owner_heights_closed": [
+        4,
+        6,
+        10
+      ],
+      "open": 0,
+      "scope": [
+        18,
+        9
+      ],
+      "split_owner": "3387025885365091",
+      "verifier": "H9Closure.py --check"
+    },
+    {
+      "independent": "B/H72V2Child2Phi13Square.py --check",
+      "open": 0,
+      "primary_owner": 854308671269,
+      "primary_spectrum": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        24,
+        25,
+        26,
+        28,
+        29,
+        30
+      ],
+      "scope": [
+        12,
+        72
+      ],
+      "secondary_owner": 40043070799,
+      "secondary_spectrum": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32
+      ],
+      "verifier": "B/Close72.py"
+    }
+  ],
+  "schema": "P19I00009Coverage1",
+  "seconds_remaining": {
+    "12": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      22,
+      24,
+      26,
+      28,
+      30,
+      32,
+      34,
+      36,
+      38,
+      40,
+      42,
+      44,
+      48,
+      50,
+      52,
+      54,
+      58,
+      60,
+      64,
+      66,
+      70
+    ],
+    "18": [
+      1,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28
+    ],
+    "2": [
+      6
+    ]
+  },
+  "status": "OPEN"
+}

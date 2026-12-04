@@ -1,0 +1,499 @@
+{
+  "clusters": {
+    "fixed Euler": [
+      1,
+      9,
+      13
+    ],
+    "prime odd sigma index": [
+      2,
+      4,
+      6,
+      10,
+      12,
+      16,
+      18,
+      22,
+      28
+    ],
+    "composite odd sigma index": [
+      8,
+      14,
+      20,
+      24,
+      26,
+      32,
+      34,
+      48
+    ]
+  },
+  "cells": [
+    {
+      "h": 1,
+      "sigma_indices": [
+        2
+      ],
+      "V_T": 17,
+      "V_S": 0,
+      "mandatory_owners": [
+        [
+          5,
+          1
+        ]
+      ],
+      "free_floor_digits": 976
+    },
+    {
+      "h": 2,
+      "sigma_indices": [
+        3
+      ],
+      "V_T": 17,
+      "V_S": 1,
+      "mandatory_owners": [
+        [
+          3,
+          1
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          223,
+          1
+        ],
+        [
+          206803,
+          1
+        ]
+      ],
+      "free_floor_digits": 967
+    },
+    {
+      "h": 4,
+      "sigma_indices": [
+        5
+      ],
+      "V_T": 17,
+      "V_S": 3,
+      "mandatory_owners": [
+        [
+          11,
+          1
+        ],
+        [
+          491,
+          1
+        ]
+      ],
+      "free_floor_digits": 948
+    },
+    {
+      "h": 6,
+      "sigma_indices": [
+        7
+      ],
+      "V_T": 17,
+      "V_S": 5,
+      "mandatory_owners": [
+        [
+          43,
+          1
+        ]
+      ],
+      "free_floor_digits": 930
+    },
+    {
+      "h": 8,
+      "sigma_indices": [
+        3,
+        9
+      ],
+      "V_T": 17,
+      "V_S": 7,
+      "mandatory_owners": [
+        [
+          3,
+          2
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          37,
+          1
+        ],
+        [
+          223,
+          1
+        ],
+        [
+          206803,
+          1
+        ]
+      ],
+      "free_floor_digits": 911
+    },
+    {
+      "h": 9,
+      "sigma_indices": [
+        2,
+        5,
+        10
+      ],
+      "V_T": 17,
+      "V_S": 8,
+      "mandatory_owners": [
+        [
+          5,
+          2
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          191,
+          1
+        ],
+        [
+          491,
+          1
+        ]
+      ],
+      "free_floor_digits": 902
+    },
+    {
+      "h": 10,
+      "sigma_indices": [
+        11
+      ],
+      "V_T": 17,
+      "V_S": 9,
+      "mandatory_owners": [
+        [
+          89,
+          1
+        ]
+      ],
+      "free_floor_digits": 893
+    },
+    {
+      "h": 12,
+      "sigma_indices": [
+        13
+      ],
+      "V_T": 17,
+      "V_S": 11,
+      "mandatory_owners": [
+        [
+          79,
+          1
+        ]
+      ],
+      "free_floor_digits": 874
+    },
+    {
+      "h": 13,
+      "sigma_indices": [
+        2,
+        7,
+        14
+      ],
+      "V_T": 17,
+      "V_S": 12,
+      "mandatory_owners": [
+        [
+          5,
+          1
+        ],
+        [
+          43,
+          1
+        ]
+      ],
+      "free_floor_digits": 865
+    },
+    {
+      "h": 14,
+      "sigma_indices": [
+        3,
+        5,
+        15
+      ],
+      "V_T": 17,
+      "V_S": 13,
+      "mandatory_owners": [
+        [
+          3,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          223,
+          1
+        ],
+        [
+          491,
+          1
+        ],
+        [
+          691,
+          1
+        ],
+        [
+          1741,
+          1
+        ],
+        [
+          206803,
+          1
+        ]
+      ],
+      "free_floor_digits": 856
+    },
+    {
+      "h": 16,
+      "sigma_indices": [
+        17
+      ],
+      "V_T": 17,
+      "V_S": 15,
+      "mandatory_owners": [
+        [
+          103,
+          1
+        ],
+        [
+          443,
+          1
+        ]
+      ],
+      "free_floor_digits": 837
+    },
+    {
+      "h": 18,
+      "sigma_indices": [
+        19
+      ],
+      "V_T": 17,
+      "V_S": 17,
+      "mandatory_owners": [
+        [
+          229,
+          1
+        ],
+        [
+          761,
+          1
+        ]
+      ],
+      "free_floor_digits": 820
+    },
+    {
+      "h": 20,
+      "sigma_indices": [
+        3,
+        7,
+        21
+      ],
+      "V_T": 17,
+      "V_S": 19,
+      "mandatory_owners": [
+        [
+          3,
+          1
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          43,
+          1
+        ],
+        [
+          223,
+          1
+        ],
+        [
+          421,
+          1
+        ],
+        [
+          206803,
+          1
+        ]
+      ],
+      "free_floor_digits": 800
+    },
+    {
+      "h": 22,
+      "sigma_indices": [
+        23
+      ],
+      "V_T": 17,
+      "V_S": 21,
+      "mandatory_owners": [],
+      "free_floor_digits": 782
+    },
+    {
+      "h": 24,
+      "sigma_indices": [
+        5,
+        25
+      ],
+      "V_T": 17,
+      "V_S": 23,
+      "mandatory_owners": [
+        [
+          11,
+          1
+        ],
+        [
+          251,
+          1
+        ],
+        [
+          491,
+          1
+        ]
+      ],
+      "free_floor_digits": 763
+    },
+    {
+      "h": 26,
+      "sigma_indices": [
+        3,
+        9,
+        27
+      ],
+      "V_T": 17,
+      "V_S": 25,
+      "mandatory_owners": [
+        [
+          3,
+          3
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          37,
+          1
+        ],
+        [
+          223,
+          1
+        ],
+        [
+          206803,
+          1
+        ]
+      ],
+      "free_floor_digits": 745
+    },
+    {
+      "h": 28,
+      "sigma_indices": [
+        29
+      ],
+      "V_T": 17,
+      "V_S": 27,
+      "mandatory_owners": [],
+      "free_floor_digits": 726
+    },
+    {
+      "h": 32,
+      "sigma_indices": [
+        3,
+        11,
+        33
+      ],
+      "V_T": 17,
+      "V_S": 31,
+      "mandatory_owners": [
+        [
+          3,
+          1
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          67,
+          1
+        ],
+        [
+          89,
+          1
+        ],
+        [
+          223,
+          1
+        ],
+        [
+          206803,
+          1
+        ]
+      ],
+      "free_floor_digits": 689
+    },
+    {
+      "h": 34,
+      "sigma_indices": [
+        5,
+        7,
+        35
+      ],
+      "V_T": 17,
+      "V_S": 33,
+      "mandatory_owners": [
+        [
+          11,
+          1
+        ],
+        [
+          43,
+          1
+        ],
+        [
+          491,
+          1
+        ]
+      ],
+      "free_floor_digits": 670
+    },
+    {
+      "h": 48,
+      "sigma_indices": [
+        7,
+        49
+      ],
+      "V_T": 17,
+      "V_S": 47,
+      "mandatory_owners": [
+        [
+          43,
+          1
+        ],
+        [
+          197,
+          1
+        ]
+      ],
+      "free_floor_digits": 541
+    }
+  ]
+}
