@@ -86,6 +86,10 @@
   "whole_seconds_closed": [
     [
       12,
+      24
+    ],
+    [
+      12,
       32
     ],
     [
@@ -170,6 +174,7 @@
     ]
   ],
   "whole_seconds_proofs": {
+    "12,24": "Continuation/B/Close24.py",
     "12,32": "Continuation/B/Close32.py",
     "12,36": "Continuation/B/Close36.py",
     "12,38": "Continuation/B/Close38.py",

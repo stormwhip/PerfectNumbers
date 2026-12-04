@@ -81,7 +81,9 @@ The [following scoped cover](Continuation/NarrowAgain.py) narrows the remaining 
 
 [The next exact closure](Continuation/SealNext.py) exhausts the last compulsory-owner axis of [(12,32)](Continuation/B/Close32.md). Its hardest ordinary square leaf checks 258 CRT classes with zero survivors. It separately exhausts the [original `(2,719850697,30)` triple](Continuation/A/OriginalX30Closure.py) within `(2,6)`, with exact 33- and 44-height compulsory-owner covers. No other original triple or whole cell is credited by these descendant cuts.
 
-The continuation from the 46-cell historical complement now excludes **21** whole cells and **11** of its 17 original h6 triples. The [exact local frontier](LocalFrontier.json) retains **25** second cells (`1/19/5`) and **6** original triples. The official ledger is unchanged.
+A [further binding](Continuation/CutAgain.py) closes [(12,24)](Continuation/B/Close24.md): the mandatory primary has only exponents 2, 4, 6, and the square forces a 145-digit prime that itself can only have exponent 2. This binding also removes 12 exact five-exponents in the fixed-Euler `(18,1),v3=18` scope, not the whole cell.
+
+The continuation from the 46-cell historical complement now excludes **22** whole cells and **11** of its 17 original h6 triples. The [exact local frontier](LocalFrontier.json) retains **24** second cells (`1/18/5`) and **6** original triples. The official ledger is unchanged.
 
 ## Offline verification
 
