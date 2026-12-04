@@ -2,6 +2,8 @@
 
 Base: `36722a75b2e8566fa4fb1dd1658811d30315a7e8` (merged PR #36). This work does not touch the `(7,18)` research branch or claim `N>10^2400`. See the [baseline audit](BaselineAudit.md) for the distinction between the official ledger (3,040/3,072 shards, 39 open keys) and conditional frontiers.
 
+**Current main after PR #37:** `(7,18)` / `P7_I00007` is closed; the [current ledger](../P7I00007/OpenFrontier.json) records 3,041/3,072 closed, 31 open shards and 38 keys. The baseline above remains the historical input to this research.
+
 ## Verified frontier increment
 
 For `(3,12):B`, five ordered least-present support children **53, 59, 61, 67, 71** are newly excluded. The coverage is **14/22** including nine V22 children; the eight still open are `5,17,23,29,37,41,43,47`. These are entire ordered support children, not entire first fibers. New complete fibers, keys and shards: **0 / 0 / 0**. See the [directed receiver-cost proof and witnesses](Closure/Readme.md), [conditional ledger delta](Closure/Delta.json), and [independent scope audit](BaselineAudit.md).
