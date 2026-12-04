@@ -65,16 +65,6 @@
       22,
       47,
       6
-    ],
-    [
-      22,
-      47,
-      8
-    ],
-    [
-      22,
-      47,
-      12
     ]
   ],
   "key": [
@@ -152,6 +142,29 @@
       "owner": "854308671269",
       "proof": "Continuation/B/Mid.py"
     },
+    "12,54": {
+      "closed": [
+        1,
+        13,
+        14
+      ],
+      "coordinate": "forced_owner_exponent",
+      "open": [
+        2,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        12
+      ],
+      "owner": "1533581097468486062252155831669",
+      "proofs": [
+        "Continuation/F/H54.py",
+        "Continuation/F/H54High.py"
+      ]
+    },
     "12,60": {
       "closed": [
         5,
@@ -201,13 +214,13 @@
         36,
         42,
         46,
-        48,
-        52,
-        58,
-        60,
-        66
+        48
       ],
-      "proof": "Continuation/Lead/H1Coverage.py",
+      "proofs": [
+        "Continuation/Lead/H1Coverage.py",
+        "Continuation/E/H1PositiveVerify.py",
+        "Continuation/Lead/H1Factor5.py"
+      ],
       "return_bounds": {
         "anonymous_common_carrier": 8,
         "ordinary_square_when_v3_zero": 12,
@@ -567,20 +580,34 @@
           6
         ],
         "owner": "277863066643770241",
+        "owner=2": {
+          "coordinate": "tertiary_forced_owner_exponent",
+          "open": [
+            2
+          ],
+          "owner": "193503468182156146917145368022477",
+          "proof": "Continuation/C/H18Third.py"
+        },
         "proof": "Continuation/C/H18Finer.py"
       },
       "proof": "Continuation/C/Verify.py"
     },
     "18,20": {
-      "coordinate": "forced_owner_exponent",
-      "open": [
-        2,
+      "closed": [
         4,
         6,
         8
       ],
+      "coordinate": "forced_owner_exponent",
+      "open": [
+        2
+      ],
       "owner": "2233708923792387433596542527687",
-      "proof": "Continuation/C/Verify.py"
+      "proofs": [
+        "Continuation/C/Verify.py",
+        "Continuation/C/H20High.py",
+        "Continuation/C/H20Eight.py"
+      ]
     },
     "2,6": {
       "anchor22_interior": [
@@ -618,32 +645,6 @@
             22,
             47,
             6
-          ]
-        },
-        {
-          "closed_indices": [],
-          "digest": "48e3dcb1f20ed09c36b578a0179caf470257a0376e629c1f1c717b30f0f88fa0",
-          "remaining": 18,
-          "scope": [
-            2,
-            6,
-            22,
-            47,
-            8
-          ]
-        },
-        {
-          "closed_indices": [
-            23
-          ],
-          "digest": "2dd444aada60a3805ebca9cfd3bc7e2d1a38e357414955ebaf4f5493ae67797e",
-          "remaining": 6,
-          "scope": [
-            2,
-            6,
-            22,
-            47,
-            12
           ]
         }
       ],

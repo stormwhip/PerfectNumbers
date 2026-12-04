@@ -32,6 +32,7 @@ def main():
     a.add_argument('--cold-x26',action='store_true',help='also bind, cold-replay and credit x26')
     a.add_argument('--cold-anchor22-x10',action='store_true',help='also bind, cold-replay and credit (22,47,10)')
     a.add_argument('--cold-anchor22-x12',action='store_true',help='also bind, cold-replay and credit (22,47,12)')
+    a.add_argument('--cold-anchor22-x8',action='store_true',help='also bind, cold-replay and credit (22,47,8)')
     opts=a.parse_args()
     cov=frozen(H/'Coverage.json')
     assert cov['schema']=='P19I00009Coverage1' and cov['key']==[19,30] and cov['status']=='OPEN'
@@ -75,7 +76,7 @@ def main():
     assert [z['scope'] for z in interior]==[[2,6,22,47,h] for h in sorted(ANCHOR22)]
     assert all(not z['whole_triple_closed'] for z in interior)
     if opts.cold:assert cold(HERE/'Interior.py','--check')==interior
-    evidence={tuple(seeds['original_triple']),(2,719850697,26),(22,47,10),(22,47,12)}
+    evidence={tuple(seeds['original_triple']),(2,719850697,26),(22,47,8),(22,47,10),(22,47,12)}
     exclude={tuple(seeds['original_triple'])} if opts.cold and opts.cold_x12_parent else set()
     if opts.cold_x26:
         split26=frozen(HERE/'X26SplitReceipt.json'); last26=frozen(HERE/'X26LastReceipt.json')
@@ -113,10 +114,34 @@ def main():
             assert child['ready'] and all(not (s['guarded'] or s['oversize'] or s['divisors']) for s in child['scans'])
             assert cold(path,'--crt',str(h),'--check')==child
         exclude.add((22,47,12))
+    if opts.cold_anchor22_x8:
+        original=[2,6,22,47,8];path=HERE/'A22Low.py'
+        parent=frozen(HERE/'Anchor22X8SplitReceipt.json')
+        assert parent['scope']==original and parent['live']==list(range(2,37,2)) and parent['open']==[2,4,6,10,12]
+        assert set(parent['results'])==set(map(str,parent['live']))
+        assert all(z['closed']==(int(h) not in parent['open']) for h,z in parent['results'].items())
+        assert cold(path,'8','--check')==parent
+        for h in parent['open'][1:]:
+            child=frozen(HERE/f'Anchor22X8CRT{h}Receipt.json')
+            assert child['scope']==original+[parent['owner'],h] and child['closed']
+            assert child['ready'] and all(not (s['guarded'] or s['oversize'] or s['divisors']) for s in child['scans'])
+            assert cold(path,'8','--crt',str(h),'--check')==child
+        square=original+[parent['owner'],2];path=HERE/'A22X8Square.py'
+        p2=frozen(HERE/'Anchor22X8SquareSplitReceipt.json')
+        assert p2['scope']==square and p2['live']==list(range(2,29,2)) and p2['open']==[4,6]
+        assert set(p2['results'])==set(map(str,p2['live']))
+        assert all(z['closed']==(int(h) not in p2['open']) for h,z in p2['results'].items())
+        assert cold(path,'--check')==p2
+        for h in p2['open']:
+            child=frozen(HERE/f'Anchor22X8SquareCRT{h}Receipt.json')
+            assert child['scope']==square+[p2['owner'],h] and child['closed']
+            assert child['ready'] and all(not (s['guarded'] or s['oversize'] or s['divisors']) for s in child['scans'])
+            assert cold(path,'--crt',str(h),'--check')==child
+        exclude.add((22,47,8))
     assert exclude<=evidence<=OPEN
     receipt=dict(scope=[2,6],status='OPEN',cold_new=opts.cold,cold_parent_x12=opts.cold_x12_parent,cold_transfers=opts.cold_x40_x42,
-                 cold_x26=opts.cold_x26,cold_anchor22_x10=opts.cold_anchor22_x10,cold_anchor22_x12=opts.cold_anchor22_x12,
-                 frozen_only_exclusions=sorted(evidence-exclude),
+                 cold_x26=opts.cold_x26,cold_anchor22_x8=opts.cold_anchor22_x8,cold_anchor22_x10=opts.cold_anchor22_x10,
+                 cold_anchor22_x12=opts.cold_anchor22_x12,frozen_only_exclusions=sorted(evidence-exclude),
                  historical_transfer=transfers,original_remaining=sorted(OPEN-exclude),new_original_exclusions=sorted(exclude),
                  x12_closed=[D1,D2],x12_open=[],x12_terminal_seed_sha256=[digest(1),digest(2)],
                  x12_d2_last_seed_sha256=d2last['seed_sha256'],

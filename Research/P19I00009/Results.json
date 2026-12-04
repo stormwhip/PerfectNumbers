@@ -3,7 +3,7 @@
   "continuation_proofs": {
     "h1": {
       "initial": 236,
-      "remaining": 14
+      "remaining": 10
     }
   },
   "full_keys_closed": 0,
@@ -36,7 +36,17 @@
     [
       22,
       47,
+      8
+    ],
+    [
+      22,
+      47,
       10
+    ],
+    [
+      22,
+      47,
+      12
     ]
   ],
   "whole_seconds_closed": [

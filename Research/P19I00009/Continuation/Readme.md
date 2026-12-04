@@ -17,11 +17,11 @@ The continuation entry runs each [scoped checker](Certificates.md), regenerates 
 
 ## Certificate families
 
-- [A: h6](A/README.md) — fully bind original triples x12 and x26; track separately the unnamed interior roles of other triples.
+- [A: h6](A/README.md) — bind five original triples in full; track separately the unnamed interior roles of other triples.
 - [B: h70 and h38](B/README.md) — full overlapping-price role cover for h70 and the exact h38 prefix exclusion.
 - [C: f18](C/README.md) — multi-receiver prices and exhaustive forced-owner covers.
-- [Lead: fixed Euler h1](Lead/H1JointPrice.md) — exact two-target price, then a complete mandatory-5 split for two residual heights.
-- [E: conditional v3=0](E/H1Five.md) — an independent mandatory-height partition and factorization-free anonymous carrier bounds.
-- [F: h64](F/README.md) — authenticated two-level exact owner cover.
+- [Lead: fixed Euler h1](Lead/H1JointPrice.md) — exact two-target price, then complete mandatory-five splits for several residual heights.
+- [E: v3=0](E/H1Five.md) and [positive v3](E/H1Positive66.md) — separate mandatory-height partitions, anonymous carrier bounds and a joint named-owner DP.
+- [F: h50 and h64](F/README.md) — authenticated two-level exact owner covers, plus [h54 partial cuts](F/H54.md).
 
 Each certificate is stored beside the checker consuming it (or reproduced deterministically by its checker). No remote factor database or discovery program is an acceptance dependency. Floor labels are for reporting only; the decisive comparisons are exact and strict.

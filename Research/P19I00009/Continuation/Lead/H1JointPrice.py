@@ -115,7 +115,7 @@ def outer_capacity():
     return B//prod(p**e for p,e in F.items())
 
 
-def price(fixed, L, ps, root, bans, weight=3):
+def price(fixed, L, ps, root, bans, weight=3, extra=()):
     _proof_inputs(fixed,bans,L,weight)
     X, out, D = state(fixed)
     assert ps[0] == 2 and ps[-1] <= CAP  # provided by the complete sieve in each verifier entry
@@ -127,6 +127,8 @@ def price(fixed, L, ps, root, bans, weight=3):
         return {'closed':True,'reason':'absent'}
     J,A=gaps[T],gaps.get(3,0)
     support=tuple(divisors(D,root))
+    assert len(extra)==len(set(extra)) and all(p>CAP and O.owner_registry()(p) and D%p==0 for p in extra)
+    support+=tuple(extra)
     assert len(support)==len(set(support)) and all(p>2 and D%p==0 and p not in fixed for p in support)
     rounded={p:(lambda c:c+c%2)(val(D,p)) for p in support}
     rough=strip(D,support)

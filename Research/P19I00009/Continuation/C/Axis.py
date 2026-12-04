@@ -143,14 +143,19 @@ def exact(h, extra=(), hints=()):
                        anonymous_parity=list(premiums.values()))
 
 
-def axis(h,r,extra=()):
+def axis(h,r,extra=(),*,auth=None):
     # Enumerate *every* exact raw height; an independent child proof is optional.
-    init()
+    if auth is None:
+        init()
+        auth=prime
+    else:
+        from Scope import O
+        O.owner_registry=lambda:auth
     rows=scope(h)
     assert len(dict(extra))==len(extra) and not rows.keys()&dict(extra).keys()
     rows.update(extra)
     X,_,D=state(rows)
-    assert prime(r) and r not in rows and D%r==0
+    assert auth(r) and r not in rows and D%r==0
     c=VP(D,r)
     top=0
     seen=[]

@@ -61,7 +61,7 @@ def geometry(B,rows,ar,targets,named,blocks):
     assert all(gcd(Z,m)==1 for _,Z in blocks for m in targets)
     ans={'gaps':list(gs),'raw_floor':len(str(int(raw)))-1,'nonlin_floor':len(str(int(raw/refund)))-1,
          'owners':len(owners),'interior':[],'exterior':[],'merged':[{} for _ in blocks],
-         'geometry_order_pairs':[{} for _ in blocks],
+         'geometry_order_pairs':[{} for _ in blocks],'fresh_order_pairs':{},
          'counts':dict(interior_block=[0]*len(blocks),ordinary_placement=[0]*len(bounds),
                        named_placement=0,coordinates=0,direct_products=0)}
     ct=ans['counts']
@@ -106,6 +106,7 @@ def geometry(B,rows,ar,targets,named,blocks):
                 if t:
                     tab=ans['merged'][t-1];tab[w]=min(lo,tab.get(w,lo))
                     ans['geometry_order_pairs'][t-1].setdefault(w,[]).append((M,lo,h))
+                else:ans['fresh_order_pairs'].setdefault(w,[]).append((M,lo,h))
         qhi=min(high,max(named_max,*limits)); a=max(1,(lo+2*M)//(2*M)); b=(qhi+1)//(2*M)
         a+=a%2==0;b-=b%2==0
         if a<=b:ans['exterior'].append([list(ix),a,b,named_max>=lo,*[h>=lo for h in limits]])
@@ -131,7 +132,7 @@ def projection(data,scope):
     text,B,st,ar,named,blocks=data
     targets=tuple(p for p,e in st.exact if p>(B//ar.x).bit_length()+1 and ar.sigma%p**e)
     ans,_=geometry(B,dict(st.exact),ar,targets,named,blocks)
-    merged=ans.pop('merged');ans.pop('geometry_order_pairs')
+    merged=ans.pop('merged');ans.pop('geometry_order_pairs');ans.pop('fresh_order_pairs')
     ans.update(scope=scope,seed_sha256=sha256(text.encode('ascii')).hexdigest(),
                interior_count=len(ans['interior']),exterior_count=len(ans['exterior']),
                merged_counts=list(map(len,merged)),closed=not ans['interior'] and not ans['exterior'])
