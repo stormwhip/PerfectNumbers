@@ -1,5 +1,6 @@
 """Reconcile all first-fiber statuses; verify new packets in isolated processes."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import subprocess
@@ -23,25 +24,39 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--skip-baseline', action='store_true', help='only for iterating over new certificates')
     p.add_argument('--partials', action='store_true', help='also cold-check known proper subdomains')
+    p.add_argument('--workers',type=int,default=1,help='independent whole-packet subprocesses (default 1)')
     opt = p.parse_args()
-    if not opt.skip_baseline:
-        baseline, = run('ReplayBaseline.py')
-        assert baseline['key']==[19,18] and baseline['shard']=='P19_I00006'
-        assert baseline['shard_remaining']==[[19,18]] and baseline['strict_tail']==104
-        assert baseline['open']==D0 and sorted(map(int,baseline['historical']))==HIST
-        assert sorted(D0+HIST)==baseline['domain']
+    assert 1<=opt.workers<=16
     manifest = json.loads((H/'Frontier.json').read_bytes())
     assert manifest['historical_covered']==HIST and manifest['initial_open']==D0
-    closed = {}
+    work=[]
+    if not opt.skip_baseline:work.append(('baseline','ReplayBaseline.py',()))
     for name, info in manifest['packets'].items():
         path, fs = info['path'], info['certified_t']
         style = info.get('per_t')
         if style:
             flag = (style,) if isinstance(style, str) else ()
-            results = [row for f in fs for row in run(path, *flag, f)]
-        else:
-            results = run(path)
-        got = {x['t'] for x in results if (
+            work.extend((name,path,(*flag,f)) for f in fs)
+        else:work.append((name,path,()))
+    if opt.partials:
+        for info in manifest.get('partial_packets',[]):
+            assert info['t'] in manifest['open']
+            work.append(('partial',info['path'],tuple(info.get('args',[]))))
+    assert not {'baseline','partial'}&manifest['packets'].keys()
+    with ThreadPoolExecutor(max_workers=opt.workers) as pool:
+        futures=[(name,pool.submit(run,path,*args)) for name,path,args in work]
+        replayed={}
+        for name,job in futures:replayed.setdefault(name,[]).extend(job.result())
+    if not opt.skip_baseline:
+        baseline, = replayed['baseline']
+        assert baseline['key']==[19,18] and baseline['shard']=='P19_I00006'
+        assert baseline['shard_remaining']==[[19,18]] and baseline['strict_tail']==104
+        assert baseline['open']==D0 and sorted(map(int,baseline['historical']))==HIST
+        assert sorted(D0+HIST)==baseline['domain']
+    closed = {}
+    for name, info in manifest['packets'].items():
+        fs=info['certified_t']
+        got = {x['t'] for x in replayed[name] if (
             (x.get('whole_fiber') is True and (x.get('status')=='PROVED' or x.get('PROVED') is True))
             or ('whole_fiber' not in x and x.get('PROVED') is True and x.get('scope', 'whole_fiber')=='whole_fiber')
         )}
@@ -51,10 +66,7 @@ def main():
     assert set(closed)<=set(D0) and open_t == manifest['open'], open_t
     assert manifest['key']==[19,18] and manifest['shard']=='P19_I00006'
     assert manifest['key_status']==manifest['shard_status']==('OPEN' if open_t else 'PROVED')
-    if opt.partials:
-        for info in manifest.get('partial_packets',[]):
-            assert info['t'] in open_t
-            run(info['path'],*info.get('args',[]))
+    assert all(info['t'] in open_t for info in manifest.get('partial_packets',[]))
     print(json.dumps({'key':manifest['key'],'shard':manifest['shard'],'new_whole_fibers':sorted(closed),
                       'historical_whole_fibers':HIST, 'open':open_t}, separators=(',',':')))
 
