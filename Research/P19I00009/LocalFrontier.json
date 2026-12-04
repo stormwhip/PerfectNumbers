@@ -24,11 +24,6 @@
     [
       2,
       719850697,
-      8
-    ],
-    [
-      2,
-      719850697,
       20
     ],
     [
@@ -171,58 +166,18 @@
       "parent_sha256": "3ef2bb09e8cfdbc8151dbaa1648f7b04a6ff3d739535741ca2870feae5be81aa",
       "proof": "Continuation/B/Cut38.py"
     },
-    "12,44": {
-      "closed": [
-        4,
-        6,
-        8,
-        10,
-        12,
-        14,
-        16
-      ],
-      "coordinate": "forced_owner_exponent",
-      "open": [
-        2
-      ],
-      "owner": "2451318891495866449392418008691",
-      "owner=2": {
-        "closed": [
-          1,
-          4,
-          5,
-          6,
-          8
-        ],
-        "coordinate": "forced_owner_exponent",
-        "open": [
-          2
-        ],
-        "owner": "914037565935679220476531882878554843476259961876451957",
-        "owner=2": {
-          "coordinate": "euler_source_role",
-          "open": [
-            "free_exterior",
-            "carrier_13",
-            "carrier_45"
-          ],
-          "proof": "Continuation/F/H44Last.py"
-        },
-        "proofs": [
-          "Continuation/F/H44.py"
-        ],
-        "tail": 18
-      },
-      "proofs": [
-        "Continuation/F/H44.py"
-      ],
-      "tail": 34
-    },
     "12,48": {
       "closed": [
+        1,
+        5,
+        8,
         9,
+        10,
         13,
+        14,
+        16,
         17,
+        18,
         20,
         21,
         22,
@@ -242,21 +197,19 @@
       ],
       "coordinate": "forced_owner_exponent",
       "open": [
-        1,
         2,
         4,
-        5,
         6,
-        8,
-        10,
-        12,
-        14,
-        16,
-        18
+        12
       ],
       "owner": "854308671269",
       "proofs": [
-        "Continuation/B/H48High.py"
+        "Continuation/B/H48High.py",
+        "Continuation/B/H48PaidHigh.py",
+        "Continuation/B/H48EulerWhole.py",
+        "Continuation/B/H48FixedFive.py",
+        "Continuation/B/H48Octic.py",
+        "Continuation/B/H48Decic.py"
       ],
       "tail": 82
     },
@@ -297,263 +250,6 @@
       ],
       "owner": "854308671269",
       "proof": "Continuation/B/Mid.py"
-    },
-    "12,58": {
-      "closed": [
-        1,
-        4,
-        5,
-        6,
-        8,
-        9,
-        10,
-        12,
-        13,
-        14,
-        16,
-        17,
-        18,
-        20,
-        21,
-        22,
-        24,
-        25,
-        26,
-        28,
-        29,
-        30,
-        32,
-        33,
-        34,
-        36
-      ],
-      "coordinate": "forced_owner_exponent",
-      "open": [
-        2
-      ],
-      "owner": "854308671269",
-      "owner=2": {
-        "closed": [
-          6,
-          10,
-          12,
-          14,
-          16,
-          18,
-          20,
-          22,
-          24,
-          26,
-          28,
-          30,
-          32,
-          34,
-          36,
-          38
-        ],
-        "coordinate": "forced_owner_exponent",
-        "open": [
-          2,
-          4,
-          8
-        ],
-        "owner": "40043070799",
-        "proofs": [
-          "Continuation/B/Part58V2.py",
-          "Continuation/B/Part58V2Four.py",
-          "Continuation/B/Part58V2FourNext.py",
-          "Continuation/B/H58Third.py",
-          "Continuation/B/Cut58Q6.py"
-        ]
-      },
-      "proofs": [
-        "Continuation/B/Cut58.py",
-        "Continuation/B/Cut58Next.py",
-        "Continuation/B/Cut58Carrier.py",
-        "Continuation/B/Cut58V6.py",
-        "Continuation/B/Cut58V1.py",
-        "Continuation/B/Cut58V4.py",
-        "Continuation/B/Cut58V10.py"
-      ]
-    },
-    "12,60": {
-      "closed": [
-        1,
-        4,
-        5,
-        6,
-        8,
-        9,
-        10,
-        12,
-        13,
-        14,
-        16,
-        17,
-        18,
-        20,
-        21,
-        22,
-        24,
-        25,
-        26,
-        28,
-        29,
-        30,
-        32,
-        33,
-        34
-      ],
-      "coordinate": "forced_owner_exponent",
-      "open": [
-        2
-      ],
-      "owner": "854308671269",
-      "owner=2": {
-        "closed": [
-          6,
-          8,
-          10,
-          12,
-          14,
-          16,
-          18,
-          20,
-          22,
-          24,
-          26,
-          28,
-          30,
-          32,
-          34,
-          36,
-          38
-        ],
-        "closed_height_proofs": {
-          "8": "Continuation/B/H60Lattice.py"
-        },
-        "coordinate": "secondary_forced_owner_exponent",
-        "open": [
-          2,
-          4
-        ],
-        "owner": "40043070799",
-        "owner=2": {
-          "closed": [
-            1,
-            5,
-            9,
-            10,
-            12,
-            13,
-            14,
-            16,
-            17,
-            18,
-            20,
-            21,
-            22,
-            24,
-            25,
-            26,
-            28,
-            29,
-            30
-          ],
-          "coordinate": "tertiary_forced_owner_exponent",
-          "open": [
-            2,
-            4,
-            6,
-            8
-          ],
-          "owner": "3531409562053",
-          "prior": [
-            1,
-            2,
-            4,
-            5,
-            6,
-            8,
-            9,
-            10,
-            12,
-            13,
-            14,
-            16,
-            17,
-            18,
-            20,
-            21,
-            22,
-            24,
-            25,
-            26,
-            28,
-            29,
-            30
-          ],
-          "proofs": [
-            "Continuation/B/Tertiary60.py",
-            "Continuation/B/Tertiary60Carrier.py",
-            "Continuation/B/Tertiary60Next.py",
-            "Continuation/B/H60LatticeMore.py"
-          ]
-        },
-        "owner=4": {
-          "closed": [
-            1,
-            4,
-            5,
-            6,
-            8,
-            9,
-            10,
-            12,
-            13,
-            14,
-            16,
-            17
-          ],
-          "coordinate": "tertiary_forced_owner_exponent",
-          "open": [
-            2
-          ],
-          "owner": "1973499616798736848621",
-          "prior": [
-            1,
-            2,
-            4,
-            5,
-            6,
-            8,
-            9,
-            10,
-            12,
-            13,
-            14,
-            16,
-            17
-          ],
-          "proofs": [
-            "Continuation/B/Tertiary60.py",
-            "Continuation/B/Tertiary60Carrier.py",
-            "Continuation/B/Tertiary60Next.py",
-            "Continuation/B/H60LatticeMore.py"
-          ]
-        },
-        "proofs": [
-          "Continuation/B/Part60V2.py",
-          "Continuation/B/Part60Tight.py"
-        ]
-      },
-      "proofs": [
-        "Continuation/B/MidNext.py",
-        "Continuation/B/Close60V68.py",
-        "Continuation/B/Close60V1012.py",
-        "Continuation/B/Close60V1.py",
-        "Continuation/B/Close60V4.py"
-      ]
     },
     "12,66": {
       "closed": [
@@ -632,7 +328,11 @@
       ]
     },
     "18,1": {
+      "closed": [
+        30
+      ],
       "closed_height_proofs": {
+        "30": "Continuation/Lead/H1ThirtyWhole.py",
         "36": [
           "Continuation/Lead/H1BudgetHeights.py",
           "Continuation/Lead/H1Budget36.py",
@@ -648,8 +348,7 @@
         6,
         12,
         16,
-        18,
-        30
+        18
       ],
       "proofs": [
         "Continuation/Lead/H1Coverage.py",
@@ -845,25 +544,14 @@
         "prior": 174,
         "proof": "Continuation/Lead/H1BudgetHeights.py",
         "tail": 1370
-      },
-      "v3=30": {
-        "coordinate": "v5",
-        "open": [
-          6
-        ],
-        "prior": 172,
-        "proofs": [
-          "Continuation/Lead/H1BudgetHeights.py",
-          "Continuation/Lead/H1BudgetRefine.py",
-          "Continuation/Lead/H1ScaledPositive.py"
-        ],
-        "tail": 1354
       }
     },
     "18,10": {
       "closed": [
         1,
+        2,
         5,
+        6,
         8,
         9,
         10,
@@ -872,19 +560,21 @@
       ],
       "coordinate": "forced_owner_exponent",
       "open": [
-        2,
-        4,
-        6
+        4
       ],
       "owner": "139865333555215418414870895127016861",
       "proofs": [
         "Continuation/C/H1012Small.py",
         "Continuation/C/H1012Extra.py",
-        "Continuation/C/H10EulerWhole.py"
+        "Continuation/C/H10EulerWhole.py",
+        "Continuation/C/H10Six.py",
+        "Continuation/C/H10SquareWhole.py"
       ]
     },
     "18,12": {
       "closed": [
+        2,
+        8,
         10,
         12,
         14,
@@ -897,37 +587,16 @@
       ],
       "coordinate": "forced_owner_exponent",
       "open": [
-        2,
         4,
-        6,
-        8
+        6
       ],
       "owner": "61098401334555443",
-      "owner=2": {
-        "closed": [
-          2,
-          5,
-          8,
-          9,
-          10,
-          12
-        ],
-        "coordinate": "forced_owner_exponent",
-        "open": [
-          1,
-          4,
-          6
-        ],
-        "owner": "3733014645638406399319031775481693",
-        "proofs": [
-          "Continuation/C/H12SquareHigh.py",
-          "Continuation/C/H12DoubleWhole.py"
-        ]
-      },
       "proofs": [
         "Continuation/C/H1012Small.py",
         "Continuation/C/H1012Extra.py",
-        "Continuation/C/H12High.py"
+        "Continuation/C/H12High.py",
+        "Continuation/C/H12Eight.py",
+        "Continuation/C/H12SquareWhole.py"
       ]
     },
     "18,16": {
@@ -946,8 +615,10 @@
           20,
           21,
           25,
+          26,
           29,
           33,
+          34,
           37,
           41,
           44,
@@ -984,11 +655,9 @@
           18,
           22,
           24,
-          26,
           28,
           30,
           32,
-          34,
           36,
           38,
           40,
@@ -1009,7 +678,8 @@
           "Continuation/C/H16Child.py",
           "Continuation/C/H16ChildSupport.py",
           "Continuation/C/H16Twenty.py",
-          "Continuation/C/H16HighChild.py"
+          "Continuation/C/H16HighChild.py",
+          "Continuation/C/H16MediumChild.py"
         ],
         "tail": 167
       },
@@ -1540,369 +1210,13 @@
                 36,
                 38,
                 40,
-                42,
-                44,
-                46,
-                50,
-                52
+                42
               ],
               "owner": "25439",
               "proofs": [
-                "Continuation/A/X4OnlySextic.py"
-              ]
-            }
-          },
-          "2,719850697,8": {
-            "closed_descendants": [
-              [
-                2,
-                6,
-                2,
-                719850697,
-                8,
-                1314825435597615274913540679176170005577,
-                1,
-                802916437042261,
-                8
-              ],
-              [
-                2,
-                6,
-                2,
-                719850697,
-                8,
-                1314825435597615274913540679176170005577,
-                1,
-                802916437042261,
-                10
-              ],
-              [
-                2,
-                6,
-                2,
-                719850697,
-                8,
-                1314825435597615274913540679176170005577,
-                1,
-                802916437042261,
-                12
-              ],
-              [
-                2,
-                6,
-                2,
-                719850697,
-                8,
-                1314825435597615274913540679176170005577,
-                1
-              ],
-              [
-                2,
-                6,
-                2,
-                719850697,
-                8,
-                1314825435597615274913540679176170005577,
-                4
-              ]
-            ],
-            "follow_on_proofs": [
-              "Continuation/A/JanuaryTypedExtension.py",
-              "Continuation/A/SquareFarExtension.py",
-              "Continuation/A/TypedExtensionFollowOn.py"
-            ],
-            "local_exact": [
-              {
-                "bans": [
-                  5,
-                  7,
-                  17,
-                  23,
-                  29,
-                  31,
-                  41,
-                  47,
-                  53,
-                  59,
-                  61,
-                  67,
-                  71,
-                  73,
-                  79,
-                  83,
-                  89,
-                  97,
-                  101,
-                  103,
-                  107,
-                  109,
-                  113,
-                  127,
-                  131,
-                  137,
-                  139,
-                  149,
-                  151,
-                  157,
-                  163,
-                  167,
-                  173,
-                  179,
-                  191,
-                  193,
-                  197,
-                  199,
-                  211,
-                  223,
-                  227,
-                  229,
-                  233,
-                  239,
-                  241,
-                  251,
-                  257,
-                  263,
-                  269,
-                  271,
-                  277,
-                  281,
-                  283
-                ],
-                "height": 4,
-                "owner": 3,
-                "placement_domains": [
-                  {
-                    "euler": null,
-                    "three": [
-                      4
-                    ]
-                  },
-                  {
-                    "euler": 37,
-                    "three": [
-                      4
-                    ]
-                  },
-                  {
-                    "euler": 15901,
-                    "three": [
-                      4
-                    ]
-                  }
-                ],
-                "proof": "Continuation/A/X8Abundance.py",
-                "scope": [
-                  2,
-                  6,
-                  2,
-                  719850697,
-                  8,
-                  1314825435597615274913540679176170005577,
-                  4
-                ]
-              }
-            ],
-            "partitions": [
-              {
-                "live": [
-                  1,
-                  4,
-                  6,
-                  9,
-                  10,
-                  12,
-                  13
-                ],
-                "open": [
-                  1,
-                  4,
-                  6
-                ],
-                "owner": 1314825435597615274913540679176170005577,
-                "scope": [
-                  2,
-                  6,
-                  2,
-                  719850697,
-                  8
-                ]
-              },
-              {
-                "live": [
-                  2,
-                  6,
-                  8,
-                  10,
-                  12,
-                  16,
-                  18,
-                  20,
-                  22,
-                  26,
-                  28,
-                  30,
-                  32,
-                  36,
-                  38
-                ],
-                "open": [
-                  2,
-                  6,
-                  8,
-                  10,
-                  12
-                ],
-                "owner": 802916437042261,
-                "scope": [
-                  2,
-                  6,
-                  2,
-                  719850697,
-                  8,
-                  1314825435597615274913540679176170005577,
-                  1
-                ]
-              },
-              {
-                "live": [
-                  2,
-                  4,
-                  6,
-                  8,
-                  10,
-                  12,
-                  14,
-                  16,
-                  18,
-                  20
-                ],
-                "open": [
-                  2,
-                  4,
-                  6
-                ],
-                "owner": 151652506439106063280719133,
-                "scope": [
-                  2,
-                  6,
-                  2,
-                  719850697,
-                  8,
-                  1314825435597615274913540679176170005577,
-                  1,
-                  802916437042261,
-                  2
-                ]
-              },
-              {
-                "live": [
-                  2,
-                  8,
-                  10,
-                  12,
-                  16,
-                  18,
-                  22,
-                  26,
-                  28,
-                  30,
-                  32,
-                  36,
-                  38,
-                  40,
-                  42,
-                  46,
-                  50,
-                  52
-                ],
-                "open": [
-                  2,
-                  8,
-                  10,
-                  12
-                ],
-                "owner": 43182706001,
-                "scope": [
-                  2,
-                  6,
-                  2,
-                  719850697,
-                  8,
-                  1314825435597615274913540679176170005577,
-                  1,
-                  802916437042261,
-                  2
-                ]
-              },
-              {
-                "live": [
-                  2,
-                  8,
-                  10,
-                  12,
-                  16,
-                  18,
-                  22,
-                  26,
-                  28,
-                  30,
-                  32,
-                  36,
-                  38,
-                  40,
-                  42,
-                  46
-                ],
-                "open": [
-                  2,
-                  8
-                ],
-                "owner": 43182706001,
-                "scope": [
-                  2,
-                  6,
-                  2,
-                  719850697,
-                  8,
-                  1314825435597615274913540679176170005577,
-                  1,
-                  802916437042261,
-                  6
-                ]
-              }
-            ],
-            "refined_owner_remaining": [
-              2,
-              6
-            ],
-            "remaining": [
-              6
-            ],
-            "sextic_owner": {
-              "coordinate": "forced_owner_exponent",
-              "open": [
-                2,
-                4,
-                8,
-                12,
-                16,
-                18,
-                22,
-                24,
-                28,
-                30,
-                38,
-                40,
-                42,
-                46,
-                52,
-                56,
-                60
-              ],
-              "owner": "3389",
-              "proofs": [
-                "Continuation/A/JanuaryTypedExtension.py",
-                "Continuation/A/TypedExtensionFollowOn.py"
+                "Continuation/A/X4OnlySextic.py",
+                "Continuation/A/OnlySexticRefinement.py",
+                "Continuation/A/OnlySexticGeometryPacket.py"
               ]
             }
           },
@@ -2138,11 +1452,8 @@
       38,
       40,
       42,
-      44,
       48,
       52,
-      58,
-      60,
       66
     ],
     "18": [

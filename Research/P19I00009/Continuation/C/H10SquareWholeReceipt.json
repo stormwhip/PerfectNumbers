@@ -1,0 +1,33 @@
+{
+  "scope": [
+    18,
+    10,
+    139865333555215418414870895127016861,
+    2
+  ],
+  "owner": "1788486054214056731745509051356189",
+  "remaining": [],
+  "cold_stages": [
+    {
+      "receipt": "H10SquareReceipt.json",
+      "sha256": "5cf095371eafa916397c8b8322668a32cf7b9005254c13896dc5fe421c8c27f1"
+    },
+    {
+      "receipt": "H10TripleReceipt.json",
+      "sha256": "d223eee2bfd66a03243a1ca82e820d24c91e2afd928605bf939da7e4a9367919"
+    },
+    {
+      "receipt": "H10SquareEven4Receipt.json",
+      "sha256": "8622376c28f2e581513c63635b0bba609ee900a0cfdcb28f25d8e74ac06ecce0"
+    },
+    {
+      "receipt": "H10SquareEven6Receipt.json",
+      "sha256": "1a031a1d405c6df64a57ca5da5d17f0ede32a353f67e76f95da339592ecff3ea"
+    },
+    {
+      "receipt": "H10SquareTwelveReceipt.json",
+      "sha256": "1d92ea0fe9d1ceed52ae8cf1f2d70e9833695932a32d15f46f27fa90aaaf3ead"
+    }
+  ],
+  "closed": true
+}

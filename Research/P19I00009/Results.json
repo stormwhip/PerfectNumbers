@@ -3,7 +3,7 @@
   "continuation_proofs": {
     "h1": {
       "initial": 236,
-      "remaining": 7
+      "remaining": 5
     }
   },
   "full_keys_closed": 0,
@@ -22,7 +22,15 @@
   "shard": "P19_I00009",
   "shards_closed": 0,
   "status": "OPEN",
+  "whole_h6_triple_proofs": {
+    "2,719850697,8": "Continuation/A/OriginalX8Closure.py"
+  },
   "whole_h6_triples_closed": [
+    [
+      2,
+      719850697,
+      8
+    ],
     [
       2,
       719850697,
@@ -72,11 +80,23 @@
   "whole_seconds_closed": [
     [
       12,
+      44
+    ],
+    [
+      12,
       50
     ],
     [
       12,
       54
+    ],
+    [
+      12,
+      58
+    ],
+    [
+      12,
+      60
     ],
     [
       12,
@@ -120,7 +140,10 @@
     ]
   ],
   "whole_seconds_proofs": {
+    "12,44": "Continuation/F/Close44.py",
     "12,54": "Continuation/F/Close54.py",
+    "12,58": "Continuation/B/Close58.py",
+    "12,60": "Continuation/B/Close60.py",
     "18,14": "Continuation/C/H14Whole.py",
     "18,18": "Continuation/C/H18Whole.py",
     "18,20": "Continuation/C/H20Whole.py",
