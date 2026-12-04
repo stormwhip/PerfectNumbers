@@ -1,0 +1,27 @@
+{
+  "scope": [
+    18,
+    10,
+    139865333555215418414870895127016861,
+    4,
+    7464881,
+    4
+  ],
+  "owner": 398330107402561091,
+  "remaining": [],
+  "cold_stages": [
+    {
+      "receipt": "H10FourTertiary4Receipt.json",
+      "sha256": "04d8ad8d8b8e6dbc4957102e6ecc5c8e5539c492c06f5878becd3502e0fb44f2"
+    },
+    {
+      "receipt": "H10FourThirdSixReceipt.json",
+      "sha256": "77a3dd1e30381bce5ce3b686799fea8aa1e4019eefb7575e1623bbfa17b27dcc"
+    },
+    {
+      "receipt": "H10FourThird14Receipt.json",
+      "sha256": "7859e8eb18bf2cca748d65a4f39a63932b20c9463be6c0b662ff92757daa3b62"
+    }
+  ],
+  "closed": true
+}

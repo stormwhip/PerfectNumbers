@@ -1,0 +1,264 @@
+{
+  "scope": [
+    18,
+    10,
+    139865333555215418414870895127016861,
+    4,
+    7464881,
+    6
+  ],
+  "output_factors": [
+    29,
+    211,
+    18803,
+    166237,
+    689962631,
+    13112229136023415553
+  ],
+  "two_target": {
+    "scope": [
+      18,
+      10,
+      139865333555215418414870895127016861,
+      4,
+      7464881,
+      6
+    ],
+    "rows": [
+      [
+        19,
+        30
+      ],
+      [
+        243270318891483838103593381595151809701,
+        18
+      ],
+      [
+        42409,
+        10
+      ],
+      [
+        139865333555215418414870895127016861,
+        4
+      ],
+      [
+        7464881,
+        6
+      ]
+    ],
+    "closed": false,
+    "floors": {
+      "other": 2436,
+      "interior": 2116,
+      "exterior_unnamed": 2110,
+      "exterior_named": 2455
+    },
+    "strict_roles": [
+      "exterior_named",
+      "other"
+    ],
+    "coordinates": {
+      "interior": 74,
+      "exterior_unnamed": 120,
+      "exterior_named": 0
+    },
+    "owners": {
+      "5": [
+        1,
+        409
+      ],
+      "29": [
+        1,
+        195
+      ],
+      "41": [
+        1,
+        177
+      ],
+      "89": [
+        1,
+        147
+      ],
+      "211": [
+        1,
+        123
+      ],
+      "18803": [
+        1,
+        67
+      ],
+      "166237": [
+        1,
+        55
+      ],
+      "689962631": [
+        1,
+        32
+      ],
+      "1511786519": [
+        1,
+        31
+      ],
+      "13112229136023415553": [
+        1,
+        15
+      ]
+    },
+    "anonymous_block_floors": [
+      685,
+      131
+    ],
+    "anonymous_parity": [
+      10001,
+      10001
+    ]
+  },
+  "linear": {
+    "scope": [
+      18,
+      10,
+      139865333555215418414870895127016861,
+      4,
+      7464881,
+      6
+    ],
+    "targets": [
+      243270318891483838103593381595151809701,
+      42409,
+      139865333555215418414870895127016861
+    ],
+    "raw_floor": 2666,
+    "support": {
+      "absent_bases": [],
+      "minima": [
+        [
+          5,
+          1
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          41,
+          1
+        ],
+        [
+          89,
+          1
+        ],
+        [
+          211,
+          2
+        ],
+        [
+          18803,
+          2
+        ],
+        [
+          166237,
+          1
+        ],
+        [
+          689962631,
+          2
+        ],
+        [
+          1511786519,
+          2
+        ],
+        [
+          13112229136023415553,
+          1
+        ]
+      ],
+      "steps": [],
+      "abundant": false
+    },
+    "interior": [
+      {
+        "index": 19,
+        "interior_boxes": 0
+      },
+      {
+        "index": 5,
+        "interior_boxes": 0
+      }
+    ],
+    "exterior": [
+      {
+        "source": 0,
+        "coordinates": 0,
+        "paths": 0
+      },
+      {
+        "source": 1,
+        "coordinates": 278,
+        "paths": 10130
+      },
+      {
+        "source": 2,
+        "coordinates": 0,
+        "paths": 0
+      }
+    ],
+    "closed_interior": true,
+    "closed_exterior": false
+  },
+  "carrier": {
+    "scope": [
+      18,
+      10,
+      139865333555215418414870895127016861,
+      4,
+      7464881,
+      6
+    ],
+    "targets": [
+      243270318891483838103593381595151809701,
+      42409,
+      139865333555215418414870895127016861
+    ],
+    "role": "exterior_unnamed_linear_euler",
+    "cap": 2000000,
+    "sources": [
+      {
+        "source": 0,
+        "coordinates": 0,
+        "paths": 0,
+        "closed": true
+      },
+      {
+        "source": 1,
+        "coordinates": 278,
+        "paths": 10130,
+        "scan": {
+          "index": 19,
+          "coordinates": 278,
+          "shapes": 4999,
+          "order_eliminated": 29,
+          "classes": 11500106,
+          "work": 391148,
+          "guarded": 0,
+          "hit_guard": 0,
+          "oversize": 0,
+          "divisors": 0,
+          "divisions": 116,
+          "lift_zeros": 72,
+          "eligible": 76,
+          "rough": 100001,
+          "closed": true
+        },
+        "closed": true
+      },
+      {
+        "source": 2,
+        "coordinates": 0,
+        "paths": 0,
+        "closed": true
+      }
+    ],
+    "closed_exterior": true
+  },
+  "closed": true
+}

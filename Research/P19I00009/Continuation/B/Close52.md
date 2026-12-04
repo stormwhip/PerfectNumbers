@@ -1,0 +1,9 @@
+# Whole second cell `(f,h)=(12,52)`
+
+For seed `19^30·T^12·130027^52` and bound `N ≤ 10^2400`, the [final binder](Close52.py) checks the joint-price and exact-divisor arguments on the final remaining path after the 13 staged commands listed in its receipt. Earlier primary branch details are in [H52Now](H52Now.md). Traverse the staged commands in order and then run the binder under `python -I -S -B -X int_max_str_digits=0`. No stage treats a timeout, assertion guard, or nonempty role as an exclusion.
+
+The early and middle [secondary cover](Part52High.py) uses `153717609251`, a verified divisor of `Φ53(130027)`, as the compulsory axis on primary height 10, and the usual `40043070799` on primary height 2. Successive replays reduce the latter to two secondary heights 2 and 8, then to 2 only. The hardest fixed Euler branch in the [tertiary cover](Part52Tertiary.py) is excluded by six live receiver valuations and an exact rational mass floor (2417 decimal exponent). The [two side branches](Close52Last.py) use the independently checked factors also appearing under h58/h60, but recalculate every live deficit and compatible spectrum at h52.
+
+The final path is on `P=854308671269`, `Q=40043070799`, `R=3531409562053`, `W=45680782032831108670831`, and `U=1783745703410531807773`, all at height 2. For `V=19367587416434482156091707` the exact remaining spectrum is `[2,4,6,8,10,12]`; five branches exceed abundancy 2, and height 10 leaves zero carrier pairs and no other Euler role. The preceding fourth height 6 independently closes all roles with the W receiver, verified additional divisor `99961`, and 5182 CRT checks on the first block. All primality certificates can be checked offline, with no discovery runtime dependency.
+
+The scope is exactly `(12,52)`; there is no implication for other f12 cells beyond their own verified checkers.

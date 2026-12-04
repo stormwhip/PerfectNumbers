@@ -1,0 +1,69 @@
+{
+  "scope": [
+    18,
+    12
+  ],
+  "owner": "61098401334555443",
+  "axis": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26
+  ],
+  "tail": 54,
+  "exact_heights_excluded": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26
+  ],
+  "cold_stages": [
+    {
+      "receipt": "H1012SmallReceipt.json",
+      "sha256": "396e4811c7449dda75d01a7308f897a4d296074172ad8ac286f0253d5794d3a8"
+    },
+    {
+      "receipt": "H1012ExtraReceipt.json",
+      "sha256": "37bf5d7978fd8ffdb50413f821bf9635a712a62cf39500f68f0b0791c30f8497"
+    },
+    {
+      "receipt": "H12HighReceipt.json",
+      "sha256": "053fc16a0491e3f2d90dab29be71fc60fc2f4e4d33a3ff9d0352de95e7ee1c7c"
+    },
+    {
+      "receipt": "H12SquareWholeReceipt.json",
+      "sha256": "434cbd608bf464bbe2dd78650107364cbf5f8b57801512892879fcea5b93b859"
+    },
+    {
+      "receipt": "H12FourWholeReceipt.json",
+      "sha256": "b577466ecf28849ef4457a791e7ea316cca4e6076a78eb0b2fd9c57253f05f08"
+    },
+    {
+      "receipt": "H12SixWholeReceipt.json",
+      "sha256": "7bae307ce93ef36946d7318769a14027718442e532ef76a2feaa3813fb4df0ff"
+    },
+    {
+      "receipt": "H12EightReceipt.json",
+      "sha256": "46c8e381697ed65f3e5b0546fda82aadd1e90c9adba08d2a8668f5e7e646b8c6"
+    }
+  ],
+  "closed": true
+}

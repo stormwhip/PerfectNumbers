@@ -31,8 +31,10 @@ def scan(targets,k,Z,U,paths,work_cap,per_class=64,details=False):
             lo=max(rough,T.root(2*q*H//3,e)+1)
             hi=T.root(cap,e)
             if lo<=hi:
+                # If c<e, at least one prime power remains outside Z, so a
+                # zero residual cap makes that valuation split impossible.
                 hi=min(hi,max((min(T.root(Z,c),T.root(cap//Z,e-c)) if c<e else T.root(Z,c)
-                               for c in range(1,e+1) if lo**c<=Z),default=0))
+                               for c in range(1,e+1) if lo**c<=Z and (c==e or cap>=Z)),default=0))
             return lo,hi
         for e in range(2,(U//q0).bit_length()+1,2):
             if rough**e>U//q0:break

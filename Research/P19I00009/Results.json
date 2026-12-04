@@ -88,6 +88,10 @@
     ],
     [
       12,
+      52
+    ],
+    [
+      12,
       54
     ],
     [
@@ -109,6 +113,14 @@
     [
       18,
       8
+    ],
+    [
+      18,
+      10
+    ],
+    [
+      18,
+      12
     ],
     [
       18,
@@ -141,9 +153,12 @@
   ],
   "whole_seconds_proofs": {
     "12,44": "Continuation/F/Close44.py",
+    "12,52": "Continuation/B/Close52.py",
     "12,54": "Continuation/F/Close54.py",
     "12,58": "Continuation/B/Close58.py",
     "12,60": "Continuation/B/Close60.py",
+    "18,10": "Continuation/C/H10Whole.py",
+    "18,12": "Continuation/C/H12Whole.py",
     "18,14": "Continuation/C/H14Whole.py",
     "18,18": "Continuation/C/H18Whole.py",
     "18,20": "Continuation/C/H20Whole.py",
