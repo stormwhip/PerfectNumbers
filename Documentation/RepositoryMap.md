@@ -4,6 +4,10 @@
 
 [完整证明与命令](../Research/P19I00006/Closure.md) · [原始整除分片审计](../Research/P19I00006/Baseline.md) · [首赋值覆盖清单](../Research/P19I00006/Frontier.json) · [当前开放账本](../Research/P19I00006/OpenFrontier.json)。
 
+## PR #40 跨键方法审计
+
+[研究总报告与复验命令](../Research/OpenSourceSolverResearch/CrossKeyAOE/Readme.md) · [子支 47 证书](../Research/OpenSourceSolverResearch/CrossKeyAOE/Edge47/README.md) · [圆分原子](../Research/OpenSourceSolverResearch/CrossKeyAOE/Atoms/Readme.md) · [丰度守卫](../Research/OpenSourceSolverResearch/CrossKeyAOE/Guards/Readme.md)。该研究不改变完整键和分片计数。
+
 ## PR #38 求解器研究与条件证书
 
 [研究索引与复验入口](../Research/OpenSourceSolverResearch/Readme.md) · [(3,12):B 五个有序子支的证明](../Research/OpenSourceSolverResearch/Closure/Readme.md) · [ProofTreeV23 证明契约](../Research/OpenSourceSolverResearch/ProofTreeV23/Proof.md) · [测试对照](../Research/OpenSourceSolverResearch/ProofTreeV23/Benchmark.md)。该成果不改变完整键和分片计数。
