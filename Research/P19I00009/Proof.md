@@ -123,6 +123,8 @@ The continuation from the 46-cell historical complement now excludes **33** whol
 
 The [Euler and upper cuts](Continuation/RefineEulerAndUpper.py) exclude h10/P1/C2 in full, five more h40 heights, h8 height 36, f18/h2 heights 40 and 42 and f18/h4 heights 28 and 30. For h14 `(2,4)` the complete fourth-power output fixes a 100-digit prime whose spectrum is exactly `{2,4}`. Both children close. At that checkpoint only `(2,2)` survived in h14. The [last square proof](Continuation/F/H14LastSquare.py) now factors the full secondary square output as `3·31·L·M`, checks both primes and splits `v_M` over `{2,4,6}`. At `v_M=2` there are ten heights of `L`; only `v_L=1` needs a further axis. This fixes the Euler prime `L`, and the new prime `(L+1)/2` has even exponents 2 through 12. Its square forces one final prime with spectrum `{2,4,6}`. All three leaves terminate. Hence [the whole h14 cell](Continuation/CloseTwelveFourteen.py) is removed: the current complement has **12** second cells (`1/8/3`) and **4** original triples, six whole cells and two original triples fewer than `b554392f`. The [work list](RemainingObligations.json) gives exact return gaps and residual multiplier caps, not asserted contradictions, per remaining scope.
 
+In the actual fixed-Euler h1 branch, `v3=18,v5=16` is excluded by [exact weighted joint pricing](Continuation/Lead/H1EighteenSixteen.py) at cutoff 2401 and five-scale 1048576. The strict rational comparison gives floor 2421; the same four-point run gave floors 2295, 2360 and 2380 at `v5=6,10,12`, **not** exclusions. For `v3=6,12` the compulsory five axes each retain 177 heights, with first unaffordable exponents 1386 and 1382 respectively. The refinement changes no whole-cell flag.
+
 ## Offline verification
 
 ```sh

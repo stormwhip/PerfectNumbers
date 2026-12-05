@@ -307,6 +307,8 @@ def main():
     results,frontier=OriginalSecondCut.apply(results,frontier)
     import RefineFortyTwoEuler
     results,frontier=RefineFortyTwoEuler.apply(results,frontier)
+    import RefineFixedEuler
+    results,frontier=RefineFixedEuler.apply(results,frontier)
     # Reserve Research/*/OpenFrontier.json for the dashboard's global ledgers.
     for name,doc in [('Results.json',results),('LocalFrontier.json',frontier)]:
         dest=H/name
