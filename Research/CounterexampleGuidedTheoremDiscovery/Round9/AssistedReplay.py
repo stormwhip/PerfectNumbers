@@ -40,7 +40,7 @@ def run(packets, workers=1, *, round9=False):
         additions=list(pool.map(forest_packet,packets))
     if round9:
         additions.append(high_eighteen())
-        for name in ('AssistTwoResidualPacket','AssistTwoG12FullPacket','AssistTwoDeepPacket',
+        for name in ('AssistTwoResidualPacket','AssistTwoG12FullPacket','AssistTwoG2Packet','AssistTwoDeepPacket',
                      'AssistTwoDeepSupplementPacket'):
             r=invoke(HERE/'AssistTwoReplay.py',HERE/(name+'.json'))
             if r['key']!=[7,24] or r['first']!=2:
