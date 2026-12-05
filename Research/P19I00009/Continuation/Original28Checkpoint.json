@@ -1,0 +1,52 @@
+{
+  "closed": [
+    2,
+    719850697,
+    28
+  ],
+  "key": [
+    19,
+    30
+  ],
+  "proof": "Continuation/A/R6Original28.py",
+  "remaining_cells": {
+    "12": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      30,
+      40,
+      42
+    ],
+    "18": [
+      1,
+      2,
+      4
+    ],
+    "2": [
+      6
+    ]
+  },
+  "remaining_original_triples": [
+    [
+      2,
+      719850697,
+      2
+    ],
+    [
+      2,
+      719850697,
+      4
+    ],
+    [
+      22,
+      47,
+      2
+    ]
+  ],
+  "shard": "P19_I00009",
+  "source": "833c425dfa1691c4cd1d1feb01ad6a01c9b0c41a",
+  "status": "OPEN"
+}
