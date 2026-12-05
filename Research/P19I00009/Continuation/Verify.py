@@ -311,6 +311,8 @@ def main():
     results,frontier=RefineFixedEuler.apply(results,frontier)
     import BindH42Lower
     results,frontier=BindH42Lower.apply(results,frontier)
+    import BindH42Six
+    results,frontier=BindH42Six.apply(results,frontier)
     # Reserve Research/*/OpenFrontier.json for the dashboard's global ledgers.
     for name,doc in [('Results.json',results),('LocalFrontier.json',frontier)]:
         dest=H/name

@@ -530,6 +530,7 @@
       "closed": [
         4,
         5,
+        6,
         8,
         9,
         12,
@@ -560,7 +561,6 @@
       "open": [
         1,
         2,
-        6,
         10
       ],
       "owner": "2879327920921",
@@ -662,31 +662,6 @@
           "Continuation/F/H42EulerResidual.py"
         ]
       },
-      "owner=6": {
-        "closed": [
-          14,
-          16,
-          17,
-          18
-        ],
-        "open": [
-          1,
-          2,
-          4,
-          5,
-          6,
-          8,
-          9,
-          10,
-          12,
-          13
-        ],
-        "owner": "4376491007939676632967409",
-        "proofs": [
-          "Continuation/F/H42OrdinaryResidual.py"
-        ],
-        "tail": 37
-      },
       "proofs": [
         "Continuation/F/H42.py",
         "Continuation/F/H42LowCheck.py",
@@ -695,7 +670,8 @@
         "Continuation/F/H42Nine.py",
         "Continuation/F/H42Twelve.py",
         "Continuation/F/H42OrdinaryResidual.py",
-        "Continuation/F/H42OrdinaryResidual.py"
+        "Continuation/F/H42OrdinaryResidual.py",
+        "Continuation/F/H42OrdSixFinal.py"
       ],
       "tail": 83
     },

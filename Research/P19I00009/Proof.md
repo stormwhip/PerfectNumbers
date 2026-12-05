@@ -125,6 +125,8 @@ The [Euler and upper cuts](Continuation/RefineEulerAndUpper.py) exclude h10/P1/C
 
 In the actual fixed-Euler h1 branch, `v3=18,v5=16` is excluded by [exact weighted joint pricing](Continuation/Lead/H1EighteenSixteen.py) at cutoff 2401 and five-scale 1048576. The strict rational comparison gives floor 2421; the same four-point run gave floors 2295, 2360 and 2380 at `v5=6,10,12`, **not** exclusions. For `v3=6,12` the compulsory five axes each retain 177 heights, with first unaffordable exponents 1386 and 1382 respectively. The refinement changes no whole-cell flag.
 
+For h42, the [fixed Euler reduction](Continuation/RefineFortyTwoEuler.py) and [two lower axes](Continuation/BindH42Lower.py) retain only the secondary square under primary exponent one. Under that square, `v1438808966941` can still be `2,6,8,10`; at 2 a further compulsory prime `460052227060369` has remaining heights `2,4,6`. The ordinary primary exponents 8 and 16 are excluded, and the [complete primary-six proof](Continuation/BindH42Six.py) checks its ten residual children as well. Thus h42 primary heights `1,2,10` remain; this is not a whole-cell exclusion. In original h6, [the second cut](Continuation/OriginalSecondCut.py) leaves 40 first-axis heights on x2, 29 joint pairs on x4, 21 first-axis heights on x28 and 19 on anchor22. The independent anchor22 interior constraint is retained separately.
+
 ## Offline verification
 
 ```sh
