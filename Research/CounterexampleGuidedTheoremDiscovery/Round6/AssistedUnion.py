@@ -10,7 +10,7 @@ sys.path.insert(0,str(R4))
 from JoinSeven import arithmetic_receipt, coverage, frozen_round4_packets, invoke, low_receipts
 
 
-def replay():
+def evidence():
     historical = invoke(R3/'VerifySevenUnion.py')
     paths = [*frozen_round4_packets(),
              *(R5/(n+'.json') for n in ('F46Upper','F46Lower','F22Packet','FocusedF18','FocusedF30','NestedF18','NestedF30')),
@@ -33,6 +33,15 @@ def replay():
         raise ValueError('wrong f2 replay scope')
     results.append(arithmetic_receipt(2,low2['pivot'],low2['original_domain'],low2['bare_tail'],
                     sorted(low2['inherited_closed']+low2['new_closed']),low2['remaining'],'LowTwo:2'))
+    return historical, results
+
+
+def replay():
+    historical, results = evidence()
+    return compose_assisted(historical, results)
+
+
+def compose_assisted(historical, results):
     fibres=coverage(results)
     if not fibres.keys() <= set(historical['remaining']):
         raise ValueError('overlap with historical whole-fibre baseline')

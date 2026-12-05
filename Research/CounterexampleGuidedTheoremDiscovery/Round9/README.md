@@ -1,0 +1,14 @@
+# 第九轮：先完成协作整键证明
+
+本轮先攻击 `(7,24)` 的四个[协作余首](../Round6/README.md) `2,18,22,36`，暂不以自主搜索覆盖作为进度门槛。新增严格证书须重建实际精确子域并通过两个整数下界实现，随后用[独立合成器](AssistedReplay.py)与旧证书拼接。合成器只接纳已冷验的指定首值；整键验收须使用 `--require-key`，缺任何一条活路径即拒绝。
+
+```powershell
+$d = 'Research/CounterexampleGuidedTheoremDiscovery/Round9'
+python -I -S -B "$d/AssistedReplay.py" --round9
+```
+
+- [f36](AssistThirtySix.md) 已完成整个首纤维：全部 46 个相容二级高度及从 130 起的严格尾均冷验。累计协作 **40/43**。
+- [f18](AssistEighteen.md) 新闭 `g=2,4,22`，余 `6,10,12,16`。
+- [f2](AssistTwo.md) 新闭整个 `g=4`，余 `1,2,12,16,18,28`。
+
+本轮子智能体与人员协作得到的包不进入自主入口。[冻结自主试跑](../Round8/FrozenPilot/RunReceipt.json)和之后的程序成果维持单独的覆盖口径。即便完成 `(7,24)`，分片 `P7_I00002` 还需其另一个规范键 `(7,4)`。

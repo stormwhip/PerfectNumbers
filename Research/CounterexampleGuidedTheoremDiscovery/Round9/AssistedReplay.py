@@ -1,0 +1,44 @@
+"""Cold compose Round 9 assisted packets; never part of the autonomous run input."""
+import argparse
+import json
+from pathlib import Path
+import sys
+
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE.parent/'Round6'))
+from AssistedUnion import compose_assisted, evidence, invoke
+
+SCOPES={2,18,22,36}
+
+
+def forest_packet(path):
+    receipt=invoke(HERE.parent/'Round7'/'AutoAbsence.py',path.resolve())
+    if receipt['key']!=[7,24] or receipt['first'] not in SCOPES:
+        raise ValueError('unexpected assisted scope')
+    return receipt
+
+
+def frozen_packets():
+    return [HERE.parent/'Round6'/'F36Upper.json',
+            *(HERE/(n+'.json') for n in ('AssistTwoStandard','AssistEighteenMaskPacket',
+              'AssistEighteenTwoPacket','AssistEighteenNearPacket','AssistThirtySixDirect',
+              'AssistThirtySixLower','AssistThirtySixFinal'))]
+
+
+def run(packets):
+    baseline, proofs=evidence()
+    additions=[forest_packet(path) for path in packets]
+    result=compose_assisted(baseline,[*proofs,*additions])
+    return {**result,'new_packets':[{k:r[k] for k in ('first','sha256','new_complete')} for r in additions]}
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('packet',nargs='*',type=Path)
+    p.add_argument('--require-key',action='store_true')
+    p.add_argument('--round9',action='store_true',help='include frozen Round 9 assisted packets')
+    a=p.parse_args()
+    result=run([*(frozen_packets() if a.round9 else []),*a.packet])
+    if a.require_key and not result['canonical_key_proved']:
+        raise SystemExit(f"canonical key still open at {result['remaining']}")
+    print(json.dumps(result,indent=2))
