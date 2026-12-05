@@ -249,7 +249,10 @@ def main() -> int:
             if idx == len(segments) - 1 and rel in unified_evening_legacy:
                 continue
             # Mainline PR #36 uses this Git control file to preserve certificate bytes.
-            if segment == '.gitattributes' and rel == 'Research/P19I00009/A/.gitattributes':
+            if segment == '.gitattributes' and rel in {
+                'Research/P19I00009/A/.gitattributes',
+                'Research/CounterexampleGuidedTheoremDiscovery/.gitattributes',
+            }:
                 continue
             if segment.startswith("."):
                 failures.append(f"noncanonical dot path: {rel}")
