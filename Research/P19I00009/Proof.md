@@ -117,7 +117,9 @@ The [f12/h16 binder](Continuation/CloseTwelveSixteen.py) checks exactly the thre
 
 The [six-cell refinement](Continuation/RefineLocalCells.py) leaves only the two prefixes `(2,2)` and `(2,4)` in h14, and six of the nine previously live prefixes in h30. The h30 proof reprices the h26 sextic output under the actual h30 parent, rather than importing an h26 size bound. Four fresh primary axes at h2, h4, h6 and h40 have respectively 25, 17, 25 and 15 excluded heights, with 20, 16, 19 and 17 heights retained. [ReplayLocalDelta](Continuation/ReplayLocalDelta.py) can independently rebuild the post-`b554392f` changes starting from that commit's two JSON blobs.
 
-The continuation from the 46-cell historical complement now excludes **33** whole cells and **12** of its 17 original h6 triples. The [exact local frontier](LocalFrontier.json) retains **13** second cells (`1/9/3`) and **5** original triples. The official ledger is unchanged.
+The [original-triple refinements](Continuation/OriginalCuts.py) cut exact root heights in the x2 and x28 branches and at anchor 22, and joint heights (not marginal heights) in the x4 branch. For x6, [the first tree](Continuation/A/X6Residual.py) leaves six exact scopes. The [last axes](Continuation/A/X6LastAxes.py) discharge all six. Only the path with exponents `(2,1,6,2,2)` needs a further split: `σ(1057117668367171²)=3·61²·100107297749175417343629751`; its six legal exponents 2 through 12 terminate by abundance or fixed-Euler pricing. The [set difference](Continuation/CloseOriginalSix.py) removes precisely `(2,719850697,6)`.
+
+The continuation from the 46-cell historical complement now excludes **33** whole cells and **13** of its 17 original h6 triples. Relative to `b554392f` this excludes five whole cells and two original triples. The [exact local frontier](LocalFrontier.json) retains **13** second cells (`1/9/3`) and **4** original triples. The official ledger is unchanged.
 
 ## Offline verification
 
