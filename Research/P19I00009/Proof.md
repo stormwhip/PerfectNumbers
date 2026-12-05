@@ -113,7 +113,9 @@ The [original x20 proof](Continuation/A/H6ProductAxes.py) authenticates its exac
 
 The [f12/h18 binder](Continuation/CloseTwelveEighteen.py) covers its three primary heights `2,4,6`. At 2 the prior exact square leads to a five-height [forced axis](Continuation/F/H18Residual.py); its low square has two children. At 4 the next compulsory prime has only the square, and at 6 all seven even heights from 2 through 14 terminate. This exclusion is for `(12,18)`, not `(18,1)`.
 
-The continuation from the 46-cell historical complement now excludes **32** whole cells and **12** of its 17 original h6 triples. The [exact local frontier](LocalFrontier.json) retains **14** second cells (`1/10/3`) and **5** original triples. The official ledger is unchanged.
+The [f12/h16 binder](Continuation/CloseTwelveSixteen.py) checks exactly the three remaining prefixes `(2,1,2)`, `(2,2)` and `(4)`. Their [compulsory-owner spectra](Continuation/F/H16Residual.py) have 15, 3 and 13 heights. In the primary quartic the next owner `99689410174419041396553901` has three low children that require further splits: at heights 1, 2 and 4 there are respectively 11, 6 and 5 exact descendants. No assumption about the Euler location is inherited from a sibling.
+
+The continuation from the 46-cell historical complement now excludes **33** whole cells and **12** of its 17 original h6 triples. The [exact local frontier](LocalFrontier.json) retains **13** second cells (`1/9/3`) and **5** original triples. The official ledger is unchanged.
 
 ## Offline verification
 
