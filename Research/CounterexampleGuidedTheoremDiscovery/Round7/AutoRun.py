@@ -32,7 +32,7 @@ def freeze_sources():
         name = path.relative_to(root).as_posix()
         raw = path.read_bytes()
         # Python is explicitly LF in this subtree, allowing byte-identical input checks.
-        if raw != git('show', f'{commit}:{name}'):
+        if raw != git('-C', str(root), 'cat-file', 'blob', f'{commit}:{name}'):
             raise ValueError(f'autonomous input differs from committed source: {name}')
         sources[name] = sha256(raw).hexdigest()
     if git('status','--porcelain','--untracked-files=no'):
