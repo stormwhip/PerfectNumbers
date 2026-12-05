@@ -97,7 +97,9 @@ A [further binding](Continuation/CutAgain.py) closes [(12,24)](Continuation/B/Cl
 
 [Deepen](Continuation/Deepen.py) binds further scoped cuts in `(2,6)`, `(12,30)`, `(12,34)`, `(18,2)`, and `(18,4)`. [FinishPairs](Continuation/FinishPairs.py) closes `(12,34)` and `(12,48)`. The h34 proof uses the actual valuation 34, rechecking [37 square leaves](Continuation/B/H34SquareTwo.py) and [28 quartic leaves](Continuation/B/H34SquareFour.py) rather than importing h48's bounds. For h48, the [square cover](Continuation/D/H48Q2Whole.py) checks 51 leaves on six compulsory-owner axes; [the exponent-16 proof](Continuation/B/H48Q16.py) certifies its 156-digit compulsory prime and excludes its only admissible height.
 
-The continuation from the 46-cell historical complement now excludes **27** whole cells and **11** of its 17 original h6 triples. The [exact local frontier](LocalFrontier.json) retains **19** second cells (`1/15/3`) and **6** original triples. The official ledger is unchanged.
+The [(12,22) cover](Continuation/F/Close22.py) reconstructs the primary exponent spectrum `{2,4,6,8,10}`. After replaying the upper three cases, it covers the remaining two with six compulsory prime axes and 44 terminal branches. Every leaf is checked by a strict abundance bound, mandatory prime consistency, a joint size bound, or a complete carrier check. The [continuation step](Continuation/CloseTwentyTwo.py) matches the whole-cell proof to the existing frontier before removing the cell.
+
+The continuation from the 46-cell historical complement now excludes **28** whole cells and **11** of its 17 original h6 triples. The [exact local frontier](LocalFrontier.json) retains **18** second cells (`1/14/3`) and **6** original triples. The official ledger is unchanged.
 
 ## Offline verification
 

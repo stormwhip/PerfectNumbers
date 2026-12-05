@@ -251,6 +251,7 @@ def main():
     args=p.parse_args()
     sys.path.insert(0,str(HERE))
     import Increment,Next,Scoped,Tightened,Latest,Advance,Expand,Refinements,Progress,MidClosures,FurtherClosures,FinalNarrow,NarrowAgain,SealNext,CutAgain,FollowOn,ThinAgain,ResidualCuts,CloseMore,ScopeCuts,FinishSix,RefineLater,Deepen,FinishPairs
+    import CloseTwentyTwo
     results,frontier=replay(args.cold_archive,args.workers)
     results,frontier=Increment.apply(results,frontier,Increment.run_bundles(args.workers))
     results,frontier=Next.apply(results,frontier,Next.run_bundles(args.workers))
@@ -276,6 +277,7 @@ def main():
     results,frontier=RefineLater.apply(results,frontier,RefineLater.run_bundles(args.workers))
     results,frontier=Deepen.apply(results,frontier,Deepen.run_bundles(args.workers))
     results,frontier=FinishPairs.apply(results,frontier,FinishPairs.run_bundles(args.workers))
+    results,frontier=CloseTwentyTwo.apply(results,frontier,CloseTwentyTwo.replay())
     # Reserve Research/*/OpenFrontier.json for the dashboard's global ledgers.
     for name,doc in [('Results.json',results),('LocalFrontier.json',frontier)]:
         dest=H/name

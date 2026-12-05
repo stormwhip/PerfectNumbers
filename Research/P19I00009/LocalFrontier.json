@@ -259,20 +259,6 @@
       },
       "proof": "Continuation/F/H18Upper.py"
     },
-    "12,22": {
-      "closed": [
-        6,
-        8,
-        10
-      ],
-      "coordinate": "forced_owner_exponent",
-      "open": [
-        2,
-        4
-      ],
-      "owner": "110158916652117209868467446200133793907548242713832445239",
-      "proof": "Continuation/F/H22Upper.py"
-    },
     "12,26": {
       "closed": [
         1,
@@ -2023,7 +2009,6 @@
       14,
       16,
       18,
-      22,
       26,
       28,
       30,
