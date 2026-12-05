@@ -303,6 +303,8 @@ def main():
     results,frontier=RefineEulerAndUpper.apply(results,frontier)
     import CloseTwelveFourteen
     results,frontier=CloseTwelveFourteen.apply(results,frontier)
+    import OriginalSecondCut
+    results,frontier=OriginalSecondCut.apply(results,frontier)
     # Reserve Research/*/OpenFrontier.json for the dashboard's global ledgers.
     for name,doc in [('Results.json',results),('LocalFrontier.json',frontier)]:
         dest=H/name

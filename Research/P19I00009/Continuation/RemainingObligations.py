@@ -37,6 +37,9 @@ def paths(f):
                             if g==10:
                                 extra=u['axes'][str(p1)]['owner=10']
                                 for e in extra['open']:yield row+[int(extra['owner']),e]
+                            elif g==12 and str(t) in j.get('twelve_subaxes',{}):
+                                extra=j['twelve_subaxes'][str(t)]
+                                for e in extra['spectrum']:yield row+[int(extra['owner']),e]
                             else:yield row
                     elif 'live_scopes' in v:yield from v['live_scopes']
                     else:
