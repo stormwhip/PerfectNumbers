@@ -1,0 +1,157 @@
+{
+  "closed": [
+    1,
+    4,
+    5,
+    6,
+    8,
+    9,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    20,
+    21,
+    22,
+    24,
+    25,
+    26,
+    28,
+    29,
+    30,
+    32,
+    33,
+    34,
+    36,
+    37,
+    38,
+    40,
+    41
+  ],
+  "coordinate": "forced_owner_exponent",
+  "open": [
+    2,
+    10
+  ],
+  "owner": "2879327920921",
+  "owner=10": {
+    "closed": [
+      17,
+      18,
+      20,
+      21,
+      22,
+      24,
+      25,
+      26,
+      28,
+      29,
+      30,
+      32,
+      33
+    ],
+    "open": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      16
+    ],
+    "owner": "854308671269",
+    "proofs": [
+      "Continuation/F/H42TenUpper.py"
+    ],
+    "tail": 67
+  },
+  "owner=2": {
+    "closed": [
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30,
+      32,
+      34,
+      36
+    ],
+    "open": [
+      2
+    ],
+    "owner": "58777774029199",
+    "owner=2": {
+      "closed": [
+        4,
+        17,
+        18,
+        20,
+        21,
+        22,
+        24,
+        25,
+        26,
+        28,
+        29,
+        30,
+        32,
+        33,
+        34,
+        36
+      ],
+      "open": [
+        1,
+        2,
+        5,
+        6,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        16
+      ],
+      "owner": "11514856938241",
+      "proofs": [
+        "Continuation/F/H42DoubleTails.py"
+      ],
+      "tail": 73
+    },
+    "proofs": [
+      "Continuation/F/H42SquareUpper.py",
+      "Continuation/F/H42SquareSix.py",
+      "Continuation/F/H42SquareMiddle.py"
+    ],
+    "tail": 73
+  },
+  "proofs": [
+    "Continuation/F/H42.py",
+    "Continuation/F/H42LowCheck.py",
+    "Continuation/F/H42Four.py",
+    "Continuation/F/H42FiveCheck.py",
+    "Continuation/F/H42Nine.py",
+    "Continuation/F/H42Twelve.py",
+    "Continuation/F/H42OrdinaryResidual.py",
+    "Continuation/F/H42OrdinaryResidual.py",
+    "Continuation/F/H42OrdSixFinal.py",
+    "Continuation/BindH42Returns.py"
+  ],
+  "tail": 83
+}
