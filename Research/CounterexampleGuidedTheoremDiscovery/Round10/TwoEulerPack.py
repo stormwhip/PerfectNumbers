@@ -14,13 +14,18 @@ def main():
     inp=read(HERE/'TwoEulerScreen.json')
     assert inp['pivot']==Z and inp['domain']==list(map(int,ds)) and inp['tail']==tail
     cases={h:r['forest'] for h,r in inp['cases'].items() if r['strict_hint']}
-    nested='--nested' in sys.argv[1:]
+    delta='--delta' in sys.argv[1:]
+    nested=delta or '--nested' in sys.argv[1:]
     if nested:
         cases={}
+        prior=read(HERE/'TwoEulerNestedPacket.json')['cases']['1']['cases'] if delta else {}
         for path in sorted(HERE.glob('TwoEulerNestedH*.json')):
             h=path.stem.removeprefix('TwoEulerNestedH')
             n=read(path)
-            cases[h]={'pivot':n['pivot'],'cases':{k:r['forest'] for k,r in n['cases'].items() if r['strict_hint']}}
+            new={k:r['forest'] for k,r in n['cases'].items()
+                 if r['strict_hint'] and k not in prior.get(h,{}).get('cases',{})}
+            if new or h not in prior:
+                cases[h]={'pivot':n['pivot'],'cases':new}
     def labels(n):
         if 'pivot' in n:
             yield n['pivot']
@@ -35,8 +40,9 @@ def main():
             obj=read(fp)
             if isinstance(obj,dict) and isinstance(obj.get('ecpp'),dict):
                 book.update({k:v for k,v in obj['ecpp'].items() if int(k) in need})
-    base=HERE/'TwoEulerPacket.json'
-    if base.exists():book.update({k:v for k,v in read(base)['ecpp'].items() if int(k) in need})
+    for name in ('TwoEulerPacket','TwoEulerNestedPacket'):
+        base=HERE/(name+'.json')
+        if base.exists():book.update({k:v for k,v in read(base)['ecpp'].items() if int(k) in need})
     todo=sorted(need-set(map(int,book)))
     print('ECPP',len(todo),'of',len(need),'leaves',len(cases),flush=True)
     def certify(group):
@@ -46,7 +52,7 @@ def main():
         return {str(c[0][0]):c for c in got}
     with ThreadPoolExecutor(max_workers=3) as pool:
         for b in pool.map(certify,[todo[i:i+9] for i in range(0,len(todo),9)]):book.update(b)
-    stem='TwoEulerNested' if nested else 'TwoEuler'
+    stem='TwoEulerDelta' if delta else 'TwoEulerNested' if nested else 'TwoEuler'
     tmp=HERE/(stem+'Pending.json')
     store(tmp,{'key':[7,24],'first':2,'cases':{'1':{'pivot':Z,'cases':cases}},'ecpp':book})
     rec=verify(tmp)

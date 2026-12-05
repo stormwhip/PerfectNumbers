@@ -62,7 +62,8 @@ def replay(low,workers):
 def frozen_low():
     return [HERE/(name+'.json') for name in ('TwoSixteenPacket','TwoSixteenSupplementPacket',
             'TwoTwentyEightPacket','TwoTwentyEightMidPacket','TwoTwentyEightLastPacket',
-            'TwoEulerPacket','TwoEulerNestedPacket','TwoEulerMidPacket','TwoEighteenPacket')]
+            'TwoEulerPacket','TwoEulerNestedPacket','TwoEulerMidPacket','TwoEulerDeltaPacket',
+            'TwoEighteenPacket')]
 
 
 if __name__=='__main__':
