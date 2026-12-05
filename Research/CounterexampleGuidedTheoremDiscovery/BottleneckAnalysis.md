@@ -42,6 +42,6 @@
 
 ## 分析接口与试验纪律
 
-[分析器](Engine/bottlenecks.py)的 `analyze(rows: list[dict]) -> dict` 消费 frontier 规范行：`formal` 只读正式 `scope=key` 的片关联，`key_bottlenecks` 分开列每个作用域状态、来源、投影摘要、记录的供给义务和单键片影响；`rule_audits` 与 `rule_censuses` 分别保留有分母的测量和终结标签，去重且不跨作用域聚合。`not_excluded` 在守卫消融中仅表示没有**新增**排除，不等于测试树未闭。分析器不重放算术证书，不读写账本。此次诊断运行独立执行了 [47 子支常规冷验](../OpenSourceSolverResearch/CrossKeyAOE/Edge47/Replay.py)、[(31,268) 余坐标并集核对](../Dec04Frontier2400/PairedJoin.py)及[丰度守卫真树对照](../OpenSourceSolverResearch/CrossKeyAOE/Guards/Measure.py)；均与上述计数一致。x2 只按保存的收据重数叶标签，没有完成 handoff 的整包冷验。
+[分析器](Engine/Bottlenecks.py)的 `analyze(rows: list[dict]) -> dict` 消费 frontier 规范行：`formal` 只读正式 `scope=key` 的片关联，`key_bottlenecks` 分开列每个作用域状态、来源、投影摘要、记录的供给义务和单键片影响；`rule_audits` 与 `rule_censuses` 分别保留有分母的测量和终结标签，去重且不跨作用域聚合。`not_excluded` 在守卫消融中仅表示没有**新增**排除，不等于测试树未闭。分析器不重放算术证书，不读写账本。此次诊断运行独立执行了 [47 子支常规冷验](../OpenSourceSolverResearch/CrossKeyAOE/Edge47/Replay.py)、[(31,268) 余坐标并集核对](../Dec04Frontier2400/PairedJoin.py)及[丰度守卫真树对照](../OpenSourceSolverResearch/CrossKeyAOE/Guards/Measure.py)；均与上述计数一致。x2 只按保存的收据重数叶标签，没有完成 handoff 的整包冷验。
 
 后续比较必须锁定同一前缀、Euler 状态、禁素、有限阶与尾类的完整覆盖及精确余量；记录每个规则的已测试状态、拒绝状态和相对已验 stock 的**新增**拒绝，非覆盖或超时保存 OPEN。任何新运算只有在完整闭合一个精确键后，才可能按正式关联表更新分片。
