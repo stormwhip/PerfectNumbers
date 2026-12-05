@@ -4,7 +4,9 @@
 
 [ReturnThirtySix.py](ReturnThirtySix.py)以 `74567947633` 为已证强制轴，重新枚举 `f=36` 的 46 个相容二级高度及 130 起的裸尾。固定奇高度占用 Euler 槽后，大底 Q 的 35 份缺额须全部由普通行供给。沿用[精确回流下界](../Round4/LowSeven.md#exact-return-and-bounded-negative-result)重新计算，不用任何探索提示；在 13 个真实子域上严格超界。与[原森林](../Round4/CompulsoryF36.json)冷验去重后，新闭合 `5,9,13,21,25,33,37`，因此本轴从 10/46 到 **17/46**。其余 29 项未由这里的两个证书排除。
 
-同一脚本的 `--thirty` 复验 `f=30:g=14` 的丰度反证；强制项同时包含 3 和 5，与 `7^24` 并存超丰度界。保留式森林增长还严格证明 [f18:g8](FocusedF18.json) 和 [f30:g20、30、32](FocusedF30.json)。与旧覆盖拼接：f18 为 6/13，f30 为 10/19，均未关闭整首。
+同一脚本的 `--thirty` 复验 `f=30:g=14` 的丰度反证；强制项同时包含 3 和 5，与 `7^24` 并存超丰度界。保留式森林增长还严格证明 [f18:g8](FocusedF18.json) 和 [f30:g20、30、32](FocusedF30.json)。随后 [f30:g28](NestedF30.json) 的强制第三轴八个高度全部关闭；[f18:g4](NestedF18.json) 仍有两个第三高度未证。与旧覆盖拼接：f18 为 6/13，f30 为 11/19，均未关闭整首。
+
+[联合双目标回流](JointLow.md)在 36 个低首残项上比单目标最大值略强，但没有新关一个二级高度。小底固定后的 1103 个新三级排除是局部算术证据，不能计入整首。
 
 ```powershell
 python -I -S -B Research/CounterexampleGuidedTheoremDiscovery/Round5/ReturnThirtySix.py
