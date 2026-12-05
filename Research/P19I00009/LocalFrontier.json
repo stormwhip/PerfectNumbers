@@ -151,45 +151,6 @@
         "Continuation/F/H10EulerTwo.py"
       ]
     },
-    "12,14": {
-      "closed_paths": [
-        [
-          2,
-          1,
-          2
-        ],
-        [
-          6
-        ],
-        [
-          10
-        ],
-        [
-          2,
-          4
-        ]
-      ],
-      "coordinate": "forced_owner_path",
-      "open_paths": [
-        [
-          2,
-          2
-        ]
-      ],
-      "owners": [
-        "2451318891495866449392418008691",
-        "914037565935679220476531882878554843476259961876451957",
-        "237165948608116040601072102459407068883305646568877"
-      ],
-      "proofs": [
-        "Continuation/F/H14Partial.py",
-        "Continuation/F/H14EightCheck.py",
-        "Continuation/F/H14FixedCheck.py",
-        "Continuation/F/H14FixedFour.py",
-        "Continuation/F/H14Remaining.py",
-        "Continuation/F/H14FourTail.py"
-      ]
-    },
     "12,2": {
       "closed": [
         17,
@@ -2366,7 +2327,6 @@
       6,
       8,
       10,
-      14,
       30,
       40,
       42

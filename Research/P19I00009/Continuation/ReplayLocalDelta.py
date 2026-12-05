@@ -7,11 +7,11 @@ import subprocess,json,sys
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 import H28EulerCut,CloseTwentyEight,CloseTwentySix,CloseSixtySix,CloseOriginalTwenty,CloseTwelveEighteen,CloseTwelveSixteen,RefineLocalCells
-import OriginalCuts,CloseOriginalSix,RefineEulerAndUpper
+import OriginalCuts,CloseOriginalSix,RefineEulerAndUpper,CloseTwelveFourteen
 from Verify import json_shape
 
 BASE='b554392f5a849820cd2550aa994010d2b9e6fd72'
-STAGES=(H28EulerCut,CloseTwentyEight,CloseTwentySix,CloseSixtySix,CloseOriginalTwenty,CloseTwelveEighteen,CloseTwelveSixteen,RefineLocalCells,OriginalCuts,CloseOriginalSix,RefineEulerAndUpper)
+STAGES=(H28EulerCut,CloseTwentyEight,CloseTwentySix,CloseSixtySix,CloseOriginalTwenty,CloseTwelveEighteen,CloseTwelveSixteen,RefineLocalCells,OriginalCuts,CloseOriginalSix,RefineEulerAndUpper,CloseTwelveFourteen)
 
 
 def replay(expected_commit=None):

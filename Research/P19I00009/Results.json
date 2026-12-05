@@ -102,6 +102,10 @@
     ],
     [
       12,
+      14
+    ],
+    [
+      12,
       16
     ],
     [
@@ -231,6 +235,7 @@
   ],
   "whole_seconds_proofs": {
     "12,12": "Continuation/B/Close12.py",
+    "12,14": "Continuation/CloseTwelveFourteen.py",
     "12,16": "Continuation/CloseTwelveSixteen.py",
     "12,18": "Continuation/CloseTwelveEighteen.py",
     "12,22": "Continuation/CloseTwentyTwo.py",
