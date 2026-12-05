@@ -567,7 +567,10 @@
       "owner=1": {
         "closed": [
           4,
+          6,
           8,
+          10,
+          12,
           14,
           16,
           18,
@@ -591,16 +594,14 @@
         ],
         "coordinate": "forced_owner_exponent",
         "open": [
-          2,
-          6,
-          10,
-          12
+          2
         ],
         "owner": "3922790083",
         "proofs": [
           "Continuation/F/H42OneHigh.py",
           "Continuation/F/H42OneBind.py",
-          "Continuation/F/H42OneBind.py"
+          "Continuation/F/H42OneBind.py",
+          "Continuation/F/H42EulerResidual.py"
         ]
       },
       "proofs": [
