@@ -52,7 +52,7 @@ def replay(low,workers):
         r=invoke(HERE/'EighteenTwelveReplay.py',HERE/'EighteenTwelveCompletePacket.json')
         if r['key']!=[7,24] or r['first']!=18 or not r['g12_complete']:
             raise ValueError('incomplete f18 g12 receipt')
-        s=invoke(HERE/'EighteenSixReplay.py',HERE/'EighteenSixInitialPacket.json')
+        s=invoke(HERE/'EighteenSixReplay.py',HERE/'EighteenSixBoundedPacket.json')
         if s['key']!=[7,24] or s['first']!=18:
             raise ValueError('wrong f18 g6 forest receipt')
         rs.extend((future.result(),other.result(),r,s))
@@ -63,7 +63,8 @@ def frozen_low():
     return [HERE/(name+'.json') for name in ('TwoSixteenPacket','TwoSixteenSupplementPacket',
             'TwoTwentyEightPacket','TwoTwentyEightMidPacket','TwoTwentyEightLastPacket',
             'TwoEulerPacket','TwoEulerNestedPacket','TwoEulerMidPacket','TwoEulerDeltaPacket',
-            'TwoEighteenPacket')]
+            'TwoEighteenEndPacket',
+            *(f'TwoEulerExtraH{h}{s}Packet' for h in (28,40) for s in ('Screen','Extra','K4')))]
 
 
 if __name__=='__main__':
