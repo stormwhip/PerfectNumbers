@@ -52,7 +52,8 @@ def compose(scope, historical, known, candidates):
 def verify(paths):
     historical = invoke(STOCK/'Union.py')
     r66 = invoke(ROUND2/'Leverage7Replay.py', '--certificate', ROUND2/'Leverage7FullCertificate.json')
-    if r66['scope'] != [7, 24, 66] or r66['new_complete'] != [66]:
+    if (r66['scope'] != [7, 24, 66] or r66['whole_first_fibers'] != 1
+            or r66['remaining_third_exponents']):
         raise ValueError('wrong archived f66 checker output')
     verifier = ROUND2/'Batch7ScalingReplay.py'
     known = [{'key': [7, 24], 'new_complete': [66]}]
