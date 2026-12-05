@@ -1,0 +1,18 @@
+{
+  "key": [
+    7,
+    24
+  ],
+  "first": 32,
+  "sha256": "de62cf8ae5fb89bb05943c3df85d9850cc03f8124f8a4f8ec36e2c45d0aed4b9",
+  "proof": {
+    "floor": 2400,
+    "roots": 8,
+    "owners": 87
+  },
+  "new_complete": [
+    32
+  ],
+  "key_closed": false,
+  "shards_claimed": 0
+}

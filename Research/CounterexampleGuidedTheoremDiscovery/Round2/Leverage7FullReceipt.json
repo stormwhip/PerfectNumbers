@@ -1,0 +1,392 @@
+{
+  "scope": [
+    7,
+    24,
+    66
+  ],
+  "inherited_sha256": "8c0bc237a4f827193fb73f66752282d8883e78ff3471716f58d6fac366ab0fe9",
+  "final_pivot": 2801,
+  "final_tail": 48,
+  "final": {
+    "1": {
+      "floor": 2410,
+      "roots": 1,
+      "owners": 0
+    },
+    "2": {
+      "floor": 2417,
+      "roots": 1,
+      "owners": 0
+    },
+    "4": {
+      "floor": 2409,
+      "roots": 4,
+      "owners": 0
+    },
+    "6": {
+      "floor": 2405,
+      "roots": 4,
+      "owners": 0
+    },
+    "8": {
+      "floor": 2410,
+      "roots": 3,
+      "owners": 0
+    },
+    "9": {
+      "floor": 2404,
+      "roots": 2,
+      "owners": 0
+    },
+    "10": {
+      "floor": 2418,
+      "roots": 2,
+      "owners": 0
+    },
+    "12": {
+      "floor": 2426,
+      "roots": 2,
+      "owners": 0
+    },
+    "13": {
+      "floor": 2401,
+      "roots": 1,
+      "owners": 0
+    },
+    "14": {
+      "floor": 2409,
+      "roots": 1,
+      "owners": 0
+    },
+    "16": {
+      "floor": 2423,
+      "roots": 1,
+      "owners": 0
+    },
+    "18": {
+      "floor": 2437,
+      "roots": 1,
+      "owners": 0
+    },
+    "20": {
+      "floor": 2450,
+      "roots": 1,
+      "owners": 0
+    },
+    "21": {
+      "floor": 2416,
+      "roots": 1,
+      "owners": 0
+    },
+    "22": {
+      "floor": 2428,
+      "roots": 1,
+      "owners": 0
+    }
+  },
+  "direct": {
+    "2": {
+      "floor": 2402,
+      "roots": 4,
+      "owners": 3
+    },
+    "4": {
+      "floor": 2407,
+      "roots": 9,
+      "owners": 0
+    },
+    "12": {
+      "floor": 2404,
+      "roots": 2,
+      "owners": 0
+    },
+    "16": {
+      "floor": 2451,
+      "roots": 2,
+      "owners": 0
+    }
+  },
+  "fourth_domain": [
+    2,
+    4,
+    6,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    28,
+    30,
+    32
+  ],
+  "complete_third_exponents": [
+    2,
+    4,
+    6
+  ],
+  "remaining_third_exponents": [],
+  "whole_first_fibers": 1,
+  "whole_keys": 0,
+  "shards": 0,
+  "two": {
+    "pivot": 161233,
+    "tail": 90,
+    "leaves": {
+      "2": {
+        "floor": 2400,
+        "roots": 5,
+        "owners": 177
+      },
+      "4": {
+        "floor": 2404,
+        "roots": 4,
+        "owners": 110
+      },
+      "6": {
+        "floor": 2403,
+        "roots": 6,
+        "owners": 51
+      },
+      "8": {
+        "floor": 2400,
+        "roots": 7,
+        "owners": 32
+      },
+      "10": {
+        "floor": 2400,
+        "roots": 3,
+        "owners": 24
+      },
+      "12": {
+        "floor": 2400,
+        "roots": 4,
+        "owners": 13
+      },
+      "14": {
+        "floor": 2400,
+        "roots": 8,
+        "owners": 26
+      },
+      "16": {
+        "floor": 2401,
+        "roots": 6,
+        "owners": 3
+      },
+      "18": {
+        "floor": 2438,
+        "roots": 2,
+        "owners": 1
+      },
+      "20": {
+        "floor": 2402,
+        "roots": 8,
+        "owners": 8
+      },
+      "22": {
+        "floor": 2432,
+        "roots": 1,
+        "owners": 0
+      },
+      "24": {
+        "floor": 2401,
+        "roots": 4,
+        "owners": 14
+      },
+      "26": {
+        "floor": 2403,
+        "roots": 3,
+        "owners": 4
+      },
+      "28": {
+        "floor": 2404,
+        "roots": 5,
+        "owners": 24
+      },
+      "30": {
+        "floor": 2400,
+        "roots": 5,
+        "owners": 12
+      },
+      "32": {
+        "floor": 2400,
+        "roots": 1,
+        "owners": 0
+      },
+      "34": {
+        "floor": 2414,
+        "roots": 5,
+        "owners": 0
+      },
+      "36": {
+        "floor": 2401,
+        "roots": 3,
+        "owners": 19
+      },
+      "38": {
+        "floor": 2404,
+        "roots": 3,
+        "owners": 0
+      },
+      "40": {
+        "floor": 2400,
+        "roots": 1,
+        "owners": 0
+      },
+      "42": {
+        "floor": 2400,
+        "roots": 2,
+        "owners": 0
+      },
+      "44": {
+        "floor": 2406,
+        "roots": 1,
+        "owners": 0
+      }
+    }
+  },
+  "six": {
+    "pivot": 2801,
+    "tail": 83,
+    "leaves": {
+      "1": {
+        "floor": 2400,
+        "roots": 4,
+        "owners": 88
+      },
+      "2": {
+        "floor": 2400,
+        "roots": 5,
+        "owners": 158
+      },
+      "4": {
+        "floor": 2400,
+        "roots": 4,
+        "owners": 30
+      },
+      "6": {
+        "floor": 2400,
+        "roots": 5,
+        "owners": 37
+      },
+      "8": {
+        "floor": 2401,
+        "roots": 6,
+        "owners": 19
+      },
+      "9": {
+        "floor": 2400,
+        "roots": 7,
+        "owners": 8
+      },
+      "10": {
+        "floor": 2400,
+        "roots": 6,
+        "owners": 5
+      },
+      "12": {
+        "floor": 2404,
+        "roots": 4,
+        "owners": 4
+      },
+      "13": {
+        "floor": 2417,
+        "roots": 2,
+        "owners": 2
+      },
+      "14": {
+        "floor": 2400,
+        "roots": 6,
+        "owners": 9
+      },
+      "16": {
+        "floor": 2403,
+        "roots": 2,
+        "owners": 4
+      },
+      "18": {
+        "floor": 2401,
+        "roots": 7,
+        "owners": 0
+      },
+      "20": {
+        "floor": 2400,
+        "roots": 11,
+        "owners": 12
+      },
+      "21": {
+        "floor": 2409,
+        "roots": 5,
+        "owners": 0
+      },
+      "22": {
+        "floor": 2405,
+        "roots": 6,
+        "owners": 0
+      },
+      "24": {
+        "floor": 2404,
+        "roots": 3,
+        "owners": 7
+      },
+      "25": {
+        "floor": 2400,
+        "roots": 8,
+        "owners": 0
+      },
+      "26": {
+        "floor": 2402,
+        "roots": 4,
+        "owners": 5
+      },
+      "28": {
+        "floor": 2406,
+        "roots": 4,
+        "owners": 0
+      },
+      "30": {
+        "floor": 2408,
+        "roots": 1,
+        "owners": 0
+      },
+      "32": {
+        "floor": 2400,
+        "roots": 3,
+        "owners": 0
+      },
+      "33": {
+        "floor": 2402,
+        "roots": 4,
+        "owners": 0
+      },
+      "34": {
+        "floor": 2409,
+        "roots": 4,
+        "owners": 0
+      },
+      "36": {
+        "floor": 2416,
+        "roots": 1,
+        "owners": 0
+      },
+      "37": {
+        "floor": 2422,
+        "roots": 1,
+        "owners": 0
+      },
+      "38": {
+        "floor": 2404,
+        "roots": 2,
+        "owners": 0
+      },
+      "40": {
+        "floor": 2414,
+        "roots": 1,
+        "owners": 0
+      }
+    }
+  },
+  "ecpp_subjects": 54
+}
