@@ -1,0 +1,1714 @@
+{
+  "carrier": {
+    "applicable_open_ids": [
+      "19x30:obligation:18:1:3:0:5:10",
+      "19x30:obligation:18:1:3:0:5:12",
+      "19x30:obligation:18:1:3:0:5:14",
+      "19x30:obligation:18:1:3:0:5:16",
+      "19x30:obligation:18:1:3:0:5:18",
+      "19x30:obligation:18:1:3:0:5:2",
+      "19x30:obligation:18:1:3:0:5:22",
+      "19x30:obligation:18:1:3:0:5:4",
+      "19x30:obligation:18:1:3:0:5:6",
+      "19x30:obligation:18:1:3:0:5:8",
+      "19x30:obligation:18:1:3:12:5:10",
+      "19x30:obligation:18:1:3:12:5:100",
+      "19x30:obligation:18:1:3:12:5:102",
+      "19x30:obligation:18:1:3:12:5:106",
+      "19x30:obligation:18:1:3:12:5:108",
+      "19x30:obligation:18:1:3:12:5:112",
+      "19x30:obligation:18:1:3:12:5:118",
+      "19x30:obligation:18:1:3:12:5:12",
+      "19x30:obligation:18:1:3:12:5:120",
+      "19x30:obligation:18:1:3:12:5:126",
+      "19x30:obligation:18:1:3:12:5:130",
+      "19x30:obligation:18:1:3:12:5:132",
+      "19x30:obligation:18:1:3:12:5:136",
+      "19x30:obligation:18:1:3:12:5:138",
+      "19x30:obligation:18:1:3:12:5:142",
+      "19x30:obligation:18:1:3:12:5:148",
+      "19x30:obligation:18:1:3:12:5:150",
+      "19x30:obligation:18:1:3:12:5:156",
+      "19x30:obligation:18:1:3:12:5:16",
+      "19x30:obligation:18:1:3:12:5:160",
+      "19x30:obligation:18:1:3:12:5:162",
+      "19x30:obligation:18:1:3:12:5:166",
+      "19x30:obligation:18:1:3:12:5:168",
+      "19x30:obligation:18:1:3:12:5:172",
+      "19x30:obligation:18:1:3:12:5:178",
+      "19x30:obligation:18:1:3:12:5:18",
+      "19x30:obligation:18:1:3:12:5:180",
+      "19x30:obligation:18:1:3:12:5:186",
+      "19x30:obligation:18:1:3:12:5:190",
+      "19x30:obligation:18:1:3:12:5:192",
+      "19x30:obligation:18:1:3:12:5:196",
+      "19x30:obligation:18:1:3:12:5:198",
+      "19x30:obligation:18:1:3:12:5:208",
+      "19x30:obligation:18:1:3:12:5:210",
+      "19x30:obligation:18:1:3:12:5:216",
+      "19x30:obligation:18:1:3:12:5:22",
+      "19x30:obligation:18:1:3:12:5:220",
+      "19x30:obligation:18:1:3:12:5:222",
+      "19x30:obligation:18:1:3:12:5:226",
+      "19x30:obligation:18:1:3:12:5:228",
+      "19x30:obligation:18:1:3:12:5:232",
+      "19x30:obligation:18:1:3:12:5:238",
+      "19x30:obligation:18:1:3:12:5:240",
+      "19x30:obligation:18:1:3:12:5:246",
+      "19x30:obligation:18:1:3:12:5:250",
+      "19x30:obligation:18:1:3:12:5:252",
+      "19x30:obligation:18:1:3:12:5:256",
+      "19x30:obligation:18:1:3:12:5:258",
+      "19x30:obligation:18:1:3:12:5:262",
+      "19x30:obligation:18:1:3:12:5:268",
+      "19x30:obligation:18:1:3:12:5:270",
+      "19x30:obligation:18:1:3:12:5:276",
+      "19x30:obligation:18:1:3:12:5:280",
+      "19x30:obligation:18:1:3:12:5:282",
+      "19x30:obligation:18:1:3:12:5:286",
+      "19x30:obligation:18:1:3:12:5:288",
+      "19x30:obligation:18:1:3:12:5:292",
+      "19x30:obligation:18:1:3:12:5:298",
+      "19x30:obligation:18:1:3:12:5:30",
+      "19x30:obligation:18:1:3:12:5:300",
+      "19x30:obligation:18:1:3:12:5:306",
+      "19x30:obligation:18:1:3:12:5:310",
+      "19x30:obligation:18:1:3:12:5:312",
+      "19x30:obligation:18:1:3:12:5:316",
+      "19x30:obligation:18:1:3:12:5:322",
+      "19x30:obligation:18:1:3:12:5:328",
+      "19x30:obligation:18:1:3:12:5:330",
+      "19x30:obligation:18:1:3:12:5:336",
+      "19x30:obligation:18:1:3:12:5:340",
+      "19x30:obligation:18:1:3:12:5:342",
+      "19x30:obligation:18:1:3:12:5:346",
+      "19x30:obligation:18:1:3:12:5:348",
+      "19x30:obligation:18:1:3:12:5:352",
+      "19x30:obligation:18:1:3:12:5:358",
+      "19x30:obligation:18:1:3:12:5:36",
+      "19x30:obligation:18:1:3:12:5:360",
+      "19x30:obligation:18:1:3:12:5:366",
+      "19x30:obligation:18:1:3:12:5:370",
+      "19x30:obligation:18:1:3:12:5:372",
+      "19x30:obligation:18:1:3:12:5:378",
+      "19x30:obligation:18:1:3:12:5:382",
+      "19x30:obligation:18:1:3:12:5:388",
+      "19x30:obligation:18:1:3:12:5:390",
+      "19x30:obligation:18:1:3:12:5:396",
+      "19x30:obligation:18:1:3:12:5:40",
+      "19x30:obligation:18:1:3:12:5:400",
+      "19x30:obligation:18:1:3:12:5:402",
+      "19x30:obligation:18:1:3:12:5:406",
+      "19x30:obligation:18:1:3:12:5:408",
+      "19x30:obligation:18:1:3:12:5:412",
+      "19x30:obligation:18:1:3:12:5:418",
+      "19x30:obligation:18:1:3:12:5:42",
+      "19x30:obligation:18:1:3:12:5:420",
+      "19x30:obligation:18:1:3:12:5:426",
+      "19x30:obligation:18:1:3:12:5:430",
+      "19x30:obligation:18:1:3:12:5:432",
+      "19x30:obligation:18:1:3:12:5:436",
+      "19x30:obligation:18:1:3:12:5:438",
+      "19x30:obligation:18:1:3:12:5:442",
+      "19x30:obligation:18:1:3:12:5:448",
+      "19x30:obligation:18:1:3:12:5:450",
+      "19x30:obligation:18:1:3:12:5:456",
+      "19x30:obligation:18:1:3:12:5:46",
+      "19x30:obligation:18:1:3:12:5:460",
+      "19x30:obligation:18:1:3:12:5:462",
+      "19x30:obligation:18:1:3:12:5:466",
+      "19x30:obligation:18:1:3:12:5:468",
+      "19x30:obligation:18:1:3:12:5:472",
+      "19x30:obligation:18:1:3:12:5:478",
+      "19x30:obligation:18:1:3:12:5:48",
+      "19x30:obligation:18:1:3:12:5:480",
+      "19x30:obligation:18:1:3:12:5:486",
+      "19x30:obligation:18:1:3:12:5:490",
+      "19x30:obligation:18:1:3:12:5:496",
+      "19x30:obligation:18:1:3:12:5:498",
+      "19x30:obligation:18:1:3:12:5:502",
+      "19x30:obligation:18:1:3:12:5:508",
+      "19x30:obligation:18:1:3:12:5:510",
+      "19x30:obligation:18:1:3:12:5:516",
+      "19x30:obligation:18:1:3:12:5:52",
+      "19x30:obligation:18:1:3:12:5:520",
+      "19x30:obligation:18:1:3:12:5:522",
+      "19x30:obligation:18:1:3:12:5:526",
+      "19x30:obligation:18:1:3:12:5:528",
+      "19x30:obligation:18:1:3:12:5:532",
+      "19x30:obligation:18:1:3:12:5:538",
+      "19x30:obligation:18:1:3:12:5:540",
+      "19x30:obligation:18:1:3:12:5:546",
+      "19x30:obligation:18:1:3:12:5:552",
+      "19x30:obligation:18:1:3:12:5:556",
+      "19x30:obligation:18:1:3:12:5:558",
+      "19x30:obligation:18:1:3:12:5:562",
+      "19x30:obligation:18:1:3:12:5:568",
+      "19x30:obligation:18:1:3:12:5:570",
+      "19x30:obligation:18:1:3:12:5:576",
+      "19x30:obligation:18:1:3:12:5:58",
+      "19x30:obligation:18:1:3:12:5:580",
+      "19x30:obligation:18:1:3:12:5:582",
+      "19x30:obligation:18:1:3:12:5:586",
+      "19x30:obligation:18:1:3:12:5:588",
+      "19x30:obligation:18:1:3:12:5:592",
+      "19x30:obligation:18:1:3:12:5:598",
+      "19x30:obligation:18:1:3:12:5:6",
+      "19x30:obligation:18:1:3:12:5:60",
+      "19x30:obligation:18:1:3:12:5:600",
+      "19x30:obligation:18:1:3:12:5:606",
+      "19x30:obligation:18:1:3:12:5:610",
+      "19x30:obligation:18:1:3:12:5:612",
+      "19x30:obligation:18:1:3:12:5:616",
+      "19x30:obligation:18:1:3:12:5:618",
+      "19x30:obligation:18:1:3:12:5:622",
+      "19x30:obligation:18:1:3:12:5:628",
+      "19x30:obligation:18:1:3:12:5:630",
+      "19x30:obligation:18:1:3:12:5:636",
+      "19x30:obligation:18:1:3:12:5:640",
+      "19x30:obligation:18:1:3:12:5:642",
+      "19x30:obligation:18:1:3:12:5:646",
+      "19x30:obligation:18:1:3:12:5:648",
+      "19x30:obligation:18:1:3:12:5:652",
+      "19x30:obligation:18:1:3:12:5:658",
+      "19x30:obligation:18:1:3:12:5:66",
+      "19x30:obligation:18:1:3:12:5:660",
+      "19x30:obligation:18:1:3:12:5:670",
+      "19x30:obligation:18:1:3:12:5:672",
+      "19x30:obligation:18:1:3:12:5:676",
+      "19x30:obligation:18:1:3:12:5:678",
+      "19x30:obligation:18:1:3:12:5:682",
+      "19x30:obligation:18:1:3:12:5:688",
+      "19x30:obligation:18:1:3:12:5:690",
+      "19x30:obligation:18:1:3:12:5:70",
+      "19x30:obligation:18:1:3:12:5:72",
+      "19x30:obligation:18:1:3:12:5:76",
+      "19x30:obligation:18:1:3:12:5:78",
+      "19x30:obligation:18:1:3:12:5:82",
+      "19x30:obligation:18:1:3:12:5:88",
+      "19x30:obligation:18:1:3:12:5:90",
+      "19x30:obligation:18:1:3:12:5:96",
+      "19x30:obligation:18:1:3:16:5:10",
+      "19x30:obligation:18:1:3:16:5:100",
+      "19x30:obligation:18:1:3:16:5:102",
+      "19x30:obligation:18:1:3:16:5:106",
+      "19x30:obligation:18:1:3:16:5:108",
+      "19x30:obligation:18:1:3:16:5:112",
+      "19x30:obligation:18:1:3:16:5:118",
+      "19x30:obligation:18:1:3:16:5:12",
+      "19x30:obligation:18:1:3:16:5:120",
+      "19x30:obligation:18:1:3:16:5:126",
+      "19x30:obligation:18:1:3:16:5:130",
+      "19x30:obligation:18:1:3:16:5:136",
+      "19x30:obligation:18:1:3:16:5:138",
+      "19x30:obligation:18:1:3:16:5:142",
+      "19x30:obligation:18:1:3:16:5:148",
+      "19x30:obligation:18:1:3:16:5:150",
+      "19x30:obligation:18:1:3:16:5:156",
+      "19x30:obligation:18:1:3:16:5:16",
+      "19x30:obligation:18:1:3:16:5:160",
+      "19x30:obligation:18:1:3:16:5:162",
+      "19x30:obligation:18:1:3:16:5:166",
+      "19x30:obligation:18:1:3:16:5:168",
+      "19x30:obligation:18:1:3:16:5:172",
+      "19x30:obligation:18:1:3:16:5:178",
+      "19x30:obligation:18:1:3:16:5:18",
+      "19x30:obligation:18:1:3:16:5:180",
+      "19x30:obligation:18:1:3:16:5:186",
+      "19x30:obligation:18:1:3:16:5:190",
+      "19x30:obligation:18:1:3:16:5:192",
+      "19x30:obligation:18:1:3:16:5:196",
+      "19x30:obligation:18:1:3:16:5:198",
+      "19x30:obligation:18:1:3:16:5:210",
+      "19x30:obligation:18:1:3:16:5:216",
+      "19x30:obligation:18:1:3:16:5:22",
+      "19x30:obligation:18:1:3:16:5:220",
+      "19x30:obligation:18:1:3:16:5:222",
+      "19x30:obligation:18:1:3:16:5:226",
+      "19x30:obligation:18:1:3:16:5:228",
+      "19x30:obligation:18:1:3:16:5:232",
+      "19x30:obligation:18:1:3:16:5:238",
+      "19x30:obligation:18:1:3:16:5:250",
+      "19x30:obligation:18:1:3:16:5:252",
+      "19x30:obligation:18:1:3:16:5:30",
+      "19x30:obligation:18:1:3:16:5:36",
+      "19x30:obligation:18:1:3:16:5:40",
+      "19x30:obligation:18:1:3:16:5:42",
+      "19x30:obligation:18:1:3:16:5:46",
+      "19x30:obligation:18:1:3:16:5:48",
+      "19x30:obligation:18:1:3:16:5:52",
+      "19x30:obligation:18:1:3:16:5:58",
+      "19x30:obligation:18:1:3:16:5:6",
+      "19x30:obligation:18:1:3:16:5:60",
+      "19x30:obligation:18:1:3:16:5:66",
+      "19x30:obligation:18:1:3:16:5:70",
+      "19x30:obligation:18:1:3:16:5:72",
+      "19x30:obligation:18:1:3:16:5:76",
+      "19x30:obligation:18:1:3:16:5:78",
+      "19x30:obligation:18:1:3:16:5:82",
+      "19x30:obligation:18:1:3:16:5:88",
+      "19x30:obligation:18:1:3:16:5:90",
+      "19x30:obligation:18:1:3:16:5:96",
+      "19x30:obligation:18:1:3:18:5:6",
+      "19x30:obligation:18:1:3:6:5:10",
+      "19x30:obligation:18:1:3:6:5:100",
+      "19x30:obligation:18:1:3:6:5:102",
+      "19x30:obligation:18:1:3:6:5:106",
+      "19x30:obligation:18:1:3:6:5:108",
+      "19x30:obligation:18:1:3:6:5:112",
+      "19x30:obligation:18:1:3:6:5:118",
+      "19x30:obligation:18:1:3:6:5:12",
+      "19x30:obligation:18:1:3:6:5:120",
+      "19x30:obligation:18:1:3:6:5:126",
+      "19x30:obligation:18:1:3:6:5:130",
+      "19x30:obligation:18:1:3:6:5:132",
+      "19x30:obligation:18:1:3:6:5:136",
+      "19x30:obligation:18:1:3:6:5:138",
+      "19x30:obligation:18:1:3:6:5:142",
+      "19x30:obligation:18:1:3:6:5:148",
+      "19x30:obligation:18:1:3:6:5:150",
+      "19x30:obligation:18:1:3:6:5:156",
+      "19x30:obligation:18:1:3:6:5:16",
+      "19x30:obligation:18:1:3:6:5:160",
+      "19x30:obligation:18:1:3:6:5:162",
+      "19x30:obligation:18:1:3:6:5:166",
+      "19x30:obligation:18:1:3:6:5:168",
+      "19x30:obligation:18:1:3:6:5:172",
+      "19x30:obligation:18:1:3:6:5:178",
+      "19x30:obligation:18:1:3:6:5:18",
+      "19x30:obligation:18:1:3:6:5:180",
+      "19x30:obligation:18:1:3:6:5:186",
+      "19x30:obligation:18:1:3:6:5:190",
+      "19x30:obligation:18:1:3:6:5:192",
+      "19x30:obligation:18:1:3:6:5:196",
+      "19x30:obligation:18:1:3:6:5:198",
+      "19x30:obligation:18:1:3:6:5:208",
+      "19x30:obligation:18:1:3:6:5:210",
+      "19x30:obligation:18:1:3:6:5:216",
+      "19x30:obligation:18:1:3:6:5:22",
+      "19x30:obligation:18:1:3:6:5:220",
+      "19x30:obligation:18:1:3:6:5:222",
+      "19x30:obligation:18:1:3:6:5:226",
+      "19x30:obligation:18:1:3:6:5:228",
+      "19x30:obligation:18:1:3:6:5:232",
+      "19x30:obligation:18:1:3:6:5:238",
+      "19x30:obligation:18:1:3:6:5:240",
+      "19x30:obligation:18:1:3:6:5:246",
+      "19x30:obligation:18:1:3:6:5:250",
+      "19x30:obligation:18:1:3:6:5:252",
+      "19x30:obligation:18:1:3:6:5:256",
+      "19x30:obligation:18:1:3:6:5:258",
+      "19x30:obligation:18:1:3:6:5:262",
+      "19x30:obligation:18:1:3:6:5:268",
+      "19x30:obligation:18:1:3:6:5:270",
+      "19x30:obligation:18:1:3:6:5:276",
+      "19x30:obligation:18:1:3:6:5:280",
+      "19x30:obligation:18:1:3:6:5:282",
+      "19x30:obligation:18:1:3:6:5:286",
+      "19x30:obligation:18:1:3:6:5:288",
+      "19x30:obligation:18:1:3:6:5:292",
+      "19x30:obligation:18:1:3:6:5:298",
+      "19x30:obligation:18:1:3:6:5:30",
+      "19x30:obligation:18:1:3:6:5:300",
+      "19x30:obligation:18:1:3:6:5:306",
+      "19x30:obligation:18:1:3:6:5:310",
+      "19x30:obligation:18:1:3:6:5:312",
+      "19x30:obligation:18:1:3:6:5:316",
+      "19x30:obligation:18:1:3:6:5:322",
+      "19x30:obligation:18:1:3:6:5:328",
+      "19x30:obligation:18:1:3:6:5:330",
+      "19x30:obligation:18:1:3:6:5:336",
+      "19x30:obligation:18:1:3:6:5:340",
+      "19x30:obligation:18:1:3:6:5:342",
+      "19x30:obligation:18:1:3:6:5:346",
+      "19x30:obligation:18:1:3:6:5:348",
+      "19x30:obligation:18:1:3:6:5:352",
+      "19x30:obligation:18:1:3:6:5:358",
+      "19x30:obligation:18:1:3:6:5:36",
+      "19x30:obligation:18:1:3:6:5:360",
+      "19x30:obligation:18:1:3:6:5:366",
+      "19x30:obligation:18:1:3:6:5:370",
+      "19x30:obligation:18:1:3:6:5:372",
+      "19x30:obligation:18:1:3:6:5:378",
+      "19x30:obligation:18:1:3:6:5:382",
+      "19x30:obligation:18:1:3:6:5:388",
+      "19x30:obligation:18:1:3:6:5:390",
+      "19x30:obligation:18:1:3:6:5:396",
+      "19x30:obligation:18:1:3:6:5:40",
+      "19x30:obligation:18:1:3:6:5:400",
+      "19x30:obligation:18:1:3:6:5:402",
+      "19x30:obligation:18:1:3:6:5:406",
+      "19x30:obligation:18:1:3:6:5:408",
+      "19x30:obligation:18:1:3:6:5:412",
+      "19x30:obligation:18:1:3:6:5:418",
+      "19x30:obligation:18:1:3:6:5:42",
+      "19x30:obligation:18:1:3:6:5:420",
+      "19x30:obligation:18:1:3:6:5:426",
+      "19x30:obligation:18:1:3:6:5:430",
+      "19x30:obligation:18:1:3:6:5:432",
+      "19x30:obligation:18:1:3:6:5:436",
+      "19x30:obligation:18:1:3:6:5:438",
+      "19x30:obligation:18:1:3:6:5:442",
+      "19x30:obligation:18:1:3:6:5:448",
+      "19x30:obligation:18:1:3:6:5:450",
+      "19x30:obligation:18:1:3:6:5:456",
+      "19x30:obligation:18:1:3:6:5:46",
+      "19x30:obligation:18:1:3:6:5:460",
+      "19x30:obligation:18:1:3:6:5:462",
+      "19x30:obligation:18:1:3:6:5:466",
+      "19x30:obligation:18:1:3:6:5:468",
+      "19x30:obligation:18:1:3:6:5:472",
+      "19x30:obligation:18:1:3:6:5:478",
+      "19x30:obligation:18:1:3:6:5:48",
+      "19x30:obligation:18:1:3:6:5:480",
+      "19x30:obligation:18:1:3:6:5:486",
+      "19x30:obligation:18:1:3:6:5:490",
+      "19x30:obligation:18:1:3:6:5:496",
+      "19x30:obligation:18:1:3:6:5:498",
+      "19x30:obligation:18:1:3:6:5:502",
+      "19x30:obligation:18:1:3:6:5:508",
+      "19x30:obligation:18:1:3:6:5:510",
+      "19x30:obligation:18:1:3:6:5:516",
+      "19x30:obligation:18:1:3:6:5:52",
+      "19x30:obligation:18:1:3:6:5:520",
+      "19x30:obligation:18:1:3:6:5:522",
+      "19x30:obligation:18:1:3:6:5:526",
+      "19x30:obligation:18:1:3:6:5:528",
+      "19x30:obligation:18:1:3:6:5:532",
+      "19x30:obligation:18:1:3:6:5:538",
+      "19x30:obligation:18:1:3:6:5:540",
+      "19x30:obligation:18:1:3:6:5:546",
+      "19x30:obligation:18:1:3:6:5:552",
+      "19x30:obligation:18:1:3:6:5:556",
+      "19x30:obligation:18:1:3:6:5:558",
+      "19x30:obligation:18:1:3:6:5:562",
+      "19x30:obligation:18:1:3:6:5:568",
+      "19x30:obligation:18:1:3:6:5:570",
+      "19x30:obligation:18:1:3:6:5:576",
+      "19x30:obligation:18:1:3:6:5:58",
+      "19x30:obligation:18:1:3:6:5:580",
+      "19x30:obligation:18:1:3:6:5:582",
+      "19x30:obligation:18:1:3:6:5:586",
+      "19x30:obligation:18:1:3:6:5:588",
+      "19x30:obligation:18:1:3:6:5:592",
+      "19x30:obligation:18:1:3:6:5:598",
+      "19x30:obligation:18:1:3:6:5:6",
+      "19x30:obligation:18:1:3:6:5:60",
+      "19x30:obligation:18:1:3:6:5:600",
+      "19x30:obligation:18:1:3:6:5:606",
+      "19x30:obligation:18:1:3:6:5:610",
+      "19x30:obligation:18:1:3:6:5:612",
+      "19x30:obligation:18:1:3:6:5:616",
+      "19x30:obligation:18:1:3:6:5:618",
+      "19x30:obligation:18:1:3:6:5:622",
+      "19x30:obligation:18:1:3:6:5:628",
+      "19x30:obligation:18:1:3:6:5:630",
+      "19x30:obligation:18:1:3:6:5:636",
+      "19x30:obligation:18:1:3:6:5:640",
+      "19x30:obligation:18:1:3:6:5:642",
+      "19x30:obligation:18:1:3:6:5:646",
+      "19x30:obligation:18:1:3:6:5:648",
+      "19x30:obligation:18:1:3:6:5:652",
+      "19x30:obligation:18:1:3:6:5:658",
+      "19x30:obligation:18:1:3:6:5:66",
+      "19x30:obligation:18:1:3:6:5:660",
+      "19x30:obligation:18:1:3:6:5:670",
+      "19x30:obligation:18:1:3:6:5:672",
+      "19x30:obligation:18:1:3:6:5:676",
+      "19x30:obligation:18:1:3:6:5:678",
+      "19x30:obligation:18:1:3:6:5:682",
+      "19x30:obligation:18:1:3:6:5:688",
+      "19x30:obligation:18:1:3:6:5:690",
+      "19x30:obligation:18:1:3:6:5:70",
+      "19x30:obligation:18:1:3:6:5:72",
+      "19x30:obligation:18:1:3:6:5:76",
+      "19x30:obligation:18:1:3:6:5:78",
+      "19x30:obligation:18:1:3:6:5:82",
+      "19x30:obligation:18:1:3:6:5:88",
+      "19x30:obligation:18:1:3:6:5:90",
+      "19x30:obligation:18:1:3:6:5:96",
+      "19x30:second_cell:18:1"
+    ],
+    "binding": "exact prime powers plus 10^2400 bound",
+    "certificate": {
+      "carrier_digits": 686,
+      "closed_states": 0,
+      "conclusion": "sum of T-returns from Z-owners with positive 19-return <= 1",
+      "fixed": [
+        [
+          19,
+          30
+        ],
+        [
+          "243270318891483838103593381595151809701",
+          18
+        ],
+        [
+          42409,
+          1
+        ]
+      ],
+      "lift_minima": [
+        "218397540246587786314556468215531641421",
+        "136393989117680609519979975931365552840410666992631123361254004813128335724017",
+        "9082366697560645390368847187725604635974912431238686956483704556076240751099300264376031229821991299028422637568993"
+      ],
+      "max_z_height": 277,
+      "order_rows_d_hmin_phi_min_reject": [
+        [
+          3,
+          56,
+          2,
+          "1248756725049891856314592108534603685795",
+          true
+        ],
+        [
+          5,
+          94,
+          4,
+          "2791197637569887078077716977026993318833",
+          true
+        ],
+        [
+          7,
+          132,
+          6,
+          "437765891415404727179852917009988457253",
+          true
+        ],
+        [
+          11,
+          208,
+          10,
+          "2019198568822098843469346348934034802183",
+          true
+        ],
+        [
+          19,
+          18,
+          18,
+          "218397540246587786314556468215531641421",
+          false
+        ],
+        [
+          57,
+          56,
+          36,
+          "16970782728171197373088414170531424819",
+          true
+        ],
+        [
+          95,
+          94,
+          72,
+          "11979282008028139583607712868183022343",
+          true
+        ],
+        [
+          133,
+          132,
+          108,
+          "73647238585061035093085123797817253791",
+          true
+        ],
+        [
+          209,
+          208,
+          180,
+          "92497624054219310549065839577539609639",
+          true
+        ]
+      ],
+      "relaxed_input_only_ablation": [
+        {
+          "T_depths": [
+            2
+          ],
+          "all_fail_Z_divisibility": true,
+          "bases": [
+            "136393989117680609519979975931365552840410666992631123361254004813128335724017"
+          ],
+          "height": 18,
+          "passes_input_only": true,
+          "passes_joint_cap": false
+        },
+        {
+          "T_depths": [
+            1,
+            1
+          ],
+          "all_fail_Z_divisibility": true,
+          "bases": [
+            "4135305702470874749439441081731206868407",
+            "5817968109620214141325691619235661301443"
+          ],
+          "height": 18,
+          "passes_input_only": true,
+          "passes_joint_cap": false
+        }
+      ],
+      "scope": {
+        "bound": "10^2400",
+        "joint_cell": [
+          18,
+          1
+        ],
+        "root": [
+          19,
+          30
+        ]
+      },
+      "strict_integer_inequalities": 3,
+      "surviving_mixed_source_base_upper_bound": "291196158351553530208656655002386942205954781585111914270",
+      "surviving_mixed_source_height": 18
+    },
+    "checker_sha256": "fb0650a3e0d48e3381f05770c1eee66c3517e14129f62fa8dff2b10d8ace53a9",
+    "closed_ids": [],
+    "constraint": {
+      "Z": "sigma(T^18)/(19*42409)",
+      "population": "all prime divisors of Z that supply both 19 and T",
+      "sum_upper_bound": 1,
+      "target": "243270318891483838103593381595151809701"
+    },
+    "id": "p19-fixed-euler-joint-carrier-v1",
+    "scope": {
+      "bound": "10^2400",
+      "joint_cell": [
+        18,
+        1
+      ],
+      "root": [
+        19,
+        30
+      ]
+    },
+    "status": "independently_verified_research_constraint"
+  },
+  "discovery": {
+    "bounds": {
+      "exhaustive_exponent_limit": 32,
+      "exhaustive_limit": 97,
+      "random_exponent_limit": 256,
+      "random_prime_limit": 10007,
+      "random_trials": 128,
+      "seed": 2400,
+      "targeted_trials": 12
+    },
+    "representative_failures": [
+      {
+        "antecedent": "All receivers r are odd primes. A single new odd prime q, distinct from fixed and banned primes, has positive even exponent a, and r^gap divides sigma(q^a) for every receiver. This is a hypothesis, not implied by the frontier's total unpaid returns. Euler suppliers are out of scope.",
+        "conclusion": {
+          "clauses": [
+            {
+              "hit_product": 1,
+              "relation": "gcd_gt_1"
+            }
+          ],
+          "count": "a+1",
+          "description": "Require the same prime factor of a+1 to hit every receiver's combined support.",
+          "kind": "common_hit_across_receivers",
+          "logic": "common_hit"
+        },
+        "conditional_proof": null,
+        "counterexample": {
+          "count": 72063215197871257985387792340915742944654350899674272336638387707579251850098964918850000865745078222592789524395269475537560676396070155348679147947235307280024009314399318721938804630457046365258497039961607177787064273651592887769868617252910469766323941545041584912147490389556777361269810329192669085621014194255556685612408005734124152386967723019036654065485123612912048521294511464477289096406342923599808820687957350871130648849087163739084022634701289456081369398057319810309503223779725152284722822832275904982826388379879857562045816591370025627392636076058684667426690092513097438959613090273955608350314160656794806941861380829318661535648167321170310402100270152853498533203125,
+          "exponent": 72063215197871257985387792340915742944654350899674272336638387707579251850098964918850000865745078222592789524395269475537560676396070155348679147947235307280024009314399318721938804630457046365258497039961607177787064273651592887769868617252910469766323941545041584912147490389556777361269810329192669085621014194255556685612408005734124152386967723019036654065485123612912048521294511464477289096406342923599808820687957350871130648849087163739084022634701289456081369398057319810309503223779725152284722822832275904982826388379879857562045816591370025627392636076058684667426690092513097438959613090273955608350314160656794806941861380829318661535648167321170310402100270152853498533203124,
+          "failed_clause_indices": [
+            0
+          ],
+          "phase": "targeted",
+          "scope": "arithmetic_relaxation_only",
+          "supplier_prime": 8231,
+          "valuations": [
+            [
+              5,
+              9
+            ],
+            [
+              19,
+              29
+            ],
+            [
+              243270318891483838103593381595151809701,
+              17
+            ]
+          ]
+        },
+        "excluded_supplier_primes": [
+          3,
+          5,
+          19,
+          42409,
+          243270318891483838103593381595151809701
+        ],
+        "family": "common_hit_across_receivers",
+        "frontier": {
+          "id": "19x30:obligation:18:1:3:0:5:10",
+          "key": [
+            19,
+            30
+          ],
+          "path": "Research/P19I00009/RemainingObligations.json",
+          "scope": "obligation",
+          "source": "Research/P19I00009/RemainingObligations.json"
+        },
+        "id": "joint-square-d7025eb092cfdd08fc48c2d0:common_hit_across_receivers",
+        "intentionally_stronger": true,
+        "lifecycle": {
+          "events": [
+            "instantiated",
+            "searched",
+            "falsified"
+          ],
+          "joint_antecedent_observed": true,
+          "status": "falsified"
+        },
+        "pruning_authorized": false,
+        "required_returns": [
+          [
+            5,
+            9
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            243270318891483838103593381595151809701,
+            17
+          ]
+        ],
+        "search": {
+          "exhaustive": {
+            "complete_for_configured_box": true,
+            "joint_satisfying_pairs": 0,
+            "tested_pairs": 336,
+            "violations": 0
+          },
+          "seeded_random": {
+            "joint_satisfying_pairs": 0,
+            "tested_pairs": 128,
+            "violations": 0
+          },
+          "targeted": {
+            "construction_attempts": 72,
+            "joint_satisfying_pairs": 2,
+            "tested_pairs": 2,
+            "violations": 2
+          }
+        }
+      },
+      {
+        "antecedent": "All receivers r are odd primes. A single new odd prime q, distinct from fixed and banned primes, has positive even exponent a, and r^gap divides sigma(q^a) for every receiver. This is a hypothesis, not implied by the frontier's total unpaid returns. Euler suppliers are out of scope.",
+        "conclusion": {
+          "clauses": [
+            {
+              "odd_part": 1,
+              "receiver": 5,
+              "relation": "gcd_gt_1"
+            },
+            {
+              "odd_part": 9,
+              "receiver": 19,
+              "relation": "gcd_gt_1"
+            },
+            {
+              "odd_part": 60817579722870959525898345398787952425,
+              "receiver": 243270318891483838103593381595151809701,
+              "relation": "gcd_gt_1"
+            }
+          ],
+          "count": "a+1",
+          "description": "For each r, some prime factor of a+1 divides the odd part of r-1; omit the residue-1 route.",
+          "kind": "odd_order_only_hits",
+          "logic": "all_receivers"
+        },
+        "conditional_proof": null,
+        "counterexample": {
+          "count": 72063215197871257985387792340915742944654350899674272336638387707579251850098964918850000865745078222592789524395269475537560676396070155348679147947235307280024009314399318721938804630457046365258497039961607177787064273651592887769868617252910469766323941545041584912147490389556777361269810329192669085621014194255556685612408005734124152386967723019036654065485123612912048521294511464477289096406342923599808820687957350871130648849087163739084022634701289456081369398057319810309503223779725152284722822832275904982826388379879857562045816591370025627392636076058684667426690092513097438959613090273955608350314160656794806941861380829318661535648167321170310402100270152853498533203125,
+          "exponent": 72063215197871257985387792340915742944654350899674272336638387707579251850098964918850000865745078222592789524395269475537560676396070155348679147947235307280024009314399318721938804630457046365258497039961607177787064273651592887769868617252910469766323941545041584912147490389556777361269810329192669085621014194255556685612408005734124152386967723019036654065485123612912048521294511464477289096406342923599808820687957350871130648849087163739084022634701289456081369398057319810309503223779725152284722822832275904982826388379879857562045816591370025627392636076058684667426690092513097438959613090273955608350314160656794806941861380829318661535648167321170310402100270152853498533203124,
+          "failed_clause_indices": [
+            0
+          ],
+          "phase": "targeted",
+          "scope": "arithmetic_relaxation_only",
+          "supplier_prime": 8231,
+          "valuations": [
+            [
+              5,
+              9
+            ],
+            [
+              19,
+              29
+            ],
+            [
+              243270318891483838103593381595151809701,
+              17
+            ]
+          ]
+        },
+        "excluded_supplier_primes": [
+          3,
+          5,
+          19,
+          42409,
+          243270318891483838103593381595151809701
+        ],
+        "family": "odd_order_only_hits",
+        "frontier": {
+          "id": "19x30:obligation:18:1:3:0:5:10",
+          "key": [
+            19,
+            30
+          ],
+          "path": "Research/P19I00009/RemainingObligations.json",
+          "scope": "obligation",
+          "source": "Research/P19I00009/RemainingObligations.json"
+        },
+        "id": "joint-square-d7025eb092cfdd08fc48c2d0:odd_order_only_hits",
+        "intentionally_stronger": true,
+        "lifecycle": {
+          "events": [
+            "instantiated",
+            "searched",
+            "falsified"
+          ],
+          "joint_antecedent_observed": true,
+          "status": "falsified"
+        },
+        "pruning_authorized": false,
+        "required_returns": [
+          [
+            5,
+            9
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            243270318891483838103593381595151809701,
+            17
+          ]
+        ],
+        "search": {
+          "exhaustive": {
+            "complete_for_configured_box": true,
+            "joint_satisfying_pairs": 0,
+            "tested_pairs": 336,
+            "violations": 0
+          },
+          "seeded_random": {
+            "joint_satisfying_pairs": 0,
+            "tested_pairs": 128,
+            "violations": 0
+          },
+          "targeted": {
+            "construction_attempts": 72,
+            "joint_satisfying_pairs": 2,
+            "tested_pairs": 2,
+            "violations": 2
+          }
+        }
+      },
+      {
+        "antecedent": "All receivers r are odd primes. A single new odd prime q, distinct from fixed and banned primes, has positive even exponent a, and r^gap divides sigma(q^a) for every receiver. This is a hypothesis, not implied by the frontier's total unpaid returns. Euler suppliers are out of scope.",
+        "conclusion": {
+          "clauses": [
+            {
+              "divisor": 1953125,
+              "gap": 9,
+              "receiver": 5,
+              "relation": "divides"
+            },
+            {
+              "divisor": 12129821994589221844500501021364910179,
+              "gap": 29,
+              "receiver": 19,
+              "relation": "divides"
+            },
+            {
+              "divisor": 36602867976667864019380760187130075113690834348380263598669312695107357016149323587100059433196288950078450777124793503117219874205201022606008994745984664550686741206615206671808278476893627563051268191143653779906042719761056287439197962833481168912476112495776234001893716845230818849004419132110809444341738053875169365382510483413525580047560422027553225987967676162552558987257411576545513028930578159373005141026367945845388528110652622328174822198161978459100035803669716910558623514706135213872698088595478589586470200431562244516174042072572827279372238307169442563221163490469233424860798461849161344192176954417339880307659213299415137004901,
+              "gap": 17,
+              "receiver": 243270318891483838103593381595151809701,
+              "relation": "divides"
+            }
+          ],
+          "count": "a+1",
+          "description": "For each (r,gap), require r^gap to divide a+1 even on the nontrivial-order route.",
+          "kind": "return_prime_powers_divide_count",
+          "logic": "all_receivers"
+        },
+        "conditional_proof": null,
+        "counterexample": {
+          "count": 72063215197871257985387792340915742944654350899674272336638387707579251850098964918850000865745078222592789524395269475537560676396070155348679147947235307280024009314399318721938804630457046365258497039961607177787064273651592887769868617252910469766323941545041584912147490389556777361269810329192669085621014194255556685612408005734124152386967723019036654065485123612912048521294511464477289096406342923599808820687957350871130648849087163739084022634701289456081369398057319810309503223779725152284722822832275904982826388379879857562045816591370025627392636076058684667426690092513097438959613090273955608350314160656794806941861380829318661535648167321170310402100270152853498533203125,
+          "exponent": 72063215197871257985387792340915742944654350899674272336638387707579251850098964918850000865745078222592789524395269475537560676396070155348679147947235307280024009314399318721938804630457046365258497039961607177787064273651592887769868617252910469766323941545041584912147490389556777361269810329192669085621014194255556685612408005734124152386967723019036654065485123612912048521294511464477289096406342923599808820687957350871130648849087163739084022634701289456081369398057319810309503223779725152284722822832275904982826388379879857562045816591370025627392636076058684667426690092513097438959613090273955608350314160656794806941861380829318661535648167321170310402100270152853498533203124,
+          "failed_clause_indices": [
+            1,
+            2
+          ],
+          "phase": "targeted",
+          "scope": "arithmetic_relaxation_only",
+          "supplier_prime": 8231,
+          "valuations": [
+            [
+              5,
+              9
+            ],
+            [
+              19,
+              29
+            ],
+            [
+              243270318891483838103593381595151809701,
+              17
+            ]
+          ]
+        },
+        "excluded_supplier_primes": [
+          3,
+          5,
+          19,
+          42409,
+          243270318891483838103593381595151809701
+        ],
+        "family": "return_prime_powers_divide_count",
+        "frontier": {
+          "id": "19x30:obligation:18:1:3:0:5:10",
+          "key": [
+            19,
+            30
+          ],
+          "path": "Research/P19I00009/RemainingObligations.json",
+          "scope": "obligation",
+          "source": "Research/P19I00009/RemainingObligations.json"
+        },
+        "id": "joint-square-d7025eb092cfdd08fc48c2d0:return_prime_powers_divide_count",
+        "intentionally_stronger": true,
+        "lifecycle": {
+          "events": [
+            "instantiated",
+            "searched",
+            "falsified"
+          ],
+          "joint_antecedent_observed": true,
+          "status": "falsified"
+        },
+        "pruning_authorized": false,
+        "required_returns": [
+          [
+            5,
+            9
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            243270318891483838103593381595151809701,
+            17
+          ]
+        ],
+        "search": {
+          "exhaustive": {
+            "complete_for_configured_box": true,
+            "joint_satisfying_pairs": 0,
+            "tested_pairs": 336,
+            "violations": 0
+          },
+          "seeded_random": {
+            "joint_satisfying_pairs": 0,
+            "tested_pairs": 128,
+            "violations": 0
+          },
+          "targeted": {
+            "construction_attempts": 72,
+            "joint_satisfying_pairs": 2,
+            "tested_pairs": 2,
+            "violations": 2
+          }
+        }
+      }
+    ],
+    "summary": {
+      "archetype_counts": {
+        "distinct_families": 4,
+        "distinct_return_vectors": 702,
+        "distinct_search_profiles": 707
+      },
+      "candidates": 2828,
+      "instance_counts_are_not_independent": true,
+      "lifecycle_counts": {
+        "falsified": 1279,
+        "proved_conditionally": 707,
+        "survived_bounded_search": 842
+      },
+      "open_rows": 742,
+      "open_rows_without_required_returns": 35,
+      "rows_with_required_returns": 707
+    }
+  },
+  "euler": {
+    "certificate": {
+      "bound": "10^2400",
+      "bound_bits": 7973,
+      "closed_cases": [
+        {
+          "fixed_rows": [
+            [
+              "19",
+              30
+            ],
+            [
+              "719850697",
+              2
+            ],
+            [
+              "43534329360652033",
+              2
+            ],
+            [
+              "243270318891483838103593381595151809701",
+              2
+            ],
+            [
+              "1517447385988826624856071573502814124388188817307601190223067900871037679977",
+              6
+            ],
+            [
+              "9163816273",
+              1
+            ],
+            [
+              "111753857",
+              4
+            ]
+          ],
+          "height": 4
+        },
+        {
+          "fixed_rows": [
+            [
+              "19",
+              30
+            ],
+            [
+              "719850697",
+              2
+            ],
+            [
+              "43534329360652033",
+              2
+            ],
+            [
+              "243270318891483838103593381595151809701",
+              2
+            ],
+            [
+              "1517447385988826624856071573502814124388188817307601190223067900871037679977",
+              6
+            ],
+            [
+              "9163816273",
+              1
+            ],
+            [
+              "111753857",
+              6
+            ]
+          ],
+          "height": 6
+        },
+        {
+          "fixed_rows": [
+            [
+              "19",
+              30
+            ],
+            [
+              "719850697",
+              2
+            ],
+            [
+              "43534329360652033",
+              2
+            ],
+            [
+              "243270318891483838103593381595151809701",
+              2
+            ],
+            [
+              "1517447385988826624856071573502814124388188817307601190223067900871037679977",
+              6
+            ],
+            [
+              "9163816273",
+              1
+            ],
+            [
+              "111753857",
+              8
+            ]
+          ],
+          "height": 8
+        },
+        {
+          "fixed_rows": [
+            [
+              "19",
+              30
+            ],
+            [
+              "719850697",
+              2
+            ],
+            [
+              "43534329360652033",
+              2
+            ],
+            [
+              "243270318891483838103593381595151809701",
+              2
+            ],
+            [
+              "1517447385988826624856071573502814124388188817307601190223067900871037679977",
+              6
+            ],
+            [
+              "9163816273",
+              1
+            ],
+            [
+              "111753857",
+              10
+            ]
+          ],
+          "height": 10
+        },
+        {
+          "fixed_rows": [
+            [
+              "19",
+              30
+            ],
+            [
+              "719850697",
+              2
+            ],
+            [
+              "43534329360652033",
+              2
+            ],
+            [
+              "243270318891483838103593381595151809701",
+              2
+            ],
+            [
+              "1517447385988826624856071573502814124388188817307601190223067900871037679977",
+              6
+            ],
+            [
+              "9163816273",
+              1
+            ],
+            [
+              "111753857",
+              14
+            ]
+          ],
+          "height": 14
+        },
+        {
+          "fixed_rows": [
+            [
+              "19",
+              30
+            ],
+            [
+              "719850697",
+              2
+            ],
+            [
+              "43534329360652033",
+              2
+            ],
+            [
+              "243270318891483838103593381595151809701",
+              2
+            ],
+            [
+              "1517447385988826624856071573502814124388188817307601190223067900871037679977",
+              6
+            ],
+            [
+              "9163816273",
+              1
+            ],
+            [
+              "111753857",
+              22
+            ]
+          ],
+          "height": 22
+        }
+      ],
+      "closed_heights": [
+        4,
+        6,
+        8,
+        10,
+        14,
+        22
+      ],
+      "conditional_remaining_height_filter": {
+        "excluded_order": 157,
+        "height": 2,
+        "inclusive_base_cap": 157684281,
+        "is_whole_height_exclusion": false,
+        "odd_representatives": 107
+      },
+      "fixed_prefix_rows": [
+        [
+          "19",
+          30
+        ],
+        [
+          "719850697",
+          2
+        ],
+        [
+          "43534329360652033",
+          2
+        ],
+        [
+          "243270318891483838103593381595151809701",
+          2
+        ],
+        [
+          "1517447385988826624856071573502814124388188817307601190223067900871037679977",
+          6
+        ],
+        [
+          "9163816273",
+          1
+        ]
+      ],
+      "input_height_bound_bits_and_rejection": [
+        [
+          2,
+          3465,
+          false
+        ],
+        [
+          4,
+          6175,
+          false
+        ],
+        [
+          6,
+          8884,
+          true
+        ],
+        [
+          8,
+          11594,
+          true
+        ],
+        [
+          10,
+          14303,
+          true
+        ],
+        [
+          14,
+          19722,
+          true
+        ],
+        [
+          22,
+          30560,
+          true
+        ]
+      ],
+      "key": [
+        19,
+        30
+      ],
+      "output_h4_partitions_bound_bits": [
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          8039
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          8113
+        ],
+        [
+          [
+            3
+          ],
+          8724
+        ]
+      ],
+      "prior_secondary_exponent_rows": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        14,
+        22
+      ],
+      "remaining_secondary_exponent_rows": [
+        2
+      ],
+      "roots_by_order": {
+        "157": [
+          {
+            "depth": 1,
+            "impossible_tail": false,
+            "least_odd_base": "28783",
+            "three_least_distinct_odd_bases": [
+              "28783",
+              "282275",
+              "2244121"
+            ]
+          },
+          {
+            "depth": 2,
+            "impossible_tail": false,
+            "least_odd_base": "378205170919101",
+            "three_least_distinct_odd_bases": [
+              "378205170919101",
+              "419014098218345",
+              "571020554677949"
+            ]
+          },
+          {
+            "depth": 3,
+            "impossible_tail": true,
+            "least_odd_base": "20794875845093831376453",
+            "three_least_distinct_odd_bases": [
+              "20794875845093831376453",
+              "60959643296774265989137",
+              "67969261165562706556449"
+            ]
+          }
+        ],
+        "67": [
+          {
+            "depth": 1,
+            "impossible_tail": false,
+            "least_odd_base": "1151159",
+            "three_least_distinct_odd_bases": [
+              "1151159",
+              "3928595",
+              "5999459"
+            ]
+          },
+          {
+            "depth": 2,
+            "impossible_tail": false,
+            "least_odd_base": "51376143470157",
+            "three_least_distinct_odd_bases": [
+              "51376143470157",
+              "892598656382707",
+              "1066355235751315"
+            ]
+          },
+          {
+            "depth": 3,
+            "impossible_tail": false,
+            "least_odd_base": "36049406681808399554305",
+            "three_least_distinct_odd_bases": [
+              "36049406681808399554305",
+              "60419499323807931279123",
+              "63276723612734830322225"
+            ]
+          },
+          {
+            "depth": 4,
+            "impossible_tail": false,
+            "least_odd_base": "3066885238516424212223410524099",
+            "three_least_distinct_odd_bases": [
+              "3066885238516424212223410524099",
+              "4771706688994228003815440740899",
+              "11135471970611207080020665057731"
+            ]
+          },
+          {
+            "depth": 5,
+            "impossible_tail": true,
+            "least_odd_base": "313576497894368735509700573918252936131",
+            "three_least_distinct_odd_bases": [
+              "313576497894368735509700573918252936131",
+              "385855779005385436654273181121596423085",
+              "691956677845324003559253021652436979363"
+            ]
+          }
+        ],
+        "83": [
+          {
+            "depth": 1,
+            "impossible_tail": false,
+            "least_odd_base": "4889947",
+            "three_least_distinct_odd_bases": [
+              "4889947",
+              "7483701",
+              "10230579"
+            ]
+          },
+          {
+            "depth": 2,
+            "impossible_tail": false,
+            "least_odd_base": "251542252585477",
+            "three_least_distinct_odd_bases": [
+              "251542252585477",
+              "365657985615269",
+              "503544457342247"
+            ]
+          },
+          {
+            "depth": 3,
+            "impossible_tail": false,
+            "least_odd_base": "7888333935838459694539",
+            "three_least_distinct_odd_bases": [
+              "7888333935838459694539",
+              "52414363650300067015617",
+              "73826877458773630526127"
+            ]
+          },
+          {
+            "depth": 4,
+            "impossible_tail": true,
+            "least_odd_base": "2508230773022630656899834076835",
+            "three_least_distinct_odd_bases": [
+              "2508230773022630656899834076835",
+              "3928742841353690882937079226933",
+              "3978881251165987146517310001203"
+            ]
+          }
+        ]
+      },
+      "scope_prefix": [
+        2,
+        6,
+        2,
+        719850697,
+        2,
+        9163816273,
+        1
+      ],
+      "secondary_owner": 111753857,
+      "whole_keys_closed": 0,
+      "whole_shards_closed": 0
+    },
+    "checker_sha256": "0c4a341b8ed0a6b116fe2500f19486af920cf3623cabab7bacaad5b471429165",
+    "id": "p19-x2-fixed-euler-return",
+    "matched_open_rows": [
+      {
+        "h": 10,
+        "id": "19x30:obligation:2:6:2:719850697:2:9163816273:1:111753857:10",
+        "input_only": true,
+        "whole_exponent_scope": true
+      },
+      {
+        "h": 14,
+        "id": "19x30:obligation:2:6:2:719850697:2:9163816273:1:111753857:14",
+        "input_only": true,
+        "whole_exponent_scope": true
+      },
+      {
+        "h": 22,
+        "id": "19x30:obligation:2:6:2:719850697:2:9163816273:1:111753857:22",
+        "input_only": true,
+        "whole_exponent_scope": true
+      },
+      {
+        "h": 4,
+        "id": "19x30:obligation:2:6:2:719850697:2:9163816273:1:111753857:4",
+        "input_only": false,
+        "whole_exponent_scope": true
+      },
+      {
+        "h": 6,
+        "id": "19x30:obligation:2:6:2:719850697:2:9163816273:1:111753857:6",
+        "input_only": true,
+        "whole_exponent_scope": true
+      },
+      {
+        "h": 8,
+        "id": "19x30:obligation:2:6:2:719850697:2:9163816273:1:111753857:8",
+        "input_only": true,
+        "whole_exponent_scope": true
+      }
+    ],
+    "status": "independently_verified_research_exclusion"
+  },
+  "impact": {
+    "candidate_exclusions_counted": 0,
+    "candidate_instances_by_family": {
+      "common_hit_across_receivers": 707,
+      "odd_order_only_hits": 707,
+      "odd_order_or_self_hits": 707,
+      "return_prime_powers_divide_count": 707
+    },
+    "coverage_claim": false,
+    "holdout_without_arithmetic_rows": [],
+    "new_complete_first_fibres": 0,
+    "new_complete_keys": 0,
+    "new_complete_shards": 0,
+    "sample_definition": "OPEN rows with explicit required_returns, equal weight by key",
+    "split_by_arithmetic_key": {
+      "13,6": "training",
+      "19,30": "training",
+      "3,12": "holdout",
+      "31,268": "holdout"
+    },
+    "variants": {
+      "input_and_output_return_price": {
+        "V": {
+          "denominator": 1408,
+          "numerator": 3
+        },
+        "by_key": {
+          "13,6": {
+            "R_k": {
+              "denominator": 1,
+              "numerator": 0
+            },
+            "removed": 0,
+            "sample": 3
+          },
+          "19,30": {
+            "R_k": {
+              "denominator": 352,
+              "numerator": 3
+            },
+            "removed": 6,
+            "sample": 704
+          },
+          "3,12": {
+            "R_k": {
+              "denominator": 1,
+              "numerator": 0
+            },
+            "removed": 0,
+            "sample": 4
+          },
+          "31,268": {
+            "R_k": {
+              "denominator": 1,
+              "numerator": 0
+            },
+            "removed": 0,
+            "sample": 1
+          }
+        }
+      },
+      "input_return_price_only": {
+        "V": {
+          "denominator": 2816,
+          "numerator": 5
+        },
+        "by_key": {
+          "13,6": {
+            "R_k": {
+              "denominator": 1,
+              "numerator": 0
+            },
+            "removed": 0,
+            "sample": 3
+          },
+          "19,30": {
+            "R_k": {
+              "denominator": 704,
+              "numerator": 5
+            },
+            "removed": 5,
+            "sample": 704
+          },
+          "3,12": {
+            "R_k": {
+              "denominator": 1,
+              "numerator": 0
+            },
+            "removed": 0,
+            "sample": 4
+          },
+          "31,268": {
+            "R_k": {
+              "denominator": 1,
+              "numerator": 0
+            },
+            "removed": 0,
+            "sample": 1
+          }
+        }
+      },
+      "original_open_snapshot": {
+        "V": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "by_key": {
+          "13,6": {
+            "R_k": {
+              "denominator": 1,
+              "numerator": 0
+            },
+            "removed": 0,
+            "sample": 3
+          },
+          "19,30": {
+            "R_k": {
+              "denominator": 1,
+              "numerator": 0
+            },
+            "removed": 0,
+            "sample": 704
+          },
+          "3,12": {
+            "R_k": {
+              "denominator": 1,
+              "numerator": 0
+            },
+            "removed": 0,
+            "sample": 4
+          },
+          "31,268": {
+            "R_k": {
+              "denominator": 1,
+              "numerator": 0
+            },
+            "removed": 0,
+            "sample": 1
+          }
+        }
+      },
+      "union_of_checked_rules": {
+        "V": {
+          "denominator": 1408,
+          "numerator": 3
+        },
+        "by_key": {
+          "13,6": {
+            "R_k": {
+              "denominator": 1,
+              "numerator": 0
+            },
+            "removed": 0,
+            "sample": 3
+          },
+          "19,30": {
+            "R_k": {
+              "denominator": 352,
+              "numerator": 3
+            },
+            "removed": 6,
+            "sample": 704
+          },
+          "3,12": {
+            "R_k": {
+              "denominator": 1,
+              "numerator": 0
+            },
+            "removed": 0,
+            "sample": 4
+          },
+          "31,268": {
+            "R_k": {
+              "denominator": 1,
+              "numerator": 0
+            },
+            "removed": 0,
+            "sample": 1
+          }
+        }
+      }
+    }
+  },
+  "manifest": {
+    "carrier_digest": "e6b3d71c73540f20473cc71143c0264e1b57f18f5ff4091edc2000ecb3b5b709",
+    "euler_return_digest": "f1e9fd52bf4c682da6ae2c493e81e640467d2f9716393188df6f63d29ab0ece4",
+    "exact_axis_heights_closed": 6,
+    "experiment_digest": "474818d4a1c5968bd4f11d2e0f1370a1bc7ec7787e450ab61a646645f4611962",
+    "frontier_digest": "ebdb44d974ff0f1da3620faaeade7d18096c777d17eade5f51f051ba350ebe64",
+    "impact_digest": "52b872803d78a3f226d03a770c453f625a46ca173541ef9a6204382c665eb887",
+    "implementation": {
+      "Engine/bottlenecks.py": "848064dd59f1f25a1963774fc0f5a62e70ea67ebe57e1089b2ae7a6c005d3309",
+      "Engine/carrier.py": "f7903524d5b7e7adc170b937c6839d56e4263466621b6d13b7be21865c6f5d9f",
+      "Engine/discovery.py": "3d0e0bc6409da0b3a2d940b1fdcb30f65a2cd97f680c1d0f2a4b4d14b5495e33",
+      "Engine/euler_return.py": "03e7b9e3abd5af383a588ccf101e28d0fc8ff9b5a2c833b6b51782cbdce33f16",
+      "Engine/frontier.py": "7a3477d973e6f025b7381dd2320dd62ace9d21c04ed0d9c8e20293736bb9264d",
+      "Engine/impact.py": "03aa8c97979bbc0f8b75fa81c120a1af5269245f92c71eeac06db0b99e87fe15",
+      "Engine/models.py": "1d899346c4c83f3399b1975ae14c432ebff25ffa92d56cc7dcaf334dd9b0533f",
+      "Engine/test_discovery.py": "7d0283069a129b85df76f75017b04867cfa3c2de49752acd6788352d82bce39b",
+      "Engine/test_frontier.py": "f9c88185e0ea9a585f6d0bf2e957c0d84eeadad81e945b539c822c7bcb4f7cd0",
+      "Engine/test_pipeline.py": "876a32e715a07347d64bb68e8300c3f2705a0543b1738370b86df246a886d3cc",
+      "Engine/v22.py": "7a65d8963e897cbcca680597b0521c5aad9bdf8b386dfc5c91a503d5e6516f5b",
+      "Run.py": "31e622fea28295ff705aee36488ccd93c3cc59cb446d129a6e3b6a30e843725d",
+      "Verifier/VerifyEulerReturn.py": "0c4a341b8ed0a6b116fe2500f19486af920cf3623cabab7bacaad5b471429165",
+      "Verifier/VerifyJointCarrier.py": "fb0650a3e0d48e3381f05770c1eee66c3517e14129f62fa8dff2b10d8ace53a9"
+    },
+    "projection_digest": "bcb5620fd4cba2f86f42088eee1cfc335bae597e80ae760ed73e06930b17f136",
+    "proof_ledger_changed": false,
+    "rows": 797,
+    "seed": 2400,
+    "whole_keys_closed": 0,
+    "whole_shards_closed": 0
+  },
+  "projection": {
+    "classification": "single ordinary supplier hypothesis only (not state exclusions)",
+    "fixed_samples_by_key": {
+      "13,6": {
+        "infeasible": {
+          "bare_budget": 0,
+          "common_index_with_ramified_gap": 0,
+          "common_receiver_index": 0,
+          "independent_receiver_index": 0
+        },
+        "sample": 3,
+        "split": "training"
+      },
+      "19,30": {
+        "infeasible": {
+          "bare_budget": 0,
+          "common_index_with_ramified_gap": 424,
+          "common_receiver_index": 0,
+          "independent_receiver_index": 0
+        },
+        "sample": 704,
+        "split": "training"
+      },
+      "3,12": {
+        "infeasible": {
+          "bare_budget": 0,
+          "common_index_with_ramified_gap": 4,
+          "common_receiver_index": 0,
+          "independent_receiver_index": 0
+        },
+        "sample": 4,
+        "split": "holdout"
+      },
+      "31,268": {
+        "infeasible": {
+          "bare_budget": 0,
+          "common_index_with_ramified_gap": 0,
+          "common_receiver_index": 0,
+          "independent_receiver_index": 0
+        },
+        "sample": 1,
+        "split": "holdout"
+      }
+    }
+  }
+}
