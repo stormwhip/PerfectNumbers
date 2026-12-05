@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from JoinSeven import coverage, gaps, merge
+from JoinSeven import coverage, gaps, low_receipts, merge
 
 
 STRICT = {'floor': 2400}
@@ -26,6 +26,15 @@ class JoinTest(unittest.TestCase):
                   split(11, [2, 4], {'4': STRICT}, tail=22)):
             with self.assertRaises(ValueError):
                 merge([a, b])
+
+    def test_low_replay_partition(self):
+        self.assertEqual(coverage(list(low_receipts({
+            '2': dict(pivot=11, bare_tail=5, old=[2, 4], closed=[2], open=[4]),
+            '4': dict(pivot=13, bare_tail=4, old=[2], closed=[2], open=[]),
+        }))), {2: {'open_paths': [((11, 4),)], 'whole_first': False},
+               4: {'open_paths': [], 'whole_first': True}})
+        with self.assertRaises(ValueError):
+            list(low_receipts({'2': dict(pivot=11, bare_tail=5, old=[2, 4], closed=[2], open=[2]), '4': {}}))
 
     def test_different_firsts_do_not_fill_each_other(self):
         a = dict(key=[7, 24], first=8, sha256='a', proof=split(11, [2, 4], {'2': STRICT}))

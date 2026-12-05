@@ -14,7 +14,7 @@ def merge(nodes):
     """Merge verified nodes only. Return a normalized open/strict proof-domain tree."""
     if not nodes:
         return {'open': True}
-    leaves = [n for n in nodes if 'floor' in n]
+    leaves = [n for n in nodes if 'floor' in n or n == {'strict_arithmetic': True}]
     if leaves:
         return {'strict': True}
     n = nodes[0]
@@ -50,12 +50,29 @@ def coverage(results):
     return output
 
 
+def low_receipts(report):
+    """Adapt the dedicated arithmetic theorem's cold replay, never raw receipt JSON."""
+    if report.keys() != {'2', '4'}:
+        raise ValueError('wrong low-first theorem scope')
+    for f, data in report.items():
+        ds, dead, live = (data[k] for k in ('old', 'closed', 'open'))
+        if (any(len(x) != len(set(x)) for x in (ds, dead, live))
+                or set(dead) & set(live) or set(dead) | set(live) != set(ds)):
+            raise ValueError('wrong low-first theorem partition')
+        yield {'key': [7, 24], 'first': int(f), 'sha256': f'low-theorem:{f}',
+               'proof': {'pivot': data['pivot'], 'domain': ds, 'tail': data['bare_tail'],
+                         'cases': {str(g): {'strict_arithmetic': True} for g in dead}}}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('packets', type=Path, nargs='+')
+    p.add_argument('packets', type=Path, nargs='*')
     p.add_argument('--with-key', action='store_true', help='cold replay the inherited whole-key domain too')
+    p.add_argument('--with-low', action='store_true', help='include the exact low-first arithmetic cuts')
     args = p.parse_args()
     receipts = [invoke(HERE.parent / 'Round3' / 'SevenReplay.py', path.resolve()) for path in args.packets]
+    if args.with_low:
+        receipts.extend(low_receipts(invoke(HERE / 'LowSeven.py', '--summary')))
     fibres = coverage(receipts)
     out = {'key': [7, 24], 'bound_exponent': 2400, 'forbidden': [19],
            'fibres': fibres, 'key_claimed': False, 'shards_claimed': 0}
