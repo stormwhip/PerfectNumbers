@@ -283,6 +283,8 @@ def main():
     results,frontier=H28EulerCut.apply(results,frontier)
     import CloseTwentyEight
     results,frontier=CloseTwentyEight.apply(results,frontier)
+    import CloseTwentySix
+    results,frontier=CloseTwentySix.apply(results,frontier)
     # Reserve Research/*/OpenFrontier.json for the dashboard's global ledgers.
     for name,doc in [('Results.json',results),('LocalFrontier.json',frontier)]:
         dest=H/name
