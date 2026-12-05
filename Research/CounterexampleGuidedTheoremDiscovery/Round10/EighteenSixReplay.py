@@ -7,7 +7,21 @@ import sys
 HERE=Path(__file__).resolve().parent
 sys.path[:0]=[str(HERE),str(HERE.parent/'Round7')]
 from AutoAbsence import verify,require,derive_absences,child_domain,C,Q
-from EighteenSixReturn import replay as arithmetic
+from EighteenSixReturn import replay as arithmetic, input_return, over_two, sig, val, MAX_LEN
+from math import prod
+
+
+def fourth_closed(rows, q):
+    if set(derive_absences(rows))=={3,5}:
+        return True
+    S=prod(sig(z,e) for z,e in rows); fixed=any(e%2 for z,e in rows)
+    names=(3,5,11,13,17,23,31,41,43,71,2551,2801)
+    require(all(C.pc.prime64(p) for p in names),'invalid support labels')
+    ext=[(p,max(val(S,p),2 if fixed or p%4==3 else 1)) for p in names if p not in dict(rows) and S%p==0]
+    if over_two(rows+ext):return True
+    if q<=MAX_LEN:return False
+    bans=(19,)+tuple(p for p in names if p not in dict(rows) and S%p and over_two(rows+ext+[(p,2 if fixed or p%4==3 else 1)]))
+    return input_return(rows,q,bans)['closed']
 
 
 def replay(path):
@@ -28,7 +42,7 @@ def replay(path):
         if 'pivot' not in inner:continue
         q=inner['pivot']; sub,_=child_domain(third[h],tuple(inner.get('active_absent',[19])),q)
         for k,rr in sub.items():
-            if k in inner['cases'] or set(derive_absences(rr))!={3,5}:continue
+            if k in inner['cases'] or not fourth_closed(rr,q):continue
             inner['cases'][k]={'strict_arithmetic':True};extra.append(tuple(map(tuple,rr[2:])))
         inner['missing']=[k for k in inner['missing'] if str(k) not in inner['cases']]
     r['open_paths']=[p for p in r['open_paths'] if tuple(map(tuple,p)) not in extra]

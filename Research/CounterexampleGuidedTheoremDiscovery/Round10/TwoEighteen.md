@@ -19,5 +19,5 @@ The best direct `h28` floor reached only 2099; no factor was found of its 218-di
 
 ```powershell
 $r='Research/CounterexampleGuidedTheoremDiscovery'
-python -I -S -B "$r/Round6/LowTwo.py" "$r/Round10/TwoEighteenPacket.json"
+python -I -S -B "$r/Round6/LowTwo.py" "$r/Round10/TwoEighteenEndPacket.json"
 ```
