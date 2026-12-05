@@ -13,6 +13,17 @@ F = 36
 P = 74567947633
 
 
+def abundance_thirty():
+    p = 1777067600152865011
+    pre = [(7,24), (Q,30)]
+    assert C.pc.prime64(p) and sig(Q,30) % p == 0
+    ds, tail = child_domain(pre, (19,), p)
+    assert '14' in ds and sig(p,14) % 15 == 0
+    assert over_two([(7,24), (3,2), (5,1)]) and 3 % 4 == 3
+    return {'first': 30, 'pivot': p, 'domain': list(map(int,ds)), 'tail': tail,
+            'closed': [14], 'open': [int(g) for g in ds if g != '14']}
+
+
 def replay():
     if not __debug__:
         raise ValueError('do not use -O')
@@ -41,4 +52,6 @@ def replay():
 
 
 if __name__ == '__main__':
-    print(json.dumps(replay(), indent=2))
+    if sys.argv[1:] not in ([], ['--thirty']):
+        raise SystemExit('expected --thirty or no arguments')
+    print(json.dumps(abundance_thirty() if sys.argv[1:] else replay(), indent=2))

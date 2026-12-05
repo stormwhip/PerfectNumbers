@@ -91,12 +91,14 @@ def main():
     if args.with_low or args.round4:
         receipts.extend(low_receipts(invoke(HERE / 'LowSeven.py', '--summary')))
     if args.high_returns:
-        for name, f, open_field in (('ReturnThirtySix', 36, 'arithmetic_open'), ('F46Return', 46, 'open')):
-            data = invoke(HERE.parent / 'Round5' / (name + '.py'))
+        for name, f, open_field, opts in (('ReturnThirtySix', 36, 'arithmetic_open', ()),
+                                           ('F46Return', 46, 'open', ()),
+                                           ('ReturnThirtySix', 30, 'open', ('--thirty',))):
+            data = invoke(HERE.parent / 'Round5' / (name + '.py'), *opts)
             if data['first'] != f:
                 raise ValueError('wrong first for high return transfer')
             receipts.append(arithmetic_receipt(f, data['pivot'], data['domain'], data['tail'],
-                                               data['closed'], data[open_field], name))
+                                               data['closed'], data[open_field], f'{name}:{f}'))
     fibres = coverage(receipts)
     out = {'key': [7, 24], 'bound_exponent': 2400, 'forbidden': [19],
            'fibres': fibres, 'key_claimed': False, 'shards_claimed': 0}
