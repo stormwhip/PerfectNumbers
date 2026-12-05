@@ -28,7 +28,7 @@ def pack(gp, full):
             raise ValueError('not strict')
         return {'roots':roots,'owners':owners,'head':h}
     def src(k,p):
-        return json.loads((HERE/f'LeverageGrow{k}-{p}.json').read_bytes())
+        return json.loads((HERE/f'LeverageGrow{k}Pivot{p}.json').read_bytes())
     direct={str(k):compact(src(k,None)['direct']) for k in (2,4,12,16)}
     final={k:compact(r) for k,r in src(18,2801).items()}
     groups={'direct':direct,'final':final}

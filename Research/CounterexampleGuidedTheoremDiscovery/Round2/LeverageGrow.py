@@ -66,7 +66,7 @@ def main():
     if args.only:
         cases={k:v for k,v in cases.items() if int(k) in args.only}
     tag=str(args.k) if args.third==4 else f'E{args.third}'
-    dest=HERE/f'LeverageGrow{tag}-{args.pivot}.json'
+    dest=HERE/f'LeverageGrow{tag}Pivot{args.pivot}.json'
     records=json.loads(dest.read_bytes()) if args.resume and dest.exists() else {}
     for key, rr in cases.items():
         s=C.State(rr)

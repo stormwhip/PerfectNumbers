@@ -192,7 +192,7 @@ def main():
     import sys
     here = Path(__file__).resolve().parents[1]
     sys.path.insert(0, str(here))
-    from Engine.frontier import extract
+    from Engine.Frontier import extract
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--repo', type=Path, default=here.parents[1])
     ap.add_argument('--root-budget', type=int, default=32_000)
