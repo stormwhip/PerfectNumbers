@@ -101,6 +101,8 @@ The [(12,22) cover](Continuation/F/Close22.py) reconstructs the primary exponent
 
 The [descendant covers](Continuation/F/FactorAxes.py) certify the divisor-sum factors and check complete exponent spectra on compulsory prime axes. In `(12,26)`, the primary heights 6, 8 and 18 leave secondary heights `{2}`, `{2,4}` and `{2,4}` on their respective axes. In `(12,28)`, both tertiary heights in the path with primary height 1 and secondary height 2 are excluded. The fixed-Euler primary height 1 now leaves only secondary height 6. Both whole cells remain open.
 
+From checkpoint `b554392f`, the [fixed-Euler last leaf](Continuation/F/H28EulerSix.py) authenticates the 85-digit prime `L=(P+1)/(2·3·61·281·75616811·249225257)` using an [offline ECPP chain](Continuation/F/H28ExtraPrimes.json). For `v_P=1,v_Q=6`, `L` divides the unpaid output and must be an ordinary owner, not Euler. Naming this owner in the existing three-receiver joint price yields floor 2472, without assuming a factorization of `Φ₇(Q)`. The [binder](Continuation/H28EulerCut.py) removes the last secondary height 6 and hence the whole primary height 1. The primary square remains; this is not a whole-cell exclusion.
+
 The continuation from the 46-cell historical complement now excludes **28** whole cells and **11** of its 17 original h6 triples. The [exact local frontier](LocalFrontier.json) retains **18** second cells (`1/14/3`) and **6** original triples. The official ledger is unchanged.
 
 ## Offline verification

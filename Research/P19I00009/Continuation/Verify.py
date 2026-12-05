@@ -279,6 +279,8 @@ def main():
     results,frontier=FinishPairs.apply(results,frontier,FinishPairs.run_bundles(args.workers))
     results,frontier=CloseTwentyTwo.apply(results,frontier,CloseTwentyTwo.replay())
     results,frontier=BindFactorAxes.apply(results,frontier,BindFactorAxes.replay(args.workers))
+    import H28EulerCut
+    results,frontier=H28EulerCut.apply(results,frontier)
     # Reserve Research/*/OpenFrontier.json for the dashboard's global ledgers.
     for name,doc in [('Results.json',results),('LocalFrontier.json',frontier)]:
         dest=H/name
