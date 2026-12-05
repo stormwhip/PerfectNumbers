@@ -115,6 +115,8 @@ The [f12/h18 binder](Continuation/CloseTwelveEighteen.py) covers its three prima
 
 The [f12/h16 binder](Continuation/CloseTwelveSixteen.py) checks exactly the three remaining prefixes `(2,1,2)`, `(2,2)` and `(4)`. Their [compulsory-owner spectra](Continuation/F/H16Residual.py) have 15, 3 and 13 heights. In the primary quartic the next owner `99689410174419041396553901` has three low children that require further splits: at heights 1, 2 and 4 there are respectively 11, 6 and 5 exact descendants. No assumption about the Euler location is inherited from a sibling.
 
+The [six-cell refinement](Continuation/RefineLocalCells.py) leaves only the two prefixes `(2,2)` and `(2,4)` in h14, and six of the nine previously live prefixes in h30. The h30 proof reprices the h26 sextic output under the actual h30 parent, rather than importing an h26 size bound. Four fresh primary axes at h2, h4, h6 and h40 have respectively 25, 17, 25 and 15 excluded heights, with 20, 16, 19 and 17 heights retained. [ReplayLocalDelta](Continuation/ReplayLocalDelta.py) can independently rebuild the post-`b554392f` changes starting from that commit's two JSON blobs.
+
 The continuation from the 46-cell historical complement now excludes **33** whole cells and **12** of its 17 original h6 triples. The [exact local frontier](LocalFrontier.json) retains **13** second cells (`1/9/3`) and **5** original triples. The official ledger is unchanged.
 
 ## Offline verification

@@ -293,6 +293,8 @@ def main():
     results,frontier=CloseTwelveEighteen.apply(results,frontier)
     import CloseTwelveSixteen
     results,frontier=CloseTwelveSixteen.apply(results,frontier)
+    import RefineLocalCells
+    results,frontier=RefineLocalCells.apply(results,frontier)
     # Reserve Research/*/OpenFrontier.json for the dashboard's global ledgers.
     for name,doc in [('Results.json',results),('LocalFrontier.json',frontier)]:
         dest=H/name
