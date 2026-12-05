@@ -221,39 +221,6 @@
         "Continuation/F/H16SixQuadratic.py"
       ]
     },
-    "12,18": {
-      "closed": [
-        8,
-        10,
-        12
-      ],
-      "coordinate": "forced_owner_exponent",
-      "open": [
-        2,
-        4,
-        6
-      ],
-      "owner": "67561226583057180995879464133960209712168459381527",
-      "owner=2": {
-        "closed": [
-          4,
-          6,
-          8,
-          10,
-          12
-        ],
-        "coordinate": "forced_owner_exponent",
-        "open": [
-          2
-        ],
-        "owner": "170016937907823465719610468590854349685011964511",
-        "proofs": [
-          "Continuation/F/H18NestedUpper.py",
-          "Continuation/F/H18Q4Quadratic.py"
-        ]
-      },
-      "proof": "Continuation/F/H18Upper.py"
-    },
     "12,30": {
       "closed": [
         4,
@@ -1841,7 +1808,6 @@
       10,
       14,
       16,
-      18,
       30,
       40,
       42

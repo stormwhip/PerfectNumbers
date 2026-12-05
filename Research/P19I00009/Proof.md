@@ -111,7 +111,9 @@ For `(12,66)` the [free-exterior binder](Continuation/CloseSixtySix.py) checks t
 
 The [original x20 proof](Continuation/A/H6ProductAxes.py) authenticates its exact anchor-2 parent, including the bans on 5 and 7. A prime factor of `Φ₇(719850697)` has 14 possible heights with first unaffordable height 38; its odd heights and height 6 emit a banned prime. The square and quartic lead to exact axes of sizes seven and two. Two lower children of the square have further axes of sizes seven and three. This closes `(2,719850697,20)` in full, not the enclosing `(2,6)` cell.
 
-The continuation from the 46-cell historical complement now excludes **31** whole cells and **12** of its 17 original h6 triples. The [exact local frontier](LocalFrontier.json) retains **15** second cells (`1/11/3`) and **5** original triples. The official ledger is unchanged.
+The [f12/h18 binder](Continuation/CloseTwelveEighteen.py) covers its three primary heights `2,4,6`. At 2 the prior exact square leads to a five-height [forced axis](Continuation/F/H18Residual.py); its low square has two children. At 4 the next compulsory prime has only the square, and at 6 all seven even heights from 2 through 14 terminate. This exclusion is for `(12,18)`, not `(18,1)`.
+
+The continuation from the 46-cell historical complement now excludes **32** whole cells and **12** of its 17 original h6 triples. The [exact local frontier](LocalFrontier.json) retains **14** second cells (`1/10/3`) and **5** original triples. The official ledger is unchanged.
 
 ## Offline verification
 
