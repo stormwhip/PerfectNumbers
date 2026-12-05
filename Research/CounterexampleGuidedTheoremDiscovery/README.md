@@ -10,7 +10,7 @@ CGTD 把证明器未能排除的**条件作用域**作为研究数据，而不�
 
 ```sh
 python -B Research/CounterexampleGuidedTheoremDiscovery/Run.py
-python -B -m unittest discover -s Research/CounterexampleGuidedTheoremDiscovery/Engine -v
+python -B -m unittest discover -s Research/CounterexampleGuidedTheoremDiscovery/Engine -p "Test*.py" -v
 ```
 
 WSL 如无 `python` 命令，请用 `python3`。默认结果写入忽略提交的 `runs/`；可传 `--out DIR`。`--seed` 固定随机实验，`--fresh` 丢弃阶段缓存，`--workers 1` 串行执行，默认两个工作线程调度彼此独立的分析与猜想任务（Python 算术并不保证并行加速）。`--holdout P E` 可重复，默认将 `(3,12)` 和 `(31,268)` 排除在猜想生成之外；没有算术义务的键不伪造测试样本。并行的多次运行应各自使用输出目录。

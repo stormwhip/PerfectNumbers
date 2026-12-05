@@ -10,14 +10,14 @@ from pathlib import Path
 import sqlite3
 import tempfile
 
-from Engine.bottlenecks import analyze
-from Engine.carrier import bind as bind_carrier
-from Engine.discovery import discover
-from Engine.euler_return import bind as bind_euler_return
-from Engine.frontier import extract
-from Engine.impact import evaluate
-from Engine.models import measure
-from Engine.v22 import import_open
+from Engine.Bottlenecks import analyze
+from Engine.Carrier import bind as bind_carrier
+from Engine.Discovery import discover
+from Engine.EulerReturn import bind as bind_euler_return
+from Engine.Frontier import extract
+from Engine.Impact import evaluate
+from Engine.Models import measure
+from Engine.V22 import import_open
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -101,8 +101,10 @@ def main(argv=None):
     snapshot = digest(rows)
     atomic_text(args.out / "frontier.jsonl", "".join(canonical(row) + "\n" for row in rows))
     store(args.out / "frontier.sqlite3", rows, snapshot)
+    code_paths = [Path(__file__).resolve(), *(HERE / 'Engine').glob('*.py'),
+                  *(HERE / 'Verifier').glob('*.py')]
     implementation = {p.relative_to(HERE).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-                      for p in sorted(HERE.rglob("*.py")) if "runs" not in p.relative_to(HERE).parts}
+                      for p in sorted(code_paths)}
     fingerprint = digest([snapshot, implementation, args.seed, args.targeted_trials, sorted(holdout)])
     resume = not args.fresh
     train = [row for row in rows if tuple(row["key"]) not in holdout]

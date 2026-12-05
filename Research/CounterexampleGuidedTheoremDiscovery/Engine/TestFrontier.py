@@ -5,9 +5,9 @@ from pathlib import Path
 import unittest
 
 if __package__:
-    from .frontier import extract, H42, LEDGER, OBLIGATIONS, ORIGINAL, X2
+    from .Frontier import extract, H42, LEDGER, OBLIGATIONS, ORIGINAL, X2
 else:
-    from frontier import extract, H42, LEDGER, OBLIGATIONS, ORIGINAL, X2
+    from Frontier import extract, H42, LEDGER, OBLIGATIONS, ORIGINAL, X2
 
 
 REPO = Path(__file__).resolve().parents[3]

@@ -4,9 +4,9 @@ import json
 import unittest
 
 if __package__:
-    from .discovery import discover
+    from .Discovery import discover
 else:
-    from discovery import discover
+    from Discovery import discover
 
 
 def row(returns, *, ident="toy", status="OPEN", fixed=(), banned=()):

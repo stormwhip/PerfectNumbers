@@ -4,11 +4,11 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from carrier import bind as carrier
-from euler_return import bind as euler_return
-from frontier import extract
-from impact import evaluate
-from v22 import import_open
+from Carrier import bind as carrier
+from EulerReturn import bind as euler_return
+from Frontier import extract
+from Impact import evaluate
+from V22 import import_open
 
 HERE = Path(__file__).resolve().parents[1]
 ROOT = HERE.parents[1]
