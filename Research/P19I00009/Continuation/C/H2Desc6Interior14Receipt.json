@@ -1,0 +1,218 @@
+{
+  "scope": [
+    18,
+    2,
+    206803,
+    6,
+    326426650671183284198793587,
+    14
+  ],
+  "two_target": {
+    "scope": [
+      18,
+      2,
+      206803,
+      6,
+      326426650671183284198793587,
+      14
+    ],
+    "rows": [
+      [
+        19,
+        30
+      ],
+      [
+        243270318891483838103593381595151809701,
+        18
+      ],
+      [
+        42409,
+        2
+      ],
+      [
+        206803,
+        6
+      ],
+      [
+        326426650671183284198793587,
+        14
+      ]
+    ],
+    "closed": false,
+    "floors": {
+      "other": 2535,
+      "interior": 2228,
+      "exterior_unnamed": 2539,
+      "exterior_named": 2539
+    },
+    "strict_roles": [
+      "exterior_named",
+      "exterior_unnamed",
+      "other"
+    ],
+    "coordinates": {
+      "interior": 10,
+      "exterior_unnamed": 0,
+      "exterior_named": 0
+    },
+    "owners": {
+      "3": [
+        1,
+        203
+      ],
+      "13": [
+        1,
+        87
+      ],
+      "43": [
+        1,
+        50
+      ],
+      "71": [
+        1,
+        35
+      ],
+      "223": [
+        1,
+        41
+      ],
+      "241": [
+        1,
+        33
+      ],
+      "5573": [
+        1,
+        22
+      ],
+      "11171": [
+        1,
+        19
+      ],
+      "18973": [
+        1,
+        23
+      ],
+      "8075839909": [
+        1,
+        6
+      ]
+    },
+    "anonymous_block_floors": [
+      685,
+      347
+    ],
+    "anonymous_parity": [
+      10001,
+      10001
+    ]
+  },
+  "linear": {
+    "scope": [
+      18,
+      2,
+      206803,
+      6,
+      326426650671183284198793587,
+      14
+    ],
+    "targets": [
+      243270318891483838103593381595151809701,
+      42409,
+      206803
+    ],
+    "raw_floor": 2591,
+    "support": {
+      "absent_bases": [
+        5,
+        7
+      ],
+      "minima": [
+        [
+          3,
+          2
+        ],
+        [
+          13,
+          2
+        ],
+        [
+          43,
+          2
+        ],
+        [
+          71,
+          2
+        ],
+        [
+          223,
+          2
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          5573,
+          1
+        ],
+        [
+          11171,
+          2
+        ],
+        [
+          18973,
+          1
+        ],
+        [
+          8075839909,
+          4
+        ]
+      ],
+      "steps": [
+        [
+          5,
+          7
+        ]
+      ],
+      "abundant": false
+    },
+    "interior": [
+      {
+        "index": 19,
+        "interior_boxes": 15
+      },
+      {
+        "index": 1,
+        "interior_boxes": 0
+      }
+    ],
+    "exterior": [
+      {
+        "source": 0,
+        "coordinates": 0,
+        "paths": 0
+      },
+      {
+        "source": 1,
+        "coordinates": 0,
+        "paths": 0
+      },
+      {
+        "source": 2,
+        "coordinates": 0,
+        "paths": 0
+      }
+    ],
+    "closed_interior": false,
+    "closed_exterior": true
+  },
+  "certificate": {
+    "geometry_sha256": "76387e43bec8706652ca5c1fe7456bcb8ed06a8f8301732102a64103ea03c57e",
+    "classes": 15,
+    "bands": 1139,
+    "polynomials": 1139,
+    "root_candidates": 0,
+    "closed": true
+  },
+  "closed": true
+}

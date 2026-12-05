@@ -250,7 +250,7 @@ def main():
     p.add_argument('--workers',type=int,default=1,choices=range(1,7),help='independent replay processes; coverage is unchanged')
     args=p.parse_args()
     sys.path.insert(0,str(HERE))
-    import Increment,Next,Scoped,Tightened,Latest,Advance,Expand,Refinements,Progress,MidClosures,FurtherClosures,FinalNarrow,NarrowAgain,SealNext,CutAgain,FollowOn,ThinAgain,ResidualCuts,CloseMore
+    import Increment,Next,Scoped,Tightened,Latest,Advance,Expand,Refinements,Progress,MidClosures,FurtherClosures,FinalNarrow,NarrowAgain,SealNext,CutAgain,FollowOn,ThinAgain,ResidualCuts,CloseMore,ScopeCuts,FinishSix,RefineLater,Deepen,FinishPairs
     results,frontier=replay(args.cold_archive,args.workers)
     results,frontier=Increment.apply(results,frontier,Increment.run_bundles(args.workers))
     results,frontier=Next.apply(results,frontier,Next.run_bundles(args.workers))
@@ -271,6 +271,11 @@ def main():
     results,frontier=ThinAgain.apply(results,frontier,ThinAgain.run_bundles(args.workers))
     results,frontier=ResidualCuts.apply(results,frontier,ResidualCuts.run_bundles(args.workers))
     results,frontier=CloseMore.apply(results,frontier,CloseMore.run_bundles(args.workers))
+    results,frontier=ScopeCuts.apply(results,frontier,ScopeCuts.run_bundles(args.workers))
+    results,frontier=FinishSix.apply(results,frontier,FinishSix.run_bundles(args.workers))
+    results,frontier=RefineLater.apply(results,frontier,RefineLater.run_bundles(args.workers))
+    results,frontier=Deepen.apply(results,frontier,Deepen.run_bundles(args.workers))
+    results,frontier=FinishPairs.apply(results,frontier,FinishPairs.run_bundles(args.workers))
     # Reserve Research/*/OpenFrontier.json for the dashboard's global ledgers.
     for name,doc in [('Results.json',results),('LocalFrontier.json',frontier)]:
         dest=H/name

@@ -1,0 +1,505 @@
+{
+  "scope": [
+    18,
+    2
+  ],
+  "owner": 206803,
+  "cuts": [
+    {
+      "scope": [
+        18,
+        2,
+        206803,
+        48
+      ],
+      "support": {
+        "absent_bases": [
+          5
+        ],
+        "minima": [
+          [
+            3,
+            2
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            43,
+            2
+          ],
+          [
+            197,
+            1
+          ],
+          [
+            223,
+            2
+          ],
+          [
+            5573,
+            1
+          ],
+          [
+            10781,
+            1
+          ],
+          [
+            326426650671183284198793587,
+            2
+          ]
+        ],
+        "steps": [
+          [
+            5
+          ]
+        ],
+        "abundant": false
+      },
+      "two_target": {
+        "scope": [
+          18,
+          2,
+          206803,
+          48
+        ],
+        "rows": [
+          [
+            19,
+            30
+          ],
+          [
+            243270318891483838103593381595151809701,
+            18
+          ],
+          [
+            42409,
+            2
+          ],
+          [
+            206803,
+            48
+          ]
+        ],
+        "closed": false,
+        "floors": {
+          "other": 2388,
+          "interior": 2081,
+          "exterior_unnamed": 2081,
+          "exterior_named": 2388
+        },
+        "strict_roles": [],
+        "coordinates": {
+          "interior": 18,
+          "exterior_unnamed": 22,
+          "exterior_named": 2
+        },
+        "owners": {
+          "3": [
+            1,
+            484
+          ],
+          "13": [
+            1,
+            207
+          ],
+          "43": [
+            1,
+            141
+          ],
+          "197": [
+            1,
+            101
+          ],
+          "223": [
+            1,
+            98
+          ],
+          "5573": [
+            1,
+            62
+          ],
+          "10781": [
+            1,
+            45
+          ],
+          "326426650671183284198793587": [
+            1,
+            9
+          ]
+        },
+        "anonymous_block_floors": [
+          685,
+          216
+        ],
+        "anonymous_parity": [
+          10001,
+          10001
+        ]
+      },
+      "triple": {
+        "scope": [
+          18,
+          2,
+          206803,
+          48
+        ],
+        "rows": [
+          [
+            19,
+            30
+          ],
+          [
+            243270318891483838103593381595151809701,
+            18
+          ],
+          [
+            42409,
+            2
+          ],
+          [
+            206803,
+            48
+          ]
+        ],
+        "targets": [
+          243270318891483838103593381595151809701,
+          42409,
+          206803
+        ],
+        "gaps": [
+          17,
+          1,
+          47
+        ],
+        "other_floor": 2873,
+        "strict_roles": [
+          "exterior_named",
+          "exterior_unnamed",
+          "interior",
+          "other"
+        ],
+        "counts": {
+          "interior": 0,
+          "exterior_unnamed": 0,
+          "exterior_named": 0
+        },
+        "interior_scan": [
+          0,
+          0
+        ],
+        "closed": true
+      },
+      "linear": null,
+      "closed": true
+    },
+    {
+      "scope": [
+        18,
+        2,
+        206803,
+        52
+      ],
+      "support": {
+        "absent_bases": [],
+        "minima": [
+          [
+            3,
+            2
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            107,
+            2
+          ],
+          [
+            223,
+            2
+          ],
+          [
+            1697,
+            1
+          ]
+        ],
+        "steps": [],
+        "abundant": false
+      },
+      "two_target": {
+        "scope": [
+          18,
+          2,
+          206803,
+          52
+        ],
+        "rows": [
+          [
+            19,
+            30
+          ],
+          [
+            243270318891483838103593381595151809701,
+            18
+          ],
+          [
+            42409,
+            2
+          ],
+          [
+            206803,
+            52
+          ]
+        ],
+        "closed": false,
+        "floors": {
+          "other": 2344,
+          "interior": 2036,
+          "exterior_unnamed": 2036,
+          "exterior_named": 2347
+        },
+        "strict_roles": [],
+        "coordinates": {
+          "interior": 18,
+          "exterior_unnamed": 22,
+          "exterior_named": 4
+        },
+        "owners": {
+          "3": [
+            1,
+            440
+          ],
+          "13": [
+            1,
+            188
+          ],
+          "107": [
+            1,
+            103
+          ],
+          "223": [
+            1,
+            89
+          ],
+          "1697": [
+            1,
+            65
+          ]
+        },
+        "anonymous_block_floors": [
+          685,
+          271
+        ],
+        "anonymous_parity": [
+          10001,
+          10001
+        ]
+      },
+      "triple": {
+        "scope": [
+          18,
+          2,
+          206803,
+          52
+        ],
+        "rows": [
+          [
+            19,
+            30
+          ],
+          [
+            243270318891483838103593381595151809701,
+            18
+          ],
+          [
+            42409,
+            2
+          ],
+          [
+            206803,
+            52
+          ]
+        ],
+        "targets": [
+          243270318891483838103593381595151809701,
+          42409,
+          206803
+        ],
+        "gaps": [
+          17,
+          1,
+          51
+        ],
+        "other_floor": 2871,
+        "strict_roles": [
+          "exterior_named",
+          "exterior_unnamed",
+          "interior",
+          "other"
+        ],
+        "counts": {
+          "interior": 0,
+          "exterior_unnamed": 0,
+          "exterior_named": 0
+        },
+        "interior_scan": [
+          0,
+          0
+        ],
+        "closed": true
+      },
+      "linear": null,
+      "closed": true
+    },
+    {
+      "scope": [
+        18,
+        2,
+        206803,
+        58
+      ],
+      "support": {
+        "absent_bases": [],
+        "minima": [
+          [
+            3,
+            2
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            223,
+            2
+          ]
+        ],
+        "steps": [],
+        "abundant": false
+      },
+      "two_target": {
+        "scope": [
+          18,
+          2,
+          206803,
+          58
+        ],
+        "rows": [
+          [
+            19,
+            30
+          ],
+          [
+            243270318891483838103593381595151809701,
+            18
+          ],
+          [
+            42409,
+            2
+          ],
+          [
+            206803,
+            58
+          ]
+        ],
+        "closed": false,
+        "floors": {
+          "other": 2368,
+          "interior": 2057,
+          "exterior_unnamed": 2057,
+          "exterior_named": 2369
+        },
+        "strict_roles": [],
+        "coordinates": {
+          "interior": 18,
+          "exterior_unnamed": 20,
+          "exterior_named": 2
+        },
+        "owners": {
+          "3": [
+            1,
+            373
+          ],
+          "13": [
+            1,
+            160
+          ],
+          "223": [
+            1,
+            76
+          ]
+        },
+        "anonymous_block_floors": [
+          685,
+          308
+        ],
+        "anonymous_parity": [
+          10001,
+          10001
+        ]
+      },
+      "triple": {
+        "scope": [
+          18,
+          2,
+          206803,
+          58
+        ],
+        "rows": [
+          [
+            19,
+            30
+          ],
+          [
+            243270318891483838103593381595151809701,
+            18
+          ],
+          [
+            42409,
+            2
+          ],
+          [
+            206803,
+            58
+          ]
+        ],
+        "targets": [
+          243270318891483838103593381595151809701,
+          42409,
+          206803
+        ],
+        "gaps": [
+          17,
+          1,
+          57
+        ],
+        "other_floor": 2959,
+        "strict_roles": [
+          "exterior_named",
+          "exterior_unnamed",
+          "interior",
+          "other"
+        ],
+        "counts": {
+          "interior": 0,
+          "exterior_unnamed": 0,
+          "exterior_named": 0
+        },
+        "interior_scan": [
+          0,
+          0
+        ],
+        "closed": true
+      },
+      "linear": null,
+      "closed": true
+    }
+  ],
+  "exact_heights_excluded": [
+    48,
+    52,
+    58
+  ]
+}

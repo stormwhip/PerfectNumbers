@@ -91,7 +91,13 @@ A [further binding](Continuation/CutAgain.py) closes [(12,24)](Continuation/B/Cl
 
 [CloseMore](Continuation/CloseMore.py) exhausts the [last captive-owner axes of `(12,12)`](Continuation/B/Close12.md), including the nontrivial degree-13 carrier checked over 27,504 CRT classes with zero surviving divisors. It also records separate scoped cuts in `(12,10)`, `(12,34)`, and `(18,2)`, and leaves only primary height 10 in `(18,6)` after the [complete height-12 cover](Continuation/D/H6P12Inventory.md).
 
-The continuation from the 46-cell historical complement now excludes **24** whole cells and **11** of its 17 original h6 triples. The [exact local frontier](LocalFrontier.json) retains **22** second cells (`1/17/4`) and **6** original triples. The official ledger is unchanged.
+[ScopeCuts](Continuation/ScopeCuts.py) refines descendant axes in `(12,10)`, `(12,34)`, `(12,48)`, `(18,2)`, and `(18,4)` and further narrows the alternative compulsory-owner axes of the `(2,719850697,4)` original triple. These subsidiary exclusions do not change whole-cell or original-triple coverage.
+
+[FinishSix](Continuation/FinishSix.py) closes `(18,6)` after exhausting the [last primary height 10](Continuation/D/H6P10WholeInventory.md). The nested compulsory-owner spectra have 11, 20 and 20 heights, respectively; the final `34695907^12` case has a complete carrier scan with no admissible divisors. This is separate from the original h6 triples under `(2,6)`. [RefineLater](Continuation/RefineLater.py) separately excludes primary height 18 in `(18,2)`.
+
+[Deepen](Continuation/Deepen.py) binds further scoped cuts in `(2,6)`, `(12,30)`, `(12,34)`, `(18,2)`, and `(18,4)`. [FinishPairs](Continuation/FinishPairs.py) closes `(12,34)` and `(12,48)`. The h34 proof uses the actual valuation 34, rechecking [37 square leaves](Continuation/B/H34SquareTwo.py) and [28 quartic leaves](Continuation/B/H34SquareFour.py) rather than importing h48's bounds. For h48, the [square cover](Continuation/D/H48Q2Whole.py) checks 51 leaves on six compulsory-owner axes; [the exponent-16 proof](Continuation/B/H48Q16.py) certifies its 156-digit compulsory prime and excludes its only admissible height.
+
+The continuation from the 46-cell historical complement now excludes **27** whole cells and **11** of its 17 original h6 triples. The [exact local frontier](LocalFrontier.json) retains **19** second cells (`1/15/3`) and **6** original triples. The official ledger is unchanged.
 
 ## Offline verification
 
