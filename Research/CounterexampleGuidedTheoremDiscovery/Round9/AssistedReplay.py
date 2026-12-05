@@ -27,10 +27,25 @@ def frozen_packets():
               'AssistTwentyTwoSupplementPacket'))]
 
 
-def run(packets, workers=1):
+def high_eighteen():
+    r=invoke(HERE/'AssistEighteenHighReplay.py',HERE/'AssistEighteenHighPacket.json')
+    if r['key']!=[7,24] or r['first']!=18 or not r['g16_complete']:
+        raise ValueError('wrong f18 high replay scope')
+    return r
+
+
+def run(packets, workers=1, *, round9=False):
     baseline, proofs=evidence(workers)
     with ThreadPoolExecutor(max_workers=workers) as pool:
         additions=list(pool.map(forest_packet,packets))
+    if round9:
+        additions.append(high_eighteen())
+        for name in ('AssistTwoResidualPacket','AssistTwoG12FullPacket','AssistTwoDeepPacket',
+                     'AssistTwoDeepSupplementPacket'):
+            r=invoke(HERE/'AssistTwoReplay.py',HERE/(name+'.json'))
+            if r['key']!=[7,24] or r['first']!=2:
+                raise ValueError('wrong low-two replay scope')
+            additions.append(r)
     result=compose_assisted(baseline,[*proofs,*additions])
     return {**result,'new_packets':[{k:r[k] for k in ('first','sha256','new_complete')} for r in additions]}
 
@@ -42,7 +57,7 @@ if __name__=='__main__':
     p.add_argument('--round9',action='store_true',help='include frozen Round 9 assisted packets')
     p.add_argument('--workers',type=int,default=4,choices=range(1,9))
     a=p.parse_args()
-    result=run([*(frozen_packets() if a.round9 else []),*a.packet],a.workers)
+    result=run([*(frozen_packets() if a.round9 else []),*a.packet],a.workers,round9=a.round9)
     if a.require_key and not result['canonical_key_proved']:
         raise SystemExit(f"canonical key still open at {result['remaining']}")
     print(json.dumps(result,indent=2))
