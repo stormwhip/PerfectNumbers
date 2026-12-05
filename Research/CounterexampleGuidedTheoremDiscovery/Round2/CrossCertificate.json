@@ -1,0 +1,132 @@
+{
+  "scope": {
+    "bound_power": 2400,
+    "base": [
+      [
+        3,
+        12
+      ],
+      [
+        398581,
+        108
+      ],
+      [
+        797161,
+        1
+      ]
+    ],
+    "ban": [
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43
+    ],
+    "euler": 797161,
+    "mandatory": 47,
+    "heights": [
+      18,
+      30,
+      42
+    ]
+  },
+  "weight_exponents": {
+    "398581": 18,
+    "47": 120
+  },
+  "P_bank": {
+    "probes": 3,
+    "depth": {
+      "3": 107,
+      "5": 78,
+      "7": 52,
+      "13": 26,
+      "15": 22,
+      "21": 15,
+      "35": 9,
+      "39": 8,
+      "65": 5,
+      "73": 4,
+      "91": 3,
+      "105": 3,
+      "195": 2,
+      "219": 1,
+      "273": 1,
+      "365": 1,
+      "455": 1,
+      "511": 1,
+      "949": 0
+    },
+    "rebate_bases": 1,
+    "rebates": 1,
+    "bank_sha256": "6f2bb112abcf92885c7cf767ab01c49380d837b885706befe59d43b047edba81"
+  },
+  "Q_bank": {
+    "probes": 9174,
+    "depth": {
+      "23": 42,
+      "47": 1
+    },
+    "rebate_bases": 138,
+    "rebates": 138,
+    "bank_sha256": "8f5d47c2f158e5960313e8c0d4135fe10cf61955245d3513e837488ba25b2be4"
+  },
+  "budget_bits": 7973,
+  "conditional_no_rebate_pairs": [
+    [
+      53,
+      2
+    ],
+    [
+      71,
+      2
+    ],
+    [
+      83209719751,
+      8
+    ]
+  ],
+  "result": {
+    "18": {
+      "unconditional": {
+        "floor_bits": 7741,
+        "strict_cut": false
+      },
+      "P_only": {
+        "floor_bits": 6148,
+        "strict_cut": false
+      },
+      "conditional": {
+        "floor_bits": 8056,
+        "strict_cut": true
+      }
+    },
+    "30": {
+      "unconditional": {
+        "floor_bits": 9182,
+        "strict_cut": true
+      },
+      "P_only": {
+        "floor_bits": 6282,
+        "strict_cut": false
+      }
+    },
+    "42": {
+      "unconditional": {
+        "floor_bits": 10645,
+        "strict_cut": true
+      },
+      "P_only": {
+        "floor_bits": 6415,
+        "strict_cut": false
+      }
+    }
+  }
+}
