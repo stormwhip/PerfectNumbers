@@ -1,0 +1,41 @@
+{
+  "key": [
+    7,
+    24
+  ],
+  "bound_exponent": 2400,
+  "forbidden": [
+    19
+  ],
+  "first": 30,
+  "pivot": 1777067600152865011,
+  "domain": [
+    2,
+    4,
+    6,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42
+  ],
+  "tail": 87,
+  "open_paths": [],
+  "whole_first": true,
+  "new_complete": [
+    30
+  ],
+  "key_closed": false,
+  "shards_claimed": 0
+}
