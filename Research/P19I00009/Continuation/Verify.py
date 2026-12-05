@@ -299,6 +299,8 @@ def main():
     results,frontier=OriginalCuts.apply(results,frontier)
     import CloseOriginalSix
     results,frontier=CloseOriginalSix.apply(results,frontier)
+    import RefineEulerAndUpper
+    results,frontier=RefineEulerAndUpper.apply(results,frontier)
     # Reserve Research/*/OpenFrontier.json for the dashboard's global ledgers.
     for name,doc in [('Results.json',results),('LocalFrontier.json',frontier)]:
         dest=H/name

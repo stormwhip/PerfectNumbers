@@ -121,6 +121,8 @@ The [original-triple refinements](Continuation/OriginalCuts.py) cut exact root h
 
 The continuation from the 46-cell historical complement now excludes **33** whole cells and **13** of its 17 original h6 triples. Relative to `b554392f` this excludes five whole cells and two original triples. The [exact local frontier](LocalFrontier.json) retains **13** second cells (`1/9/3`) and **4** original triples. The official ledger is unchanged.
 
+The [Euler and upper cuts](Continuation/RefineEulerAndUpper.py) exclude h10/P1/C2 in full, five more h40 heights, h8 height 36, f18/h2 heights 40 and 42 and f18/h4 heights 28 and 30. For h14 `(2,4)` the complete fourth-power output fixes a 100-digit prime whose spectrum is exactly `{2,4}`. Both children close. Only `(2,2)` survives in h14. The [work list](RemainingObligations.json) gives exact return gaps and residual multiplier caps, not asserted contradictions, per remaining scope.
+
 ## Offline verification
 
 ```sh
