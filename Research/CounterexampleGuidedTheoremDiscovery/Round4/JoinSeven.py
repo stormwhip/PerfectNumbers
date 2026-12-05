@@ -55,13 +55,27 @@ def low_receipts(report):
     if report.keys() != {'2', '4'}:
         raise ValueError('wrong low-first theorem scope')
     for f, data in report.items():
-        ds, dead, live = (data[k] for k in ('old', 'closed', 'open'))
-        if (any(len(x) != len(set(x)) for x in (ds, dead, live))
-                or set(dead) & set(live) or set(dead) | set(live) != set(ds)):
-            raise ValueError('wrong low-first theorem partition')
-        yield {'key': [7, 24], 'first': int(f), 'sha256': f'low-theorem:{f}',
-               'proof': {'pivot': data['pivot'], 'domain': ds, 'tail': data['bare_tail'],
-                         'cases': {str(g): {'strict_arithmetic': True} for g in dead}}}
+        yield arithmetic_receipt(int(f), data['pivot'], data['old'], data['bare_tail'],
+                                 data['closed'], data['open'], f'low-theorem:{f}')
+
+
+def arithmetic_receipt(f, pivot, ds, tail, dead, live, rule):
+    if (any(type(x) is not int or x <= 0 for vals in (ds, dead, live) for x in vals)
+            or any(len(x) != len(set(x)) for x in (ds, dead, live))
+            or set(dead) & set(live) or set(dead) | set(live) != set(ds)):
+        raise ValueError('wrong arithmetic theorem partition')
+    return {'key': [7, 24], 'first': f, 'sha256': rule,
+            'proof': {'pivot': pivot, 'domain': ds, 'tail': tail,
+                      'cases': {str(g): {'strict_arithmetic': True} for g in dead}}}
+
+
+def frozen_round4_packets():
+    """Exact release roster; never include a newly discovered scratch packet by glob."""
+    r3 = HERE.parent / 'Round3'
+    return [*(r3 / f'SevenF{f}.json' for f in (6,8,10,12,14,22,24,26,40,42,52,58,60)),
+            *(HERE / f'CompulsoryF{f}.json' for f in (18,30,36,46)),
+            *(HERE / (name + '.json') for name in ('MidSevenNestedPacket', 'NearSevenF52',
+                'NearSevenF52G10', 'NearSevenF8G1', 'NearSevenF8G2'))]
 
 
 def main():
@@ -69,10 +83,20 @@ def main():
     p.add_argument('packets', type=Path, nargs='*')
     p.add_argument('--with-key', action='store_true', help='cold replay the inherited whole-key domain too')
     p.add_argument('--with-low', action='store_true', help='include the exact low-first arithmetic cuts')
+    p.add_argument('--round4', action='store_true', help='prepend the frozen Round 4 proof roster and arithmetic cuts')
+    p.add_argument('--high-returns', action='store_true', help='cold replay the Round 5 return-price transfers')
     args = p.parse_args()
-    receipts = [invoke(HERE.parent / 'Round3' / 'SevenReplay.py', path.resolve()) for path in args.packets]
-    if args.with_low:
+    paths = (frozen_round4_packets() if args.round4 else []) + args.packets
+    receipts = [invoke(HERE.parent / 'Round3' / 'SevenReplay.py', path.resolve()) for path in paths]
+    if args.with_low or args.round4:
         receipts.extend(low_receipts(invoke(HERE / 'LowSeven.py', '--summary')))
+    if args.high_returns:
+        for name, f, open_field in (('ReturnThirtySix', 36, 'arithmetic_open'), ('F46Return', 46, 'open')):
+            data = invoke(HERE.parent / 'Round5' / (name + '.py'))
+            if data['first'] != f:
+                raise ValueError('wrong first for high return transfer')
+            receipts.append(arithmetic_receipt(f, data['pivot'], data['domain'], data['tail'],
+                                               data['closed'], data[open_field], name))
     fibres = coverage(receipts)
     out = {'key': [7, 24], 'bound_exponent': 2400, 'forbidden': [19],
            'fibres': fibres, 'key_claimed': False, 'shards_claimed': 0}

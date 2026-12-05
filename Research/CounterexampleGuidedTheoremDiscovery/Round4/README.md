@@ -7,8 +7,7 @@
 ```powershell
 $d = 'Research/CounterexampleGuidedTheoremDiscovery'
 python -I -S -B "$d/Round4/TestJoinSeven.py" -v
-$packets = @(6,8,10,12,14,22,24,26,40,42,52,58,60) | ForEach-Object { "$d/Round3/SevenF$_.json" }
-python -I -S -B "$d/Round4/JoinSeven.py" --with-key @packets
+python -I -S -B "$d/Round4/JoinSeven.py" --with-key --round4
 ```
 
 `--with-key` 还冷验历史和第二轮整首，并从相同的完整域扣除合并得到的整首。第四轮进展：
