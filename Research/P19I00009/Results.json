@@ -23,6 +23,7 @@
   "shards_closed": 0,
   "status": "OPEN",
   "whole_h6_triple_proofs": {
+    "2,719850697,20": "Continuation/A/H6ProductAxes.py",
     "2,719850697,30": "Continuation/A/OriginalX30Closure.py",
     "2,719850697,8": "Continuation/A/OriginalX8Closure.py"
   },
@@ -36,6 +37,11 @@
       2,
       719850697,
       12
+    ],
+    [
+      2,
+      719850697,
+      20
     ],
     [
       2,

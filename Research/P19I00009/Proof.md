@@ -109,7 +109,9 @@ The [whole (12,26) binder](Continuation/CloseTwentySix.py) exhausts primary heig
 
 For `(12,66)` the [free-exterior binder](Continuation/CloseSixtySix.py) checks the surviving double-square parent. Rather than truncate the 1,166 candidate windows of the free-emitter projection, the [alternative all-role proof](Continuation/F/H66FreeAxis.py) splits the already compulsory prime `3531409562053` (21 candidate heights, strict tail at 58). Its square forces the ordinary prime `45680782032831108670831` to one of seven even heights. All leaves close by strict bounds or complete carrier checks; the free exterior role is not assumed absent.
 
-The continuation from the 46-cell historical complement now excludes **31** whole cells and **11** of its 17 original h6 triples. The [exact local frontier](LocalFrontier.json) retains **15** second cells (`1/11/3`) and **6** original triples. The official ledger is unchanged.
+The [original x20 proof](Continuation/A/H6ProductAxes.py) authenticates its exact anchor-2 parent, including the bans on 5 and 7. A prime factor of `Φ₇(719850697)` has 14 possible heights with first unaffordable height 38; its odd heights and height 6 emit a banned prime. The square and quartic lead to exact axes of sizes seven and two. Two lower children of the square have further axes of sizes seven and three. This closes `(2,719850697,20)` in full, not the enclosing `(2,6)` cell.
+
+The continuation from the 46-cell historical complement now excludes **31** whole cells and **12** of its 17 original h6 triples. The [exact local frontier](LocalFrontier.json) retains **15** second cells (`1/11/3`) and **5** original triples. The official ledger is unchanged.
 
 ## Offline verification
 
