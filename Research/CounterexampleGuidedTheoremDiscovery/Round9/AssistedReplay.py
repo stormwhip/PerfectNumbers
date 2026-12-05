@@ -1,5 +1,6 @@
 """Cold compose Round 9 assisted packets; never part of the autonomous run input."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import sys
@@ -22,12 +23,14 @@ def frozen_packets():
     return [HERE.parent/'Round6'/'F36Upper.json',
             *(HERE/(n+'.json') for n in ('AssistTwoStandard','AssistEighteenMaskPacket',
               'AssistEighteenTwoPacket','AssistEighteenNearPacket','AssistThirtySixDirect',
-              'AssistThirtySixLower','AssistThirtySixFinal'))]
+              'AssistThirtySixLower','AssistThirtySixFinal','AssistTwentyTwoPacket',
+              'AssistTwentyTwoSupplementPacket'))]
 
 
-def run(packets):
-    baseline, proofs=evidence()
-    additions=[forest_packet(path) for path in packets]
+def run(packets, workers=1):
+    baseline, proofs=evidence(workers)
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        additions=list(pool.map(forest_packet,packets))
     result=compose_assisted(baseline,[*proofs,*additions])
     return {**result,'new_packets':[{k:r[k] for k in ('first','sha256','new_complete')} for r in additions]}
 
@@ -37,8 +40,9 @@ if __name__=='__main__':
     p.add_argument('packet',nargs='*',type=Path)
     p.add_argument('--require-key',action='store_true')
     p.add_argument('--round9',action='store_true',help='include frozen Round 9 assisted packets')
+    p.add_argument('--workers',type=int,default=4,choices=range(1,9))
     a=p.parse_args()
-    result=run([*(frozen_packets() if a.round9 else []),*a.packet])
+    result=run([*(frozen_packets() if a.round9 else []),*a.packet],a.workers)
     if a.require_key and not result['canonical_key_proved']:
         raise SystemExit(f"canonical key still open at {result['remaining']}")
     print(json.dumps(result,indent=2))

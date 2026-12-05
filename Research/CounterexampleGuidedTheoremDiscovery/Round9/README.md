@@ -7,7 +7,8 @@ $d = 'Research/CounterexampleGuidedTheoremDiscovery/Round9'
 python -I -S -B "$d/AssistedReplay.py" --round9
 ```
 
-- [f36](AssistThirtySix.md) 已完成整个首纤维：全部 46 个相容二级高度及从 130 起的严格尾均冷验。累计协作 **40/43**。
+- [f36](AssistThirtySix.md) 已完成整个首纤维：全部 46 个相容二级高度及从 130 起的严格尾均冷验。
+- [f22](AssistTwentyTwo.md) 补齐了余下两条路径，两次补证冷验共给 22 个严格叶。累计协作 **41/43**，还剩 `2,18`。
 - [f18](AssistEighteen.md) 新闭 `g=2,4,22`，余 `6,10,12,16`。
 - [f2](AssistTwo.md) 新闭整个 `g=4`，余 `1,2,12,16,18,28`。
 
