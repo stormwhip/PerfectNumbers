@@ -1,0 +1,24 @@
+{
+  "key": [
+    7,
+    24
+  ],
+  "first": 2,
+  "second": 1,
+  "third": 42,
+  "whole_third": true,
+  "whole_second": false,
+  "whole_first": false,
+  "open": [],
+  "sources": [
+    {
+      "path": "Round10/TwoEulerNestedPacket.json",
+      "sha256": "a927c67861a63f3b256a2640ac00f2c67018ea0b409d8e837fed1a628a285bf5"
+    },
+    {
+      "path": "Round11/EulerFortyTwoPacket.json",
+      "sha256": "bc0917a4623a8d3f001f4038074ff4880e6dd61fc500dc1899f2fb0eda4f5ec7"
+    }
+  ],
+  "seconds": 311.227
+}

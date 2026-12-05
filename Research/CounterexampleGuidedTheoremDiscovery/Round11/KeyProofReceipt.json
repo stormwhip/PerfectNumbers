@@ -1,0 +1,562 @@
+{
+  "key": [
+    7,
+    24
+  ],
+  "bound_exponent": 2400,
+  "forbidden": [
+    19
+  ],
+  "complete": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70,
+    72,
+    74,
+    76,
+    78,
+    80,
+    82,
+    84,
+    86
+  ],
+  "remaining": [],
+  "fibres": {
+    "2": {
+      "open_paths": [],
+      "whole_first": true
+    },
+    "4": {
+      "open_paths": [],
+      "whole_first": true
+    },
+    "6": {
+      "open_paths": [],
+      "whole_first": true
+    },
+    "8": {
+      "open_paths": [],
+      "whole_first": true
+    },
+    "10": {
+      "open_paths": [],
+      "whole_first": true
+    },
+    "12": {
+      "open_paths": [],
+      "whole_first": true
+    },
+    "14": {
+      "open_paths": [],
+      "whole_first": true
+    },
+    "18": {
+      "open_paths": [],
+      "whole_first": true
+    },
+    "22": {
+      "open_paths": [],
+      "whole_first": true
+    },
+    "24": {
+      "open_paths": [],
+      "whole_first": true
+    },
+    "26": {
+      "open_paths": [],
+      "whole_first": true
+    },
+    "30": {
+      "open_paths": [],
+      "whole_first": true
+    },
+    "36": {
+      "open_paths": [],
+      "whole_first": true
+    },
+    "40": {
+      "open_paths": [],
+      "whole_first": true
+    },
+    "42": {
+      "open_paths": [],
+      "whole_first": true
+    },
+    "46": {
+      "open_paths": [],
+      "whole_first": true
+    },
+    "52": {
+      "open_paths": [],
+      "whole_first": true
+    },
+    "58": {
+      "open_paths": [],
+      "whole_first": true
+    },
+    "60": {
+      "open_paths": [],
+      "whole_first": true
+    }
+  },
+  "canonical_key_proved": true,
+  "autonomous": false,
+  "shards_claimed": 0,
+  "ledger_changed": false,
+  "new_packets": [
+    {
+      "first": 36,
+      "sha256": "7d978f675314e1b01db19402747fdcb49b6820f13d5d80704f6533470907a527",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "b532001fe48a40e4b4ae4f9935bdbb4396d55cadc9b330f058c9d32f0eec7c99",
+      "new_complete": []
+    },
+    {
+      "first": 18,
+      "sha256": "2eac947d8c83a5c9e08480a594dead3e72614df47d2e38f97036ecfb0fe54782",
+      "new_complete": []
+    },
+    {
+      "first": 18,
+      "sha256": "f8d318fddd4f1a032720624be7c36936793696b31b5915a607d6e7f7cb57b5de",
+      "new_complete": []
+    },
+    {
+      "first": 18,
+      "sha256": "a0e9994cac91eee1f2cf9354d81c86c2853859c89fc41be551484b9adc66ee0c",
+      "new_complete": []
+    },
+    {
+      "first": 36,
+      "sha256": "657f72d1e565696347993a23a2b5c97b6df98cb3171585a28945895797ffa2f4",
+      "new_complete": []
+    },
+    {
+      "first": 36,
+      "sha256": "c33c90177373804ab699f338617466f10384814308d2968a26ce63f9a7b7cf5b",
+      "new_complete": []
+    },
+    {
+      "first": 36,
+      "sha256": "fe503944d7618132022dfd3b9f68ea5d93aa2416f51914dba8f2716992ad535e",
+      "new_complete": []
+    },
+    {
+      "first": 22,
+      "sha256": "934504960157ff21be5f1e2c195570bb49f5550306616bfc77ab9ca0252fff5e",
+      "new_complete": []
+    },
+    {
+      "first": 22,
+      "sha256": "b5f5f72f34a13c0473d7d1ebe18cd89b6b1f58aafed809c03a19373158e29459",
+      "new_complete": []
+    },
+    {
+      "first": 18,
+      "sha256": "50c4e908f19b0ae656e4ac45bc93d3bffff4c8bdcc441aaba324e27125ca7d8e",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "eaf873b9b57e9e5e90f2824e9e4996acd0bc600d042eee4d76006a3ca5768672",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "006f72e89d4e3f094a3f6b3ee1c057f06b33b65b0a778c599aedd63398785385",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "753408ed1aa01541b6ac337d6185619a9a3b9d3e70b80758276eeb925e99cd53",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "479798e1fc7684531c85979b2f56819bba3f68b6f8fa1fc0dad1da96a9e52099",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "4fb3ba5088ae9a6ff16b2908ec548d61e4c69b81b6663bc0c56678dc2fa00d05",
+      "new_complete": []
+    },
+    {
+      "first": 18,
+      "sha256": "b267e6a214bee986416db0b58a1867e7da2fd2381d6c72e05b71c69087f50c43",
+      "new_complete": []
+    },
+    {
+      "first": 18,
+      "sha256": "round10-eighteen-six-return",
+      "new_complete": []
+    },
+    {
+      "first": 18,
+      "sha256": "287feaf0a2dc8c7fd1f50bd9c892b7a60a5db0417ea0bf9e2dc6b9ccd85ba5d9",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "f2183716309c3a72dbfe6e2774dc6ed41210d837b4604ca98d88ed3d65e43e6e",
+      "new_complete": []
+    },
+    {
+      "first": 18,
+      "sha256": "5bea19bdbfc4be92e8af5d63715489646dc303cc49dbccbde1ba803501926028",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "40725e349535f8f20c321bc340934ac7d1c229d3f7df15f68ba97d469df3ecf6",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "2e3f73f8e846e8765f963969a03e1a727abe1fb4b8dcc08948d62d077fd55f19",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "c9e6130d54bd47909fb4df23573e1212986d94b161f464b1a127ccc2c54484f2",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "45a4199c9dba7c7f04bc111137d2edb5fdd9f90484fcd60678f2f25af2f55210",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "16f0420b64a93893a273160e325f2ca00dc39fc9651b4265aa43570c512855b4",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "ad2218c655596dcc3b8285409466aa7f8eff92da916162a2738f284f86477224",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "a927c67861a63f3b256a2640ac00f2c67018ea0b409d8e837fed1a628a285bf5",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "6e95a5c096d898cfa513a88c99f5023a03ccc8d1578dc6354936ea0bbd2edb85",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "e61d10b8bcf0d25f13f410b17f1fb10bd54d983176b7a88af7122c394e35a23e",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "ff6d8b451c605a6a9a5b5a55cd9d9f4f853e5ed336b932b1e0adaa59b5a66a48",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "20672a65a7cf480f5c0e7229c42dfd31fc5f540125169b09eae67b8619368213",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "a0318aee300853f0d1945a161f1d642b7a6bbd65e83ddfc72e94b2f171455be7",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "53c8119da633ecff085c81a4d16f5c62cb5ab27eeb71977a89079ca71e38e848",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "fb2384f2422c3aac335238f295e01fe118e0217adf81f03d6f57fbef86bfddf7",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "7597dfce57f8e436763ea4a842ff174c3e8966f8709c4fc296f36976d0757002",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "7ada2ca181173165c608df9583b7f8ff3772defe088247ae47c5310af33bd621",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "bebdad8a4cdb33f01113873b9f89abd45037524c083a20b3851a2dc9d560ff95",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "cdd9671f5f9eb30e4b063c84d4ede3379ca959ff5d95aa318c86cb732a47b8b2",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "3641261c12caa0f1f41512cce6997727b5dd4015c09c41c4b05bf427ed6575ce",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "bc0917a4623a8d3f001f4038074ff4880e6dd61fc500dc1899f2fb0eda4f5ec7",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "ed1266ef028ed6933d7d4eef3a2670f27b596247d12b2964de974fb6eee0c711",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "63dcd886f1590e588623af1371d1843688dcafe96b62dd5415abfbae5586ade6",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "e0098f95615b1cbdb7e5daa34b105b6395aac373d2a23dc845e4a8242bf1f967",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "98903f49bc118082580d78cf35e8f4ce73c2fd1f0f035e1e7c5b8ae215ba0c1c",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "736b01a96921929aec265f51dd32755e2ec14734bfaeb70a07153bbd807796ca",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "6fac43eb464a008791880bcede332d52041f3e4e74add6eb906ff14e863e181e",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "8db1dcea7afa320128acc962628aaf91456592c41f1ad28aba8590c1cfebecf3",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "ec7dbcec16cf19697d0aea485b6ceb9335d1adabe964283a53c60cadeb144016",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "4cce35fa64cf400361e552494e5a0d5f021876c019dfece7b21f9d7fbebccbd9",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "878e8f18d04eacdf96f4ee5ccc879acd7b2a68d68195e0e34cb22cdd14ca0062",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "7e700fe06237471051e55b7b223b83ce90db08cdf549e5aed9b8ded8f7942bcb",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "6bcba7c2316f71ca9d2ceb7100bb07c3891049d80e08c960c8ee2ca2779dabb9",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "63e700ec35b6ffdbc07686c5db5c4973ab93afa729d618a0b7b1a85ccb1f471d",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "f458c1e30cdac31f473e3231d73d9cd1e867ee634e4f84099269ccc6e683a51b",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "62528458362fc9122e7a1d1b922a7575fdb424ed812f53aa80b6f7cb8268b83a",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "ea8ab07c85a60a2f9cf3cccd3181927fca792ffe1d1737c7459c93970e04afca",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "ea51e3aef3a821a9f767d2670d64363b25df5ff8af4958f47ac9c5658d330108",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "df537c221f683adfcb4b7289cde1acbf61589224264a7c63801b4661ea34904a",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "05bc6ca4dc32cefb19df3c26e648db600254b38e4e5977cdde95012a6a636c33",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "b36b6c69c44f8cb09ca61dd6136761bdd2d461dcaf1db901470d66ced91cd4fd",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "b445e4a4bb38f0a0c79f5aac50b372c63eb1c9b843ec6cbdf45ec9d71934d271",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "26efecba7194780545c15e77d5dddcc545cbccea6db82727379a8b597c7df269",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "22cbc9a9e473aa9c7bfe6890d94bce81ebd0020e6ccccce3e01f6780fb3ff595",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "053184db47c17ef43f74badc42713c8f79a60870a8bdead82d4264e535ee831b",
+      "new_complete": []
+    },
+    {
+      "first": 2,
+      "sha256": "836657cec37d97100bc7e8c823ebf70cc025ce6b9f1d3a923c75e2f76603358d",
+      "new_complete": []
+    },
+    {
+      "first": 18,
+      "sha256": "4954469988974f40014ba04abb768e785119a142221203f9e0abe8d34829dcee",
+      "new_complete": []
+    },
+    {
+      "first": 18,
+      "sha256": "0ec98780289024b0bf88a18e37ce39e982051d85687d61aecf14e53c9e5d59ff",
+      "new_complete": []
+    },
+    {
+      "first": 18,
+      "sha256": "ad442311522ad1665d8c0b6454bb104078a5fe0bb3349d6863f78e509724e368",
+      "new_complete": []
+    },
+    {
+      "first": 18,
+      "sha256": "5bbf9ba32d6c5fcfdb0f4e939eed4ce5259c5d44a3dc30a1ffc663422f2d9004",
+      "new_complete": []
+    },
+    {
+      "first": 18,
+      "sha256": "510f5251f2cf08ee51e5b62ba8671ea27a5de680fb163d290194fe4ecc6d646e",
+      "new_complete": []
+    },
+    {
+      "first": 18,
+      "sha256": "d19c0f91ec135a30ff39e40e5d1a52e83cd955385dac1a7a09d694300ca63f14",
+      "new_complete": []
+    },
+    {
+      "first": 18,
+      "sha256": "09698bab469ad27e61c3ab4a051e4c905cf20e435be1411ff664b2a8fd016c67",
+      "new_complete": []
+    },
+    {
+      "first": 18,
+      "sha256": "3772e98dc9370b0c61a5b53dbac5904b4b9445c023b59052a74a2c3bf9e07d37",
+      "new_complete": []
+    },
+    {
+      "first": 18,
+      "sha256": "615aab496ff7f991c3a7dd84ca6eb071c4f5102912d3c2062e4fa7f7e363df9f",
+      "new_complete": []
+    }
+  ],
+  "first_prime": 31280679788951,
+  "first_domain": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70,
+    72,
+    74,
+    76,
+    78,
+    80,
+    82,
+    84,
+    86
+  ],
+  "first_bare_tail": 176
+}

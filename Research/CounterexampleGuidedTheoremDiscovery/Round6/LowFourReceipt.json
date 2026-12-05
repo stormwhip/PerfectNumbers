@@ -1,0 +1,115 @@
+{
+  "key": [
+    7,
+    24
+  ],
+  "first": 4,
+  "pivot": 191484985315002507059575003306297215866032107812407901,
+  "old": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    16,
+    18,
+    20,
+    21
+  ],
+  "bare_tail": 44,
+  "proved_absent": [
+    19,
+    3
+  ],
+  "absence_closed": [
+    1,
+    5,
+    9,
+    13,
+    21
+  ],
+  "forest_cases": {
+    "2": {
+      "floor": 2435,
+      "roots": 7,
+      "owners": 775
+    },
+    "4": {
+      "floor": 2414,
+      "roots": 10,
+      "owners": 256
+    },
+    "6": {
+      "floor": 2425,
+      "roots": 7,
+      "owners": 375
+    },
+    "8": {
+      "floor": 2410,
+      "roots": 10,
+      "owners": 269
+    },
+    "10": {
+      "floor": 2451,
+      "roots": 11,
+      "owners": 489
+    },
+    "12": {
+      "floor": 2404,
+      "roots": 9,
+      "owners": 640
+    },
+    "14": {
+      "floor": 3634,
+      "roots": 17,
+      "owners": 0
+    },
+    "16": {
+      "floor": 2494,
+      "roots": 10,
+      "owners": 82
+    },
+    "18": {
+      "floor": 2412,
+      "roots": 4,
+      "owners": 441
+    },
+    "20": {
+      "floor": 3751,
+      "roots": 11,
+      "owners": 0
+    }
+  },
+  "closed": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    16,
+    18,
+    20,
+    21
+  ],
+  "open": [],
+  "open_paths": [],
+  "new_complete": [
+    4
+  ],
+  "key_closed": false,
+  "shards_claimed": 0,
+  "ecpp_subjects": 185,
+  "sha256": "de316ddefbd1a4cb61fcf268b7b7f4b0886e94c8b80d55950c4580f9d6c4ca7d"
+}

@@ -1,0 +1,1804 @@
+{
+  "round3_inputs": {
+    "SevenFactorsF2.json": "9e4858075cbc620c9769de9e476abdde0c3da393f563ee678523fbca54f98082",
+    "SevenFactorsF22.json": "0243190e8f21d1c7704c7b6b1d82a88c934c9d47fc223761c8317fe219c85c50",
+    "SevenFactorsF24.json": "e36aca29baf0824409356b0a4b8ab6639eadc8a8684b461ca56cf0f052ed4191",
+    "SevenFactorsF26.json": "3020c1f68804bdb9a582a61aa027c9201ecc526a4c79abc7d31c111cd20755f8",
+    "SevenFactorsF4.json": "7fb2a0f21cc6f17ba7d2b0cc74de1a115fbcf981942c494d2ad5dd9e93b21ffb",
+    "SevenFactorsF52.json": "a0283b2091d44280cfe1df419ff984113868dc5b1effdeb44dfb309d87b313b2",
+    "SevenFactorsF6.json": "ab7731dcc1937c16e4942ea750e9c3f5388a74e6a4ffb8e981ff0cb224f63e16",
+    "SevenFactorsF8.json": "4f95eee5598d58fd92211e6a1b47f87704633914af602eeb00a950c43cc33cd9",
+    "SevenFactorsHigh.json": "6ef72eb0804d3dfd5ed900087824e9bea9d2a4ffd63dc9bc33e3568880e38ea4",
+    "SevenFactorsLow.json": "937036985962f9c670a1647a8d466ced4d34fe881a78fce92356f3b8ad20b604",
+    "SevenFactorsMedium.json": "48ddd1558cf9c006df4e7e65edd282a717bbfe55c3b141fbff080b88b65be8f9",
+    "SevenFactorsN22V1P7225131033866756329463.json": "66eb0456d62cbd2b27623bdbb782a9d363117db38d6ae2dce7814f7b04902feb",
+    "SevenFactorsRest.json": "355ea09e89c045c350a35e77d72c6ff23b317a020f53344516b9e0614cf12047",
+    "SevenFactorsScreen.json": "2e2e29071ac86c1903b78ff52fe425dcfef58b53aaca8007aedd0e790b8de30d",
+    "SevenSharedFactors.json": "e1df196ac2097b177b9f6e5d042cd67039783bd56a1cc9f11656bfe77413a8e4",
+    "Seven.md": "dfb400f676620df5f49fe0c62a42b80474881516bf8df160ce0794a2e06b0316",
+    "SevenF8.json": "81f67640c390d69339ba8a6f051d0fc9d2a54919b450a6dc6e450ae89ca136a2",
+    "SevenTrialF8.json": "2edb7d20806dda2189f3bf44aa2d2a88a919c5e6e0b6ec8a00afea199a50a8a5",
+    "SevenF52.json": "9024b91769ddd38dfce491389cad69970655cc82c2c55d69de7fbdee3b2769a4",
+    "SevenTrialF52.json": "ecc598eb9e3c47645386356a8790c23a1cc0d7c296bb8933c323a46a5502dda5"
+  },
+  "discovery_only": {
+    "NearSevenF52G10ECMMandatory": {
+      "scratch_sha256": "f9f269606d5d1f82348db0d56cc374a45cd760e1692c87d17995d7a26867fd65",
+      "first": 52,
+      "second": 10,
+      "start_floor": 2244,
+      "prior_stage": null,
+      "B1": 40000,
+      "curves": 96,
+      "seconds_cap": 10.0,
+      "records": [
+        {
+          "owner": 31280679788951,
+          "exponent": 52,
+          "component": 53,
+          "bits": 2226,
+          "prime_hints": []
+        },
+        {
+          "owner": 34873220733259457,
+          "exponent": 10,
+          "component": 11,
+          "bits": 546,
+          "prime_hints": []
+        }
+      ]
+    },
+    "NearSevenF52G10ECMWitness": {
+      "scratch_sha256": "8ad2b179ddcf98722bae9dad8b6344d3801afd1f8107094175eb8a238e17069c",
+      "first": 52,
+      "second": 10,
+      "start_floor": 2283,
+      "prior_stage": "Grow",
+      "B1": 12000,
+      "curves": 48,
+      "seconds_cap": 2.5,
+      "records": [
+        {
+          "owner": 1470729418008197,
+          "exponent": 4,
+          "component": 5,
+          "bits": 202,
+          "prime_hints": [
+            1992519973441,
+            2348164046140055523912764159023286706433853308621
+          ]
+        },
+        {
+          "owner": 8932457,
+          "exponent": 6,
+          "component": 7,
+          "bits": 120,
+          "prime_hints": [
+            52217096891
+          ]
+        },
+        {
+          "owner": 283613963407999801,
+          "exponent": 2,
+          "component": 3,
+          "bits": 100,
+          "prime_hints": [
+            1609,
+            648427902721967542471845211
+          ]
+        },
+        {
+          "owner": 7766436390529,
+          "exponent": 2,
+          "component": 3,
+          "bits": 75,
+          "prime_hints": [
+            55009
+          ]
+        },
+        {
+          "owner": 733591,
+          "exponent": 2,
+          "component": 3,
+          "bits": 38,
+          "prime_hints": []
+        }
+      ]
+    },
+    "NearSevenF52G10Enrich": {
+      "scratch_sha256": "6b2feddc8733272ed413957b8853e14089fe1f8dda2dac6ef54d414023e30913",
+      "first": 52,
+      "second": 10,
+      "parent_floor": 2283,
+      "prior_stage": "Grow",
+      "config": {
+        "first": [
+          52
+        ],
+        "tag": "Unused",
+        "axis": 34873220733259457,
+        "only": null,
+        "split": false,
+        "donors": false,
+        "no_bank": false,
+        "resume": false,
+        "preserve": true,
+        "limit": 13000,
+        "bits": 1700,
+        "prime_bits": 1500,
+        "witness_bits": 2400,
+        "rounds": 120,
+        "witnesses": 1200,
+        "seconds": 54.0,
+        "edges": 750,
+        "head": 64,
+        "lookahead": 3
+      },
+      "factor_source": [
+        "SevenFactorsF2.json",
+        "SevenFactorsF22.json",
+        "SevenFactorsF24.json",
+        "SevenFactorsF26.json",
+        "SevenFactorsF4.json",
+        "SevenFactorsF52.json",
+        "SevenFactorsF6.json",
+        "SevenFactorsF8.json",
+        "SevenFactorsHigh.json",
+        "SevenFactorsLow.json",
+        "SevenFactorsMedium.json",
+        "SevenFactorsN22V1P7225131033866756329463.json",
+        "SevenFactorsRest.json",
+        "SevenFactorsScreen.json",
+        "SevenSharedFactors.json",
+        "NearSevenF52G10GrowFactors.json",
+        "NearSevenF52G10ECMWitnessFactors.json"
+      ],
+      "record": {
+        "floors": [
+          2283,
+          2288,
+          2299,
+          2310,
+          2320,
+          2323,
+          2334,
+          2348,
+          2350,
+          2361,
+          2365,
+          2371,
+          2374,
+          2381,
+          2400
+        ],
+        "best_floor": 2400,
+        "strict_hint": true,
+        "cold_floor": 2138,
+        "cold_strict": false,
+        "witnesses": 87,
+        "seconds": 30.0474
+      }
+    },
+    "NearSevenF52G10Grow": {
+      "scratch_sha256": "13ce43c7ff3006ab6431a73b7f68d70495063b83ee2832de5dae6d44c524fd00",
+      "first": 52,
+      "second": 10,
+      "parent_floor": 2244,
+      "prior_stage": null,
+      "config": {
+        "first": [
+          52
+        ],
+        "tag": "Unused",
+        "axis": 34873220733259457,
+        "only": null,
+        "split": false,
+        "donors": false,
+        "no_bank": false,
+        "resume": false,
+        "preserve": true,
+        "limit": 13000,
+        "bits": 1700,
+        "prime_bits": 1500,
+        "witness_bits": 2400,
+        "rounds": 120,
+        "witnesses": 1200,
+        "seconds": 44.0,
+        "edges": 750,
+        "head": 64,
+        "lookahead": 3
+      },
+      "factor_source": [
+        "SevenFactorsF2.json",
+        "SevenFactorsF22.json",
+        "SevenFactorsF24.json",
+        "SevenFactorsF26.json",
+        "SevenFactorsF4.json",
+        "SevenFactorsF52.json",
+        "SevenFactorsF6.json",
+        "SevenFactorsF8.json",
+        "SevenFactorsHigh.json",
+        "SevenFactorsLow.json",
+        "SevenFactorsMedium.json",
+        "SevenFactorsN22V1P7225131033866756329463.json",
+        "SevenFactorsRest.json",
+        "SevenFactorsScreen.json",
+        "SevenSharedFactors.json"
+      ],
+      "record": {
+        "floors": [
+          2244,
+          2247,
+          2249,
+          2249,
+          2250,
+          2251,
+          2253,
+          2255,
+          2257,
+          2257,
+          2258,
+          2259,
+          2259,
+          2260,
+          2261,
+          2262,
+          2266,
+          2267,
+          2269,
+          2270,
+          2270,
+          2272,
+          2277,
+          2277,
+          2278,
+          2278,
+          2279,
+          2280,
+          2281,
+          2282,
+          2283
+        ],
+        "best_floor": 2283,
+        "strict_hint": false,
+        "cold_floor": 2103,
+        "cold_strict": false,
+        "witnesses": 122,
+        "seconds": 45.405
+      }
+    },
+    "NearSevenF52G12ECMMandatory": {
+      "scratch_sha256": "3a0a21e7b33f5e00587ff5c73784c394e0687e67ab620653437e563df09876fe",
+      "first": 52,
+      "second": 12,
+      "start_floor": 2309,
+      "prior_stage": null,
+      "B1": 40000,
+      "curves": 96,
+      "seconds_cap": 10.0,
+      "records": [
+        {
+          "owner": 31280679788951,
+          "exponent": 52,
+          "component": 53,
+          "bits": 2226,
+          "prime_hints": []
+        },
+        {
+          "owner": 34873220733259457,
+          "exponent": 12,
+          "component": 13,
+          "bits": 660,
+          "prime_hints": [
+            6057484215667
+          ]
+        }
+      ]
+    },
+    "NearSevenF52G12Enrich": {
+      "scratch_sha256": "918e5d987e1d2eb955b62d25cae4f7e2e0ddf2c007bef9f4bfbb9bc53f0e4bb1",
+      "first": 52,
+      "second": 12,
+      "parent_floor": 2347,
+      "prior_stage": "Grow",
+      "config": {
+        "first": [
+          52
+        ],
+        "tag": "Unused",
+        "axis": 34873220733259457,
+        "only": null,
+        "split": false,
+        "donors": false,
+        "no_bank": false,
+        "resume": false,
+        "preserve": true,
+        "limit": 13000,
+        "bits": 1700,
+        "prime_bits": 1500,
+        "witness_bits": 2400,
+        "rounds": 120,
+        "witnesses": 1200,
+        "seconds": 45.0,
+        "edges": 750,
+        "head": 64,
+        "lookahead": 3
+      },
+      "factor_source": [
+        "SevenFactorsF2.json",
+        "SevenFactorsF22.json",
+        "SevenFactorsF24.json",
+        "SevenFactorsF26.json",
+        "SevenFactorsF4.json",
+        "SevenFactorsF52.json",
+        "SevenFactorsF6.json",
+        "SevenFactorsF8.json",
+        "SevenFactorsHigh.json",
+        "SevenFactorsLow.json",
+        "SevenFactorsMedium.json",
+        "SevenFactorsN22V1P7225131033866756329463.json",
+        "SevenFactorsRest.json",
+        "SevenFactorsScreen.json",
+        "SevenSharedFactors.json",
+        "NearSevenF52G12GrowFactors.json",
+        "NearSevenF52G12ECMMandatoryFactors.json"
+      ],
+      "record": {
+        "floors": [
+          2385,
+          2436
+        ],
+        "best_floor": 2436,
+        "strict_hint": true,
+        "cold_floor": 2256,
+        "cold_strict": false,
+        "witnesses": 9,
+        "seconds": 3.4758
+      }
+    },
+    "NearSevenF52G12Grow": {
+      "scratch_sha256": "912c9c83ccabef1656614e90daf16238389a7d9f8b1dbd05dd6ac537ea8b3a4b",
+      "first": 52,
+      "second": 12,
+      "parent_floor": 2309,
+      "prior_stage": null,
+      "config": {
+        "first": [
+          52
+        ],
+        "tag": "Unused",
+        "axis": 34873220733259457,
+        "only": null,
+        "split": false,
+        "donors": false,
+        "no_bank": false,
+        "resume": false,
+        "preserve": true,
+        "limit": 13000,
+        "bits": 1700,
+        "prime_bits": 1500,
+        "witness_bits": 2400,
+        "rounds": 120,
+        "witnesses": 1200,
+        "seconds": 44.0,
+        "edges": 750,
+        "head": 64,
+        "lookahead": 3
+      },
+      "factor_source": [
+        "SevenFactorsF2.json",
+        "SevenFactorsF22.json",
+        "SevenFactorsF24.json",
+        "SevenFactorsF26.json",
+        "SevenFactorsF4.json",
+        "SevenFactorsF52.json",
+        "SevenFactorsF6.json",
+        "SevenFactorsF8.json",
+        "SevenFactorsHigh.json",
+        "SevenFactorsLow.json",
+        "SevenFactorsMedium.json",
+        "SevenFactorsN22V1P7225131033866756329463.json",
+        "SevenFactorsRest.json",
+        "SevenFactorsScreen.json",
+        "SevenSharedFactors.json"
+      ],
+      "record": {
+        "floors": [
+          2309,
+          2312,
+          2313,
+          2314,
+          2316,
+          2317,
+          2318,
+          2319,
+          2320,
+          2321,
+          2322,
+          2323,
+          2324,
+          2325,
+          2326,
+          2326,
+          2331,
+          2332,
+          2333,
+          2334,
+          2335,
+          2337,
+          2341,
+          2342,
+          2343,
+          2343,
+          2344,
+          2345,
+          2346,
+          2347,
+          2347
+        ],
+        "best_floor": 2347,
+        "strict_hint": false,
+        "cold_floor": 2167,
+        "cold_strict": false,
+        "witnesses": 122,
+        "seconds": 46.1088
+      }
+    },
+    "NearSevenF52G4ECMMandatory": {
+      "scratch_sha256": "a3046bcb0bb27fdf62affef1b47c350ea338ffb20ab4680b5b1351449db4e9d9",
+      "first": 52,
+      "second": 4,
+      "start_floor": 2049,
+      "prior_stage": null,
+      "B1": 40000,
+      "curves": 96,
+      "seconds_cap": 10.0,
+      "records": [
+        {
+          "owner": 31280679788951,
+          "exponent": 52,
+          "component": 53,
+          "bits": 2226,
+          "prime_hints": []
+        },
+        {
+          "owner": 34873220733259457,
+          "exponent": 4,
+          "component": 5,
+          "bits": 220,
+          "prime_hints": [
+            210946119732892811,
+            7011270029642455563620777521693681515020373625391
+          ]
+        }
+      ]
+    },
+    "NearSevenF52G4Grow": {
+      "scratch_sha256": "19fce5164d7fc5727c61836b98fc068e3dee7642866fcf6cc251598613c4b547",
+      "first": 52,
+      "second": 4,
+      "parent_floor": 2049,
+      "prior_stage": null,
+      "config": {
+        "first": [
+          52
+        ],
+        "tag": "Unused",
+        "axis": 34873220733259457,
+        "only": null,
+        "split": false,
+        "donors": false,
+        "no_bank": false,
+        "resume": false,
+        "preserve": true,
+        "limit": 13000,
+        "bits": 1700,
+        "prime_bits": 1500,
+        "witness_bits": 2400,
+        "rounds": 120,
+        "witnesses": 1200,
+        "seconds": 44.0,
+        "edges": 750,
+        "head": 64,
+        "lookahead": 3
+      },
+      "factor_source": [
+        "SevenFactorsF2.json",
+        "SevenFactorsF22.json",
+        "SevenFactorsF24.json",
+        "SevenFactorsF26.json",
+        "SevenFactorsF4.json",
+        "SevenFactorsF52.json",
+        "SevenFactorsF6.json",
+        "SevenFactorsF8.json",
+        "SevenFactorsHigh.json",
+        "SevenFactorsLow.json",
+        "SevenFactorsMedium.json",
+        "SevenFactorsN22V1P7225131033866756329463.json",
+        "SevenFactorsRest.json",
+        "SevenFactorsScreen.json",
+        "SevenSharedFactors.json"
+      ],
+      "record": {
+        "floors": [
+          2049,
+          2049,
+          2051,
+          2053,
+          2053,
+          2055,
+          2055,
+          2057,
+          2058,
+          2059,
+          2059,
+          2060,
+          2061,
+          2062,
+          2066,
+          2067,
+          2069,
+          2070,
+          2070,
+          2072,
+          2077,
+          2077,
+          2078,
+          2078,
+          2079,
+          2080,
+          2081,
+          2082,
+          2083,
+          2083
+        ],
+        "best_floor": 2083,
+        "strict_hint": false,
+        "cold_floor": 1903,
+        "cold_strict": false,
+        "witnesses": 122,
+        "seconds": 45.7448
+      }
+    },
+    "NearSevenF52G4Narrow": {
+      "scratch_sha256": "6c5a760f94e68bb9987691218bd351ac0de24aa88250054465e121101b17904e",
+      "first": 52,
+      "second": 4,
+      "parent_floor": 2049,
+      "prior_stage": null,
+      "config": {
+        "first": [
+          52
+        ],
+        "tag": "Unused",
+        "axis": 34873220733259457,
+        "only": null,
+        "split": false,
+        "donors": false,
+        "no_bank": false,
+        "resume": false,
+        "preserve": true,
+        "limit": 13000,
+        "bits": 1700,
+        "prime_bits": 1500,
+        "witness_bits": 2400,
+        "rounds": 120,
+        "witnesses": 1200,
+        "seconds": 25.0,
+        "edges": 750,
+        "head": 64,
+        "lookahead": 3
+      },
+      "factor_source": [
+        "SevenFactorsF2.json",
+        "SevenFactorsF22.json",
+        "SevenFactorsF24.json",
+        "SevenFactorsF26.json",
+        "SevenFactorsF4.json",
+        "SevenFactorsF52.json",
+        "SevenFactorsF6.json",
+        "SevenFactorsF8.json",
+        "SevenFactorsHigh.json",
+        "SevenFactorsLow.json",
+        "SevenFactorsMedium.json",
+        "SevenFactorsN22V1P7225131033866756329463.json",
+        "SevenFactorsRest.json",
+        "SevenFactorsScreen.json",
+        "SevenSharedFactors.json",
+        "NearSevenF52G4ECMMandatoryFactors.json"
+      ],
+      "pivot": 7011270029642455563620777521693681515020373625391,
+      "tail": 19,
+      "domain": [
+        2,
+        4,
+        6
+      ],
+      "cases": {
+        "2": {
+          "floors": [
+            2331,
+            2425
+          ],
+          "best_floor": 2425,
+          "strict_hint": true,
+          "cold_floor": 2224,
+          "cold_strict": false,
+          "witnesses": 10,
+          "seconds": 1.4217
+        },
+        "4": {
+          "floors": [
+            2796
+          ],
+          "best_floor": 2796,
+          "strict_hint": true,
+          "cold_floor": 2299,
+          "cold_strict": false,
+          "witnesses": 0,
+          "seconds": 0.8355
+        },
+        "6": {
+          "floors": [
+            4595
+          ],
+          "best_floor": 4595,
+          "strict_hint": true,
+          "cold_floor": 2539,
+          "cold_strict": true,
+          "witnesses": 0,
+          "seconds": 2.8716
+        }
+      }
+    },
+    "NearSevenF52G4Nested": {
+      "scratch_sha256": "667135dccb2fece17b57cde2ff6e7332a2d24749d898165aacf93ae0f3b72e4a",
+      "first": 52,
+      "second": 4,
+      "parent_floor": 2049,
+      "prior_stage": null,
+      "config": {
+        "first": [
+          52
+        ],
+        "tag": "Unused",
+        "axis": 34873220733259457,
+        "only": null,
+        "split": false,
+        "donors": false,
+        "no_bank": false,
+        "resume": false,
+        "preserve": true,
+        "limit": 0,
+        "bits": 1700,
+        "prime_bits": 1500,
+        "witness_bits": 2400,
+        "rounds": 120,
+        "witnesses": 1200,
+        "seconds": 2.0,
+        "edges": 750,
+        "head": 64,
+        "lookahead": 3
+      },
+      "factor_source": [
+        "SevenFactorsF2.json",
+        "SevenFactorsF22.json",
+        "SevenFactorsF24.json",
+        "SevenFactorsF26.json",
+        "SevenFactorsF4.json",
+        "SevenFactorsF52.json",
+        "SevenFactorsF6.json",
+        "SevenFactorsF8.json",
+        "SevenFactorsHigh.json",
+        "SevenFactorsLow.json",
+        "SevenFactorsMedium.json",
+        "SevenFactorsN22V1P7225131033866756329463.json",
+        "SevenFactorsRest.json",
+        "SevenFactorsScreen.json",
+        "SevenSharedFactors.json"
+      ],
+      "pivot": 1470729418008197,
+      "tail": 58,
+      "domain": [
+        1,
+        2,
+        4,
+        6,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        16,
+        18,
+        20,
+        21,
+        22,
+        24,
+        25,
+        26,
+        28
+      ],
+      "cases": {
+        "1": {
+          "floors": [
+            2154,
+            2168,
+            2173,
+            2181,
+            2192,
+            2205,
+            2215,
+            2222
+          ],
+          "best_floor": 2222,
+          "strict_hint": false,
+          "cold_floor": 1969,
+          "cold_strict": false,
+          "witnesses": 47,
+          "seconds": 3.7046
+        },
+        "2": {
+          "floors": [
+            2054,
+            2067
+          ],
+          "best_floor": 2067,
+          "strict_hint": false,
+          "cold_floor": 1918,
+          "cold_strict": false,
+          "witnesses": 6,
+          "seconds": 3.0857
+        },
+        "4": {
+          "floors": [
+            2049,
+            2049
+          ],
+          "best_floor": 2049,
+          "strict_hint": false,
+          "cold_floor": 1903,
+          "cold_strict": false,
+          "witnesses": 5,
+          "seconds": 3.1434
+        },
+        "6": {
+          "floors": [
+            2134,
+            2154
+          ],
+          "best_floor": 2154,
+          "strict_hint": false,
+          "cold_floor": 2007,
+          "cold_strict": false,
+          "witnesses": 6,
+          "seconds": 3.1597
+        },
+        "8": {
+          "floors": [
+            2236,
+            2249
+          ],
+          "best_floor": 2249,
+          "strict_hint": false,
+          "cold_floor": 2100,
+          "cold_strict": false,
+          "witnesses": 6,
+          "seconds": 3.1707
+        },
+        "9": {
+          "floors": [
+            2409
+          ],
+          "best_floor": 2409,
+          "strict_hint": true,
+          "cold_floor": 2183,
+          "cold_strict": false,
+          "witnesses": 0,
+          "seconds": 1.1717
+        },
+        "10": {
+          "floors": [
+            2258,
+            2274
+          ],
+          "best_floor": 2274,
+          "strict_hint": false,
+          "cold_floor": 2126,
+          "cold_strict": false,
+          "witnesses": 5,
+          "seconds": 3.1465
+        },
+        "12": {
+          "floors": [
+            2290,
+            2290
+          ],
+          "best_floor": 2290,
+          "strict_hint": false,
+          "cold_floor": 2143,
+          "cold_strict": false,
+          "witnesses": 5,
+          "seconds": 3.1464
+        },
+        "13": {
+          "floors": [
+            2567
+          ],
+          "best_floor": 2567,
+          "strict_hint": true,
+          "cold_floor": 2342,
+          "cold_strict": false,
+          "witnesses": 0,
+          "seconds": 1.1787
+        },
+        "14": {
+          "floors": [
+            2420
+          ],
+          "best_floor": 2420,
+          "strict_hint": true,
+          "cold_floor": 2273,
+          "cold_strict": false,
+          "witnesses": 0,
+          "seconds": 1.995
+        },
+        "16": {
+          "floors": [
+            2413
+          ],
+          "best_floor": 2413,
+          "strict_hint": true,
+          "cold_floor": 2267,
+          "cold_strict": false,
+          "witnesses": 0,
+          "seconds": 2.007
+        },
+        "18": {
+          "floors": [
+            2473
+          ],
+          "best_floor": 2473,
+          "strict_hint": true,
+          "cold_floor": 2327,
+          "cold_strict": false,
+          "witnesses": 0,
+          "seconds": 2.0524
+        },
+        "20": {
+          "floors": [
+            2653
+          ],
+          "best_floor": 2653,
+          "strict_hint": true,
+          "cold_floor": 2506,
+          "cold_strict": true,
+          "witnesses": 0,
+          "seconds": 2.6426
+        },
+        "21": {
+          "floors": [
+            2796
+          ],
+          "best_floor": 2796,
+          "strict_hint": true,
+          "cold_floor": 2570,
+          "cold_strict": true,
+          "witnesses": 0,
+          "seconds": 1.6467
+        },
+        "22": {
+          "floors": [
+            2596
+          ],
+          "best_floor": 2596,
+          "strict_hint": true,
+          "cold_floor": 2450,
+          "cold_strict": true,
+          "witnesses": 0,
+          "seconds": 2.5772
+        },
+        "24": {
+          "floors": [
+            2662
+          ],
+          "best_floor": 2662,
+          "strict_hint": true,
+          "cold_floor": 2516,
+          "cold_strict": true,
+          "witnesses": 0,
+          "seconds": 2.6311
+        },
+        "25": {
+          "floors": [
+            2880
+          ],
+          "best_floor": 2880,
+          "strict_hint": true,
+          "cold_floor": 2654,
+          "cold_strict": true,
+          "witnesses": 0,
+          "seconds": 1.6381
+        },
+        "26": {
+          "floors": [
+            2783
+          ],
+          "best_floor": 2783,
+          "strict_hint": true,
+          "cold_floor": 2636,
+          "cold_strict": true,
+          "witnesses": 0,
+          "seconds": 2.6247
+        },
+        "28": {
+          "floors": [
+            2778
+          ],
+          "best_floor": 2778,
+          "strict_hint": true,
+          "cold_floor": 2632,
+          "cold_strict": true,
+          "witnesses": 0,
+          "seconds": 2.6675
+        }
+      }
+    },
+    "NearSevenF8G1ECMMandatory": {
+      "scratch_sha256": "53b7baaa37fbeba465266b3ad4039d5c42ce3bacf38d4ab3a3213fccc628494b",
+      "first": 8,
+      "second": 1,
+      "start_floor": 2250,
+      "prior_stage": null,
+      "B1": 50000,
+      "curves": 96,
+      "seconds_cap": 12.0,
+      "records": [
+        {
+          "owner": 936822030701800613196044038383831620789366434072361776629254906648959232334570553,
+          "exponent": 1,
+          "component": 2,
+          "bits": 258,
+          "prime_hints": [
+            114199120421
+          ]
+        }
+      ]
+    },
+    "NearSevenF8G1Enrich": {
+      "scratch_sha256": "fb0e886ec464619e0266b9bf50de8359f56d979a763a0770fd33ccfb8a797703",
+      "first": 8,
+      "second": 1,
+      "parent_floor": 2323,
+      "prior_stage": "Grow",
+      "config": {
+        "first": [
+          8
+        ],
+        "tag": "Unused",
+        "axis": 936822030701800613196044038383831620789366434072361776629254906648959232334570553,
+        "only": null,
+        "split": false,
+        "donors": false,
+        "no_bank": false,
+        "resume": false,
+        "preserve": true,
+        "limit": 13000,
+        "bits": 1700,
+        "prime_bits": 1500,
+        "witness_bits": 2400,
+        "rounds": 120,
+        "witnesses": 1200,
+        "seconds": 44.0,
+        "edges": 750,
+        "head": 64,
+        "lookahead": 3
+      },
+      "factor_source": [
+        "SevenFactorsF2.json",
+        "SevenFactorsF22.json",
+        "SevenFactorsF24.json",
+        "SevenFactorsF26.json",
+        "SevenFactorsF4.json",
+        "SevenFactorsF52.json",
+        "SevenFactorsF6.json",
+        "SevenFactorsF8.json",
+        "SevenFactorsHigh.json",
+        "SevenFactorsLow.json",
+        "SevenFactorsMedium.json",
+        "SevenFactorsN22V1P7225131033866756329463.json",
+        "SevenFactorsRest.json",
+        "SevenFactorsScreen.json",
+        "SevenSharedFactors.json",
+        "NearSevenF8G1GrowFactors.json",
+        "NearSevenF8G2GrowFactors.json",
+        "NearSevenF8G1ECMMandatoryFactors.json",
+        "NearSevenF8G2ECMMandatoryFactors.json"
+      ],
+      "record": {
+        "floors": [
+          2353,
+          2404
+        ],
+        "best_floor": 2404,
+        "strict_hint": true,
+        "cold_floor": 1359,
+        "cold_strict": false,
+        "witnesses": 11,
+        "seconds": 8.7646
+      }
+    },
+    "NearSevenF8G1Grow": {
+      "scratch_sha256": "3aa8a2773fa8865f628a945c2aba8da1784721701e4fb0b8a86115970b402b20",
+      "first": 8,
+      "second": 1,
+      "parent_floor": 2250,
+      "prior_stage": null,
+      "config": {
+        "first": [
+          8
+        ],
+        "tag": "Unused",
+        "axis": 936822030701800613196044038383831620789366434072361776629254906648959232334570553,
+        "only": null,
+        "split": false,
+        "donors": false,
+        "no_bank": false,
+        "resume": false,
+        "preserve": true,
+        "limit": 13000,
+        "bits": 1700,
+        "prime_bits": 1500,
+        "witness_bits": 2400,
+        "rounds": 120,
+        "witnesses": 1200,
+        "seconds": 48.0,
+        "edges": 750,
+        "head": 64,
+        "lookahead": 3
+      },
+      "factor_source": [
+        "SevenFactorsF2.json",
+        "SevenFactorsF22.json",
+        "SevenFactorsF24.json",
+        "SevenFactorsF26.json",
+        "SevenFactorsF4.json",
+        "SevenFactorsF52.json",
+        "SevenFactorsF6.json",
+        "SevenFactorsF8.json",
+        "SevenFactorsHigh.json",
+        "SevenFactorsLow.json",
+        "SevenFactorsMedium.json",
+        "SevenFactorsN22V1P7225131033866756329463.json",
+        "SevenFactorsRest.json",
+        "SevenFactorsScreen.json",
+        "SevenSharedFactors.json"
+      ],
+      "record": {
+        "floors": [
+          2250,
+          2256,
+          2260,
+          2266,
+          2271,
+          2275,
+          2276,
+          2276,
+          2279,
+          2281,
+          2285,
+          2289,
+          2297,
+          2298,
+          2300,
+          2302,
+          2305,
+          2310,
+          2311,
+          2313,
+          2315,
+          2319,
+          2323
+        ],
+        "best_floor": 2323,
+        "strict_hint": false,
+        "cold_floor": 1282,
+        "cold_strict": false,
+        "witnesses": 116,
+        "seconds": 53.8674
+      }
+    },
+    "NearSevenF8G2ECMMandatory": {
+      "scratch_sha256": "b3176a0e8cb0e44301c7801290e9ee23500c1070607a4d6485229cddca8b72f8",
+      "first": 8,
+      "second": 2,
+      "start_floor": 2043,
+      "prior_stage": null,
+      "B1": 50000,
+      "curves": 96,
+      "seconds_cap": 12.0,
+      "records": [
+        {
+          "owner": 936822030701800613196044038383831620789366434072361776629254906648959232334570553,
+          "exponent": 2,
+          "component": 3,
+          "bits": 518,
+          "prime_hints": [
+            43999986643651693
+          ]
+        }
+      ]
+    },
+    "NearSevenF8G2ECMWitness": {
+      "scratch_sha256": "64b74528b77308bfef03ee94378fcf03cb84b018333a678c6111f56cde3ada61",
+      "first": 8,
+      "second": 2,
+      "start_floor": 2276,
+      "prior_stage": "Enrich",
+      "B1": 12000,
+      "curves": 48,
+      "seconds_cap": 2.5,
+      "records": [
+        {
+          "owner": 4272842480606632570224757,
+          "exponent": 18,
+          "component": 19,
+          "bits": 1435,
+          "prime_hints": []
+        },
+        {
+          "owner": 61,
+          "exponent": 58,
+          "component": 59,
+          "bits": 345,
+          "prime_hints": [
+            1181,
+            45765542239805727756249259984195022727099019288437016468311336590418178576565571345601
+          ]
+        },
+        {
+          "owner": 43999986643651693,
+          "exponent": 4,
+          "component": 5,
+          "bits": 222,
+          "prime_hints": [
+            7010855861,
+            91605888301,
+            5836006270236272815951909325696397079303004941
+          ]
+        },
+        {
+          "owner": 698565287318641,
+          "exponent": 2,
+          "component": 3,
+          "bits": 98,
+          "prime_hints": [
+            54839451562447,
+            2966194632653503
+          ]
+        },
+        {
+          "owner": 1136663872160941,
+          "exponent": 2,
+          "component": 3,
+          "bits": 93,
+          "prime_hints": [
+            1599716372539,
+            4018140015238957
+          ]
+        },
+        {
+          "owner": 99244068137581,
+          "exponent": 2,
+          "component": 3,
+          "bits": 88,
+          "prime_hints": [
+            1495973347291,
+            168818739546307
+          ]
+        }
+      ]
+    },
+    "NearSevenF8G2Enrich": {
+      "scratch_sha256": "172cc63277acd4ca70b57bd2151328d669dec6f17d92485cc7e30aa75c1370ec",
+      "first": 8,
+      "second": 2,
+      "parent_floor": 2115,
+      "prior_stage": "Grow",
+      "config": {
+        "first": [
+          8
+        ],
+        "tag": "Unused",
+        "axis": 936822030701800613196044038383831620789366434072361776629254906648959232334570553,
+        "only": null,
+        "split": false,
+        "donors": false,
+        "no_bank": false,
+        "resume": false,
+        "preserve": true,
+        "limit": 13000,
+        "bits": 1700,
+        "prime_bits": 1500,
+        "witness_bits": 2400,
+        "rounds": 120,
+        "witnesses": 1200,
+        "seconds": 44.0,
+        "edges": 750,
+        "head": 64,
+        "lookahead": 3
+      },
+      "factor_source": [
+        "SevenFactorsF2.json",
+        "SevenFactorsF22.json",
+        "SevenFactorsF24.json",
+        "SevenFactorsF26.json",
+        "SevenFactorsF4.json",
+        "SevenFactorsF52.json",
+        "SevenFactorsF6.json",
+        "SevenFactorsF8.json",
+        "SevenFactorsHigh.json",
+        "SevenFactorsLow.json",
+        "SevenFactorsMedium.json",
+        "SevenFactorsN22V1P7225131033866756329463.json",
+        "SevenFactorsRest.json",
+        "SevenFactorsScreen.json",
+        "SevenSharedFactors.json",
+        "NearSevenF8G1GrowFactors.json",
+        "NearSevenF8G2GrowFactors.json",
+        "NearSevenF8G1ECMMandatoryFactors.json",
+        "NearSevenF8G2ECMMandatoryFactors.json"
+      ],
+      "record": {
+        "floors": [
+          2163,
+          2234,
+          2235,
+          2236,
+          2242,
+          2244,
+          2249,
+          2252,
+          2253,
+          2257,
+          2264,
+          2270,
+          2272,
+          2274,
+          2276
+        ],
+        "best_floor": 2276,
+        "strict_hint": false,
+        "cold_floor": 1442,
+        "cold_strict": false,
+        "witnesses": 84,
+        "seconds": 46.5508
+      }
+    },
+    "NearSevenF8G2Final": {
+      "scratch_sha256": "3308e62ab8a72ea99d24028a49d05aaa6752d42e81ee3ae148852b6343e32fc2",
+      "first": 8,
+      "second": 2,
+      "parent_floor": 2276,
+      "prior_stage": "Enrich",
+      "config": {
+        "first": [
+          8
+        ],
+        "tag": "Unused",
+        "axis": 936822030701800613196044038383831620789366434072361776629254906648959232334570553,
+        "only": null,
+        "split": false,
+        "donors": false,
+        "no_bank": false,
+        "resume": false,
+        "preserve": true,
+        "limit": 13000,
+        "bits": 1700,
+        "prime_bits": 1500,
+        "witness_bits": 2400,
+        "rounds": 120,
+        "witnesses": 1200,
+        "seconds": 65.0,
+        "edges": 750,
+        "head": 64,
+        "lookahead": 3
+      },
+      "factor_source": [
+        "SevenFactorsF2.json",
+        "SevenFactorsF22.json",
+        "SevenFactorsF24.json",
+        "SevenFactorsF26.json",
+        "SevenFactorsF4.json",
+        "SevenFactorsF52.json",
+        "SevenFactorsF6.json",
+        "SevenFactorsF8.json",
+        "SevenFactorsHigh.json",
+        "SevenFactorsLow.json",
+        "SevenFactorsMedium.json",
+        "SevenFactorsN22V1P7225131033866756329463.json",
+        "SevenFactorsRest.json",
+        "SevenFactorsScreen.json",
+        "SevenSharedFactors.json",
+        "NearSevenF8G2EnrichFactors.json",
+        "NearSevenF8G2ECMWitnessFactors.json",
+        "NearSevenF8G2ECMMandatoryFactors.json"
+      ],
+      "record": {
+        "floors": [
+          2276,
+          2298,
+          2339,
+          2360,
+          2384,
+          2390,
+          2403
+        ],
+        "best_floor": 2403,
+        "strict_hint": true,
+        "cold_floor": 1468,
+        "cold_strict": false,
+        "witnesses": 61,
+        "seconds": 29.5411
+      }
+    },
+    "NearSevenF8G2Grow": {
+      "scratch_sha256": "2b28fa80b9c0318708aab437073c60a2d01bd08e438d831d68b7d68f10a4c445",
+      "first": 8,
+      "second": 2,
+      "parent_floor": 2043,
+      "prior_stage": null,
+      "config": {
+        "first": [
+          8
+        ],
+        "tag": "Unused",
+        "axis": 936822030701800613196044038383831620789366434072361776629254906648959232334570553,
+        "only": null,
+        "split": false,
+        "donors": false,
+        "no_bank": false,
+        "resume": false,
+        "preserve": true,
+        "limit": 13000,
+        "bits": 1700,
+        "prime_bits": 1500,
+        "witness_bits": 2400,
+        "rounds": 120,
+        "witnesses": 1200,
+        "seconds": 48.0,
+        "edges": 750,
+        "head": 64,
+        "lookahead": 3
+      },
+      "factor_source": [
+        "SevenFactorsF2.json",
+        "SevenFactorsF22.json",
+        "SevenFactorsF24.json",
+        "SevenFactorsF26.json",
+        "SevenFactorsF4.json",
+        "SevenFactorsF52.json",
+        "SevenFactorsF6.json",
+        "SevenFactorsF8.json",
+        "SevenFactorsHigh.json",
+        "SevenFactorsLow.json",
+        "SevenFactorsMedium.json",
+        "SevenFactorsN22V1P7225131033866756329463.json",
+        "SevenFactorsRest.json",
+        "SevenFactorsScreen.json",
+        "SevenSharedFactors.json"
+      ],
+      "record": {
+        "floors": [
+          2043,
+          2047,
+          2051,
+          2054,
+          2056,
+          2058,
+          2061,
+          2064,
+          2065,
+          2071,
+          2073,
+          2080,
+          2082,
+          2087,
+          2091,
+          2092,
+          2097,
+          2102,
+          2105,
+          2107,
+          2110,
+          2115
+        ],
+        "best_floor": 2115,
+        "strict_hint": false,
+        "cold_floor": 1384,
+        "cold_strict": false,
+        "witnesses": 116,
+        "seconds": 51.0446
+      }
+    },
+    "NearSevenF8G2Nested": {
+      "scratch_sha256": "777a97e75b13ba7c3db02e59123e1ba2721e5ce38684676dc3d5da1f2bc992a3",
+      "first": 8,
+      "second": 2,
+      "parent_floor": 2043,
+      "prior_stage": null,
+      "config": {
+        "first": [
+          8
+        ],
+        "tag": "Unused",
+        "axis": 936822030701800613196044038383831620789366434072361776629254906648959232334570553,
+        "only": null,
+        "split": false,
+        "donors": false,
+        "no_bank": false,
+        "resume": false,
+        "preserve": true,
+        "limit": 0,
+        "bits": 1700,
+        "prime_bits": 1500,
+        "witness_bits": 2400,
+        "rounds": 120,
+        "witnesses": 1200,
+        "seconds": 2.0,
+        "edges": 750,
+        "head": 64,
+        "lookahead": 3
+      },
+      "factor_source": [
+        "SevenFactorsF2.json",
+        "SevenFactorsF22.json",
+        "SevenFactorsF24.json",
+        "SevenFactorsF26.json",
+        "SevenFactorsF4.json",
+        "SevenFactorsF52.json",
+        "SevenFactorsF6.json",
+        "SevenFactorsF8.json",
+        "SevenFactorsHigh.json",
+        "SevenFactorsLow.json",
+        "SevenFactorsMedium.json",
+        "SevenFactorsN22V1P7225131033866756329463.json",
+        "SevenFactorsRest.json",
+        "SevenFactorsScreen.json",
+        "SevenSharedFactors.json"
+      ],
+      "pivot": 4272842480606632570224757,
+      "tail": 79,
+      "domain": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        9,
+        10,
+        12,
+        13,
+        14,
+        16,
+        18,
+        20,
+        21,
+        22,
+        24,
+        25,
+        28,
+        29,
+        30,
+        32,
+        33,
+        34,
+        36,
+        37,
+        38
+      ],
+      "cases": {
+        "1": {
+          "floors": [
+            2051,
+            2058,
+            2062,
+            2070,
+            2078,
+            2079,
+            2081
+          ],
+          "best_floor": 2081,
+          "strict_hint": false,
+          "cold_floor": 1469,
+          "cold_strict": false,
+          "witnesses": 49,
+          "seconds": 4.778
+        },
+        "2": {
+          "floors": [
+            2094,
+            2125
+          ],
+          "best_floor": 2125,
+          "strict_hint": false,
+          "cold_floor": 1459,
+          "cold_strict": false,
+          "witnesses": 20,
+          "seconds": 3.2037
+        },
+        "4": {
+          "floors": [
+            2206,
+            2246
+          ],
+          "best_floor": 2246,
+          "strict_hint": false,
+          "cold_floor": 1703,
+          "cold_strict": false,
+          "witnesses": 17,
+          "seconds": 2.8576
+        },
+        "5": {
+          "floors": [
+            3188
+          ],
+          "best_floor": 3188,
+          "strict_hint": true,
+          "cold_floor": 2322,
+          "cold_strict": false,
+          "witnesses": 0,
+          "seconds": 1.5829
+        },
+        "6": {
+          "floors": [
+            2318,
+            2436
+          ],
+          "best_floor": 2436,
+          "strict_hint": true,
+          "cold_floor": 1554,
+          "cold_strict": false,
+          "witnesses": 18,
+          "seconds": 3.03
+        },
+        "9": {
+          "floors": [
+            3375
+          ],
+          "best_floor": 3375,
+          "strict_hint": true,
+          "cold_floor": 2601,
+          "cold_strict": true,
+          "witnesses": 0,
+          "seconds": 1.9954
+        },
+        "10": {
+          "floors": [
+            2148,
+            2706
+          ],
+          "best_floor": 2706,
+          "strict_hint": true,
+          "cold_floor": 1788,
+          "cold_strict": false,
+          "witnesses": 13,
+          "seconds": 4.1614
+        },
+        "12": {
+          "floors": [
+            2053,
+            2073
+          ],
+          "best_floor": 2073,
+          "strict_hint": false,
+          "cold_floor": 1443,
+          "cold_strict": false,
+          "witnesses": 13,
+          "seconds": 2.5844
+        },
+        "13": {
+          "floors": [
+            3649
+          ],
+          "best_floor": 3649,
+          "strict_hint": true,
+          "cold_floor": 3018,
+          "cold_strict": true,
+          "witnesses": 0,
+          "seconds": 1.8685
+        },
+        "14": {
+          "floors": [
+            3599
+          ],
+          "best_floor": 3599,
+          "strict_hint": true,
+          "cold_floor": 2768,
+          "cold_strict": true,
+          "witnesses": 0,
+          "seconds": 2.5788
+        },
+        "16": {
+          "floors": [
+            2058,
+            2064
+          ],
+          "best_floor": 2064,
+          "strict_hint": false,
+          "cold_floor": 1554,
+          "cold_strict": false,
+          "witnesses": 10,
+          "seconds": 2.6048
+        },
+        "18": {
+          "floors": [
+            2054,
+            2066
+          ],
+          "best_floor": 2066,
+          "strict_hint": false,
+          "cold_floor": 1731,
+          "cold_strict": false,
+          "witnesses": 10,
+          "seconds": 2.6284
+        },
+        "20": {
+          "floors": [
+            3915
+          ],
+          "best_floor": 3915,
+          "strict_hint": true,
+          "cold_floor": 2803,
+          "cold_strict": true,
+          "witnesses": 0,
+          "seconds": 2.5582
+        },
+        "21": {
+          "floors": [
+            4465
+          ],
+          "best_floor": 4465,
+          "strict_hint": true,
+          "cold_floor": 3883,
+          "cold_strict": true,
+          "witnesses": 0,
+          "seconds": 1.9614
+        },
+        "22": {
+          "floors": [
+            3827
+          ],
+          "best_floor": 3827,
+          "strict_hint": true,
+          "cold_floor": 1879,
+          "cold_strict": false,
+          "witnesses": 0,
+          "seconds": 1.6675
+        },
+        "24": {
+          "floors": [
+            3191
+          ],
+          "best_floor": 3191,
+          "strict_hint": true,
+          "cold_floor": 2664,
+          "cold_strict": true,
+          "witnesses": 0,
+          "seconds": 2.2165
+        },
+        "25": {
+          "floors": [
+            3600
+          ],
+          "best_floor": 3600,
+          "strict_hint": true,
+          "cold_floor": 2738,
+          "cold_strict": true,
+          "witnesses": 0,
+          "seconds": 1.9606
+        },
+        "28": {
+          "floors": [
+            2480
+          ],
+          "best_floor": 2480,
+          "strict_hint": true,
+          "cold_floor": 2145,
+          "cold_strict": false,
+          "witnesses": 0,
+          "seconds": 1.6593
+        },
+        "29": {
+          "floors": [
+            5298
+          ],
+          "best_floor": 5298,
+          "strict_hint": true,
+          "cold_floor": 4240,
+          "cold_strict": true,
+          "witnesses": 0,
+          "seconds": 2.4278
+        },
+        "30": {
+          "floors": [
+            4416
+          ],
+          "best_floor": 4416,
+          "strict_hint": true,
+          "cold_floor": 2314,
+          "cold_strict": false,
+          "witnesses": 0,
+          "seconds": 1.7565
+        },
+        "32": {
+          "floors": [
+            4133
+          ],
+          "best_floor": 4133,
+          "strict_hint": true,
+          "cold_floor": 3436,
+          "cold_strict": true,
+          "witnesses": 0,
+          "seconds": 2.5493
+        },
+        "33": {
+          "floors": [
+            3814
+          ],
+          "best_floor": 3814,
+          "strict_hint": true,
+          "cold_floor": 3060,
+          "cold_strict": true,
+          "witnesses": 0,
+          "seconds": 2.0534
+        },
+        "34": {
+          "floors": [
+            4611
+          ],
+          "best_floor": 4611,
+          "strict_hint": true,
+          "cold_floor": 3592,
+          "cold_strict": true,
+          "witnesses": 0,
+          "seconds": 2.3643
+        },
+        "36": {
+          "floors": [
+            2905
+          ],
+          "best_floor": 2905,
+          "strict_hint": true,
+          "cold_floor": 2570,
+          "cold_strict": true,
+          "witnesses": 0,
+          "seconds": 2.1473
+        },
+        "37": {
+          "floors": [
+            3903
+          ],
+          "best_floor": 3903,
+          "strict_hint": true,
+          "cold_floor": 3321,
+          "cold_strict": true,
+          "witnesses": 0,
+          "seconds": 2.0583
+        },
+        "38": {
+          "floors": [
+            4234
+          ],
+          "best_floor": 4234,
+          "strict_hint": true,
+          "cold_floor": 3316,
+          "cold_strict": true,
+          "witnesses": 0,
+          "seconds": 2.6127
+        }
+      }
+    }
+  }
+}

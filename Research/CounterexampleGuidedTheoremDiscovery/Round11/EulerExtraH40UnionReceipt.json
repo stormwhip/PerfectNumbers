@@ -1,0 +1,36 @@
+{
+  "key": [
+    7,
+    24
+  ],
+  "first": 2,
+  "g": 1,
+  "axis": 18041773231,
+  "reports": {
+    "40": {
+      "closed": true,
+      "pivot": 563514557,
+      "width": 37,
+      "tail": 171,
+      "remaining": [],
+      "refinements": {}
+    }
+  },
+  "third_closed": [
+    40
+  ],
+  "hashes": {
+    "TwoEulerExtraH40ScreenPacket.json": "fb2384f2422c3aac335238f295e01fe118e0217adf81f03d6f57fbef86bfddf7",
+    "TwoEulerExtraH40ExtraPacket.json": "7597dfce57f8e436763ea4a842ff174c3e8966f8709c4fc296f36976d0757002",
+    "TwoEulerExtraH40K4Packet.json": "7ada2ca181173165c608df9583b7f8ff3772defe088247ae47c5310af33bd621",
+    "EulerExtraH40K12L0P66041Packet.json": "8db1dcea7afa320128acc962628aaf91456592c41f1ad28aba8590c1cfebecf3",
+    "EulerExtraH40K18L0P2551Packet.json": "ec7dbcec16cf19697d0aea485b6ceb9335d1adabe964283a53c60cadeb144016",
+    "EulerExtraH40K28L0P0Packet.json": "4cce35fa64cf400361e552494e5a0d5f021876c019dfece7b21f9d7fbebccbd9",
+    "EulerExtraH40K2L0P61971197179Packet.json": "98903f49bc118082580d78cf35e8f4ce73c2fd1f0f035e1e7c5b8ae215ba0c1c",
+    "EulerExtraH40K4L6P61586003060665464734207Packet.json": "736b01a96921929aec265f51dd32755e2ec14734bfaeb70a07153bbd807796ca",
+    "EulerExtraH40K6L0P23826177541587097412153696419Packet.json": "6fac43eb464a008791880bcede332d52041f3e4e74add6eb906ff14e863e181e"
+  },
+  "first_closed": false,
+  "key_closed": false,
+  "shards_claimed": 0
+}

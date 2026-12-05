@@ -1,0 +1,76 @@
+{
+  "key": [
+    7,
+    24
+  ],
+  "first": 2,
+  "g": 1,
+  "axis": 18041773231,
+  "reports": {
+    "28": {
+      "closed": false,
+      "pivot": 563514557,
+      "width": 43,
+      "tail": 199,
+      "remaining": [
+        2,
+        4,
+        6,
+        12,
+        18,
+        22,
+        28,
+        40
+      ],
+      "refinements": {
+        "4": {
+          "closed": false,
+          "pivot": 1653068017625742905048883435335041,
+          "width": 11,
+          "tail": 52,
+          "remaining": [
+            6
+          ],
+          "refinements": {}
+        }
+      }
+    },
+    "40": {
+      "closed": false,
+      "pivot": 563514557,
+      "width": 37,
+      "tail": 171,
+      "remaining": [
+        2,
+        4,
+        6,
+        12,
+        18,
+        28
+      ],
+      "refinements": {
+        "4": {
+          "closed": false,
+          "pivot": 1653068017625742905048883435335041,
+          "width": 9,
+          "tail": 44,
+          "remaining": [
+            6
+          ],
+          "refinements": {}
+        }
+      }
+    }
+  },
+  "hashes": {
+    "TwoEulerExtraH28ScreenPacket.json": "20672a65a7cf480f5c0e7229c42dfd31fc5f540125169b09eae67b8619368213",
+    "TwoEulerExtraH28ExtraPacket.json": "a0318aee300853f0d1945a161f1d642b7a6bbd65e83ddfc72e94b2f171455be7",
+    "TwoEulerExtraH28K4Packet.json": "53c8119da633ecff085c81a4d16f5c62cb5ab27eeb71977a89079ca71e38e848",
+    "TwoEulerExtraH40ScreenPacket.json": "fb2384f2422c3aac335238f295e01fe118e0217adf81f03d6f57fbef86bfddf7",
+    "TwoEulerExtraH40ExtraPacket.json": "7597dfce57f8e436763ea4a842ff174c3e8966f8709c4fc296f36976d0757002",
+    "TwoEulerExtraH40K4Packet.json": "7ada2ca181173165c608df9583b7f8ff3772defe088247ae47c5310af33bd621"
+  },
+  "first_closed": false,
+  "key_closed": false,
+  "shards_claimed": 0
+}
