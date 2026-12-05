@@ -58,7 +58,12 @@ def verify(paths):
     verifier = ROUND2/'Batch7ScalingReplay.py'
     known = [{'key': [7, 24], 'new_complete': [66]}]
     known += [invoke(verifier, ROUND2/f'Batch7ScalingF{f}.json') for f in (20, 32, 34)]
-    candidates = [invoke(verifier, path.resolve()) for path in paths]
+    candidates = []
+    for path in paths:
+        check = invoke(HERE/'SevenReplay.py', path.resolve())
+        if check['open_paths'] or not check['new_complete']:
+            raise ValueError(f'partial forest packet cannot contribute a completed fibre: {path.name}')
+        candidates.append(check)
     return compose([7, 24], historical, known, candidates)
 
 
