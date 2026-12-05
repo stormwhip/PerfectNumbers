@@ -30,6 +30,16 @@ H28_LAST_PRIME = 84176344987842383616822053325154078609795957
 H28_LAST_PRIME_CHILD = 20840169563080227327660937
 H28_FACTORS = (3, 19, 4482429826657, H28_OWNER)
 H28_SQUARE_FACTORS = (3, 31, 25261, 11173, H28_SQUARE_OWNER)
+H28_FOURTH_FACTOR = 52016711435812397551
+H28_FOURTH_CHAIN = (
+    562269095630462932993,
+    2038370641899176865824865116585436301,
+    250651931428634180126298317586754105418372914837,
+    1503911588571805080757789905520524632510237489023,
+    61686619521749248921891010262940675937821663552964051020838234931601,
+    844426287258382552220914131417111221033842342237178442780625279180644298495468261,
+)
+H28_FOURTH_OWNER = H28_FOURTH_CHAIN[-1]
 PRIME_BOOK = {
     str(H26_SIX_OWNER): [(47382011, 1, 2), (29804209, 1, 2), (712171, 1, 2),
                          (739, 1, 2), (7, 1, 2), (5, 1, 2), (3, 2, 3)],
@@ -43,6 +53,9 @@ PRIME_BOOK = {
     str(H28_LAST_OWNER): [(H28_LAST_PRIME, 1, 2)],
     str(H28_LAST_PRIME): [(H28_LAST_PRIME_CHILD, 1, 2)],
     str(H28_LAST_PRIME_CHILD): [(8998054861, 1, 2), (21743983, 1, 2)],
+    str(H28_FOURTH_FACTOR): [(16542387837559, 1, 2)],
+    str(H28_FOURTH_CHAIN[0]): [(6901429, 1, 2), (257627, 1, 2)],
+    **{str(prime): [(factor, 1, 2)] for factor, prime in zip(H28_FOURTH_CHAIN, H28_FOURTH_CHAIN[1:])},
 }
 
 
@@ -91,7 +104,7 @@ def h26_eighteen():
     assert 18 in root['primary']['spectrum']
     rows = {**H26Banks.seed(26), p: 18}
     return checked_axis(rows, [12, 26, p, 18], hints, H26_EIGHTEEN_FACTORS,
-                        H26_EIGHTEEN_FACTORS[-1], list(range(2, 29, 2)), list(range(10, 29, 2)))
+                        H26_EIGHTEEN_FACTORS[-1], list(range(2, 29, 2)), list(range(6, 29, 2)))
 
 
 def h28():
@@ -126,9 +139,20 @@ def h28_double_square():
                         [2, 4, 6], [2, 4, 6])
 
 
+def h28_fourth():
+    rows, _, hints, _, remaining = H28Low.build(1)
+    assert 2 in remaining
+    assert R.C.sigma(H28Low.Q, 2) == prod(H28_FACTORS)
+    rows.update({H28Low.Q: 2, H28_OWNER: 4})
+    scope = [12, 28, H28Low.P, 1, H28Low.Q, 2, H28_OWNER, 4]
+    return checked_axis(rows, scope, (*hints, *H28_FACTORS), (497771, H28_FOURTH_FACTOR, H28_FOURTH_OWNER),
+                        H28_FOURTH_OWNER, [2, 4], [2, 4])
+
+
 if __name__ == '__main__':
     assert __debug__
     checks = {'h26_six': h26_six, 'h26_eight': h26_eight, 'h26_eighteen': h26_eighteen,
-              'h28': h28, 'h28_square': h28_square, 'h28_double_square': h28_double_square}
+              'h28': h28, 'h28_square': h28_square, 'h28_double_square': h28_double_square,
+              'h28_fourth': h28_fourth}
     assert len(sys.argv) == 2 and sys.argv[1] in checks
     print(json.dumps(checks[sys.argv[1]](), sort_keys=True), flush=True)

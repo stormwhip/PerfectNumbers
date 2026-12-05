@@ -8,7 +8,7 @@ from Verify import command, subtract
 
 HERE = Path(__file__).resolve().parent
 PROOF = 'Continuation/F/FactorAxes.py'
-CASES = ('h26_six', 'h26_eight', 'h26_eighteen', 'h28', 'h28_square', 'h28_double_square')
+CASES = ('h26_six', 'h26_eight', 'h26_eighteen', 'h28', 'h28_square', 'h28_double_square', 'h28_fourth')
 
 
 def replay(workers):
@@ -58,4 +58,10 @@ def apply(results, frontier, receipts):
     square['closed'] = sorted(square['closed'] + [2])
     second['open'] = sorted(subtract(set(second['open']), [2]))
     second['closed'] = sorted(second['closed'] + [2])
+    assert second['open'] == [4] and not receipts['h28_fourth']['remaining']
+    bind(second, receipts['h28_fourth'], scope + [int(second['owner']), 4])
+    second['open'] = []
+    second['closed'] = sorted(second['closed'] + [4])
+    first['open'] = sorted(subtract(set(first['open']), [2]))
+    first['closed'] = sorted(first['closed'] + [2])
     return results, frontier
