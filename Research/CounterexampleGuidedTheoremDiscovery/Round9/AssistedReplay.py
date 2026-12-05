@@ -34,7 +34,7 @@ def high_eighteen():
     return r
 
 
-def run(packets, workers=1, *, round9=False):
+def run(packets, workers=1, *, round9=False, extra=()):
     baseline, proofs=evidence(workers)
     with ThreadPoolExecutor(max_workers=workers) as pool:
         additions=list(pool.map(forest_packet,packets))
@@ -46,6 +46,7 @@ def run(packets, workers=1, *, round9=False):
             if r['key']!=[7,24] or r['first']!=2:
                 raise ValueError('wrong low-two replay scope')
             additions.append(r)
+    additions.extend(extra)
     result=compose_assisted(baseline,[*proofs,*additions])
     return {**result,'new_packets':[{k:r[k] for k in ('first','sha256','new_complete')} for r in additions]}
 

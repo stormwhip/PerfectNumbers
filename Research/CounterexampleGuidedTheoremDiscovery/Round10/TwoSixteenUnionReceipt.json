@@ -1,0 +1,35 @@
+{
+  "key": [
+    7,
+    24
+  ],
+  "first": 2,
+  "second": 16,
+  "whole_second": true,
+  "whole_first": false,
+  "key_claimed": false,
+  "open_paths": [],
+  "sources": [
+    {
+      "path": "Round9/AssistTwoResidualPacket.json",
+      "sha256": "eaf873b9b57e9e5e90f2824e9e4996acd0bc600d042eee4d76006a3ca5768672"
+    },
+    {
+      "path": "Round9/AssistTwoDeepPacket.json",
+      "sha256": "479798e1fc7684531c85979b2f56819bba3f68b6f8fa1fc0dad1da96a9e52099"
+    },
+    {
+      "path": "Round9/AssistTwoDeepSupplementPacket.json",
+      "sha256": "4fb3ba5088ae9a6ff16b2908ec548d61e4c69b81b6663bc0c56678dc2fa00d05"
+    },
+    {
+      "path": "Round10/TwoSixteenPacket.json",
+      "sha256": "40725e349535f8f20c321bc340934ac7d1c229d3f7df15f68ba97d469df3ecf6"
+    },
+    {
+      "path": "Round10/TwoSixteenSupplementPacket.json",
+      "sha256": "2e3f73f8e846e8765f963969a03e1a727abe1fb4b8dcc08948d62d077fd55f19"
+    }
+  ],
+  "seconds": 81.217
+}
