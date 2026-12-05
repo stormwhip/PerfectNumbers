@@ -1,0 +1,2045 @@
+{
+  "base": "18eececb249bbd6ecc31f5e493714d765d6ad57a",
+  "firsts_remaining": [
+    2,
+    12,
+    18
+  ],
+  "h6_triples_remaining": [
+    [
+      2,
+      719850697,
+      2
+    ],
+    [
+      2,
+      719850697,
+      4
+    ],
+    [
+      2,
+      719850697,
+      6
+    ],
+    [
+      2,
+      719850697,
+      20
+    ],
+    [
+      2,
+      719850697,
+      28
+    ],
+    [
+      22,
+      47,
+      2
+    ]
+  ],
+  "key": [
+    19,
+    30
+  ],
+  "official_source": "Research/P19I00006/OpenFrontier.json",
+  "refined_cells": {
+    "12,10": {
+      "axes": {
+        "euler": {
+          "closed": [
+            4,
+            14,
+            20,
+            22,
+            24,
+            26,
+            28,
+            30,
+            32,
+            34,
+            36,
+            38,
+            40,
+            42,
+            44,
+            46,
+            48,
+            50
+          ],
+          "open": [
+            2,
+            6,
+            8,
+            10,
+            12,
+            16,
+            18
+          ],
+          "owner": "7531790042701",
+          "scope": [
+            12,
+            10,
+            1533581097468486062252155831669,
+            1
+          ],
+          "tail": 103
+        },
+        "primary": {
+          "closed": [
+            4,
+            5,
+            8,
+            9,
+            12,
+            13,
+            14,
+            16,
+            17,
+            18,
+            20,
+            21,
+            22
+          ],
+          "open": [
+            1,
+            2,
+            6,
+            10
+          ],
+          "owner": "1533581097468486062252155831669",
+          "scope": [
+            12,
+            10
+          ],
+          "tail": 46
+        },
+        "square": {
+          "closed": [
+            4,
+            5,
+            9,
+            10,
+            12,
+            13,
+            14,
+            16,
+            17,
+            18,
+            20,
+            21,
+            22
+          ],
+          "open": [
+            1,
+            2,
+            6,
+            8
+          ],
+          "owner": "829663883279532668722402777",
+          "scope": [
+            12,
+            10,
+            1533581097468486062252155831669,
+            2
+          ],
+          "tail": 48
+        }
+      },
+      "coordinate": "primary_and_exact_child_axes",
+      "proofs": [
+        "Continuation/F/H10Cheap.py",
+        "Continuation/F/H10Upper.py",
+        "Continuation/F/H10FourCheck.py",
+        "Continuation/F/H10EightCompose.py",
+        "Continuation/F/H10P1Upper.py",
+        "Continuation/F/H10P1C4Check.py",
+        "Continuation/F/H10TwoUpper.py",
+        "Continuation/F/H10TwoFour.py",
+        "Continuation/F/H10TwoFiveCheck.py",
+        "Continuation/F/H10TwoNine.py",
+        "Continuation/F/H10TwoTen.py"
+      ]
+    },
+    "12,14": {
+      "coordinate": "forced_owner_path",
+      "open_paths": [
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          6
+        ],
+        [
+          10
+        ]
+      ],
+      "owners": [
+        "2451318891495866449392418008691",
+        "914037565935679220476531882878554843476259961876451957",
+        "237165948608116040601072102459407068883305646568877"
+      ],
+      "proofs": [
+        "Continuation/F/H14Partial.py",
+        "Continuation/F/H14EightCheck.py",
+        "Continuation/F/H14FixedCheck.py",
+        "Continuation/F/H14FixedFour.py"
+      ]
+    },
+    "12,16": {
+      "closed_paths": [
+        [
+          6
+        ]
+      ],
+      "coordinate": "forced_owner_path",
+      "open_paths": [
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4
+        ]
+      ],
+      "owners": [
+        "1424481794728630105583549126585295755595857197522049042671",
+        "2693336257469374652293371125512185900910138528129298310939102405235899841",
+        "1649538185421798288009894232979164334804118693205399319038979119831"
+      ],
+      "proofs": [
+        "Continuation/F/H16Partial.py",
+        "Continuation/F/H16SixQuadratic.py"
+      ]
+    },
+    "12,18": {
+      "closed": [
+        8,
+        10,
+        12
+      ],
+      "coordinate": "forced_owner_exponent",
+      "open": [
+        2,
+        4,
+        6
+      ],
+      "owner": "67561226583057180995879464133960209712168459381527",
+      "owner=2": {
+        "closed": [
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "coordinate": "forced_owner_exponent",
+        "open": [
+          2
+        ],
+        "owner": "170016937907823465719610468590854349685011964511",
+        "proofs": [
+          "Continuation/F/H18NestedUpper.py",
+          "Continuation/F/H18Q4Quadratic.py"
+        ]
+      },
+      "proof": "Continuation/F/H18Upper.py"
+    },
+    "12,22": {
+      "closed": [
+        6,
+        8,
+        10
+      ],
+      "coordinate": "forced_owner_exponent",
+      "open": [
+        2,
+        4
+      ],
+      "owner": "110158916652117209868467446200133793907548242713832445239",
+      "proof": "Continuation/F/H22Upper.py"
+    },
+    "12,26": {
+      "closed": [
+        1,
+        4,
+        5,
+        9,
+        10,
+        12,
+        13,
+        14,
+        16,
+        17,
+        20,
+        21,
+        22,
+        24,
+        25,
+        26,
+        28,
+        29,
+        30,
+        32,
+        33,
+        34,
+        36,
+        37,
+        38,
+        40,
+        41,
+        42,
+        44,
+        45,
+        46,
+        48,
+        49
+      ],
+      "coordinate": "forced_owner_exponent",
+      "open": [
+        2,
+        6,
+        8,
+        18
+      ],
+      "owner": "854308671269",
+      "proofs": [
+        "Continuation/F/H26Cover.py",
+        "Continuation/F/H26Sixteen.py",
+        "Continuation/F/H26Twenty.py"
+      ]
+    },
+    "12,28": {
+      "closed": [
+        4,
+        5,
+        6
+      ],
+      "coordinate": "forced_owner_exponent",
+      "open": [
+        1,
+        2
+      ],
+      "owner": "2138574628115499285703867544003293199232363744421740940796762306763613928264328948026108547725917122808337",
+      "owner=1": {
+        "closed": [
+          4,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26
+        ],
+        "coordinate": "forced_owner_exponent",
+        "open": [
+          2,
+          6
+        ],
+        "owner": "313444718162610749641",
+        "proof": "Continuation/F/H28OneCheck.py"
+      },
+      "proof": "Continuation/F/H28Upper.py"
+    },
+    "12,30": {
+      "closed": [
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        13,
+        14,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        24,
+        25,
+        26,
+        28,
+        29,
+        30,
+        32,
+        33,
+        34,
+        36
+      ],
+      "coordinate": "forced_owner_exponent",
+      "live_scopes": [
+        [
+          12,
+          30,
+          8991439855519813,
+          1,
+          854308671269,
+          2,
+          40043070799,
+          12
+        ],
+        [
+          12,
+          30,
+          8991439855519813,
+          2,
+          118076678339267794418113,
+          1,
+          3877307555099929,
+          2,
+          5011171292278330945214910301657,
+          4
+        ],
+        [
+          12,
+          30,
+          8991439855519813,
+          2,
+          118076678339267794418113,
+          6,
+          854308671269,
+          4
+        ],
+        [
+          12,
+          30,
+          8991439855519813,
+          2,
+          118076678339267794418113,
+          6,
+          854308671269,
+          6
+        ],
+        [
+          12,
+          30,
+          8991439855519813,
+          12,
+          854308671269,
+          2,
+          40043070799,
+          2
+        ],
+        [
+          12,
+          30,
+          8991439855519813,
+          12,
+          854308671269,
+          2,
+          40043070799,
+          4
+        ],
+        [
+          12,
+          30,
+          8991439855519813,
+          12,
+          854308671269,
+          2,
+          40043070799,
+          8
+        ],
+        [
+          12,
+          30,
+          8991439855519813,
+          12,
+          854308671269,
+          2,
+          40043070799,
+          12
+        ],
+        [
+          12,
+          30,
+          8991439855519813,
+          12,
+          854308671269,
+          2,
+          40043070799,
+          14
+        ]
+      ],
+      "open": [
+        1,
+        2,
+        12
+      ],
+      "owner": "8991439855519813",
+      "proofs": [
+        "Continuation/B/Scoped30.py",
+        "Continuation/B/Scoped30Addendum.py"
+      ]
+    },
+    "12,42": {
+      "closed": [
+        4,
+        5,
+        9,
+        12,
+        13,
+        14,
+        17,
+        18,
+        20,
+        21,
+        22,
+        24,
+        25,
+        26,
+        28,
+        29,
+        30,
+        32,
+        33,
+        34,
+        36,
+        37,
+        38,
+        40,
+        41
+      ],
+      "coordinate": "forced_owner_exponent",
+      "open": [
+        1,
+        2,
+        6,
+        8,
+        10,
+        16
+      ],
+      "owner": "2879327920921",
+      "owner=1": {
+        "closed": [
+          4,
+          8,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30,
+          32,
+          34,
+          36,
+          38,
+          40,
+          42,
+          44,
+          46,
+          48,
+          50,
+          52
+        ],
+        "coordinate": "forced_owner_exponent",
+        "open": [
+          2,
+          6,
+          10,
+          12
+        ],
+        "owner": "3922790083",
+        "proofs": [
+          "Continuation/F/H42OneHigh.py",
+          "Continuation/F/H42OneBind.py",
+          "Continuation/F/H42OneBind.py"
+        ]
+      },
+      "proofs": [
+        "Continuation/F/H42.py",
+        "Continuation/F/H42LowCheck.py",
+        "Continuation/F/H42Four.py",
+        "Continuation/F/H42FiveCheck.py",
+        "Continuation/F/H42Nine.py",
+        "Continuation/F/H42Twelve.py"
+      ],
+      "tail": 83
+    },
+    "12,66": {
+      "closed": [
+        1,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        24,
+        25,
+        26,
+        28,
+        29,
+        30,
+        32
+      ],
+      "coordinate": "forced_owner_exponent",
+      "open": [
+        2
+      ],
+      "owner": "854308671269",
+      "owner=2": {
+        "closed": [
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30,
+          32,
+          34
+        ],
+        "coordinate": "secondary_forced_owner_exponent",
+        "open": [
+          2
+        ],
+        "owner": "40043070799",
+        "owner=2": {
+          "closed": [
+            "Phi_13",
+            "Phi_67"
+          ],
+          "coordinate": "anonymous_exterior_emitter_source",
+          "open": [
+            "free_exterior"
+          ],
+          "proof": "Continuation/F/H66Residual.py"
+        },
+        "proof": "Continuation/F/H66P2.py"
+      },
+      "proofs": [
+        "Continuation/F/H66Stage.py",
+        "Continuation/F/H66Next.py",
+        "Continuation/F/H66P4.py",
+        "Continuation/F/H66Low.py",
+        "Continuation/F/H66Middle.py"
+      ]
+    },
+    "12,8": {
+      "closed": [
+        4,
+        14,
+        24,
+        32,
+        34,
+        38,
+        40,
+        42,
+        44,
+        46,
+        48,
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        62
+      ],
+      "coordinate": "forced_owner_exponent",
+      "open": [
+        2,
+        6,
+        8,
+        10,
+        12,
+        16,
+        18,
+        20,
+        22,
+        26,
+        28,
+        30,
+        36
+      ],
+      "owner": "101704394863",
+      "prior": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40,
+        42,
+        44,
+        46,
+        48,
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        62
+      ],
+      "proofs": [
+        "Continuation/B/Part08High.py",
+        "Continuation/B/Part08More.py"
+      ]
+    },
+    "18,1": {
+      "closed": [
+        30
+      ],
+      "closed_height_proofs": {
+        "30": "Continuation/Lead/H1ThirtyWhole.py",
+        "36": [
+          "Continuation/Lead/H1BudgetHeights.py",
+          "Continuation/Lead/H1Budget36.py",
+          "Continuation/Lead/H1GenericVectors.py",
+          "Continuation/Lead/H1ScaledPositive.py"
+        ]
+      },
+      "coordinate": [
+        "v3"
+      ],
+      "open": [
+        0,
+        6,
+        12,
+        16,
+        18
+      ],
+      "proofs": [
+        "Continuation/Lead/H1Coverage.py",
+        "Continuation/E/H1PositiveVerify.py",
+        "Continuation/Lead/H1Factor5.py",
+        "Continuation/E/H1Positive48.py",
+        "Continuation/Lead/H1Budget48.py",
+        "Continuation/Lead/H1BudgetHeights.py"
+      ],
+      "return_bounds": {
+        "anonymous_common_carrier": 8,
+        "ordinary_square_when_v3_zero": 12,
+        "proofs": [
+          "Continuation/E/H1CarrierTail.py",
+          "Continuation/E/H1DominantSquare.py"
+        ]
+      },
+      "v3=0": {
+        "closed": [
+          20,
+          24
+        ],
+        "coordinate": "v5",
+        "open": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          22
+        ],
+        "proofs": [
+          "Continuation/E/H1FiveNear.py",
+          "Continuation/E/H1ZeroBudget.py",
+          "Continuation/E/H1ZeroNext.py",
+          "Continuation/E/H1ZeroExtend.py",
+          "Continuation/E/H1ZeroAdvance.py",
+          "Continuation/E/H1ZeroFiveAxisReplay.py",
+          "Continuation/E/H1Zero65.py",
+          "Continuation/E/H1Zero30.py",
+          "Continuation/E/H1Zero19.py",
+          "Continuation/E/H1ZeroLowChain.py",
+          "Continuation/E/H1ZeroForcedFive.py",
+          "Continuation/E/H1ZeroPair24.py",
+          "Continuation/E/H1ZeroPair20.py"
+        ],
+        "strict_tail": 1400
+      },
+      "v3=16": {
+        "closed": [
+          256,
+          262,
+          270,
+          276
+        ],
+        "coordinate": "v5",
+        "open": [
+          6,
+          10,
+          12,
+          16,
+          18,
+          22,
+          30,
+          36,
+          40,
+          42,
+          46,
+          48,
+          52,
+          58,
+          60,
+          66,
+          70,
+          72,
+          76,
+          78,
+          82,
+          88,
+          90,
+          96,
+          100,
+          102,
+          106,
+          108,
+          112,
+          118,
+          120,
+          126,
+          130,
+          136,
+          138,
+          142,
+          148,
+          150,
+          156,
+          160,
+          162,
+          166,
+          168,
+          172,
+          178,
+          180,
+          186,
+          190,
+          192,
+          196,
+          198,
+          210,
+          216,
+          220,
+          222,
+          226,
+          228,
+          232,
+          238,
+          250,
+          252
+        ],
+        "prior": 174,
+        "proofs": [
+          "Continuation/Lead/H1BudgetHeights.py",
+          "Continuation/Lead/H1SixteenCuts.py"
+        ],
+        "tail": 1372
+      },
+      "v3=18": {
+        "closed": [
+          18,
+          22,
+          30,
+          36,
+          40,
+          42,
+          46,
+          48,
+          52,
+          58,
+          60,
+          66,
+          70,
+          72,
+          76,
+          78,
+          82,
+          88,
+          90,
+          96,
+          100,
+          102,
+          106,
+          108,
+          112,
+          118,
+          120,
+          126,
+          130,
+          136,
+          138,
+          142,
+          148,
+          150,
+          156,
+          160,
+          162,
+          166,
+          168,
+          172,
+          178,
+          180,
+          186,
+          190,
+          192,
+          196,
+          198,
+          210,
+          216,
+          220,
+          222,
+          226,
+          228,
+          232,
+          238,
+          250,
+          252,
+          256,
+          258,
+          262,
+          270,
+          276,
+          280
+        ],
+        "coordinate": "v5",
+        "open": [
+          6,
+          10,
+          12,
+          16
+        ],
+        "prior": 174,
+        "proofs": [
+          "Continuation/Lead/H1BudgetHeights.py",
+          "Continuation/Lead/H1EighteenCuts.py",
+          "Continuation/Lead/H1EighteenHigh.py",
+          "Continuation/Lead/H1EighteenEnd.py"
+        ],
+        "tail": 1370
+      }
+    },
+    "18,2": {
+      "closed": [
+        2,
+        8,
+        14,
+        16,
+        18,
+        20,
+        26,
+        32,
+        38,
+        44,
+        46,
+        48,
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        62,
+        64,
+        66,
+        68,
+        70,
+        72,
+        74,
+        76,
+        78,
+        80,
+        82,
+        84,
+        86,
+        88,
+        90
+      ],
+      "coordinate": "forced_owner_exponent",
+      "open": [
+        4,
+        6,
+        10,
+        12,
+        22,
+        24,
+        28,
+        30,
+        34,
+        36,
+        40,
+        42
+      ],
+      "owner": "206803",
+      "owner=4": {
+        "closed": [
+          2,
+          4,
+          5,
+          8,
+          9,
+          14,
+          17,
+          20,
+          21,
+          24,
+          25,
+          26,
+          28,
+          29,
+          30,
+          32,
+          33
+        ],
+        "coordinate": "forced_owner_exponent",
+        "open": [
+          1,
+          6,
+          10,
+          12,
+          13,
+          16,
+          18,
+          22
+        ],
+        "owner": "201035593577501",
+        "proof": "Continuation/C/H2DescCompose.py",
+        "tail": 67
+      },
+      "owner=6": {
+        "closed": [
+          6,
+          14,
+          16
+        ],
+        "coordinate": "forced_owner_exponent",
+        "open": [
+          2,
+          4,
+          8,
+          10,
+          12
+        ],
+        "owner": "326426650671183284198793587",
+        "proof": "Continuation/C/H2DescCompose.py",
+        "tail": 36
+      },
+      "prior": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40,
+        42,
+        44,
+        46,
+        48,
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        62,
+        64,
+        66,
+        68,
+        70,
+        72,
+        74,
+        76,
+        78,
+        80,
+        82,
+        84,
+        86,
+        88,
+        90
+      ],
+      "proofs": [
+        "Continuation/D/LowPacket.py",
+        "Continuation/C/H2Axis.py",
+        "Continuation/C/H2DescCompose.py",
+        "Continuation/C/H2Desc18Whole.py",
+        "Continuation/C/H2HighTriple.py",
+        "Continuation/C/UpperTripleExtension.py",
+        "Continuation/C/H2Desc16Whole.py"
+      ],
+      "tail": 183
+    },
+    "18,4": {
+      "closed": [
+        13,
+        14,
+        17,
+        20,
+        21,
+        25,
+        29,
+        32,
+        33,
+        34,
+        36,
+        37,
+        38,
+        40,
+        41,
+        42,
+        44,
+        45,
+        46,
+        48,
+        49,
+        50,
+        52,
+        53,
+        54,
+        56,
+        57,
+        58,
+        60,
+        61,
+        62,
+        64,
+        65,
+        66
+      ],
+      "coordinate": "forced_owner_exponent",
+      "open": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        12,
+        16,
+        18,
+        22,
+        24,
+        26,
+        28,
+        30
+      ],
+      "owner": "13299301",
+      "owner=10": {
+        "closed": [
+          6,
+          8
+        ],
+        "coordinate": "forced_owner_exponent",
+        "open": [
+          2,
+          4
+        ],
+        "owner": "859550720227165381818980721203947901826499699",
+        "proof": "Continuation/C/H4DescCompose.py",
+        "tail": 20
+      },
+      "owner=2": {
+        "closed": [
+          4,
+          6,
+          9,
+          13,
+          14,
+          17,
+          20,
+          21,
+          24,
+          25,
+          29,
+          32,
+          33,
+          34
+        ],
+        "coordinate": "forced_owner_exponent",
+        "open": [
+          1,
+          2,
+          5,
+          8,
+          10,
+          12,
+          16,
+          18,
+          22,
+          26,
+          28,
+          30
+        ],
+        "owner": "58957140129301",
+        "proof": "Continuation/C/H4DescCompose.py",
+        "tail": 69
+      },
+      "owner=4": {
+        "closed": [
+          2,
+          8,
+          14,
+          20,
+          22,
+          24
+        ],
+        "coordinate": "forced_owner_exponent",
+        "open": [
+          4,
+          6,
+          10,
+          12,
+          16,
+          18
+        ],
+        "owner": "4054913670939009691",
+        "proof": "Continuation/C/H4DescCompose.py",
+        "tail": 50
+      },
+      "owner=6": {
+        "closed": [
+          1,
+          5,
+          8,
+          9,
+          13,
+          14,
+          16,
+          17,
+          18
+        ],
+        "coordinate": "forced_owner_exponent",
+        "open": [
+          2,
+          4,
+          6,
+          10,
+          12
+        ],
+        "owner": "142878556941147881965049",
+        "proof": "Continuation/C/H4DescCompose.py",
+        "tail": 39
+      },
+      "owner=8": {
+        "closed": [
+          4,
+          5,
+          6,
+          8,
+          9,
+          12,
+          13,
+          14
+        ],
+        "coordinate": "forced_owner_exponent",
+        "open": [
+          1,
+          2,
+          10
+        ],
+        "owner": "30690279282486243408375904021",
+        "proof": "Continuation/C/H4DescCompose.py",
+        "tail": 31
+      },
+      "prior": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        24,
+        25,
+        26,
+        28,
+        29,
+        30,
+        32,
+        33,
+        34,
+        36,
+        37,
+        38,
+        40,
+        41,
+        42,
+        44,
+        45,
+        46,
+        48,
+        49,
+        50,
+        52,
+        53,
+        54,
+        56,
+        57,
+        58,
+        60,
+        61,
+        62,
+        64,
+        65,
+        66
+      ],
+      "proofs": [
+        "Continuation/D/LowPacket.py",
+        "Continuation/C/H4Axis.py",
+        "Continuation/C/H4Odd.py",
+        "Continuation/C/H4HighTriple.py",
+        "Continuation/C/UpperTripleExtension.py"
+      ],
+      "tail": 135
+    },
+    "2,6": {
+      "anchor22_interior": [
+        {
+          "closed_indices": [],
+          "digest": "38011b2719efc37784e40379d2f050869d8df4734e0bd0a10e2e42dfca267e18",
+          "remaining": 36,
+          "scope": [
+            2,
+            6,
+            22,
+            47,
+            2
+          ]
+        }
+      ],
+      "nested": {
+        "coordinate": "original_triple",
+        "proof": "Continuation/A/Partial.py",
+        "scopes": {
+          "2,719850697,4": {
+            "closed_descendants": [
+              [
+                2,
+                6,
+                2,
+                719850697,
+                4,
+                23280019128724694477380389391,
+                12
+              ],
+              [
+                2,
+                6,
+                2,
+                719850697,
+                4,
+                23280019128724694477380389391,
+                8
+              ],
+              [
+                2,
+                6,
+                2,
+                719850697,
+                4,
+                23280019128724694477380389391,
+                10
+              ],
+              [
+                2,
+                6,
+                2,
+                719850697,
+                4,
+                23280019128724694477380389391,
+                2
+              ]
+            ],
+            "follow_on_proofs": [
+              "Continuation/A/JanuaryTypedExtension.py",
+              "Continuation/A/SquareFarExtension.py",
+              "Continuation/A/TypedExtensionFollowOn.py",
+              "Continuation/A/X4OnlySextic.py"
+            ],
+            "partitions": [
+              {
+                "live": [
+                  2,
+                  6,
+                  8,
+                  10,
+                  12,
+                  16,
+                  18,
+                  20,
+                  22
+                ],
+                "open": [
+                  2,
+                  6,
+                  8,
+                  10,
+                  12
+                ],
+                "owner": 23280019128724694477380389391,
+                "scope": [
+                  2,
+                  6,
+                  2,
+                  719850697,
+                  4
+                ]
+              }
+            ],
+            "remaining": [
+              6
+            ],
+            "sextic_owner": {
+              "closed": [
+                4,
+                8
+              ],
+              "coordinate": "forced_owner_exponent",
+              "open": [
+                2
+              ],
+              "owner": "25439",
+              "owner=2": {
+                "axes": {
+                  "331711": {
+                    "closed": [
+                      16,
+                      18,
+                      22,
+                      28,
+                      30,
+                      40,
+                      42,
+                      46,
+                      48,
+                      52,
+                      58,
+                      60,
+                      66,
+                      70,
+                      72,
+                      76,
+                      78,
+                      82
+                    ],
+                    "open": [
+                      6,
+                      10,
+                      12,
+                      36
+                    ],
+                    "owner=10": {
+                      "closed": [
+                        1,
+                        4,
+                        9,
+                        10,
+                        12,
+                        13,
+                        16,
+                        18,
+                        21,
+                        22,
+                        24
+                      ],
+                      "open": [
+                        6
+                      ],
+                      "owner": "554565081382566277",
+                      "proof": "Continuation/A/X4Q2Ten.py"
+                    }
+                  },
+                  "418699": {
+                    "closed": [
+                      8,
+                      10,
+                      14,
+                      18,
+                      26,
+                      44,
+                      46,
+                      50,
+                      52,
+                      54,
+                      56,
+                      58,
+                      60,
+                      64,
+                      66,
+                      68,
+                      70,
+                      72,
+                      74,
+                      78,
+                      80,
+                      82,
+                      84
+                    ],
+                    "open": [
+                      2,
+                      4,
+                      12,
+                      16,
+                      22,
+                      24,
+                      28,
+                      30,
+                      32,
+                      36,
+                      38,
+                      40,
+                      42
+                    ]
+                  }
+                },
+                "coordinate": "separate_compulsory_owner_axes",
+                "joint": {
+                  "closed": [
+                    [
+                      10,
+                      32
+                    ],
+                    [
+                      36,
+                      32
+                    ],
+                    [
+                      36,
+                      38
+                    ]
+                  ],
+                  "owners": [
+                    "331711",
+                    "418699"
+                  ],
+                  "proof": "Continuation/A/X4Q2JointThin.py",
+                  "remaining": [
+                    [
+                      6,
+                      2
+                    ],
+                    [
+                      6,
+                      4
+                    ],
+                    [
+                      6,
+                      12
+                    ],
+                    [
+                      6,
+                      16
+                    ],
+                    [
+                      6,
+                      22
+                    ],
+                    [
+                      6,
+                      24
+                    ],
+                    [
+                      6,
+                      28
+                    ],
+                    [
+                      6,
+                      30
+                    ],
+                    [
+                      6,
+                      32
+                    ],
+                    [
+                      6,
+                      36
+                    ],
+                    [
+                      6,
+                      38
+                    ],
+                    [
+                      6,
+                      40
+                    ],
+                    [
+                      6,
+                      42
+                    ],
+                    [
+                      10,
+                      2
+                    ],
+                    [
+                      10,
+                      4
+                    ],
+                    [
+                      10,
+                      12
+                    ],
+                    [
+                      10,
+                      16
+                    ],
+                    [
+                      10,
+                      22
+                    ],
+                    [
+                      10,
+                      24
+                    ],
+                    [
+                      10,
+                      28
+                    ],
+                    [
+                      10,
+                      30
+                    ],
+                    [
+                      10,
+                      36
+                    ],
+                    [
+                      10,
+                      38
+                    ],
+                    [
+                      10,
+                      40
+                    ],
+                    [
+                      10,
+                      42
+                    ],
+                    [
+                      12,
+                      2
+                    ],
+                    [
+                      12,
+                      4
+                    ],
+                    [
+                      12,
+                      12
+                    ],
+                    [
+                      12,
+                      16
+                    ],
+                    [
+                      12,
+                      22
+                    ],
+                    [
+                      12,
+                      24
+                    ],
+                    [
+                      12,
+                      28
+                    ],
+                    [
+                      12,
+                      30
+                    ],
+                    [
+                      12,
+                      32
+                    ],
+                    [
+                      12,
+                      36
+                    ],
+                    [
+                      12,
+                      38
+                    ],
+                    [
+                      12,
+                      40
+                    ],
+                    [
+                      12,
+                      42
+                    ],
+                    [
+                      36,
+                      2
+                    ],
+                    [
+                      36,
+                      4
+                    ],
+                    [
+                      36,
+                      12
+                    ],
+                    [
+                      36,
+                      16
+                    ],
+                    [
+                      36,
+                      22
+                    ],
+                    [
+                      36,
+                      24
+                    ],
+                    [
+                      36,
+                      28
+                    ],
+                    [
+                      36,
+                      30
+                    ],
+                    [
+                      36,
+                      36
+                    ],
+                    [
+                      36,
+                      40
+                    ],
+                    [
+                      36,
+                      42
+                    ]
+                  ]
+                },
+                "proofs": [
+                  "Continuation/A/X4Q2PriceCut.py",
+                  "Continuation/A/X4Q2NestedCut.py",
+                  "Continuation/A/X4Q2GeometryCut.py",
+                  "Continuation/A/X4Q2MiddleCut.py",
+                  "Continuation/A/X4Q2LowCut.py",
+                  "Continuation/A/X4Q2UpperGeometryCut.py"
+                ]
+              },
+              "proofs": [
+                "Continuation/A/X4OnlySextic.py",
+                "Continuation/A/OnlySexticRefinement.py",
+                "Continuation/A/OnlySexticGeometryPacket.py",
+                "Continuation/A/X4AfterR15.py",
+                "Continuation/A/X4SexticTwo.py",
+                "Continuation/A/X4SexticOne.py"
+              ]
+            }
+          },
+          "22,47,2": {
+            "partitions": [
+              {
+                "live": [
+                  1,
+                  2,
+                  6,
+                  8,
+                  10,
+                  12,
+                  13,
+                  16,
+                  18,
+                  20,
+                  21,
+                  22,
+                  25,
+                  26,
+                  28,
+                  30,
+                  32,
+                  33,
+                  36,
+                  37,
+                  38,
+                  40,
+                  42,
+                  45,
+                  46,
+                  48,
+                  50,
+                  52,
+                  56,
+                  57,
+                  58,
+                  60,
+                  61,
+                  62,
+                  66,
+                  68,
+                  70,
+                  72,
+                  73,
+                  76,
+                  78,
+                  80,
+                  81,
+                  82,
+                  85,
+                  86,
+                  88,
+                  90,
+                  92,
+                  93,
+                  96,
+                  97,
+                  98,
+                  100,
+                  102,
+                  105,
+                  106,
+                  108,
+                  110,
+                  112,
+                  116,
+                  117,
+                  118,
+                  120,
+                  121,
+                  122,
+                  126,
+                  128,
+                  130,
+                  132,
+                  133,
+                  136,
+                  138,
+                  140,
+                  141,
+                  142,
+                  145,
+                  146,
+                  148,
+                  150,
+                  152,
+                  153,
+                  156,
+                  157,
+                  158,
+                  160,
+                  162,
+                  165,
+                  166,
+                  168,
+                  170,
+                  172,
+                  176,
+                  177,
+                  178,
+                  180,
+                  181,
+                  182
+                ],
+                "open": [
+                  2,
+                  6,
+                  8,
+                  10,
+                  12,
+                  16,
+                  18,
+                  20,
+                  22,
+                  26,
+                  28,
+                  30,
+                  32,
+                  36,
+                  38,
+                  40,
+                  42,
+                  46,
+                  48,
+                  50,
+                  52,
+                  56,
+                  58,
+                  60,
+                  62,
+                  66,
+                  68,
+                  70,
+                  72,
+                  76,
+                  78,
+                  80,
+                  82,
+                  86,
+                  88,
+                  90,
+                  92,
+                  96,
+                  98,
+                  100,
+                  102,
+                  106,
+                  108
+                ],
+                "owner": 61,
+                "scope": [
+                  2,
+                  6,
+                  22,
+                  47,
+                  2
+                ]
+              }
+            ],
+            "remaining": [
+              2,
+              6,
+              8,
+              10,
+              12,
+              16,
+              18,
+              20,
+              22,
+              26,
+              28,
+              30,
+              32,
+              36,
+              38,
+              40,
+              42,
+              46,
+              48,
+              50,
+              52,
+              56,
+              58,
+              60,
+              62,
+              66,
+              68,
+              70,
+              72,
+              76,
+              78,
+              80,
+              82,
+              86,
+              88,
+              90,
+              92,
+              96,
+              98,
+              100,
+              102,
+              106,
+              108
+            ]
+          }
+        }
+      },
+      "proof": "Continuation/A/Frontier.py"
+    }
+  },
+  "schema": "P19I00009LocalFrontier1",
+  "seconds_remaining": {
+    "12": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      14,
+      16,
+      18,
+      22,
+      26,
+      28,
+      30,
+      40,
+      42,
+      66
+    ],
+    "18": [
+      1,
+      2,
+      4
+    ],
+    "2": [
+      6
+    ]
+  },
+  "shard": "P19_I00009",
+  "status": "OPEN"
+}

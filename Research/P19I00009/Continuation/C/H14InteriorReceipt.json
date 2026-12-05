@@ -1,0 +1,36 @@
+{
+  "scope": [
+    18,
+    14,
+    8697154726449031414182830831431,
+    2,
+    25213500111931575482722323466069664036697463763734644522779731,
+    2
+  ],
+  "role": "interior_unnamed_linear_euler",
+  "scan": 50000,
+  "blocks": [
+    {
+      "index": 19,
+      "rough_rectangles": 330,
+      "empty_congruence": 253,
+      "empty_product": 77,
+      "empty_divisor": 0,
+      "divisions": 0,
+      "remaining": 0
+    },
+    {
+      "index": 3,
+      "rough_rectangles": 0,
+      "empty_congruence": 0,
+      "empty_product": 0,
+      "empty_divisor": 0,
+      "divisions": 0,
+      "remaining": 0
+    }
+  ],
+  "remaining": 0,
+  "closed_interior": true,
+  "whole_scope_closed": false,
+  "residual_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+}

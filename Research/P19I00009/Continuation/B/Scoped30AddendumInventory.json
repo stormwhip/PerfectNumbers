@@ -1,0 +1,164 @@
+{
+  "base_inventory": "Research/P19I00009/Continuation/B/Scoped30Inventory.json",
+  "cold_args": [
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "int_max_str_digits=0",
+    "Research/P19I00009/Continuation/B/Scoped30Addendum.py",
+    "--check"
+  ],
+  "current_git_blob_sha1": {
+    "Research/P19I00009/Continuation/B/Cut30A12P4.py": "7c62e96719606ed0dcae9c4bf1a687281d8343ea",
+    "Research/P19I00009/Continuation/B/Cut30A12P4Receipt.json": "eecbbc636ece66423182041536eedff4c4c514dc",
+    "Research/P19I00009/Continuation/B/Cut30A1J4I10.py": "f8495f585b5aa8e9de9c891ef568595f3dcb731e",
+    "Research/P19I00009/Continuation/B/Cut30A1J4I10Receipt.json": "954b167f6535c51b974f313987f0d6e17dbdc2f6",
+    "Research/P19I00009/Continuation/B/Cut30A1J4I4.py": "baab5795e59a05ecb24a26cfc4e72bf039484d8f",
+    "Research/P19I00009/Continuation/B/Cut30A1J4I4Receipt.json": "c596f91b3a701303039353bb86345b90462a57c6",
+    "Research/P19I00009/Continuation/B/Cut30A1J4I6.py": "e360c3494da858b4dd72d8d8af1b8d081b5e77de",
+    "Research/P19I00009/Continuation/B/Cut30A1J4I6Receipt.json": "93794f8e0afda9d9deeeaf262daa6f9a6fef1003",
+    "Research/P19I00009/Continuation/B/Cut30A2Q1L2.py": "2e27bbdad1dd62978b948dcbb6598533e04a11d6",
+    "Research/P19I00009/Continuation/B/Cut30A2Q1L2Receipt.json": "0f86ee58f6f8ab4180b9b8530984bd055142901b",
+    "Research/P19I00009/Continuation/B/Cut30A2Q4K1.py": "4c1027836fd45c7d70f26337ff4b8e2a4d0755ca",
+    "Research/P19I00009/Continuation/B/Cut30A2Q4K1Receipt.json": "64d9a7c879d9d17112b72cc64a3068049b6037de",
+    "Research/P19I00009/Continuation/B/H30A2K2L2M2Primes.json": "4e5d094edcad7650b10078ce09fbacdb8e2d3dbb",
+    "Research/P19I00009/Continuation/B/H30A2K2L2Prime.json": "c1861156093437a5e914444204828601013c54e8",
+    "Research/P19I00009/Continuation/B/H30Deep.py": "8c77e4e5c8710290a6eab15318e1ed6669bc4b33",
+    "Research/P19I00009/Continuation/B/H30Impossible.py": "f1a642586ff3b35a44e703789ea8b02ea8683a47",
+    "Research/P19I00009/Continuation/B/Part30A12P2.py": "e23c33dcfca1599c2fea00ca90a3318c7a8e38af",
+    "Research/P19I00009/Continuation/B/Part30A12P2Receipt.json": "5e416364b95ee1344ab218b47abeadefc62449a2",
+    "Research/P19I00009/Continuation/B/Part30A2Q1.py": "2f03612dceada22754b40d48b66e436fa853ddfc",
+    "Research/P19I00009/Continuation/B/Part30A2Q1Receipt.json": "4a0e1d033e11bfe4c996573d239e4a3d8d8b5186",
+    "Research/P19I00009/Continuation/B/Part30A2Q6.py": "3046ffc15f3a10aa492ab9a4d306b4f03b9cefee",
+    "Research/P19I00009/Continuation/B/Part30A2Q6Receipt.json": "1da2d3dd0c53456c3ff3f42b5f2f5e78abc72208",
+    "Research/P19I00009/Continuation/B/Scoped30Addendum.py": "9c240386d05c28d86be55c25e3580526bb22bf28"
+  },
+  "entry": "Research/P19I00009/Continuation/B/Scoped30Addendum.py",
+  "expected_addendum_summary": {
+    "addendum_cold_replayed": true,
+    "addendum_stages": [
+      "Cut30A1J4I4",
+      "Cut30A1J4I10",
+      "Cut30A1J4I6",
+      "Cut30A2Q4K1",
+      "Part30A2Q1",
+      "Cut30A2Q1L2",
+      "Part30A2Q6",
+      "Cut30A12P4",
+      "Part30A12P2"
+    ],
+    "base_cold_replayed": false,
+    "live_scopes": [
+      [
+        12,
+        30,
+        8991439855519813,
+        1,
+        854308671269,
+        2,
+        40043070799,
+        12
+      ],
+      [
+        12,
+        30,
+        8991439855519813,
+        2,
+        118076678339267794418113,
+        1,
+        3877307555099929,
+        2,
+        5011171292278330945214910301657,
+        4
+      ],
+      [
+        12,
+        30,
+        8991439855519813,
+        2,
+        118076678339267794418113,
+        6,
+        854308671269,
+        4
+      ],
+      [
+        12,
+        30,
+        8991439855519813,
+        2,
+        118076678339267794418113,
+        6,
+        854308671269,
+        6
+      ],
+      [
+        12,
+        30,
+        8991439855519813,
+        12,
+        854308671269,
+        2,
+        40043070799,
+        2
+      ],
+      [
+        12,
+        30,
+        8991439855519813,
+        12,
+        854308671269,
+        2,
+        40043070799,
+        4
+      ],
+      [
+        12,
+        30,
+        8991439855519813,
+        12,
+        854308671269,
+        2,
+        40043070799,
+        8
+      ],
+      [
+        12,
+        30,
+        8991439855519813,
+        12,
+        854308671269,
+        2,
+        40043070799,
+        12
+      ],
+      [
+        12,
+        30,
+        8991439855519813,
+        12,
+        854308671269,
+        2,
+        40043070799,
+        14
+      ]
+    ],
+    "root_remaining": [
+      1,
+      2,
+      12
+    ],
+    "scope": [
+      12,
+      30
+    ],
+    "whole_closed": false
+  },
+  "schema": "P19I00009ScopedAddendumInventory1",
+  "scope": [
+    12,
+    30
+  ],
+  "standalone_cold_arg": "--all",
+  "whole_closed": false
+}

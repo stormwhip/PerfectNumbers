@@ -1,0 +1,36 @@
+{
+  "scope": [
+    18,
+    16,
+    899012007566468807002789285468572920085125513,
+    2
+  ],
+  "owner": 17569,
+  "post_r16": {
+    "receipt": "H16PostComposeReceipt.json",
+    "sha256": "2ec013d225da79fa3bdde1b6f8b06e52f47d5add5621f5f18dedafb770646f36"
+  },
+  "parent_remaining": [
+    2,
+    4,
+    6
+  ],
+  "cold_stages": [
+    {
+      "receipt": "H16Child4WholeReceipt.json",
+      "sha256": "0143394f0502ffbe64c1e5a91a6afbf96bfba61e569f43cb73b51e9461ad35fb"
+    },
+    {
+      "receipt": "H16Child6WholeReceipt.json",
+      "sha256": "077b2596fb84ea5f526b7b8ed88d8c2499ceaebb5a2c6172c6bf357e2a9ef0d9"
+    }
+  ],
+  "new_exact_heights_excluded": [
+    4,
+    6
+  ],
+  "remaining": [
+    2
+  ],
+  "closed": false
+}

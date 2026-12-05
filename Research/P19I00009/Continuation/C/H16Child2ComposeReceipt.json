@@ -1,0 +1,71 @@
+{
+  "scope": [
+    18,
+    16,
+    899012007566468807002789285468572920085125513,
+    2,
+    17569,
+    2
+  ],
+  "owner": 38011,
+  "cold_stages": [
+    {
+      "receipt": "H16Child2UpperReceipt.json",
+      "sha256": "3ea6be43924eb5b15df1c6c357d0c4e3628ffb529b65d7178e0572f9ef58f267"
+    },
+    {
+      "receipt": "H16Child2Fourth4WholeReceipt.json",
+      "sha256": "f04c199b46539bbe3155a3001ecc6d2e7c3dd104d80318d0cafd47301dd2633e"
+    },
+    {
+      "receipt": "H16Child2Fourth6WholeReceipt.json",
+      "sha256": "63118dc575d5a774a76783bf8f5a9f0838cf1cfd2b1af7ae5d59066892865f64"
+    },
+    {
+      "receipt": "H16Child2EightReceipt.json",
+      "sha256": "014efb6f60ed4c7e6ab1b30f04fede12f3858c03d03e7f3745db09447cc114bc"
+    }
+  ],
+  "exact_heights_excluded": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70,
+    72,
+    74
+  ],
+  "remaining": [
+    2
+  ],
+  "closed": false
+}

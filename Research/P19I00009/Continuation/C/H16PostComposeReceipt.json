@@ -1,0 +1,110 @@
+{
+  "scope": [
+    18,
+    16,
+    899012007566468807002789285468572920085125513,
+    2
+  ],
+  "owner": 17569,
+  "parent_remaining": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    14,
+    24,
+    28,
+    32,
+    36,
+    38,
+    48,
+    50,
+    54,
+    64
+  ],
+  "new_exact_heights_excluded": [
+    8,
+    10,
+    14,
+    24,
+    28,
+    32,
+    36,
+    38,
+    48,
+    50,
+    54,
+    64
+  ],
+  "remaining": [
+    2,
+    4,
+    6
+  ],
+  "parent_receipt_bindings": [
+    {
+      "receipt": "H16ChildReceipt.json",
+      "sha256": "431c4ff344af035ea346e66afc1d8b1ae60299d6dfada24ffb2a7200e30f3c9e"
+    },
+    {
+      "receipt": "H16ChildSupportReceipt.json",
+      "sha256": "fdbe0e97057ed7bd731ff61af0a8712d445043299976ba59a487d5564ec3c397"
+    },
+    {
+      "receipt": "H16HighChildReceipt.json",
+      "sha256": "eec435e22fc9d9a2b19fa89bbb0e00bb481033bba320461898fc1ccaf619a030"
+    },
+    {
+      "receipt": "H16MediumChildReceipt.json",
+      "sha256": "0c2bf307cfa3bc9c28010c2736c8e2f1c07cc110b76f579e5c37ce4b3dd86748"
+    },
+    {
+      "receipt": "H16LargeChildReceipt.json",
+      "sha256": "5a04a116d853bb07f6fc30b2c10d34eee4ff13a4c4cfdd9b13070c4285251a41"
+    },
+    {
+      "receipt": "H16MoreCarrierReceipt.json",
+      "sha256": "911670e84d36f82cfe0d5f3ed8770f0fba5c826be4e9ec290a97c5a347720bfd"
+    },
+    {
+      "receipt": "H16ExtraReceipt.json",
+      "sha256": "42f0bf78ec335aaaeb63c88d45ae6b646f7dc16e3f824dc144a727d1408aae1b"
+    },
+    {
+      "receipt": "H16TwentyReceipt.json",
+      "sha256": "223407b5a3df91bb6690b3b2650a7351ad8923a996bca1f4789322da8b179276"
+    },
+    {
+      "receipt": "H16ExtraCarrierReceipt.json",
+      "sha256": "2e4a730a22423e9d38d1f5112bcc24f574f2eb578a9134ff7f18858f4f582637"
+    }
+  ],
+  "cold_stages": [
+    {
+      "receipt": "H16PostReceipt.json",
+      "sha256": "90f917b158ecd9808074b6a1cac8d8b7f9467d72773ead1fbd1aa45b17b59c97"
+    },
+    {
+      "receipt": "H16PostCarrierReceipt.json",
+      "sha256": "f04cdc630a347739f39cf0d5a0f5ea726d5dd204f4668434513ba8ad743c55cc"
+    },
+    {
+      "receipt": "H16PostTenReceipt.json",
+      "sha256": "74df1187c86a477f3e8cd38c19e238e3ab0dcb6b6e65002f2e006fb9ded5e4bd"
+    },
+    {
+      "receipt": "H16Child14Receipt.json",
+      "sha256": "7a1ed7629d5f257607f821195cd9a76d5e56dd718986559719fd02334d228007"
+    },
+    {
+      "receipt": "H16Child24WholeReceipt.json",
+      "sha256": "3b7d4a208ebd5bbf8f690a7804b6e0d92cc1529da3b7af9945d789695a26b385"
+    },
+    {
+      "receipt": "H16Child8WholeReceipt.json",
+      "sha256": "783afc48e627aa99804e538519670ac5b06a3a42638ceded2e5912a9a2d256dc"
+    }
+  ],
+  "closed": false
+}

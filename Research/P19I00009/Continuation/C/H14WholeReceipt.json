@@ -1,0 +1,88 @@
+{
+  "scope": [
+    18,
+    14
+  ],
+  "exact_fixed_rows": [
+    [
+      19,
+      30
+    ],
+    [
+      243270318891483838103593381595151809701,
+      18
+    ],
+    [
+      42409,
+      14
+    ]
+  ],
+  "closed_cells": [
+    [
+      18,
+      14
+    ]
+  ],
+  "primary": {
+    "owner": "8697154726449031414182830831431",
+    "axis": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14
+    ],
+    "tail": 29,
+    "remaining": []
+  },
+  "square": {
+    "owner": "25213500111931575482722323466069664036697463763734644522779731",
+    "axis": [
+      2,
+      4,
+      6
+    ],
+    "tail": 14,
+    "remaining": []
+  },
+  "double_square": {
+    "scope": [
+      18,
+      14,
+      8697154726449031414182830831431,
+      2,
+      25213500111931575482722323466069664036697463763734644522779731,
+      2
+    ],
+    "closed_roles": [
+      "other",
+      "exterior_named",
+      "interior",
+      "exterior_unnamed"
+    ]
+  },
+  "cold_stages": [
+    {
+      "receipt": "H1416Receipt.json",
+      "sha256": "7630265b80a60ec33c11dd1d168a486f903639a07dc15e2c8dacfa4256381726"
+    },
+    {
+      "receipt": "H14SquareReceipt.json",
+      "sha256": "173d7fab0fa5427305ab1424a20031e9be23357c5442c04c0451d4060bf1aa3d"
+    },
+    {
+      "receipt": "DoubleSupportReceipt.json",
+      "sha256": "2f2579c12c80819df4f07da948e2a321bae553c8354b9bb6ef1f41f3f3c533bd"
+    },
+    {
+      "receipt": "H14InteriorReceipt.json",
+      "sha256": "6d50e78d1314e58cdf246aab33ac91a8c07b96965f71e802fa2685bbe16a5aeb"
+    },
+    {
+      "receipt": "H14LatticeReceipt.json",
+      "sha256": "4e16318cd921befe3e468aa948f4ccd61926fe61615618458717bcb1377ad184"
+    }
+  ]
+}

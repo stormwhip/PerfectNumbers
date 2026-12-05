@@ -1,0 +1,21 @@
+{
+  "closed": false,
+  "counts": {
+    "coordinates": 1038,
+    "direct_products": 91,
+    "interior_block": [15, 0],
+    "named_placement": 0,
+    "ordinary_placement": [8752, 57068, 24346]
+  },
+  "exterior_count": 764,
+  "exterior_sha256": "cc99c122b21d9b28e7277ef0f9711cb8aab8eab9b68105bf7f4f4889be853663",
+  "gaps": [11, 1, 1, 1, 1, 5],
+  "interior_count": 15,
+  "interior_sha256": "10ea8e419f199d99a07a8ef10dee602cfee628eba7ea6d207eaaa79c96e3c10a",
+  "merged_counts": [923, 724],
+  "nonlin_floor": 2511,
+  "owners": 18,
+  "raw_floor": 2534,
+  "scope": [2, 6, 2, 719850697, 12, 2, 2],
+  "seed_sha256": "40f4b45148df3abdac29a5071afb503564b5f26358f89e92c958b4729fffea21"
+}

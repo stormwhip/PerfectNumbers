@@ -1,0 +1,173 @@
+{
+  "scope": [
+    18,
+    4,
+    13299301,
+    6,
+    142878556941147881965049,
+    8
+  ],
+  "linear": {
+    "scope": [
+      18,
+      4,
+      13299301,
+      6,
+      142878556941147881965049,
+      8
+    ],
+    "targets": [
+      243270318891483838103593381595151809701,
+      42409,
+      13299301
+    ],
+    "raw_floor": 2661,
+    "support": {
+      "absent_bases": [
+        3
+      ],
+      "minima": [
+        [
+          7,
+          4
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          61,
+          1
+        ],
+        [
+          283,
+          4
+        ],
+        [
+          491,
+          2
+        ],
+        [
+          3571,
+          4
+        ],
+        [
+          4651,
+          4
+        ],
+        [
+          12611,
+          2
+        ],
+        [
+          275969,
+          2
+        ],
+        [
+          20046914126821,
+          1
+        ],
+        [
+          19558166911312511546283466784275482379,
+          4
+        ]
+      ],
+      "steps": [
+        [
+          3
+        ]
+      ],
+      "abundant": false
+    },
+    "interior": [
+      {
+        "index": 19,
+        "interior_boxes": 0
+      },
+      {
+        "index": 1,
+        "interior_boxes": 0
+      }
+    ],
+    "exterior": [
+      {
+        "source": 0,
+        "coordinates": 0,
+        "paths": 0
+      },
+      {
+        "source": 1,
+        "coordinates": 112,
+        "paths": 1185
+      },
+      {
+        "source": 2,
+        "coordinates": 0,
+        "paths": 0
+      }
+    ],
+    "closed_interior": true,
+    "closed_exterior": false
+  },
+  "carrier": {
+    "scope": [
+      18,
+      4,
+      13299301,
+      6,
+      142878556941147881965049,
+      8
+    ],
+    "targets": [
+      243270318891483838103593381595151809701,
+      42409,
+      13299301
+    ],
+    "role": "exterior_unnamed_linear_euler",
+    "cap": 2000000,
+    "sources": [
+      {
+        "source": 0,
+        "coordinates": 0,
+        "paths": 0,
+        "closed": true
+      },
+      {
+        "source": 1,
+        "coordinates": 112,
+        "paths": 1185,
+        "scan": {
+          "index": 19,
+          "coordinates": 112,
+          "shapes": 3338,
+          "order_eliminated": 14,
+          "classes": 7794470,
+          "work": 222750,
+          "guarded": 0,
+          "hit_guard": 0,
+          "oversize": 0,
+          "divisors": 0,
+          "divisions": 44,
+          "lift_zeros": 308,
+          "eligible": 316,
+          "rough": 100001,
+          "closed": true
+        },
+        "closed": true
+      },
+      {
+        "source": 2,
+        "coordinates": 0,
+        "paths": 0,
+        "closed": true
+      }
+    ],
+    "closed_exterior": true
+  },
+  "certificate": null,
+  "closed": true
+}

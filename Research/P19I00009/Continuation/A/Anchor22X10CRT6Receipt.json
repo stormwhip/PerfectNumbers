@@ -1,0 +1,11 @@
+{
+  "closed":true,
+  "geometry_counts":{"coordinates":1216,"direct_products":0,"interior_block":[0,0,0],"named_placement":0,"ordinary_placement":[0,0,75,3576]},
+  "ready":true,
+  "scans":[
+    {"classes":0,"coordinates":0,"divisions":0,"divisors":0,"guarded":0,"index":7,"order_eliminated":0,"oversize":0,"rough":1000001,"shapes":0},
+    {"classes":17190,"coordinates":23,"divisions":0,"divisors":0,"guarded":0,"index":23,"order_eliminated":111,"oversize":0,"rough":1000001,"shapes":40},
+    {"classes":5958708,"coordinates":232,"divisions":0,"divisors":0,"guarded":0,"index":7,"order_eliminated":130,"oversize":0,"rough":1000001,"shapes":3209}
+  ],
+  "scope":[2,6,22,47,10,398959160491,6]
+}

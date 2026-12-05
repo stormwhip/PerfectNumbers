@@ -1,0 +1,192 @@
+{
+  "scope": [
+    18,
+    2,
+    206803,
+    6,
+    326426650671183284198793587,
+    16
+  ],
+  "two_target": {
+    "scope": [
+      18,
+      2,
+      206803,
+      6,
+      326426650671183284198793587,
+      16
+    ],
+    "rows": [
+      [
+        19,
+        30
+      ],
+      [
+        243270318891483838103593381595151809701,
+        18
+      ],
+      [
+        42409,
+        2
+      ],
+      [
+        206803,
+        6
+      ],
+      [
+        326426650671183284198793587,
+        16
+      ]
+    ],
+    "closed": false,
+    "floors": {
+      "other": 2538,
+      "interior": 2231,
+      "exterior_unnamed": 2542,
+      "exterior_named": 2542
+    },
+    "strict_roles": [
+      "exterior_named",
+      "exterior_unnamed",
+      "other"
+    ],
+    "coordinates": {
+      "interior": 10,
+      "exterior_unnamed": 0,
+      "exterior_named": 0
+    },
+    "owners": {
+      "3": [
+        1,
+        91
+      ],
+      "13": [
+        1,
+        39
+      ],
+      "43": [
+        1,
+        27
+      ],
+      "223": [
+        1,
+        18
+      ],
+      "3163": [
+        1,
+        12
+      ],
+      "5573": [
+        1,
+        12
+      ],
+      "7549": [
+        1,
+        11
+      ]
+    },
+    "anonymous_block_floors": [
+      685,
+      416
+    ],
+    "anonymous_parity": [
+      10001,
+      10001
+    ]
+  },
+  "linear": {
+    "scope": [
+      18,
+      2,
+      206803,
+      6,
+      326426650671183284198793587,
+      16
+    ],
+    "targets": [
+      243270318891483838103593381595151809701,
+      42409,
+      206803
+    ],
+    "raw_floor": 2591,
+    "support": {
+      "absent_bases": [
+        5
+      ],
+      "minima": [
+        [
+          3,
+          2
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          43,
+          2
+        ],
+        [
+          223,
+          2
+        ],
+        [
+          3163,
+          2
+        ],
+        [
+          5573,
+          1
+        ],
+        [
+          7549,
+          2
+        ]
+      ],
+      "steps": [
+        [
+          5
+        ]
+      ],
+      "abundant": false
+    },
+    "interior": [
+      {
+        "index": 19,
+        "interior_boxes": 15
+      },
+      {
+        "index": 17,
+        "interior_boxes": 0
+      }
+    ],
+    "exterior": [
+      {
+        "source": 0,
+        "coordinates": 0,
+        "paths": 0
+      },
+      {
+        "source": 1,
+        "coordinates": 0,
+        "paths": 0
+      },
+      {
+        "source": 2,
+        "coordinates": 0,
+        "paths": 0
+      }
+    ],
+    "closed_interior": false,
+    "closed_exterior": true
+  },
+  "certificate": {
+    "geometry_sha256": "09394ce35e08f58adb9ea88c46510e6360a6a0a65a691e52a84c7225c63531af",
+    "classes": 15,
+    "bands": 1121,
+    "polynomials": 1121,
+    "root_candidates": 0,
+    "closed": true
+  },
+  "closed": true
+}

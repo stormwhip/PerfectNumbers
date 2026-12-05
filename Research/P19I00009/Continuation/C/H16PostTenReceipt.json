@@ -1,0 +1,248 @@
+{
+  "scope": [
+    18,
+    16,
+    899012007566468807002789285468572920085125513,
+    2,
+    17569,
+    10
+  ],
+  "two_target": {
+    "scope": [
+      18,
+      16,
+      899012007566468807002789285468572920085125513,
+      2,
+      17569,
+      10
+    ],
+    "rows": [
+      [
+        19,
+        30
+      ],
+      [
+        243270318891483838103593381595151809701,
+        18
+      ],
+      [
+        42409,
+        16
+      ],
+      [
+        899012007566468807002789285468572920085125513,
+        2
+      ],
+      [
+        17569,
+        10
+      ]
+    ],
+    "closed": false,
+    "floors": {
+      "other": 2522,
+      "interior": 2183,
+      "exterior_unnamed": 2163,
+      "exterior_named": 2522
+    },
+    "strict_roles": [
+      "exterior_named",
+      "other"
+    ],
+    "coordinates": {
+      "interior": 92,
+      "exterior_unnamed": 179,
+      "exterior_named": 0
+    },
+    "owners": {
+      "67": [
+        1,
+        170
+      ],
+      "103": [
+        1,
+        155
+      ],
+      "443": [
+        1,
+        118
+      ],
+      "1783": [
+        1,
+        96
+      ],
+      "46328231": [
+        1,
+        41
+      ],
+      "57608503197161083": [
+        1,
+        19
+      ],
+      "23456812833968281279160949656647971791": [
+        1,
+        8
+      ]
+    },
+    "anonymous_block_floors": [
+      685,
+      85
+    ],
+    "anonymous_parity": [
+      10001,
+      10001
+    ]
+  },
+  "linear": {
+    "scope": [
+      18,
+      16,
+      899012007566468807002789285468572920085125513,
+      2,
+      17569,
+      10
+    ],
+    "targets": [
+      243270318891483838103593381595151809701,
+      42409,
+      899012007566468807002789285468572920085125513
+    ],
+    "raw_floor": 2612,
+    "support": {
+      "absent_bases": [],
+      "minima": [
+        [
+          67,
+          2
+        ],
+        [
+          103,
+          2
+        ],
+        [
+          443,
+          2
+        ],
+        [
+          1783,
+          2
+        ],
+        [
+          46328231,
+          2
+        ],
+        [
+          57608503197161083,
+          2
+        ],
+        [
+          23456812833968281279160949656647971791,
+          2
+        ]
+      ],
+      "steps": [],
+      "abundant": false
+    },
+    "interior": [
+      {
+        "index": 19,
+        "interior_boxes": 13
+      },
+      {
+        "index": 3,
+        "interior_boxes": 0
+      }
+    ],
+    "exterior": [
+      {
+        "source": 0,
+        "coordinates": 0,
+        "paths": 0
+      },
+      {
+        "source": 1,
+        "coordinates": 284,
+        "paths": 13827
+      },
+      {
+        "source": 2,
+        "coordinates": 0,
+        "paths": 0
+      }
+    ],
+    "closed_interior": false,
+    "closed_exterior": false
+  },
+  "carrier": {
+    "scope": [
+      18,
+      16,
+      899012007566468807002789285468572920085125513,
+      2,
+      17569,
+      10
+    ],
+    "targets": [
+      243270318891483838103593381595151809701,
+      42409,
+      899012007566468807002789285468572920085125513
+    ],
+    "role": "exterior_unnamed_linear_euler",
+    "cap": 2000000,
+    "sources": [
+      {
+        "source": 0,
+        "coordinates": 0,
+        "paths": 0,
+        "closed": true
+      },
+      {
+        "source": 1,
+        "coordinates": 284,
+        "paths": 13827,
+        "scan": {
+          "index": 19,
+          "coordinates": 284,
+          "shapes": 5995,
+          "order_eliminated": 8,
+          "classes": 4516560,
+          "work": 304943,
+          "guarded": 0,
+          "hit_guard": 0,
+          "oversize": 70,
+          "divisors": 0,
+          "divisions": 116,
+          "lift_zeros": 136,
+          "eligible": 210,
+          "rough": 100001,
+          "closed": false
+        },
+        "closed": false
+      },
+      {
+        "source": 2,
+        "coordinates": 0,
+        "paths": 0,
+        "closed": true
+      }
+    ],
+    "closed_exterior": false
+  },
+  "interior_certificate": {
+    "geometry_sha256": "f081fef9989ee92e183b72ae638d66580c37ca7a15731e1dea912faa031ec1b1",
+    "classes": 13,
+    "bands": 1099,
+    "polynomials": 1099,
+    "root_candidates": 0,
+    "closed": true
+  },
+  "exterior_certificate": {
+    "geometry_sha256": "ddf82dda0fab97bede5a003f18269ffb48e66bd539ffd7cecf1dd0fd5b0d56eb",
+    "classes": 70,
+    "bands": 2506,
+    "polynomials": 2506,
+    "root_candidates": 0,
+    "closed": true
+  },
+  "closed": true
+}

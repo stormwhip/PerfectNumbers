@@ -1,0 +1,41 @@
+{
+  "scope": [
+    18,
+    12,
+    61098401334555443,
+    2
+  ],
+  "owner": "3733014645638406399319031775481693",
+  "remaining": [
+    4
+  ],
+  "exact_heights_excluded": [
+    1,
+    2,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12
+  ],
+  "cold_stages": [
+    {
+      "receipt": "H12SquareHighReceipt.json",
+      "sha256": "0df5dc74272218af0feaea9b652ac4c57030b1afeef2cb8b66cae5fe7ee6e364"
+    },
+    {
+      "receipt": "H12QEulerReceipt.json",
+      "sha256": "9d50595b73c49b6b9010fd9a56ba1b49d4a54b8270b39006d1b3a06287c864a0"
+    },
+    {
+      "receipt": "H12DoubleWholeReceipt.json",
+      "sha256": "2a92dfd694cfcafc1bc0cad2dbcb6ea50a7ad2ba55e343b384d24d00bf6e8832"
+    },
+    {
+      "receipt": "H12QSixReceipt.json",
+      "sha256": "125431df803ad55de52f52928dcdb423064284dd286f64cca5d7779d43208aaa"
+    }
+  ],
+  "closed": false
+}

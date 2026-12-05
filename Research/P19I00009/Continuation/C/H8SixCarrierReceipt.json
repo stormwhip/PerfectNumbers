@@ -1,0 +1,61 @@
+{
+  "fibers": [
+    {
+      "scope": [
+        18,
+        8,
+        52411333908778589270872261,
+        6,
+        3,
+        2
+      ],
+      "targets": [
+        243270318891483838103593381595151809701,
+        42409,
+        52411333908778589270872261
+      ],
+      "role": "exterior_unnamed_linear_euler",
+      "cap": 2000000,
+      "sources": [
+        {
+          "source": 0,
+          "coordinates": 0,
+          "paths": 0,
+          "closed": true
+        },
+        {
+          "source": 1,
+          "coordinates": 360,
+          "paths": 15484,
+          "scan": {
+            "index": 19,
+            "coordinates": 360,
+            "shapes": 12769,
+            "order_eliminated": 89,
+            "classes": 41776648,
+            "work": 1224739,
+            "guarded": 0,
+            "hit_guard": 0,
+            "oversize": 0,
+            "divisors": 0,
+            "divisions": 211,
+            "lift_zeros": 660,
+            "eligible": 673,
+            "rough": 100001,
+            "closed": true
+          },
+          "closed": true
+        },
+        {
+          "source": 2,
+          "coordinates": 0,
+          "paths": 0,
+          "closed": true
+        }
+      ],
+      "closed_exterior": true,
+      "three_exact": 2,
+      "three_at_least": 2
+    }
+  ]
+}

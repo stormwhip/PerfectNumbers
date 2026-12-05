@@ -1,0 +1,28 @@
+{
+  "scope": [
+    18,
+    12,
+    61098401334555443,
+    2
+  ],
+  "remaining": [],
+  "last_scope": [
+    18,
+    12,
+    61098401334555443,
+    2,
+    3733014645638406399319031775481693,
+    4
+  ],
+  "closed": true,
+  "cold_stages": [
+    {
+      "receipt": "H12SquareComposeReceipt.json",
+      "sha256": "65c23bcfc59f814b5e962ff38418992834b3deac64e8d5e6a7cd5b6f51f3fa6e"
+    },
+    {
+      "receipt": "H12QFourReceipt.json",
+      "sha256": "8519908ba62efcc9148d95eb7332e34ec7d61da9d612459270fd8e82c42dc6bb"
+    }
+  ]
+}

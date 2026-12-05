@@ -1,0 +1,65 @@
+{
+  "scope": [
+    18,
+    12
+  ],
+  "owner": "61098401334555443",
+  "axis_stage": {
+    "receipt": "H1012SmallReceipt.json",
+    "sha256": "396e4811c7449dda75d01a7308f897a4d296074172ad8ac286f0253d5794d3a8"
+  },
+  "exact_heights_excluded": [
+    10,
+    12
+  ],
+  "fibers": [
+    {
+      "scope": [
+        18,
+        12,
+        61098401334555443,
+        10
+      ],
+      "closed_roles": [
+        "other",
+        "exterior_named",
+        "interior",
+        "exterior_unnamed"
+      ],
+      "cold_stages": [
+        {
+          "receipt": "H12LinearReceipt.json",
+          "sha256": "44c43cffec711d75e4b573dc2b14668359b4747f633e32cd9b582b00580f81f3"
+        },
+        {
+          "receipt": "H12CarrierReceipt.json",
+          "sha256": "f6e79e6a4b51ea4c938e74ade6d5be5afcf8e395f00433af4cd377b65f5110b3"
+        }
+      ]
+    },
+    {
+      "scope": [
+        18,
+        12,
+        61098401334555443,
+        12
+      ],
+      "closed_roles": [
+        "other",
+        "exterior_named",
+        "interior",
+        "exterior_unnamed"
+      ],
+      "cold_stages": [
+        {
+          "receipt": "H12LinearReceipt.json",
+          "sha256": "44c43cffec711d75e4b573dc2b14668359b4747f633e32cd9b582b00580f81f3"
+        },
+        {
+          "receipt": "H12CarrierReceipt.json",
+          "sha256": "f6e79e6a4b51ea4c938e74ade6d5be5afcf8e395f00433af4cd377b65f5110b3"
+        }
+      ]
+    }
+  ]
+}

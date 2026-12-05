@@ -1,0 +1,254 @@
+{
+  "scope": [
+    18,
+    10,
+    139865333555215418414870895127016861,
+    2,
+    1788486054214056731745509051356189,
+    4
+  ],
+  "two_target": {
+    "scope": [
+      18,
+      10,
+      139865333555215418414870895127016861,
+      2,
+      1788486054214056731745509051356189,
+      4
+    ],
+    "rows": [
+      [
+        19,
+        30
+      ],
+      [
+        243270318891483838103593381595151809701,
+        18
+      ],
+      [
+        42409,
+        10
+      ],
+      [
+        139865333555215418414870895127016861,
+        2
+      ],
+      [
+        1788486054214056731745509051356189,
+        4
+      ]
+    ],
+    "closed": false,
+    "floors": {
+      "other": 2472,
+      "interior": 2213,
+      "exterior_unnamed": 2207,
+      "exterior_named": 2553
+    },
+    "strict_roles": [
+      "exterior_named",
+      "other"
+    ],
+    "coordinates": {
+      "interior": 49,
+      "exterior_unnamed": 71,
+      "exterior_named": 0
+    },
+    "owners": {
+      "7": [
+        1,
+        218
+      ],
+      "11": [
+        1,
+        266
+      ],
+      "37": [
+        1,
+        118
+      ],
+      "89": [
+        1,
+        142
+      ],
+      "101": [
+        1,
+        138
+      ],
+      "211": [
+        1,
+        79
+      ],
+      "44337949": [
+        1,
+        24
+      ],
+      "1511786519": [
+        1,
+        30
+      ],
+      "952487421528158974411577317": [
+        1,
+        6
+      ]
+    },
+    "anonymous_block_floors": [
+      685,
+      127
+    ],
+    "anonymous_parity": [
+      10001,
+      10001
+    ]
+  },
+  "linear": {
+    "scope": [
+      18,
+      10,
+      139865333555215418414870895127016861,
+      2,
+      1788486054214056731745509051356189,
+      4
+    ],
+    "targets": [
+      243270318891483838103593381595151809701,
+      42409,
+      1788486054214056731745509051356189
+    ],
+    "raw_floor": 2751,
+    "support": {
+      "absent_bases": [
+        3
+      ],
+      "minima": [
+        [
+          7,
+          4
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          37,
+          1
+        ],
+        [
+          89,
+          2
+        ],
+        [
+          101,
+          2
+        ],
+        [
+          211,
+          4
+        ],
+        [
+          44337949,
+          1
+        ],
+        [
+          1511786519,
+          2
+        ],
+        [
+          952487421528158974411577317,
+          1
+        ]
+      ],
+      "steps": [
+        [
+          3
+        ]
+      ],
+      "abundant": false
+    },
+    "interior": [
+      {
+        "index": 19,
+        "interior_boxes": 0
+      },
+      {
+        "index": 5,
+        "interior_boxes": 0
+      }
+    ],
+    "exterior": [
+      {
+        "source": 0,
+        "coordinates": 0,
+        "paths": 0
+      },
+      {
+        "source": 1,
+        "coordinates": 35,
+        "paths": 140
+      },
+      {
+        "source": 2,
+        "coordinates": 0,
+        "paths": 0
+      }
+    ],
+    "closed_interior": true,
+    "closed_exterior": false
+  },
+  "carrier": {
+    "scope": [
+      18,
+      10,
+      139865333555215418414870895127016861,
+      2,
+      1788486054214056731745509051356189,
+      4
+    ],
+    "targets": [
+      243270318891483838103593381595151809701,
+      42409,
+      1788486054214056731745509051356189
+    ],
+    "role": "exterior_unnamed_linear_euler",
+    "cap": 2000000,
+    "sources": [
+      {
+        "source": 0,
+        "coordinates": 0,
+        "paths": 0,
+        "closed": true
+      },
+      {
+        "source": 1,
+        "coordinates": 35,
+        "paths": 140,
+        "scan": {
+          "index": 19,
+          "coordinates": 35,
+          "shapes": 613,
+          "order_eliminated": 75,
+          "classes": 555164,
+          "work": 25727,
+          "guarded": 0,
+          "hit_guard": 0,
+          "oversize": 0,
+          "divisors": 0,
+          "divisions": 0,
+          "lift_zeros": 0,
+          "eligible": 0,
+          "rough": 100001,
+          "closed": true
+        },
+        "closed": true
+      },
+      {
+        "source": 2,
+        "coordinates": 0,
+        "paths": 0,
+        "closed": true
+      }
+    ],
+    "closed_exterior": true
+  },
+  "closed": true
+}

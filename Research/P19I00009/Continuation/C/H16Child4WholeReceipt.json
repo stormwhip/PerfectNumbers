@@ -1,0 +1,22 @@
+{
+  "scope": [
+    18,
+    16,
+    899012007566468807002789285468572920085125513,
+    2,
+    17569,
+    4
+  ],
+  "stages": [
+    {
+      "receipt": "H16Child4UpperReceipt.json",
+      "sha256": "6bb66836deaba1ff590d8ff904928582f3fad9925ec6357884a5eab8717014e6"
+    },
+    {
+      "receipt": "H16Fourth4WholeReceipt.json",
+      "sha256": "d2c7121599a4933a74a9dab0ea32d78a0f4690f8e85df8c9c78eff678da17b5f"
+    }
+  ],
+  "remaining": [],
+  "closed": true
+}

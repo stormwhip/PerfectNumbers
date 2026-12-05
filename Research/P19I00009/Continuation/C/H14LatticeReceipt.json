@@ -1,0 +1,22 @@
+{
+  "scope": [
+    18,
+    14,
+    8697154726449031414182830831431,
+    2,
+    25213500111931575482722323466069664036697463763734644522779731,
+    2
+  ],
+  "role": "exterior_unnamed_linear_euler",
+  "wide_classes": 92,
+  "wide_sha256": "6fb6e1524eb8fa2b267ae79c76124b2e7f485a94e2b7586e2d8041b1f35f1687",
+  "checked": {
+    "bands": 3000,
+    "polynomials": 3000,
+    "trivial": 0,
+    "root_candidates": 0,
+    "divisors": 0
+  },
+  "remaining": [],
+  "closed_exterior": true
+}
