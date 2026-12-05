@@ -96,9 +96,11 @@ def compose(low, six, workers, h2=(), nested=()):
            *((low_two,(p,)) for p in [*frozen_low(),*frozen_low_eleven(),*low]),
            *((checked_g6,(p,)) for p in [R10/'EighteenSixBoundedPacket.json',HERE/'SixUnsplitSixtyPacket.json',
                  HERE/'SixLastUnsplitSeventyTwoPacket.json',*six]),
-           (narrow_six,(HERE/'SixNestedBoundedPacket.json',)),
+           *((narrow_six,(HERE/(n+'.json'),)) for n in ('SixNestedBoundedPacket',
+                 'SixLastLowK10P239806860154151772632052523923304768946478722280351793Packet',
+                 'SixLastLowK12P903064033ScreenPacket','SixLastLowK12P903064033LastDonorPacket')),
            *((h2_six,(p,)) for p in [HERE/'SixLastUnsplitTwoCompletePacket.json',*h2]),
-           *((last_nested,(p,)) for p in nested)]
+           *((last_nested,(p,)) for p in [HERE/'SixLastNestedFinalPacket.json',*nested])]
     with ThreadPoolExecutor(max_workers=workers) as pool:
         additions=list(pool.map(lambda s:s[0](*s[1]),specs))
     return run(frozen_packets(),workers,round9=True,extra=additions)
