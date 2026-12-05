@@ -303,6 +303,79 @@
         18
       ],
       "owner": "854308671269",
+      "owner=18": {
+        "closed": [
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          28
+        ],
+        "coordinate": "forced_owner_exponent",
+        "open": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "owner": "17696135185559",
+        "proof": "Continuation/F/FactorAxes.py",
+        "scope": [
+          12,
+          26,
+          854308671269,
+          18
+        ],
+        "tail": 59
+      },
+      "owner=6": {
+        "closed": [
+          4,
+          6,
+          8,
+          10
+        ],
+        "coordinate": "forced_owner_exponent",
+        "open": [
+          2
+        ],
+        "owner": "871207608053770672186963075373932247187645768110911",
+        "proof": "Continuation/F/FactorAxes.py",
+        "scope": [
+          12,
+          26,
+          854308671269,
+          6
+        ],
+        "tail": 22
+      },
+      "owner=8": {
+        "closed": [
+          6,
+          8,
+          10,
+          12
+        ],
+        "coordinate": "forced_owner_exponent",
+        "open": [
+          2,
+          4
+        ],
+        "owner": "45235464401387197426890170664283552147",
+        "proof": "Continuation/F/FactorAxes.py",
+        "scope": [
+          12,
+          26,
+          854308671269,
+          8
+        ],
+        "tail": 28
+      },
       "proofs": [
         "Continuation/F/H26Cover.py",
         "Continuation/F/H26Sixteen.py",
@@ -341,6 +414,58 @@
           6
         ],
         "owner": "313444718162610749641",
+        "owner=2": {
+          "closed": [
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18
+          ],
+          "coordinate": "forced_owner_exponent",
+          "open": [
+            2,
+            4
+          ],
+          "owner": "384532947544139825108716627",
+          "owner=2": {
+            "closed": [
+              4,
+              6,
+              8,
+              10
+            ],
+            "coordinate": "forced_owner_exponent",
+            "open": [
+              2
+            ],
+            "owner": "5633312291702496136414396731331761398948833",
+            "proof": "Continuation/F/FactorAxes.py",
+            "scope": [
+              12,
+              28,
+              2138574628115499285703867544003293199232363744421740940796762306763613928264328948026108547725917122808337,
+              1,
+              313444718162610749641,
+              2,
+              384532947544139825108716627,
+              2
+            ],
+            "tail": 23
+          },
+          "proof": "Continuation/F/FactorAxes.py",
+          "scope": [
+            12,
+            28,
+            2138574628115499285703867544003293199232363744421740940796762306763613928264328948026108547725917122808337,
+            1,
+            313444718162610749641,
+            2
+          ],
+          "tail": 39
+        },
         "proof": "Continuation/F/H28OneCheck.py"
       },
       "proof": "Continuation/F/H28Upper.py"

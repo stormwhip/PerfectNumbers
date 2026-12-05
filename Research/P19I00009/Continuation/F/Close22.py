@@ -50,8 +50,8 @@ EXTRA_PRIMES = (
 HINTS = (*F, *EXTRA_PRIMES)
 
 
-def close_leaf(rows, scope):
-    a, ns = abundant(rows, HINTS)
+def close_leaf(rows, scope, hints=HINTS):
+    a, ns = abundant(rows, hints)
     if a > 2:
         return dict(scope=scope, closed=True, why='abundance',
                     strict_integer_gap=a.numerator - 2 * a.denominator)
@@ -73,7 +73,7 @@ def close_leaf(rows, scope):
             if len(cand) < k:
                 continue
             ts = tuple(cand)
-            sc = Roles.screen(rows, ts, HINTS, layer='first')
+            sc = Roles.screen(rows, ts, hints, layer='first')
             if sc['closed']:
                 return dict(scope=scope, closed=True, why=sc.get('why') or f'screen_{k}',
                             targets=list(ts), floor=sc.get('floor'))
