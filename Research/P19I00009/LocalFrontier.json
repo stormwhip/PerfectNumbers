@@ -479,82 +479,6 @@
       ],
       "tail": 83
     },
-    "12,66": {
-      "closed": [
-        1,
-        4,
-        5,
-        6,
-        8,
-        9,
-        10,
-        12,
-        13,
-        14,
-        16,
-        17,
-        18,
-        20,
-        21,
-        22,
-        24,
-        25,
-        26,
-        28,
-        29,
-        30,
-        32
-      ],
-      "coordinate": "forced_owner_exponent",
-      "open": [
-        2
-      ],
-      "owner": "854308671269",
-      "owner=2": {
-        "closed": [
-          4,
-          6,
-          8,
-          10,
-          12,
-          14,
-          16,
-          18,
-          20,
-          22,
-          24,
-          26,
-          28,
-          30,
-          32,
-          34
-        ],
-        "coordinate": "secondary_forced_owner_exponent",
-        "open": [
-          2
-        ],
-        "owner": "40043070799",
-        "owner=2": {
-          "closed": [
-            "Phi_13",
-            "Phi_67"
-          ],
-          "coordinate": "anonymous_exterior_emitter_source",
-          "open": [
-            "free_exterior"
-          ],
-          "proof": "Continuation/F/H66Residual.py"
-        },
-        "proof": "Continuation/F/H66P2.py"
-      },
-      "proofs": [
-        "Continuation/F/H66Stage.py",
-        "Continuation/F/H66Next.py",
-        "Continuation/F/H66P4.py",
-        "Continuation/F/H66Low.py",
-        "Continuation/F/H66Middle.py"
-      ]
-    },
     "12,8": {
       "closed": [
         4,
@@ -1925,8 +1849,7 @@
       18,
       30,
       40,
-      42,
-      66
+      42
     ],
     "18": [
       1,

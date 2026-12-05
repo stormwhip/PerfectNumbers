@@ -107,7 +107,9 @@ The [whole (12,28) binder](Continuation/CloseTwentyEight.py) now also covers the
 
 The [whole (12,26) binder](Continuation/CloseTwentySix.py) exhausts primary heights `2,6,8,18`. At 6, 8 and 18 it matches the five surviving secondary paths to [certified compulsory axes](Continuation/F/H26LowerAxes.py) of sizes `4,6,2,7,6`. Their low square outputs are authenticated by integer product and offline primality checks. At primary height 2 the [common factor proof](Continuation/F/H26Common.py) splits `Φ₂₇(130027)=3·1449429361360993·C`; the 77-digit prime C has spectrum `{2,4,6}`. Its square output is three times a prime whose only height 2 contradicts strict abundance. Its fourth power closes with 264 carrier CRT classes, and height six closes by the three-receiver screen.
 
-The continuation from the 46-cell historical complement now excludes **30** whole cells and **11** of its 17 original h6 triples. The [exact local frontier](LocalFrontier.json) retains **16** second cells (`1/12/3`) and **6** original triples. The official ledger is unchanged.
+For `(12,66)` the [free-exterior binder](Continuation/CloseSixtySix.py) checks the surviving double-square parent. Rather than truncate the 1,166 candidate windows of the free-emitter projection, the [alternative all-role proof](Continuation/F/H66FreeAxis.py) splits the already compulsory prime `3531409562053` (21 candidate heights, strict tail at 58). Its square forces the ordinary prime `45680782032831108670831` to one of seven even heights. All leaves close by strict bounds or complete carrier checks; the free exterior role is not assumed absent.
+
+The continuation from the 46-cell historical complement now excludes **31** whole cells and **11** of its 17 original h6 triples. The [exact local frontier](LocalFrontier.json) retains **15** second cells (`1/11/3`) and **6** original triples. The official ledger is unchanged.
 
 ## Offline verification
 
