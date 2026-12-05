@@ -1,0 +1,5640 @@
+{
+  "key": [
+    7,
+    24
+  ],
+  "first": 18,
+  "ecpp_subjects": 815,
+  "proof": {
+    "pivot": 1459180622460730357595416187071631,
+    "domain": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      20,
+      22,
+      24,
+      26,
+      28
+    ],
+    "live_domain": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      20,
+      22,
+      24,
+      26,
+      28
+    ],
+    "tail": 58,
+    "absence_closed": [],
+    "active_absent": [
+      19
+    ],
+    "evidence": {},
+    "missing": [
+      2,
+      4,
+      8,
+      10,
+      12,
+      14,
+      16,
+      20,
+      22,
+      24,
+      26,
+      28
+    ],
+    "cases": {
+      "6": {
+        "pivot": 129641,
+        "domain": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          9,
+          10,
+          12,
+          13,
+          14,
+          16,
+          18,
+          20,
+          21,
+          22,
+          24,
+          25,
+          28,
+          29,
+          30,
+          32,
+          33,
+          34,
+          36,
+          37,
+          38,
+          40,
+          41,
+          42,
+          45,
+          46,
+          48,
+          49,
+          50,
+          52,
+          54,
+          56,
+          57,
+          58,
+          60,
+          61,
+          64,
+          65,
+          66,
+          68,
+          69,
+          70,
+          72,
+          73,
+          74,
+          76,
+          77,
+          78,
+          81,
+          82,
+          84,
+          85,
+          86,
+          88,
+          90,
+          92,
+          93,
+          94,
+          96,
+          97,
+          100,
+          101,
+          102,
+          104,
+          105,
+          106,
+          108,
+          109,
+          110,
+          112,
+          113,
+          114,
+          117,
+          118,
+          120,
+          121,
+          122,
+          124,
+          126,
+          128,
+          129,
+          130,
+          132,
+          133,
+          136,
+          137,
+          138,
+          140,
+          141,
+          142,
+          144,
+          145,
+          146,
+          148,
+          149
+        ],
+        "live_domain": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          9,
+          10,
+          12,
+          13,
+          14,
+          16,
+          18,
+          20,
+          21,
+          22,
+          24,
+          25,
+          28,
+          29,
+          30,
+          32,
+          33,
+          34,
+          36,
+          37,
+          38,
+          40,
+          41,
+          42,
+          45,
+          46,
+          48,
+          49,
+          50,
+          52,
+          54,
+          56,
+          57,
+          58,
+          60,
+          61,
+          64,
+          65,
+          66,
+          68,
+          69,
+          70,
+          72,
+          73,
+          74,
+          76,
+          77,
+          78,
+          81,
+          82,
+          84,
+          85,
+          86,
+          88,
+          90,
+          92,
+          93,
+          94,
+          96,
+          97,
+          100,
+          101,
+          102,
+          104,
+          105,
+          106,
+          108,
+          109,
+          110,
+          112,
+          113,
+          114,
+          117,
+          118,
+          120,
+          121,
+          122,
+          124,
+          126,
+          128,
+          129,
+          130,
+          132,
+          133,
+          136,
+          137,
+          138,
+          140,
+          141,
+          142,
+          144,
+          145,
+          146,
+          148,
+          149
+        ],
+        "tail": 299,
+        "absence_closed": [],
+        "active_absent": [
+          19
+        ],
+        "evidence": {},
+        "missing": [
+          2,
+          46,
+          60,
+          72
+        ],
+        "cases": {
+          "4": {
+            "floor": 2418,
+            "roots": 8,
+            "owners": 2029,
+            "active_absent": [
+              19,
+              3
+            ],
+            "evidence": {
+              "3": {
+                "positive": 5,
+                "kind": "sigma",
+                "row": [
+                  129641,
+                  4
+                ]
+              }
+            }
+          },
+          "5": {
+            "floor": 2419,
+            "roots": 12,
+            "owners": 1955,
+            "active_absent": [
+              19,
+              5
+            ],
+            "evidence": {
+              "5": {
+                "positive": 3,
+                "kind": "sigma",
+                "row": [
+                  129641,
+                  5
+                ]
+              }
+            }
+          },
+          "6": {
+            "pivot": 1792027833325577,
+            "domain": [
+              1,
+              2,
+              4,
+              5,
+              6,
+              8,
+              9,
+              10,
+              12,
+              13,
+              14,
+              16,
+              18,
+              20,
+              21,
+              22,
+              24,
+              25,
+              26,
+              28,
+              29,
+              30,
+              32,
+              33,
+              34,
+              36,
+              37,
+              38,
+              40,
+              41,
+              42,
+              44,
+              45,
+              46,
+              48
+            ],
+            "live_domain": [
+              1,
+              2,
+              4,
+              5,
+              6,
+              8,
+              9,
+              10,
+              12,
+              13,
+              14,
+              16,
+              18,
+              20,
+              21,
+              22,
+              24,
+              25,
+              26,
+              28,
+              29,
+              30,
+              32,
+              33,
+              34,
+              36,
+              37,
+              38,
+              40,
+              41,
+              42,
+              44,
+              45,
+              46,
+              48
+            ],
+            "tail": 98,
+            "absence_closed": [],
+            "active_absent": [
+              19
+            ],
+            "evidence": {},
+            "missing": [
+              1,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              16,
+              18,
+              22,
+              42,
+              44,
+              46,
+              48
+            ],
+            "cases": {
+              "5": {
+                "floor": 2420,
+                "roots": 13,
+                "owners": 1832,
+                "active_absent": [
+                  19,
+                  5
+                ],
+                "evidence": {
+                  "5": {
+                    "positive": 3,
+                    "kind": "sigma",
+                    "row": [
+                      1792027833325577,
+                      5
+                    ]
+                  }
+                }
+              },
+              "9": {
+                "floor": 2416,
+                "roots": 11,
+                "owners": 1804,
+                "active_absent": [
+                  19,
+                  5
+                ],
+                "evidence": {
+                  "5": {
+                    "positive": 3,
+                    "kind": "sigma",
+                    "row": [
+                      1792027833325577,
+                      9
+                    ]
+                  }
+                }
+              },
+              "13": {
+                "floor": 2542,
+                "roots": 11,
+                "owners": 1777,
+                "active_absent": [
+                  19,
+                  5
+                ],
+                "evidence": {
+                  "5": {
+                    "positive": 3,
+                    "kind": "sigma",
+                    "row": [
+                      1792027833325577,
+                      13
+                    ]
+                  }
+                }
+              },
+              "14": {
+                "floor": 2460,
+                "roots": 15,
+                "owners": 1805,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "20": {
+                "floor": 2643,
+                "roots": 12,
+                "owners": 1805,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "21": {
+                "floor": 2589,
+                "roots": 15,
+                "owners": 1773,
+                "active_absent": [
+                  19,
+                  5
+                ],
+                "evidence": {
+                  "5": {
+                    "positive": 3,
+                    "kind": "sigma",
+                    "row": [
+                      1792027833325577,
+                      21
+                    ]
+                  }
+                }
+              },
+              "24": {
+                "floor": 2560,
+                "roots": 12,
+                "owners": 1798,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "25": {
+                "floor": 2766,
+                "roots": 13,
+                "owners": 1777,
+                "active_absent": [
+                  19,
+                  5
+                ],
+                "evidence": {
+                  "5": {
+                    "positive": 3,
+                    "kind": "sigma",
+                    "row": [
+                      1792027833325577,
+                      25
+                    ]
+                  }
+                }
+              },
+              "26": {
+                "floor": 2695,
+                "roots": 12,
+                "owners": 1804,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "28": {
+                "floor": 2431,
+                "roots": 7,
+                "owners": 1801,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "29": {
+                "floor": 3248,
+                "roots": 21,
+                "owners": 1796,
+                "active_absent": [
+                  19,
+                  5
+                ],
+                "evidence": {
+                  "5": {
+                    "positive": 3,
+                    "kind": "sigma",
+                    "row": [
+                      1792027833325577,
+                      29
+                    ]
+                  }
+                }
+              },
+              "30": {
+                "floor": 2528,
+                "roots": 10,
+                "owners": 1801,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "32": {
+                "floor": 2776,
+                "roots": 13,
+                "owners": 1803,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "33": {
+                "floor": 2908,
+                "roots": 11,
+                "owners": 1775,
+                "active_absent": [
+                  19,
+                  5
+                ],
+                "evidence": {
+                  "5": {
+                    "positive": 3,
+                    "kind": "sigma",
+                    "row": [
+                      1792027833325577,
+                      33
+                    ]
+                  }
+                }
+              },
+              "34": {
+                "floor": 3039,
+                "roots": 9,
+                "owners": 1801,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "36": {
+                "floor": 2663,
+                "roots": 7,
+                "owners": 1800,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "37": {
+                "floor": 3094,
+                "roots": 13,
+                "owners": 1777,
+                "active_absent": [
+                  19,
+                  5
+                ],
+                "evidence": {
+                  "5": {
+                    "positive": 3,
+                    "kind": "sigma",
+                    "row": [
+                      1792027833325577,
+                      37
+                    ]
+                  }
+                }
+              },
+              "38": {
+                "floor": 2947,
+                "roots": 12,
+                "owners": 1805,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "40": {
+                "floor": 2796,
+                "roots": 7,
+                "owners": 1801,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "41": {
+                "strict_arithmetic": true
+              },
+              "45": {
+                "strict_arithmetic": true
+              }
+            }
+          },
+          "10": {
+            "pivot": 76881544875170161162080726756575102578887439,
+            "domain": [
+              2,
+              4,
+              6,
+              10,
+              12,
+              14,
+              16
+            ],
+            "live_domain": [
+              2,
+              4,
+              6,
+              10,
+              12,
+              14,
+              16
+            ],
+            "tail": 34,
+            "absence_closed": [],
+            "active_absent": [
+              19
+            ],
+            "evidence": {},
+            "missing": [],
+            "cases": {
+              "2": {
+                "floor": 2424,
+                "roots": 13,
+                "owners": 2012,
+                "active_absent": [
+                  19,
+                  5
+                ],
+                "evidence": {
+                  "5": {
+                    "positive": 3,
+                    "kind": "sigma",
+                    "row": [
+                      76881544875170161162080726756575102578887439,
+                      2
+                    ]
+                  }
+                }
+              },
+              "4": {
+                "floor": 2409,
+                "roots": 9,
+                "owners": 1856,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "6": {
+                "floor": 2428,
+                "roots": 8,
+                "owners": 2136,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "10": {
+                "floor": 2454,
+                "roots": 10,
+                "owners": 1692,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "12": {
+                "floor": 2463,
+                "roots": 9,
+                "owners": 1676,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "14": {
+                "floor": 2994,
+                "roots": 14,
+                "owners": 1688,
+                "active_absent": [
+                  19,
+                  5
+                ],
+                "evidence": {
+                  "5": {
+                    "positive": 3,
+                    "kind": "sigma",
+                    "row": [
+                      76881544875170161162080726756575102578887439,
+                      14
+                    ]
+                  }
+                }
+              },
+              "16": {
+                "floor": 2821,
+                "roots": 9,
+                "owners": 1677,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              }
+            }
+          },
+          "12": {
+            "pivot": 804887126498228393720369256554704229,
+            "domain": [
+              1,
+              2,
+              4,
+              5,
+              6,
+              8,
+              9,
+              10,
+              12,
+              13,
+              14,
+              16,
+              18,
+              20
+            ],
+            "live_domain": [
+              1,
+              2,
+              4,
+              5,
+              6,
+              8,
+              9,
+              10,
+              12,
+              13,
+              14,
+              16,
+              18,
+              20
+            ],
+            "tail": 41,
+            "absence_closed": [],
+            "active_absent": [
+              19
+            ],
+            "evidence": {},
+            "missing": [],
+            "cases": {
+              "2": {
+                "floor": 2404,
+                "roots": 10,
+                "owners": 1808,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "4": {
+                "floor": 2400,
+                "roots": 9,
+                "owners": 1909,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "6": {
+                "floor": 2426,
+                "roots": 9,
+                "owners": 1823,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "8": {
+                "floor": 2438,
+                "roots": 12,
+                "owners": 1698,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "10": {
+                "floor": 2410,
+                "roots": 8,
+                "owners": 1721,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "12": {
+                "floor": 2465,
+                "roots": 9,
+                "owners": 1691,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "14": {
+                "floor": 2887,
+                "roots": 15,
+                "owners": 1696,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "16": {
+                "floor": 2798,
+                "roots": 8,
+                "owners": 1692,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "18": {
+                "floor": 2920,
+                "roots": 9,
+                "owners": 1693,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "20": {
+                "floor": 3263,
+                "roots": 12,
+                "owners": 1699,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "1": {
+                "strict_arithmetic": true
+              },
+              "5": {
+                "strict_arithmetic": true
+              },
+              "9": {
+                "strict_arithmetic": true
+              },
+              "13": {
+                "strict_arithmetic": true
+              }
+            }
+          },
+          "13": {
+            "floor": 2453,
+            "roots": 14,
+            "owners": 1804,
+            "active_absent": [
+              19,
+              5
+            ],
+            "evidence": {
+              "5": {
+                "positive": 3,
+                "kind": "sigma",
+                "row": [
+                  129641,
+                  13
+                ]
+              }
+            }
+          },
+          "14": {
+            "floor": 2432,
+            "roots": 13,
+            "owners": 1726,
+            "active_absent": [
+              19,
+              3
+            ],
+            "evidence": {
+              "3": {
+                "positive": 5,
+                "kind": "sigma",
+                "row": [
+                  129641,
+                  14
+                ]
+              }
+            }
+          },
+          "16": {
+            "floor": 2425,
+            "roots": 7,
+            "owners": 1846,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "18": {
+            "floor": 2400,
+            "roots": 10,
+            "owners": 1854,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "20": {
+            "floor": 2404,
+            "roots": 10,
+            "owners": 1827,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "22": {
+            "pivot": 24924630927222398994851,
+            "domain": [
+              2,
+              4,
+              6,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              28
+            ],
+            "live_domain": [
+              2,
+              4,
+              6,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              28
+            ],
+            "tail": 60,
+            "absence_closed": [],
+            "active_absent": [
+              19
+            ],
+            "evidence": {},
+            "missing": [
+              2
+            ],
+            "cases": {
+              "4": {
+                "floor": 2518,
+                "roots": 8,
+                "owners": 1785,
+                "active_absent": [
+                  19,
+                  3
+                ],
+                "evidence": {
+                  "3": {
+                    "positive": 5,
+                    "kind": "sigma",
+                    "row": [
+                      24924630927222398994851,
+                      4
+                    ]
+                  }
+                }
+              },
+              "6": {
+                "floor": 2409,
+                "roots": 9,
+                "owners": 1842,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "10": {
+                "floor": 2416,
+                "roots": 7,
+                "owners": 2077,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "12": {
+                "floor": 2405,
+                "roots": 9,
+                "owners": 1909,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "14": {
+                "floor": 3161,
+                "roots": 13,
+                "owners": 1782,
+                "active_absent": [
+                  19,
+                  3
+                ],
+                "evidence": {
+                  "3": {
+                    "positive": 5,
+                    "kind": "sigma",
+                    "row": [
+                      24924630927222398994851,
+                      14
+                    ]
+                  }
+                }
+              },
+              "16": {
+                "floor": 2420,
+                "roots": 6,
+                "owners": 1836,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "18": {
+                "floor": 2461,
+                "roots": 6,
+                "owners": 1799,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "20": {
+                "floor": 2944,
+                "roots": 13,
+                "owners": 1794,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "22": {
+                "floor": 2625,
+                "roots": 8,
+                "owners": 1796,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "24": {
+                "floor": 3466,
+                "roots": 9,
+                "owners": 1785,
+                "active_absent": [
+                  19,
+                  3
+                ],
+                "evidence": {
+                  "3": {
+                    "positive": 5,
+                    "kind": "sigma",
+                    "row": [
+                      24924630927222398994851,
+                      24
+                    ]
+                  }
+                }
+              },
+              "28": {
+                "floor": 2874,
+                "roots": 5,
+                "owners": 1799,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              }
+            }
+          },
+          "24": {
+            "floor": 2460,
+            "roots": 14,
+            "owners": 1726,
+            "active_absent": [
+              19,
+              3
+            ],
+            "evidence": {
+              "3": {
+                "positive": 5,
+                "kind": "sigma",
+                "row": [
+                  129641,
+                  24
+                ]
+              }
+            }
+          },
+          "25": {
+            "floor": 2449,
+            "roots": 13,
+            "owners": 1704,
+            "active_absent": [
+              19,
+              5
+            ],
+            "evidence": {
+              "5": {
+                "positive": 3,
+                "kind": "sigma",
+                "row": [
+                  129641,
+                  25
+                ]
+              }
+            }
+          },
+          "28": {
+            "pivot": 40944129785645412179348960341463651477892267041934744413181911621312158129614409734448582046559826918090126139494027447,
+            "domain": [
+              2,
+              4
+            ],
+            "live_domain": [
+              2,
+              4
+            ],
+            "tail": 12,
+            "absence_closed": [],
+            "active_absent": [
+              19
+            ],
+            "evidence": {},
+            "missing": [],
+            "cases": {
+              "2": {
+                "floor": 2438,
+                "roots": 8,
+                "owners": 1861,
+                "active_absent": [
+                  19,
+                  5
+                ],
+                "evidence": {
+                  "5": {
+                    "positive": 3,
+                    "kind": "sigma",
+                    "row": [
+                      40944129785645412179348960341463651477892267041934744413181911621312158129614409734448582046559826918090126139494027447,
+                      2
+                    ]
+                  }
+                }
+              },
+              "4": {
+                "floor": 2665,
+                "roots": 8,
+                "owners": 1782,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              }
+            }
+          },
+          "30": {
+            "pivot": 228064556767,
+            "domain": [
+              4,
+              6,
+              10,
+              12,
+              16,
+              18,
+              22,
+              24,
+              28,
+              30,
+              34,
+              36,
+              40,
+              42,
+              46,
+              48,
+              52,
+              54
+            ],
+            "live_domain": [
+              4,
+              6,
+              10,
+              12,
+              16,
+              18,
+              22,
+              24,
+              28,
+              30,
+              34,
+              36,
+              40,
+              42,
+              46,
+              48,
+              52,
+              54
+            ],
+            "tail": 109,
+            "absence_closed": [],
+            "active_absent": [
+              19
+            ],
+            "evidence": {},
+            "missing": [
+              4,
+              6,
+              10,
+              12,
+              16,
+              18,
+              22,
+              28
+            ],
+            "cases": {
+              "24": {
+                "floor": 2536,
+                "roots": 10,
+                "owners": 1777,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "30": {
+                "floor": 2449,
+                "roots": 10,
+                "owners": 1774,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "34": {
+                "floor": 3090,
+                "roots": 14,
+                "owners": 1775,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "36": {
+                "floor": 2589,
+                "roots": 8,
+                "owners": 1774,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "40": {
+                "floor": 2636,
+                "roots": 6,
+                "owners": 1775,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "42": {
+                "floor": 2716,
+                "roots": 10,
+                "owners": 1774,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "46": {
+                "floor": 2774,
+                "roots": 7,
+                "owners": 1774,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "48": {
+                "floor": 3126,
+                "roots": 10,
+                "owners": 1774,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "52": {
+                "floor": 2909,
+                "roots": 6,
+                "owners": 1775,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "54": {
+                "floor": 3214,
+                "roots": 11,
+                "owners": 1776,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              }
+            }
+          },
+          "32": {
+            "floor": 2402,
+            "roots": 10,
+            "owners": 1772,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "33": {
+            "floor": 2576,
+            "roots": 12,
+            "owners": 1671,
+            "active_absent": [
+              19,
+              5
+            ],
+            "evidence": {
+              "5": {
+                "positive": 3,
+                "kind": "sigma",
+                "row": [
+                  129641,
+                  33
+                ]
+              }
+            }
+          },
+          "34": {
+            "floor": 3092,
+            "roots": 13,
+            "owners": 1700,
+            "active_absent": [
+              19,
+              3
+            ],
+            "evidence": {
+              "3": {
+                "positive": 5,
+                "kind": "sigma",
+                "row": [
+                  129641,
+                  34
+                ]
+              }
+            }
+          },
+          "36": {
+            "pivot": 7530037231623583321,
+            "domain": [
+              1,
+              2,
+              4,
+              5,
+              6,
+              8,
+              9,
+              10,
+              12,
+              13,
+              14,
+              16,
+              18,
+              20,
+              21,
+              22,
+              24,
+              25,
+              26,
+              28,
+              29,
+              30
+            ],
+            "live_domain": [
+              1,
+              2,
+              4,
+              5,
+              6,
+              8,
+              9,
+              10,
+              12,
+              13,
+              14,
+              16,
+              18,
+              20,
+              21,
+              22,
+              24,
+              25,
+              26,
+              28,
+              29,
+              30
+            ],
+            "tail": 63,
+            "absence_closed": [],
+            "active_absent": [
+              19
+            ],
+            "evidence": {},
+            "missing": [
+              1,
+              2,
+              6,
+              10
+            ],
+            "cases": {
+              "4": {
+                "floor": 2414,
+                "roots": 8,
+                "owners": 1828,
+                "active_absent": [
+                  19,
+                  3
+                ],
+                "evidence": {
+                  "3": {
+                    "positive": 5,
+                    "kind": "sigma",
+                    "row": [
+                      7530037231623583321,
+                      4
+                    ]
+                  }
+                }
+              },
+              "5": {
+                "floor": 2422,
+                "roots": 11,
+                "owners": 1779,
+                "active_absent": [
+                  19,
+                  5
+                ],
+                "evidence": {
+                  "5": {
+                    "positive": 3,
+                    "kind": "sigma",
+                    "row": [
+                      7530037231623583321,
+                      5
+                    ]
+                  }
+                }
+              },
+              "8": {
+                "floor": 2494,
+                "roots": 13,
+                "owners": 1778,
+                "active_absent": [
+                  19,
+                  5
+                ],
+                "evidence": {
+                  "5": {
+                    "positive": 3,
+                    "kind": "sigma",
+                    "row": [
+                      7530037231623583321,
+                      8
+                    ]
+                  }
+                }
+              },
+              "9": {
+                "floor": 2587,
+                "roots": 10,
+                "owners": 1757,
+                "active_absent": [
+                  19,
+                  3
+                ],
+                "evidence": {
+                  "3": {
+                    "positive": 5,
+                    "kind": "sigma",
+                    "row": [
+                      7530037231623583321,
+                      9
+                    ]
+                  }
+                }
+              },
+              "12": {
+                "floor": 2405,
+                "roots": 9,
+                "owners": 1803,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "13": {
+                "floor": 2559,
+                "roots": 9,
+                "owners": 1770,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "16": {
+                "floor": 2431,
+                "roots": 7,
+                "owners": 1772,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "18": {
+                "floor": 2569,
+                "roots": 11,
+                "owners": 1772,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "20": {
+                "floor": 2620,
+                "roots": 10,
+                "owners": 1742,
+                "active_absent": [
+                  19,
+                  5
+                ],
+                "evidence": {
+                  "5": {
+                    "positive": 3,
+                    "kind": "sigma",
+                    "row": [
+                      7530037231623583321,
+                      20
+                    ]
+                  }
+                }
+              },
+              "21": {
+                "floor": 2849,
+                "roots": 8,
+                "owners": 1771,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "22": {
+                "floor": 2665,
+                "roots": 9,
+                "owners": 1769,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "24": {
+                "floor": 2860,
+                "roots": 10,
+                "owners": 1744,
+                "active_absent": [
+                  19,
+                  3
+                ],
+                "evidence": {
+                  "3": {
+                    "positive": 5,
+                    "kind": "sigma",
+                    "row": [
+                      7530037231623583321,
+                      24
+                    ]
+                  }
+                }
+              },
+              "25": {
+                "floor": 3048,
+                "roots": 12,
+                "owners": 1770,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "26": {
+                "floor": 2947,
+                "roots": 14,
+                "owners": 1742,
+                "active_absent": [
+                  19,
+                  5
+                ],
+                "evidence": {
+                  "5": {
+                    "positive": 3,
+                    "kind": "sigma",
+                    "row": [
+                      7530037231623583321,
+                      26
+                    ]
+                  }
+                }
+              },
+              "28": {
+                "floor": 2875,
+                "roots": 6,
+                "owners": 1772,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "30": {
+                "floor": 2951,
+                "roots": 6,
+                "owners": 1772,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "14": {
+                "strict_arithmetic": true
+              },
+              "29": {
+                "strict_arithmetic": true
+              }
+            }
+          },
+          "37": {
+            "floor": 2426,
+            "roots": 15,
+            "owners": 1669,
+            "active_absent": [
+              19,
+              5
+            ],
+            "evidence": {
+              "5": {
+                "positive": 3,
+                "kind": "sigma",
+                "row": [
+                  129641,
+                  37
+                ]
+              }
+            }
+          },
+          "38": {
+            "floor": 2420,
+            "roots": 12,
+            "owners": 1717,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "40": {
+            "pivot": 603124679790799,
+            "domain": [
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32,
+              34,
+              36,
+              38
+            ],
+            "live_domain": [
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32,
+              34,
+              36,
+              38
+            ],
+            "tail": 77,
+            "absence_closed": [],
+            "active_absent": [
+              19
+            ],
+            "evidence": {},
+            "missing": [],
+            "cases": {
+              "2": {
+                "floor": 2486,
+                "roots": 9,
+                "owners": 1793,
+                "active_absent": [
+                  19,
+                  5
+                ],
+                "evidence": {
+                  "5": {
+                    "positive": 3,
+                    "kind": "sigma",
+                    "row": [
+                      603124679790799,
+                      2
+                    ]
+                  }
+                }
+              },
+              "4": {
+                "floor": 2417,
+                "roots": 10,
+                "owners": 1820,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "6": {
+                "floor": 2404,
+                "roots": 9,
+                "owners": 1855,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "8": {
+                "floor": 2586,
+                "roots": 10,
+                "owners": 1780,
+                "active_absent": [
+                  19,
+                  5
+                ],
+                "evidence": {
+                  "5": {
+                    "positive": 3,
+                    "kind": "sigma",
+                    "row": [
+                      603124679790799,
+                      8
+                    ]
+                  }
+                }
+              },
+              "10": {
+                "floor": 2764,
+                "roots": 11,
+                "owners": 1806,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "12": {
+                "floor": 2504,
+                "roots": 9,
+                "owners": 1807,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "14": {
+                "floor": 2994,
+                "roots": 15,
+                "owners": 1795,
+                "active_absent": [
+                  19,
+                  5
+                ],
+                "evidence": {
+                  "5": {
+                    "positive": 3,
+                    "kind": "sigma",
+                    "row": [
+                      603124679790799,
+                      14
+                    ]
+                  }
+                }
+              },
+              "16": {
+                "floor": 2573,
+                "roots": 7,
+                "owners": 1808,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "18": {
+                "floor": 2632,
+                "roots": 7,
+                "owners": 1808,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "20": {
+                "floor": 2953,
+                "roots": 12,
+                "owners": 1779,
+                "active_absent": [
+                  19,
+                  5
+                ],
+                "evidence": {
+                  "5": {
+                    "positive": 3,
+                    "kind": "sigma",
+                    "row": [
+                      603124679790799,
+                      20
+                    ]
+                  }
+                }
+              },
+              "22": {
+                "floor": 2771,
+                "roots": 9,
+                "owners": 1808,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "24": {
+                "floor": 2998,
+                "roots": 12,
+                "owners": 1806,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "26": {
+                "floor": 3153,
+                "roots": 11,
+                "owners": 1780,
+                "active_absent": [
+                  19,
+                  5
+                ],
+                "evidence": {
+                  "5": {
+                    "positive": 3,
+                    "kind": "sigma",
+                    "row": [
+                      603124679790799,
+                      26
+                    ]
+                  }
+                }
+              },
+              "28": {
+                "floor": 2939,
+                "roots": 9,
+                "owners": 1807,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "30": {
+                "floor": 2987,
+                "roots": 7,
+                "owners": 1808,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "32": {
+                "floor": 3666,
+                "roots": 14,
+                "owners": 1777,
+                "active_absent": [
+                  19,
+                  5
+                ],
+                "evidence": {
+                  "5": {
+                    "positive": 3,
+                    "kind": "sigma",
+                    "row": [
+                      603124679790799,
+                      32
+                    ]
+                  }
+                }
+              },
+              "34": {
+                "floor": 3282,
+                "roots": 12,
+                "owners": 1806,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "36": {
+                "floor": 3164,
+                "roots": 7,
+                "owners": 1808,
+                "active_absent": [
+                  19
+                ],
+                "evidence": {}
+              },
+              "38": {
+                "floor": 3526,
+                "roots": 14,
+                "owners": 1778,
+                "active_absent": [
+                  19,
+                  5
+                ],
+                "evidence": {
+                  "5": {
+                    "positive": 3,
+                    "kind": "sigma",
+                    "row": [
+                      603124679790799,
+                      38
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "41": {
+            "floor": 2779,
+            "roots": 22,
+            "owners": 1693,
+            "active_absent": [
+              19,
+              5
+            ],
+            "evidence": {
+              "5": {
+                "positive": 3,
+                "kind": "sigma",
+                "row": [
+                  129641,
+                  41
+                ]
+              }
+            }
+          },
+          "42": {
+            "floor": 2408,
+            "roots": 7,
+            "owners": 2000,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "45": {
+            "floor": 2422,
+            "roots": 10,
+            "owners": 1929,
+            "active_absent": [
+              19,
+              5
+            ],
+            "evidence": {
+              "5": {
+                "positive": 3,
+                "kind": "sigma",
+                "row": [
+                  129641,
+                  45
+                ]
+              }
+            }
+          },
+          "48": {
+            "floor": 2402,
+            "roots": 9,
+            "owners": 1817,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "50": {
+            "floor": 2635,
+            "roots": 11,
+            "owners": 1702,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "52": {
+            "floor": 2402,
+            "roots": 8,
+            "owners": 1889,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "54": {
+            "floor": 2611,
+            "roots": 14,
+            "owners": 1700,
+            "active_absent": [
+              19,
+              3
+            ],
+            "evidence": {
+              "3": {
+                "positive": 5,
+                "kind": "sigma",
+                "row": [
+                  129641,
+                  54
+                ]
+              }
+            }
+          },
+          "56": {
+            "floor": 2614,
+            "roots": 14,
+            "owners": 1702,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "57": {
+            "floor": 2439,
+            "roots": 12,
+            "owners": 1693,
+            "active_absent": [
+              19,
+              5
+            ],
+            "evidence": {
+              "5": {
+                "positive": 3,
+                "kind": "sigma",
+                "row": [
+                  129641,
+                  57
+                ]
+              }
+            }
+          },
+          "58": {
+            "floor": 2436,
+            "roots": 8,
+            "owners": 1758,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "61": {
+            "floor": 2414,
+            "roots": 12,
+            "owners": 1684,
+            "active_absent": [
+              19,
+              5
+            ],
+            "evidence": {
+              "5": {
+                "positive": 3,
+                "kind": "sigma",
+                "row": [
+                  129641,
+                  61
+                ]
+              }
+            }
+          },
+          "64": {
+            "floor": 2541,
+            "roots": 14,
+            "owners": 1700,
+            "active_absent": [
+              19,
+              3
+            ],
+            "evidence": {
+              "3": {
+                "positive": 5,
+                "kind": "sigma",
+                "row": [
+                  129641,
+                  64
+                ]
+              }
+            }
+          },
+          "66": {
+            "floor": 2403,
+            "roots": 7,
+            "owners": 1836,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "68": {
+            "floor": 2403,
+            "roots": 8,
+            "owners": 1746,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "70": {
+            "pivot": 3073597424711159110257343710971333844703072751781766719422732190834937509259237379237023073293924628443037443150773545035747351869993848095402718756033523899340537647281533944094293069978372338159022292779272764802795455521915986813456983657845113147030084203367238523828589401651258534205401638474893354728230690577737945541998598178787,
+            "domain": [],
+            "live_domain": [],
+            "tail": 4,
+            "absence_closed": [],
+            "active_absent": [
+              19
+            ],
+            "evidence": {},
+            "missing": [],
+            "cases": {}
+          },
+          "73": {
+            "floor": 2419,
+            "roots": 14,
+            "owners": 1647,
+            "active_absent": [
+              19,
+              5
+            ],
+            "evidence": {
+              "5": {
+                "positive": 3,
+                "kind": "sigma",
+                "row": [
+                  129641,
+                  73
+                ]
+              }
+            }
+          },
+          "74": {
+            "floor": 3401,
+            "roots": 20,
+            "owners": 1700,
+            "active_absent": [
+              19,
+              3
+            ],
+            "evidence": {
+              "3": {
+                "positive": 5,
+                "kind": "sigma",
+                "row": [
+                  129641,
+                  74
+                ]
+              }
+            }
+          },
+          "76": {
+            "floor": 2515,
+            "roots": 11,
+            "owners": 1684,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "77": {
+            "floor": 2949,
+            "roots": 19,
+            "owners": 1673,
+            "active_absent": [
+              19,
+              5
+            ],
+            "evidence": {
+              "5": {
+                "positive": 3,
+                "kind": "sigma",
+                "row": [
+                  129641,
+                  77
+                ]
+              }
+            }
+          },
+          "78": {
+            "floor": 2406,
+            "roots": 6,
+            "owners": 1845,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "82": {
+            "floor": 2688,
+            "roots": 7,
+            "owners": 1658,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "84": {
+            "floor": 2833,
+            "roots": 11,
+            "owners": 1700,
+            "active_absent": [
+              19,
+              3
+            ],
+            "evidence": {
+              "3": {
+                "positive": 5,
+                "kind": "sigma",
+                "row": [
+                  129641,
+                  84
+                ]
+              }
+            }
+          },
+          "86": {
+            "floor": 2427,
+            "roots": 7,
+            "owners": 1684,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "88": {
+            "floor": 2408,
+            "roots": 6,
+            "owners": 1884,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "90": {
+            "floor": 2694,
+            "roots": 15,
+            "owners": 1682,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "92": {
+            "floor": 2569,
+            "roots": 9,
+            "owners": 1683,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "94": {
+            "floor": 2847,
+            "roots": 15,
+            "owners": 1700,
+            "active_absent": [
+              19,
+              3
+            ],
+            "evidence": {
+              "3": {
+                "positive": 5,
+                "kind": "sigma",
+                "row": [
+                  129641,
+                  94
+                ]
+              }
+            }
+          },
+          "96": {
+            "floor": 2400,
+            "roots": 5,
+            "owners": 1804,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "100": {
+            "floor": 2401,
+            "roots": 4,
+            "owners": 2080,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "102": {
+            "floor": 2400,
+            "roots": 4,
+            "owners": 1977,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "104": {
+            "floor": 4666,
+            "roots": 20,
+            "owners": 1700,
+            "active_absent": [
+              19,
+              3
+            ],
+            "evidence": {
+              "3": {
+                "positive": 5,
+                "kind": "sigma",
+                "row": [
+                  129641,
+                  104
+                ]
+              }
+            }
+          },
+          "106": {
+            "floor": 2408,
+            "roots": 5,
+            "owners": 1717,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "108": {
+            "floor": 2403,
+            "roots": 4,
+            "owners": 1781,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "110": {
+            "floor": 2685,
+            "roots": 9,
+            "owners": 1683,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "112": {
+            "floor": 2400,
+            "roots": 4,
+            "owners": 1676,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "114": {
+            "floor": 2864,
+            "roots": 10,
+            "owners": 1700,
+            "active_absent": [
+              19,
+              3
+            ],
+            "evidence": {
+              "3": {
+                "positive": 5,
+                "kind": "sigma",
+                "row": [
+                  129641,
+                  114
+                ]
+              }
+            }
+          },
+          "118": {
+            "floor": 2941,
+            "roots": 11,
+            "owners": 1679,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "120": {
+            "floor": 2696,
+            "roots": 7,
+            "owners": 1662,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "122": {
+            "floor": 2847,
+            "roots": 9,
+            "owners": 1684,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "124": {
+            "floor": 3264,
+            "roots": 15,
+            "owners": 1700,
+            "active_absent": [
+              19,
+              3
+            ],
+            "evidence": {
+              "3": {
+                "positive": 5,
+                "kind": "sigma",
+                "row": [
+                  129641,
+                  124
+                ]
+              }
+            }
+          },
+          "126": {
+            "floor": 2547,
+            "roots": 5,
+            "owners": 1658,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "128": {
+            "floor": 2987,
+            "roots": 11,
+            "owners": 1683,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "130": {
+            "floor": 2585,
+            "roots": 5,
+            "owners": 1657,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "132": {
+            "floor": 3096,
+            "roots": 13,
+            "owners": 1679,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "136": {
+            "floor": 2667,
+            "roots": 6,
+            "owners": 1657,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "138": {
+            "floor": 2670,
+            "roots": 5,
+            "owners": 1658,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "140": {
+            "floor": 2992,
+            "roots": 8,
+            "owners": 1683,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "142": {
+            "floor": 3194,
+            "roots": 13,
+            "owners": 1668,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "144": {
+            "floor": 3098,
+            "roots": 10,
+            "owners": 1700,
+            "active_absent": [
+              19,
+              3
+            ],
+            "evidence": {
+              "3": {
+                "positive": 5,
+                "kind": "sigma",
+                "row": [
+                  129641,
+                  144
+                ]
+              }
+            }
+          },
+          "146": {
+            "floor": 3333,
+            "roots": 13,
+            "owners": 1700,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "148": {
+            "floor": 2766,
+            "roots": 4,
+            "owners": 1658,
+            "active_absent": [
+              19
+            ],
+            "evidence": {}
+          },
+          "1": {
+            "strict_arithmetic": true
+          },
+          "9": {
+            "strict_arithmetic": true
+          },
+          "21": {
+            "strict_arithmetic": true
+          },
+          "29": {
+            "strict_arithmetic": true
+          },
+          "49": {
+            "strict_arithmetic": true
+          },
+          "65": {
+            "strict_arithmetic": true
+          },
+          "69": {
+            "strict_arithmetic": true
+          },
+          "81": {
+            "strict_arithmetic": true
+          },
+          "85": {
+            "strict_arithmetic": true
+          },
+          "93": {
+            "strict_arithmetic": true
+          },
+          "97": {
+            "strict_arithmetic": true
+          },
+          "101": {
+            "strict_arithmetic": true
+          },
+          "105": {
+            "strict_arithmetic": true
+          },
+          "109": {
+            "strict_arithmetic": true
+          },
+          "113": {
+            "strict_arithmetic": true
+          },
+          "117": {
+            "strict_arithmetic": true
+          },
+          "121": {
+            "strict_arithmetic": true
+          },
+          "129": {
+            "strict_arithmetic": true
+          },
+          "133": {
+            "strict_arithmetic": true
+          },
+          "137": {
+            "strict_arithmetic": true
+          },
+          "141": {
+            "strict_arithmetic": true
+          },
+          "145": {
+            "strict_arithmetic": true
+          },
+          "149": {
+            "strict_arithmetic": true
+          }
+        }
+      }
+    }
+  },
+  "strict_leaf_paths": [
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        4
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        5
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        5
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        9
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        13
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        14
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        20
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        21
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        24
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        25
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        26
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        28
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        29
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        30
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        32
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        33
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        34
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        36
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        37
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        38
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        40
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        10
+      ],
+      [
+        76881544875170161162080726756575102578887439,
+        2
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        10
+      ],
+      [
+        76881544875170161162080726756575102578887439,
+        4
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        10
+      ],
+      [
+        76881544875170161162080726756575102578887439,
+        6
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        10
+      ],
+      [
+        76881544875170161162080726756575102578887439,
+        10
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        10
+      ],
+      [
+        76881544875170161162080726756575102578887439,
+        12
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        10
+      ],
+      [
+        76881544875170161162080726756575102578887439,
+        14
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        10
+      ],
+      [
+        76881544875170161162080726756575102578887439,
+        16
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        12
+      ],
+      [
+        804887126498228393720369256554704229,
+        2
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        12
+      ],
+      [
+        804887126498228393720369256554704229,
+        4
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        12
+      ],
+      [
+        804887126498228393720369256554704229,
+        6
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        12
+      ],
+      [
+        804887126498228393720369256554704229,
+        8
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        12
+      ],
+      [
+        804887126498228393720369256554704229,
+        10
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        12
+      ],
+      [
+        804887126498228393720369256554704229,
+        12
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        12
+      ],
+      [
+        804887126498228393720369256554704229,
+        14
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        12
+      ],
+      [
+        804887126498228393720369256554704229,
+        16
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        12
+      ],
+      [
+        804887126498228393720369256554704229,
+        18
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        12
+      ],
+      [
+        804887126498228393720369256554704229,
+        20
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        13
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        14
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        16
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        18
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        20
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        22
+      ],
+      [
+        24924630927222398994851,
+        4
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        22
+      ],
+      [
+        24924630927222398994851,
+        6
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        22
+      ],
+      [
+        24924630927222398994851,
+        10
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        22
+      ],
+      [
+        24924630927222398994851,
+        12
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        22
+      ],
+      [
+        24924630927222398994851,
+        14
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        22
+      ],
+      [
+        24924630927222398994851,
+        16
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        22
+      ],
+      [
+        24924630927222398994851,
+        18
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        22
+      ],
+      [
+        24924630927222398994851,
+        20
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        22
+      ],
+      [
+        24924630927222398994851,
+        22
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        22
+      ],
+      [
+        24924630927222398994851,
+        24
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        22
+      ],
+      [
+        24924630927222398994851,
+        28
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        24
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        25
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        28
+      ],
+      [
+        40944129785645412179348960341463651477892267041934744413181911621312158129614409734448582046559826918090126139494027447,
+        2
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        28
+      ],
+      [
+        40944129785645412179348960341463651477892267041934744413181911621312158129614409734448582046559826918090126139494027447,
+        4
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        30
+      ],
+      [
+        228064556767,
+        24
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        30
+      ],
+      [
+        228064556767,
+        30
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        30
+      ],
+      [
+        228064556767,
+        34
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        30
+      ],
+      [
+        228064556767,
+        36
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        30
+      ],
+      [
+        228064556767,
+        40
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        30
+      ],
+      [
+        228064556767,
+        42
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        30
+      ],
+      [
+        228064556767,
+        46
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        30
+      ],
+      [
+        228064556767,
+        48
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        30
+      ],
+      [
+        228064556767,
+        52
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        30
+      ],
+      [
+        228064556767,
+        54
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        32
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        33
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        34
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        36
+      ],
+      [
+        7530037231623583321,
+        4
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        36
+      ],
+      [
+        7530037231623583321,
+        5
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        36
+      ],
+      [
+        7530037231623583321,
+        8
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        36
+      ],
+      [
+        7530037231623583321,
+        9
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        36
+      ],
+      [
+        7530037231623583321,
+        12
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        36
+      ],
+      [
+        7530037231623583321,
+        13
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        36
+      ],
+      [
+        7530037231623583321,
+        16
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        36
+      ],
+      [
+        7530037231623583321,
+        18
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        36
+      ],
+      [
+        7530037231623583321,
+        20
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        36
+      ],
+      [
+        7530037231623583321,
+        21
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        36
+      ],
+      [
+        7530037231623583321,
+        22
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        36
+      ],
+      [
+        7530037231623583321,
+        24
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        36
+      ],
+      [
+        7530037231623583321,
+        25
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        36
+      ],
+      [
+        7530037231623583321,
+        26
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        36
+      ],
+      [
+        7530037231623583321,
+        28
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        36
+      ],
+      [
+        7530037231623583321,
+        30
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        37
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        38
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        40
+      ],
+      [
+        603124679790799,
+        2
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        40
+      ],
+      [
+        603124679790799,
+        4
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        40
+      ],
+      [
+        603124679790799,
+        6
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        40
+      ],
+      [
+        603124679790799,
+        8
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        40
+      ],
+      [
+        603124679790799,
+        10
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        40
+      ],
+      [
+        603124679790799,
+        12
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        40
+      ],
+      [
+        603124679790799,
+        14
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        40
+      ],
+      [
+        603124679790799,
+        16
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        40
+      ],
+      [
+        603124679790799,
+        18
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        40
+      ],
+      [
+        603124679790799,
+        20
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        40
+      ],
+      [
+        603124679790799,
+        22
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        40
+      ],
+      [
+        603124679790799,
+        24
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        40
+      ],
+      [
+        603124679790799,
+        26
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        40
+      ],
+      [
+        603124679790799,
+        28
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        40
+      ],
+      [
+        603124679790799,
+        30
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        40
+      ],
+      [
+        603124679790799,
+        32
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        40
+      ],
+      [
+        603124679790799,
+        34
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        40
+      ],
+      [
+        603124679790799,
+        36
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        40
+      ],
+      [
+        603124679790799,
+        38
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        41
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        42
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        45
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        48
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        50
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        52
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        54
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        56
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        57
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        58
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        61
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        64
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        66
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        68
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        73
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        74
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        76
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        77
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        78
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        82
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        84
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        86
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        88
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        90
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        92
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        94
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        96
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        100
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        102
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        104
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        106
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        108
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        110
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        112
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        114
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        118
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        120
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        122
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        124
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        126
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        128
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        130
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        132
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        136
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        138
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        140
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        142
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        144
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        146
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        148
+      ]
+    ]
+  ],
+  "absence_paths": [],
+  "open_paths": [
+    [
+      [
+        1459180622460730357595416187071631,
+        2
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        4
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        8
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        10
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        12
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        14
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        16
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        20
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        22
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        24
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        26
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        28
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        2
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        46
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        60
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        72
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        1
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        2
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        4
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        6
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        8
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        10
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        12
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        16
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        18
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        22
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        42
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        44
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        46
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        48
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        22
+      ],
+      [
+        24924630927222398994851,
+        2
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        30
+      ],
+      [
+        228064556767,
+        4
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        30
+      ],
+      [
+        228064556767,
+        6
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        30
+      ],
+      [
+        228064556767,
+        10
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        30
+      ],
+      [
+        228064556767,
+        12
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        30
+      ],
+      [
+        228064556767,
+        16
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        30
+      ],
+      [
+        228064556767,
+        18
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        30
+      ],
+      [
+        228064556767,
+        22
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        30
+      ],
+      [
+        228064556767,
+        28
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        36
+      ],
+      [
+        7530037231623583321,
+        1
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        36
+      ],
+      [
+        7530037231623583321,
+        2
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        36
+      ],
+      [
+        7530037231623583321,
+        6
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        36
+      ],
+      [
+        7530037231623583321,
+        10
+      ]
+    ]
+  ],
+  "new_complete": [],
+  "key_closed": false,
+  "shards_claimed": 0,
+  "sha256": "4954469988974f40014ba04abb768e785119a142221203f9e0abe8d34829dcee",
+  "whole_second": false,
+  "remaining_under_g6": [
+    [
+      [
+        129641,
+        2
+      ]
+    ],
+    [
+      [
+        129641,
+        46
+      ]
+    ],
+    [
+      [
+        129641,
+        60
+      ]
+    ],
+    [
+      [
+        129641,
+        72
+      ]
+    ],
+    [
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        1
+      ]
+    ],
+    [
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        2
+      ]
+    ],
+    [
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        4
+      ]
+    ],
+    [
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        6
+      ]
+    ],
+    [
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        8
+      ]
+    ],
+    [
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        10
+      ]
+    ],
+    [
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        12
+      ]
+    ],
+    [
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        16
+      ]
+    ],
+    [
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        18
+      ]
+    ],
+    [
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        22
+      ]
+    ],
+    [
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        42
+      ]
+    ],
+    [
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        44
+      ]
+    ],
+    [
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        46
+      ]
+    ],
+    [
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        48
+      ]
+    ],
+    [
+      [
+        129641,
+        22
+      ],
+      [
+        24924630927222398994851,
+        2
+      ]
+    ],
+    [
+      [
+        129641,
+        30
+      ],
+      [
+        228064556767,
+        4
+      ]
+    ],
+    [
+      [
+        129641,
+        30
+      ],
+      [
+        228064556767,
+        6
+      ]
+    ],
+    [
+      [
+        129641,
+        30
+      ],
+      [
+        228064556767,
+        10
+      ]
+    ],
+    [
+      [
+        129641,
+        30
+      ],
+      [
+        228064556767,
+        12
+      ]
+    ],
+    [
+      [
+        129641,
+        30
+      ],
+      [
+        228064556767,
+        16
+      ]
+    ],
+    [
+      [
+        129641,
+        30
+      ],
+      [
+        228064556767,
+        18
+      ]
+    ],
+    [
+      [
+        129641,
+        30
+      ],
+      [
+        228064556767,
+        22
+      ]
+    ],
+    [
+      [
+        129641,
+        30
+      ],
+      [
+        228064556767,
+        28
+      ]
+    ],
+    [
+      [
+        129641,
+        36
+      ],
+      [
+        7530037231623583321,
+        1
+      ]
+    ],
+    [
+      [
+        129641,
+        36
+      ],
+      [
+        7530037231623583321,
+        2
+      ]
+    ],
+    [
+      [
+        129641,
+        36
+      ],
+      [
+        7530037231623583321,
+        6
+      ]
+    ],
+    [
+      [
+        129641,
+        36
+      ],
+      [
+        7530037231623583321,
+        10
+      ]
+    ]
+  ],
+  "arithmetic_fourth_paths": [
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        41
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        6
+      ],
+      [
+        1792027833325577,
+        45
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        12
+      ],
+      [
+        804887126498228393720369256554704229,
+        1
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        12
+      ],
+      [
+        804887126498228393720369256554704229,
+        5
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        12
+      ],
+      [
+        804887126498228393720369256554704229,
+        9
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        12
+      ],
+      [
+        804887126498228393720369256554704229,
+        13
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        36
+      ],
+      [
+        7530037231623583321,
+        14
+      ]
+    ],
+    [
+      [
+        1459180622460730357595416187071631,
+        6
+      ],
+      [
+        129641,
+        36
+      ],
+      [
+        7530037231623583321,
+        29
+      ]
+    ]
+  ],
+  "arithmetic_heights": [
+    1,
+    9,
+    21,
+    29,
+    49,
+    65,
+    69,
+    81,
+    85,
+    93,
+    97,
+    101,
+    105,
+    109,
+    113,
+    117,
+    121,
+    129,
+    133,
+    137,
+    141,
+    145,
+    149
+  ]
+}

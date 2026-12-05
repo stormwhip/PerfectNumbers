@@ -1,0 +1,22 @@
+{
+  "key": [
+    7,
+    24
+  ],
+  "bound_exponent": 2400,
+  "forbidden": [
+    19
+  ],
+  "fibres": {
+    "8": {
+      "open_paths": [],
+      "whole_first": true
+    },
+    "52": {
+      "open_paths": [],
+      "whole_first": true
+    }
+  },
+  "key_claimed": false,
+  "shards_claimed": 0
+}

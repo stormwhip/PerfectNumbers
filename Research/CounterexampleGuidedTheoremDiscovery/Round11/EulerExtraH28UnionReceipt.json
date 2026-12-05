@@ -1,0 +1,43 @@
+{
+  "key": [
+    7,
+    24
+  ],
+  "first": 2,
+  "g": 1,
+  "axis": 18041773231,
+  "reports": {
+    "28": {
+      "closed": true,
+      "pivot": 563514557,
+      "width": 43,
+      "tail": 199,
+      "remaining": [],
+      "refinements": {}
+    }
+  },
+  "third_closed": [
+    28
+  ],
+  "hashes": {
+    "TwoEulerExtraH28ScreenPacket.json": "20672a65a7cf480f5c0e7229c42dfd31fc5f540125169b09eae67b8619368213",
+    "TwoEulerExtraH28ExtraPacket.json": "a0318aee300853f0d1945a161f1d642b7a6bbd65e83ddfc72e94b2f171455be7",
+    "TwoEulerExtraH28K4Packet.json": "53c8119da633ecff085c81a4d16f5c62cb5ab27eeb71977a89079ca71e38e848",
+    "EulerExtraH28K12L0P8665897ExtraPacket.json": "63e700ec35b6ffdbc07686c5db5c4973ab93afa729d618a0b7b1a85ccb1f471d",
+    "EulerExtraH28K12L0P8665897LastPacket.json": "f458c1e30cdac31f473e3231d73d9cd1e867ee634e4f84099269ccc6e683a51b",
+    "EulerExtraH28K12L0P8665897PartialPacket.json": "62528458362fc9122e7a1d1b922a7575fdb424ed812f53aa80b6f7cb8268b83a",
+    "EulerExtraH28K18L0P8665897ExtraPacket.json": "ea8ab07c85a60a2f9cf3cccd3181927fca792ffe1d1737c7459c93970e04afca",
+    "EulerExtraH28K18L0P8665897FinalPacket.json": "ea51e3aef3a821a9f767d2670d64363b25df5ff8af4958f47ac9c5658d330108",
+    "EulerExtraH28K18L0P8665897LastPacket.json": "df537c221f683adfcb4b7289cde1acbf61589224264a7c63801b4661ea34904a",
+    "EulerExtraH28K18L0P8665897PartialPacket.json": "05bc6ca4dc32cefb19df3c26e648db600254b38e4e5977cdde95012a6a636c33",
+    "EulerExtraH28K22L0P0Packet.json": "b36b6c69c44f8cb09ca61dd6136761bdd2d461dcaf1db901470d66ced91cd4fd",
+    "EulerExtraH28K28L0P226214462173211125383491Packet.json": "b445e4a4bb38f0a0c79f5aac50b372c63eb1c9b843ec6cbdf45ec9d71934d271",
+    "EulerExtraH28K2L0P61971197179Packet.json": "26efecba7194780545c15e77d5dddcc545cbccea6db82727379a8b597c7df269",
+    "EulerExtraH28K40L0P0Packet.json": "22cbc9a9e473aa9c7bfe6890d94bce81ebd0020e6ccccce3e01f6780fb3ff595",
+    "EulerExtraH28K4L6P61586003060665464734207Packet.json": "053184db47c17ef43f74badc42713c8f79a60870a8bdead82d4264e535ee831b",
+    "EulerExtraH28K6L0P23826177541587097412153696419Packet.json": "836657cec37d97100bc7e8c823ebf70cc025ce6b9f1d3a923c75e2f76603358d"
+  },
+  "first_closed": false,
+  "key_closed": false,
+  "shards_claimed": 0
+}

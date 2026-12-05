@@ -1,0 +1,42 @@
+[
+  {
+    "mode": "p-1",
+    "arguments": [
+      "-pm1",
+      "-go",
+      "7",
+      "-x0",
+      "3",
+      "7000000",
+      "22000000000"
+    ],
+    "timeout": 100,
+    "status": 0,
+    "wall_seconds": 3.169,
+    "pieces": [],
+    "prime_hints": [],
+    "stage1_prints": 1,
+    "stage2_prints": 1,
+    "output_tail": "GMP-ECM 7.0.6 [configured with GMP 6.3.0, --enable-asm-redc] [P-1]\nTuned for x86_64/params.h\nRunning on DivineGift\nInput number is 24388503114710787139035604757213980934416706206461593670135371398251853890436654343686757134657664001559056924681260154429385996011660848756707450773931010781639348413220602167439253670964269 (191 digits)\nUsing mpz_mod\nUsing lmax = 131072 with NTT which takes about 36MB of memory\nUsing B1=7000000, B2=22372522876, polynomial x^1, x0=3\nP = 165165, l = 131072, s_1 = 63360, k = s_2 = 1, m_1 = 18\nProbability of finding a factor of n digits (assuming one exists):\n20\t25\t30\t35\t40\t45\t50\t55\t60\t65\n0.3\t0.095\t0.022\t0.0042\t0.00067\t9.1e-05\t1.1e-05\t1.1e-06\t1.1e-07\t9.5e-09\nStep 1 took 1985ms\nComputing F from factored S_1 took 344ms\nComputing h took 65ms\nComputing DCT-I of h took 62ms\nMulti-point evaluation 1 of 1:\nComputing g_i took 182ms\nComputing g*h took 200ms\nComputing gcd of coefficients and N took 91ms\nStep 2 took 1012ms\nPeak memory usage: 91MB\n",
+    "stderr": ""
+  },
+  {
+    "mode": "p+1",
+    "arguments": [
+      "-pp1",
+      "-x0",
+      "17",
+      "7000000",
+      "22000000000"
+    ],
+    "timeout": 100,
+    "status": 0,
+    "wall_seconds": 5.274,
+    "pieces": [],
+    "prime_hints": [],
+    "stage1_prints": 1,
+    "stage2_prints": 1,
+    "output_tail": "GMP-ECM 7.0.6 [configured with GMP 6.3.0, --enable-asm-redc] [P+1]\nTuned for x86_64/params.h\nRunning on DivineGift\nInput number is 24388503114710787139035604757213980934416706206461593670135371398251853890436654343686757134657664001559056924681260154429385996011660848756707450773931010781639348413220602167439253670964269 (191 digits)\nUsing lmax = 131072 with one pass NTT which takes about 72MB of memory\nUsing B1=7000000, B2=22372522876, polynomial x^1, x0=17\nP = 165165, l = 131072, s_1 = 63360, k = s_2 = 1, m_1 = 18\nProbability of finding a factor of n digits (assuming one exists):\n20\t25\t30\t35\t40\t45\t50\t55\t60\t65\n0.31\t0.096\t0.023\t0.0043\t0.00068\t9.2e-05\t1.1e-05\t1.1e-06\t1.1e-07\t9.6e-09\nUsing MODMULN [mulredc:1, sqrredc:1]\nStep 1 took 3962ms\nComputing F from factored S_1 took 259ms\nComputing h_x and h_y took 94ms\nComputing DCT-I of h_x took 86ms\nComputing DCT-I of h_y took 86ms\nMulti-point evaluation 1 of 1:\nComputing g_x and g_y took 360ms\nComputing forward NTT of g_x took 51ms\nComputing forward NTT of g_y took 51ms\nAdding and computing inverse NTT of sum took 54ms\nComputing gcd of coefficients and N took 38ms\nStep 2 took 1115ms\nPeak memory usage: 122MB\n",
+    "stderr": ""
+  }
+]

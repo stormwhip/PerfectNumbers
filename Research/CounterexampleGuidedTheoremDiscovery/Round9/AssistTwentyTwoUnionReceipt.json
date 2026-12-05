@@ -1,0 +1,53 @@
+{
+  "key": [
+    7,
+    24
+  ],
+  "bound_exponent": 2400,
+  "forbidden": [
+    19
+  ],
+  "first": 22,
+  "whole_first": true,
+  "open_paths": [],
+  "key_claimed": false,
+  "shards_claimed": 0,
+  "sources": [
+    {
+      "path": "Round3/SevenF22.json",
+      "sha256": "386cb3a3d2a81b2416c556911af4308873edcef409ae1e03770a9f79729d6b30",
+      "strict_leaves": 1
+    },
+    {
+      "path": "Round4/MidSevenNestedPacket.json",
+      "sha256": "fe4b40686fbd68d2397e115332ad7cb8112bbbd21208f54f5150447c994d602c",
+      "strict_leaves": 12
+    },
+    {
+      "path": "Round5/F22Packet.json",
+      "sha256": "fb2eca6d3c636506536d2117700710b378134e7ae51f21f28b9f8e3e86bd4579",
+      "strict_leaves": 2
+    },
+    {
+      "path": "Round6/F22OtherPacket.json",
+      "sha256": "a0a2c6ad3994495dce086a99cc89e32ac090b2e689aef5dc26978a42bf8e7192",
+      "strict_leaves": 1
+    },
+    {
+      "path": "Round6/F22OtherSplitPacket.json",
+      "sha256": "cb5d1d717f74524f630964e9bf018e8c92922f99e50d05978f102fc1c6271a27",
+      "strict_leaves": 11
+    },
+    {
+      "path": "Round9/AssistTwentyTwoPacket.json",
+      "sha256": "934504960157ff21be5f1e2c195570bb49f5550306616bfc77ab9ca0252fff5e",
+      "strict_leaves": 10
+    },
+    {
+      "path": "Round9/AssistTwentyTwoSupplementPacket.json",
+      "sha256": "b5f5f72f34a13c0473d7d1ebe18cd89b6b1f58aafed809c03a19373158e29459",
+      "strict_leaves": 12
+    }
+  ],
+  "seconds": 206.755
+}

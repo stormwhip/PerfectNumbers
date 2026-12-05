@@ -1,0 +1,14 @@
+# Assisted f18:g6 same-axis screen and focused continuation
+
+The [exact arithmetic baseline](EighteenSix.md) gives 22 closed third heights under forced `129641` (100 compatible heights, tail 299). A five-second **soft** witness-growth budget per unresolved height screened all 78, split across tags A–D, and produced 44 independently verified forests. This gave 66/100 with the original arithmetic; the [replayed initial receipt](EighteenSixInitialReceipt.json) now gives 67/100 with the later `h=1` cut. This round keeps the same third axis throughout.
+
+[Screen driver](EighteenSixScreen.py) uses only the cold-authenticated generic 3/5 absence for its forest masks. [Witness ECM](EighteenSixWitness.py) factors exact cyclotomic gcds of the residuals in a forest's actual minimizing witness; new factors are hints only until the final forest is independently cold-replayed. Passes E–F add eight direct strict forests. Focused passes G/I/J/Final100 and fourth refinements add further strict proofs. At `h=10`, a seven-child fourth split becomes strict after three cycles of targeted blocking-residue feedback; at `h=12`, a fourteen-child fourth split uses ten strict forests and four exact abundancy contradictions; at `h=40`, the last fourth forest reaches 2404.
+
+Exact fourth compulsory ECM found new factors and gave a two-child split at `h=28` (strict floors 2438/2665), and a prime with an empty compatible fourth domain at `h=70` (bare tail 4). A separate exact argument closes `h=1`: the fixed Euler row forces `3,17,31,41` in addition to `43,71,2551,2801`; ordinary `v3=2,4` respectively force `13,11`, and `v3≥6` is overabundant already at the minimum. All cases are checked by [extended arithmetic replay](EighteenSixReturn.py), using exact cross products, with [receipt](EighteenSixReturnExtendedReceipt.json).
+
+The [bounded packet](EighteenSixBoundedPacket.json) and [cold receipt](EighteenSixBoundedReceipt.json) verify **92/100 whole third heights**. There are 31 exact residual paths under `{2,6,22,30,36,46,60,72}`; of these, `{2,46,60,72}` are unsplit, `h6` has 14 open fourth heights, `h22` has 1, `h30` has 8, and `h36` has 4. The [standard packet packer](EighteenSixPack.py) independently certifies each used prime and [combined replay](EighteenSixReplay.py) rederives all arithmetic and validates each forest's equal exact bounds. Whole-third coverage is the complement of distinct first entries of `remaining_under_g6`, not the number of strict forest leaves (158, some at fourth depth). Only partial second coverage is claimed. A bounded [factor probe](EighteenSixDeepMand.json) after packing identified a new 11-height fifth pivot for `h22/k2`; that proposed refinement is not included in coverage.
+
+```powershell
+$d='Research/CounterexampleGuidedTheoremDiscovery/Round10'
+python -I -S -B "$d/EighteenSixReplay.py" "$d/EighteenSixBoundedPacket.json"
+```

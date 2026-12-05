@@ -1,0 +1,21 @@
+{
+  "anchor_sha256": "85374bb591db68d1fc8df13a217198a3f208a878a07a03dfa065da7a8451562f",
+  "arguments": [
+    "--nodes",
+    "19",
+    "--seconds",
+    "6",
+    "--passes",
+    "1",
+    "--max-depth",
+    "3"
+  ],
+  "commit": "714b4cc712bc030ec7612a9b890b1ae2b31b2f84",
+  "policy": "cold inherited union only; no caller-supplied hints or proofs",
+  "source_sha256": {
+    "Research/CounterexampleGuidedTheoremDiscovery/Round7/AutoAbsence.py": "6b910bf16dad6446e64c069590ac9a9a7dbcaf05c6ffdb3a05f45518fb2d88e2",
+    "Research/CounterexampleGuidedTheoremDiscovery/Round7/AutoAnchor.py": "b1f7409ef41a52b478daded44f7c66dff4504d4f9cbb6994bf0f610f19390d63",
+    "Research/CounterexampleGuidedTheoremDiscovery/Round7/AutoRun.py": "e34d07c3c5312cb2b68ef358ad4b2463a87963d9d7994e63f438c0030a8a9659",
+    "Research/CounterexampleGuidedTheoremDiscovery/Round7/AutoSearch.py": "508c3226ffac74e814ff7e5f988c9cad55b80fcbd964ea1e32e01073f8a000a8"
+  }
+}

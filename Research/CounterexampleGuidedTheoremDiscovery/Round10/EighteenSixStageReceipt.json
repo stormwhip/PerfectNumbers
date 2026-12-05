@@ -1,0 +1,134 @@
+{
+  "bits": 633,
+  "residual": 24388503114710787139035604757213980934416706206461593670135371398251853890436654343686757134657664001559056924681260154429385996011660848756707450773931010781639348413220602167439253670964269,
+  "attempts": [
+    {
+      "mode": "ecm",
+      "arguments": [
+        "-sigma",
+        "0:9127353",
+        "-c",
+        "56",
+        "-one",
+        "550000",
+        "6500000000"
+      ],
+      "timeout": 100,
+      "status": 124,
+      "wall_seconds": 100.149,
+      "pieces": [],
+      "prime_hints": [],
+      "stage1_prints": 19,
+      "stage2_prints": 18,
+      "output_tail": "ailed to open, using prac\nStep 1 took 1888ms\nUsing 23 small primes for NTT\nEstimated memory usage: 98.24MB\nInitializing tables of differences for F took 11ms\nComputing roots of F took 324ms\nBuilding F from its roots took 424ms\nComputing 1/F took 163ms\nInitializing table of differences for G took 9ms\nComputing roots of G took 245ms\nBuilding G from its roots took 509ms\nComputing roots of G took 280ms\nBuilding G from its roots took 536ms\nComputing G * H took 75ms\nReducing  G * H mod F took 114ms\nComputing roots of G took 269ms\nBuilding G from its roots took 450ms\nComputing G * H took 90ms\nReducing  G * H mod F took 137ms\nComputing polyeval(F,G) took 688ms\nComputing product of all F(g_i) took 5ms\nStep 2 took 4368ms\nExpected time to find a factor of n digits:\n35\t40\t45\t50\t55\t60\t65\t70\t75\t80\n1.74h\t18.72h\t10.09d\t153.23d\t7.33y\t146.52y\t3048y\t2e+06y\t3e+11y\t3e+16y\nRun 19 out of 56:\nUsing MODMULN [mulredc:1, sqrredc:1]\nUsing B1=550000, B2=6500000000, polynomial Dickson(6), sigma=0:9127353\ndF=16384, k=3, d=158340, d2=11, i0=-7\nExpected number of curves to find a factor of n digits (assuming one exists):\n35\t40\t45\t50\t55\t60\t65\t70\t75\t80\n1004\t10771\t139330\t2116178\t3.7e+07\t7.4e+08\t1.5e+10\t9.4e+12\t1.3e+18\t1.7e+23\nLchain_codes.dat file failed to open, using prac\nStep 1 took 1949ms\nUsing 23 small primes for NTT\nEstimated memory usage: 98.24MB\nInitializing tables of differences for F took 11ms\nComputing roots of F took 271ms\nBuilding F from its roots took 630ms\nComputing 1/F took 162ms\nInitializing table of differences for G took 6ms\nComputing roots of G took 216ms\nBuilding G from its roots took 498ms\nComputing roots of G took 218ms\nBuilding G from its roots took 489ms\nComputing G * H took 116ms\nReducing  G * H mod F took 98ms\nComputing roots of G took 239ms\nBuilding G from its roots took 415ms\n",
+      "stderr": ""
+    },
+    {
+      "mode": "ecm",
+      "arguments": [
+        "-sigma",
+        "1:23051973",
+        "-c",
+        "56",
+        "-one",
+        "550000",
+        "6500000000"
+      ],
+      "timeout": 100,
+      "status": 124,
+      "wall_seconds": 100.105,
+      "pieces": [],
+      "prime_hints": [],
+      "stage1_prints": 20,
+      "stage2_prints": 19,
+      "output_tail": "(6), sigma=1:23051973\ndF=16384, k=3, d=158340, d2=11, i0=-7\nExpected number of curves to find a factor of n digits (assuming one exists):\n35\t40\t45\t50\t55\t60\t65\t70\t75\t80\n1194\t13008\t170490\t2618612\t4.6e+07\t9.3e+08\t2e+10\t2.3e+13\t3.3e+18\t4.2e+23\nStep 1 took 1503ms\nUsing 23 small primes for NTT\nEstimated memory usage: 98.24MB\nInitializing tables of differences for F took 11ms\nComputing roots of F took 307ms\nBuilding F from its roots took 487ms\nComputing 1/F took 229ms\nInitializing table of differences for G took 8ms\nComputing roots of G took 243ms\nBuilding G from its roots took 570ms\nComputing roots of G took 179ms\nBuilding G from its roots took 445ms\nComputing G * H took 117ms\nReducing  G * H mod F took 126ms\nComputing roots of G took 273ms\nBuilding G from its roots took 563ms\nComputing G * H took 104ms\nReducing  G * H mod F took 90ms\nComputing polyeval(F,G) took 751ms\nComputing product of all F(g_i) took 7ms\nStep 2 took 4550ms\nExpected time to find a factor of n digits:\n35\t40\t45\t50\t55\t60\t65\t70\t75\t80\n2.01h\t21.87h\t11.94d\t183.45d\t8.90y\t178.70y\t3798y\t4e+06y\t6e+11y\t8e+16y\nRun 20 out of 56:\nUsing MODMULN [mulredc:1, sqrredc:1]\nUsing B1=550000, B2=6500000000, polynomial Dickson(6), sigma=1:23051973\ndF=16384, k=3, d=158340, d2=11, i0=-7\nExpected number of curves to find a factor of n digits (assuming one exists):\n35\t40\t45\t50\t55\t60\t65\t70\t75\t80\n1194\t13008\t170490\t2618612\t4.6e+07\t9.3e+08\t2e+10\t2.3e+13\t3.3e+18\t4.2e+23\nStep 1 took 1655ms\nUsing 23 small primes for NTT\nEstimated memory usage: 98.24MB\nInitializing tables of differences for F took 10ms\nComputing roots of F took 306ms\nBuilding F from its roots took 538ms\nComputing 1/F took 155ms\nInitializing table of differences for G took 5ms\nComputing roots of G took 246ms\nBuilding G from its roots took 426ms\nComputing roots of G took 273ms\n",
+      "stderr": ""
+    },
+    {
+      "mode": "ecm",
+      "arguments": [
+        "-sigma",
+        "2:523195067",
+        "-c",
+        "56",
+        "-one",
+        "550000",
+        "6500000000"
+      ],
+      "timeout": 100,
+      "status": 124,
+      "wall_seconds": 100.111,
+      "pieces": [],
+      "prime_hints": [],
+      "stage1_prints": 19,
+      "stage2_prints": 19,
+      "output_tail": "ing  G * H mod F took 121ms\nComputing polyeval(F,G) took 947ms\nComputing product of all F(g_i) took 7ms\nStep 2 took 4879ms\nExpected time to find a factor of n digits:\n35\t40\t45\t50\t55\t60\t65\t70\t75\t80\n1.87h\t20.05h\t10.81d\t164.13d\t7.85y\t156.94y\t3265y\t2e+06y\t3e+11y\t4e+16y\nRun 19 out of 56:\nUsing MODMULN [mulredc:1, sqrredc:1]\nUsing B1=550000, B2=6500000000, polynomial Dickson(6), sigma=2:523195067\ndF=16384, k=3, d=158340, d2=11, i0=-7\nExpected number of curves to find a factor of n digits (assuming one exists):\n35\t40\t45\t50\t55\t60\t65\t70\t75\t80\n1004\t10771\t139330\t2116178\t3.7e+07\t7.4e+08\t1.5e+10\t9.4e+12\t1.3e+18\t1.7e+23\nStep 1 took 1918ms\nUsing 23 small primes for NTT\nEstimated memory usage: 98.24MB\nInitializing tables of differences for F took 6ms\nComputing roots of F took 198ms\nBuilding F from its roots took 575ms\nComputing 1/F took 236ms\nInitializing table of differences for G took 8ms\nComputing roots of G took 258ms\nBuilding G from its roots took 551ms\nComputing roots of G took 241ms\nBuilding G from its roots took 561ms\nComputing G * H took 77ms\nReducing  G * H mod F took 135ms\nComputing roots of G took 267ms\nBuilding G from its roots took 508ms\nComputing G * H took 116ms\nReducing  G * H mod F took 122ms\nComputing polyeval(F,G) took 957ms\nComputing product of all F(g_i) took 6ms\nStep 2 took 4849ms\nExpected time to find a factor of n digits:\n35\t40\t45\t50\t55\t60\t65\t70\t75\t80\n1.89h\t20.25h\t10.91d\t165.74d\t7.92y\t158.48y\t3297y\t2e+06y\t3e+11y\t4e+16y\nRun 20 out of 56:\nUsing MODMULN [mulredc:1, sqrredc:1]\nUsing B1=550000, B2=6500000000, polynomial Dickson(6), sigma=2:523195067\ndF=16384, k=3, d=158340, d2=11, i0=-7\nExpected number of curves to find a factor of n digits (assuming one exists):\n35\t40\t45\t50\t55\t60\t65\t70\t75\t80\n1004\t10771\t139330\t2116178\t3.7e+07\t7.4e+08\t1.5e+10\t9.4e+12\t1.3e+18\t1.7e+23\n",
+      "stderr": ""
+    },
+    {
+      "mode": "ecm",
+      "arguments": [
+        "-sigma",
+        "3:5901521",
+        "-c",
+        "56",
+        "-one",
+        "550000",
+        "6500000000"
+      ],
+      "timeout": 100,
+      "status": 124,
+      "wall_seconds": 100.125,
+      "pieces": [],
+      "prime_hints": [],
+      "stage1_prints": 20,
+      "stage2_prints": 19,
+      "output_tail": "sts):\n35\t40\t45\t50\t55\t60\t65\t70\t75\t80\n1247\t13636\t179300\t2761379\t4.9e+07\t9.9e+08\t2.1e+10\t2.9e+13\t4.1e+18\t5.3e+23\nStep 1 took 1545ms\nUsing 23 small primes for NTT\nEstimated memory usage: 98.24MB\nInitializing tables of differences for F took 11ms\nComputing roots of F took 294ms\nBuilding F from its roots took 564ms\nComputing 1/F took 250ms\nInitializing table of differences for G took 9ms\nComputing roots of G took 172ms\nBuilding G from its roots took 492ms\nComputing roots of G took 271ms\nBuilding G from its roots took 600ms\nComputing G * H took 130ms\nReducing  G * H mod F took 138ms\nComputing roots of G took 253ms\nBuilding G from its roots took 531ms\nComputing G * H took 124ms\nReducing  G * H mod F took 129ms\nComputing polyeval(F,G) took 922ms\nComputing product of all F(g_i) took 5ms\nStep 2 took 4927ms\nExpected time to find a factor of n digits:\n35\t40\t45\t50\t55\t60\t65\t70\t75\t80\n2.24h\t1.02d\t13.43d\t206.85d\t10.06y\t202.45y\t4330y\t6e+06y\t8e+11y\t1e+17y\nRun 20 out of 56:\nUsing MODMULN [mulredc:1, sqrredc:1]\nUsing B1=550000, B2=6500000000, polynomial Dickson(6), sigma=3:5901521\ndF=16384, k=3, d=158340, d2=11, i0=-7\nExpected number of curves to find a factor of n digits (assuming one exists):\n35\t40\t45\t50\t55\t60\t65\t70\t75\t80\n1247\t13636\t179300\t2761379\t4.9e+07\t9.9e+08\t2.1e+10\t2.9e+13\t4.1e+18\t5.3e+23\nStep 1 took 1554ms\nUsing 23 small primes for NTT\nEstimated memory usage: 98.24MB\nInitializing tables of differences for F took 6ms\nComputing roots of F took 302ms\nBuilding F from its roots took 605ms\nComputing 1/F took 251ms\nInitializing table of differences for G took 6ms\nComputing roots of G took 289ms\nBuilding G from its roots took 566ms\nComputing roots of G took 270ms\nBuilding G from its roots took 566ms\nComputing G * H took 113ms\nReducing  G * H mod F took 125ms\nComputing roots of G took 221ms\n",
+      "stderr": ""
+    },
+    {
+      "mode": "p-1",
+      "arguments": [
+        "-pm1",
+        "-go",
+        "7",
+        "-x0",
+        "3",
+        "-c",
+        "2",
+        "7000000",
+        "22000000000"
+      ],
+      "timeout": 100,
+      "status": 1,
+      "wall_seconds": 0.265,
+      "pieces": [],
+      "prime_hints": [],
+      "stage1_prints": 0,
+      "stage2_prints": 0,
+      "output_tail": "GMP-ECM 7.0.6 [configured with GMP 6.3.0, --enable-asm-redc] [P-1]\nTuned for x86_64/params.h\nRunning on DivineGift\n",
+      "stderr": "Error, option -c is incompatible with -x0\n"
+    },
+    {
+      "mode": "p+1",
+      "arguments": [
+        "-pp1",
+        "-x0",
+        "17",
+        "-c",
+        "3",
+        "7000000",
+        "22000000000"
+      ],
+      "timeout": 100,
+      "status": 1,
+      "wall_seconds": 0.258,
+      "pieces": [],
+      "prime_hints": [],
+      "stage1_prints": 0,
+      "stage2_prints": 0,
+      "output_tail": "GMP-ECM 7.0.6 [configured with GMP 6.3.0, --enable-asm-redc] [P+1]\nTuned for x86_64/params.h\nRunning on DivineGift\n",
+      "stderr": "Error, option -c is incompatible with -x0\n"
+    }
+  ]
+}
