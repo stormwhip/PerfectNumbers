@@ -1,0 +1,17 @@
+"""Certified additional providers for the original square low subbranches."""
+from pathlib import Path
+import sys,json
+sys.path.insert(0,str(Path(__file__).resolve().parent));import R6Depth as D
+F=D.F;J=D.J;A=198914100787;B=500871690499603;C=2191089471447869423203;S=99516432352379479097060522310981849744348372401622003667;U=3063628387867486925671829227;V=69690640271029861044104173
+BOOK={S:(10143531597765362973191877450660690343,),10143531597765362973191877450660690343:(1878158400974480931699918761947,),1878158400974480931699918761947:(10729529403427591,),C:(365181578574644903867,),365181578574644903867:(997681,321015661),U:(33292961675647260163,),33292961675647260163:(8367721591,),V:(14833199,1043788430981)}
+EX=(S,U,V,C,2191089471447869423203,4339,6379,8537,1613,158731,695111,3212710563341,1685827614571,14315934076978921,101722769)
+
+def setup():
+ F.BOOK2.update({**BOOK,**D.BOOK});F.H2=tuple(sorted(set((*F.H2,*EX,*D.EX))));return F.init()
+
+def start(path):
+ r,s,ax=setup();r[F.P]=2;s=s+[F.P,2];q=J
+ for h in path:
+  ax=F.exact_split(r,q,F.E.split(r,q));assert h in ax['spectrum'];r[q]=h;s=s+[q,h];q={(J,2):A,(J,8):U,(A,2):B,(A,4):14315934076978921,(A,6):S,(B,2):C}[q,h]
+ return F.walk(r,s,q)
+if __name__=='__main__':print(json.dumps(start(tuple(map(int,sys.argv[1:])))))
