@@ -8,6 +8,13 @@
 
 [联合双目标回流](JointLow.md)在 36 个低首残项上比单目标最大值略强，但没有新关一个二级高度。小底固定后的 1103 个新三级排除是局部算术证据，不能计入整首。
 
+[f22 补证](F22.md)关闭三层 `h=18` 与 `h=4` 下唯一剩余的 `k=2`；与两轮旧包拼接，剩 `g=1:h∈{2,6,10,12}` 四条路径。
+
 ```powershell
 python -I -S -B Research/CounterexampleGuidedTheoremDiscovery/Round5/ReturnThirtySix.py
+$d = 'Research/CounterexampleGuidedTheoremDiscovery'
+$extra = @('F46Upper','F46Lower','F22Packet','FocusedF18','FocusedF30','NestedF18','NestedF30') | ForEach-Object { "$d/Round5/$_.json" }
+python -I -S -B "$d/Round4/JoinSeven.py" --with-key --round4 --high-returns @extra
 ```
+
+下一步先分离 `f22` 的四个弱叶、`f30` 的八个剩余二级高度，以及 `f18:g=4` 的两个三级高度；这些范围均有可重复起点。对 `f2/f4`，联合输入的低下界说明仅增加 Hensel 搜索预算不足，优先把两接收者的圆分输出成本与强制小素底约束结合，独立验证共享源不被双计。
