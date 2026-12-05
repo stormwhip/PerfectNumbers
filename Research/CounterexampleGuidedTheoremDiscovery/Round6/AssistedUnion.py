@@ -28,6 +28,11 @@ def replay():
     if low['key'] != [7,24] or low['first'] != 4 or low['new_complete'] != [4] or low['open_paths']:
         raise ValueError('the dedicated full f4 replay did not close its scope')
     results.append(arithmetic_receipt(4,low['pivot'],low['old'],low['bare_tail'],low['closed'],low['open'],'LowFour-full:4'))
+    low2=invoke(HERE/'LowTwo.py',HERE/'LowTwoPacket.json')
+    if low2['key'] != [7,24] or low2['first'] != 2:
+        raise ValueError('wrong f2 replay scope')
+    results.append(arithmetic_receipt(2,low2['pivot'],low2['original_domain'],low2['bare_tail'],
+                    sorted(low2['inherited_closed']+low2['new_closed']),low2['remaining'],'LowTwo:2'))
     fibres=coverage(results)
     if not fibres.keys() <= set(historical['remaining']):
         raise ValueError('overlap with historical whole-fibre baseline')
