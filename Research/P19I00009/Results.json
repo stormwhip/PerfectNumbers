@@ -98,6 +98,10 @@
     ],
     [
       12,
+      28
+    ],
+    [
+      12,
       32
     ],
     [
@@ -201,6 +205,7 @@
     "12,12": "Continuation/B/Close12.py",
     "12,22": "Continuation/CloseTwentyTwo.py",
     "12,24": "Continuation/B/Close24.py",
+    "12,28": "Continuation/CloseTwentyEight.py",
     "12,32": "Continuation/B/Close32.py",
     "12,34": "Continuation/FinishPairs.py",
     "12,36": "Continuation/B/Close36.py",
