@@ -8,7 +8,7 @@ from Verify import command, subtract
 
 HERE = Path(__file__).resolve().parent
 PROOF = 'Continuation/F/FactorAxes.py'
-CASES = ('h26_six', 'h26_eight', 'h26_eighteen', 'h28', 'h28_square')
+CASES = ('h26_six', 'h26_eight', 'h26_eighteen', 'h28', 'h28_square', 'h28_double_square')
 
 
 def replay(workers):
@@ -24,7 +24,7 @@ def bind(parent, receipt, scope):
     split = receipt['split']
     closed = receipt['excluded']
     remaining = sorted(subtract(set(split['spectrum']), closed))
-    assert remaining == receipt['remaining'] and remaining
+    assert remaining == receipt['remaining']
     assert split['first_unaffordable'] > max(split['spectrum'])
     assert [leaf['scope'] for leaf in receipt['leaves']] == [scope + [split['owner'], e] for e in closed]
     assert all(leaf['closed'] for leaf in receipt['leaves'])
@@ -49,5 +49,13 @@ def apply(results, frontier, receipts):
     bind(first, receipts['h28'], scope)
     second = first['owner=2']
     assert 2 in second['open']
-    bind(second, receipts['h28_square'], scope + [int(second['owner']), 2])
+    square_scope = scope + [int(second['owner']), 2]
+    bind(second, receipts['h28_square'], square_scope)
+    square = second['owner=2']
+    assert square['open'] == [2] and not receipts['h28_double_square']['remaining']
+    bind(square, receipts['h28_double_square'], square_scope + [int(square['owner']), 2])
+    square['open'] = []
+    square['closed'] = sorted(square['closed'] + [2])
+    second['open'] = sorted(subtract(set(second['open']), [2]))
+    second['closed'] = sorted(second['closed'] + [2])
     return results, frontier

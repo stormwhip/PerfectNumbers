@@ -25,7 +25,11 @@ H28_OWNER = 384532947544139825108716627
 H28_PRIME = 9155546370098567264493253
 H28_SQUARE_OWNER = 5633312291702496136414396731331761398948833
 H28_SQUARE_PRIME = 2544864990549007079741
+H28_LAST_OWNER = 20487221707861051015170103148614510328735142211714574548939345813884301
+H28_LAST_PRIME = 84176344987842383616822053325154078609795957
+H28_LAST_PRIME_CHILD = 20840169563080227327660937
 H28_FACTORS = (3, 19, 4482429826657, H28_OWNER)
+H28_SQUARE_FACTORS = (3, 31, 25261, 11173, H28_SQUARE_OWNER)
 PRIME_BOOK = {
     str(H26_SIX_OWNER): [(47382011, 1, 2), (29804209, 1, 2), (712171, 1, 2),
                          (739, 1, 2), (7, 1, 2), (5, 1, 2), (3, 2, 3)],
@@ -36,6 +40,9 @@ PRIME_BOOK = {
     str(H28_PRIME): [(2691310120985195081, 1, 2)],
     str(H28_SQUARE_OWNER): [(49450514482307, 1, 2), (H28_SQUARE_PRIME, 1, 2)],
     str(H28_SQUARE_PRIME): [(2511053893, 1, 2), (3050951, 1, 2)],
+    str(H28_LAST_OWNER): [(H28_LAST_PRIME, 1, 2)],
+    str(H28_LAST_PRIME): [(H28_LAST_PRIME_CHILD, 1, 2)],
+    str(H28_LAST_PRIME_CHILD): [(8998054861, 1, 2), (21743983, 1, 2)],
 }
 
 
@@ -103,13 +110,25 @@ def h28_square():
     assert R.C.sigma(H28Low.Q, 2) == prod(H28_FACTORS)
     rows[H28_OWNER] = 2
     scope = [12, 28, H28Low.P, 1, H28Low.Q, 2, H28_OWNER, 2]
-    return checked_axis(rows, scope, (*hints, *H28_FACTORS), (3, 31, 25261, 11173, H28_SQUARE_OWNER),
+    return checked_axis(rows, scope, (*hints, *H28_FACTORS), H28_SQUARE_FACTORS,
                         H28_SQUARE_OWNER, [2, 4, 6, 8, 10], [4, 6, 8, 10])
+
+
+def h28_double_square():
+    rows, _, hints, _, remaining = H28Low.build(1)
+    assert 2 in remaining
+    assert R.C.sigma(H28Low.Q, 2) == prod(H28_FACTORS)
+    assert R.C.sigma(H28_OWNER, 2) == prod(H28_SQUARE_FACTORS)
+    rows.update({H28Low.Q: 2, H28_OWNER: 2, H28_SQUARE_OWNER: 2})
+    scope = [12, 28, H28Low.P, 1, H28Low.Q, 2, H28_OWNER, 2, H28_SQUARE_OWNER, 2]
+    return checked_axis(rows, scope, (*hints, *H28_FACTORS, *H28_SQUARE_FACTORS),
+                        (3, 13, 71263, 557334439, H28_LAST_OWNER), H28_LAST_OWNER,
+                        [2, 4, 6], [2, 4, 6])
 
 
 if __name__ == '__main__':
     assert __debug__
     checks = {'h26_six': h26_six, 'h26_eight': h26_eight, 'h26_eighteen': h26_eighteen,
-              'h28': h28, 'h28_square': h28_square}
+              'h28': h28, 'h28_square': h28_square, 'h28_double_square': h28_double_square}
     assert len(sys.argv) == 2 and sys.argv[1] in checks
     print(json.dumps(checks[sys.argv[1]](), sort_keys=True), flush=True)
