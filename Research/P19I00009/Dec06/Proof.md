@@ -1,5 +1,7 @@
 # `(19,30)` at `N ≤ 10^2400`: December 6 continuation
 
+This page describes the frozen 127-root checkpoint. The successor [whole-key proof](Closure.md) exhausts those roots and supplies the successor ledger.
+
 The scope is the canonical key `(19,30)` in the divisor shard `P19_I00009`. The exclusive input is an odd perfect number `N` with `v19(N)=30` and `N≤10^2400`. An even perfect number cannot have that exponent of 19. This is a partial research packet, not a declaration that the key or shard is closed. The normative ledger is unchanged.
 
 ## Baseline and checks

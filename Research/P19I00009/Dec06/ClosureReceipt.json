@@ -1,0 +1,111 @@
+{
+  "archival_replay": {
+    "status": "inherited_not_replayed_in_this_receipt"
+  },
+  "base": "c3e19378929d6a9ab5489eaa8a666b418d4dbfde",
+  "bound": "10^2400",
+  "cohorts": [
+    {
+      "cohort": "H6MainOneOther",
+      "initial": 67,
+      "remaining": []
+    },
+    {
+      "cohort": "H6MainOneFour",
+      "initial": 27,
+      "remaining": []
+    },
+    {
+      "cohort": "H6MainTwo",
+      "initial": 33,
+      "remaining": []
+    }
+  ],
+  "cohorts_detail": {
+    "H6MainOneFour": {
+      "file": "H6MainOneFour/Packet.json",
+      "remaining": 0,
+      "result_sha256": "999f740dba55ba7a3818cf443c35a04f002da6b3289faafd912a3065a71a514b",
+      "roots": 27,
+      "sha256": "6e6c164fa913171edead9a6ad0be6297dda448764f40d99a35add8caa335ed78",
+      "terminal_counts": {
+        "arithmetic_cuts": 4,
+        "empty_spectra": 0,
+        "strict_forest_cuts": 1034
+      }
+    },
+    "H6MainOneOther": {
+      "file": "H6MainOneOther/Packet.json",
+      "remaining": 0,
+      "result_sha256": "e94ec576e3b213343fc9c1a05811bbe05867bd597f5baaee3c32f411e7aea652",
+      "roots": 67,
+      "sha256": "157c3c1b006cd9403b7c7cfccd631aba74323bef243e6f087623dadb20c94205",
+      "terminal_counts": {
+        "arithmetic_cuts": 535,
+        "empty_spectra": 0,
+        "strict_forest_cuts": 1005
+      }
+    },
+    "H6MainTwo": {
+      "file": "H6MainTwo/Proof.json",
+      "remaining": 0,
+      "result_sha256": "8bfb2cbabc3b0c35482d6875f02efab9e922e774591ddbdad7d73ac01b9dad3a",
+      "roots": 33,
+      "sha256": "9899ea9774672d017825995154ef3b0c4a6716f3b1822b0dc4f39b44f8e57f67",
+      "terminal_counts": {
+        "abundance": 141,
+        "carrier_3": 4,
+        "forest": 1237,
+        "screen_3": 5
+      }
+    }
+  },
+  "complete": true,
+  "current_delta": {
+    "seconds": 1446.085,
+    "sha256": "38500604323826b736ac45af91ba3e56ea7e2d9de7b522086d290de80cebe7a5"
+  },
+  "frontier_sha256": "61e348299724e9e0dcae68c091a9567cff22358034843897ef20624ca5c14ad8",
+  "key": [
+    19,
+    30
+  ],
+  "ledger_after": {
+    "ClosedShards": 3043,
+    "DistinctKeys": 36,
+    "OpenShards": 29,
+    "ShardKeyEdges": 39,
+    "SingletonShards": 23,
+    "TotalShards": 3072
+  },
+  "prior_delta": {
+    "command": "python -I -S -B -X int_max_str_digits=0 Research/P19I00009/Continuation/ReplayLocalDelta.py",
+    "exit_code": 0,
+    "from": "b554392f5a849820cd2550aa994010d2b9e6fd72",
+    "remaining_cells": {
+      "12": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        30,
+        40,
+        42
+      ],
+      "18": [
+        1,
+        2,
+        4
+      ],
+      "2": [
+        6
+      ]
+    },
+    "stages_replayed": 17,
+    "wall_seconds": 2078.274
+  },
+  "remaining": [],
+  "schema": "P19I00009WholeKeyReceipt1",
+  "shard": "P19_I00009"
+}
