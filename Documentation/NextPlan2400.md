@@ -2,12 +2,10 @@
 
 ## 开放范围
 
-$(19,18)$ 的整个首赋值域已离线覆盖，`P19_I00006` 不再是续算任务。[完整证明](../Research/P19I00006/Closure.md) · [30 个开放分片、37 个不同键](../Research/P19I00006/OpenFrontier.json)。对不同规范根需重证禁素条件和 Euler 窗口，不可直接外推。
+$(19,30)$ 已完整排除，分片 `P19_I00009` 已闭合。[完整证明与离线复验](../Research/P19I00009/Dec06/Closure.md) · [当前开放账本](../Research/P19I00009/OpenFrontier.json)。现余 29 个开放分片、36 个不同键。先前已闭合的 $(19,18)$ 见[完整证明](../Research/P19I00006/Closure.md)。
 
-## 两个开放分片的续证
+## $(31,268)$ 续证
 
-- $(19,30)$ 尚余 12 个第二格：$f=2,12,18$ 分别余 1、8、3 格。$f=2$ 的唯一余格 $h=6$ 尚有 3 个原始三元组；$(12,28)$ 已不在余集中。
-- 核对时应区分[规范余集](../Research/P19I00009/LocalFrontier.json)与后续[局部检查点](../Research/P19I00009/Handoff.md)。局部增量尚未全部并入统一账本，不作为整键排除依据。
 - $(31,268)$ 只余外位的一次 Euler 分支。以 $10^{149}<q<10^{518}$ 和 19,370 个双正、230 个单轴或原点坐标为续算输入。普通供给者仍可能位于内块。
 - [精确余域与复验入口](../Research/Dec04Frontier2400/PairedSnapshot.md)。
 
@@ -17,7 +15,7 @@ $(19,18)$ 的整个首赋值域已离线覆盖，`P19_I00006` 不再是续算任
 
 ## $(11,6)$ 已完成
 
-$(11,6)$ 的证明修补与候选纤维复验均已完成。[修订证明](../StudyDec02/Key11x6/Repair.md) · [复验回执](../StudyDec02/Key11x6/RepairReplay.json)。`P11_I00002` 已闭合。当前开放范围见[研究账本](../StudyDec02/Key11x6/OpenFrontier.json)。以下涉及此键的研究任务为历史计划。
+$(11,6)$ 的证明修补与候选纤维复验均已完成。[修订证明](../StudyDec02/Key11x6/Repair.md) · [复验回执](../StudyDec02/Key11x6/RepairReplay.json)。`P11_I00002` 已闭合。[闭合时的研究账本](../StudyDec02/Key11x6/OpenFrontier.json)保留了当时的开放范围。
 
 ## 2026-12-03/04 研究续算
 
@@ -86,7 +84,7 @@ PR #23 的五项 CI 重放已通过，包括 $(11,48)$、账本与结构检查�
 
 [各子域范围和复验边界](../Research/FlashOvernight2400/MergeReview.md)。
 
-## 冻结基线的优先级与方法
+## 历史冻结基线的优先级与方法
 
 |优先级|对象|下一项证明义务|
 |---:|---|---|
@@ -107,7 +105,7 @@ PR #23 的五项 CI 重放已通过，包括 $(11,48)$、账本与结构检查�
 ## 证明工程与最终验收
 
 1. 从完整 Git checkout 先运行 `python -I -S -B Research/Conserved2400/Verify.py --cold --independent`；再运行 `python -I -S -B Research/DualKeyBreakthrough2400/Verify.py --full`；随后按历史依赖运行 `Research/Root19x358/Check.py`、`Research/Root19x358/CheckProjection.py` 及历史入口的 `ledger negative`、`full19 full276` 组；保留历史提交原始字节。
-2. 完成剩余 43 个精确键，确认全部 35 个开放分片余集为空。
+2. 依照[当前开放账本](../Research/P19I00009/OpenFrontier.json)完成剩余 36 个精确键，逐片核对 29 个开放分片的余集。
 3. 从冻结输入独立复验八根互素类、全部历史基线与新增算术证明；测量固定机器上的 72 小时端到端基准。
 4. 依据[完整性审计](../Records/IntegrityAudit20261130.md)处理命名冲突，逐项核查证书、哈希及引用；保留已验收封包的原始字节。
 

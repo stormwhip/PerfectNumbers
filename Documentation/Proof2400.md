@@ -1,12 +1,14 @@
 # 奇完全数 $10^{2400}$ 项目总证明
 
-**开放键条件域。** [PR #34 的精确覆盖](../Research/Dec04Frontier2400/PairedSnapshot.md)排除了 $(19,30)$ 的整个首纤维 $f=1$，第二格余 53。对 $(31,268)$，在历史证书已将 Euler 指数限定为 $1$ 的剩余分支中，已排除所有内位 Euler。外位满足 $10^{149}<q<10^{518}$。两键仍在[正式开放账本](../StudyDec02/Key11x6/OpenFrontier.json)中。
+**完整排除 $(19,30)$。** 任一完全数 $N$ 若满足 $v_{19}(N)=30$，则 $N>10^{2400}$。最后 127 个互斥根按 $67+27+33$ 分组穷尽，逐组离线复验后余集为空。该键闭合分片 `P19_I00009`。[完整证明与复验](../Research/P19I00009/Dec06/Closure.md) · [当前开放账本](../Research/P19I00009/OpenFrontier.json)。
+
+**$(31,268)$ 开放条件域。** 在历史证书已将 Euler 指数限定为 $1$ 的剩余分支中，内位 Euler 已全部排除。外位满足 $10^{149}<q<10^{518}$。[PR #34 覆盖与复验](../Research/Dec04Frontier2400/PairedSnapshot.md)。
 
 **理论补充。** 参见[联合对偶界与奇赋值核](GeneralTheory2400.md)。由 McDaniel 与 Ochem–Zelinsky 的结果，假设反例 $N\le10^{2400}$ 至少含两个实际指数不小于 $4$ 的非 Euler 成分。理论条目还给出对任意偶指数成立的联合尺寸下界及其有限截断条件。
 
 **新条件证明（不关闭整键）。** [有限格证书](../Research/CHGN2400/Readme.md)给出 $(31,268):f=102$ 的两块与 $(13,618)$ 的一块的内位三阶回流上界；[独立双目标重放](../Research/Dec04Frontier2400/HighBlocks/BaselineAndLTE.md)另给出前一键内部普通行对 $31,3229$ 的真实联合赋值上界。[Euler 位置先导](../Research/CHGN2400/EulerPilot/Readme.md)区分内外位，[精确多目标原型](../Research/ExactPricing2400/Proof.md)给出三条开放首纤维的更强条件下界。[首纤维及研究总账](../Research/Dec04Frontier2400/Readme.md)按各自前提登记，不投影为整键或分片闭合。
 
-**PR #23 研究增量（全键验收待完成）。** 在规范根 11、$v_{11}(N)=48$ 下，研究证书覆盖 19 个首值；$(7,12)$ 新增四个格证书，$(31,268)$ 的 1/10 层已独立回放。[证明与假设](../Research/ClaudeOpus2400/Proof.md) · [验证入口](../Research/ClaudeOpus2400/Verify.py)。PR #23 已合并；研究前沿为 3037/3072 闭合、35 开放片、42 候选剩余键、29 单键片、45 关联。$(11,48)$ 的独立全键重放尚未结束；验收前正式已核键余数为 43。$(7,12)$、$(31,268)$ 与理论试验的分套复验已通过，分片账本独立重算通过。旧 CI 的唯一结构错误为工作流文件名，已改为 PascalCase，待新检查确认。
+**PR #23 研究增量（历史快照）。** 在规范根 11、$v_{11}(N)=48$ 下，研究证书覆盖 19 个首值；$(7,12)$ 新增四个格证书，$(31,268)$ 的 1/10 层已独立回放。[证明与假设](../Research/ClaudeOpus2400/Proof.md) · [验证入口](../Research/ClaudeOpus2400/Verify.py)。PR #23 已合并；研究前沿为 3037/3072 闭合、35 开放片、42 候选剩余键、29 单键片、45 关联。$(11,48)$ 的独立全键重放尚未结束；验收前正式已核键余数为 43。$(7,12)$、$(31,268)$ 与理论试验的分套复验已通过，分片账本独立重算通过。旧 CI 的唯一结构错误为工作流文件名，已改为 PascalCase，待新检查确认。
 
 **目标定理。** 对任一奇完全数 $N$，有 $N>10^{2400}$。当前证明状态为 `INCOMPLETE_FRONTIER`。以下汇总已证的子域、通用引理与可复验的证明证书。
 
@@ -20,7 +22,7 @@
 
 **$(31,268)$ 高次双正命题（本轮条件成果）。** 在 $\gcd(N,19\cdot7\cdot11)=1$、$31^{268}\parallel N$、$3229^{102}\parallel N$ 下，Euler 成分的 $\alpha\ge5$、$i,j>0$ 有序格由冻结 78 依次减至 **58**（退款层）→ **43**（1/16 母块保留：44730 窗、475922 次试除、零亏）→ **25**（1/12：116142 窗、233744671 次试除、零亏）；逐 $\alpha=5,9,13$ 余 25、2、1，$\alpha\ge17$ 无格，旧证已排 $\alpha\ge29$，故必 $\alpha\in\{5,9,13\}$。三层均由 V 独立签字。另证 $q>\max(A,C)\Rightarrow q<10^{592}$。**这只覆盖 $\alpha\ge5$ 层**：同一 $(i,j)$ 网格的 $\alpha=1$ 情形在 $q<10^{592}$ 下排 2722/27068、余 24346，25 含于其中；单轴（高次 20、$\alpha=1$ 包络 369）与原点（$\alpha\le85$）仍未闭。**不可把 27043 当作全指数排除。**[精确余表](../Research/DualKeyBreakthrough2400/Literature/Euler.json) · [1/12 回执](../Research/DualKeyBreakthrough2400/Theory/ReserveGrid12.json) · [证明](../Research/DualKeyBreakthrough2400/Report.md)。
 
-**命题 1（当前已证明范围）。** 与八根均互素的情形满足 $\log_{10}N\ge4183.209493$，见[独立证书](../Research/Session20261122/Python/TerminalCertificate.py)。含根类共 3,072 个规范分片，已有 **3,037 个闭合，35 个开放**；开放分片含 **43 个不同的 $(p,e)$**（本轮完整排除 $(7,34)$ 后由 44 减为 43）。根 5 与根 17 的规范类均已闭合。见[逐片余集](../Research/DualKeyBreakthrough2400/OpenFrontier.json)及[逐根分布](CurrentStatus2400.md)。
+**命题 1（当前已证明范围）。** 与八根均互素的情形满足 $\log_{10}N\ge4183.209493$，见[独立证书](../Research/Session20261122/Python/TerminalCertificate.py)。含根类共 3,072 个规范分片，已有 **3,043 个闭合，29 个开放**，其余集含 **36 个不同的 $(p,e)$**。根 5 与根 17 的规范类均已闭合。见[逐片余集](../Research/P19I00009/OpenFrontier.json)及[证明看板](https://stormwhip.github.io/PerfectNumbers/)。
 
 **双根七指数定理。** 若 $19\nmid N$，且 $v_7(N)\in\{486,906\}$，则 $N>10^{2400}$。分别见[穷尽双枢轴全域](../Research/Conserved2400/C/CompleteProof.md)、[Euler 实际平方源的双向整数同余](../Research/Conserved2400/A/Full.md)及[独立核验](../Research/Conserved2400/V/Audit.md)。
 

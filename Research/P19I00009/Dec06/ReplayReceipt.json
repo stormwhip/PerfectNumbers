@@ -1,0 +1,193 @@
+{
+  "baseline": "c3e19378929d6a9ab5489eaa8a666b418d4dbfde",
+  "content": {
+    "algorithm": "sha256 of sorted repository-relative added paths, each ASCII path followed by a zero byte and the binary SHA-256 of its LF-normalized contents; excludes Frontier.json and ReplayReceipt.json",
+    "selected_sha256": {
+      "Research/P19I00009/Dec06/F12/H42Forest.json": "86aa4f3fc07db3b37a63867cc14856e542214e0438213edbde8c907300666d6b",
+      "Research/P19I00009/Dec06/F12/H42Replay.py": "7ad3a78ef5a15959363ae6c63e15c032843e9445f86ad7e6bba7820bf307fed4",
+      "Research/P19I00009/Dec06/F12/PlaneForest.json": "d2a88581e894cffffe9f450d34c4519a1856769a5019d4a48268c0a6e701fdc3",
+      "Research/P19I00009/Dec06/F18Forest.json": "7f0df17e79c2cc1e5e7f4ba20acd5848e4f158ef5da03fd2ab05a895047769f2",
+      "Research/P19I00009/Dec06/F18FourEuler/Packet.json": "3a76f0bfe728884ae98b41e890cf7b228bdfeccaa8277a5142e0951a25d3acad",
+      "Research/P19I00009/Dec06/F18OneSix/Packet.json": "08bc29549287641281eeb74d06ee22d4bd3c1b88438a2e0e8f7fe1c0d516e461",
+      "Research/P19I00009/Dec06/F18OneSixteen/FortyTwo/Packet.json": "23a9166388edc0d71581727fbc70ce02830c75725310142ffb77b16cdc967d73",
+      "Research/P19I00009/Dec06/F18OneSixteen/Packet.json": "66d2b20cf8d308e0e3536cb9a93bec6c03bf7bb8d2ac7a0479503b6a1e442fc4",
+      "Research/P19I00009/Dec06/F18OneTwelve/Packet.json": "f76c1fa897a080e3b44bbc423a0d62fe4bfd8d5ff11d255b181a0ec7e9c62564",
+      "Research/P19I00009/Dec06/F18OneZeroFour/Packet.json": "c015d031f5b83ab1fea5bfad6e98e59c7221c0a830efce4c7696b8aa94750e4d",
+      "Research/P19I00009/Dec06/F18OneZeroFourteen/Packet.json": "535c2557e004a71abbd63afad69e881df28ff084523c659034ab4320ebba6231",
+      "Research/P19I00009/Dec06/F18Two/Packet.json": "993e18adff0b879bed7fcfd5bab04294bf27c9b482798e0247d2c2ecf55a07b3",
+      "Research/P19I00009/Dec06/Replay.py": "381df0fa6077f9e9653f6c1b88f8da115b75290f1d4989ee8c0f54990dd858c0",
+      "Research/P19I00009/Dec06/X2Forest.json": "24ac6c588b96d3f32071726fbabf77ec49f2e9de08f89ab019d78cc375841796"
+    },
+    "sha256": "3f7452d111248773732ff8da992a1bed256e8d77419bd4cca0178a026c0a7f3d"
+  },
+  "current_delta": {
+    "command": "python -I -S -B -X int_max_str_digits=0 Research/P19I00009/Dec06/Replay.py --workers 8 --write",
+    "exit_code": 0,
+    "frontier_sha256": "61e348299724e9e0dcae68c091a9567cff22358034843897ef20624ca5c14ad8",
+    "independent_f12": {
+      "command": "python -I -S -B -X int_max_str_digits=0 Research/P19I00009/Dec06/F12/PlaneForest.py",
+      "ecpp_subjects": 4678,
+      "empty_spectra": 5,
+      "exact_axes": 657,
+      "exit_code": 0,
+      "remaining_rows_by_primary_height": {
+        "1": 94,
+        "2": 33
+      },
+      "strict_forest_exclusions": 8482,
+      "typed_arithmetic_exclusions": 146,
+      "wall_seconds": 2920.223
+    },
+    "ledger": {
+      "census_if_proved": {
+        "ClosedShards": 3043,
+        "DistinctKeys": 36,
+        "OpenShards": 29,
+        "ShardKeyEdges": 39,
+        "SingletonShards": 23,
+        "TotalShards": 3072
+      },
+      "changes_applied": [],
+      "current": {
+        "ClosedShards": 3042,
+        "DistinctKeys": 37,
+        "OpenShards": 30,
+        "ShardKeyEdges": 40,
+        "SingletonShards": 24,
+        "TotalShards": 3072
+      },
+      "incidence": [
+        {
+          "after_if_proved": [],
+          "before": [
+            [
+              19,
+              30
+            ]
+          ],
+          "shard": "P19_I00009"
+        }
+      ]
+    },
+    "scope_count": 127,
+    "scope_counts": {
+      "12,6": 127
+    },
+    "timings": {
+      "anchor": 1108.203,
+      "decic": 21.018,
+      "f18euler": 17.362,
+      "f18forest": 381.919,
+      "f18four": 219.894,
+      "f18one": 53.514,
+      "f18onesix": 5.594,
+      "f18onesix42": 1.046,
+      "f18onesixteen": 0.803,
+      "f18onetwelve": 8.719,
+      "f18onezerofour": 61.147,
+      "f18onezerofourteen": 22.55,
+      "f18two": 24.337,
+      "fivetail": 58.996,
+      "fixed1012": 594.208,
+      "fixed6": 1005.923,
+      "four12": 1203.827,
+      "four16": 703.993,
+      "four6": 1008.449,
+      "h12": 947.128,
+      "h40": 0.109,
+      "h42": 364.836,
+      "high12": 294.475,
+      "high16": 209.298,
+      "high6": 261.831,
+      "ledger": 184.729,
+      "price12": 223.567,
+      "price16": 118.883,
+      "price6": 154.393,
+      "x2": 124.391,
+      "x28": 401.231,
+      "x2e": 14.69,
+      "x2e_ind": 1.334,
+      "x2forest": 4.735,
+      "x4": 459.195
+    },
+    "wall_seconds": 1446.085,
+    "whole_first_heights": [
+      2,
+      18
+    ],
+    "whole_second_cells": [
+      [
+        2,
+        6
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        12,
+        4
+      ],
+      [
+        12,
+        8
+      ],
+      [
+        12,
+        10
+      ],
+      [
+        12,
+        30
+      ],
+      [
+        12,
+        40
+      ],
+      [
+        12,
+        42
+      ],
+      [
+        18,
+        1
+      ],
+      [
+        18,
+        2
+      ],
+      [
+        18,
+        4
+      ]
+    ]
+  },
+  "historical_delta": {
+    "command": "python -I -S -B -X int_max_str_digits=0 Research/P19I00009/Continuation/ReplayLocalDelta.py",
+    "exit_code": 0,
+    "from": "b554392f5a849820cd2550aa994010d2b9e6fd72",
+    "remaining_cells": {
+      "12": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        30,
+        40,
+        42
+      ],
+      "18": [
+        1,
+        2,
+        4
+      ],
+      "2": [
+        6
+      ]
+    },
+    "stages_replayed": 17,
+    "wall_seconds": 2078.274
+  },
+  "schema": "P19I00009Dec06Replay1"
+}
