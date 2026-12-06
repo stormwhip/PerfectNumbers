@@ -60,7 +60,7 @@ async function review(browser, width, height) {
     await cell.click();
     assert.equal(await cell.getAttribute("aria-pressed"), "true");
     assert.ok((await page.locator("#key-detail").innerText()).includes(openKey.shards[0]));
-    await page.locator("#shard-details summary").click();
+    await page.locator("#shard-details > summary").click();
     await page.locator("#query").fill(search);
     assert.ok((await page.locator("#shard-rows").innerText()).includes(openKey.shards[0]));
   }

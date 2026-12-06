@@ -1,8 +1,12 @@
 # PerfectNumbers 仓库目录与文件职责
 
+## $(19,30)$ 与分片 P19_I00009
+
+[完整证明与复验命令](../Research/P19I00009/Dec06/Closure.md) · [闭合回执](../Research/P19I00009/Dec06/ClosureReceipt.json) · [当前开放账本](../Research/P19I00009/OpenFrontier.json)。
+
 ## $(19,18)$ 与分片 P19_I00006
 
-[完整证明与命令](../Research/P19I00006/Closure.md) · [原始整除分片审计](../Research/P19I00006/Baseline.md) · [首赋值覆盖清单](../Research/P19I00006/Frontier.json) · [当前开放账本](../Research/P19I00006/OpenFrontier.json)。
+[完整证明与命令](../Research/P19I00006/Closure.md) · [原始整除分片审计](../Research/P19I00006/Baseline.md) · [首赋值覆盖清单](../Research/P19I00006/Frontier.json) · [闭合后的账本快照](../Research/P19I00006/OpenFrontier.json)。
 
 ## PR #40 跨键方法审计
 
@@ -26,7 +30,7 @@
 
 ## $(11,6)$ 修订证明
 
-[证明](../StudyDec02/Key11x6/Repair.md) · [验证器](../StudyDec02/Key11x6/Verify.py) · [复验回执](../StudyDec02/Key11x6/RepairReplay.json) · [当前研究账本](../StudyDec02/Key11x6/OpenFrontier.json)。原候选和审计记录保存在同一目录。
+[证明](../StudyDec02/Key11x6/Repair.md) · [验证器](../StudyDec02/Key11x6/Verify.py) · [复验回执](../StudyDec02/Key11x6/RepairReplay.json) · [当时的研究账本](../StudyDec02/Key11x6/OpenFrontier.json)。原候选和审计记录保存在同一目录。
 
 ## ProofTreeV22 与当前分片账本
 
